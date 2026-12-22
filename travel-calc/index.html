@@ -908,7 +908,7 @@
     var tripName = state.preset === 'custom' ? '나의 여행' : p.label;
     var partyLine = '성인 ' + d.adults + '명' + (d.children > 0 ? ' · 아동 ' + d.children + '명' : '') + ' · ' + d.nights + '박';
     var lines = [
-      '✈️ ' + tripName + ' 여행 예산 요약',
+      '✈️ ' + tripName + (state.preset === 'custom' ? ' 예산 요약' : ' 여행 예산 요약'),
       '👨‍👩‍👧 ' + partyLine,
       '',
       '💰 총예산: ' + fmt(d.grandTotal) + '원',
