@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://wjdeo8288-lang.github.io/kkultem-picks/sitemap.xml

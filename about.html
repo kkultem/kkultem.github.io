@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>사이트 소개 — 오늘의 꿀템 PICK</title>
+  <meta name="description" content="오늘의 꿀템 PICK은 직접 조사·비교한 가성비·생활 꿀템과 무료 계산기 도구를 제공하는 개인 운영 정보 사이트입니다. 운영 방식, 콘텐츠 원칙, 제휴·광고 안내, 운영 문의를 확인하세요.">
+  <meta property="og:title" content="사이트 소개 — 오늘의 꿀템 PICK">
+  <meta property="og:description" content="직접 비교해 고른 가성비·생활 꿀템과 무료 계산기 도구를 제공하는 정보 사이트">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f5f8fc;
+      --surface: #ffffff;
+      --ink: #191f28;
+      --ink-2: #4e5968;
+      --ink-3: #6b7684;
+      --ink-4: #8b95a1;
+      --line: #e5e8eb;
+      --line-soft: #eef1f5;
+      --blue: #3182f6;
+      --blue-dark: #1b64da;
+      --blue-soft: #eaf3ff;
+      --blue-line: #d3e5ff;
+      --radius-lg: 22px;
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --shadow-card: 0 1px 2px rgba(17, 24, 39, .04), 0 10px 26px rgba(17, 24, 39, .06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #e4f0ff 0%, rgba(228, 240, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #fff1e6 0%, rgba(255, 241, 230, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.65;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, .84);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid rgba(229, 232, 235, .7);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+    .brand-mark {
+      flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 21px;
+      background: linear-gradient(140deg, #4f9bff 0%, #3182f6 55%, #1b64da 100%);
+      box-shadow: 0 6px 14px rgba(49, 130, 246, .28);
+    }
+    .brand strong { font-size: 17px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+    .home-pill {
+      flex: none; display: inline-flex; align-items: center; gap: 5px;
+      padding: 8px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--ink-2); text-decoration: none; white-space: nowrap;
+    }
+    .home-pill:hover { color: var(--blue-dark); border-color: var(--blue-line); }
+
+    .hero { padding: 30px 0 8px; }
+    .hero-eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--blue); text-transform: uppercase; }
+    .hero h1 { margin: 0; font-size: clamp(26px, 5.6vw, 38px); font-weight: 900; letter-spacing: -.035em; line-height: 1.22; }
+    .hero p { margin: 12px 0 0; font-size: 15.5px; color: var(--ink-2); font-weight: 500; line-height: 1.65; }
+    .hero p strong { color: var(--blue-dark); font-weight: 800; }
+
+    main.wrap { padding-bottom: 30px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(229, 232, 235, .85);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 22px 22px 20px;
+      margin-top: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 18px; font-weight: 900; letter-spacing: -.025em; }
+    .card h3 { margin: 18px 0 6px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+    .card p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); font-weight: 500; line-height: 1.7; }
+    .card p:first-of-type { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; color: var(--ink-2); font-weight: 500; line-height: 1.7; }
+    .card li + li { margin-top: 4px; }
+    .card li strong { color: var(--ink); font-weight: 800; }
+    .card a.inline { color: var(--blue-dark); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--blue-line); }
+    .card a.inline:hover { border-bottom-color: var(--blue); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .feature {
+      padding: 15px 16px; border-radius: 16px; background: #f8fbff; border: 1px solid var(--blue-line);
+      text-decoration: none; transition: transform .12s ease, box-shadow .15s ease;
+    }
+    .feature:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(49, 130, 246, .12); }
+    .feature .f-ico { font-size: 23px; line-height: 1; }
+    .feature strong { display: block; margin-top: 8px; font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .feature small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
+
+    .notice {
+      margin-top: 14px; padding: 14px 16px; border-radius: 15px;
+      background: var(--blue-soft); border: 1px solid var(--blue-line);
+      font-size: 13px; font-weight: 600; color: #1e4e9a; line-height: 1.65;
+    }
+    .contact-box {
+      margin-top: 12px; padding: 16px; border-radius: 16px;
+      background: #f8fbff; border: 1px solid var(--blue-line);
+      text-align: center;
+    }
+    .contact-box .mail { display: inline-block; margin-top: 4px; font-size: 19px; font-weight: 900; letter-spacing: -.01em; color: var(--blue-dark); text-decoration: none; word-break: break-all; }
+    .contact-box .mail:hover { text-decoration: underline; }
+    .contact-box small { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+
+    .meta-line { margin-top: 16px; font-size: 12px; font-weight: 600; color: var(--ink-4); text-align: right; }
+
+    .site-footer { margin-top: 34px; border-top: 1px solid rgba(229, 232, 235, .9); background: rgba(255, 255, 255, .55); }
+    .footer-inner { padding: 22px 0 36px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; font-size: 12px; color: var(--ink-4); }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--blue-dark); border-bottom-color: var(--blue-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; font-weight: 600; }
+
+    :focus-visible { outline: 3px solid rgba(49, 130, 246, .55); outline-offset: 2px; border-radius: 8px; }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 15px; }
+      .hero { padding: 22px 0 6px; }
+      .hero p { font-size: 14.5px; }
+      .card { padding: 18px 16px 17px; border-radius: 20px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .brand strong { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="오늘의 꿀템 PICK 홈으로">
+      <span class="brand-mark" aria-hidden="true">🛍️</span>
+      <strong>오늘의 꿀템 PICK</strong>
+    </a>
+    <a class="home-pill" href="./">← 홈으로</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">About</p>
+    <h1>사이트 소개</h1>
+    <p><strong>오늘의 꿀템 PICK</strong>은 직접 조사·비교한 가성비·생활 꿀템과 무료 계산기 도구를 정리해 소개하는 개인 운영 정보 사이트입니다. 광고와 제휴 링크로 운영되며, 구매 전에 꼭 확인해야 할 조건을 함께 적어 두는 것을 원칙으로 합니다.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section class="card" aria-label="사이트가 제공하는 것">
+    <h2>무엇을 제공하나요?</h2>
+    <p>크게 두 가지를 다룹니다. 첫째는 커피·간식, 생필품, 사무·문구, 가전·IT처럼 매일 쓰는 물건의 가격과 단가를 비교해 고른 꿀템 목록이고, 둘째는 돈 계산을 도와주는 무료 웹 계산기입니다. 모든 도구는 별도 설치나 회원가입 없이 브라우저에서 바로 쓸 수 있고, 입력한 값은 서버로 전송되지 않습니다.</p>
+    <div class="feature-grid">
+      <a class="feature" href="./">
+        <span class="f-ico" aria-hidden="true">🛍️</span>
+        <strong>오늘의 꿀템 목록</strong>
+        <small>가격·단가·쿠폰·배송비를 직접 비교한 가성비 생활용품 모음</small>
+      </a>
+      <a class="feature" href="salary-calc/">
+        <span class="f-ico" aria-hidden="true">💰</span>
+        <strong>2026 연봉·월급 실수령액 계산기</strong>
+        <small>2026년 4대보험 요율과 국세청 간이세액표로 월 실수령액 계산</small>
+      </a>
+      <a class="feature" href="mvno-calc/">
+        <span class="f-ico" aria-hidden="true">📱</span>
+        <strong>알뜰폰 진짜 총액 계산기</strong>
+        <small>단기할인·평생할인·통신사 요금제를 1년·2년 실제 부담액으로 비교</small>
+      </a>
+      <a class="feature" href="travel-calc/">
+        <span class="f-ico" aria-hidden="true">✈️</span>
+        <strong>해외여행 예산 계산기</strong>
+        <small>인기 여행지 21곳 프리셋으로 항공·숙소·식비·투어 예산 계산</small>
+      </a>
+    </div>
+  </section>
+
+  <section class="card" aria-label="콘텐츠 운영 원칙">
+    <h2>콘텐츠 운영 원칙</h2>
+    <h3>1. 가격은 확인 시점과 조건을 함께 적습니다</h3>
+    <p>상품 카드에는 가격 확인일과 쿠폰·카드 할인·배송비 등이 가격에 반영됐는지 함께 적습니다. 온라인 가격은 판매처와 시점에 따라 자주 바뀌므로, 결제 전 상품 페이지에서 최종 금액과 조건을 반드시 확인해 주세요.</p>
+    <h3>2. 계산기는 공개 기준과 출처를 밝힙니다</h3>
+    <p>계산기에 적용한 요율·세율·표는 화면 아래 기준 안내에 적습니다. 연봉 계산기는 2026년 4대보험 요율과 국세청 근로소득 간이세액표(2026.2.27 개정, 2026.3.1 시행)를 사용합니다.</p>
+    <h3>3. 광고와 제휴 사실을 숨기지 않습니다</h3>
+    <p>이 사이트의 일부 링크는 제휴 마케팅 활동의 일환으로, 이를 통해 구매·예약이 완료되면 일정액의 수수료를 받을 수 있습니다. 수수료 여부가 상품 선택이나 가격 안내에 영향을 주지 않도록 하며, 제휴 안내는 각 페이지 상단·하단에 표시합니다.</p>
+    <h3>4. 계산 결과는 참고용입니다</h3>
+    <p>계산기 결과는 공개된 기준으로 계산한 예상치이며, 법률·세무·재무에 관한 공식 조언이 아닙니다. 실제 급여명세서, 통신사 청구서, 여행 예약 조건과 차이가 있을 수 있으니 중요 결정 전에는 해당 기관·사업자에 확인해 주세요.</p>
+  </section>
+
+  <section class="card" aria-label="수익 구조와 광고 안내">
+    <h2>수익 구조와 광고 안내</h2>
+    <p>사이트는 별도 회비나 이용료 없이 운영되며, 아래와 같은 방법으로 운영 비용을 충당합니다.</p>
+    <ul>
+      <li><strong>제휴 마케팅</strong>: 쿠팡 파트너스, Viator(바이에이터), 마이리얼트립 등 제휴 프로그램의 링크를 통해 상품 구매·투어 예약이 완료되면 일정액의 수수료를 지급받습니다. 이용자가 내는 가격은 달라지지 않습니다.</li>
+      <li><strong>광고</strong>: 사이트 운영을 위해 Google AdSense 등 제3자 광고를 게재할 수 있습니다. 광고 게재 시 광고임을 알 수 있게 표시하고, 광고 사업자의 쿠키 사용에 관해서는 <a class="inline" href="privacy.html">개인정보처리방침</a>에서 안내합니다.</li>
+    </ul>
+    <div class="notice">제휴·광고 링크를 포함한 모든 상품 정보는 공정거래위원회의 추천·보증 등에 관한 표시·광고 심사지침과 각 플랫폼의 정책을 따릅니다. 대가를 받는 경우 그 사실을 해당 콘텐츠에 명시합니다.</div>
+  </section>
+
+  <section class="card" aria-label="운영 문의">
+    <h2>운영 문의</h2>
+    <p>상품 정보 오류 제보, 콘텐츠·제휴 관련 문의, 권리 침해 신고는 아래 이메일로 보내 주세요. 확인 후 순차적으로 답변드리겠습니다.</p>
+    <div class="contact-box">
+      <span style="font-size:12.5px;font-weight:700;color:var(--ink-3)">운영 문의 이메일</span><br>
+      <a class="mail" href="mailto:wjdeo8288@gmail.com">wjdeo8288@gmail.com</a>
+      <small>문의 시 페이지 주소와 확인이 필요한 내용을 함께 적어 주시면 더 빠르게 확인할 수 있어요.</small>
+    </div>
+  </section>
+
+  <p class="meta-line">최종 확인일: 2026년 12월 22일</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">🛍️ 오늘의 꿀템 PICK</p>
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./">홈</a><span aria-hidden="true">·</span><a href="about.html">사이트 소개</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer-copy">© 2026 오늘의 꿀템 PICK</p>
+  </div>
+</footer>
+
+</body>
+</html>

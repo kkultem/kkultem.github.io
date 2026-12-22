@@ -248,7 +248,7 @@
     /* ---------- Tool banner ---------- */
     .tool-strip {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin-top: 20px;
     }
@@ -281,6 +281,7 @@
     }
     .tool-ico.travel { background: #e8f4ff; }
     .tool-ico.mvno { background: #fff0e2; }
+    .tool-ico.salary { background: #e3f6ee; }
     .tool-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
     .tool-text strong {
       font-size: 14.5px;
@@ -659,6 +660,18 @@
     .footer-inner p { margin: 0; }
     .footer-brand { font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
     .footer-disclosure { color: var(--ink-3); font-weight: 500; }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--blue-dark); border-bottom-color: var(--blue-line); }
+    .footer-links span { color: var(--ink-4); }
 
     /* ---------- Toast ---------- */
     .toast {
@@ -711,9 +724,17 @@
       .price-num { font-size: 26px; }
     }
     @media (max-width: 560px) {
-      .tool-link { padding: 11px 10px; gap: 8px; }
-      .tool-ico { width: 32px; height: 32px; border-radius: 10px; font-size: 17px; }
-      .tool-text strong { font-size: 13px; }
+      .tool-strip { gap: 8px; }
+      .tool-link {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 12px 6px;
+        gap: 6px;
+      }
+      .tool-ico { width: 34px; height: 34px; border-radius: 11px; font-size: 18px; }
+      .tool-text { align-items: center; }
+      .tool-text strong { font-size: 12.5px; }
       .tool-text small { display: none; }
       .tool-go { display: none; }
     }
@@ -857,6 +878,14 @@
       </span>
       <span class="tool-go" aria-hidden="true">→</span>
     </a>
+    <a class="tool-link" href="salary-calc/">
+      <span class="tool-ico salary" aria-hidden="true">💰</span>
+      <span class="tool-text">
+        <strong>연봉 계산기</strong>
+        <small>2026 실수령액 30초 계산</small>
+      </span>
+      <span class="tool-go" aria-hidden="true">→</span>
+    </a>
   </nav>
 
   <aside class="disclosure" role="note" aria-label="제휴 마케팅 안내">
@@ -891,6 +920,9 @@
     <p class="footer-brand">🛍️ 오늘의 꿀템 PICK</p>
     <p class="footer-disclosure" id="footerDisclosure">이 페이지의 일부 링크는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</p>
     <p>가격·쿠폰·카드 할인은 조사 시점 기준으로, 실제 결제 금액과 다를 수 있어요. 구매 전 상품 페이지에서 조건을 꼭 확인해 주세요.</p>
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="about.html">사이트 소개</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보처리방침</a>
+    </nav>
     <p>© 2026 오늘의 꿀템 PICK</p>
   </div>
 </footer>
