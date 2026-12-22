@@ -354,6 +354,30 @@
     .home-banner .banner-arrow { margin-left: auto; font-size: 20px; color: var(--sky-dark); flex: none; }
     .home-banner + .home-banner { margin-top: 10px; }
 
+    /* ---------- affiliate recommendation card ---------- */
+    .aff-card {
+      margin-top: 22px; padding: 16px 18px 14px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+    }
+    .aff-badge {
+      display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .aff-ico {
+      width: 44px; height: 44px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 15.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.4; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12.5px; color: var(--ink-2); font-weight: 600; line-height: 1.5; }
+    .aff-go { margin-left: auto; flex: none; font-size: 20px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 12px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
     .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
     .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
     .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
@@ -691,6 +715,19 @@
       </div>
     </article>
 
+  </section>
+
+  <section class="aff-card" aria-label="제휴 추천">
+    <span class="aff-badge">제휴 추천</span>
+    <a class="aff-link" href="https://wjdeo8288-lang.github.io/kkultem-picks/">
+      <span class="aff-ico" aria-hidden="true">🔌</span>
+      <span class="aff-text">
+        <strong>자급제폰·유심 트레이·보조배터리 최저가 찾기</strong>
+        <small>알뜰폰 개통 준비물은 오늘의 꿀템 PICK에서 최저가를 확인해 보세요</small>
+      </span>
+      <span class="aff-go" aria-hidden="true">→</span>
+    </a>
+    <p class="aff-note">※ 제휴 안내: 이동한 오늘의 꿀템 PICK 페이지의 일부 링크는 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 이용자가 내는 가격은 달라지지 않아요.</p>
   </section>
 
   <a class="home-banner" href="../">
