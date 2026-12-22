@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eaf4ff">
   <title>✈️ 해외여행 예산 계산기 — 가족·1인 여행 경비 30초 계산 | 오늘의 꿀템 PICK</title>
-  <meta name="description" content="도쿄·오사카·후쿠오카·다낭·나트랑·발리·방콕·두바이 등 인기 해외여행지 11곳 프리셋으로 항공권·숙소·식비·투어·비상금까지 총예산과 1인당 평균 비용을 실시간으로 계산해 보세요.">
+  <meta name="description" content="도쿄·오사카·다낭·파리·로마·런던·뉴욕 등 인기 해외여행지 21곳 프리셋으로 항공권·숙소·식비·투어·비상금까지 총예산과 1인당 평균 비용을 실시간으로 계산해 보세요.">
   <meta property="og:title" content="✈️ 해외여행 가족·1인 예산 계산기">
   <meta property="og:description" content="여행지만 고르면 현실적인 기본값이 자동으로! 항공·숙소·식비·투어·비상금까지 한 번에 계산">
   <meta property="og:type" content="website">
@@ -398,18 +398,23 @@
     @media (max-width: 640px) {
       .wrap { padding: 0 14px; }
       .hero { padding: 18px 0 8px; }
-      .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .preset-btn { padding: 12px 4px 10px; border-radius: 14px; }
-      .preset-rank { top: 6px; left: 7px; font-size: 9.5px; }
-      .preset-emoji { font-size: 20px; }
-      .preset-name { font-size: 13.5px; }
-      .preset-sub { font-size: 11px; }
+      .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+      .preset-btn { padding: 11px 2px 9px; border-radius: 13px; }
+      .preset-rank { top: 5px; left: 6px; font-size: 9px; }
+      .preset-emoji { font-size: 19px; }
+      .preset-name { font-size: 12px; }
+      .preset-sub { font-size: 10.5px; }
       .preset-note { margin-top: 10px; font-size: 11px; }
       .card { padding: 16px 15px; border-radius: 20px; }
       .tour-grid { grid-template-columns: 1fr; }
       .cost-hint { font-size: 11px; }
       .result-card { padding: 14px; }
       .toast { bottom: 18px; }
+    }
+    @media (max-width: 340px) {
+      .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .preset-name { font-size: 13px; }
+      .preset-sub { font-size: 11px; }
     }
     @media (max-width: 360px) {
       .grid-3 { gap: 7px; }
@@ -505,9 +510,70 @@
         <span class="preset-sub">4박6일</span>
       </button>
       <button type="button" class="preset-btn" data-preset="dubai" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">11</span>
         <span class="preset-emoji" aria-hidden="true">🏜️</span>
         <span class="preset-name">두바이</span>
         <span class="preset-sub">4박5일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="paris" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">12</span>
+        <span class="preset-emoji" aria-hidden="true">🗼</span>
+        <span class="preset-name">파리</span>
+        <span class="preset-sub">5박7일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="rome" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">13</span>
+        <span class="preset-emoji" aria-hidden="true">🏛️</span>
+        <span class="preset-name">로마</span>
+        <span class="preset-sub">4박6일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="london" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">14</span>
+        <span class="preset-emoji" aria-hidden="true">🎡</span>
+        <span class="preset-name">런던</span>
+        <span class="preset-sub">5박7일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="barcelona" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">15</span>
+        <span class="preset-emoji" aria-hidden="true">⛪</span>
+        <span class="preset-name">바르셀로나</span>
+        <span class="preset-sub">4박6일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="switzerland" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">16</span>
+        <span class="preset-emoji" aria-hidden="true">🏔️</span>
+        <span class="preset-name">스위스</span>
+        <span class="preset-sub">5박7일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="singapore" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">17</span>
+        <span class="preset-emoji" aria-hidden="true">🦁</span>
+        <span class="preset-name">싱가포르</span>
+        <span class="preset-sub">3박5일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="guam" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">18</span>
+        <span class="preset-emoji" aria-hidden="true">🌺</span>
+        <span class="preset-name">괌</span>
+        <span class="preset-sub">3박5일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="hawaii" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">19</span>
+        <span class="preset-emoji" aria-hidden="true">🏄</span>
+        <span class="preset-name">하와이</span>
+        <span class="preset-sub">5박7일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="sydney" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">20</span>
+        <span class="preset-emoji" aria-hidden="true">🦘</span>
+        <span class="preset-name">시드니</span>
+        <span class="preset-sub">4박6일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="newyork" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">21</span>
+        <span class="preset-emoji" aria-hidden="true">🗽</span>
+        <span class="preset-name">뉴욕</span>
+        <span class="preset-sub">5박7일</span>
       </button>
       <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false">
         <span class="preset-emoji" aria-hidden="true">✏️</span>
@@ -515,7 +581,7 @@
         <span class="preset-sub">내 일정대로</span>
       </button>
     </div>
-    <p class="preset-note">1~10위는 아고다 2025 한국인 해외여행지 순위 기준 · 금액은 준성수기 중간값이에요. 언제든 직접 바꿀 수 있어요.</p>
+    <p class="preset-note">1~10위는 아고다 2025 한국인 해외여행지 순위, 11~21위는 장거리·고단가 인기 여행지 기준이에요. 금액은 준성수기 중간값이며 언제든 직접 바꿀 수 있어요.</p>
   </section>
 
   <div class="calc-layout">
@@ -826,6 +892,16 @@
     taipei:  { label: '타이베이',   sub: '3박4일', emoji: '🏮', dest: '',       adults: 2, children: 0, nights: 3, flight: 350000, lodging: 175000, food: 50000, tours: 65000,  misc: 110000, buffer: 10 },
     phuquoc: { label: '푸꾸옥',     sub: '4박6일', emoji: '🏝️', dest: '',       adults: 2, children: 0, nights: 4, flight: 425000, lodging: 170000, food: 40000, tours: 115000, misc: 110000, buffer: 10 },
     dubai:   { label: '두바이',     sub: '4박5일', emoji: '🏜️', dest: 'dubai',  adults: 2, children: 0, nights: 4, flight: 850000, lodging: 250000, food: 60000, tours: 250000, misc: 150000, buffer: 15 },
+    paris:      { label: '파리',           sub: '5박7일', emoji: '🗼', dest: '', adults: 2, children: 0, nights: 5, flight: 1300000, lodging: 400000, food: 135000, tours: 200000, misc: 325000, buffer: 12 },
+    rome:       { label: '로마',           sub: '4박6일', emoji: '🏛️', dest: '', adults: 2, children: 0, nights: 4, flight: 1175000, lodging: 350000, food: 110000, tours: 180000, misc: 260000, buffer: 12 },
+    london:     { label: '런던',           sub: '5박7일', emoji: '🎡', dest: '', adults: 2, children: 0, nights: 5, flight: 1250000, lodging: 465000, food: 155000, tours: 160000, misc: 450000, buffer: 12 },
+    barcelona:  { label: '바르셀로나',        sub: '4박6일', emoji: '⛪', dest: '', adults: 2, children: 0, nights: 4, flight: 1125000, lodging: 375000, food: 100000, tours: 165000, misc: 240000, buffer: 10 },
+    switzerland:{ label: '스위스',          sub: '5박7일', emoji: '🏔️', dest: '', adults: 2, children: 0, nights: 5, flight: 1350000, lodging: 480000, food: 145000, tours: 400000, misc: 900000, buffer: 15 },
+    singapore:  { label: '싱가포르',         sub: '3박5일', emoji: '🦁', dest: '', adults: 2, children: 0, nights: 3, flight: 525000, lodging: 375000, food: 90000, tours: 160000, misc: 160000, buffer: 10 },
+    guam:       { label: '괌',            sub: '3박5일', emoji: '🌺', dest: '', adults: 2, children: 0, nights: 3, flight: 525000, lodging: 450000, food: 90000, tours: 140000, misc: 325000, buffer: 12 },
+    hawaii:     { label: '하와이',          sub: '5박7일', emoji: '🏄', dest: '', adults: 2, children: 0, nights: 5, flight: 1100000, lodging: 615000, food: 150000, tours: 275000, misc: 475000, buffer: 15 },
+    sydney:     { label: '시드니',          sub: '4박6일', emoji: '🦘', dest: '', adults: 2, children: 0, nights: 4, flight: 950000, lodging: 350000, food: 110000, tours: 200000, misc: 275000, buffer: 12 },
+    newyork:    { label: '뉴욕',           sub: '5박7일', emoji: '🗽', dest: '', adults: 2, children: 0, nights: 5, flight: 1300000, lodging: 610000, food: 170000, tours: 275000, misc: 400000, buffer: 15 },
     custom:  { label: '나의 여행',  sub: '직접 입력', emoji: '✏️', dest: '' }
   };
 
