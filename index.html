@@ -245,6 +245,67 @@
     }
     .chip[aria-pressed="true"] .chip-count { background: rgba(255, 255, 255, .2); color: #ffffff; }
 
+    /* ---------- Tool banner ---------- */
+    .tool-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .tool-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 2px rgba(17, 24, 39, .03);
+      text-decoration: none;
+      transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .tool-link:hover {
+      border-color: var(--blue-line);
+      box-shadow: 0 8px 20px rgba(49, 130, 246, .10);
+      transform: translateY(-1px);
+    }
+    .tool-ico {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+    .tool-ico.travel { background: #e8f4ff; }
+    .tool-ico.mvno { background: #fff0e2; }
+    .tool-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+    .tool-text strong {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .tool-text small {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tool-go {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      white-space: nowrap;
+    }
+
     /* ---------- Disclosure ---------- */
     .disclosure {
       display: flex;
@@ -639,6 +700,7 @@
       .searchbox { height: 50px; border-radius: 16px; }
       .searchbox input { font-size: 16px; }
       .chips { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+      .tool-strip { margin-top: 16px; }
       .disclosure { margin-top: 16px; padding: 12px 14px; font-size: 12.5px; }
       .list-head { margin-top: 18px; }
       .list-hint { display: none; }
@@ -647,6 +709,13 @@
       .thumb-art { width: 56%; max-width: 230px; }
       .prod-name { font-size: 17px; }
       .price-num { font-size: 26px; }
+    }
+    @media (max-width: 560px) {
+      .tool-link { padding: 11px 10px; gap: 8px; }
+      .tool-ico { width: 32px; height: 32px; border-radius: 10px; font-size: 17px; }
+      .tool-text strong { font-size: 13px; }
+      .tool-text small { display: none; }
+      .tool-go { display: none; }
     }
     @media (max-width: 360px) {
       .brand-text h1 { font-size: 18px; }
@@ -771,6 +840,25 @@
 </div>
 
 <main class="wrap">
+  <nav class="tool-strip" aria-label="무료 계산기 도구">
+    <a class="tool-link" href="travel-calc/">
+      <span class="tool-ico travel" aria-hidden="true">✈️</span>
+      <span class="tool-text">
+        <strong>여행 계산기</strong>
+        <small>해외여행 예산 30초 계산</small>
+      </span>
+      <span class="tool-go" aria-hidden="true">→</span>
+    </a>
+    <a class="tool-link" href="mvno-calc/">
+      <span class="tool-ico mvno" aria-hidden="true">📱</span>
+      <span class="tool-text">
+        <strong>알뜰폰 계산기</strong>
+        <small>1년·2년 진짜 총액 비교</small>
+      </span>
+      <span class="tool-go" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
   <aside class="disclosure" role="note" aria-label="제휴 마케팅 안내">
     <i class="info-dot" aria-hidden="true">i</i>
     <p id="disclosureText">이 페이지의 일부 링크는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</p>
