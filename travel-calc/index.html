@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eaf4ff">
   <title>✈️ 해외여행 예산 계산기 — 가족·1인 여행 경비 30초 계산 | 오늘의 꿀템 PICK</title>
-  <meta name="description" content="다낭·두바이·도쿄 여행 프리셋으로 항공권·숙소·식비·투어·비상금까지 총예산과 1인당 평균 비용을 실시간으로 계산해 보세요.">
+  <meta name="description" content="도쿄·오사카·후쿠오카·다낭·나트랑·발리·방콕·두바이 등 인기 해외여행지 11곳 프리셋으로 항공권·숙소·식비·투어·비상금까지 총예산과 1인당 평균 비용을 실시간으로 계산해 보세요.">
   <meta property="og:title" content="✈️ 해외여행 가족·1인 예산 계산기">
   <meta property="og:description" content="여행지만 고르면 현실적인 기본값이 자동으로! 항공·숙소·식비·투어·비상금까지 한 번에 계산">
   <meta property="og:type" content="website">
@@ -113,8 +113,9 @@
 
     /* ---------- presets ---------- */
     .preset-card { margin-top: 6px; }
-    .preset-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
     .preset-btn {
+      position: relative;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
       padding: 13px 8px 12px; border-radius: 16px; cursor: pointer;
       background: #fff; border: 1.5px solid var(--line);
@@ -127,10 +128,17 @@
       background: linear-gradient(180deg, #f3f9ff 0%, #e7f2ff 100%);
       box-shadow: 0 0 0 3px rgba(49, 130, 246, .13);
     }
+    .preset-rank {
+      position: absolute; top: 8px; left: 10px;
+      font-size: 10px; font-weight: 800; line-height: 1; color: var(--ink-4);
+      font-variant-numeric: tabular-nums;
+    }
+    .preset-btn.is-active .preset-rank { color: var(--sky); }
     .preset-emoji { font-size: 22px; line-height: 1.2; }
     .preset-name { font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; }
     .preset-btn.is-active .preset-name { color: var(--sky-dark); }
     .preset-sub { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .preset-note { margin: 12px 2px 0; font-size: 11.5px; font-weight: 600; line-height: 1.5; color: var(--ink-3); }
 
     /* ---------- layout ---------- */
     .calc-layout {
@@ -385,11 +393,18 @@
     @media (max-width: 880px) {
       .calc-layout { grid-template-columns: 1fr; }
       .result-col { position: static; }
+      .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 14px; }
       .hero { padding: 18px 0 8px; }
-      .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .preset-btn { padding: 12px 4px 10px; border-radius: 14px; }
+      .preset-rank { top: 6px; left: 7px; font-size: 9.5px; }
+      .preset-emoji { font-size: 20px; }
+      .preset-name { font-size: 13.5px; }
+      .preset-sub { font-size: 11px; }
+      .preset-note { margin-top: 10px; font-size: 11px; }
       .card { padding: 16px 15px; border-radius: 20px; }
       .tour-grid { grid-template-columns: 1fr; }
       .cost-hint { font-size: 11px; }
@@ -429,9 +444,64 @@
   <section class="card preset-card" aria-label="여행지 프리셋">
     <h2 class="card-title"><span class="num">1</span> 어디로 떠나요?</h2>
     <div class="preset-grid" role="group" aria-label="여행지 프리셋 선택">
+      <button type="button" class="preset-btn" data-preset="tokyo" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">1</span>
+        <span class="preset-emoji" aria-hidden="true">🗼</span>
+        <span class="preset-name">일본·도쿄</span>
+        <span class="preset-sub">3박4일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="fukuoka" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">2</span>
+        <span class="preset-emoji" aria-hidden="true">🍜</span>
+        <span class="preset-name">후쿠오카</span>
+        <span class="preset-sub">2박3일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="osaka" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">3</span>
+        <span class="preset-emoji" aria-hidden="true">🐙</span>
+        <span class="preset-name">오사카</span>
+        <span class="preset-sub">3박4일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="nhatrang" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">4</span>
+        <span class="preset-emoji" aria-hidden="true">🌊</span>
+        <span class="preset-name">나트랑</span>
+        <span class="preset-sub">4박6일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="bali" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">5</span>
+        <span class="preset-emoji" aria-hidden="true">🌴</span>
+        <span class="preset-name">발리</span>
+        <span class="preset-sub">4박6일</span>
+      </button>
       <button type="button" class="preset-btn" data-preset="danang" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">6</span>
         <span class="preset-emoji" aria-hidden="true">🏖️</span>
         <span class="preset-name">다낭</span>
+        <span class="preset-sub">4박6일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="bangkok" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">7</span>
+        <span class="preset-emoji" aria-hidden="true">🐘</span>
+        <span class="preset-name">방콕</span>
+        <span class="preset-sub">3박5일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="sapporo" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">8</span>
+        <span class="preset-emoji" aria-hidden="true">❄️</span>
+        <span class="preset-name">삿포로</span>
+        <span class="preset-sub">3박4일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="taipei" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">9</span>
+        <span class="preset-emoji" aria-hidden="true">🏮</span>
+        <span class="preset-name">타이베이</span>
+        <span class="preset-sub">3박4일</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="phuquoc" aria-pressed="false">
+        <span class="preset-rank" aria-hidden="true">10</span>
+        <span class="preset-emoji" aria-hidden="true">🏝️</span>
+        <span class="preset-name">푸꾸옥</span>
         <span class="preset-sub">4박6일</span>
       </button>
       <button type="button" class="preset-btn" data-preset="dubai" aria-pressed="false">
@@ -439,17 +509,13 @@
         <span class="preset-name">두바이</span>
         <span class="preset-sub">4박5일</span>
       </button>
-      <button type="button" class="preset-btn" data-preset="tokyo" aria-pressed="false">
-        <span class="preset-emoji" aria-hidden="true">🗼</span>
-        <span class="preset-name">일본·도쿄</span>
-        <span class="preset-sub">3박4일</span>
-      </button>
       <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false">
         <span class="preset-emoji" aria-hidden="true">✏️</span>
         <span class="preset-name">직접 입력</span>
         <span class="preset-sub">내 일정대로</span>
       </button>
     </div>
+    <p class="preset-note">1~10위는 아고다 2025 한국인 해외여행지 순위 기준 · 금액은 준성수기 중간값이에요. 언제든 직접 바꿀 수 있어요.</p>
   </section>
 
   <div class="calc-layout">
@@ -747,11 +813,20 @@
   'use strict';
 
   /* ---------- 여행지 프리셋 (현실적인 기본값, 모두 수정 가능) ---------- */
+  /* misc는 '일행 전체 총액' 기준이라, 조사표의 1인 총액(기타)에 기본 2인을 곱해 넣었어요 */
   var PRESETS = {
-    danang: { label: '다낭', sub: '4박6일', emoji: '🏖️', dest: 'danang', adults: 2, children: 0, nights: 4, flight: 450000, lodging: 150000, food: 30000, tours: 120000, misc: 100000, buffer: 10 },
-    dubai:  { label: '두바이', sub: '4박5일', emoji: '🏜️', dest: 'dubai',  adults: 2, children: 0, nights: 4, flight: 850000, lodging: 250000, food: 60000, tours: 250000, misc: 150000, buffer: 15 },
-    tokyo:  { label: '일본·도쿄', sub: '3박4일', emoji: '🗼', dest: '',      adults: 2, children: 0, nights: 3, flight: 380000, lodging: 180000, food: 50000, tours: 80000,  misc: 120000, buffer: 10 },
-    custom: { label: '나의 여행', sub: '직접 입력', emoji: '✏️', dest: '' }
+    tokyo:   { label: '일본·도쿄', sub: '3박4일', emoji: '🗼', dest: '',       adults: 2, children: 0, nights: 3, flight: 380000, lodging: 180000, food: 50000, tours: 80000,  misc: 120000, buffer: 10 },
+    fukuoka: { label: '후쿠오카',   sub: '2박3일', emoji: '🍜', dest: '',       adults: 2, children: 0, nights: 2, flight: 250000, lodging: 180000, food: 75000, tours: 55000,  misc: 110000, buffer: 10 },
+    osaka:   { label: '오사카',     sub: '3박4일', emoji: '🐙', dest: '',       adults: 2, children: 0, nights: 3, flight: 300000, lodging: 210000, food: 85000, tours: 115000, misc: 140000, buffer: 10 },
+    nhatrang:{ label: '나트랑',     sub: '4박6일', emoji: '🌊', dest: '',       adults: 2, children: 0, nights: 4, flight: 375000, lodging: 150000, food: 40000, tours: 90000,  misc: 110000, buffer: 10 },
+    bali:    { label: '발리',       sub: '4박6일', emoji: '🌴', dest: '',       adults: 2, children: 0, nights: 4, flight: 650000, lodging: 225000, food: 55000, tours: 150000, misc: 230000, buffer: 15 },
+    danang:  { label: '다낭',       sub: '4박6일', emoji: '🏖️', dest: 'danang', adults: 2, children: 0, nights: 4, flight: 450000, lodging: 150000, food: 30000, tours: 120000, misc: 100000, buffer: 10 },
+    bangkok: { label: '방콕',       sub: '3박5일', emoji: '🐘', dest: '',       adults: 2, children: 0, nights: 3, flight: 450000, lodging: 155000, food: 40000, tours: 75000,  misc: 110000, buffer: 10 },
+    sapporo: { label: '삿포로',     sub: '3박4일', emoji: '❄️', dest: '',       adults: 2, children: 0, nights: 3, flight: 430000, lodging: 220000, food: 75000, tours: 85000,  misc: 160000, buffer: 12 },
+    taipei:  { label: '타이베이',   sub: '3박4일', emoji: '🏮', dest: '',       adults: 2, children: 0, nights: 3, flight: 350000, lodging: 175000, food: 50000, tours: 65000,  misc: 110000, buffer: 10 },
+    phuquoc: { label: '푸꾸옥',     sub: '4박6일', emoji: '🏝️', dest: '',       adults: 2, children: 0, nights: 4, flight: 425000, lodging: 170000, food: 40000, tours: 115000, misc: 110000, buffer: 10 },
+    dubai:   { label: '두바이',     sub: '4박5일', emoji: '🏜️', dest: 'dubai',  adults: 2, children: 0, nights: 4, flight: 850000, lodging: 250000, food: 60000, tours: 250000, misc: 150000, buffer: 15 },
+    custom:  { label: '나의 여행',  sub: '직접 입력', emoji: '✏️', dest: '' }
   };
 
   var MONEY_KEYS = ['flight', 'lodging', 'food', 'tours', 'misc'];
