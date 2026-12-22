@@ -4,4 +4,4 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://wjdeo8288-lang.github.io/kkultem-picks/sitemap.xml
+Sitemap: https://kkultem.github.io/sitemap.xml
