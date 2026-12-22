@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf4ff">
+  <title>📦 해외직구 관세·부가세 계산기 — 2026 면세 한도 $150·$200·$800 | 오늘의 꿀템 PICK</title>
+  <meta name="description" content="해외직구 관세·부가세 계산기. 미국 발송 목록통관 $200 / 일반통관 $150, 기타 국가 $150, 해외여행 입국 면세 $800까지. 품목별 관세율과 10% 부가세, 예상 세액과 실구매 총액을 30초 만에 계산해 보세요. 무료 계산기.">
+  <meta property="og:title" content="📦 해외직구 관세·부가세 계산기">
+  <meta property="og:description" content="미국 $200·기타 $150·여행 입국 $800 면세 한도와 품목별 관세·부가세를 한 번에 계산">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f2f7fd;
+      --surface: #ffffff;
+      --ink: #121c2b;
+      --ink-2: #4b5b6e;
+      --ink-3: #74859a;
+      --ink-4: #9aa8b8;
+      --line: #e3eaf2;
+      --line-soft: #eef3f9;
+      --sky: #3182f6;
+      --sky-dark: #1b64da;
+      --sky-deep: #124ea8;
+      --sky-soft: #e8f2ff;
+      --sky-line: #c8dfff;
+      --coral: #ff6b3d;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --green-dark: #047857;
+      --green-soft: #e3f6ee;
+      --green-line: #b7e6d2;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #dcecff 0%, rgba(220, 236, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #fff0e2 0%, rgba(255, 240, 226, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- top bar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--sky-dark); border-color: var(--sky-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 6px 11px; border-radius: 999px;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--sky); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 36px); font-weight: 900;
+      letter-spacing: -.03em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 640px; line-height: 1.6;
+    }
+    .hero-sub strong { color: var(--sky-dark); font-weight: 800; }
+
+    /* ---------- cards ---------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(227, 234, 242, .9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    .card + .card { margin-top: 16px; }
+    main.wrap { padding-bottom: 28px; }
+
+    .quick-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; }
+    .quick-hint { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+
+    /* ---------- mode tabs ---------- */
+    .quick-card { margin-top: 6px; }
+    .quick-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex; flex: none; padding: 4px; gap: 4px;
+      background: #edf3fa; border: 1px solid var(--line); border-radius: 999px;
+    }
+    .seg-btn {
+      border: 0; background: transparent; cursor: pointer;
+      padding: 9px 16px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink-2);
+      white-space: nowrap; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .seg-btn:hover { color: var(--sky-dark); }
+    .seg-btn.is-active {
+      background: #fff; color: var(--sky-dark);
+      box-shadow: 0 2px 8px rgba(16, 24, 40, .12);
+    }
+    .mode-seg { width: 100%; }
+    .mode-seg .seg-btn { flex: 1 1 0; padding: 10px 8px; }
+
+    .rule-box {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      font-size: 12.5px; font-weight: 600; color: #1e4e9a; line-height: 1.6;
+    }
+    .rule-box .rule-ico { flex: none; font-size: 17px; line-height: 1.35; }
+    .rule-box strong { font-weight: 800; color: #143d7c; }
+
+    .limit-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      margin-top: 12px;
+    }
+    .limit-chip {
+      padding: 10px 11px; border-radius: 13px; background: #f8fbff; border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 1px; min-width: 0;
+    }
+    .limit-chip span { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+    .limit-chip strong { font-size: 13px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .limit-chip small { font-size: 10.5px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+    .limit-chip.is-on { background: #f3f9ff; border-color: var(--sky-line); }
+    .limit-chip.is-on strong { color: var(--sky-dark); }
+
+    .preset-block { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line-soft); }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
+    .preset-btn {
+      display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 11px 12px; border-radius: 15px; cursor: pointer;
+      background: #fbfdff; border: 1.5px solid var(--line);
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .1s ease;
+      min-width: 0;
+    }
+    .preset-btn:hover { border-color: var(--sky-line); transform: translateY(-1px); }
+    .preset-btn:active { transform: translateY(0); }
+    .preset-btn.is-active {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, #f3f9ff 0%, #e7f2ff 100%);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .13);
+    }
+    .preset-ico {
+      flex: none; width: 34px; height: 34px; border-radius: 11px;
+      display: grid; place-items: center; font-size: 17px; background: #eef5ff;
+    }
+    .preset-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .preset-text strong { font-size: 13px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.35; }
+    .preset-btn.is-active .preset-text strong { color: var(--sky-dark); }
+    .preset-text small { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+
+    /* ---------- result ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--sky-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: clamp(19px, 4.8vw, 24px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .status-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .status-badge.is-neutral { color: var(--ink-2); background: #eef2f6; border: 1px solid var(--line); }
+    .status-badge.is-exempt { color: var(--green-dark); background: var(--green-soft); border: 1px solid var(--green-line); }
+    .status-badge.is-taxed { color: #c2410c; background: #fff0e9; border: 1px solid #ffd0b0; }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #1b64da 0%, #3182f6 55%, #4aa3ff 100%);
+      color: #fff; box-shadow: 0 10px 22px rgba(27, 100, 218, .26);
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+    .total-panel.is-exempt {
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #047857 0%, #0e9f6e 55%, #34b98a 100%);
+      box-shadow: 0 10px 22px rgba(4, 120, 87, .26);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .9; letter-spacing: .01em; }
+    .total {
+      margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px;
+      font-weight: 900; letter-spacing: -.03em; line-height: 1.1;
+    }
+    #totalTax { font-size: clamp(30px, 8.6vw, 40px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 18px; font-weight: 800; opacity: .9; }
+    .side-box {
+      margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 1px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .22); min-width: 0;
+    }
+    .side-cap { font-size: 11px; font-weight: 700; opacity: .9; white-space: nowrap; }
+    .side-box strong { font-size: 17px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .side-sub { font-size: 10.5px; font-weight: 700; opacity: .88; font-variant-numeric: tabular-nums; }
+    .result-line {
+      margin: 12px 0 0; padding: 9px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, .16);
+      font-size: 13px; font-weight: 700; line-height: 1.5; letter-spacing: -.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* limit gauge */
+    .gauge { margin-top: 14px; padding: 13px 15px; border-radius: 15px; background: #f7fafd; border: 1px solid var(--line-soft); }
+    .gauge-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .gauge-cap { font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+    .gauge-val { font-size: 12.5px; font-weight: 800; color: var(--sky-dark); font-variant-numeric: tabular-nums; }
+    .gauge-track { height: 10px; border-radius: 999px; background: #e6edf5; overflow: hidden; margin-top: 8px; }
+    .gauge-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #3182f6, #5ea6ff); transition: width .35s cubic-bezier(.22, .8, .3, 1); }
+    .gauge.is-over .gauge-fill { background: linear-gradient(90deg, #ff6b3d, #ff9a70); }
+    .gauge.is-over .gauge-val { color: #c2410c; }
+    .gauge-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
+
+    /* tax tiles */
+    .tax-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+    .tax-tile { padding: 12px 13px; border-radius: 14px; background: #f8fbff; border: 1px solid var(--line); min-width: 0; }
+    .tax-tile.is-accent { background: #f3f9ff; border-color: var(--sky-line); }
+    .tax-cap { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-3); letter-spacing: -.01em; }
+    .tax-tile strong { display: block; margin-top: 3px; font-size: 18px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .tax-tile.is-accent strong { color: var(--sky-dark); }
+    .tax-tile small { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--ink-4); line-height: 1.4; font-variant-numeric: tabular-nums; }
+
+    .discount-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-top: 10px; padding: 11px 13px; border-radius: 13px;
+      background: #f0fdf7; border: 1px solid var(--green-line);
+      font-size: 12.5px; font-weight: 700; color: #065f46; line-height: 1.5;
+    }
+    .discount-row strong { font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .discount-row small { display: block; font-size: 10.5px; font-weight: 600; color: #2f7a5f; }
+
+    .copy-btn {
+      margin-top: 13px; width: 100%; min-height: 52px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 15px; cursor: pointer;
+      background: linear-gradient(135deg, #1b64da 0%, #3182f6 100%);
+      color: #fff; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
+      box-shadow: 0 8px 18px rgba(27, 100, 218, .24);
+      transition: transform .1s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .copy-btn:hover { filter: brightness(1.05); }
+    .copy-btn:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(27, 100, 218, .22); }
+    .copy-btn.is-done { background: linear-gradient(135deg, #0e9f6e 0%, #10b981 100%); box-shadow: 0 8px 18px rgba(16, 185, 129, .24); }
+
+    /* ---------- section heads ---------- */
+    .sec-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 22px 2px 11px; }
+    .sec-head-row h2 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
+    .sec-head-row p { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* ---------- category card ---------- */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+    .cat-btn {
+      display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 11px 12px; border-radius: 15px; cursor: pointer;
+      background: #fbfdff; border: 1.5px solid var(--line);
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .1s ease;
+      min-width: 0;
+    }
+    .cat-btn:hover { border-color: var(--sky-line); transform: translateY(-1px); }
+    .cat-btn:active { transform: translateY(0); }
+    .cat-btn.is-active {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, #f3f9ff 0%, #e7f2ff 100%);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .13);
+    }
+    .cat-ico {
+      flex: none; width: 34px; height: 34px; border-radius: 11px;
+      display: grid; place-items: center; font-size: 17px; background: #eef5ff;
+    }
+    .cat-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .cat-text strong { font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.35; }
+    .cat-btn.is-active .cat-text strong { color: var(--sky-dark); }
+    .cat-text small { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+
+    /* sub options */
+    .sub-opt { margin-top: 13px; padding: 13px 14px; border-radius: 15px; background: #f7fafd; border: 1px solid var(--line-soft); }
+    .sub-title { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+    .choice-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .choice-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 9px 12px; border-radius: 11px; border: 1.5px solid var(--line);
+      background: #fff; font-size: 12.5px; font-weight: 800; color: var(--ink-2); cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+    }
+    .choice-btn:hover { border-color: var(--sky-line); }
+    .choice-btn em { font-style: normal; font-weight: 800; color: var(--sky-dark); font-size: 11.5px; white-space: nowrap; }
+    .choice-btn.is-active {
+      border-color: var(--sky); color: var(--sky-dark); background: var(--sky-soft);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .10);
+    }
+    .sub-hint { margin: 9px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
+    .sub-warn {
+      margin: 9px 0 0; padding: 9px 11px; border-radius: 11px;
+      background: #fff4ec; border: 1px solid #ffd2b8;
+      font-size: 11.5px; font-weight: 700; color: #b4460f; line-height: 1.5;
+    }
+
+    /* ---------- field rows ---------- */
+    .field-rows { margin-top: 12px; display: flex; flex-direction: column; }
+    .field-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 0; border-bottom: 1px dashed var(--line-soft);
+    }
+    .field-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .f-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; cursor: text; }
+    .f-label { font-size: 14px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+    .f-hint { font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+    .input-wrap { position: relative; display: flex; align-items: center; flex: none; margin-left: auto; width: 152px; }
+    .input-wrap.w-sm { width: 100px; }
+    input[type="number"] {
+      width: 100%; min-width: 0;
+      padding: 9px 42px 9px 9px;
+      font-family: inherit; font-size: 15.5px; font-weight: 800; color: var(--ink);
+      text-align: right; letter-spacing: -.01em;
+      background: #f7fafd; border: 1.5px solid var(--line); border-radius: 11px;
+      outline: none; -moz-appearance: textfield; appearance: textfield;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"]:focus {
+      border-color: var(--sky); background: #fff;
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .14);
+    }
+    input[type="number"]::placeholder { color: var(--ink-4); font-weight: 600; }
+    .unit {
+      position: absolute; right: 9px; font-size: 11.5px; font-weight: 700;
+      color: var(--ink-3); pointer-events: none;
+    }
+
+    /* ---------- basis / guide ---------- */
+    .basis-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .basis-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 12px; border-radius: 12px; background: #f8fbff; border: 1px solid var(--line-soft);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.5;
+    }
+    .basis-list li b { color: var(--ink); font-weight: 800; }
+    .basis-list li span { color: var(--ink-3); font-size: 11.5px; }
+    .basis-note { margin: 11px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.6; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+    .guide-box { min-width: 0; }
+    .guide-box h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 900; letter-spacing: -.01em; color: var(--ink); }
+    .limit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .limit-table th, .limit-table td { padding: 8px 9px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; line-height: 1.45; }
+    .limit-table th { font-weight: 800; color: var(--ink-2); background: #f7fafd; white-space: nowrap; }
+    .limit-table td { font-weight: 600; color: var(--ink-2); }
+    .limit-table td strong { color: var(--ink); font-weight: 800; }
+    .limit-table tr:last-child td, .limit-table tr:last-child th { border-bottom: 0; }
+    .tips { margin: 0; padding-left: 18px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.65; }
+    .tips li + li { margin-top: 5px; }
+    .tips strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- home banner / footer ---------- */
+    .home-banner {
+      margin-top: 22px; display: flex; align-items: center; gap: 13px;
+      padding: 16px 18px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #eef5ff 100%);
+      border: 1.5px solid var(--sky-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 44px; height: 44px; border-radius: 13px; background: #ffe9df; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 15px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 20px; color: var(--sky-dark); flex: none; }
+    .home-banner + .home-banner { margin-top: 10px; }
+
+    /* ---------- affiliate recommendation card ---------- */
+    .aff-card {
+      margin-top: 22px; padding: 16px 18px 14px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+    }
+    .aff-badge {
+      display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .aff-ico {
+      width: 44px; height: 44px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 15.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.4; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12.5px; color: var(--ink-2); font-weight: 600; line-height: 1.5; }
+    .aff-go { margin-left: auto; flex: none; font-size: 20px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 12px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--sky-dark); border-bottom-color: var(--sky-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #16202e; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid rgba(49, 130, 246, .55); outline-offset: 2px; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .guide-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .quick-row { align-items: stretch; }
+      .limit-grid { grid-template-columns: 1fr; }
+      .preset-grid { grid-template-columns: 1fr; }
+      .preset-btn { padding: 11px 13px; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .result-line { font-size: 12.5px; padding: 9px 11px; }
+      .tax-tile strong { font-size: 16.5px; }
+      .input-wrap { width: 136px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 380px) {
+      .mode-seg .seg-btn { font-size: 12.5px; padding: 9px 4px; }
+      .f-label { font-size: 13px; }
+      .input-wrap { width: 130px; }
+      .input-wrap.w-sm { width: 92px; }
+      input[type="number"] { font-size: 15px; padding-left: 7px; padding-right: 36px; }
+      .unit { right: 7px; }
+      .tax-tile strong { font-size: 15.5px; }
+      .cat-text strong { font-size: 12.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="home-pill" href="../">← 오늘의 꿀템 PICK</a>
+    <span class="topbar-badge">무료 계산기</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Customs &amp; VAT Calculator</p>
+    <h1>📦 해외직구 관세·부가세 계산기</h1>
+    <p class="hero-sub">미국 발송은 <strong>목록통관 $200</strong> · 일반통관 <strong>$150</strong>, 그 외 국가는 <strong>$150</strong>.<br>품목별 관세율과 부가세 10%까지 — 세금 포함 <strong>실구매 총액</strong>을 30초 만에 확인하세요.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 통관 유형 · 프리셋 -->
+  <section class="card quick-card" aria-label="통관 유형과 발송국 선택">
+    <div>
+      <h2 class="quick-title">어디서 오는 물건인가요?</h2>
+      <p class="quick-hint">발송국·입국 유형에 따라 면세 한도가 달라져요</p>
+    </div>
+    <div class="seg mode-seg" role="group" aria-label="통관 유형 선택" style="margin-top:10px">
+      <button type="button" class="seg-btn mode-btn is-active" data-mode="us" aria-pressed="true">🇺🇸 미국 발송</button>
+      <button type="button" class="seg-btn mode-btn" data-mode="other" aria-pressed="false">🌏 기타 국가</button>
+      <button type="button" class="seg-btn mode-btn" data-mode="travel" aria-pressed="false">✈️ 해외 입국 ($800)</button>
+    </div>
+
+    <div class="rule-box" role="note" aria-live="polite">
+      <span class="rule-ico" id="ruleIco" aria-hidden="true">🇺🇸</span>
+      <span id="ruleText"><strong>미국 발송 기준</strong> — 목록통관 물품은 <strong>$200 이하</strong> 면세, 일반통관(건강기능식품·식품·기능성 화장품 등)은 <strong>$150 이하</strong> 면세예요. 한도를 넘으면 초과분이 아니라 <strong>물품가격 전체</strong>에 과세돼요.</span>
+    </div>
+
+    <div class="limit-grid" aria-label="면세 한도 요약">
+      <div class="limit-chip" id="limitUs">
+        <span>🇺🇸 미국 발송</span>
+        <strong>목록통관 $200</strong>
+        <small>일반통관 품목은 $150</small>
+      </div>
+      <div class="limit-chip" id="limitOther">
+        <span>🌏 기타 국가</span>
+        <strong>$150</strong>
+        <small>목록·일반통관 동일</small>
+      </div>
+      <div class="limit-chip" id="limitTravel">
+        <span>✈️ 해외여행 입국</span>
+        <strong>1인 $800</strong>
+        <small>초과분에만 간이세율</small>
+      </div>
+    </div>
+
+    <div class="preset-block">
+      <h2 class="quick-title">자주 찾는 예시</h2>
+      <p class="quick-hint">누르면 조건과 금액이 한 번에 채워져요</p>
+      <div class="preset-grid" role="group" aria-label="예시 선택">
+        <button type="button" class="preset-btn" data-preset="usClothes" aria-pressed="false">
+          <span class="preset-ico" aria-hidden="true">👕</span>
+          <span class="preset-text">
+            <strong>미국 의류 $250</strong>
+            <small>목록통관 $200 초과 · 관세 13%</small>
+          </span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="usUnder" aria-pressed="false">
+          <span class="preset-ico" aria-hidden="true">👟</span>
+          <span class="preset-text">
+            <strong>미국 신발 $170 + 배송</strong>
+            <small>$200 이하 면세 통관</small>
+          </span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="jpBeauty" aria-pressed="false">
+          <span class="preset-ico" aria-hidden="true">💄</span>
+          <span class="preset-text">
+            <strong>일본 화장품 $110 + 배송</strong>
+            <small>일반통관 $150 이하 면세</small>
+          </span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="otherBag" aria-pressed="false">
+          <span class="preset-ico" aria-hidden="true">👜</span>
+          <span class="preset-text">
+            <strong>기타 국가 가방 $150 + 배송</strong>
+            <small>$150 초과 · 관세 8%</small>
+          </span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="health" aria-pressed="false">
+          <span class="preset-ico" aria-hidden="true">💊</span>
+          <span class="preset-text">
+            <strong>미국 영양제 4병 $150 + 배송</strong>
+            <small>일반통관 $150 초과 · 관세 8%</small>
+          </span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="travelBag" aria-pressed="false">
+          <span class="preset-ico" aria-hidden="true">✈️</span>
+          <span class="preset-text">
+            <strong>여행 입국 가방 $1,000</strong>
+            <small>면세 $800 초과 · 간이세율 15%</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section class="card result-card" id="resultCard" aria-label="예상 세액 결과" aria-live="polite">
+    <div class="result-head">
+      <div class="result-heading">
+        <p class="result-eyebrow" id="resultEyebrow">미국 발송 · 의류·신발 · 목록통관 (한도 $200)</p>
+        <h2 class="result-title" id="resultTitle">과세 대상 — 면세 한도 초과</h2>
+        <p class="result-sub" id="resultSub">면세 판정 물품가격 $240 (물품 $230 + 현지배송비 $10)</p>
+      </div>
+      <span class="status-badge is-taxed" id="resultBadge">과세</span>
+    </div>
+
+    <div class="total-panel" id="totalPanel">
+      <div class="total-top">
+        <div>
+          <p class="total-cap">총 납부 예상 세액</p>
+          <p class="total"><span id="totalTax">91,610</span><span class="total-unit">원</span></p>
+        </div>
+        <div class="side-box">
+          <span class="side-cap">실구매 총액</span>
+          <strong id="purchaseTotal">468,610원</strong>
+          <span class="side-sub" id="purchaseSub">물품·배송 377,000원 + 세금 91,610원</span>
+        </div>
+      </div>
+      <p class="result-line" id="resultLine">면세 한도 $200을 $40 초과해 물품가격 전체(377,000원)에 세금이 붙어요.</p>
+    </div>
+
+    <div class="gauge is-over" id="gaugeBox">
+      <div class="gauge-top">
+        <span class="gauge-cap">면세 한도 사용률</span>
+        <span class="gauge-val" id="gaugeVal">$240 / $200 · 120%</span>
+      </div>
+      <div class="gauge-track"><div class="gauge-fill" id="gaugeFill" style="width:100%"></div></div>
+      <p class="gauge-note" id="gaugeNote">한도를 $40 초과 — 초과분이 아니라 물품가격 전체에 과세돼요.</p>
+    </div>
+
+    <div class="tax-grid" aria-label="세액 상세">
+      <div class="tax-tile">
+        <span class="tax-cap">과세가격</span>
+        <strong id="baseValue">377,000원</strong>
+        <small id="baseSub">$260 × 1,450원</small>
+      </div>
+      <div class="tax-tile">
+        <span class="tax-cap" id="dutyCap">예상 관세</span>
+        <strong id="dutyVal">49,010원</strong>
+        <small id="dutySub">377,000 × 13%</small>
+      </div>
+      <div class="tax-tile">
+        <span class="tax-cap" id="vatCap">예상 부가세 (10%)</span>
+        <strong id="vatVal">42,600원</strong>
+        <small id="vatSub">(377,000 + 49,010) × 10%</small>
+      </div>
+      <div class="tax-tile is-accent">
+        <span class="tax-cap">총 납부 예상 세액</span>
+        <strong id="taxTotalVal">91,610원</strong>
+        <small id="taxTotalSub">관세 + 부가세 · 10원 미만 절사</small>
+      </div>
+    </div>
+
+    <div class="discount-row" id="discountRow" hidden>
+      <span>자진신고 감면 <small>간이세율 세액의 30% · 1인 최대 20만원</small></span>
+      <strong id="discountVal">−13,050원 → 30,450원</strong>
+    </div>
+
+    <button id="copyBtn" class="copy-btn" type="button">📋 결과 요약 복사하기</button>
+  </section>
+
+  <!-- 품목 선택 -->
+  <div class="sec-head-row">
+    <h2>품목 선택</h2>
+    <span class="pill-tag" id="clearancePill">목록통관 · 한도 $200</span>
+  </div>
+  <section class="card" aria-label="품목 선택">
+    <p class="quick-hint" style="margin-top:0">품목에 따라 관세율과 목록통관 가능 여부가 달라져요</p>
+    <div class="cat-grid" role="group" aria-label="품목 선택">
+      <button type="button" class="cat-btn is-active" data-cat="clothes" aria-pressed="true">
+        <span class="cat-ico" aria-hidden="true">👕</span>
+        <span class="cat-text"><strong>의류·신발</strong><small class="cat-rate">관세 13%</small></span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="electronics" aria-pressed="false">
+        <span class="cat-ico" aria-hidden="true">💻</span>
+        <span class="cat-text"><strong>가전·컴퓨터</strong><small class="cat-rate">0% 또는 8%</small></span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="health" aria-pressed="false">
+        <span class="cat-ico" aria-hidden="true">💊</span>
+        <span class="cat-text"><strong>건강기능식품</strong><small class="cat-rate">관세 8% · 6병 이하</small></span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="beauty" aria-pressed="false">
+        <span class="cat-ico" aria-hidden="true">💄</span>
+        <span class="cat-text"><strong>화장품·향수</strong><small class="cat-rate">관세 8%</small></span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="bag" aria-pressed="false">
+        <span class="cat-ico" aria-hidden="true">👜</span>
+        <span class="cat-text"><strong>가방·지갑</strong><small class="cat-rate">관세 8%</small></span>
+      </button>
+      <button type="button" class="cat-btn" data-cat="food" aria-pressed="false">
+        <span class="cat-ico" aria-hidden="true">☕</span>
+        <span class="cat-text"><strong>식품·커피</strong><small class="cat-rate">관세 8%</small></span>
+      </button>
+    </div>
+
+    <!-- 가전·컴퓨터 세부 선택 -->
+    <div class="sub-opt" id="elecOpt" hidden>
+      <p class="sub-title">가전·컴퓨터 품목</p>
+      <div class="choice-row" role="group" aria-label="가전·컴퓨터 세부 품목">
+        <button type="button" class="choice-btn is-active" data-elec="it" aria-pressed="true">💻 컴퓨터·태블릿·스마트폰 <em>0%</em></button>
+        <button type="button" class="choice-btn" data-elec="appliance" aria-pressed="false">🔌 일반 가전 <em>8%</em></button>
+      </div>
+      <p class="sub-hint" id="elecHint">IT 기기(컴퓨터·스마트폰·노트북 등)는 관세 0%, 일반 가전은 8%로 계산해요. 전파인증 대상은 통관 시 확인이 필요할 수 있어요.</p>
+    </div>
+
+    <!-- 화장품·향수 세부 선택 -->
+    <div class="sub-opt" id="beautyOpt" hidden>
+      <p class="sub-title">화장품·향수 종류</p>
+      <div class="choice-row" role="group" aria-label="화장품 종류">
+        <button type="button" class="choice-btn is-active" data-beauty="functional" aria-pressed="true">🧴 기능성 화장품·향수 <em>일반통관</em></button>
+        <button type="button" class="choice-btn" data-beauty="general" aria-pressed="false">💧 일반 화장품 <em>목록통관 가능</em></button>
+      </div>
+      <p class="sub-hint">기능성(미백·주름·자외선 차단) 화장품과 향수(60ml 초과)는 일반통관이라 미국발이어도 $150 기준이에요. 일반 화장품은 세관 판정에 따라 목록통관($200)이 적용될 수 있어요.</p>
+    </div>
+
+    <!-- 건강기능식품 수량 -->
+    <div class="sub-opt" id="healthOpt" hidden>
+      <div class="field-row" style="padding-top:2px">
+        <label class="f-meta" for="bottles">
+          <span class="f-label">수량</span>
+          <span class="f-hint">1인 1회 6병 이하 자가사용 인정 · 초과 시 통관 제한 주의</span>
+        </label>
+        <span class="input-wrap w-sm">
+          <input id="bottles" type="number" inputmode="numeric" min="1" max="99" step="1" value="1">
+          <span class="unit">병</span>
+        </span>
+      </div>
+      <p class="sub-warn" id="bottleWarn" hidden>⚠️ 6병을 넘으면 자가사용 인정 범위를 벗어나 통관이 제한될 수 있어요. 아래 세액은 참고용이에요.</p>
+      <p class="sub-hint">건강기능식품은 목록통관 배제 품목이라 미국발이어도 일반통관($150) 기준이에요.</p>
+    </div>
+
+    <!-- 해외여행 인원 -->
+    <div class="sub-opt" id="peopleOpt" hidden>
+      <p class="sub-title">함께 입국하는 인원 (면세 한도 합산)</p>
+      <div class="choice-row" role="group" aria-label="입국 인원 선택">
+        <button type="button" class="choice-btn is-active" data-people="1" aria-pressed="true">1명 · $800</button>
+        <button type="button" class="choice-btn" data-people="2" aria-pressed="false">2명 · $1,600</button>
+        <button type="button" class="choice-btn" data-people="3" aria-pressed="false">3명 · $2,400</button>
+        <button type="button" class="choice-btn" data-people="4" aria-pressed="false">4명 · $3,200</button>
+      </div>
+      <p class="sub-hint">동반 가족은 1인 $800씩 한도를 합산할 수 있어요. 다만 $800을 넘는 물품 1개를 함께 반입하면 1명 기준으로 과세될 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- 금액 입력 -->
+  <div class="sec-head-row">
+    <h2>금액 입력</h2>
+    <p>값을 바꾸면 위 결과가 바로 다시 계산돼요</p>
+  </div>
+  <section class="card" aria-label="금액 입력">
+    <div class="field-rows">
+      <div class="field-row">
+        <label class="f-meta" for="priceUsd">
+          <span class="f-label" id="priceLabel">물품가격</span>
+          <span class="f-hint" id="priceHint">상품 가격 (현지 세금 포함) · 미화 달러로 입력</span>
+        </label>
+        <span class="input-wrap">
+          <input id="priceUsd" type="number" inputmode="decimal" min="0" step="0.01" value="230" aria-describedby="priceHint">
+          <span class="unit">USD</span>
+        </span>
+      </div>
+
+      <div id="shipFields">
+        <div class="field-row">
+          <label class="f-meta" for="localShip">
+            <span class="f-label">현지배송비</span>
+            <span class="f-hint">발송국 내 배송비·보험료 — 면세 판정과 과세가격에 포함</span>
+          </label>
+          <span class="input-wrap">
+            <input id="localShip" type="number" inputmode="decimal" min="0" step="0.01" value="10">
+            <span class="unit">USD</span>
+          </span>
+        </div>
+        <div class="field-row">
+          <label class="f-meta" for="intlShip">
+            <span class="f-label">국제배송비</span>
+            <span class="f-hint">한국까지 운송비·보험료 — 면세 판정 제외, 과세 시 과세가격 포함</span>
+          </label>
+          <span class="input-wrap">
+            <input id="intlShip" type="number" inputmode="decimal" min="0" step="0.01" value="20">
+            <span class="unit">USD</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label class="f-meta" for="fx">
+          <span class="f-label">과세환율</span>
+          <span class="f-hint">기본 1,450원 · 관세청 주간 고시 환율로 바꿔 넣어 보세요</span>
+        </label>
+        <span class="input-wrap">
+          <input id="fx" type="number" inputmode="numeric" min="1" step="1" value="1450">
+          <span class="unit">원</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 적용 기준 -->
+  <section class="card" aria-label="적용 기준">
+    <h2 class="quick-title">이 계산에 적용된 기준</h2>
+    <ul class="basis-list">
+      <li><b id="basisClearance">미국 목록통관 · 면세 한도 $200</b><span>면세 판정 = 물품가격(물품가 + 현지배송비)</span></li>
+      <li><b id="basisRate">의류·신발 관세 13%</b><span>주요 품목 대표 기본세율</span></li>
+      <li><b id="basisTax">관세 = 과세가격 × 관세율 · 부가세 = (과세가격 + 관세) × 10%</b><span>세목별 10원 미만 절사</span></li>
+      <li><b id="basisBasis">과세가격 = (물품가 + 현지배송비 + 국제배송비) × 환율</b><span id="basisFx">환율 1,450원/USD</span></li>
+    </ul>
+    <p class="basis-note" id="basisNote">※ 실제 세액은 품목 분류(HS)·원산지(FTA 협정세율)·과세환율·세관 판정에 따라 달라질 수 있어요. 주류·담배, 고가 가방·시계, 보석 등은 개별소비세·주세 등이 추가로 붙습니다. 같은 날 같은 판매자에게 구매한 물품을 나눠 받으면 합산 과세될 수 있어요.</p>
+  </section>
+
+  <!-- 면세 한도 안내 -->
+  <section class="card" aria-label="면세 한도와 주의사항">
+    <h2 class="quick-title">면세 한도 한눈에 보기 &amp; 자주 헷갈리는 것</h2>
+    <div class="guide-grid">
+      <div class="guide-box">
+        <h3>📋 한도 요약 (자가사용 기준)</h3>
+        <table class="limit-table">
+          <thead>
+            <tr><th>구분</th><th>면세 한도</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>미국</strong> 목록통관</td><td><strong>$200</strong> 이하</td></tr>
+            <tr><td><strong>미국</strong> 일반통관</td><td><strong>$150</strong> 이하 (건강기능식품·식품·기능성 화장품 등)</td></tr>
+            <tr><td><strong>기타 국가</strong></td><td><strong>$150</strong> 이하 (목록·일반통관 동일)</td></tr>
+            <tr><td><strong>해외여행 입국</strong></td><td>1인 <strong>$800</strong> 이하 · 초과분만 과세</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guide-box">
+        <h3>💡 꼭 알아두세요</h3>
+        <ul class="tips">
+          <li><strong>한도를 넘으면 전체 과세</strong> — 해외직구는 초과분이 아니라 물품가격 전체에 관세·부가세가 붙어요.</li>
+          <li><strong>면세 판정에 국제배송비는 제외</strong> — 다만 과세될 때는 국제배송비까지 과세가격에 포함돼요.</li>
+          <li><strong>미국이라도 $150 기준 품목</strong> — 건강기능식품·식품·기능성 화장품·향수 등은 일반통관이라 미국발도 $150이에요.</li>
+          <li><strong>건강기능식품 수량</strong> — 1인 1회 6병 이하만 자가사용으로 인정돼요.</li>
+          <li><strong>여행자 간이세율</strong> — 일반 15% · 의류·신발 18% · 가방·지갑 15%(1개 1,923,000원 초과분 45%), 무세 IT 기기는 부가세 10%만. 자진신고 시 30%(최대 20만원) 감면.</li>
+          <li><strong>공식 확인</strong> — 관세청 「해외직구물품 예상세액 조회」와 콜센터 125에서 실제 세액을 확인할 수 있어요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 제휴 추천 -->
+  <section class="aff-card" aria-label="제휴 추천">
+    <span class="aff-badge">제휴 추천</span>
+    <a class="aff-link" href="https://wjdeo8288-lang.github.io/kkultem-picks/">
+      <span class="aff-ico" aria-hidden="true">📦</span>
+      <span class="aff-text">
+        <strong>쿠팡 로켓직구·꿀템 최저가 확인하기</strong>
+        <small>관부가세 포함가와 국내 최저가를 나란히 비교 — 오늘의 꿀템 PICK에서 살펴보세요</small>
+      </span>
+      <span class="aff-go" aria-hidden="true">→</span>
+    </a>
+    <p class="aff-note">※ 제휴 안내: 이동한 오늘의 꿀템 PICK 페이지의 일부 링크는 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 이용자가 내는 가격은 달라지지 않아요.</p>
+  </section>
+
+  <a class="home-banner" href="../">
+    <span class="banner-ico" aria-hidden="true">🛍️</span>
+    <span class="banner-text">
+      <strong>오늘의 꿀템 PICK 메인으로</strong>
+      <small>직접 비교해 고른 가성비·생활 꿀템 모음</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../travel-calc/">
+    <span class="banner-ico" aria-hidden="true">✈️</span>
+    <span class="banner-text">
+      <strong>해외여행 예산 계산기</strong>
+      <small>항공·숙소·식비·투어까지 30초 만에 총예산 계산</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../mvno-calc/">
+    <span class="banner-ico" aria-hidden="true">📱</span>
+    <span class="banner-text">
+      <strong>알뜰폰 진짜 총액 계산기</strong>
+      <small>1년·2년 실제 부담액으로 요금제 비교</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../salary-calc/">
+    <span class="banner-ico" aria-hidden="true">💰</span>
+    <span class="banner-text">
+      <strong>2026 연봉·월급 실수령액 계산기</strong>
+      <small>4대보험·간이세액표로 월 예상 실수령액 계산</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">🛍️ 오늘의 꿀템 PICK</p>
+    <p class="footer-disclosure">면세 한도·관세율은 2026년 관세청 안내 기준 참고용 예상치예요. 실제 세액은 품목 분류(HS)·원산지·과세환율·세관 판정에 따라 달라질 수 있으니, 정확한 금액은 관세청 해외직구물품 예상세액 조회나 콜센터(125)에서 확인해 주세요.</p>
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="../about.html">사이트 소개</a><span aria-hidden="true">·</span><a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer-copy">© 2026 오늘의 꿀템 PICK</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DEFAULT_FX = 1450;
+  var VAT_RATE = 0.10;
+  var TRAVEL_LIMIT_PER_PERSON = 800;
+  var BAG_SIMPLE_THRESHOLD = 1923000; // 1개 1,923,000원 초과분 45%
+  var BAG_SIMPLE_BASE = 288450;
+  var TRAVEL_DISCOUNT_RATE = 0.30;
+  var TRAVEL_DISCOUNT_CAP = 200000;
+  var DEFAULT_COPY_LABEL = '📋 결과 요약 복사하기';
+
+  var CATS = {
+    clothes:     { name: '의류·신발',    icon: '👕', directRate: 13, travelRate: 18, listOk: true,  directTag: '관세 13%',            travelTag: '간이세율 18%' },
+    electronics: { name: '가전·컴퓨터',  icon: '💻', directRate: 8,  travelRate: 15, listOk: true,  directTag: '0% 또는 8%',          travelTag: '0%→부가세만 / 15%' },
+    health:      { name: '건강기능식품', icon: '💊', directRate: 8,  travelRate: 15, listOk: false, directTag: '관세 8% · 6병 이하',   travelTag: '간이세율 15%' },
+    beauty:      { name: '화장품·향수',  icon: '💄', directRate: 8,  travelRate: 15, listOk: false, directTag: '관세 8%',             travelTag: '간이세율 15%' },
+    bag:         { name: '가방·지갑',    icon: '👜', directRate: 8,  travelRate: 15, listOk: true,  directTag: '관세 8%',             travelTag: '간이세율 15%' },
+    food:        { name: '식품·커피',    icon: '☕', directRate: 8,  travelRate: 15, listOk: false, directTag: '관세 8%',             travelTag: '간이세율 15%' }
+  };
+
+  var PRESETS = {
+    usClothes: { mode: 'us',     cat: 'clothes',     elec: 'it',        beauty: 'functional', people: 1, price: 250, local: 10, intl: 20, fx: 1450, bottles: 1 },
+    usUnder:   { mode: 'us',     cat: 'clothes',     elec: 'it',        beauty: 'functional', people: 1, price: 170, local: 10, intl: 20, fx: 1450, bottles: 1 },
+    jpBeauty:  { mode: 'other',  cat: 'beauty',      elec: 'it',        beauty: 'functional', people: 1, price: 110, local: 10, intl: 20, fx: 1450, bottles: 1 },
+    otherBag:  { mode: 'other',  cat: 'bag',         elec: 'it',        beauty: 'functional', people: 1, price: 150, local: 10, intl: 25, fx: 1450, bottles: 1 },
+    health:    { mode: 'us',     cat: 'health',      elec: 'it',        beauty: 'functional', people: 1, price: 150, local: 10, intl: 20, fx: 1450, bottles: 4 },
+    travelBag: { mode: 'travel', cat: 'bag',         elec: 'it',        beauty: 'functional', people: 1, price: 1000, local: 10, intl: 20, fx: 1450, bottles: 1 }
+  };
+
+  var state = {
+    mode: 'us',
+    cat: 'clothes',
+    elec: 'it',
+    beauty: 'functional',
+    people: 1,
+    preset: null
+  };
+
+  var last = null;
+  var toastTimer = 0;
+  var copyTimer = 0;
+
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(value) {
+    var n = Math.round(Number(value) || 0);
+    return n.toLocaleString('ko-KR');
+  }
+  function won(value) { return fmt(value) + '원'; }
+  function floor10(value) {
+    var n = Number(value) || 0;
+    if (n <= 0) return 0;
+    return Math.floor(n / 10) * 10;
+  }
+  function usd(value) {
+    var n = Math.round((Number(value) || 0) * 100) / 100;
+    return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+  function numOf(id) {
+    var el = $(id);
+    if (!el) return 0;
+    var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ''));
+    return isFinite(v) ? v : 0;
+  }
+
+  function isListOk() {
+    if (state.cat === 'beauty') return state.beauty === 'general';
+    if (state.cat === 'electronics') return true;
+    return CATS[state.cat].listOk;
+  }
+  function directRate() {
+    if (state.cat === 'electronics') return state.elec === 'it' ? 0 : 8;
+    return CATS[state.cat].directRate;
+  }
+  function travelRate() {
+    if (state.cat === 'electronics') return state.elec === 'it' ? 0 : 15;
+    return CATS[state.cat].travelRate;
+  }
+
+  function compute() {
+    var mode = state.mode;
+    var cat = state.cat;
+    var isTravel = mode === 'travel';
+    var fx = numOf('fx');
+    if (!(fx > 0)) fx = DEFAULT_FX;
+
+    var price = Math.max(0, numOf('priceUsd'));
+    var localShip = isTravel ? 0 : Math.max(0, numOf('localShip'));
+    var intlShip = isTravel ? 0 : Math.max(0, numOf('intlShip'));
+    var people = state.people;
+    var bottles = Math.max(1, Math.round(numOf('bottles') || 1));
+
+    var listOk = isListOk();
+    var clearanceType = isTravel ? '여행자 휴대품' : (listOk ? '목록통관' : '일반통관');
+    var limitUsd = isTravel ? (TRAVEL_LIMIT_PER_PERSON * people) : ((mode === 'us' && listOk) ? 200 : 150);
+    var valueForLimit = isTravel ? price : (price + localShip);
+    var exempt = valueForLimit <= limitUsd;
+    var empty = price <= 0;
+
+    var r = {
+      mode: mode,
+      isTravel: isTravel,
+      cat: cat,
+      catName: CATS[cat].name,
+      catIcon: CATS[cat].icon,
+      people: people,
+      bottles: bottles,
+      fx: fx,
+      price: price,
+      localShip: localShip,
+      intlShip: intlShip,
+      listOk: listOk,
+      clearanceType: clearanceType,
+      limitUsd: limitUsd,
+      goodsUsd: price + localShip,
+      valueForLimit: valueForLimit,
+      exempt: exempt,
+      empty: empty,
+      directRate: directRate(),
+      travelRate: travelRate(),
+      itVatOnly: cat === 'electronics' && state.elec === 'it'
+    };
+
+    if (isTravel) {
+      r.dutiableUsd = price;
+      r.taxableUsd = Math.max(0, price - limitUsd);
+      r.baseKrw = floor10(r.taxableUsd * fx);
+      r.preTaxKrw = Math.round(price * fx);
+      r.duty = 0;
+      r.vat = 0;
+      r.simplifiedTax = 0;
+      r.discount = 0;
+      if (!exempt) {
+        if (r.itVatOnly) {
+          r.vat = floor10(r.baseKrw * VAT_RATE);
+        } else if (cat === 'bag') {
+          if (r.baseKrw <= BAG_SIMPLE_THRESHOLD) {
+            r.simplifiedTax = floor10(r.baseKrw * 0.15);
+          } else {
+            r.simplifiedTax = BAG_SIMPLE_BASE + floor10((r.baseKrw - BAG_SIMPLE_THRESHOLD) * 0.45);
+          }
+        } else {
+          r.simplifiedTax = floor10(r.baseKrw * r.travelRate / 100);
+        }
+        if (r.simplifiedTax > 0) {
+          r.discount = Math.min(floor10(r.simplifiedTax * TRAVEL_DISCOUNT_RATE), TRAVEL_DISCOUNT_CAP);
+        }
+      }
+      r.totalTax = r.simplifiedTax + r.vat;
+      r.purchaseKrw = r.preTaxKrw + r.totalTax;
+    } else {
+      r.dutiableUsd = r.goodsUsd + intlShip;
+      r.baseKrw = floor10(r.dutiableUsd * fx);
+      r.preTaxKrw = r.baseKrw;
+      r.taxableUsd = exempt ? 0 : r.dutiableUsd;
+      r.duty = 0;
+      r.vat = 0;
+      r.simplifiedTax = 0;
+      r.discount = 0;
+      if (!exempt) {
+        r.duty = floor10(r.baseKrw * r.directRate / 100);
+        r.vat = floor10((r.baseKrw + r.duty) * VAT_RATE);
+      }
+      r.totalTax = r.duty + r.vat;
+      r.purchaseKrw = r.baseKrw + r.totalTax;
+    }
+
+    return r;
+  }
+
+  function render() {
+    var r = compute();
+    last = r;
+    var isTravel = r.isTravel;
+    var mode = r.mode;
+    var cat = r.cat;
+    var empty = r.empty;
+    var exempt = r.exempt;
+
+    /* --- tab / button states --- */
+    document.querySelectorAll('.mode-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-mode') === mode;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.cat-btn').forEach(function (btn) {
+      var key = btn.getAttribute('data-cat');
+      var on = key === cat;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var rateEl = btn.querySelector('.cat-rate');
+      if (rateEl) rateEl.textContent = isTravel ? CATS[key].travelTag : CATS[key].directTag;
+    });
+    document.querySelectorAll('.elec-btn, [data-elec]').forEach(function (btn) {
+      var on = btn.getAttribute('data-elec') === state.elec;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-beauty]').forEach(function (btn) {
+      var on = btn.getAttribute('data-beauty') === state.beauty;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-people]').forEach(function (btn) {
+      var on = Number(btn.getAttribute('data-people')) === state.people;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-preset') === state.preset;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    /* --- visibility --- */
+    $('shipFields').hidden = isTravel;
+    $('peopleOpt').hidden = !isTravel;
+    $('elecOpt').hidden = cat !== 'electronics';
+    $('beautyOpt').hidden = !(cat === 'beauty' && !isTravel);
+    $('healthOpt').hidden = cat !== 'health';
+    $('bottleWarn').hidden = r.bottles <= 6;
+
+    /* --- mode highlight chips --- */
+    $('limitUs').classList.toggle('is-on', mode === 'us');
+    $('limitOther').classList.toggle('is-on', mode === 'other');
+    $('limitTravel').classList.toggle('is-on', mode === 'travel');
+
+    /* --- dynamic labels --- */
+    if (isTravel) {
+      $('priceLabel').textContent = '구입가 합계';
+      $('priceHint').textContent = '여행 중 구매한 물품 가격 합계 · 미화 달러로 입력';
+    } else {
+      $('priceLabel').textContent = '물품가격';
+      $('priceHint').textContent = '상품 가격 (현지 세금 포함) · 미화 달러로 입력';
+    }
+    var itEm = document.querySelector('[data-elec="it"] em');
+    var appEm = document.querySelector('[data-elec="appliance"] em');
+    if (itEm) itEm.textContent = isTravel ? '부가세 10%만' : '0%';
+    if (appEm) appEm.textContent = isTravel ? '간이세율 15%' : '8%';
+    $('elecHint').textContent = isTravel
+      ? '여행자 휴대품: IT 기기(관세 0%)는 간이세율 대신 부가세 10%만, 일반 가전은 간이세율 15%로 계산해요.'
+      : 'IT 기기(컴퓨터·스마트폰·노트북 등)는 관세 0%, 일반 가전은 8%로 계산해요. 전파인증 대상은 통관 시 확인이 필요할 수 있어요.';
+
+    /* --- rule box --- */
+    if (mode === 'us') {
+      $('ruleIco').textContent = '🇺🇸';
+      $('ruleText').innerHTML = '<strong>미국 발송 기준</strong> — 목록통관 물품은 <strong>$200 이하</strong> 면세, 일반통관(건강기능식품·식품·기능성 화장품 등)은 <strong>$150 이하</strong> 면세예요. 한도를 넘으면 초과분이 아니라 <strong>물품가격 전체</strong>에 과세돼요.';
+    } else if (mode === 'other') {
+      $('ruleIco').textContent = '🌏';
+      $('ruleText').innerHTML = '<strong>기타 국가 발송 기준</strong> — 목록통관·일반통관 모두 <strong>$150 이하</strong> 면세예요. 한도를 넘으면 <strong>물품가격 전체</strong>에 과세돼요. (국제배송비는 면세 판정에서 제외, 과세 시 과세가격에 포함)';
+    } else {
+      $('ruleIco').textContent = '✈️';
+      $('ruleText').innerHTML = '<strong>해외여행 입국 기준</strong> — 여행자 1인 <strong>미화 $800까지 면세</strong>, 한도를 넘으면 <strong>초과분에만</strong> 간이세율(일반 15% · 의류·신발 18%, 부가세 포함)로 과세돼요.';
+    }
+
+    /* --- clearance pill --- */
+    var pillText;
+    if (isTravel) {
+      pillText = '여행자 휴대품 · 1인 $800' + (r.people > 1 ? ' × ' + r.people + '명' : '');
+    } else {
+      pillText = r.clearanceType + ' · 한도 ' + usd(r.limitUsd);
+      if (mode === 'us' && !r.listOk) pillText += ' (미국발도 일반통관)';
+    }
+    $('clearancePill').textContent = pillText;
+
+    /* --- result header --- */
+    var eyebrow = isTravel
+      ? ('해외여행 입국 · ' + r.catName + ' · 1인 면세 $800' + (r.people > 1 ? ' × ' + r.people + '명' : ''))
+      : ((mode === 'us' ? '미국 발송' : '기타 국가 발송') + ' · ' + r.catName + ' · ' + r.clearanceType + ' (한도 ' + usd(r.limitUsd) + ')');
+    $('resultEyebrow').textContent = eyebrow;
+
+    var title, sub, badgeText, badgeClass;
+    if (empty) {
+      title = '금액을 입력해 주세요';
+      sub = '물품가격을 입력하면 면세 여부와 예상 세액을 바로 계산해요.';
+      badgeText = '대기';
+      badgeClass = 'is-neutral';
+    } else if (exempt) {
+      title = '🎉 면세 통관 예상 — 세금 0원';
+      sub = isTravel
+        ? ('구입가 합계 ' + usd(r.price) + ' ≤ 면세 한도 ' + usd(r.limitUsd))
+        : ('면세 판정 물품가격 ' + usd(r.goodsUsd) + ' ≤ 면세 한도 ' + usd(r.limitUsd));
+      badgeText = '면세';
+      badgeClass = 'is-exempt';
+    } else if (isTravel) {
+      title = '과세 대상 — 면세 한도 초과';
+      sub = '구입가 합계 ' + usd(r.price) + ' − 면세 ' + usd(r.limitUsd) + ' = 과세 ' + usd(r.taxableUsd);
+      badgeText = '과세';
+      badgeClass = 'is-taxed';
+    } else {
+      title = '과세 대상 — 면세 한도 초과';
+      sub = '면세 판정 물품가격 ' + usd(r.goodsUsd) + ' (물품 ' + usd(r.price)
+        + (r.localShip > 0 ? ' + 현지배송비 ' + usd(r.localShip) : '') + ')';
+      badgeText = '과세';
+      badgeClass = 'is-taxed';
+    }
+    $('resultTitle').textContent = title;
+    $('resultSub').textContent = sub;
+    var badge = $('resultBadge');
+    badge.textContent = badgeText;
+    badge.className = 'status-badge ' + badgeClass;
+
+    /* --- total panel --- */
+    $('totalTax').textContent = fmt(r.totalTax);
+    $('purchaseTotal').textContent = won(r.purchaseKrw);
+    $('purchaseSub').textContent = (isTravel ? '물품 ' : '물품·배송 ') + won(r.preTaxKrw) + ' + 세금 ' + won(r.totalTax);
+    $('totalPanel').classList.toggle('is-exempt', !empty && exempt);
+
+    var line;
+    if (empty) {
+      line = '물품가격을 입력하면 바로 계산돼요.';
+    } else if (exempt) {
+      if (!isTravel && mode === 'us' && r.listOk && r.goodsUsd > 150) {
+        line = '미국 목록통관 한도 $200 이하라 면세예요. 같은 물품도 일반통관($150)이었다면 과세됐어요.';
+      } else if (isTravel) {
+        line = '1인 $800 × ' + r.people + '명 = ' + usd(r.limitUsd) + ' 이하라 관세·부가세가 면제돼요.';
+      } else {
+        line = '면세 한도 ' + usd(r.limitUsd) + ' 이하라 관세·부가세가 모두 0원이에요.';
+      }
+    } else if (isTravel) {
+      line = '1인 $800 × ' + r.people + '명 = ' + usd(r.limitUsd) + '을 초과한 ' + usd(r.price - r.limitUsd) + '에만 간이세율로 과세돼요.';
+    } else {
+      line = '면세 한도 ' + usd(r.limitUsd) + '을 ' + usd(r.goodsUsd - r.limitUsd) + ' 초과해 물품가격 전체(' + won(r.baseKrw) + ')에 세금이 붙어요.';
+    }
+    $('resultLine').textContent = line;
+
+    /* --- gauge --- */
+    var pct = r.limitUsd > 0 ? (r.valueForLimit / r.limitUsd) * 100 : 0;
+    $('gaugeVal').textContent = usd(r.valueForLimit) + ' / ' + usd(r.limitUsd) + ' · ' + Math.round(pct) + '%';
+    $('gaugeFill').style.width = Math.max(0, Math.min(100, pct)) + '%';
+    $('gaugeBox').classList.toggle('is-over', !empty && !exempt);
+    var gaugeNote;
+    if (empty) {
+      gaugeNote = '면세 판정은 ' + (isTravel ? '구입가 합계' : '물품가격(물품가 + 현지배송비)') + ' 기준이에요.';
+    } else if (exempt) {
+      gaugeNote = '면세 한도까지 ' + usd(r.limitUsd - r.valueForLimit) + ' 여유 — '
+        + (isTravel ? '면세 판정은 구입가 합계 기준이에요.' : '면세 판정은 물품가격(물품가 + 현지배송비) 기준이에요.');
+    } else if (isTravel) {
+      gaugeNote = '한도 초과분 ' + usd(r.valueForLimit - r.limitUsd) + '에만 간이세율로 과세돼요.';
+    } else {
+      gaugeNote = '한도를 ' + usd(r.valueForLimit - r.limitUsd) + ' 초과 — 초과분이 아니라 물품가격 전체에 과세돼요.';
+    }
+    $('gaugeNote').textContent = gaugeNote;
+
+    /* --- tax tiles --- */
+    if (empty || exempt) {
+      $('baseValue').textContent = '0원';
+      $('baseSub').textContent = exempt ? (isTravel ? '면세 한도 내' : '면세 통관') : '금액 입력 대기';
+    } else {
+      $('baseValue').textContent = won(r.baseKrw);
+      $('baseSub').textContent = usd(isTravel ? r.taxableUsd : r.dutiableUsd) + ' × ' + fmt(r.fx) + '원';
+    }
+
+    if (isTravel) {
+      if (r.itVatOnly) {
+        $('dutyCap').textContent = '예상 관세 (0%)';
+        $('dutyVal').textContent = '0원';
+        $('dutySub').textContent = exempt ? '면세' : 'IT 기기 — 간이세율 미적용';
+        $('vatCap').textContent = '예상 부가세 (10%)';
+        $('vatVal').textContent = won(r.vat);
+        $('vatSub').textContent = exempt ? '면세' : (fmt(r.baseKrw) + ' × 10%');
+        $('taxTotalSub').textContent = exempt ? '관세·부가세 면제' : '관세 0% + 부가세 10%';
+      } else {
+        $('dutyCap').textContent = '예상 세액 (간이세율 ' + (cat === 'bag' ? '15%·45%' : r.travelRate + '%') + ')';
+        $('dutyVal').textContent = won(r.simplifiedTax);
+        if (exempt) {
+          $('dutySub').textContent = '면세';
+        } else if (cat === 'bag') {
+          $('dutySub').textContent = '15% (1개 1,923,000원 초과분 45%)';
+        } else {
+          $('dutySub').textContent = fmt(r.baseKrw) + ' × ' + r.travelRate + '%';
+        }
+        $('vatCap').textContent = '예상 부가세';
+        $('vatVal').textContent = '0원';
+        $('vatSub').textContent = exempt ? '면세' : '간이세율에 포함 — 부가세 면제';
+        $('taxTotalSub').textContent = exempt ? '관세·부가세 면제' : '간이세율 기준 (부가세 포함)';
+      }
+    } else {
+      $('dutyCap').textContent = r.directRate === 0 ? '예상 관세 (0%)' : '예상 관세';
+      $('dutyVal').textContent = won(r.duty);
+      if (exempt) {
+        $('dutySub').textContent = r.directRate === 0 ? 'IT 기기 — 관세 0%' : '면세';
+      } else if (r.directRate === 0) {
+        $('dutySub').textContent = 'IT 기기 — 관세 0%';
+      } else {
+        $('dutySub').textContent = fmt(r.baseKrw) + ' × ' + r.directRate + '%';
+      }
+      $('vatCap').textContent = '예상 부가세 (10%)';
+      $('vatVal').textContent = won(r.vat);
+      if (exempt) {
+        $('vatSub').textContent = '면세';
+      } else if (r.directRate === 0) {
+        $('vatSub').textContent = fmt(r.baseKrw) + ' × 10%';
+      } else {
+        $('vatSub').textContent = '(' + fmt(r.baseKrw) + ' + ' + fmt(r.duty) + ') × 10%';
+      }
+      $('taxTotalSub').textContent = exempt ? '관세·부가세 면제' : '관세 + 부가세 · 10원 미만 절사';
+    }
+    $('taxTotalVal').textContent = won(r.totalTax);
+
+    /* --- travel 자진신고 감면 --- */
+    var showDiscount = isTravel && !exempt && r.discount > 0;
+    $('discountRow').hidden = !showDiscount;
+    if (showDiscount) {
+      $('discountVal').textContent = '−' + won(r.discount) + ' → 자진신고 시 ' + won(r.totalTax - r.discount);
+    }
+
+    /* --- basis list --- */
+    if (isTravel) {
+      $('basisClearance').textContent = '여행자 휴대품 · 1인 $800 × ' + r.people + '명 = ' + usd(r.limitUsd) + ' 면세';
+      $('basisRate').textContent = r.itVatOnly
+        ? 'IT 기기 — 관세 0% · 부가세 10%만'
+        : (cat === 'bag' ? '가방·지갑 간이세율 15% (1개 1,923,000원 초과분 45%)' : r.catName + ' 간이세율 ' + r.travelRate + '%');
+      $('basisTax').textContent = r.itVatOnly
+        ? '부가세 = 과세가격 × 10% (간이세율 미적용)'
+        : '간이세율 세액 = 과세가격 × 세율 (부가세 포함) · 자진신고 시 30% 감면(최대 20만원)';
+      $('basisBasis').textContent = '과세가격 = (구입가 합계 − 1인 $800 × 인원) × 환율';
+    } else {
+      $('basisClearance').textContent = (mode === 'us' ? '미국 ' : '기타 국가 ') + r.clearanceType + ' · 면세 한도 ' + usd(r.limitUsd);
+      $('basisRate').textContent = r.catName + (cat === 'electronics' ? (state.elec === 'it' ? ' (IT 기기)' : ' (일반 가전)') : '')
+        + ' 관세 ' + r.directRate + '%';
+      $('basisTax').textContent = '관세 = 과세가격 × 관세율 · 부가세 = (과세가격 + 관세) × 10%';
+      $('basisBasis').textContent = '과세가격 = (물품가 + 현지배송비 + 국제배송비) × 환율';
+    }
+    $('basisFx').textContent = '환율 ' + fmt(r.fx) + '원/USD (기본 1,450원)';
+    $('basisNote').textContent = isTravel
+      ? '※ 여행자 휴대품은 간이세율(관세+부가세 통합)이 적용돼 부가세가 별도로 붙지 않아요. 술·담배, 고가 가방·시계, 보석 등은 별도 세율·세금이 적용될 수 있고, 자진신고 감면은 간이세율 세액 기준 30%(1인 최대 20만원)예요. 실제 세액은 세관 판정에 따라 달라질 수 있어요.'
+      : '※ 실제 세액은 품목 분류(HS)·원산지(FTA 협정세율)·과세환율·세관 판정에 따라 달라질 수 있어요. 주류·담배, 고가 가방·시계, 보석 등은 개별소비세·주세 등이 추가로 붙습니다. 같은 날 같은 판매자에게 구매한 물품을 나눠 받으면 합산 과세될 수 있어요.';
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.mode = p.mode;
+    state.cat = p.cat;
+    state.elec = p.elec;
+    state.beauty = p.beauty;
+    state.people = p.people;
+    state.preset = key;
+    $('priceUsd').value = String(p.price);
+    $('localShip').value = String(p.local);
+    $('intlShip').value = String(p.intl);
+    $('fx').value = String(p.fx);
+    $('bottles').value = String(p.bottles);
+    render();
+  }
+
+  function clearPreset() {
+    if (state.preset !== null) {
+      state.preset = null;
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+    }
+  }
+
+  function buildSummary() {
+    if (!last) return '';
+    var r = last;
+    var lines = [];
+    if (r.isTravel) {
+      lines.push('📦 해외여행 입국 관세 계산 결과');
+      lines.push('• 조건: 해외여행 입국 · ' + r.catName + ' · 1인 면세 $800' + (r.people > 1 ? ' × ' + r.people + '명' : ''));
+      lines.push('• 구입가 합계: ' + usd(r.price) + ' / 면세 한도 ' + usd(r.limitUsd));
+      if (r.exempt) {
+        lines.push('• 면세 통관 예상 — 관세·부가세 0원');
+      } else {
+        lines.push('• 과세가격: ' + usd(r.taxableUsd) + ' × ' + fmt(r.fx) + '원 = ' + won(r.baseKrw));
+        if (r.itVatOnly) {
+          lines.push('• 예상 관세: 0원 (IT 기기 — 간이세율 미적용)');
+          lines.push('• 예상 부가세 (10%): ' + won(r.vat));
+        } else {
+          lines.push('• 예상 세액 (간이세율 ' + (r.cat === 'bag' ? '15%·45%' : r.travelRate + '%') + '): ' + won(r.simplifiedTax));
+          lines.push('• 예상 부가세: 0원 (간이세율에 포함)');
+        }
+        lines.push('• 총 납부 예상 세액: ' + won(r.totalTax));
+        if (r.discount > 0) {
+          lines.push('• 자진신고 감면(30%, 최대 20만원) 적용 시: ' + won(r.totalTax - r.discount) + ' (감면 ' + won(r.discount) + ')');
+        }
+      }
+      lines.push('• 실구매 총액: ' + won(r.purchaseKrw));
+    } else {
+      lines.push('📦 해외직구 관세·부가세 계산 결과');
+      lines.push('• 조건: ' + (r.mode === 'us' ? '미국 발송' : '기타 국가 발송') + ' · ' + r.catName + ' · ' + r.clearanceType + ' (면세 한도 ' + usd(r.limitUsd) + ')');
+      lines.push('• 면세 판정 물품가격: ' + usd(r.goodsUsd) + ' (물품 ' + usd(r.price) + (r.localShip > 0 ? ' + 현지배송비 ' + usd(r.localShip) : '') + ')');
+      if (r.exempt) {
+        lines.push('• 면세 통관 예상 — 관세·부가세 0원');
+      } else {
+        lines.push('• 과세가격: ' + usd(r.dutiableUsd) + ' × ' + fmt(r.fx) + '원 = ' + won(r.baseKrw));
+        lines.push('• 예상 관세 (' + r.directRate + '%): ' + won(r.duty));
+        lines.push('• 예상 부가세 (10%): ' + won(r.vat));
+        lines.push('• 총 납부 예상 세액: ' + won(r.totalTax));
+      }
+      lines.push('• 실구매 총액: ' + won(r.purchaseKrw));
+    }
+    lines.push('※ 관세청 기준 참고용 예상치 · 실제 세액은 품목 분류(HS)·과세환율·세관 판정에 따라 달라질 수 있어요.');
+    return lines.join('\n');
+  }
+
+  function showToast(msg) {
+    var toast = $('toast');
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2600);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copySummary() {
+    var text = buildSummary();
+    var btn = $('copyBtn');
+    var finish = function (ok) {
+      showToast(ok
+        ? '결과 요약을 복사했어요! 카톡·가족방에 붙여넣어 보세요 💬'
+        : '복사에 실패했어요. 화면의 결과를 길게 눌러 직접 복사해 주세요.');
+      if (ok) {
+        btn.classList.add('is-done');
+        btn.textContent = '✅ 복사 완료!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          btn.classList.remove('is-done');
+          btn.textContent = DEFAULT_COPY_LABEL;
+        }, 1900);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { finish(true); },
+        function () { finish(legacyCopy(text)); }
+      );
+    } else {
+      finish(legacyCopy(text));
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.querySelectorAll('.mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('.cat-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.cat = btn.getAttribute('data-cat');
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-elec]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.elec = btn.getAttribute('data-elec');
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-beauty]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.beauty = btn.getAttribute('data-beauty');
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-people]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.people = Number(btn.getAttribute('data-people')) || 1;
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('.preset-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyPreset(btn.getAttribute('data-preset'));
+    });
+  });
+
+  var CLEAN = {
+    priceUsd: { min: 0, max: 100000000, def: 0, decimals: true },
+    localShip: { min: 0, max: 100000000, def: 0, decimals: true },
+    intlShip: { min: 0, max: 100000000, def: 0, decimals: true },
+    fx: { min: 1, max: 100000, def: DEFAULT_FX, decimals: false },
+    bottles: { min: 1, max: 99, def: 1, decimals: false }
+  };
+
+  Object.keys(CLEAN).forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      clearPreset();
+      render();
+    });
+    el.addEventListener('focus', function () {
+      if (el.value !== '') el.select();
+    });
+    el.addEventListener('blur', function () {
+      var cfg = CLEAN[id];
+      var v = parseFloat(el.value);
+      if (!isFinite(v) || v < 0) v = cfg.def;
+      if (v < cfg.min) v = cfg.min;
+      if (v > cfg.max) v = cfg.max;
+      el.value = cfg.decimals ? String(Math.round(v * 100) / 100) : String(Math.round(v));
+      render();
+    });
+  });
+
+  $('copyBtn').addEventListener('click', copySummary);
+
+  /* ---------- 시작 ---------- */
+  render();
+
+})();
+</script>
+</body>
+</html>

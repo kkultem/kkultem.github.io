@@ -249,7 +249,7 @@
     /* ---------- Tool banner ---------- */
     .tool-strip {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       margin-top: 20px;
     }
@@ -283,6 +283,7 @@
     .tool-ico.travel { background: #e8f4ff; }
     .tool-ico.mvno { background: #fff0e2; }
     .tool-ico.salary { background: #e3f6ee; }
+    .tool-ico.customs { background: #ffe9e0; }
     .tool-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
     .tool-text strong {
       font-size: 14.5px;
@@ -714,7 +715,7 @@
       .searchbox { height: 50px; border-radius: 16px; }
       .searchbox input { font-size: 16px; }
       .chips { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
-      .tool-strip { margin-top: 16px; }
+      .tool-strip { margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .disclosure { margin-top: 16px; padding: 12px 14px; font-size: 12.5px; }
       .list-head { margin-top: 18px; }
       .list-hint { display: none; }
@@ -884,6 +885,14 @@
       <span class="tool-text">
         <strong>연봉 계산기</strong>
         <small>2026 실수령액 30초 계산</small>
+      </span>
+      <span class="tool-go" aria-hidden="true">→</span>
+    </a>
+    <a class="tool-link" href="customs-calc/">
+      <span class="tool-ico customs" aria-hidden="true">📦</span>
+      <span class="tool-text">
+        <strong>관세 계산기</strong>
+        <small>해외직구 관세·부가세 30초 계산</small>
       </span>
       <span class="tool-go" aria-hidden="true">→</span>
     </a>
