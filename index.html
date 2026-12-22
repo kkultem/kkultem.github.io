@@ -453,6 +453,7 @@
     }
     .price-num { font-size: 25px; }
     .price .won { font-size: 16px; font-weight: 700; margin-left: 2px; }
+    .price.is-text .price-num { font-size: 18px; letter-spacing: -.02em; }
     .orig {
       font-size: 13px;
       color: var(--ink-4);
@@ -839,7 +840,7 @@
       <p class="seller" data-role="seller"></p>
       <div class="cta-wrap">
         <a class="cta" data-role="cta" href="#">
-          <span class="cta-label">상품 보러가기</span><span class="cta-arrow" aria-hidden="true">→</span>
+          <span class="cta-label" data-role="ctaLabel">상품 보러가기</span><span class="cta-arrow" aria-hidden="true">→</span>
         </a>
         <p class="link-note" data-role="linkNote"></p>
       </div>
@@ -1024,9 +1025,19 @@
       hl.appendChild(li);
     });
 
-    q('price').textContent = formatNumber(item.price);
+    // number price → "27,930원"; if there is no fixed price (e.g. live search link), show priceText instead
+    const priceWrap = node.querySelector('.price');
+    const won = priceWrap.querySelector('.won');
+    const hasNumericPrice = item.price !== null && item.price !== '' && Number.isFinite(Number(item.price)) && Number(item.price) > 0;
+    if (hasNumericPrice) {
+      q('price').textContent = formatNumber(item.price);
+    } else {
+      priceWrap.classList.add('is-text');
+      q('price').textContent = item.priceText || '가격은 판매처에서 확인';
+      if (won) won.remove();
+    }
     const orig = q('orig');
-    if (Number.isFinite(Number(item.originalPrice)) && Number(item.originalPrice) > Number(item.price)) {
+    if (hasNumericPrice && Number.isFinite(Number(item.originalPrice)) && Number(item.originalPrice) > Number(item.price)) {
       orig.textContent = formatNumber(item.originalPrice) + '원';
     } else {
       orig.remove();
@@ -1036,6 +1047,7 @@
 
     const cta = q('cta');
     const linkNote = q('linkNote');
+    q('ctaLabel').textContent = item.ctaLabel || '상품 보러가기';
     cta.setAttribute('aria-label', (item.name || '상품') + ' 보러가기');
     if (isReadyLink(item.link)) {
       cta.href = item.link.trim();

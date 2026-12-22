@@ -3,6 +3,69 @@
   "categories": ["전체", "커피·간식", "생필품", "사무·문구", "가전·IT"],
   "items": [
     {
+      "id": "coupang-maxim-mocagold",
+      "name": "맥심 모카골드 마일드 커피믹스 (쿠팡 실시간 검색)",
+      "category": "커피·간식",
+      "badge": "쿠팡 실시간 검색",
+      "badgeTone": "dark",
+      "priceText": "실시간 최저가 확인",
+      "priceNote": "쿠팡 '맥심 모카골드' 검색 결과로 연결 · 가격·쿠폰·배송은 쿠팡에서 실시간 확인",
+      "highlights": [
+        "쿠팡 '맥심 모카골드' 검색 결과로 이동해 로켓배송·특가를 실시간으로 확인",
+        "특정 상품 고정가가 아니라 검색 결과로 연결돼 실제 가격은 쿠팡에서 확인해요"
+      ],
+      "seller": "쿠팡",
+      "thumb": "coffee",
+      "image": "",
+      "link": "https://link.coupang.com/a/jGjUZ7UrhQ",
+      "linkNote": "쿠팡 파트너스 제휴 링크 연결 완료",
+      "ctaLabel": "쿠팡에서 최저가 보기",
+      "checkedAt": "2026-12-22",
+      "keywords": ["커피", "커피믹스", "맥심", "모카골드", "동서식품", "쿠팡", "로켓배송", "쿠팡파트너스"]
+    },
+    {
+      "id": "coupang-a4-paper",
+      "name": "A4용지 복사용지 (쿠팡 실시간 검색)",
+      "category": "사무·문구",
+      "badge": "쿠팡 실시간 검색",
+      "badgeTone": "dark",
+      "priceText": "실시간 최저가 확인",
+      "priceNote": "쿠팡 'A4용지' 검색 결과로 연결 · 가격·쿠폰·배송은 쿠팡에서 실시간 확인",
+      "highlights": [
+        "쿠팡 'A4용지' 검색 결과로 이동해 로켓배송·특가를 실시간으로 확인",
+        "특정 상품 고정가가 아니라 검색 결과로 연결돼 실제 가격은 쿠팡에서 확인해요"
+      ],
+      "seller": "쿠팡",
+      "thumb": "paper",
+      "image": "",
+      "link": "https://link.coupang.com/a/jGj0RAyEFg",
+      "linkNote": "쿠팡 파트너스 제휴 링크 연결 완료",
+      "ctaLabel": "쿠팡에서 최저가 보기",
+      "checkedAt": "2026-12-22",
+      "keywords": ["A4", "용지", "복사용지", "종이", "75g", "쿠팡", "로켓배송", "쿠팡파트너스"]
+    },
+    {
+      "id": "coupang-water-2l",
+      "name": "생수 2리터 (쿠팡 실시간 검색)",
+      "category": "생필품",
+      "badge": "쿠팡 실시간 검색",
+      "badgeTone": "dark",
+      "priceText": "실시간 최저가 확인",
+      "priceNote": "쿠팡 '생수2리터' 검색 결과로 연결 · 가격·쿠폰·배송은 쿠팡에서 실시간 확인",
+      "highlights": [
+        "쿠팡 '생수2리터' 검색 결과로 이동해 로켓배송·특가를 실시간으로 확인",
+        "특정 상품 고정가가 아니라 검색 결과로 연결돼 실제 가격은 쿠팡에서 확인해요"
+      ],
+      "seller": "쿠팡",
+      "thumb": "box",
+      "image": "",
+      "link": "https://link.coupang.com/a/jGj2PZVHqe",
+      "linkNote": "쿠팡 파트너스 제휴 링크 연결 완료",
+      "ctaLabel": "쿠팡에서 최저가 보기",
+      "checkedAt": "2026-12-22",
+      "keywords": ["생수", "2리터", "2L", "생수2리터", "물", "쿠팡", "로켓배송", "쿠팡파트너스"]
+    },
+    {
       "id": "maxim-mocagold-210t",
       "name": "맥심 모카골드 마일드 커피믹스 210T (12g×210스틱)",
       "category": "커피·간식",
