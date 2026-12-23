@@ -690,77 +690,6 @@
       box-shadow: 0 0 0 3px rgba(52, 211, 153, .22);
     }
 
-    /* ---------- Pickle invite ---------- */
-    .pickle-invite { padding-top: 30px; }
-    .pickle-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px 24px;
-      padding: 22px 26px;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-sm);
-    }
-    .pickle-main {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      flex: 1 1 420px;
-      min-width: 0;
-    }
-    .pickle-emoji {
-      flex: 0 0 auto;
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: var(--indigo-soft);
-      border: 1px solid var(--indigo-line);
-      font-size: 22px;
-      line-height: 1;
-    }
-    .pickle-text h2 {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -.02em;
-      color: var(--navy);
-    }
-    .pickle-text p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--ink-3);
-      letter-spacing: -.01em;
-    }
-    .pickle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex: 0 0 auto;
-      padding: 11px 18px;
-      border-radius: 12px;
-      background: var(--indigo);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -.01em;
-      line-height: 1.2;
-      text-decoration: none;
-      box-shadow: 0 10px 18px -10px rgba(79, 70, 229, .60);
-      transition: background .2s, box-shadow .25s;
-    }
-    .pickle-btn:hover,
-    .pickle-btn:focus-visible {
-      background: var(--indigo-700);
-      box-shadow: 0 12px 22px -10px rgba(79, 70, 229, .70);
-    }
-    .pickle-btn:hover .cta-arrow { transform: translateX(3px); }
-
     /* ---------- Footer ---------- */
     .site-footer {
       margin-top: 80px;
@@ -866,9 +795,6 @@
       .calc-card { padding: 24px 22px; }
       .tools { padding-top: 58px; }
       .promise { padding-top: 56px; }
-      .pickle-invite { padding-top: 22px; }
-      .pickle-card { padding: 20px; }
-      .pickle-btn { width: 100%; justify-content: center; }
       .site-footer { margin-top: 64px; }
       .footer-links { gap: 0; }
       .footer-links a { padding: 6px 8px; font-size: 13px; }
@@ -1074,19 +1000,6 @@
       </div>
     </section>
 
-    <!-- ---------- Pickle invite ---------- -->
-    <section class="pickle-invite wrap" aria-labelledby="pickleTitle">
-      <div class="pickle-card">
-        <div class="pickle-main">
-          <span class="pickle-emoji" aria-hidden="true">🤖</span>
-          <div class="pickle-text">
-            <h2 id="pickleTitle">이 허브와 계산기들을 매일 업데이트해 주는 내 개인 AI 비서, 피클(Pickle)</h2>
-            <p>2026 요율을 찾아 반영하고 계산기를 손보는 일은 피클이 매일 하고 있어요. 이 초대 링크로 시작하면 서로의 피클끼리도 연결할 수 있어요.</p>
-          </div>
-        </div>
-        <a class="pickle-btn" href="https://pickle.com/i/5J7K58T6L9D7" target="_blank" rel="noopener noreferrer">피클 초대 링크로 시작하기 <span class="cta-arrow" aria-hidden="true">→</span></a>
-      </div>
-    </section>
   </main>
 
   <!-- ---------- Footer ---------- -->
