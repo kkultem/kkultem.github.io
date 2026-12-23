@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#eaf4ff" name="theme-color"/>
+<title>📦 حاسبة الجمارك وضريبة القيمة المضافة في كوريا — حدود السوق الحرة لعام 2026 $150·$200·$800 | مختارات كولتم</title>
+<meta content="شحن شيء إلى كوريا؟ احسب الرسوم الجمركية وضريبة القيمة المضافة بنسبة 10% في 30 ثانية. حدود الإعفاء من الرسوم الجمركية: بدءًا من 200 دولار أمريكي مع التخليص المبسط / 150 دولارًا أمريكيًا بشكل عام، و150 دولارًا أمريكيًا للدول الأخرى، و800 دولارًا أمريكيًا عند إحضار البضائع من الرحلة. آلة حاسبة مجانية." name="description"/>
+<meta content="📦 حاسبة الجمارك وضريبة القيمة المضافة في كوريا" property="og:title"/>
+<meta content="200 دولار أمريكي · الآخرين 150 دولارًا أمريكيًا · دخول الرحلة 800 دولارًا أمريكيًا حدود الإعفاء من الرسوم الجمركية، بالإضافة إلى الرسوم الجمركية وضريبة القيمة المضافة لكل عنصر في لمحة" property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E" rel="icon"/>
+<style>
+    :root {
+      --bg: #f2f7fd;
+      --surface: #ffffff;
+      --ink: #121c2b;
+      --ink-2: #4b5b6e;
+      --ink-3: #74859a;
+      --ink-4: #9aa8b8;
+      --line: #e3eaf2;
+      --line-soft: #eef3f9;
+      --sky: #3182f6;
+      --sky-dark: #1b64da;
+      --sky-deep: #124ea8;
+      --sky-soft: #e8f2ff;
+      --sky-line: #c8dfff;
+      --coral: #ff6b3d;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --green-dark: #047857;
+      --green-soft: #e3f6ee;
+      --green-line: #b7e6d2;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #dcecff 0%, rgba(220, 236, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #fff0e2 0%, rgba(255, 240, 226, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- top bar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--sky-dark); border-color: var(--sky-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 6px 11px; border-radius: 999px;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--sky); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 36px); font-weight: 900;
+      letter-spacing: -.03em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 640px; line-height: 1.6;
+    }
+    .hero-sub strong { color: var(--sky-dark); font-weight: 800; }
+
+    /* ---------- cards ---------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(227, 234, 242, .9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    .card + .card { margin-top: 16px; }
+    main.wrap { padding-bottom: 28px; }
+
+    .quick-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; }
+    .quick-hint { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+
+    /* ---------- mode tabs ---------- */
+    .quick-card { margin-top: 6px; }
+    .quick-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex; flex: none; padding: 4px; gap: 4px;
+      background: #edf3fa; border: 1px solid var(--line); border-radius: 999px;
+    }
+    .seg-btn {
+      border: 0; background: transparent; cursor: pointer;
+      padding: 9px 16px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink-2);
+      white-space: nowrap; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .seg-btn:hover { color: var(--sky-dark); }
+    .seg-btn.is-active {
+      background: #fff; color: var(--sky-dark);
+      box-shadow: 0 2px 8px rgba(16, 24, 40, .12);
+    }
+    .mode-seg { width: 100%; }
+    .mode-seg .seg-btn { flex: 1 1 0; padding: 10px 8px; }
+
+    .rule-box {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      font-size: 12.5px; font-weight: 600; color: #1e4e9a; line-height: 1.6;
+    }
+    .rule-box .rule-ico { flex: none; font-size: 17px; line-height: 1.35; }
+    .rule-box strong { font-weight: 800; color: #143d7c; }
+
+    .limit-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      margin-top: 12px;
+    }
+    .limit-chip {
+      padding: 10px 11px; border-radius: 13px; background: #f8fbff; border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 1px; min-width: 0;
+    }
+    .limit-chip span { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+    .limit-chip strong { font-size: 13px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .limit-chip small { font-size: 10.5px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+    .limit-chip.is-on { background: #f3f9ff; border-color: var(--sky-line); }
+    .limit-chip.is-on strong { color: var(--sky-dark); }
+
+    .preset-block { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line-soft); }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
+    .preset-btn {
+      display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 11px 12px; border-radius: 15px; cursor: pointer;
+      background: #fbfdff; border: 1.5px solid var(--line);
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .1s ease;
+      min-width: 0;
+    }
+    .preset-btn:hover { border-color: var(--sky-line); transform: translateY(-1px); }
+    .preset-btn:active { transform: translateY(0); }
+    .preset-btn.is-active {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, #f3f9ff 0%, #e7f2ff 100%);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .13);
+    }
+    .preset-ico {
+      flex: none; width: 34px; height: 34px; border-radius: 11px;
+      display: grid; place-items: center; font-size: 17px; background: #eef5ff;
+    }
+    .preset-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .preset-text strong { font-size: 13px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.35; }
+    .preset-btn.is-active .preset-text strong { color: var(--sky-dark); }
+    .preset-text small { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+
+    /* ---------- result ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--sky-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: clamp(19px, 4.8vw, 24px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .status-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .status-badge.is-neutral { color: var(--ink-2); background: #eef2f6; border: 1px solid var(--line); }
+    .status-badge.is-exempt { color: var(--green-dark); background: var(--green-soft); border: 1px solid var(--green-line); }
+    .status-badge.is-taxed { color: #c2410c; background: #fff0e9; border: 1px solid #ffd0b0; }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #1b64da 0%, #3182f6 55%, #4aa3ff 100%);
+      color: #fff; box-shadow: 0 10px 22px rgba(27, 100, 218, .26);
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+    .total-panel.is-exempt {
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #047857 0%, #0e9f6e 55%, #34b98a 100%);
+      box-shadow: 0 10px 22px rgba(4, 120, 87, .26);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .9; letter-spacing: .01em; }
+    .total {
+      margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px;
+      font-weight: 900; letter-spacing: -.03em; line-height: 1.1;
+    }
+    #totalTax { font-size: clamp(30px, 8.6vw, 40px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 18px; font-weight: 800; opacity: .9; }
+    .side-box {
+      margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 1px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .22); min-width: 0;
+    }
+    .side-cap { font-size: 11px; font-weight: 700; opacity: .9; white-space: nowrap; }
+    .side-box strong { font-size: 17px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .side-sub { font-size: 10.5px; font-weight: 700; opacity: .88; font-variant-numeric: tabular-nums; }
+    .result-line {
+      margin: 12px 0 0; padding: 9px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, .16);
+      font-size: 13px; font-weight: 700; line-height: 1.5; letter-spacing: -.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* limit gauge */
+    .gauge { margin-top: 14px; padding: 13px 15px; border-radius: 15px; background: #f7fafd; border: 1px solid var(--line-soft); }
+    .gauge-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .gauge-cap { font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+    .gauge-val { font-size: 12.5px; font-weight: 800; color: var(--sky-dark); font-variant-numeric: tabular-nums; }
+    .gauge-track { height: 10px; border-radius: 999px; background: #e6edf5; overflow: hidden; margin-top: 8px; }
+    .gauge-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #3182f6, #5ea6ff); transition: width .35s cubic-bezier(.22, .8, .3, 1); }
+    .gauge.is-over .gauge-fill { background: linear-gradient(90deg, #ff6b3d, #ff9a70); }
+    .gauge.is-over .gauge-val { color: #c2410c; }
+    .gauge-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
+
+    /* tax tiles */
+    .tax-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+    .tax-tile { padding: 12px 13px; border-radius: 14px; background: #f8fbff; border: 1px solid var(--line); min-width: 0; }
+    .tax-tile.is-accent { background: #f3f9ff; border-color: var(--sky-line); }
+    .tax-cap { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-3); letter-spacing: -.01em; }
+    .tax-tile strong { display: block; margin-top: 3px; font-size: 18px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .tax-tile.is-accent strong { color: var(--sky-dark); }
+    .tax-tile small { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--ink-4); line-height: 1.4; font-variant-numeric: tabular-nums; }
+
+    .discount-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-top: 10px; padding: 11px 13px; border-radius: 13px;
+      background: #f0fdf7; border: 1px solid var(--green-line);
+      font-size: 12.5px; font-weight: 700; color: #065f46; line-height: 1.5;
+    }
+    .discount-row strong { font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .discount-row small { display: block; font-size: 10.5px; font-weight: 600; color: #2f7a5f; }
+
+    .copy-btn {
+      margin-top: 13px; width: 100%; min-height: 52px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 15px; cursor: pointer;
+      background: linear-gradient(135deg, #1b64da 0%, #3182f6 100%);
+      color: #fff; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
+      box-shadow: 0 8px 18px rgba(27, 100, 218, .24);
+      transition: transform .1s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .copy-btn:hover { filter: brightness(1.05); }
+    .copy-btn:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(27, 100, 218, .22); }
+    .copy-btn.is-done { background: linear-gradient(135deg, #0e9f6e 0%, #10b981 100%); box-shadow: 0 8px 18px rgba(16, 185, 129, .24); }
+
+    /* ---------- section heads ---------- */
+    .sec-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 22px 2px 11px; }
+    .sec-head-row h2 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
+    .sec-head-row p { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* ---------- category card ---------- */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+    .cat-btn {
+      display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 11px 12px; border-radius: 15px; cursor: pointer;
+      background: #fbfdff; border: 1.5px solid var(--line);
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .1s ease;
+      min-width: 0;
+    }
+    .cat-btn:hover { border-color: var(--sky-line); transform: translateY(-1px); }
+    .cat-btn:active { transform: translateY(0); }
+    .cat-btn.is-active {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, #f3f9ff 0%, #e7f2ff 100%);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .13);
+    }
+    .cat-ico {
+      flex: none; width: 34px; height: 34px; border-radius: 11px;
+      display: grid; place-items: center; font-size: 17px; background: #eef5ff;
+    }
+    .cat-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .cat-text strong { font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.35; }
+    .cat-btn.is-active .cat-text strong { color: var(--sky-dark); }
+    .cat-text small { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+
+    /* sub options */
+    .sub-opt { margin-top: 13px; padding: 13px 14px; border-radius: 15px; background: #f7fafd; border: 1px solid var(--line-soft); }
+    .sub-title { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+    .choice-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .choice-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 9px 12px; border-radius: 11px; border: 1.5px solid var(--line);
+      background: #fff; font-size: 12.5px; font-weight: 800; color: var(--ink-2); cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+    }
+    .choice-btn:hover { border-color: var(--sky-line); }
+    .choice-btn em { font-style: normal; font-weight: 800; color: var(--sky-dark); font-size: 11.5px; white-space: nowrap; }
+    .choice-btn.is-active {
+      border-color: var(--sky); color: var(--sky-dark); background: var(--sky-soft);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .10);
+    }
+    .sub-hint { margin: 9px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
+    .sub-warn {
+      margin: 9px 0 0; padding: 9px 11px; border-radius: 11px;
+      background: #fff4ec; border: 1px solid #ffd2b8;
+      font-size: 11.5px; font-weight: 700; color: #b4460f; line-height: 1.5;
+    }
+
+    /* ---------- field rows ---------- */
+    .field-rows { margin-top: 12px; display: flex; flex-direction: column; }
+    .field-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 0; border-bottom: 1px dashed var(--line-soft);
+    }
+    .field-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .f-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; cursor: text; }
+    .f-label { font-size: 14px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+    .f-hint { font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+    .input-wrap { position: relative; display: flex; align-items: center; flex: none; margin-left: auto; width: 152px; }
+    .input-wrap.w-sm { width: 100px; }
+    input[type="number"] {
+      width: 100%; min-width: 0;
+      padding: 9px 42px 9px 9px;
+      font-family: inherit; font-size: 15.5px; font-weight: 800; color: var(--ink);
+      text-align: right; letter-spacing: -.01em;
+      background: #f7fafd; border: 1.5px solid var(--line); border-radius: 11px;
+      outline: none; -moz-appearance: textfield; appearance: textfield;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"]:focus {
+      border-color: var(--sky); background: #fff;
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .14);
+    }
+    input[type="number"]::placeholder { color: var(--ink-4); font-weight: 600; }
+    .unit {
+      position: absolute; right: 9px; font-size: 11.5px; font-weight: 700;
+      color: var(--ink-3); pointer-events: none;
+    }
+
+    /* ---------- basis / guide ---------- */
+    .basis-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .basis-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 12px; border-radius: 12px; background: #f8fbff; border: 1px solid var(--line-soft);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.5;
+    }
+    .basis-list li b { color: var(--ink); font-weight: 800; }
+    .basis-list li span { color: var(--ink-3); font-size: 11.5px; }
+    .basis-note { margin: 11px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.6; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+    .guide-box { min-width: 0; }
+    .guide-box h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 900; letter-spacing: -.01em; color: var(--ink); }
+    .limit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .limit-table th, .limit-table td { padding: 8px 9px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; line-height: 1.45; }
+    .limit-table th { font-weight: 800; color: var(--ink-2); background: #f7fafd; white-space: nowrap; }
+    .limit-table td { font-weight: 600; color: var(--ink-2); }
+    .limit-table td strong { color: var(--ink); font-weight: 800; }
+    .limit-table tr:last-child td, .limit-table tr:last-child th { border-bottom: 0; }
+    .tips { margin: 0; padding-left: 18px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.65; }
+    .tips li + li { margin-top: 5px; }
+    .tips strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- home banner / footer ---------- */
+    .home-banner {
+      margin-top: 22px; display: flex; align-items: center; gap: 13px;
+      padding: 16px 18px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #eef5ff 100%);
+      border: 1.5px solid var(--sky-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 44px; height: 44px; border-radius: 13px; background: #ffe9df; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 15px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 20px; color: var(--sky-dark); flex: none; }
+    .home-banner + .home-banner { margin-top: 10px; }
+
+    /* ---------- affiliate recommendation card ---------- */
+    .aff-card {
+      margin-top: 22px; padding: 16px 18px 14px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+    }
+    .aff-badge {
+      display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .aff-ico {
+      width: 44px; height: 44px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 15.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.4; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12.5px; color: var(--ink-2); font-weight: 600; line-height: 1.5; }
+    .aff-go { margin-left: auto; flex: none; font-size: 20px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 12px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--sky-dark); border-bottom-color: var(--sky-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #16202e; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid rgba(49, 130, 246, .55); outline-offset: 2px; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .guide-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .quick-row { align-items: stretch; }
+      .limit-grid { grid-template-columns: 1fr; }
+      .preset-grid { grid-template-columns: 1fr; }
+      .preset-btn { padding: 11px 13px; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .result-line { font-size: 12.5px; padding: 9px 11px; }
+      .tax-tile strong { font-size: 16.5px; }
+      .input-wrap { width: 136px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 380px) {
+      .mode-seg .seg-btn { font-size: 12.5px; padding: 9px 4px; }
+      .f-label { font-size: 13px; }
+      .input-wrap { width: 130px; }
+      .input-wrap.w-sm { width: 92px; }
+      input[type="number"] { font-size: 15px; padding-left: 7px; padding-right: 36px; }
+      .unit { right: 7px; }
+      .tax-tile strong { font-size: 15.5px; }
+      .cat-text strong { font-size: 12.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  
+    /* ---------- kkultem language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- kkultem language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://kkultem.github.io/ar/customs-calc/" rel="canonical"/> <link href="https://kkultem.github.io/customs-calc/" hreflang="ko" rel="alternate"/>
+<link href="https://kkultem.github.io/en/customs-calc/" hreflang="en" rel="alternate"/>
+<link href="https://kkultem.github.io/es/customs-calc/" hreflang="es" rel="alternate"/>
+<link href="https://kkultem.github.io/fr/customs-calc/" hreflang="fr" rel="alternate"/>
+<link href="https://kkultem.github.io/ar/customs-calc/" hreflang="ar" rel="alternate"/>
+<link href="https://kkultem.github.io/pt/customs-calc/" hreflang="pt" rel="alternate"/>
+<link href="https://kkultem.github.io/ja/customs-calc/" hreflang="ja" rel="alternate"/>
+<link href="https://kkultem.github.io/zh/customs-calc/" hreflang="zh" rel="alternate"/>
+<link href="https://kkultem.github.io/de/customs-calc/" hreflang="de" rel="alternate"/>
+<link href="https://kkultem.github.io/hi/customs-calc/" hreflang="hi" rel="alternate"/>
+<link href="https://kkultem.github.io/id/customs-calc/" hreflang="id" rel="alternate"/>
+<link href="https://kkultem.github.io/en/customs-calc/" hreflang="x-default" rel="alternate"/>
+<meta content="https://kkultem.github.io/ar/customs-calc/" property="og:url"/><meta content="ar_SA" property="og:locale"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/ar/customs-calc/#webapp",
+      "name": "📦 حاسبة الجمارك وضريبة القيمة المضافة في كوريا",
+      "url": "https://kkultem.github.io/ar/customs-calc/",
+      "description": "شحن شيء إلى كوريا؟ احسب الرسوم الجمركية وضريبة القيمة المضافة بنسبة 10% في 30 ثانية. حدود الإعفاء من الرسوم الجمركية: بدءًا من 200 دولار أمريكي مع التخليص المبسط / 150 دولارًا أمريكيًا بشكل عام، و150 دولارًا أمريكيًا للدول الأخرى، و800 دولارًا أمريكيًا عند إحضار البضائع من الرحلة. آلة حاسبة مجانية.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ar",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "kkultem Picks",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/ar/customs-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "kkultem Picks",
+          "item": "https://kkultem.github.io/ar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "📦 حاسبة الجمارك وضريبة القيمة المضافة في كوريا",
+          "item": "https://kkultem.github.io/ar/customs-calc/"
+        }
+      ]
+    }
+  ]
+}
+  </script></head>
+<body>
+
+
+<nav aria-label="Language" class="kk-langbar">
+<div class="kk-langbar-inner">
+<span class="kk-langbar-label">🌐 Language</span>
+<div class="kk-langbar-links">
+<a href="/customs-calc/" hreflang="ko" lang="ko">한국어</a>
+<a href="/en/customs-calc/" hreflang="en" lang="en">English</a>
+<a href="/es/customs-calc/" hreflang="es" lang="es">Español</a>
+<a href="/fr/customs-calc/" hreflang="fr" lang="fr">Français</a>
+<a aria-current="page" href="/ar/customs-calc/" hreflang="ar" lang="ar">العربية</a>
+<a href="/pt/customs-calc/" hreflang="pt" lang="pt">Português</a>
+<a href="/ja/customs-calc/" hreflang="ja" lang="ja">日本語</a>
+<a href="/zh/customs-calc/" hreflang="zh" lang="zh-CN">中文</a>
+<a href="/de/customs-calc/" hreflang="de" lang="de">Deutsch</a>
+<a href="/hi/customs-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="/id/customs-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+</div>
+</div>
+</nav><nav aria-label="Language" class="kk-langbar">
+<div class="kk-langbar-inner">
+<span class="kk-langbar-label">🌐 Language</span>
+<div class="kk-langbar-links">
+<a aria-current="page" href="/customs-calc/" hreflang="ko" lang="ko">한국어</a>
+<a href="/en/customs-calc/" hreflang="en" lang="en">English</a>
+<a href="/es/customs-calc/" hreflang="es" lang="es">Español</a>
+<a href="/fr/customs-calc/" hreflang="fr" lang="fr">Français</a>
+<a href="/ar/customs-calc/" hreflang="ar" lang="ar">العربية</a>
+<a href="/pt/customs-calc/" hreflang="pt" lang="pt">Português</a>
+<a href="/ja/customs-calc/" hreflang="ja" lang="ja">日本語</a>
+<a href="/zh/customs-calc/" hreflang="zh" lang="zh-CN">中文</a>
+<a href="/de/customs-calc/" hreflang="de" lang="de">Deutsch</a>
+<a href="/hi/customs-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="/id/customs-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+</div>
+</div>
+</nav>
+<div class="topbar">
+<div class="wrap topbar-inner">
+<a class="home-pill" href="../">← اختيارات كولتيم</a>
+<span class="topbar-badge">آلة حاسبة مجانية</span>
+</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<p class="hero-eyebrow">Customs &amp; VAT Calculator</p>
+<h1>📦 حاسبة الجمارك وضريبة القيمة المضافة في كوريا</h1>
+<p class="hero-sub">يتم شحنها من الولايات المتحدة؟ <strong>تصفية مبسطة تصل إلى 200 دولار</strong> · تصفية عامة <strong>150 دولار</strong>. من أي مكان آخر، <strong>150 دولارًا</strong>.<br/>أضف معدلات رسوم العناصر وضريبة القيمة المضافة بنسبة 10% - اطلع على <strong>الإجمالي الإجمالي</strong> خلال 30 ثانية.</p>
+</div>
+</header>
+<main class="wrap">
+<!-- 통관 유형 · 프리셋 -->
+<section aria-label="اختر نوع التخليص الجمركي وبلد الشحن" class="card quick-card">
+<div>
+<h2 class="quick-title">من أين تأتي؟</h2>
+<p class="quick-hint">يعتمد حد الإعفاء من الرسوم الجمركية على المكان الذي تشحن منه وكيفية دخولها إلى كوريا</p>
+</div>
+<div aria-label="اختر نوع التخليص الجمركي" class="seg mode-seg" role="group" style="margin-top:10px">
+<button aria-pressed="true" class="seg-btn mode-btn is-active" data-mode="us" type="button">🇺🇸 يتم الشحن من الولايات المتحدة</button>
+<button aria-pressed="false" class="seg-btn mode-btn" data-mode="other" type="button">🌏 دول أخرى</button>
+<button aria-pressed="false" class="seg-btn mode-btn" data-mode="travel" type="button">✈️ الوصول من رحلة (800 دولار)</button>
+</div>
+<div aria-live="polite" class="rule-box" role="note">
+<span aria-hidden="true" class="rule-ico" id="ruleIco">🇺🇸</span>
+<span id="ruleText"><strong>يتم الشحن من الولايات المتحدة</strong> — العناصر الخاضعة للتخليص المبسط معفاة من الرسوم الجمركية حتى <strong>200 دولار</strong>؛ عناصر التخليص العام (المكملات الغذائية، والأغذية، ومستحضرات التجميل الوظيفية، وما إلى ذلك) تصل إلى <strong>150 دولارًا</strong>. فوق الحد، تنطبق الرسوم على <strong>قيمة العنصر الكاملة</strong>، وليس فقط الفائض.</span>
+</div>
+<div aria-label="ملخص حدود الإعفاء الضريبي" class="limit-grid">
+<div class="limit-chip" id="limitUs">
+<span>🇺🇸 يتم الشحن من الولايات المتحدة</span>
+<strong>التخليص المبسط 200 دولار</strong>
+<small>عناصر التخليص العامة: 150 دولارًا</small>
+</div>
+<div class="limit-chip" id="limitOther">
+<span>🌏 دول أخرى</span>
+<strong>$150</strong>
+<small>نفس الشيء بالنسبة لكلا التصاريح</small>
+</div>
+<div class="limit-chip" id="limitTravel">
+<span>✈️ الوصول من رحلة</span>
+<strong>800 دولار للشخص الواحد</strong>
+<small>معدل مبسط على الفائض فقط</small>
+</div>
+</div>
+<div class="preset-block">
+<h2 class="quick-title">أمثلة سريعة</h2>
+<p class="quick-hint">اضغط على واحدة وملء التفاصيل</p>
+<div aria-label="حدد المثال" class="preset-grid" role="group">
+<button aria-pressed="false" class="preset-btn" data-preset="usClothes" type="button">
+<span aria-hidden="true" class="preset-ico">👕</span>
+<span class="preset-text"><strong>ملابس من الولايات المتحدة، 250 دولارًا أمريكيًا</strong> <small>أكثر من الحد المبسط البالغ 200 دولار أمريكي · رسوم بنسبة 13%</small></span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="usUnder" type="button">
+<span aria-hidden="true" class="preset-ico">👟</span>
+<span class="preset-text"><strong>أحذية من الولايات المتحدة، 170 دولارًا + الشحن</strong> <small>أقل من 200 دولار - معفاة من الرسوم الجمركية</small></span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="jpBeauty" type="button">
+<span aria-hidden="true" class="preset-ico">💄</span>
+<span class="preset-text"><strong>مستحضرات التجميل من اليابان، 110 دولارات أمريكية + الشحن</strong> <small>تخليص عام أقل من 150 دولارًا أمريكيًا - معفاة من الرسوم الجمركية</small></span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="otherBag" type="button">
+<span aria-hidden="true" class="preset-ico">👜</span>
+<span class="preset-text"><strong>حقيبة من بلد آخر، 150 دولارًا أمريكيًا + الشحن</strong> <small>أكثر من 150 دولارًا أمريكيًا · رسوم بنسبة 8%</small></span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="health" type="button">
+<span aria-hidden="true" class="preset-ico">💊</span>
+<span class="preset-text"><strong>4 زجاجات من المكملات الغذائية من الولايات المتحدة، 150 دولارًا + الشحن</strong> <small>أكثر من الحد العام البالغ 150 دولارًا · 8% رسوم</small></span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="travelBag" type="button">
+<span aria-hidden="true" class="preset-ico">✈️</span>
+<span class="preset-text"><strong>الحقيبة التي تم إحضارها من الرحلة، 1000 دولار أمريكي</strong> <small>أكثر من 800 دولار أمريكي · معدل مبسط بنسبة 15%</small></span>
+</button>
+</div>
+</div>
+</section>
+<!-- 결과 -->
+<section aria-label="العواقب الضريبية المتوقعة" aria-live="polite" class="card result-card" id="resultCard">
+<div class="result-head">
+<div class="result-heading">
+<p class="result-eyebrow" id="resultEyebrow">من الولايات المتحدة · الملابس والأحذية · التخليص المبسط (الحد الأقصى 200 دولار)</p>
+<h2 class="result-title" id="resultTitle">الرسوم المستحقة - أكثر من الحد</h2>
+<p class="result-sub" id="resultSub">قيمة الحد: 240 دولارًا (المنتج 230 دولارًا + الشحن المحلي 10 دولارات)</p>
+</div>
+<span class="status-badge is-taxed" id="resultBadge">خاضع للضريبة</span>
+</div>
+<div class="total-panel" id="totalPanel">
+<div class="total-top">
+<div>
+<p class="total-cap">الضريبة المقدرة للدفع</p>
+<p class="total"><span id="totalTax">91,610</span><span class="total-unit">وون كوري جنوبي</span></p>
+</div>
+<div class="side-box">
+<span class="side-cap">الكل في الكل</span>
+<strong id="purchaseTotal">468,610 وون كوري</strong>
+<span class="side-sub" id="purchaseSub">البضائع والشحن 377,000 وون كوري + الضريبة 91,610 وون كوري</span>
+</div>
+</div>
+<p class="result-line" id="resultLine">40 دولارًا فوق الحد الأقصى البالغ 200 دولار - تنطبق الرسوم على قيمة السلعة الكاملة (377000 وون كوري).</p>
+</div>
+<div class="gauge is-over" id="gaugeBox">
+<div class="gauge-top">
+<span class="gauge-cap">الحد المعفى من الرسوم الجمركية المستخدمة</span>
+<span class="gauge-val" id="gaugeVal">$240 / $200 · 120%</span>
+</div>
+<div class="gauge-track"><div class="gauge-fill" id="gaugeFill" style="width:100%"></div></div>
+<p class="gauge-note" id="gaugeNote">40 دولارًا فوق الحد — يتم فرض الرسوم على قيمة العنصر بالكامل، وليس فقط الزيادة.</p>
+</div>
+<div aria-label="التفاصيل الضريبية" class="tax-grid">
+<div class="tax-tile">
+<span class="tax-cap">القيمة الخاضعة للرسوم</span>
+<strong id="baseValue">377,000 وون كوري</strong>
+<small id="baseSub">260 دولارًا × 1,450 وون كوري</small>
+</div>
+<div class="tax-tile">
+<span class="tax-cap" id="dutyCap">الرسوم الجمركية المقدرة</span>
+<strong id="dutyVal">49,010 وون كوري</strong>
+<small id="dutySub">377,000 × 13%</small>
+</div>
+<div class="tax-tile">
+<span class="tax-cap" id="vatCap">ضريبة القيمة المضافة المقدرة (10%)</span>
+<strong id="vatVal">42,600 وون كوري</strong>
+<small id="vatSub">(377,000 + 49,010) × 10%</small>
+</div>
+<div class="tax-tile is-accent">
+<span class="tax-cap">الضريبة المقدرة للدفع</span>
+<strong id="taxTotalVal">91,610 وون كوري</strong>
+<small id="taxTotalSub">الرسوم الجمركية + ضريبة القيمة المضافة · مقربة إلى أقرب 10 وون كوري</small>
+</div>
+</div>
+<div class="discount-row" hidden="" id="discountRow">
+<span>خصم الإقرار الطوعي <small>30% من الضريبة المبسطة · ما يصل إلى 200,000 وون كوري للشخص الواحد</small></span>
+<strong id="discountVal">−13,050 وون كوري → 30,450 وون كوري</strong>
+</div>
+<button class="copy-btn" id="copyBtn" type="button">📋 نسخ ملخص النتيجة</button>
+</section>
+<!-- 품목 선택 -->
+<div class="sec-head-row">
+<h2>اختر العنصر</h2>
+<span class="pill-tag" id="clearancePill">التخليص المبسط · الحد 200 دولار</span>
+</div>
+<section aria-label="اختر العنصر" class="card">
+<p class="quick-hint" style="margin-top:0">تعتمد معدلات الرسوم وأهلية التخليص المبسط على العنصر</p>
+<div aria-label="اختر العنصر" class="cat-grid" role="group">
+<button aria-pressed="true" class="cat-btn is-active" data-cat="clothes" type="button">
+<span aria-hidden="true" class="cat-ico">👕</span>
+<span class="cat-text"><strong>الملابس والأحذية</strong><small class="cat-rate">رسوم بنسبة 13%</small></span>
+</button>
+<button aria-pressed="false" class="cat-btn" data-cat="electronics" type="button">
+<span aria-hidden="true" class="cat-ico">💻</span>
+<span class="cat-text"><strong>الإلكترونيات وأجهزة الكمبيوتر</strong><small class="cat-rate">0% أو 8%</small></span>
+</button>
+<button aria-pressed="false" class="cat-btn" data-cat="health" type="button">
+<span aria-hidden="true" class="cat-ico">💊</span>
+<span class="cat-text"><strong>المكملات الصحية</strong><small class="cat-rate">رسوم بنسبة 8% · 6 زجاجات كحد أقصى</small></span>
+</button>
+<button aria-pressed="false" class="cat-btn" data-cat="beauty" type="button">
+<span aria-hidden="true" class="cat-ico">💄</span>
+<span class="cat-text"><strong>مستحضرات التجميل والعطور</strong><small class="cat-rate">رسوم بنسبة 8%</small></span>
+</button>
+<button aria-pressed="false" class="cat-btn" data-cat="bag" type="button">
+<span aria-hidden="true" class="cat-ico">👜</span>
+<span class="cat-text"><strong>الحقائب والمحافظ</strong><small class="cat-rate">رسوم بنسبة 8%</small></span>
+</button>
+<button aria-pressed="false" class="cat-btn" data-cat="food" type="button">
+<span aria-hidden="true" class="cat-ico">☕</span>
+<span class="cat-text"><strong>الطعام والقهوة</strong><small class="cat-rate">رسوم بنسبة 8%</small></span>
+</button>
+</div>
+<!-- 가전·컴퓨터 세부 선택 -->
+<div class="sub-opt" hidden="" id="elecOpt">
+<p class="sub-title">نوع الالكترونيات</p>
+<div aria-label="تفاصيل الأجهزة المنزلية/الكمبيوتر" class="choice-row" role="group">
+<button aria-pressed="true" class="choice-btn is-active" data-elec="it" type="button">💻 أجهزة الكمبيوتر والأجهزة اللوحية والهواتف <em>0%</em></button>
+<button aria-pressed="false" class="choice-btn" data-elec="appliance" type="button">🔌 الأجهزة المنزلية <em>8%</em></button>
+</div>
+<p class="sub-hint" id="elecHint">أجهزة الكمبيوتر والهواتف والأجهزة اللوحية وأجهزة الكمبيوتر المحمولة معفاة من الرسوم الجمركية (0٪)؛ الأجهزة المنزلية الأخرى 8%. قد تحتاج بعض الأجهزة إلى فحص عند التخليص للحصول على شهادة الراديو الكورية.</p>
+</div>
+<!-- 화장품·향수 세부 선택 -->
+<div class="sub-opt" hidden="" id="beautyOpt">
+<p class="sub-title">نوع مستحضرات التجميل</p>
+<div aria-label="أنواع مستحضرات التجميل" class="choice-row" role="group">
+<button aria-pressed="true" class="choice-btn is-active" data-beauty="functional" type="button">🧴 مستحضرات التجميل والعطور الوظيفية <em>تصفية عامة</em></button>
+<button aria-pressed="false" class="choice-btn" data-beauty="general" type="button">💧 مستحضرات التجميل العادية <em>التصفية المبسطة موافق</em></button>
+</div>
+<p class="sub-hint">تخضع مستحضرات التجميل الوظيفية (التبييض، ومكافحة التجاعيد، والحماية من أشعة الشمس) والعطور (أكثر من 60 مل) للتخليص العام، وبالتالي فإن الحد الأقصى البالغ 150 دولارًا ينطبق حتى من الولايات المتحدة. قد تكون مستحضرات التجميل العادية مؤهلة للحصول على تخليص مبسط (200 دولار) اعتمادًا على قرار الجمارك.</p>
+</div>
+<!-- 건강기능식품 수량 -->
+<div class="sub-opt" hidden="" id="healthOpt">
+<div class="field-row" style="padding-top:2px">
+<label class="f-meta" for="bottles">
+<span class="f-label">الكمية</span>
+<span class="f-hint">يتم احتساب ما يصل إلى 6 زجاجات لكل شخص على أنه استخدام شخصي. ويمكن الاحتفاظ بالمزيد في الجمارك</span>
+</label>
+<span class="input-wrap w-sm">
+<input id="bottles" inputmode="numeric" max="99" min="1" step="1" type="number" value="1"/>
+<span class="unit">زجاجات</span>
+</span>
+</div>
+<p class="sub-warn" hidden="" id="bottleWarn">⚠️ أكثر من 6 زجاجات يتجاوز الاستخدام الشخصي وقد يتم تقييد التخليص. الضريبة أدناه هي مجرد دليل.</p>
+<p class="sub-hint">يتم استبعاد المكملات الغذائية من التخليص المبسط، وبالتالي ينطبق الحد العام البالغ 150 دولارًا حتى عند شحنها من الولايات المتحدة.</p>
+</div>
+<!-- 해외여행 인원 -->
+<div class="sub-opt" hidden="" id="peopleOpt">
+<p class="sub-title">المسافرون القادمون معًا (تضاف البدلات)</p>
+<div aria-label="تحديد عدد الأشخاص الذين يدخلون البلاد" class="choice-row" role="group">
+<button aria-pressed="true" class="choice-btn is-active" data-people="1" type="button">شخص واحد · 800 دولار</button>
+<button aria-pressed="false" class="choice-btn" data-people="2" type="button">شخصان · 1,600 دولار</button>
+<button aria-pressed="false" class="choice-btn" data-people="3" type="button">3 أشخاص · 2,400 دولار</button>
+<button aria-pressed="false" class="choice-btn" data-people="4" type="button">4 أشخاص · 3,200 دولار</button>
+</div>
+<p class="sub-hint">يمكن لأفراد العائلة الذين يسافرون معًا إضافة مخصصاتهم الشخصية البالغة 800 دولار. ولكن إذا تم إحضار عنصر واحد بقيمة أكثر من 800 دولار، فقد يتم فرض ضريبة عليه على بدل شخص واحد.</p>
+</div>
+</section>
+<!-- 금액 입력 -->
+<div class="sec-head-row">
+<h2>أدخل المبالغ</h2>
+<p>قم بتغيير أي قيمة وسيتم تحديث النتيجة أعلاه على الفور</p>
+</div>
+<section aria-label="أدخل المبالغ" class="card">
+<div class="field-rows">
+<div class="field-row">
+<label class="f-meta" for="priceUsd">
+<span class="f-label" id="priceLabel">سعر السلعة</span>
+<span class="f-hint" id="priceHint">السعر المدفوع (بما في ذلك الضريبة المحلية) · بالدولار الأمريكي</span>
+</label>
+<span class="input-wrap">
+<input aria-describedby="priceHint" id="priceUsd" inputmode="decimal" min="0" step="0.01" type="number" value="230"/>
+<span class="unit">USD</span>
+</span>
+</div>
+<div id="shipFields">
+<div class="field-row">
+<label class="f-meta" for="localShip">
+<span class="f-label">الشحن المحلي</span>
+<span class="f-hint">الشحن/التأمين داخل البلد المرسل - يتم احتسابه ضمن الحد والقيمة الخاضعة للرسوم الجمركية</span>
+</label>
+<span class="input-wrap">
+<input id="localShip" inputmode="decimal" min="0" step="0.01" type="number" value="10"/>
+<span class="unit">USD</span>
+</span>
+</div>
+<div class="field-row">
+<label class="f-meta" for="intlShip">
+<span class="f-label">الشحن الدولي</span>
+<span class="f-hint">الشحن/التأمين إلى كوريا — لا يتم احتسابه ضمن الحد الأقصى، ولكنه يضاف إلى القيمة الخاضعة للرسوم الجمركية عند فرض الضريبة</span>
+</label>
+<span class="input-wrap">
+<input id="intlShip" inputmode="decimal" min="0" step="0.01" type="number" value="20"/>
+<span class="unit">USD</span>
+</span>
+</div>
+</div>
+<div class="field-row">
+<label class="f-meta" for="fx">
+<span class="f-label">سعر الصرف الجمركي</span>
+<span class="f-hint">الافتراضي 1,450 وون كوري · قم بالتبديل إلى سعر الجمارك الكورية لهذا الأسبوع إذا أردت</span>
+</label>
+<span class="input-wrap">
+<input id="fx" inputmode="numeric" min="1" step="1" type="number" value="1450"/>
+<span class="unit">وون كوري جنوبي</span>
+</span>
+</div>
+</div>
+</section>
+<!-- 적용 기준 -->
+<section aria-label="معايير التطبيق" class="card">
+<h2 class="quick-title">ما يستخدمه هذا الحساب</h2>
+<ul class="basis-list">
+<li><b id="basisClearance">التخليص المبسط للولايات المتحدة · حد 200 دولار</b><span>اختبار الحد = قيمة السلعة (السلعة + الشحن المحلي)</span></li>
+<li><b id="basisRate">الملابس والأحذية: 13% رسوم</b><span>المعدل الأساسي النموذجي للفئات الرئيسية</span></li>
+<li><b id="basisTax">الرسوم = القيمة الخاضعة للرسوم × المعدل · ضريبة القيمة المضافة = (القيمة الخاضعة للرسوم + الرسوم) × 10%</b><span>تم تقريب كل ضريبة إلى أقرب 10 وون كوري</span></li>
+<li><b id="basisBasis">القيمة الخاضعة للرسوم = (الصنف + الشحن المحلي + الشحن الدولي) × السعر</b><span id="basisFx">السعر 1,450 وون كوري/دولار أمريكي</span></li>
+</ul>
+<p class="basis-note" id="basisNote">تعتمد الضريبة الفعلية على تصنيف النظام المنسق والمنشأ (أسعار اتفاقية التجارة الحرة) وسعر الصرف الجمركي وقرار المسؤول. الكحول والتبغ والحقائب الفاخرة والساعات والمجوهرات قد تضيف ضريبة غير مباشرة أو ضريبة على المشروبات الكحولية. يمكن تقييم العناصر التي تم شراؤها من نفس البائع في نفس اليوم وتم تسليمها بشكل منفصل معًا.</p>
+</section>
+<!-- 면세 한도 안내 -->
+<section aria-label="حدود الإعفاء الضريبي والاحتياطات" class="card">
+<h2 class="quick-title">لمحة سريعة عن حدود السوق الحرة والأشياء التي يخلطها الناس</h2>
+<div class="guide-grid">
+<div class="guide-box">
+<h3>📋 ملخص الحد (الاستخدام الشخصي)</h3>
+<table class="limit-table">
+<thead>
+<tr><th>اكتب</th><th>حد الإعفاء من الرسوم الجمركية</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>الولايات المتحدة</strong> التخليص المبسط</td><td>ما يصل إلى <strong>200 دولار</strong></td></tr>
+<tr><td><strong>الولايات المتحدة</strong> التخليص العام</td><td>ما يصل إلى <strong>150 دولارًا</strong> (المكملات الغذائية، والأغذية، ومستحضرات التجميل الوظيفية، وما إلى ذلك)</td></tr>
+<tr><td><strong>بلدان أخرى</strong></td><td>ما يصل إلى <strong>150 دولارًا</strong> (كلا التصريحين)</td></tr>
+<tr><td><strong>الوصول من رحلة</strong></td><td>ما يصل إلى <strong>800 دولار</strong> للشخص الواحد · يتم فرض الضريبة على الفائض فقط</td></tr>
+</tbody>
+</table>
+</div>
+<div class="guide-box">
+<h3>💡 من الجيد أن نعرف</h3>
+<ul class="tips">
+<li><strong>عند تجاوز الحد الأقصى، يتم فرض ضريبة على القيمة بأكملها</strong> — يتم فرض رسوم جمركية وضريبة القيمة المضافة على الطلبات عبر الحدود على سعر العنصر بالكامل، وليس فقط الفائض.</li>
+<li><strong>يتم استبعاد الشحن الدولي من اختبار الحد</strong> — ولكن بمجرد تطبيق الرسوم الجمركية، تتم إضافته إلى القيمة الخاضعة للرسوم الجمركية.</li>
+<li><strong>حتى من الولايات المتحدة، تستخدم بعض العناصر الحد الأقصى البالغ 150 دولارًا أمريكيًا</strong> - تخضع المكملات الغذائية والأغذية ومستحضرات التجميل الوظيفية والعطور للتخليص العام، وبالتالي فإن الحد الأقصى هو 150 دولارًا أمريكيًا.</li>
+<li><strong>الكمية التكميلية</strong> — يتم احتساب ما يصل إلى 6 زجاجات فقط لكل شخص لكل طلب على أنه استخدام شخصي.</li>
+<li><strong>سعر مبسط للمسافرين</strong> — 15% عام · 18% ملابس وأحذية · 15% حقائب ومحافظ (45% على الجزء الذي يزيد عن 1,923,000 وون كوري لكل قطعة)؛ معدات تكنولوجيا المعلومات المعفاة من الرسوم الجمركية تدفع ضريبة القيمة المضافة بنسبة 10٪ فقط. أعلن طوعًا واحصل على خصم 30% (بحد أقصى 200,000 وون كوري).</li>
+<li><strong>التحقق الرسمي</strong> - تحقق من الرقم الدقيق باستخدام بحث "الضريبة المقدرة للمشتريات المباشرة الخارجية" التابع للجمارك الكورية أو خط المساعدة 125.</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 제휴 추천 -->
+<section aria-label="يختار الشريك" class="aff-card">
+<span class="aff-badge">يختار الشريك</span>
+<a class="aff-link" href="../">
+<span aria-hidden="true" class="aff-ico">📦</span>
+<span class="aff-text"><strong>قارن الصفقات التي تشمل الرسوم وضريبة القيمة المضافة</strong> <small>الأسعار المشمولة بالرسوم وضريبة القيمة المضافة بجوار أفضل الصفقات المحلية - شاهدها في kkultem Picks</small></span>
+<span aria-hidden="true" class="aff-go">→</span>
+</a>
+<p class="aff-note">ملاحظة تابعة: بعض الروابط الموجودة على صفحة اختيارات kkultem التي تفتحها هي روابط تابعة (شركاء Coupang وغيرهم). قد نحصل على عمولة عند الشراء من خلالها، دون أي تكلفة إضافية عليك.</p>
+</section>
+<a class="home-banner" href="../">
+<span aria-hidden="true" class="banner-ico">🛍️</span>
+<span class="banner-text"><strong>الرجوع إلى اختيارات kkultem</strong> <small>الاكتشافات اليومية المنتقاة بعناية، ومقارنتها جنبًا إلى جنب</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../travel-calc/">
+<span aria-hidden="true" class="banner-ico">✈️</span>
+<span class="banner-text"><strong>حاسبة ميزانية السفر</strong> <small>رحلات الطيران والفنادق والطعام والجولات - ميزانية الرحلة الكاملة في 30 ثانية</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../mvno-calc/">
+<span aria-hidden="true" class="banner-ico">📱</span>
+<span class="banner-text"><strong>حاسبة التكلفة الإجمالية الحقيقية لـ MVNO</strong> <small>قم بخفض فواتيرك الثابتة بعد المغادرة - التكلفة الحقيقية على مدار عام وسنتين</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../salary-calc/">
+<span aria-hidden="true" class="banner-ico">💰</span>
+<span class="banner-text"><strong>حاسبة دفع الراتب لعام 2026</strong> <small>الدفع الشهري المقتطع من المنزل باستخدام التأمينات الأربعة وجدول الاستقطاع</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p class="footer-brand">🛍️ مختارات كولتم</p>
+<p class="footer-disclosure">تتبع حدود الإعفاء الجمركي ومعدلات الرسوم إرشادات الجمارك الكورية لعام 2026 وهي عبارة عن تقديرات فقط. تعتمد الضريبة الفعلية على تصنيف النظام المنسق، والأصل، وسعر الصرف الجمركي وقرار الضابط - تحقق من البحث الجمركي الرسمي أو اتصل بالرقم 125 للحصول على الرقم الدقيق.</p>
+<nav aria-label="معلومات الموقع" class="footer-links">
+<a href="../../about.html">حول</a><span aria-hidden="true">·</span><a href="../../privacy.html">سياسة الخصوصية</a>
+</nav>
+<p class="footer-copy">© 2026 مختارات كولتم</p>
+</div>
+</footer>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  'use strict';
+
+  var DEFAULT_FX = 1450;
+  var VAT_RATE = 0.10;
+  var TRAVEL_LIMIT_PER_PERSON = 800;
+  var BAG_SIMPLE_THRESHOLD = 1923000; // 1개 1,923,000원 초과분 45%
+  var BAG_SIMPLE_BASE = 288450;
+  var TRAVEL_DISCOUNT_RATE = 0.30;
+  var TRAVEL_DISCOUNT_CAP = 200000;
+  var DEFAULT_COPY_LABEL = '📋 نسخ ملخص النتيجة';
+
+  var CATS = {
+    clothes:     { name: 'الملابس والأحذية',    icon: '👕', directRate: 13, travelRate: 18, listOk: true,  directTag: '13% رسوم',            travelTag: '18% معدل مبسط' },
+    electronics: { name: 'الالكترونيات وأجهزة الكمبيوتر',  icon: '💻', directRate: 8,  travelRate: 15, listOk: true,  directTag: '0% أو 8%',          travelTag: '0% ← ضريبة القيمة المضافة فقط / 15%' },
+    health:      { name: 'المكملات الصحية', icon: '💊', directRate: 8,  travelRate: 15, listOk: false, directTag: '8% رسوم · 6 زجاجات كحد أقصى',   travelTag: '15% معدل مبسط' },
+    beauty:      { name: 'مستحضرات التجميل والعطور',  icon: '💄', directRate: 8,  travelRate: 15, listOk: false, directTag: '8% رسوم',             travelTag: '15% معدل مبسط' },
+    bag:         { name: 'الحقائب والمحافظ',    icon: '👜', directRate: 8,  travelRate: 15, listOk: true,  directTag: '8% رسوم',             travelTag: '15% معدل مبسط' },
+    food:        { name: 'الطعام والقهوة',    icon: '☕', directRate: 8,  travelRate: 15, listOk: false, directTag: '8% رسوم',             travelTag: '15% معدل مبسط' }
+  };
+
+  var PRESETS = {
+    usClothes: { mode: 'us',     cat: 'clothes',     elec: 'it',        beauty: 'functional', people: 1, price: 250, local: 10, intl: 20, fx: 1450, bottles: 1 },
+    usUnder:   { mode: 'us',     cat: 'clothes',     elec: 'it',        beauty: 'functional', people: 1, price: 170, local: 10, intl: 20, fx: 1450, bottles: 1 },
+    jpBeauty:  { mode: 'other',  cat: 'beauty',      elec: 'it',        beauty: 'functional', people: 1, price: 110, local: 10, intl: 20, fx: 1450, bottles: 1 },
+    otherBag:  { mode: 'other',  cat: 'bag',         elec: 'it',        beauty: 'functional', people: 1, price: 150, local: 10, intl: 25, fx: 1450, bottles: 1 },
+    health:    { mode: 'us',     cat: 'health',      elec: 'it',        beauty: 'functional', people: 1, price: 150, local: 10, intl: 20, fx: 1450, bottles: 4 },
+    travelBag: { mode: 'travel', cat: 'bag',         elec: 'it',        beauty: 'functional', people: 1, price: 1000, local: 10, intl: 20, fx: 1450, bottles: 1 }
+  };
+
+  var state = {
+    mode: 'us',
+    cat: 'clothes',
+    elec: 'it',
+    beauty: 'functional',
+    people: 1,
+    preset: null
+  };
+
+  var last = null;
+  var toastTimer = 0;
+  var copyTimer = 0;
+
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(value) {
+    var n = Math.round(Number(value) || 0);
+    return n.toLocaleString('ko-KR');
+  }
+  function won(value) { return fmt(value) + 'وون كوري جنوبي'; }
+  function floor10(value) {
+    var n = Number(value) || 0;
+    if (n <= 0) return 0;
+    return Math.floor(n / 10) * 10;
+  }
+  function usd(value) {
+    var n = Math.round((Number(value) || 0) * 100) / 100;
+    return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+  function numOf(id) {
+    var el = $(id);
+    if (!el) return 0;
+    var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ''));
+    return isFinite(v) ? v : 0;
+  }
+
+  function isListOk() {
+    if (state.cat === 'beauty') return state.beauty === 'general';
+    if (state.cat === 'electronics') return true;
+    return CATS[state.cat].listOk;
+  }
+  function directRate() {
+    if (state.cat === 'electronics') return state.elec === 'it' ? 0 : 8;
+    return CATS[state.cat].directRate;
+  }
+  function travelRate() {
+    if (state.cat === 'electronics') return state.elec === 'it' ? 0 : 15;
+    return CATS[state.cat].travelRate;
+  }
+
+  function compute() {
+    var mode = state.mode;
+    var cat = state.cat;
+    var isTravel = mode === 'travel';
+    var fx = numOf('fx');
+    if (!(fx > 0)) fx = DEFAULT_FX;
+
+    var price = Math.max(0, numOf('priceUsd'));
+    var localShip = isTravel ? 0 : Math.max(0, numOf('localShip'));
+    var intlShip = isTravel ? 0 : Math.max(0, numOf('intlShip'));
+    var people = state.people;
+    var bottles = Math.max(1, Math.round(numOf('bottles') || 1));
+
+    var listOk = isListOk();
+    var clearanceType = isTravel ? 'بدل المسافر' : (listOk ? 'التخليص المبسط' : 'التخليص العام');
+    var limitUsd = isTravel ? (TRAVEL_LIMIT_PER_PERSON * people) : ((mode === 'us' && listOk) ? 200 : 150);
+    var valueForLimit = isTravel ? price : (price + localShip);
+    var exempt = valueForLimit <= limitUsd;
+    var empty = price <= 0;
+
+    var r = {
+      mode: mode,
+      isTravel: isTravel,
+      cat: cat,
+      catName: CATS[cat].name,
+      catIcon: CATS[cat].icon,
+      people: people,
+      bottles: bottles,
+      fx: fx,
+      price: price,
+      localShip: localShip,
+      intlShip: intlShip,
+      listOk: listOk,
+      clearanceType: clearanceType,
+      limitUsd: limitUsd,
+      goodsUsd: price + localShip,
+      valueForLimit: valueForLimit,
+      exempt: exempt,
+      empty: empty,
+      directRate: directRate(),
+      travelRate: travelRate(),
+      itVatOnly: cat === 'electronics' && state.elec === 'it'
+    };
+
+    if (isTravel) {
+      r.dutiableUsd = price;
+      r.taxableUsd = Math.max(0, price - limitUsd);
+      r.baseKrw = floor10(r.taxableUsd * fx);
+      r.preTaxKrw = Math.round(price * fx);
+      r.duty = 0;
+      r.vat = 0;
+      r.simplifiedTax = 0;
+      r.discount = 0;
+      if (!exempt) {
+        if (r.itVatOnly) {
+          r.vat = floor10(r.baseKrw * VAT_RATE);
+        } else if (cat === 'bag') {
+          if (r.baseKrw <= BAG_SIMPLE_THRESHOLD) {
+            r.simplifiedTax = floor10(r.baseKrw * 0.15);
+          } else {
+            r.simplifiedTax = BAG_SIMPLE_BASE + floor10((r.baseKrw - BAG_SIMPLE_THRESHOLD) * 0.45);
+          }
+        } else {
+          r.simplifiedTax = floor10(r.baseKrw * r.travelRate / 100);
+        }
+        if (r.simplifiedTax > 0) {
+          r.discount = Math.min(floor10(r.simplifiedTax * TRAVEL_DISCOUNT_RATE), TRAVEL_DISCOUNT_CAP);
+        }
+      }
+      r.totalTax = r.simplifiedTax + r.vat;
+      r.purchaseKrw = r.preTaxKrw + r.totalTax;
+    } else {
+      r.dutiableUsd = r.goodsUsd + intlShip;
+      r.baseKrw = floor10(r.dutiableUsd * fx);
+      r.preTaxKrw = r.baseKrw;
+      r.taxableUsd = exempt ? 0 : r.dutiableUsd;
+      r.duty = 0;
+      r.vat = 0;
+      r.simplifiedTax = 0;
+      r.discount = 0;
+      if (!exempt) {
+        r.duty = floor10(r.baseKrw * r.directRate / 100);
+        r.vat = floor10((r.baseKrw + r.duty) * VAT_RATE);
+      }
+      r.totalTax = r.duty + r.vat;
+      r.purchaseKrw = r.baseKrw + r.totalTax;
+    }
+
+    return r;
+  }
+
+  function render() {
+    var r = compute();
+    last = r;
+    var isTravel = r.isTravel;
+    var mode = r.mode;
+    var cat = r.cat;
+    var empty = r.empty;
+    var exempt = r.exempt;
+
+    /* --- tab / button states --- */
+    document.querySelectorAll('.mode-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-mode') === mode;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.cat-btn').forEach(function (btn) {
+      var key = btn.getAttribute('data-cat');
+      var on = key === cat;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var rateEl = btn.querySelector('.cat-rate');
+      if (rateEl) rateEl.textContent = isTravel ? CATS[key].travelTag : CATS[key].directTag;
+    });
+    document.querySelectorAll('.elec-btn, [data-elec]').forEach(function (btn) {
+      var on = btn.getAttribute('data-elec') === state.elec;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-beauty]').forEach(function (btn) {
+      var on = btn.getAttribute('data-beauty') === state.beauty;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-people]').forEach(function (btn) {
+      var on = Number(btn.getAttribute('data-people')) === state.people;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-preset') === state.preset;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    /* --- visibility --- */
+    $('shipFields').hidden = isTravel;
+    $('peopleOpt').hidden = !isTravel;
+    $('elecOpt').hidden = cat !== 'electronics';
+    $('beautyOpt').hidden = !(cat === 'beauty' && !isTravel);
+    $('healthOpt').hidden = cat !== 'health';
+    $('bottleWarn').hidden = r.bottles <= 6;
+
+    /* --- mode highlight chips --- */
+    $('limitUs').classList.toggle('is-on', mode === 'us');
+    $('limitOther').classList.toggle('is-on', mode === 'other');
+    $('limitTravel').classList.toggle('is-on', mode === 'travel');
+
+    /* --- dynamic labels --- */
+    if (isTravel) {
+      $('priceLabel').textContent = 'إجمالي ما تم إنفاقه';
+      $('priceHint').textContent = 'السعر الإجمالي للعناصر التي تم شراؤها أثناء رحلتك · بالدولار الأمريكي';
+    } else {
+      $('priceLabel').textContent = 'سعر السلعة';
+      $('priceHint').textContent = 'السعر المدفوع (بما في ذلك الضريبة المحلية) · بالدولار الأمريكي';
+    }
+    var itEm = document.querySelector('[data-elec="it"] em');
+    var appEm = document.querySelector('[data-elec="appliance"] em');
+    if (itEm) itEm.textContent = isTravel ? 'ضريبة القيمة المضافة فقط (10%)' : '0%';
+    if (appEm) appEm.textContent = isTravel ? '15% معدل مبسط' : '8%';
+    $('elecHint').textContent = isTravel
+      ? 'ممتلكات المسافر: تخضع أجهزة تكنولوجيا المعلومات (تعريفة 0%) لضريبة القيمة المضافة بنسبة 10% بدلاً من معدل الضريبة المبسط، وتخضع الأجهزة المنزلية العامة لمعدل الضريبة المبسط البالغ 15%.'
+      : 'أجهزة الكمبيوتر والهواتف والأجهزة اللوحية وأجهزة الكمبيوتر المحمولة معفاة من الرسوم الجمركية (0٪)؛ الأجهزة المنزلية الأخرى 8%. قد تحتاج بعض الأجهزة إلى فحص عند التخليص للحصول على شهادة الراديو الكورية.';
+
+    /* --- rule box --- */
+    if (mode === 'us') {
+      $('ruleIco').textContent = '🇺🇸';
+      $('ruleText').innerHTML = '<strong>يتم الشحن من الولايات المتحدة</strong> — العناصر الخاضعة للتخليص المبسط معفاة من الرسوم الجمركية حتى <strong>200 دولار</strong>؛ عناصر التخليص العام (المكملات الغذائية، والأغذية، ومستحضرات التجميل الوظيفية، وما إلى ذلك) تصل إلى <strong>150 دولارًا</strong>. فوق الحد، تنطبق الرسوم على <strong>قيمة العنصر الكاملة</strong>، وليس فقط الفائض.';
+    } else if (mode === 'other') {
+      $('ruleIco').textContent = '🌏';
+      $('ruleText').innerHTML = '<strong>يتم الشحن من بلدان أخرى</strong> — يعتبر كل من التخليص المبسط والعام معفيًا من الرسوم الجمركية بما يصل إلى <strong>150 دولارًا</strong>. فوق الحد، تنطبق الرسوم على <strong>قيمة العنصر الكاملة</strong>. (يتم استبعاد الشحن الدولي من اختبار الإعفاء من الرسوم الجمركية ولكن يتم إضافته إلى القيمة الخاضعة للرسوم الجمركية بمجرد فرض الضريبة.)';
+    } else {
+      $('ruleIco').textContent = '✈️';
+      $('ruleText').innerHTML = '<strong>الوصول من رحلة</strong> — يحصل كل مسافر على <strong>800 دولار أمريكي معفاة من الرسوم الجمركية</strong>. علاوة على ذلك، ينطبق المعدل المبسط على <strong>الفائض فقط</strong> (15% عام · 18% ملابس وأحذية، شامل ضريبة القيمة المضافة).';
+    }
+
+    /* --- clearance pill --- */
+    var pillText;
+    if (isTravel) {
+      pillText = 'بدل المسافر · 800 دولار للشخص الواحد' + (r.people > 1 ? ' × ' + r.people + 'الناس' : '');
+    } else {
+      pillText = r.clearanceType + '· الحد' + usd(r.limitUsd);
+      if (mode === 'us' && !r.listOk) pillText += '(تخليص عام حتى من الولايات المتحدة)';
+    }
+    $('clearancePill').textContent = pillText;
+
+    /* --- result header --- */
+    var eyebrow = isTravel
+      ? ('دخول الرحلة ·' + r.catName + '· بدل 800 دولار للشخص الواحد' + (r.people > 1 ? ' × ' + r.people + 'الناس' : ''))
+      : ((mode === 'us' ? 'من الولايات المتحدة' : 'من بلدان أخرى') + ' · ' + r.catName + ' · ' + r.clearanceType + '(الحد' + usd(r.limitUsd) + ')');
+    $('resultEyebrow').textContent = eyebrow;
+
+    var title, sub, badgeText, badgeClass;
+    if (empty) {
+      title = 'أدخل المبلغ';
+      sub = 'أدخل سعر السلعة وسنوضح على الفور ما إذا كانت معفاة من الرسوم الجمركية ومقدار الضريبة التي ستدفعها.';
+      badgeText = 'جاهز';
+      badgeClass = 'is-neutral';
+    } else if (exempt) {
+      title = '🎉 الإعفاء المتوقع من الرسوم الجمركية - 0 ضريبة وون كوري جنوبي';
+      sub = isTravel
+        ? ('إجمالي ما تم إنفاقه' + usd(r.price) + '≥ حد الإعفاء من الرسوم الجمركية' + usd(r.limitUsd))
+        : ('قيمة الحد' + usd(r.goodsUsd) + '≥ حد الإعفاء من الرسوم الجمركية' + usd(r.limitUsd));
+      badgeText = 'بدل';
+      badgeClass = 'is-exempt';
+    } else if (isTravel) {
+      title = 'الرسوم المستحقة - أكثر من الحد';
+      sub = 'إجمالي ما تم إنفاقه' + usd(r.price) + '- بدل' + usd(r.limitUsd) + '= خاضع للضريبة' + usd(r.taxableUsd);
+      badgeText = 'خاضع للضريبة';
+      badgeClass = 'is-taxed';
+    } else {
+      title = 'الرسوم المستحقة - أكثر من الحد';
+      sub = 'قيمة الحد' + usd(r.goodsUsd) + '(البند' + usd(r.price)
+        + (r.localShip > 0 ? '+ الشحن المحلي' + usd(r.localShip) : '') + ')';
+      badgeText = 'خاضع للضريبة';
+      badgeClass = 'is-taxed';
+    }
+    $('resultTitle').textContent = title;
+    $('resultSub').textContent = sub;
+    var badge = $('resultBadge');
+    badge.textContent = badgeText;
+    badge.className = 'status-badge ' + badgeClass;
+
+    /* --- total panel --- */
+    $('totalTax').textContent = fmt(r.totalTax);
+    $('purchaseTotal').textContent = won(r.purchaseKrw);
+    $('purchaseSub').textContent = (isTravel ? 'البند' : 'البضائع والشحن') + won(r.preTaxKrw) + '+ ضريبة' + won(r.totalTax);
+    $('totalPanel').classList.toggle('is-exempt', !empty && exempt);
+
+    var line;
+    if (empty) {
+      line = 'أدخل سعر السلعة وستظهر النتيجة على الفور.';
+    } else if (exempt) {
+      if (!isTravel && mode === 'us' && r.listOk && r.goodsUsd > 150) {
+        line = 'تحت حد التخليص المبسط الأمريكي البالغ 200 دولار، فهي معفاة من الرسوم الجمركية. نفس البند تحت التخليص العام (150 دولارًا) كان سيخضع للضريبة.';
+      } else if (isTravel) {
+        line = '800 دولار للفرد ×' + r.people + 'الناس =' + usd(r.limitUsd) + 'أو أقل، لذلك يتم التنازل عن الرسوم وضريبة القيمة المضافة.';
+      } else {
+        line = 'حد الإعفاء من الرسوم الجمركية' + usd(r.limitUsd) + 'أو أقل، لذا فإن الرسوم وضريبة القيمة المضافة تبلغ 0 وون كوري.';
+      }
+    } else if (isTravel) {
+      line = '800 دولار للفرد ×' + r.people + 'الناس =' + usd(r.limitUsd) + 'انتهى' + usd(r.price - r.limitUsd) + '- يتم فرض ضريبة على هذا الفائض فقط بالمعدل المبسط.';
+    } else {
+      line = 'حد الإعفاء من الرسوم الجمركية' + usd(r.limitUsd) + '' + usd(r.goodsUsd - r.limitUsd) + 'أكثر من - تنطبق الضريبة على قيمة السلعة الكاملة (' + won(r.baseKrw) + ')';
+    }
+    $('resultLine').textContent = line;
+
+    /* --- gauge --- */
+    var pct = r.limitUsd > 0 ? (r.valueForLimit / r.limitUsd) * 100 : 0;
+    $('gaugeVal').textContent = usd(r.valueForLimit) + ' / ' + usd(r.limitUsd) + ' · ' + Math.round(pct) + '%';
+    $('gaugeFill').style.width = Math.max(0, Math.min(100, pct)) + '%';
+    $('gaugeBox').classList.toggle('is-over', !empty && !exempt);
+    var gaugeNote;
+    if (empty) {
+      gaugeNote = 'يستخدم اختبار الحد' + (isTravel ? 'إجمالي ما تم إنفاقه' : 'قيمة السلعة (السلعة + الشحن المحلي)') + '.';
+    } else if (exempt) {
+      gaugeNote = 'حتى الحد:' + usd(r.limitUsd - r.valueForLimit) + 'من الغرفة المتبقية -'
+        + (isTravel ? 'يستخدم اختبار الحد إجمالي الإنفاق.' : 'يعتمد تحديد الإعفاء الجمركي على سعر المنتج (سعر المنتج + تكلفة الشحن المحلي).');
+    } else if (isTravel) {
+      gaugeNote = 'تجاوز الحد:' + usd(r.valueForLimit - r.limitUsd) + '- يتم فرض ضريبة على هذا الفائض فقط بالمعدل المبسط.';
+    } else {
+      gaugeNote = '' + usd(r.valueForLimit - r.limitUsd) + 'فوق الحد — تنطبق الضريبة على قيمة العنصر بالكامل، وليس فقط الزيادة.';
+    }
+    $('gaugeNote').textContent = gaugeNote;
+
+    /* --- tax tiles --- */
+    if (empty || exempt) {
+      $('baseValue').textContent = '0 وون كوري جنوبي';
+      $('baseSub').textContent = exempt ? (isTravel ? 'ضمن حدود الإعفاء من الرسوم الجمركية' : 'تخليص معفاة من الرسوم الجمركية') : 'في انتظار مبلغ';
+    } else {
+      $('baseValue').textContent = won(r.baseKrw);
+      $('baseSub').textContent = usd(isTravel ? r.taxableUsd : r.dutiableUsd) + ' × ' + fmt(r.fx) + 'وون كوري جنوبي';
+    }
+
+    if (isTravel) {
+      if (r.itVatOnly) {
+        $('dutyCap').textContent = 'الرسوم المقدرة (0%)';
+        $('dutyVal').textContent = '0 وون كوري جنوبي';
+        $('dutySub').textContent = exempt ? 'بدل' : 'معدات تكنولوجيا المعلومات - لم يتم تطبيق المعدل المبسط';
+        $('vatCap').textContent = 'ضريبة القيمة المضافة المقدرة (10%)';
+        $('vatVal').textContent = won(r.vat);
+        $('vatSub').textContent = exempt ? 'بدل' : (fmt(r.baseKrw) + ' × 10%');
+        $('taxTotalSub').textContent = exempt ? 'تم التنازل عن الرسوم وضريبة القيمة المضافة' : '0% رسوم + 10% ضريبة القيمة المضافة';
+      } else {
+        $('dutyCap').textContent = 'الضريبة المقدرة (المعدل المبسط' + (cat === 'bag' ? '15%·45%' : r.travelRate + '%') + ')';
+        $('dutyVal').textContent = won(r.simplifiedTax);
+        if (exempt) {
+          $('dutySub').textContent = 'بدل';
+        } else if (cat === 'bag') {
+          $('dutySub').textContent = '15% (45% على الجزء الذي يزيد عن 1,923,000 وون كوري لكل قطعة)';
+        } else {
+          $('dutySub').textContent = fmt(r.baseKrw) + ' × ' + r.travelRate + '%';
+        }
+        $('vatCap').textContent = 'ضريبة القيمة المضافة المقدرة';
+        $('vatVal').textContent = '0 وون كوري جنوبي';
+        $('vatSub').textContent = exempt ? 'بدل' : 'متضمن في السعر المبسط - لا توجد ضريبة قيمة مضافة إضافية';
+        $('taxTotalSub').textContent = exempt ? 'تم التنازل عن الرسوم وضريبة القيمة المضافة' : 'المعدل المبسط (شامل ضريبة القيمة المضافة)';
+      }
+    } else {
+      $('dutyCap').textContent = r.directRate === 0 ? 'الرسوم المقدرة (0%)' : 'الرسوم الجمركية المقدرة';
+      $('dutyVal').textContent = won(r.duty);
+      if (exempt) {
+        $('dutySub').textContent = r.directRate === 0 ? 'معدات تكنولوجيا المعلومات - 0% واجب' : 'بدل';
+      } else if (r.directRate === 0) {
+        $('dutySub').textContent = 'معدات تكنولوجيا المعلومات - 0% واجب';
+      } else {
+        $('dutySub').textContent = fmt(r.baseKrw) + ' × ' + r.directRate + '%';
+      }
+      $('vatCap').textContent = 'ضريبة القيمة المضافة المقدرة (10%)';
+      $('vatVal').textContent = won(r.vat);
+      if (exempt) {
+        $('vatSub').textContent = 'بدل';
+      } else if (r.directRate === 0) {
+        $('vatSub').textContent = fmt(r.baseKrw) + ' × 10%';
+      } else {
+        $('vatSub').textContent = '(' + fmt(r.baseKrw) + ' + ' + fmt(r.duty) + ') × 10%';
+      }
+      $('taxTotalSub').textContent = exempt ? 'تم التنازل عن الرسوم وضريبة القيمة المضافة' : 'الرسوم الجمركية + ضريبة القيمة المضافة · مقربة إلى أقرب 10 وون كوري';
+    }
+    $('taxTotalVal').textContent = won(r.totalTax);
+
+    /* --- travel 자진신고 감면 --- */
+    var showDiscount = isTravel && !exempt && r.discount > 0;
+    $('discountRow').hidden = !showDiscount;
+    if (showDiscount) {
+      $('discountVal').textContent = '−' + won(r.discount) + '→ إذا أعلن طوعا:' + won(r.totalTax - r.discount);
+    }
+
+    /* --- basis list --- */
+    if (isTravel) {
+      $('basisClearance').textContent = 'بدل المسافر · 800 دولار للشخص الواحد ×' + r.people + 'الناس =' + usd(r.limitUsd) + 'بدل';
+      $('basisRate').textContent = r.itVatOnly
+        ? 'معدات تكنولوجيا المعلومات - رسوم 0% · ضريبة القيمة المضافة 10% فقط'
+        : (cat === 'bag' ? 'معدل الضريبة البسيط على الحقائب والمحافظ: 15% (45% على العناصر التي تتجاوز 1,923,000 وون كوري لكل وحدة)' : r.catName + 'معدل مبسط' + r.travelRate + '%');
+      $('basisTax').textContent = r.itVatOnly
+        ? 'ضريبة القيمة المضافة = القيمة الخاضعة للرسوم الجمركية × 10% (لا يتم تطبيق المعدل المبسط)'
+        : 'معدل الضريبة المبسط مبلغ الضريبة = القيمة الخاضعة للضريبة';
+      $('basisBasis').textContent = 'السعر الخاضع للضريبة = (إجمالي سعر الشراء − 800 دولار للشخص الواحد × عدد الأشخاص) × سعر الصرف';
+    } else {
+      $('basisClearance').textContent = (mode === 'us' ? 'الولايات المتحدة' : 'بلدان أخرى') + r.clearanceType + '· حد الإعفاء من الرسوم الجمركية' + usd(r.limitUsd);
+      $('basisRate').textContent = r.catName + (cat === 'electronics' ? (state.elec === 'it' ? '(معدات تكنولوجيا المعلومات)' : '(الأجهزة المنزلية)') : '')
+        + 'واجب' + r.directRate + '%';
+      $('basisTax').textContent = 'الرسوم = القيمة الخاضعة للرسوم × المعدل · ضريبة القيمة المضافة = (القيمة الخاضعة للرسوم + الرسوم) × 10%';
+      $('basisBasis').textContent = 'القيمة الخاضعة للرسوم = (الصنف + الشحن المحلي + الشحن الدولي) × السعر';
+    }
+    $('basisFx').textContent = 'معدل' + fmt(r.fx) + 'وون كوري/دولار أمريكي (الافتراضي 1,450)';
+    $('basisNote').textContent = isTravel
+      ? 'تستخدم سلع المسافرين المعدل المبسط (الرسوم الجمركية + ضريبة القيمة المضافة مجتمعة)، لذلك لا تتم إضافة ضريبة القيمة المضافة بشكل منفصل. قد تستخدم المشروبات الكحولية والتبغ والحقائب الفاخرة والساعات والمجوهرات أسعارًا أو ضرائب أخرى، ويبلغ خصم الإقرار الطوعي 30% من الضريبة المبسطة (ما يصل إلى 200000 وون كوري للشخص الواحد). الضريبة الفعلية تعتمد على قرار الجمارك.'
+      : 'تعتمد الضريبة الفعلية على تصنيف النظام المنسق والمنشأ (أسعار اتفاقية التجارة الحرة) وسعر الصرف الجمركي وقرار المسؤول. الكحول والتبغ والحقائب الفاخرة والساعات والمجوهرات قد تضيف ضريبة غير مباشرة أو ضريبة على المشروبات الكحولية. يمكن تقييم العناصر التي تم شراؤها من نفس البائع في نفس اليوم وتم تسليمها بشكل منفصل معًا.';
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.mode = p.mode;
+    state.cat = p.cat;
+    state.elec = p.elec;
+    state.beauty = p.beauty;
+    state.people = p.people;
+    state.preset = key;
+    $('priceUsd').value = String(p.price);
+    $('localShip').value = String(p.local);
+    $('intlShip').value = String(p.intl);
+    $('fx').value = String(p.fx);
+    $('bottles').value = String(p.bottles);
+    render();
+  }
+
+  function clearPreset() {
+    if (state.preset !== null) {
+      state.preset = null;
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+    }
+  }
+
+  function buildSummary() {
+    if (!last) return '';
+    var r = last;
+    var lines = [];
+    if (r.isTravel) {
+      lines.push('📦 تقدير جمركي للرحلة الوصول');
+      lines.push('• السيناريو: الوصول من رحلة ·' + r.catName + '· بدل 800 دولار للشخص الواحد' + (r.people > 1 ? ' × ' + r.people + 'الناس' : ''));
+      lines.push('• إجمالي الإنفاق:' + usd(r.price) + '/ حد الإعفاء من الرسوم الجمركية' + usd(r.limitUsd));
+      if (r.exempt) {
+        lines.push('• من المتوقع أن تكون معفاة من الرسوم الجمركية — لا توجد رسوم أو ضريبة القيمة المضافة');
+      } else {
+        lines.push('• القيمة الخاضعة للرسوم الجمركية:' + usd(r.taxableUsd) + ' × ' + fmt(r.fx) + 'وون كوري =' + won(r.baseKrw));
+        if (r.itVatOnly) {
+          lines.push('• الرسوم المقدرة: 0 وون كوري (معدات تكنولوجيا المعلومات - لا يتم تطبيق السعر المبسط)');
+          lines.push('• ضريبة القيمة المضافة المقدرة (10%):' + won(r.vat));
+        } else {
+          lines.push('• الضريبة المقدرة (المعدل المبسط' + (r.cat === 'bag' ? '15%·45%' : r.travelRate + '%') + '): ' + won(r.simplifiedTax));
+          lines.push('• ضريبة القيمة المضافة المقدرة: 0 وون كوري (متضمنة في المعدل المبسط)');
+        }
+        lines.push('• الضريبة المقدرة للدفع:' + won(r.totalTax));
+        if (r.discount > 0) {
+          lines.push('• مع خصم الإقرار الطوعي (30%، حتى 200,000 وون كوري):' + won(r.totalTax - r.discount) + '(خصم' + won(r.discount) + ')');
+        }
+      }
+      lines.push('• الكل في الكل:' + won(r.purchaseKrw));
+    } else {
+      lines.push('📦 تقدير الجمارك وضريبة القيمة المضافة');
+      lines.push('• السيناريو:' + (r.mode === 'us' ? 'من الولايات المتحدة' : 'من بلدان أخرى') + ' · ' + r.catName + ' · ' + r.clearanceType + '(حدود الإعفاء من الرسوم الجمركية' + usd(r.limitUsd) + ')');
+      lines.push('• قيمة الحد:' + usd(r.goodsUsd) + '(البند' + usd(r.price) + (r.localShip > 0 ? '+ الشحن المحلي' + usd(r.localShip) : '') + ')');
+      if (r.exempt) {
+        lines.push('• من المتوقع أن تكون معفاة من الرسوم الجمركية — لا توجد رسوم أو ضريبة القيمة المضافة');
+      } else {
+        lines.push('• القيمة الخاضعة للرسوم الجمركية:' + usd(r.dutiableUsd) + ' × ' + fmt(r.fx) + 'وون كوري =' + won(r.baseKrw));
+        lines.push('• الرسوم المقدرة (' + r.directRate + '%): ' + won(r.duty));
+        lines.push('• ضريبة القيمة المضافة المقدرة (10%):' + won(r.vat));
+        lines.push('• الضريبة المقدرة للدفع:' + won(r.totalTax));
+      }
+      lines.push('• الكل في الكل:' + won(r.purchaseKrw));
+    }
+    lines.push('يعتمد التقدير المرجعي على قواعد الجمارك الكورية · تعتمد الضريبة الفعلية على تصنيف النظام المنسق وسعر الصرف وقرار الجمارك.');
+    return lines.join('\n');
+  }
+
+  function showToast(msg) {
+    var toast = $('toast');
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2600);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copySummary() {
+    var text = buildSummary();
+    var btn = $('copyBtn');
+    var finish = function (ok) {
+      showToast(ok
+        ? 'تم نسخ الملخص! الصقها في الدردشة الجماعية 💬'
+        : 'لا يمكن النسخ تلقائيا. اضغط لفترة طويلة على النتيجة لنسخها يدويًا.');
+      if (ok) {
+        btn.classList.add('is-done');
+        btn.textContent = '✅ منقول!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          btn.classList.remove('is-done');
+          btn.textContent = DEFAULT_COPY_LABEL;
+        }, 1900);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { finish(true); },
+        function () { finish(legacyCopy(text)); }
+      );
+    } else {
+      finish(legacyCopy(text));
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.querySelectorAll('.mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('.cat-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.cat = btn.getAttribute('data-cat');
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-elec]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.elec = btn.getAttribute('data-elec');
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-beauty]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.beauty = btn.getAttribute('data-beauty');
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-people]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.people = Number(btn.getAttribute('data-people')) || 1;
+      clearPreset();
+      render();
+    });
+  });
+  document.querySelectorAll('.preset-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyPreset(btn.getAttribute('data-preset'));
+    });
+  });
+
+  var CLEAN = {
+    priceUsd: { min: 0, max: 100000000, def: 0, decimals: true },
+    localShip: { min: 0, max: 100000000, def: 0, decimals: true },
+    intlShip: { min: 0, max: 100000000, def: 0, decimals: true },
+    fx: { min: 1, max: 100000, def: DEFAULT_FX, decimals: false },
+    bottles: { min: 1, max: 99, def: 1, decimals: false }
+  };
+
+  Object.keys(CLEAN).forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      clearPreset();
+      render();
+    });
+    el.addEventListener('focus', function () {
+      if (el.value !== '') el.select();
+    });
+    el.addEventListener('blur', function () {
+      var cfg = CLEAN[id];
+      var v = parseFloat(el.value);
+      if (!isFinite(v) || v < 0) v = cfg.def;
+      if (v < cfg.min) v = cfg.min;
+      if (v > cfg.max) v = cfg.max;
+      el.value = cfg.decimals ? String(Math.round(v * 100) / 100) : String(Math.round(v));
+      render();
+    });
+  });
+
+  $('copyBtn').addEventListener('click', copySummary);
+
+  /* ---------- 시작 ---------- */
+  render();
+
+})();
+</script>
+<script src="https://s.skimresources.com/js/315282X1804148.skimlinks.js" type="text/javascript"></script>
+</body>
+</html>

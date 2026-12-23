@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#eaf4ff" name="theme-color"/>
+<title>✈️ यात्रा बजट कैलकुलेटर - 30 सेकंड में पारिवारिक और एकल यात्रा की लागत | कुल्टेम की पसंद</title>
+<meta content="अपनी अगली यात्रा की योजना कुछ ही सेकंड में बनाएं। 21 लोकप्रिय गंतव्यों - टोक्यो, ओसाका, दा नांग, पेरिस, रोम, लंदन, न्यूयॉर्क और अन्य में से चुनें - और उड़ानों, होटलों, भोजन, पर्यटन और बफर के लिए प्रति व्यक्ति यथार्थवादी कुल बजट और लागत प्राप्त करें।" name="description"/>
+<meta content="✈️ परिवारों और एकल यात्राओं के लिए यात्रा बजट कैलकुलेटर" property="og:title"/>
+<meta content="एक गंतव्य चुनें और यथार्थवादी संख्याएँ स्वचालित रूप से भर जाती हैं - उड़ानें, होटल, भोजन, पर्यटन और बफर एक ही बार में।" property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" rel="icon"/>
+<style>
+    :root {
+      --bg: #f2f7fd;
+      --surface: #ffffff;
+      --ink: #121c2b;
+      --ink-2: #4b5b6e;
+      --ink-3: #74859a;
+      --ink-4: #9aa8b8;
+      --line: #e3eaf2;
+      --line-soft: #eef3f9;
+      --sky: #3182f6;
+      --sky-dark: #1b64da;
+      --sky-soft: #e8f2ff;
+      --sky-line: #c8dfff;
+      --coral: #ff6b3d;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --teal: #14b8a6;
+      --violet: #7c5cfc;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #dcecff 0%, rgba(220, 236, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #fff0e2 0%, rgba(255, 240, 226, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- top bar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--sky-dark); border-color: var(--sky-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 6px 11px; border-radius: 999px;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--sky); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(26px, 5.4vw, 38px); font-weight: 900;
+      letter-spacing: -.03em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 560px; line-height: 1.6;
+    }
+    .hero-sub strong { color: var(--sky-dark); font-weight: 800; }
+
+    /* ---------- cards ---------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(227, 234, 242, .9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    .card + .card { margin-top: 16px; }
+    .card-title {
+      margin: 0 0 14px; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card-title small { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-left: auto; }
+    .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--sky-soft); color: var(--sky-dark);
+      font-size: 12px; font-weight: 800; flex: none;
+    }
+
+    main.wrap { padding-bottom: 28px; }
+
+    /* ---------- presets ---------- */
+    .preset-card { margin-top: 6px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .preset-btn {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 13px 8px 12px; border-radius: 16px; cursor: pointer;
+      background: #fff; border: 1.5px solid var(--line);
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .1s ease;
+    }
+    .preset-btn:hover { border-color: var(--sky-line); transform: translateY(-1px); }
+    .preset-btn:active { transform: translateY(0); }
+    .preset-btn.is-active {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, #f3f9ff 0%, #e7f2ff 100%);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .13);
+    }
+    .preset-rank {
+      position: absolute; top: 8px; left: 10px;
+      font-size: 10px; font-weight: 800; line-height: 1; color: var(--ink-4);
+      font-variant-numeric: tabular-nums;
+    }
+    .preset-btn.is-active .preset-rank { color: var(--sky); }
+    .preset-emoji { font-size: 22px; line-height: 1.2; }
+    .preset-name { font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; }
+    .preset-btn.is-active .preset-name { color: var(--sky-dark); }
+    .preset-sub { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .preset-note { margin: 12px 2px 0; font-size: 11.5px; font-weight: 600; line-height: 1.5; color: var(--ink-3); }
+
+    /* ---------- layout ---------- */
+    .calc-layout {
+      display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+      gap: 16px; align-items: start; margin-top: 16px;
+    }
+    .form-col { min-width: 0; }
+    .result-col { min-width: 0; position: sticky; top: 16px; }
+
+    /* ---------- fields ---------- */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field-label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); padding-left: 2px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input[type="number"] {
+      width: 100%; min-width: 0;
+      padding: 11px 30px 11px 11px;
+      font-family: inherit; font-size: 16.5px; font-weight: 800; color: var(--ink);
+      text-align: right; letter-spacing: -.01em;
+      background: #f7fafd; border: 1.5px solid var(--line); border-radius: 12px;
+      outline: none; -moz-appearance: textfield; appearance: textfield;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"]:focus {
+      border-color: var(--sky); background: #fff;
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .14);
+    }
+    input[type="number"]::placeholder { color: var(--ink-4); font-weight: 600; }
+    .unit {
+      position: absolute; right: 11px; font-size: 12.5px; font-weight: 700;
+      color: var(--ink-3); pointer-events: none;
+    }
+
+    /* ---------- cost rows ---------- */
+    .cost-list { display: flex; flex-direction: column; }
+    .cost-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 0; border-bottom: 1px dashed var(--line-soft);
+      cursor: text;
+    }
+    .cost-row:first-child { padding-top: 2px; }
+    .cost-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .cost-ico {
+      width: 36px; height: 36px; flex: none; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .ico-flight { background: #e8f2ff; }
+    .ico-lodging { background: #f0ecff; }
+    .ico-food { background: #fff0e9; }
+    .ico-tours { background: #e3f8f4; }
+    .ico-misc { background: #eef2f6; }
+    .ico-buffer { background: #fff6e0; }
+    .cost-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .cost-label { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+    .cost-hint { font-size: 11.5px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+    .cost-row .input-wrap { margin-left: auto; width: clamp(116px, 36vw, 152px); flex: none; }
+    .cost-row .input-wrap.is-percent { width: 92px; }
+
+    .buffer-quick {
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+      margin-top: 10px; flex-wrap: wrap;
+    }
+    .buffer-quick span { font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin-right: auto; }
+    .buffer-chip {
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line); background: #fff;
+      font-size: 12px; font-weight: 700; color: var(--ink-2);
+      transition: all .12s ease;
+    }
+    .buffer-chip:hover { border-color: var(--sky-line); color: var(--sky-dark); }
+    .buffer-chip.is-active { background: var(--sky-soft); border-color: var(--sky); color: var(--sky-dark); }
+
+    /* ---------- result card ---------- */
+    .result-card { padding: 16px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .result-trip { margin: 0 0 2px; font-size: 12.5px; font-weight: 800; color: var(--sky-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+    .result-chip {
+      flex: none; font-size: 11.5px; font-weight: 800; color: var(--ink-2);
+      background: #f2f6fb; border: 1px solid var(--line); border-radius: 999px;
+      padding: 5px 10px; white-space: nowrap;
+    }
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #1b64da 0%, #3182f6 55%, #4aa3ff 100%);
+      color: #fff; box-shadow: 0 10px 22px rgba(27, 100, 218, .26);
+    }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .88; letter-spacing: .01em; }
+    .total {
+      margin: 3px 0 10px; display: flex; align-items: baseline; justify-content: flex-end; gap: 3px;
+      font-weight: 900; letter-spacing: -.03em; line-height: 1.1;
+    }
+    #totalBudget { font-size: clamp(30px, 8.6vw, 38px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 17px; font-weight: 800; opacity: .9; }
+    .per-person {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, .16);
+      font-size: 13px; font-weight: 700;
+    }
+    .per-person strong { font-size: 16px; font-weight: 900; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+
+    .bars { margin-top: 16px; display: flex; flex-direction: column; gap: 11px; }
+    .bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .bar-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-flight { background: #3182f6; }
+    .dot-lodging { background: #7c5cfc; }
+    .dot-food { background: #ff6b3d; }
+    .dot-tours { background: #14b8a6; }
+    .dot-misc { background: #8b95a1; }
+    .bar-val { display: inline-flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+    .bar-val strong { font-size: 13px; font-weight: 800; }
+    .bar-val em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--ink-3); min-width: 30px; text-align: right; }
+    .bar-track { height: 9px; border-radius: 999px; background: #edf2f8; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width .35s cubic-bezier(.22, .8, .3, 1); }
+    .fill-flight { background: linear-gradient(90deg, #3182f6, #5ea6ff); }
+    .fill-lodging { background: linear-gradient(90deg, #7c5cfc, #a18bff); }
+    .fill-food { background: linear-gradient(90deg, #ff6b3d, #ff9a70); }
+    .fill-tours { background: linear-gradient(90deg, #14b8a6, #4ed6c6); }
+    .fill-misc { background: linear-gradient(90deg, #8b95a1, #b1bac5); }
+
+    .subtotal-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 6px; }
+    .subtotal-line { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .subtotal-line em { font-style: normal; color: var(--ink-3); font-weight: 700; margin-left: 4px; }
+    .subtotal-line.buffer-line { color: #b45309; }
+    .subtotal-line.buffer-line span { display: inline-flex; align-items: center; gap: 4px; }
+
+    .copy-btn {
+      margin-top: 15px; width: 100%; min-height: 52px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 15px; cursor: pointer;
+      background: linear-gradient(135deg, #1b64da 0%, #3182f6 100%);
+      color: #fff; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
+      box-shadow: 0 8px 18px rgba(27, 100, 218, .24);
+      transition: transform .1s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .copy-btn:hover { filter: brightness(1.05); }
+    .copy-btn:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(27, 100, 218, .22); }
+    .copy-btn.is-done { background: linear-gradient(135deg, #0e9f6e 0%, #10b981 100%); box-shadow: 0 8px 18px rgba(16, 185, 129, .24); }
+    .result-note { margin: 10px 2px 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-3); font-weight: 500; }
+
+    /* ---------- tours ---------- */
+    .tours { margin-top: 30px; }
+    .tours-head { margin-bottom: 12px; }
+    .eyebrow { margin: 0 0 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: var(--coral); text-transform: uppercase; }
+    .tours-head h2 { margin: 0; font-size: clamp(20px, 4.2vw, 24px); font-weight: 900; letter-spacing: -.03em; }
+    .tours-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+    .disclosure {
+      display: flex; gap: 9px; align-items: flex-start;
+      padding: 11px 13px; border-radius: 13px;
+      background: #fff8ec; border: 1px solid #f6e2ba;
+      font-size: 12px; line-height: 1.55; color: #7a5a1e; font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .disclosure .info-dot {
+      flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%;
+      background: var(--amber); color: #fff; font-size: 11px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .disclosure p { margin: 0; }
+
+    .tour-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tour-card {
+      position: relative; display: flex; flex-direction: column; gap: 9px;
+      padding: 16px; border-radius: 18px; text-decoration: none;
+      background: var(--surface); border: 1.5px solid var(--line);
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .03);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .tour-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--sky-line); }
+    .tour-card.is-match {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .10), var(--shadow-card);
+    }
+    .tour-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .tour-ico {
+      width: 42px; height: 42px; border-radius: 13px; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+      background: #eef5ff;
+    }
+    .tour-chip {
+      font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .chip-dubai { background: #fff1e6; color: #c2410c; }
+    .chip-danang { background: #e6f8f2; color: #047857; }
+    .match-badge {
+      display: none; margin-left: auto;
+      font-size: 10.5px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .tour-card.is-match .match-badge { display: inline-flex; }
+    .tour-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+    .tour-sub { margin: 0; font-size: 12px; color: var(--ink-3); font-weight: 600; line-height: 1.4; }
+    .tour-desc { margin: 0; font-size: 13px; color: var(--ink-2); font-weight: 500; line-height: 1.55; }
+    .tour-cta {
+      margin-top: auto; padding-top: 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .platform { font-size: 12px; font-weight: 800; }
+    .platform.viator { color: #15803d; }
+    .platform.myrealtrip { color: #e14b2e; }
+    .tour-go {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 13px; font-weight: 800; color: var(--sky-dark);
+    }
+    .tour-card:hover .tour-go { text-decoration: underline; }
+
+    .home-banner {
+      margin-top: 26px; display: flex; align-items: center; gap: 13px;
+      padding: 16px 18px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #eef5ff 100%);
+      border: 1.5px solid var(--sky-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 44px; height: 44px; border-radius: 13px; background: #ffe9df; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 15px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 20px; color: var(--sky-dark); flex: none; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 720px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--sky-dark); border-bottom-color: var(--sky-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #16202e; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 880px) {
+      .calc-layout { grid-template-columns: 1fr; }
+      .result-col { position: static; }
+      .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+      .preset-btn { padding: 11px 2px 9px; border-radius: 13px; }
+      .preset-rank { top: 5px; left: 6px; font-size: 9px; }
+      .preset-emoji { font-size: 19px; }
+      .preset-name { font-size: 12px; }
+      .preset-sub { font-size: 10.5px; }
+      .preset-note { margin-top: 10px; font-size: 11px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .tour-grid { grid-template-columns: 1fr; }
+      .cost-hint { font-size: 11px; }
+      .result-card { padding: 14px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 340px) {
+      .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .preset-name { font-size: 13px; }
+      .preset-sub { font-size: 11px; }
+    }
+    @media (max-width: 360px) {
+      .grid-3 { gap: 7px; }
+      input[type="number"] { font-size: 15px; padding-left: 8px; padding-right: 26px; }
+      .unit { right: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  
+    /* ---------- kkultem language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- kkultem language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://kkultem.github.io/hi/travel-calc/" rel="canonical"/> <link href="https://kkultem.github.io/travel-calc/" hreflang="ko" rel="alternate"/>
+<link href="https://kkultem.github.io/en/travel-calc/" hreflang="en" rel="alternate"/>
+<link href="https://kkultem.github.io/es/travel-calc/" hreflang="es" rel="alternate"/>
+<link href="https://kkultem.github.io/fr/travel-calc/" hreflang="fr" rel="alternate"/>
+<link href="https://kkultem.github.io/ar/travel-calc/" hreflang="ar" rel="alternate"/>
+<link href="https://kkultem.github.io/pt/travel-calc/" hreflang="pt" rel="alternate"/>
+<link href="https://kkultem.github.io/ja/travel-calc/" hreflang="ja" rel="alternate"/>
+<link href="https://kkultem.github.io/zh/travel-calc/" hreflang="zh" rel="alternate"/>
+<link href="https://kkultem.github.io/de/travel-calc/" hreflang="de" rel="alternate"/>
+<link href="https://kkultem.github.io/hi/travel-calc/" hreflang="hi" rel="alternate"/>
+<link href="https://kkultem.github.io/id/travel-calc/" hreflang="id" rel="alternate"/>
+<link href="https://kkultem.github.io/en/travel-calc/" hreflang="x-default" rel="alternate"/>
+<meta content="https://kkultem.github.io/hi/travel-calc/" property="og:url"/><meta content="hi_IN" property="og:locale"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/hi/travel-calc/#webapp",
+      "name": "✈️ परिवारों और एकल यात्राओं के लिए यात्रा बजट कैलकुलेटर",
+      "url": "https://kkultem.github.io/hi/travel-calc/",
+      "description": "अपनी अगली यात्रा की योजना कुछ ही सेकंड में बनाएं। 21 लोकप्रिय गंतव्यों - टोक्यो, ओसाका, दा नांग, पेरिस, रोम, लंदन, न्यूयॉर्क और अन्य में से चुनें - और उड़ानों, होटलों, भोजन, पर्यटन और बफर के लिए प्रति व्यक्ति यथार्थवादी कुल बजट और लागत प्राप्त करें।",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "hi",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "kkultem Picks",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/hi/travel-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "kkultem Picks",
+          "item": "https://kkultem.github.io/hi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "✈️ परिवारों और एकल यात्राओं के लिए यात्रा बजट कैलकुलेटर",
+          "item": "https://kkultem.github.io/hi/travel-calc/"
+        }
+      ]
+    }
+  ]
+}
+  </script></head>
+<body>
+
+
+<nav aria-label="Language" class="kk-langbar">
+<div class="kk-langbar-inner">
+<span class="kk-langbar-label">🌐 Language</span>
+<div class="kk-langbar-links">
+<a href="/travel-calc/" hreflang="ko" lang="ko">한국어</a>
+<a href="/en/travel-calc/" hreflang="en" lang="en">English</a>
+<a href="/es/travel-calc/" hreflang="es" lang="es">Español</a>
+<a href="/fr/travel-calc/" hreflang="fr" lang="fr">Français</a>
+<a href="/ar/travel-calc/" hreflang="ar" lang="ar">العربية</a>
+<a href="/pt/travel-calc/" hreflang="pt" lang="pt">Português</a>
+<a href="/ja/travel-calc/" hreflang="ja" lang="ja">日本語</a>
+<a href="/zh/travel-calc/" hreflang="zh" lang="zh-CN">中文</a>
+<a href="/de/travel-calc/" hreflang="de" lang="de">Deutsch</a>
+<a aria-current="page" href="/hi/travel-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="/id/travel-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+</div>
+</div>
+</nav><nav aria-label="Language" class="kk-langbar">
+<div class="kk-langbar-inner">
+<span class="kk-langbar-label">🌐 Language</span>
+<div class="kk-langbar-links">
+<a aria-current="page" href="/travel-calc/" hreflang="ko" lang="ko">한국어</a>
+<a href="/en/travel-calc/" hreflang="en" lang="en">English</a>
+<a href="/es/travel-calc/" hreflang="es" lang="es">Español</a>
+<a href="/fr/travel-calc/" hreflang="fr" lang="fr">Français</a>
+<a href="/ar/travel-calc/" hreflang="ar" lang="ar">العربية</a>
+<a href="/pt/travel-calc/" hreflang="pt" lang="pt">Português</a>
+<a href="/ja/travel-calc/" hreflang="ja" lang="ja">日本語</a>
+<a href="/zh/travel-calc/" hreflang="zh" lang="zh-CN">中文</a>
+<a href="/de/travel-calc/" hreflang="de" lang="de">Deutsch</a>
+<a href="/hi/travel-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="/id/travel-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+</div>
+</div>
+</nav>
+<div class="topbar">
+<div class="wrap topbar-inner">
+<a class="home-pill" href="../">← कुल्टेम की पसंद</a>
+<span class="topbar-badge">मुफ़्त कैलकुलेटर</span>
+</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<p class="hero-eyebrow">Trip Budget Calculator</p>
+<h1>✈️ यात्रा बजट कैलकुलेटर</h1>
+<p class="hero-sub">उड़ानें, रहना, भोजन और पर्यटन - पारिवारिक यात्रा या एकल अवकाश, इसमें केवल <strong>30 सेकंड</strong> लगते हैं।<br/>बस अपना गंतव्य चुनें और यथार्थवादी डिफ़ॉल्ट स्वयं भर जाएंगे।</p>
+</div>
+</header>
+<main class="wrap">
+<!-- 1. 여행지 프리셋 -->
+<section aria-label="यात्रा गंतव्य प्रीसेट" class="card preset-card">
+<h2 class="card-title"><span class="num">1</span> आप कहां जा रहे हैं?</h2>
+<div aria-label="यात्रा गंतव्य प्रीसेट का चयन करें" class="preset-grid" role="group">
+<button aria-pressed="false" class="preset-btn" data-preset="tokyo" type="button">
+<span aria-hidden="true" class="preset-rank">1</span>
+<span aria-hidden="true" class="preset-emoji">🗼</span>
+<span class="preset-name">टोक्यो, जापान</span>
+<span class="preset-sub">3 रातें · 4 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="fukuoka" type="button">
+<span aria-hidden="true" class="preset-rank">2</span>
+<span aria-hidden="true" class="preset-emoji">🍜</span>
+<span class="preset-name">फुकुओका</span>
+<span class="preset-sub">2 रातें · 3 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="osaka" type="button">
+<span aria-hidden="true" class="preset-rank">3</span>
+<span aria-hidden="true" class="preset-emoji">🐙</span>
+<span class="preset-name">ओसाका</span>
+<span class="preset-sub">3 रातें · 4 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="nhatrang" type="button">
+<span aria-hidden="true" class="preset-rank">4</span>
+<span aria-hidden="true" class="preset-emoji">🌊</span>
+<span class="preset-name">न्हा ट्रांग</span>
+<span class="preset-sub">4 रातें · 6 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="bali" type="button">
+<span aria-hidden="true" class="preset-rank">5</span>
+<span aria-hidden="true" class="preset-emoji">🌴</span>
+<span class="preset-name">बाली</span>
+<span class="preset-sub">4 रातें · 6 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="danang" type="button">
+<span aria-hidden="true" class="preset-rank">6</span>
+<span aria-hidden="true" class="preset-emoji">🏖️</span>
+<span class="preset-name">दा नांग</span>
+<span class="preset-sub">4 रातें · 6 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="bangkok" type="button">
+<span aria-hidden="true" class="preset-rank">7</span>
+<span aria-hidden="true" class="preset-emoji">🐘</span>
+<span class="preset-name">बैंकाक</span>
+<span class="preset-sub">3 रातें · 5 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="sapporo" type="button">
+<span aria-hidden="true" class="preset-rank">8</span>
+<span aria-hidden="true" class="preset-emoji">❄️</span>
+<span class="preset-name">सपोरो</span>
+<span class="preset-sub">3 रातें · 4 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="taipei" type="button">
+<span aria-hidden="true" class="preset-rank">9</span>
+<span aria-hidden="true" class="preset-emoji">🏮</span>
+<span class="preset-name">ताइपे</span>
+<span class="preset-sub">3 रातें · 4 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="phuquoc" type="button">
+<span aria-hidden="true" class="preset-rank">10</span>
+<span aria-hidden="true" class="preset-emoji">🏝️</span>
+<span class="preset-name">फु क्वोक</span>
+<span class="preset-sub">4 रातें · 6 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="dubai" type="button">
+<span aria-hidden="true" class="preset-rank">11</span>
+<span aria-hidden="true" class="preset-emoji">🏜️</span>
+<span class="preset-name">दुबई</span>
+<span class="preset-sub">4 रातें · 5 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="paris" type="button">
+<span aria-hidden="true" class="preset-rank">12</span>
+<span aria-hidden="true" class="preset-emoji">🗼</span>
+<span class="preset-name">पेरिस</span>
+<span class="preset-sub">5 रातें · 7 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="rome" type="button">
+<span aria-hidden="true" class="preset-rank">13</span>
+<span aria-hidden="true" class="preset-emoji">🏛️</span>
+<span class="preset-name">रोम</span>
+<span class="preset-sub">4 रातें · 6 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="london" type="button">
+<span aria-hidden="true" class="preset-rank">14</span>
+<span aria-hidden="true" class="preset-emoji">🎡</span>
+<span class="preset-name">लंदन</span>
+<span class="preset-sub">5 रातें · 7 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="barcelona" type="button">
+<span aria-hidden="true" class="preset-rank">15</span>
+<span aria-hidden="true" class="preset-emoji">⛪</span>
+<span class="preset-name">बार्सिलोना</span>
+<span class="preset-sub">4 रातें · 6 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="switzerland" type="button">
+<span aria-hidden="true" class="preset-rank">16</span>
+<span aria-hidden="true" class="preset-emoji">🏔️</span>
+<span class="preset-name">स्विट्ज़रलैंड</span>
+<span class="preset-sub">5 रातें · 7 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="singapore" type="button">
+<span aria-hidden="true" class="preset-rank">17</span>
+<span aria-hidden="true" class="preset-emoji">🦁</span>
+<span class="preset-name">सिंगापुर</span>
+<span class="preset-sub">3 रातें · 5 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="guam" type="button">
+<span aria-hidden="true" class="preset-rank">18</span>
+<span aria-hidden="true" class="preset-emoji">🌺</span>
+<span class="preset-name">गुआम</span>
+<span class="preset-sub">3 रातें · 5 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="hawaii" type="button">
+<span aria-hidden="true" class="preset-rank">19</span>
+<span aria-hidden="true" class="preset-emoji">🏄</span>
+<span class="preset-name">हवाई</span>
+<span class="preset-sub">5 रातें · 7 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="sydney" type="button">
+<span aria-hidden="true" class="preset-rank">20</span>
+<span aria-hidden="true" class="preset-emoji">🦘</span>
+<span class="preset-name">सिडनी</span>
+<span class="preset-sub">4 रातें · 6 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="newyork" type="button">
+<span aria-hidden="true" class="preset-rank">21</span>
+<span aria-hidden="true" class="preset-emoji">🗽</span>
+<span class="preset-name">न्यूयॉर्क</span>
+<span class="preset-sub">5 रातें · 7 दिन</span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="custom" type="button">
+<span aria-hidden="true" class="preset-emoji">✏️</span>
+<span class="preset-name">रिवाज़</span>
+<span class="preset-sub">आपकी अपनी तारीखें</span>
+</button>
+</div>
+<p class="preset-note">पहले 10 गंतव्य कोरियाई यात्रियों के बीच लोकप्रिय यात्राओं की एगोडा की 2025 रैंकिंग से आते हैं; 11-21 लोकप्रिय लंबी दूरी और उच्च लागत वाले गंतव्य हैं। राशियाँ मध्य सीज़न की औसत हैं - अपनी योजना से मेल खाने के लिए उनमें से किसी को भी बदलें।</p>
+</section>
+<div class="calc-layout">
+<div class="form-col">
+<!-- 2. 인원 · 일정 -->
+<section aria-label="कार्मिक और अनुसूची" class="card">
+<h2 class="card-title"><span class="num">2</span> यात्री और शेड्यूल</h2>
+<div class="grid-3">
+<label class="field" for="adults">
+<span class="field-label">वयस्क</span>
+<span class="input-wrap">
+<input id="adults" inputmode="numeric" max="30" min="0" placeholder="2" step="1" type="number" value="2"/>
+<span class="unit">लोग</span>
+</span>
+</label>
+<label class="field" for="children">
+<span class="field-label">बच्चे</span>
+<span class="input-wrap">
+<input id="children" inputmode="numeric" max="30" min="0" placeholder="0" step="1" type="number" value="0"/>
+<span class="unit">लोग</span>
+</span>
+</label>
+<label class="field" for="nights">
+<span class="field-label">रातें</span>
+<span class="input-wrap">
+<input id="nights" inputmode="numeric" max="60" min="0" placeholder="4" step="1" type="number" value="4"/>
+<span class="unit"> रातें</span>
+</span>
+</label>
+</div>
+</section>
+<!-- 3. 항목별 비용 -->
+<section aria-label="आइटम के अनुसार लागत दर्ज करें" class="card">
+<h2 class="card-title"><span class="num">3</span> लागत विवरण &lt;छोटा&gt;कोरियाई वोन (KRW) में<!--छोटा--></h2>
+<div class="cost-list">
+<label class="cost-row" for="flight">
+<span aria-hidden="true" class="cost-ico ico-flight">✈️</span>
+<span class="cost-meta">
+<span class="cost-label">उड़ानें</span>
+<span class="cost-hint">राउंड ट्रिप, प्रति व्यक्ति</span>
+</span>
+<span class="input-wrap">
+<input id="flight" inputmode="numeric" min="0" placeholder="450000" step="1000" type="number" value="450000"/>
+<span class="unit">केआरडब्ल्यू</span>
+</span>
+</label>
+<label class="cost-row" for="lodging">
+<span aria-hidden="true" class="cost-ico ico-lodging">🏨</span>
+<span class="cost-meta">
+<span class="cost-label">आवास</span>
+<span class="cost-hint">प्रति रात, पूरा कमरा</span>
+</span>
+<span class="input-wrap">
+<input id="lodging" inputmode="numeric" min="0" placeholder="150000" step="1000" type="number" value="150000"/>
+<span class="unit">केआरडब्ल्यू</span>
+</span>
+</label>
+<label class="cost-row" for="food">
+<span aria-hidden="true" class="cost-ico ico-food">🍜</span>
+<span class="cost-meta">
+<span class="cost-label">भोजन एवं नाश्ता</span>
+<span class="cost-hint">प्रति व्यक्ति प्रति दिन (रात + 1)</span>
+</span>
+<span class="input-wrap">
+<input id="food" inputmode="numeric" min="0" placeholder="30000" step="1000" type="number" value="30000"/>
+<span class="unit">केआरडब्ल्यू</span>
+</span>
+</label>
+<label class="cost-row" for="tours">
+<span aria-hidden="true" class="cost-ico ico-tours">🎟️</span>
+<span class="cost-meta">
+<span class="cost-label">पर्यटन और टिकट</span>
+<span class="cost-hint">प्रति व्यक्ति कुल</span>
+</span>
+<span class="input-wrap">
+<input id="tours" inputmode="numeric" min="0" placeholder="120000" step="1000" type="number" value="120000"/>
+<span class="unit">केआरडब्ल्यू</span>
+</span>
+</label>
+<label class="cost-row" for="misc">
+<span aria-hidden="true" class="cost-ico ico-misc">🚕</span>
+<span class="cost-meta">
+<span class="cost-label">परिवहन, सिम और अतिरिक्त सुविधाएं</span>
+<span class="cost-hint">पूरा समूह कुल</span>
+</span>
+<span class="input-wrap">
+<input id="misc" inputmode="numeric" min="0" placeholder="100000" step="1000" type="number" value="100000"/>
+<span class="unit">केआरडब्ल्यू</span>
+</span>
+</label>
+<label class="cost-row" for="buffer">
+<span aria-hidden="true" class="cost-ico ico-buffer">🧾</span>
+<span class="cost-meta">
+<span class="cost-label">बफ़र</span>
+<span class="cost-hint">उप-योग का % (दर में उतार-चढ़ाव और आश्चर्य के लिए)</span>
+</span>
+<span class="input-wrap is-percent">
+<input id="buffer" inputmode="numeric" max="100" min="0" placeholder="10" step="1" type="number" value="10"/>
+<span class="unit">%</span>
+</span>
+</label>
+</div>
+<div aria-label="आपातकालीन निधि अनुपात त्वरित चयन" class="buffer-quick" role="group">
+<span>त्वरित बफ़र चयन</span>
+<button class="buffer-chip" data-buffer="0" type="button">0%</button>
+<button class="buffer-chip" data-buffer="10" type="button">10%</button>
+<button class="buffer-chip" data-buffer="15" type="button">15%</button>
+<button class="buffer-chip" data-buffer="20" type="button">20%</button>
+</div>
+</section>
+</div>
+<aside aria-label="गणना परिणाम" class="result-col">
+<!-- 4. 결과 카드 -->
+<section aria-live="polite" class="card result-card" id="resultCard">
+<div class="result-head">
+<div>
+<p class="result-trip" id="tripLabel">🏖️ दा नांग · 4 रातें</p>
+<h2 class="result-title">अनुमानित कुल</h2>
+</div>
+<span class="result-chip" id="partyChip">2 वयस्क · 0 ​​बच्चे</span>
+</div>
+<div class="total-panel">
+<p class="total-cap">उड़ानें, आवास, भोजन, पर्यटन, अतिरिक्त सुविधाएं + बफर</p>
+<p class="total"><span id="totalBudget">0</span><span class="total-unit">केआरडब्ल्यू</span></p>
+<div class="per-person">
+<span>👤 प्रति व्यक्ति औसत</span>
+<strong id="perPerson">0 केआरडब्ल्यू</strong>
+</div>
+</div>
+<div aria-label="प्रत्येक वस्तु का अनुपात" class="bars">
+<div class="bar-row">
+<div class="bar-top">
+<span class="bar-label"><i class="dot dot-flight"></i>उड़ान टिकट</span>
+<span class="bar-val"><strong id="amtFlight">0 KRW</strong><em id="pctFlight">0%</em></span>
+</div>
+<div class="bar-track"><div class="bar-fill fill-flight" id="barFlight"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-top">
+<span class="bar-label"><i class="dot dot-lodging"></i>आवास</span>
+<span class="bar-val"><strong id="”amtLodging”">0 KRW</strong><em id="”pctLodging”">0%</em></span>
+</div>
+<div class="bar-track"><div class="bar-fill fill-lodging" id="barLodging"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-top">
+<span class="bar-label"><i class="dot dot-food"></i>भोजन और नाश्ता</span>
+<span class="bar-val"><strong id="”amtFood”">0 KRW</strong><em id="”pctFood”">0%</em></span>
+</div>
+<div class="bar-track"><div class="bar-fill fill-food" id="barFood"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-top">
+<span class="bar-label"><i class="dot dot-tours"></i>पर्यटन/टिकट</span>
+<span class="bar-val"><strong id="”amtTours”">0 KRW</strong><em id="”pctTours”">0%</em></span>
+</div>
+<div class="bar-track"><div class="bar-fill fill-tours" id="barTours"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-top">
+<span class="bar-label"><i class="dot dot-misc"></i>परिवहन, सिम कार्ड, आदि।</span>
+<span class="bar-val"><strong id="”amtMisc”">0 KRW</strong><em id="”pctMisc”">0%</em></span>
+</div>
+<div class="bar-track"><div class="bar-fill fill-misc" id="barMisc"></div></div>
+</div>
+</div>
+<div class="subtotal-box">
+<div class="subtotal-line"><span>उप-योग</span><span id="subtotalText">0 केआरडब्ल्यू</span></div>
+<div class="subtotal-line buffer-line"><span>बफ़र <em id="bufferPctLabel">10%</em></span><span id="bufferText">+0 केआरडब्ल्यू</span></div>
+</div>
+<button class="copy-btn" id="copyBtn" type="button">📋 बजट सारांश कॉपी करें</button>
+<p class="result-note">भोजन की गणना रात + 1 दिन के लिए की जाती है, और बच्चों की गणना वयस्कों के समान ही की जाती है। रकमें मोटा अनुमान हैं.</p>
+</section>
+</aside>
+</div>
+<!-- 5. 추천 투어 -->
+<section aria-labelledby="toursTitle" class="tours">
+<div class="tours-head">
+<p class="eyebrow">Recommended Tours</p>
+<h2 id="toursTitle">🎟️ बुक करने के लिए अनुशंसित पर्यटन</h2>
+<p class="tours-sub">दुबई और दा नांग में लोकप्रिय पर्यटन देखें।</p>
+</div>
+<aside aria-label="सहबद्ध विपणन गाइड" class="disclosure" role="note">
+<span aria-hidden="true" class="info-dot">i</span>
+<p id="disclosureText">इस पृष्ठ पर टूर लिंक हमारी वीएटर और मायरियलट्रिप मार्केटिंग साझेदारी का हिस्सा हैं: यदि आप उनके माध्यम से बुकिंग करते हैं, तो हमें आपसे बिना किसी अतिरिक्त लागत के एक छोटा कमीशन प्राप्त होता है।</p>
+</aside>
+<div class="tour-grid">
+<a class="tour-card" data-dest="dubai" href="https://www.viator.com/tours/Dubai/Dubai-Desert-Safari-with-BBQ-Dinner/d828-31687P1?pid=P00339633&amp;mcid=42383&amp;medium=link&amp;campaign=naver-blog-wjdeo82" rel="sponsored nofollow noopener noreferrer" target="_blank">
+<div class="tour-top">
+<span aria-hidden="true" class="tour-ico">🐪</span>
+<span class="tour-chip chip-dubai">दुबई</span>
+<span class="match-badge">आपके गंतव्य से मेल खाता है</span>
+</div>
+<h3 class="tour-title">दुबई इवनिंग डेजर्ट सफारी</h3>
+<p class="tour-sub">Evening Desert Safari — Long Camel Ride, Falcon Photo &amp; BBQ</p>
+<p class="tour-desc">इसमें ऊँट की सवारी, बाज़ की तस्वीरें और बारबेक्यू डिनर शामिल हैं। लगभग 6-7 घंटे, दुबई शहर में होटल पिकअप, 24 घंटे पहले मुफ़्त रद्दीकरण।</p>
+<div class="tour-cta">
+<span class="platform viator">Viator</span>
+<span class="tour-go">अभी बुक करें ↗</span>
+</div>
+</a>
+<a class="tour-card" data-dest="dubai" href="https://myrealt.rip/1JcVh98" rel="sponsored nofollow noopener noreferrer" target="_blank">
+<div class="tour-top">
+<span aria-hidden="true" class="tour-ico">🏕️</span>
+<span class="tour-chip chip-dubai">दुबई</span>
+<span class="match-badge">आपके गंतव्य से मेल खाता है</span>
+</div>
+<h3 class="tour-title">दुबई डेजर्ट सफारी और बेडौइन कैंप बीबीक्यू</h3>
+<p class="tour-sub">रेटिंग 4.7 · 993 समीक्षाएँ · 7 घंटे</p>
+<p class="tour-desc">इसमें होटल पिकअप, टिब्बा बैशिंग (35-40 मिनट), ऊंट की सवारी, बीबीक्यू बुफे डिनर और मनोरंजन शामिल है। 12 वर्ष और उससे अधिक उम्र के लोग भाग ले सकते हैं।</p>
+<div class="tour-cta">
+<span class="platform myrealtrip">मायरियलट्रिप</span>
+<span class="tour-go">अभी बुक करें ↗</span>
+</div>
+</a>
+<a class="tour-card" data-dest="dubai" href="https://www.viator.com/tours/Dubai/The-Burj-Khalifa-At-the-top-124-125th-floor/d828-242747P9?pid=P00339633&amp;mcid=42383&amp;medium=link&amp;campaign=naver-blog-wjdeo82" rel="sponsored nofollow noopener noreferrer" target="_blank">
+<div class="tour-top">
+<span aria-hidden="true" class="tour-ico">🏙️</span>
+<span class="tour-chip chip-dubai">दुबई</span>
+<span class="match-badge">आपके गंतव्य से मेल खाता है</span>
+</div>
+<h3 class="tour-title">बुर्ज खलीफा - शीर्ष अवलोकन डेक पर</h3>
+<p class="tour-sub">124वीं और 125वीं मंजिल के अवलोकन डेक के टिकट</p>
+<p class="tour-desc">बुर्ज खलीफा की 124वीं और 125वीं मंजिल से दुबई के क्षितिज और रेगिस्तानी क्षितिज के मनोरम दृश्य का आनंद लें।</p>
+<div class="tour-cta">
+<span class="platform viator">Viator</span>
+<span class="tour-go">अभी बुक करें ↗</span>
+</div>
+</a>
+<a class="tour-card" data-dest="danang" href="https://myrealt.rip/1JcTb8e" rel="sponsored nofollow noopener noreferrer" target="_blank">
+<div class="tour-top">
+<span aria-hidden="true" class="tour-ico">🚡</span>
+<span class="tour-chip chip-danang">दा नांग</span>
+<span class="match-badge">आपके गंतव्य से मेल खाता है</span>
+</div>
+<h3 class="tour-title">बा ना हिल्स टिकट + निजी राउंड-ट्रिप कार</h3>
+<p class="tour-sub">रेटिंग 4.8 · 848 समीक्षाएँ</p>
+<p class="tour-desc">निजी कार पिकअप + बा ना हिल्स प्रवेश टिकट (केबल कार शामिल) के साथ गोल्डन ब्रिज तक आसानी से पहुंचें। केबल कार उपयोग के पहले दिन से 3 दिनों के लिए असीमित है।</p>
+<div class="tour-cta">
+<span class="platform myrealtrip">मायरियलट्रिप</span>
+<span class="tour-go">अभी बुक करें ↗</span>
+</div>
+</a>
+</div>
+</section>
+<!-- 6. 홈 링크 배너 -->
+<a class="home-banner" href="../">
+<span aria-hidden="true" class="banner-ico">🛍️</span>
+<span class="banner-text"><strong>कुल्टेम पिक्स</strong> &lt;छोटा&gt;रोज़मर्रा के लिए हाथ से चुनी गई चीज़ें सबसे कम कीमतों पर - एक नज़र डालें<!--छोटा--></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../mvno-calc/">
+<span aria-hidden="true" class="banner-ico">📱</span>
+<span class="banner-text"><strong>एमवीएनओ वास्तविक कुल लागत कैलकुलेटर</strong> &lt;छोटा&gt;तुलना करें कि 1 या 2 साल की वास्तव में लागत क्या है<!--छोटा--></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../salary-calc/">
+<span aria-hidden="true" class="banner-ico">💰</span>
+<span class="banner-text"><strong>2026 वेतन टेक-होम वेतन कैलकुलेटर</strong> &lt;छोटा&gt;4 बीमा और विदहोल्डिंग तालिका का उपयोग करके मासिक टेक-होम वेतन<!--छोटा--></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p class="footer-brand">✈️ यात्रा बजट कैलकुलेटर · कुलटेम चयन</p>
+<p class="footer-disclosure" id="footerDisclosure">इस पृष्ठ पर टूर लिंक हमारी वीएटर और मायरियलट्रिप मार्केटिंग साझेदारी का हिस्सा हैं: यदि आप उनके माध्यम से बुकिंग करते हैं, तो हमें आपसे बिना किसी अतिरिक्त लागत के एक छोटा कमीशन प्राप्त होता है।</p>
+<nav aria-label="साइट जानकारी" class="footer-links">
+<a href="../../about.html">के बारे में</a><span aria-hidden="true">·</span><a href="../../privacy.html">गोपनीयता नीति</a>
+</nav>
+<p class="footer-copy">© 2026 ककुल्टेम पिक्स · परिणाम केवल संदर्भ के लिए अनुमानित अनुमान हैं।</p>
+</div>
+</footer>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 여행지 프리셋 (현실적인 기본값, 모두 수정 가능) ---------- */
+  /* misc는 'पूरा समूह कुल' 기준이라, 조사표의 1인 총액(기타)에 기본 2인을 곱해 넣었어요 */
+  var PRESETS = {
+    tokyo:   { label: 'टोक्यो, जापान', sub: '3 रातें · 4 दिन', emoji: '🗼', dest: '',       adults: 2, children: 0, nights: 3, flight: 380000, lodging: 180000, food: 50000, tours: 80000,  misc: 120000, buffer: 10 },
+    fukuoka: { label: 'फुकुओका',   sub: '2 रातें · 3 दिन', emoji: '🍜', dest: '',       adults: 2, children: 0, nights: 2, flight: 250000, lodging: 180000, food: 75000, tours: 55000,  misc: 110000, buffer: 10 },
+    osaka:   { label: 'ओसाका',     sub: '3 रातें · 4 दिन', emoji: '🐙', dest: '',       adults: 2, children: 0, nights: 3, flight: 300000, lodging: 210000, food: 85000, tours: 115000, misc: 140000, buffer: 10 },
+    nhatrang:{ label: 'न्हा ट्रांग',     sub: '4 रातें · 6 दिन', emoji: '🌊', dest: '',       adults: 2, children: 0, nights: 4, flight: 375000, lodging: 150000, food: 40000, tours: 90000,  misc: 110000, buffer: 10 },
+    bali:    { label: 'बाली',       sub: '4 रातें · 6 दिन', emoji: '🌴', dest: '',       adults: 2, children: 0, nights: 4, flight: 650000, lodging: 225000, food: 55000, tours: 150000, misc: 230000, buffer: 15 },
+    danang:  { label: 'दा नांग',       sub: '4 रातें · 6 दिन', emoji: '🏖️', dest: 'danang', adults: 2, children: 0, nights: 4, flight: 450000, lodging: 150000, food: 30000, tours: 120000, misc: 100000, buffer: 10 },
+    bangkok: { label: 'बैंकाक',       sub: '3 रातें · 5 दिन', emoji: '🐘', dest: '',       adults: 2, children: 0, nights: 3, flight: 450000, lodging: 155000, food: 40000, tours: 75000,  misc: 110000, buffer: 10 },
+    sapporo: { label: 'सपोरो',     sub: '3 रातें · 4 दिन', emoji: '❄️', dest: '',       adults: 2, children: 0, nights: 3, flight: 430000, lodging: 220000, food: 75000, tours: 85000,  misc: 160000, buffer: 12 },
+    taipei:  { label: 'ताइपे',   sub: '3 रातें · 4 दिन', emoji: '🏮', dest: '',       adults: 2, children: 0, nights: 3, flight: 350000, lodging: 175000, food: 50000, tours: 65000,  misc: 110000, buffer: 10 },
+    phuquoc: { label: 'फु क्वोक',     sub: '4 रातें · 6 दिन', emoji: '🏝️', dest: '',       adults: 2, children: 0, nights: 4, flight: 425000, lodging: 170000, food: 40000, tours: 115000, misc: 110000, buffer: 10 },
+    dubai:   { label: 'दुबई',     sub: '4 रातें · 5 दिन', emoji: '🏜️', dest: 'dubai',  adults: 2, children: 0, nights: 4, flight: 850000, lodging: 250000, food: 60000, tours: 250000, misc: 150000, buffer: 15 },
+    paris:      { label: 'पेरिस',           sub: '5 रातें · 7 दिन', emoji: '🗼', dest: '', adults: 2, children: 0, nights: 5, flight: 1300000, lodging: 400000, food: 135000, tours: 200000, misc: 325000, buffer: 12 },
+    rome:       { label: 'रोम',           sub: '4 रातें · 6 दिन', emoji: '🏛️', dest: '', adults: 2, children: 0, nights: 4, flight: 1175000, lodging: 350000, food: 110000, tours: 180000, misc: 260000, buffer: 12 },
+    london:     { label: 'लंदन',           sub: '5 रातें · 7 दिन', emoji: '🎡', dest: '', adults: 2, children: 0, nights: 5, flight: 1250000, lodging: 465000, food: 155000, tours: 160000, misc: 450000, buffer: 12 },
+    barcelona:  { label: 'बार्सिलोना',        sub: '4 रातें · 6 दिन', emoji: '⛪', dest: '', adults: 2, children: 0, nights: 4, flight: 1125000, lodging: 375000, food: 100000, tours: 165000, misc: 240000, buffer: 10 },
+    switzerland:{ label: 'स्विट्ज़रलैंड',          sub: '5 रातें · 7 दिन', emoji: '🏔️', dest: '', adults: 2, children: 0, nights: 5, flight: 1350000, lodging: 480000, food: 145000, tours: 400000, misc: 900000, buffer: 15 },
+    singapore:  { label: 'सिंगापुर',         sub: '3 रातें · 5 दिन', emoji: '🦁', dest: '', adults: 2, children: 0, nights: 3, flight: 525000, lodging: 375000, food: 90000, tours: 160000, misc: 160000, buffer: 10 },
+    guam:       { label: 'गुआम',            sub: '3 रातें · 5 दिन', emoji: '🌺', dest: '', adults: 2, children: 0, nights: 3, flight: 525000, lodging: 450000, food: 90000, tours: 140000, misc: 325000, buffer: 12 },
+    hawaii:     { label: 'हवाई',          sub: '5 रातें · 7 दिन', emoji: '🏄', dest: '', adults: 2, children: 0, nights: 5, flight: 1100000, lodging: 615000, food: 150000, tours: 275000, misc: 475000, buffer: 15 },
+    sydney:     { label: 'सिडनी',          sub: '4 रातें · 6 दिन', emoji: '🦘', dest: '', adults: 2, children: 0, nights: 4, flight: 950000, lodging: 350000, food: 110000, tours: 200000, misc: 275000, buffer: 12 },
+    newyork:    { label: 'न्यूयॉर्क',           sub: '5 रातें · 7 दिन', emoji: '🗽', dest: '', adults: 2, children: 0, nights: 5, flight: 1300000, lodging: 610000, food: 170000, tours: 275000, misc: 400000, buffer: 15 },
+    custom:  { label: 'मेरी यात्रा',  sub: 'रिवाज़', emoji: '✏️', dest: '' }
+  };
+
+  var MONEY_KEYS = ['flight', 'lodging', 'food', 'tours', 'misc'];
+
+  var state = { preset: 'danang' };
+  var copyTimer = null;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  var inputs = {
+    adults: $('adults'),
+    children: $('children'),
+    nights: $('nights'),
+    flight: $('flight'),
+    lodging: $('lodging'),
+    food: $('food'),
+    tours: $('tours'),
+    misc: $('misc'),
+    buffer: $('buffer')
+  };
+
+  var nf = new Intl.NumberFormat('ko-KR');
+  function fmt(n) {
+    var v = Number.isFinite(n) ? Math.round(n) : 0;
+    return nf.format(v);
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* 빈 칸·음수·문자는 0으로 안전하게 처리 */
+  function readNum(el) {
+    var raw = String(el.value == null ? '' : el.value).replace(/,/g, '').trim();
+    if (raw === '') return 0;
+    var v = Number(raw);
+    return Number.isFinite(v) && v > 0 ? v : 0;
+  }
+
+  function calc() {
+    var adults = readNum(inputs.adults);
+    var children = readNum(inputs.children);
+    var nights = readNum(inputs.nights);
+    var flightPP = readNum(inputs.flight);
+    var lodgingPerNight = readNum(inputs.lodging);
+    var foodPerDayPP = readNum(inputs.food);
+    var tourPP = readNum(inputs.tours);
+    var miscTotal = readNum(inputs.misc);
+    var bufferPct = Math.min(100, readNum(inputs.buffer));
+
+    var travelers = adults + children;
+    var days = nights > 0 ? nights + 1 : 0;
+
+    var flightTotal = flightPP * travelers;
+    var lodgingTotal = lodgingPerNight * nights;
+    var foodTotal = foodPerDayPP * days * travelers;
+    var toursTotal = tourPP * travelers;
+    var misc = miscTotal;
+    var subtotal = flightTotal + lodgingTotal + foodTotal + toursTotal + misc;
+    var bufferAmount = Math.round(subtotal * bufferPct / 100);
+    var grandTotal = subtotal + bufferAmount;
+    var perPerson = travelers > 0 ? Math.round(grandTotal / travelers) : 0;
+
+    return {
+      adults: adults, children: children, nights: nights, travelers: travelers, days: days,
+      flightTotal: flightTotal, lodgingTotal: lodgingTotal, foodTotal: foodTotal, toursTotal: toursTotal, misc: misc,
+      subtotal: subtotal, bufferPct: bufferPct, bufferAmount: bufferAmount,
+      grandTotal: grandTotal, perPerson: perPerson
+    };
+  }
+
+  function pctText(value, base) {
+    if (value <= 0 || base <= 0) return '0%';
+    var p = (value / base) * 100;
+    if (p < 1) return '<1%';
+    return Math.round(p) + '%';
+  }
+
+  function setBar(key, value, subtotal) {
+    var pct = subtotal > 0 ? Math.min(100, (value / subtotal) * 100) : 0;
+    $('bar' + cap(key)).style.width = pct.toFixed(2) + '%';
+    $('amt' + cap(key)).textContent = fmt(value) + 'केआरडब्ल्यू';
+    $('pct' + cap(key)).textContent = pctText(value, subtotal);
+  }
+
+  function update() {
+    var d = calc();
+    var p = PRESETS[state.preset] || PRESETS.custom;
+
+    $('tripLabel').textContent = p.emoji + ' ' + p.label + ' · ' + d.nights + ' रातें';
+    $('partyChip').textContent = 'वयस्कों' + d.adults + '· बच्चे' + d.children;
+
+    $('totalBudget').textContent = fmt(d.grandTotal);
+    $('perPerson').textContent = fmt(d.perPerson) + 'केआरडब्ल्यू';
+
+    setBar('flight', d.flightTotal, d.subtotal);
+    setBar('lodging', d.lodgingTotal, d.subtotal);
+    setBar('food', d.foodTotal, d.subtotal);
+    setBar('tours', d.toursTotal, d.subtotal);
+    setBar('misc', d.misc, d.subtotal);
+
+    $('subtotalText').textContent = fmt(d.subtotal) + 'केआरडब्ल्यू';
+    $('bufferPctLabel').textContent = d.bufferPct + '%';
+    $('bufferText').textContent = '+' + fmt(d.bufferAmount) + 'केआरडब्ल्यू';
+
+    document.querySelectorAll('.buffer-chip').forEach(function (chip) {
+      var on = Number(chip.getAttribute('data-buffer')) === d.bufferPct && String(inputs.buffer.value).trim() !== '';
+      chip.classList.toggle('is-active', on);
+    });
+  }
+
+  function highlightTours() {
+    var p = PRESETS[state.preset];
+    var dest = p && p.dest ? p.dest : '';
+    document.querySelectorAll('.tour-card').forEach(function (card) {
+      card.classList.toggle('is-match', Boolean(dest) && card.getAttribute('data-dest') === dest);
+    });
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.preset = key;
+
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-preset') === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    if (key === 'custom') {
+      MONEY_KEYS.forEach(function (k) { inputs[k].value = ''; });
+      inputs.buffer.value = 10;
+      /* 직접 입력: 인원·박수는 그대로 두고 금액만 비웁니다 */
+    } else {
+      inputs.adults.value = p.adults;
+      inputs.children.value = p.children;
+      inputs.nights.value = p.nights;
+      inputs.flight.value = p.flight;
+      inputs.lodging.value = p.lodging;
+      inputs.food.value = p.food;
+      inputs.tours.value = p.tours;
+      inputs.misc.value = p.misc;
+      inputs.buffer.value = p.buffer;
+      MONEY_KEYS.forEach(function (k) { inputs[k].placeholder = String(p[k]); });
+    }
+
+    highlightTours();
+    update();
+  }
+
+  /* ---------- 예산 요약 텍스트 ---------- */
+  function buildSummary() {
+    var d = calc();
+    var p = PRESETS[state.preset] || PRESETS.custom;
+    var tripName = state.preset === 'custom' ? 'मेरी यात्रा' : p.label;
+    var partyLine = 'वयस्कों' + d.adults + 'लोग' + (d.children > 0 ? '· बच्चे' + d.children + 'लोग' : '') + ' · ' + d.nights + ' रातें';
+    var lines = [
+      '✈️ ' + tripName + (state.preset === 'custom' ? '— बजट सारांश' : '— यात्रा बजट सारांश'),
+      '👨‍👩‍👧 ' + partyLine,
+      '',
+      '💰 कुल बजट:' + fmt(d.grandTotal) + 'केआरडब्ल्यू',
+      '👤 प्रति व्यक्ति औसत:' + fmt(d.perPerson) + 'केआरडब्ल्यू',
+      '',
+      '· उड़ानें:' + fmt(d.flightTotal) + 'केआरडब्ल्यू (' + pctText(d.flightTotal, d.subtotal) + ')',
+      '· आवास:' + fmt(d.lodgingTotal) + 'केआरडब्ल्यू (' + pctText(d.lodgingTotal, d.subtotal) + ')',
+      '· भोजन एवं नाश्ता:' + fmt(d.foodTotal) + 'केआरडब्ल्यू (' + pctText(d.foodTotal, d.subtotal) + ')',
+      '· पर्यटन और टिकट:' + fmt(d.toursTotal) + 'केआरडब्ल्यू (' + pctText(d.toursTotal, d.subtotal) + ')',
+      '· परिवहन, सिम और अतिरिक्त सुविधाएं:' + fmt(d.misc) + 'केआरडब्ल्यू (' + pctText(d.misc, d.subtotal) + ')',
+      '· बफ़र (' + d.bufferPct + '%): ' + fmt(d.bufferAmount) + 'केआरडब्ल्यू',
+      '',
+      '※ भोजन के लिए गिना जाता है' + d.days + 'दिन (रात + 1) · केवल मोटा अनुमान।'
+    ];
+    return lines.join('\n');
+  }
+
+  function showToast(message) {
+    var toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2600);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copySummary() {
+    var text = buildSummary();
+    var btn = $('copyBtn');
+    var defaultLabel = '📋 बजट सारांश कॉपी करें';
+    var finish = function (ok) {
+      showToast(ok
+        ? 'बजट सारांश कॉपी किया गया! इसे अपने ग्रुप चैट में पेस्ट करें 💬'
+        : 'स्वचालित रूप से प्रतिलिपि नहीं बनाई जा सकी. सारांश को मैन्युअल रूप से कॉपी करने के लिए उसे देर तक दबाएँ।');
+      if (ok) {
+        btn.classList.add('is-done');
+        btn.textContent = '✅ कॉपी किया गया!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          btn.classList.remove('is-done');
+          btn.textContent = defaultLabel;
+        }, 1900);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { finish(true); },
+        function () { finish(legacyCopy(text)); }
+      );
+    } else {
+      finish(legacyCopy(text));
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.querySelectorAll('.preset-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyPreset(btn.getAttribute('data-preset'));
+    });
+  });
+
+  Object.keys(inputs).forEach(function (key) {
+    var el = inputs[key];
+    el.addEventListener('input', update);
+    el.addEventListener('focus', function () {
+      if (el.value !== '') el.select();
+    });
+  });
+
+  document.querySelectorAll('.buffer-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      inputs.buffer.value = chip.getAttribute('data-buffer');
+      update();
+    });
+  });
+
+  $('copyBtn').addEventListener('click', copySummary);
+
+  /* ---------- 시작 ---------- */
+  applyPreset('danang');
+})();
+</script>
+<script src="https://s.skimresources.com/js/315282X1804148.skimlinks.js" type="text/javascript"></script>
+</body>
+</html>

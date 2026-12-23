@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#eaf4ff" name="theme-color"/>
+<title>📱 حاسبة التكلفة الإجمالية الحقيقية لـ MVNO - قارن بين سنة وسنتين | مختارات كولتم</title>
+<meta content='هل تغريك صفقة "10 وون كوري شهريًا"؟ قارن بين قادوس الخصم قصير المدى، وخطة الخصم مدى الحياة، وشركة الاتصالات الحالية الخاصة بك بالتكلفة الفعلية لمدة عام أو عامين - الإجمالي والمتوسط ​​الشهري. آلة حاسبة مجانية.' name="description"/>
+<meta content="📱 حاسبة التكلفة الإجمالية الحقيقية لـ MVNO" property="og:title"/>
+<meta content="فخ خطة 10 فاز؟ قارن بين خطط MVNO بتكلفة سنة وسنتين فعليًا" property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B1%3C/text%3E%3C/svg%3E" rel="icon"/>
+<style>
+    :root {
+      --bg: #f2f7fd;
+      --surface: #ffffff;
+      --ink: #121c2b;
+      --ink-2: #4b5b6e;
+      --ink-3: #74859a;
+      --ink-4: #9aa8b8;
+      --line: #e3eaf2;
+      --line-soft: #eef3f9;
+      --sky: #3182f6;
+      --sky-dark: #1b64da;
+      --sky-soft: #e8f2ff;
+      --sky-line: #c8dfff;
+      --coral: #ff6b3d;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #dcecff 0%, rgba(220, 236, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #fff0e2 0%, rgba(255, 240, 226, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- top bar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--sky-dark); border-color: var(--sky-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 6px 11px; border-radius: 999px;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--sky); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 36px); font-weight: 900;
+      letter-spacing: -.03em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 600px; line-height: 1.6;
+    }
+    .hero-sub strong { color: var(--sky-dark); font-weight: 800; }
+
+    /* ---------- cards ---------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(227, 234, 242, .9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    .card + .card { margin-top: 16px; }
+    main.wrap { padding-bottom: 28px; }
+
+    .quick-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; }
+    .quick-hint { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+
+    /* ---------- quick card (period + presets) ---------- */
+    .quick-card { margin-top: 6px; }
+    .quick-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex; flex: none; padding: 4px; gap: 4px;
+      background: #edf3fa; border: 1px solid var(--line); border-radius: 999px;
+    }
+    .seg-btn {
+      border: 0; background: transparent; cursor: pointer;
+      padding: 9px 18px; border-radius: 999px;
+      font-size: 14px; font-weight: 800; letter-spacing: -.01em; color: var(--ink-2);
+      white-space: nowrap; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .seg-btn:hover { color: var(--sky-dark); }
+    .seg-btn.is-active {
+      background: #fff; color: var(--sky-dark);
+      box-shadow: 0 2px 8px rgba(16, 24, 40, .12);
+    }
+
+    .preset-block { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line-soft); }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
+    .preset-btn {
+      display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 11px 12px; border-radius: 15px; cursor: pointer;
+      background: #fbfdff; border: 1.5px solid var(--line);
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .1s ease;
+      min-width: 0;
+    }
+    .preset-btn:hover { border-color: var(--sky-line); transform: translateY(-1px); }
+    .preset-btn:active { transform: translateY(0); }
+    .preset-btn.is-active {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, #f3f9ff 0%, #e7f2ff 100%);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .13);
+    }
+    .preset-ico {
+      flex: none; width: 34px; height: 34px; border-radius: 11px;
+      display: grid; place-items: center; font-size: 17px; background: #eef5ff;
+    }
+    .preset-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .preset-text strong { font-size: 13px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.35; }
+    .preset-btn.is-active .preset-text strong { color: var(--sky-dark); }
+    .preset-text small { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+
+    /* ---------- result summary ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--sky-dark); letter-spacing: -.01em; }
+    .result-winner { margin: 0; font-size: clamp(19px, 4.8vw, 24px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-gap { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+    .best-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #1b64da 0%, #3182f6 55%, #4aa3ff 100%);
+      color: #fff; box-shadow: 0 10px 22px rgba(27, 100, 218, .26);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .88; letter-spacing: .01em; }
+    .total {
+      margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px;
+      font-weight: 900; letter-spacing: -.03em; line-height: 1.1;
+    }
+    #winnerTotal { font-size: clamp(30px, 8.6vw, 40px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 18px; font-weight: 800; opacity: .9; }
+    .monthly-box {
+      margin-left: auto; text-align: right;
+      padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .16);
+      display: flex; flex-direction: column; gap: 1px;
+    }
+    .monthly-cap { font-size: 11.5px; font-weight: 700; opacity: .9; white-space: nowrap; }
+    .monthly-box strong { font-size: 17px; font-weight: 900; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .saving-line {
+      margin: 12px 0 0; padding: 9px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, .16);
+      font-size: 13.5px; font-weight: 700; line-height: 1.5; letter-spacing: -.01em;
+      font-variant-numeric: tabular-nums;
+    }
+    .saving-line strong { font-weight: 900; }
+    .saving-line .chicken { white-space: nowrap; }
+    .saving-line.is-neutral { opacity: .92; }
+
+    /* ---------- bar chart ---------- */
+    .bars { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .bar-row { min-width: 0; }
+    .bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+    .bar-label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+    .bar-label em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink-3); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-a { background: var(--coral); }
+    .dot-b { background: var(--sky); }
+    .dot-c { background: #8b95a1; }
+    .bar-val { display: inline-flex; align-items: baseline; gap: 7px; font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: auto; }
+    .bar-val strong { font-size: 13.5px; font-weight: 800; }
+    .bar-val em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+    .bar-row.is-winner .bar-val strong { color: var(--sky-dark); font-weight: 900; }
+    .bar-track { height: 10px; border-radius: 999px; background: #edf2f8; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width .35s cubic-bezier(.22, .8, .3, 1); }
+    .fill-a { background: linear-gradient(90deg, #ff6b3d, #ff9a70); }
+    .fill-b { background: linear-gradient(90deg, #3182f6, #5ea6ff); }
+    .fill-c { background: linear-gradient(90deg, #8b95a1, #b1bac5); }
+    .bar-row.is-winner .fill-a { background: linear-gradient(90deg, #f2542a, #ff8a5c); }
+    .bar-row.is-winner .fill-b { background: linear-gradient(90deg, #1b64da, #4a9bff); }
+
+    .saving-basis { margin: 11px 2px 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.5; }
+
+    .copy-btn {
+      margin-top: 13px; width: 100%; min-height: 52px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 15px; cursor: pointer;
+      background: linear-gradient(135deg, #1b64da 0%, #3182f6 100%);
+      color: #fff; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
+      box-shadow: 0 8px 18px rgba(27, 100, 218, .24);
+      transition: transform .1s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .copy-btn:hover { filter: brightness(1.05); }
+    .copy-btn:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(27, 100, 218, .22); }
+    .copy-btn.is-done { background: linear-gradient(135deg, #0e9f6e 0%, #10b981 100%); box-shadow: 0 8px 18px rgba(16, 185, 129, .24); }
+
+    /* ---------- plan cards ---------- */
+    .plan-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 2px 11px; }
+    .plan-head-row h2 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
+    .plan-head-row p { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .plan-card {
+      position: relative; display: flex; flex-direction: column;
+      padding: 17px 16px 16px; min-width: 0;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .plan-card.is-winner {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .13), var(--shadow-card);
+    }
+    .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plan-heading { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; }
+    .plan-tag {
+      flex: none; font-size: 11px; font-weight: 900; letter-spacing: .02em;
+      padding: 4px 8px; border-radius: 8px; line-height: 1;
+    }
+    .tag-a { background: #fff0e9; color: #c2410c; }
+    .tag-b { background: var(--sky-soft); color: var(--sky-dark); }
+    .tag-c { background: #eef2f6; color: #4b5b6e; }
+    .plan-name { margin: 0; font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.3; }
+    .win-pill {
+      display: none; flex: none; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 800; color: var(--sky-dark);
+      background: var(--sky-soft); border: 1px solid var(--sky-line);
+      padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .plan-card.is-winner .win-pill { display: inline-flex; }
+    .plan-sub { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
+
+    .plan-fields { margin-top: 12px; display: flex; flex-direction: column; }
+    .field-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 0; border-bottom: 1px dashed var(--line-soft);
+      transition: opacity .15s ease;
+    }
+    .field-row:first-child { padding-top: 2px; }
+    .field-row.is-inactive { opacity: .42; }
+    .f-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; cursor: text; }
+    .f-label { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+    .f-hint { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+    .input-wrap { position: relative; display: flex; align-items: center; flex: none; margin-left: auto; width: 128px; }
+    .input-wrap.w-sm { width: 96px; }
+    input[type="number"] {
+      width: 100%; min-width: 0;
+      padding: 9px 24px 9px 9px;
+      font-family: inherit; font-size: 15.5px; font-weight: 800; color: var(--ink);
+      text-align: right; letter-spacing: -.01em;
+      background: #f7fafd; border: 1.5px solid var(--line); border-radius: 11px;
+      outline: none; -moz-appearance: textfield; appearance: textfield;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"]:focus {
+      border-color: var(--sky); background: #fff;
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, .14);
+    }
+    input[type="number"]::placeholder { color: var(--ink-4); font-weight: 600; }
+    .unit {
+      position: absolute; right: 9px; font-size: 11.5px; font-weight: 700;
+      color: var(--ink-3); pointer-events: none;
+    }
+
+    /* switch */
+    .switch-row {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 11px; padding: 10px 12px; border-radius: 13px;
+      background: #f7fafd; border: 1.5px solid var(--line);
+      cursor: pointer; -webkit-user-select: none; user-select: none;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .switch-row:hover { border-color: var(--sky-line); }
+    .switch-row:has(.switch-input:checked) { background: var(--sky-soft); border-color: var(--sky-line); }
+    .switch-copy { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .switch-copy strong { font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+    .switch-copy small { font-size: 10.5px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+    .switch-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .switch-ui {
+      flex: none; margin-left: auto; position: relative;
+      width: 46px; height: 28px; border-radius: 999px;
+      background: #cfd8e3; transition: background .18s ease;
+    }
+    .switch-ui::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+      border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(16, 24, 40, .25);
+      transition: transform .18s ease;
+    }
+    .switch-input:checked + .switch-ui { background: var(--sky); }
+    .switch-input:checked + .switch-ui::after { transform: translateX(18px); }
+    .switch-input:focus-visible + .switch-ui { outline: 3px solid rgba(49, 130, 246, .45); outline-offset: 2px; }
+
+    .plan-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+    .plan-total-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pt-cap { font-size: 12px; font-weight: 800; color: var(--ink-3); }
+    .pt-val { display: inline-flex; align-items: baseline; gap: 7px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+    .pt-val strong { font-size: 21px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .plan-card.is-winner .pt-val strong { color: var(--sky-dark); }
+    .pt-val em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+    .plan-break { margin: 4px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
+
+    /* ---------- home banner / footer ---------- */
+    .home-banner {
+      margin-top: 22px; display: flex; align-items: center; gap: 13px;
+      padding: 16px 18px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #eef5ff 100%);
+      border: 1.5px solid var(--sky-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 44px; height: 44px; border-radius: 13px; background: #ffe9df; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 15px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 20px; color: var(--sky-dark); flex: none; }
+    .home-banner + .home-banner { margin-top: 10px; }
+
+    /* ---------- affiliate recommendation card ---------- */
+    .aff-card {
+      margin-top: 22px; padding: 16px 18px 14px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+    }
+    .aff-badge {
+      display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .aff-ico {
+      width: 44px; height: 44px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 15.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.4; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12.5px; color: var(--ink-2); font-weight: 600; line-height: 1.5; }
+    .aff-go { margin-left: auto; flex: none; font-size: 20px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 12px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 720px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--sky-dark); border-bottom-color: var(--sky-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #16202e; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    :focus-visible { outline: 3px solid rgba(49, 130, 246, .55); outline-offset: 2px; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .plan-grid { grid-template-columns: 1fr; gap: 12px; }
+      .preset-grid { grid-template-columns: 1fr; }
+      .preset-btn { padding: 11px 13px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .quick-row { align-items: stretch; }
+      .quick-row > div:first-child { flex: 1 1 100%; }
+      .seg { width: 100%; }
+      .seg-btn { flex: 1 1 0; padding: 10px 8px; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .saving-line { font-size: 13px; padding: 9px 11px; }
+      .plan-card { padding: 16px 14px 15px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 360px) {
+      .f-label { font-size: 13px; }
+      .input-wrap { width: 116px; }
+      .input-wrap.w-sm { width: 88px; }
+      input[type="number"] { font-size: 15px; padding-left: 7px; padding-right: 22px; }
+      .unit { right: 7px; }
+      .pt-val strong { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  
+    /* ---------- kkultem language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- kkultem language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://kkultem.github.io/ar/mvno-calc/" rel="canonical"/> <link href="https://kkultem.github.io/mvno-calc/" hreflang="ko" rel="alternate"/>
+<link href="https://kkultem.github.io/en/mvno-calc/" hreflang="en" rel="alternate"/>
+<link href="https://kkultem.github.io/es/mvno-calc/" hreflang="es" rel="alternate"/>
+<link href="https://kkultem.github.io/fr/mvno-calc/" hreflang="fr" rel="alternate"/>
+<link href="https://kkultem.github.io/ar/mvno-calc/" hreflang="ar" rel="alternate"/>
+<link href="https://kkultem.github.io/pt/mvno-calc/" hreflang="pt" rel="alternate"/>
+<link href="https://kkultem.github.io/ja/mvno-calc/" hreflang="ja" rel="alternate"/>
+<link href="https://kkultem.github.io/zh/mvno-calc/" hreflang="zh" rel="alternate"/>
+<link href="https://kkultem.github.io/de/mvno-calc/" hreflang="de" rel="alternate"/>
+<link href="https://kkultem.github.io/hi/mvno-calc/" hreflang="hi" rel="alternate"/>
+<link href="https://kkultem.github.io/id/mvno-calc/" hreflang="id" rel="alternate"/>
+<link href="https://kkultem.github.io/en/mvno-calc/" hreflang="x-default" rel="alternate"/>
+<meta content="https://kkultem.github.io/ar/mvno-calc/" property="og:url"/><meta content="ar_SA" property="og:locale"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/ar/mvno-calc/#webapp",
+      "name": "📱 حاسبة التكلفة الإجمالية الحقيقية لـ MVNO",
+      "url": "https://kkultem.github.io/ar/mvno-calc/",
+      "description": "هل تغريك صفقة \"10 وون كوري شهريًا\"؟ قارن بين قادوس الخصم قصير المدى، وخطة الخصم مدى الحياة، وشركة الاتصالات الحالية الخاصة بك بالتكلفة الفعلية لمدة عام أو عامين - الإجمالي والمتوسط ​​الشهري. آلة حاسبة مجانية.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ar",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "kkultem Picks",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/ar/mvno-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "kkultem Picks",
+          "item": "https://kkultem.github.io/ar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "📱 حاسبة التكلفة الإجمالية الحقيقية لـ MVNO",
+          "item": "https://kkultem.github.io/ar/mvno-calc/"
+        }
+      ]
+    }
+  ]
+}
+  </script></head>
+<body>
+
+
+<nav aria-label="Language" class="kk-langbar">
+<div class="kk-langbar-inner">
+<span class="kk-langbar-label">🌐 Language</span>
+<div class="kk-langbar-links">
+<a href="/mvno-calc/" hreflang="ko" lang="ko">한국어</a>
+<a href="/en/mvno-calc/" hreflang="en" lang="en">English</a>
+<a href="/es/mvno-calc/" hreflang="es" lang="es">Español</a>
+<a href="/fr/mvno-calc/" hreflang="fr" lang="fr">Français</a>
+<a aria-current="page" href="/ar/mvno-calc/" hreflang="ar" lang="ar">العربية</a>
+<a href="/pt/mvno-calc/" hreflang="pt" lang="pt">Português</a>
+<a href="/ja/mvno-calc/" hreflang="ja" lang="ja">日本語</a>
+<a href="/zh/mvno-calc/" hreflang="zh" lang="zh-CN">中文</a>
+<a href="/de/mvno-calc/" hreflang="de" lang="de">Deutsch</a>
+<a href="/hi/mvno-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="/id/mvno-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+</div>
+</div>
+</nav><nav aria-label="Language" class="kk-langbar">
+<div class="kk-langbar-inner">
+<span class="kk-langbar-label">🌐 Language</span>
+<div class="kk-langbar-links">
+<a aria-current="page" href="/mvno-calc/" hreflang="ko" lang="ko">한국어</a>
+<a href="/en/mvno-calc/" hreflang="en" lang="en">English</a>
+<a href="/es/mvno-calc/" hreflang="es" lang="es">Español</a>
+<a href="/fr/mvno-calc/" hreflang="fr" lang="fr">Français</a>
+<a href="/ar/mvno-calc/" hreflang="ar" lang="ar">العربية</a>
+<a href="/pt/mvno-calc/" hreflang="pt" lang="pt">Português</a>
+<a href="/ja/mvno-calc/" hreflang="ja" lang="ja">日本語</a>
+<a href="/zh/mvno-calc/" hreflang="zh" lang="zh-CN">中文</a>
+<a href="/de/mvno-calc/" hreflang="de" lang="de">Deutsch</a>
+<a href="/hi/mvno-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="/id/mvno-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+</div>
+</div>
+</nav>
+<div class="topbar">
+<div class="wrap topbar-inner">
+<a class="home-pill" href="../">← اختيارات كولتيم</a>
+<span class="topbar-badge">آلة حاسبة مجانية</span>
+</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<p class="hero-eyebrow">MVNO Total Cost Calculator</p>
+<h1>📱 حاسبة التكلفة الإجمالية الحقيقية لـ MVNO</h1>
+<p class="hero-sub">"10 وون كوري شهريًا" و"نصف السعر لمدة 6 أشهر" يمكن أن يخفي التكلفة الحقيقية.<br/>قارن <strong>الإجمالي الحقيقي</strong> على مدار عام وسنتين — القادوس قصير المدى، أو الخصم مدى الحياة، أو شركة الاتصالات الحالية.</p>
+</div>
+</header>
+<main class="wrap">
+<!-- 비교 기간 · 프리셋 -->
+<section aria-label="شروط المقارنة" class="card quick-card">
+<div class="quick-row">
+<div>
+<h2 class="quick-title">قارن أكثر</h2>
+<p class="quick-hint">اختر المدة التي ستحتفظ فيها بالخطة</p>
+</div>
+<div aria-label="حدد فترة المقارنة" class="seg" role="group">
+<button aria-pressed="true" class="seg-btn is-active" data-period="12" type="button">سنة · 12 شهرًا</button>
+<button aria-pressed="false" class="seg-btn" data-period="24" type="button">سنتان · 24 شهرًا</button>
+</div>
+</div>
+<div class="preset-block">
+<h2 class="quick-title">الإعدادات المسبقة الشعبية</h2>
+<p class="quick-hint">انقر فوق أحد الحقول واملأ الحقول أدناه</p>
+<div aria-label="حدد الإعداد المسبق" class="preset-grid" role="group">
+<button aria-pressed="false" class="preset-btn" data-preset="sugar" type="button">
+<span aria-hidden="true" class="preset-ico">🍬</span>
+<span class="preset-text"><strong>Sugar Mobile 10 وون كوري مقابل Danal 13,900 وون كوري</strong> <small>10 وون كوري لمدة 6 أشهر → ثم 28,600 وون كوري · سنة واحدة</small></span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="telco" type="button">
+<span aria-hidden="true" class="preset-ico">📶</span>
+<span class="preset-text"><strong>الشركات الثلاث الكبرى 69,000 وون كوري مقابل MVNO 15,000 وون كوري</strong> <small>100 وون كوري لمدة 6 أشهر → ثم 22,000 وون كوري · سنة واحدة</small></span>
+</button>
+<button aria-pressed="false" class="preset-btn" data-preset="jaygup" type="button">
+<span aria-hidden="true" class="preset-ico">🛒</span>
+<span class="preset-text"><strong>هاتف غير مقفل + خطة MVNO مقابل خطة مشغل شبكة الجوال</strong> <small>13,900 وون كوري للأبد مقابل مشغل شبكة الجوال 55,000 وون كوري · سنتان</small></span>
+</button>
+</div>
+</div>
+</section>
+<!-- 결과 요약 -->
+<section aria-label="ملخص نتائج المقارنة" class="card result-card">
+<div class="result-head">
+<div class="result-heading">
+<p class="result-eyebrow" id="resultEyebrow">بناءً على سنة واحدة (12 شهرًا) · أرخص خطة</p>
+<h2 class="result-winner" id="resultWinner">الخطة أ · قادوس الخصم قصير المدى</h2>
+<p class="result-gap" id="resultGap">34,740 وون كوري أرخص من الوصيف B</p>
+</div>
+<span aria-hidden="true" class="best-badge">🏆 أفضل صفقة</span>
+</div>
+<div class="total-panel">
+<div class="total-top">
+<div>
+<p class="total-cap">المجموع الحقيقي</p>
+<p class="total"><span id="winnerTotal">132,060</span><span class="total-unit">وون كوري جنوبي</span></p>
+</div>
+<div class="monthly-box">
+<span class="monthly-cap">متوسط التكلفة الحقيقية الشهرية</span>
+<strong id="winnerMonthly">11,005 وون كوري</strong>
+</div>
+</div>
+<p class="saving-line" id="savingText">أكثر من عام مقابل الخطة ج: <strong>527,940 وون كوري</strong> أنقذ! <span class="chicken">🍗حوالي 26 دجاجة</span></p>
+</div>
+<div aria-label="شريط المقارنة الإجمالي للخطة أ والخطة ب والخطة ج" class="bars">
+<div class="bar-row" id="barRowA">
+<div class="bar-top">
+<span class="bar-label"><span class="dot dot-a"></span>الخطة أ · خصم قصير المدى</span>
+<span class="bar-val"><strong id="barAVal">132,060 وون كوري</strong><em id="barAMonthly">11,005 وون كوري شهريًا</em></span>
+</div>
+<div class="bar-track"><div class="bar-fill fill-a" id="barAFill"></div></div>
+</div>
+<div class="bar-row" id="barRowB">
+<div class="bar-top">
+<span class="bar-label"><span class="dot dot-b"></span>الخطة ب · خصم مدى الحياة</span>
+<span class="bar-val"><strong id="barBVal">166,800 وون كوري</strong><em id="barBMonthly">13,900 وون كوري شهريًا</em></span>
+</div>
+<div class="bar-track"><div class="bar-fill fill-b" id="barBFill"></div></div>
+</div>
+<div class="bar-row" id="barRowC">
+<div class="bar-top">
+<span class="bar-label"><span class="dot dot-c"></span>الخطة ج · الناقل الحالي</span>
+<span class="bar-val"><strong id="barCVal">660,000 وون كوري</strong><em id="barCMonthly">55,000 وون كوري شهريًا</em></span>
+</div>
+<div class="bar-track"><div class="bar-fill fill-c" id="barCFill"></div></div>
+</div>
+</div>
+<p class="saving-basis">الدجاجة = 20,000 وون كوري للدجاجة الواحدة · متوسط التكلفة الحقيقية الشهرية = الإجمالي الحقيقي ÷ أشهر</p>
+<button class="copy-btn" id="copyBtn" type="button">📋 نسخ ملخص النتيجة</button>
+</section>
+<!-- 요금제 카드 3개 -->
+<div class="plan-head-row">
+<h2>أدخل الخطط</h2>
+<p>قم بتغيير أي قيمة وسيتم تحديث النتيجة أعلاه على الفور</p>
+</div>
+<section aria-label="أدخل مقارنة بين 3 خطط أسعار" class="plan-grid">
+<!-- A안 -->
+<article class="card plan-card" id="cardA">
+<header class="plan-head">
+<div class="plan-heading">
+<span class="plan-tag tag-a">الخطة أ</span>
+<h3 class="plan-name">قادوس الخصم على المدى القصير</h3>
+</div>
+<span class="win-pill">🏆 أفضل صفقة</span>
+</header>
+<p class="plan-sub">رخيص خلال العرض الترويجي، ثم يقفز إلى السعر الكامل</p>
+<div class="plan-fields">
+<div class="field-row">
+<label class="f-meta" for="aMonths">
+<span class="f-label">فترة الخصم</span>
+<span class="f-hint">أشهر مخفضة</span>
+</label>
+<span class="input-wrap w-sm">
+<input id="aMonths" inputmode="numeric" max="36" min="1" step="1" type="number" value="6"/>
+<span class="unit">أشهر</span>
+</span>
+</div>
+<div class="field-row">
+<label class="f-meta" for="aDisc">
+<span class="f-label">السعر الترويجي</span>
+<span class="f-hint">الرسوم الشهرية خلال العرض الترويجي</span>
+</label>
+<span class="input-wrap">
+<input id="aDisc" inputmode="numeric" min="0" step="1" type="number" value="10"/>
+<span class="unit">وون كوري جنوبي</span>
+</span>
+</div>
+<div class="field-row" id="aNormalRow">
+<label class="f-meta" for="aNormal">
+<span class="f-label">السعر العادي بعد العرض الترويجي</span>
+<span class="f-hint">الرسوم الشهرية للأشهر المتبقية</span>
+</label>
+<span class="input-wrap">
+<input id="aNormal" inputmode="numeric" min="0" step="1" type="number" value="22000"/>
+<span class="unit">وون كوري جنوبي</span>
+</span>
+</div>
+<div class="field-row">
+<label class="f-meta" for="aSim">
+<span class="f-label">رسوم SIM</span>
+<span class="f-hint">لمرة واحدة عند التسجيل</span>
+</label>
+<span class="input-wrap">
+<input id="aSim" inputmode="numeric" min="0" step="1" type="number" value="0"/>
+<span class="unit">وون كوري جنوبي</span>
+</span>
+</div>
+</div>
+<label class="switch-row" for="aSwitch">
+<span class="switch-copy"><strong>التبديل عند انتهاء العرض الترويجي</strong> <small>أعد الاشتراك للحصول على عرض ترويجي جديد في كل مرة - وادفع رسوم بطاقة SIM مرة أخرى</small></span>
+<input class="switch-input" id="aSwitch" role="switch" type="checkbox"/>
+<span aria-hidden="true" class="switch-ui"></span>
+</label>
+<div class="plan-foot">
+<div class="plan-total-row">
+<span class="pt-cap">المجموع</span>
+<span class="pt-val"><strong id="aTotal">132,060 وون كوري</strong><em id="aMonthly">المتوسط الشهري 11,005 وون كوري</em></span>
+</div>
+<p class="plan-break" id="aBreak">6 أشهر ترويجية × 10 وون كوري + 6 أشهر عادية × 22,000 وون كوري + رسوم الشريحة 0 وون كوري</p>
+</div>
+</article>
+<!-- B안 -->
+<article class="card plan-card" id="cardB">
+<header class="plan-head">
+<div class="plan-heading">
+<span class="plan-tag tag-b">الخطة ب</span>
+<h3 class="plan-name">خطة الخصم مدى الحياة</h3>
+</div>
+<span class="win-pill">🏆 أفضل صفقة</span>
+</header>
+<p class="plan-sub">نفس السعر من البداية إلى النهاية — خطة ثابتة مدى الحياة</p>
+<div class="plan-fields">
+<div class="field-row">
+<label class="f-meta" for="bMonthly">
+<span class="f-label">رسوم شهرية</span>
+<span class="f-hint">نفس المبلغ كل شهر</span>
+</label>
+<span class="input-wrap">
+<input id="bMonthly" inputmode="numeric" min="0" step="1" type="number" value="13900"/>
+<span class="unit">وون كوري جنوبي</span>
+</span>
+</div>
+<div class="field-row">
+<label class="f-meta" for="bSim">
+<span class="f-label">رسوم SIM</span>
+<span class="f-hint">لمرة واحدة عند التسجيل</span>
+</label>
+<span class="input-wrap">
+<input id="bSim" inputmode="numeric" min="0" step="1" type="number" value="0"/>
+<span class="unit">وون كوري جنوبي</span>
+</span>
+</div>
+</div>
+<div class="plan-foot">
+<div class="plan-total-row">
+<span class="pt-cap">المجموع</span>
+<span class="pt-val"><strong id="bTotal">166,800 وون كوري</strong><em id="bMonthlyOut">المتوسط الشهري 13,900 وون كوري</em></span>
+</div>
+<p class="plan-break" id="bBreak">12 شهر × 13,900 وون كوري + رسوم SIM 0 وون كوري</p>
+</div>
+</article>
+<!-- C안 -->
+<article class="card plan-card" id="cardC">
+<header class="plan-head">
+<div class="plan-heading">
+<span class="plan-tag tag-c">الخطة ج</span>
+<h3 class="plan-name">الناقل الحالي · الخطة الحالية</h3>
+</div>
+<span class="win-pill">🏆 أفضل صفقة</span>
+</header>
+<p class="plan-sub">خطة الناقل الحالية الخاصة بك · تتضمن خصومات على العقود والحزمة</p>
+<div class="plan-fields">
+<div class="field-row">
+<label class="f-meta" for="cMonthly">
+<span class="f-label">رسوم شهرية</span>
+<span class="f-hint">الرسوم الشهرية قبل الخصومات</span>
+</label>
+<span class="input-wrap">
+<input id="cMonthly" inputmode="numeric" min="0" step="1" type="number" value="55000"/>
+<span class="unit">وون كوري جنوبي</span>
+</span>
+</div>
+<div class="field-row">
+<label class="f-meta" for="cDiscount">
+<span class="f-label">خصم العقد والحزمة</span>
+<span class="f-hint">الخصم الشهري (0 إذا لم يكن هناك)</span>
+</label>
+<span class="input-wrap">
+<input id="cDiscount" inputmode="numeric" min="0" step="1" type="number" value="0"/>
+<span class="unit">وون كوري جنوبي</span>
+</span>
+</div>
+</div>
+<div class="plan-foot">
+<div class="plan-total-row">
+<span class="pt-cap">المجموع</span>
+<span class="pt-val"><strong id="cTotal">660,000 وون كوري</strong><em id="cMonthlyOut">المتوسط الشهري 55,000 وون كوري</em></span>
+</div>
+<p class="plan-break" id="cBreak">12 شهر × 55,000 وون كوري</p>
+</div>
+</article>
+</section>
+<section aria-label="يختار الشريك" class="aff-card">
+<span class="aff-badge">يختار الشريك</span>
+<a class="aff-link" href="../">
+<span aria-hidden="true" class="aff-ico">🔌</span>
+<span class="aff-text"><strong>اعثر على أفضل الأسعار على الهواتف غير المؤمنة، وأدراج SIM، وبنوك الطاقة</strong> <small>كل ما تحتاجه للتحويل إلى MVNO - قارن الأسعار في kkultem Picks</small></span>
+<span aria-hidden="true" class="aff-go">→</span>
+</a>
+<p class="aff-note">ملاحظة تابعة: بعض الروابط الموجودة على صفحة اختيارات kkultem التي تفتحها هي روابط تابعة (شركاء Coupang وغيرهم). قد نحصل على عمولة عند الشراء من خلالها، دون أي تكلفة إضافية عليك.</p>
+</section>
+<a class="home-banner" href="../">
+<span aria-hidden="true" class="banner-ico">🛍️</span>
+<span class="banner-text"><strong>الرجوع إلى اختيارات kkultem</strong> <small>الاكتشافات اليومية المنتقاة بعناية، ومقارنتها جنبًا إلى جنب</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../travel-calc/">
+<span aria-hidden="true" class="banner-ico">✈️</span>
+<span class="banner-text"><strong>حاسبة ميزانية السفر</strong> <small>رحلات الطيران والفنادق والطعام والجولات - ميزانية الرحلة الكاملة في 30 ثانية</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../salary-calc/">
+<span aria-hidden="true" class="banner-ico">💰</span>
+<span class="banner-text"><strong>حاسبة دفع الراتب لعام 2026</strong> <small>الدفع الشهري المقتطع من المنزل باستخدام التأمينات الأربعة وجدول الاستقطاع</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p class="footer-brand">🛍️ مختارات كولتم</p>
+<p class="footer-disclosure">تختلف أسعار الخطة ورسوم بطاقة SIM وشروط الخصم حسب شركة الاتصالات والبائع والتاريخ. هذه الآلة الحاسبة عبارة عن دليل إرشادي - يرجى مراجعة صفحة الخطة قبل الاشتراك.</p>
+<nav aria-label="معلومات الموقع" class="footer-links">
+<a href="../../about.html">حول</a><span aria-hidden="true">·</span><a href="../../privacy.html">سياسة الخصوصية</a>
+</nav>
+<p class="footer-copy">© 2026 مختارات كولتم</p>
+</div>
+</footer>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  'use strict';
+
+  var CHICKEN_PRICE = 20000;
+  var DEFAULT_COPY_LABEL = '📋 نسخ ملخص النتيجة';
+
+  var state = { period: 12, preset: null };
+  var last = null;
+  var toastTimer = 0;
+  var copyTimer = 0;
+
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(value) {
+    var n = Math.round(Number(value) || 0);
+    return n.toLocaleString('ko-KR');
+  }
+  function won(value) { return fmt(value) + 'وون كوري جنوبي'; }
+
+  function num(id) {
+    var el = $(id);
+    var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ''));
+    return (isFinite(v) && v > 0) ? v : 0;
+  }
+
+  function monthsVal() {
+    var v = Math.floor(num('aMonths'));
+    if (v < 1) v = 1;
+    if (v > 36) v = 36;
+    return v;
+  }
+
+  /* ---------- 계산 ---------- */
+  function compute() {
+    var T = state.period;
+
+    var aMonths = monthsVal();
+    var aDisc = num('aDisc');
+    var aNormal = num('aNormal');
+    var aSim = num('aSim');
+    var aSwitch = $('aSwitch').checked;
+
+    var aTotal, aSignups = 1, aDiscMonths, aNormalMonths;
+    if (aSwitch) {
+      aSignups = Math.ceil(T / aMonths);
+      aDiscMonths = T;
+      aNormalMonths = 0;
+      aTotal = aDisc * T + aSim * aSignups;
+    } else {
+      aDiscMonths = Math.min(T, aMonths);
+      aNormalMonths = T - aDiscMonths;
+      aTotal = aDisc * aDiscMonths + aNormal * aNormalMonths + aSim;
+    }
+
+    var bMonthly = num('bMonthly');
+    var bSim = num('bSim');
+    var bTotal = bMonthly * T + bSim;
+
+    var cMonthly = num('cMonthly');
+    var cDiscount = num('cDiscount');
+    var cNet = Math.max(0, cMonthly - cDiscount);
+    var cTotal = cNet * T;
+
+    return {
+      T: T,
+      aMonths: aMonths, aDisc: aDisc, aNormal: aNormal, aSim: aSim, aSwitch: aSwitch,
+      aSignups: aSignups, aDiscMonths: aDiscMonths, aNormalMonths: aNormalMonths,
+      aTotal: Math.round(aTotal),
+      bMonthly: bMonthly, bSim: bSim, bTotal: Math.round(bTotal),
+      cMonthly: cMonthly, cDiscount: cDiscount, cNet: cNet, cTotal: Math.round(cTotal)
+    };
+  }
+
+  /* ---------- 렌더링 ---------- */
+  function update() {
+    var r = compute();
+    last = r;
+    var T = r.T;
+    var periodWord = T === 12 ? '1 سنة' : '2 سنة';
+    var periodLabel = T === 12 ? 'سنة واحدة (12 شهرًا)' : 'سنتان (24 شهرًا)';
+
+    /* A안 */
+    $('aTotal').textContent = won(r.aTotal);
+    $('aMonthly').textContent = 'المتوسط الشهري' + won(r.aTotal / T);
+    $('aNormalRow').classList.toggle('is-inactive', r.aSwitch);
+    if (r.aSwitch) {
+      $('aBreak').textContent = 'ترويجي' + T + 'أشهر ×' + won(r.aDisc) + '+ رسوم SIM' + won(r.aSim) + ' × ' + r.aSignups + '(إعادة الاشتراك)';
+    } else {
+      var aParts = [];
+      if (r.aDiscMonths > 0) aParts.push('خصم' + r.aDiscMonths + 'أشهر ×' + won(r.aDisc));
+      if (r.aNormalMonths > 0) aParts.push('منتظم' + r.aNormalMonths + 'أشهر ×' + won(r.aNormal));
+      aParts.push('رسوم SIM' + won(r.aSim));
+      $('aBreak').textContent = aParts.join(' + ');
+    }
+
+    /* B안 */
+    $('bTotal').textContent = won(r.bTotal);
+    $('bMonthlyOut').textContent = 'المتوسط الشهري' + won(r.bTotal / T);
+    $('bBreak').textContent = T + 'أشهر ×' + won(r.bMonthly) + '+ رسوم SIM' + won(r.bSim);
+
+    /* C안 */
+    $('cTotal').textContent = won(r.cTotal);
+    $('cMonthlyOut').textContent = 'المتوسط الشهري' + won(r.cTotal / T);
+    if (r.cDiscount > 0) {
+      $('cBreak').textContent = 'مو' + won(r.cMonthly) + '- خصم' + won(r.cDiscount) + ' = ' + won(r.cNet) + ' × ' + T + 'أشهر';
+    } else {
+      $('cBreak').textContent = T + 'أشهر ×' + won(r.cMonthly);
+    }
+
+    /* 순위 */
+    var items = [
+      { key: 'A', name: 'الخطة أ · قادوس الخصم قصير المدى', shortName: 'الخطة أ', total: r.aTotal },
+      { key: 'B', name: 'الخطة ب · خطة الخصم مدى الحياة', shortName: 'الخطة ب', total: r.bTotal },
+      { key: 'C', name: 'الخطة ج · الناقل الحالي', shortName: 'الخطة ج', total: r.cTotal }
+    ];
+    var min = Math.min(r.aTotal, r.bTotal, r.cTotal);
+    var winners = items.filter(function (it) { return it.total === min; });
+    var sorted = items.slice().sort(function (x, y) { return x.total - y.total; });
+    var second = sorted.filter(function (it) { return it.total > min; })[0] || null;
+
+    var headline;
+    if (winners.length === 1) headline = winners[0].name;
+    else if (winners.length === 2) headline = winners[0].shortName + ' · ' + winners[1].shortName + 'تعادل للأول';
+    else headline = 'جميع الخطط الثلاث تكلف نفسها';
+
+    $('resultEyebrow').textContent = periodLabel + '· أرخص خطة';
+    $('resultWinner').textContent = headline;
+    if (!second) {
+      $('resultGap').textContent = 'جميع الخطط الثلاث تأتي إلى نفس المجموع';
+    } else if (winners.length === 1) {
+      $('resultGap').textContent = 'الوصيف' + second.shortName + '- أرخص من' + won(second.total - min) + '';
+    } else {
+      $('resultGap').textContent = 'التعادل الأول · أرخص من الخطة التالية' + won(second.total - min) + '';
+    }
+
+    $('winnerTotal').textContent = fmt(min);
+    $('winnerMonthly').textContent = won(min / T);
+
+    /* C안 대비 절약 */
+    var savings = Math.max(0, r.cTotal - min);
+    var savingEl = $('savingText');
+    var chickens = Math.round(savings / CHICKEN_PRICE);
+    if (savings <= 0) {
+      savingEl.classList.add('is-neutral');
+      savingEl.textContent = 'إن شركة النقل الحالية (الخطة ج) هي الأرخص بالفعل';
+    } else {
+      savingEl.classList.remove('is-neutral');
+      savingEl.innerHTML = 'مقابل الخطة ج:' + periodWord + '— <قوي>' + won(savings) + '</strong> تم الحفظ!' +
+        (chickens >= 1 ? '<span class="chicken">🍗 عنه' + chickens + 'الدجاج</span>' : '');
+    }
+
+    /* 막대 차트 */
+    var maxTotal = Math.max(r.aTotal, r.bTotal, r.cTotal, 1);
+    var totals = { A: r.aTotal, B: r.bTotal, C: r.cTotal };
+    ['A', 'B', 'C'].forEach(function (k) {
+      var total = totals[k];
+      $('bar' + k + 'Val').textContent = won(total);
+      $('bar' + k + 'Monthly').textContent = 'مو' + won(total / T);
+      var pct = total <= 0 ? 0 : Math.max(5, (total / maxTotal) * 100);
+      $('bar' + k + 'Fill').style.width = pct + '%';
+      $('barRow' + k).classList.toggle('is-winner', total === min);
+      $('card' + k).classList.toggle('is-winner', total === min);
+    });
+
+    last.periodWord = periodWord;
+    last.periodLabel = periodLabel;
+    last.min = min;
+    last.winners = winners;
+    last.second = second;
+    last.headline = headline;
+    last.savings = savings;
+    last.chickens = chickens;
+    last.totals = totals;
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    sugar: {
+      period: 12,
+      aMonths: 6, aDisc: 10, aNormal: 28600, aSim: 0, aSwitch: false,
+      bMonthly: 13900, bSim: 0,
+      cMonthly: 55000, cDiscount: 0
+    },
+    telco: {
+      period: 12,
+      aMonths: 6, aDisc: 100, aNormal: 22000, aSim: 0, aSwitch: false,
+      bMonthly: 15000, bSim: 0,
+      cMonthly: 69000, cDiscount: 0
+    },
+    jaygup: {
+      period: 24,
+      aMonths: 6, aDisc: 10, aNormal: 22000, aSim: 0, aSwitch: false,
+      bMonthly: 13900, bSim: 0,
+      cMonthly: 55000, cDiscount: 0
+    }
+  };
+
+  function setPeriod(p, fromUser) {
+    state.period = p;
+    document.querySelectorAll('.seg-btn').forEach(function (btn) {
+      var on = parseInt(btn.getAttribute('data-period'), 10) === p;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (fromUser) clearPreset();
+    update();
+  }
+
+  function clearPreset() {
+    if (!state.preset) return;
+    state.preset = null;
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      btn.classList.remove('is-active');
+      btn.setAttribute('aria-pressed', 'false');
+    });
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.period = p.period;
+    document.querySelectorAll('.seg-btn').forEach(function (btn) {
+      var on = parseInt(btn.getAttribute('data-period'), 10) === p.period;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('aMonths').value = p.aMonths;
+    $('aDisc').value = p.aDisc;
+    $('aNormal').value = p.aNormal;
+    $('aSim').value = p.aSim;
+    $('aSwitch').checked = p.aSwitch;
+    $('bMonthly').value = p.bMonthly;
+    $('bSim').value = p.bSim;
+    $('cMonthly').value = p.cMonthly;
+    $('cDiscount').value = p.cDiscount;
+
+    state.preset = key;
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-preset') === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    update();
+  }
+
+  /* ---------- 요약 복사 ---------- */
+  function buildSummary() {
+    var r = last;
+    var lines = [];
+    lines.push('📱 حاسبة التكلفة الإجمالية الحقيقية لـ MVNO ·' + r.periodLabel + 'الأساس');
+    lines.push('🏆 الأرخص:' + r.headline + ' — ' + won(r.min) + '(المعدل الشهري' + won(r.min / r.T) + ')');
+    lines.push('');
+    lines.push('• الخطة أ · قادوس الخصم قصير المدى:' + won(r.aTotal) + '(شهرية' + won(r.aTotal / r.T) + ')');
+    lines.push('• الخطة ب · خطة الخصم مدى الحياة:' + won(r.bTotal) + '(شهرية' + won(r.bTotal / r.T) + ')');
+    lines.push('• الخطة ج · الناقل الحالي:' + won(r.cTotal) + '(شهرية' + won(r.cTotal / r.T) + ')');
+    lines.push('');
+    if (r.savings > 0) {
+      lines.push('💰 مقابل الخطة ج:' + r.periodWord + '' + won(r.savings) + 'حفظ!' +
+        (r.chickens >= 1 ? '(حوالي' + r.chickens + 'دجاج بسعر 20.000 وون كوري للواحدة)' : ''));
+    } else {
+      lines.push('💰 شركة الاتصالات الحالية (Plan C) هي الأرخص بالفعل');
+    }
+    lines.push('※ تختلف رسوم بطاقة SIM وشروط الخصم حسب البائع.');
+    return lines.join('\n');
+  }
+
+  function showToast(message) {
+    var toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2600);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copySummary() {
+    var text = buildSummary();
+    var btn = $('copyBtn');
+    var finish = function (ok) {
+      showToast(ok
+        ? 'تم نسخ الملخص! الصقها في الدردشة الجماعية 💬'
+        : 'لا يمكن النسخ تلقائيا. اضغط لفترة طويلة على النتيجة لنسخها يدويًا.');
+      if (ok) {
+        btn.classList.add('is-done');
+        btn.textContent = '✅ منقول!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          btn.classList.remove('is-done');
+          btn.textContent = DEFAULT_COPY_LABEL;
+        }, 1900);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { finish(true); },
+        function () { finish(legacyCopy(text)); }
+      );
+    } else {
+      finish(legacyCopy(text));
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.querySelectorAll('.seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setPeriod(parseInt(btn.getAttribute('data-period'), 10), true);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyPreset(btn.getAttribute('data-preset'));
+    });
+  });
+
+  var CLEAN = {
+    aMonths: { min: 1, max: 36, def: 1 },
+    aDisc: { min: 0, max: 10000000, def: 0 },
+    aNormal: { min: 0, max: 10000000, def: 0 },
+    aSim: { min: 0, max: 10000000, def: 0 },
+    bMonthly: { min: 0, max: 10000000, def: 0 },
+    bSim: { min: 0, max: 10000000, def: 0 },
+    cMonthly: { min: 0, max: 10000000, def: 0 },
+    cDiscount: { min: 0, max: 10000000, def: 0 }
+  };
+
+  Object.keys(CLEAN).forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      clearPreset();
+      update();
+    });
+    el.addEventListener('focus', function () {
+      if (el.value !== '') el.select();
+    });
+    el.addEventListener('blur', function () {
+      var cfg = CLEAN[id];
+      var v = Math.round(parseFloat(el.value));
+      if (!isFinite(v) || v < 0) v = cfg.def;
+      if (v < cfg.min) v = cfg.min;
+      if (v > cfg.max) v = cfg.max;
+      el.value = String(v);
+      update();
+    });
+  });
+
+  $('aSwitch').addEventListener('change', function () {
+    clearPreset();
+    update();
+  });
+
+  $('copyBtn').addEventListener('click', copySummary);
+
+  /* ---------- 시작 ---------- */
+  update();
+
+})();
+</script>
+<script src="https://s.skimresources.com/js/315282X1804148.skimlinks.js" type="text/javascript"></script>
+</body>
+</html>

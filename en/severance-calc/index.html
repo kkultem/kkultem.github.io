@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#f4f6fb" name="theme-color"/>
+<title>💼 2026 Severance &amp; Unemployment Benefit Calculator — After-Tax Pay in 30 Seconds | kkultem Picks</title>
+<meta content="A free calculator for Korea’s 2026 rules: severance pay (average daily wage, statutory amount, retirement income tax, after-tax payout) and unemployment benefit (2026 cap 68,100 KRW · floor 66,048 KRW · 120–270 days). Bonuses, unused leave and ordinary wage are included." name="description"/>
+
+<meta content="꿀템 픽스" property="og:site_name"/>
+<meta content="💼 2026 Severance &amp; Unemployment Benefit Calculator" property="og:title"/>
+<meta content="Get your after-tax severance payout and your estimated 2026 unemployment benefit on one screen in 30 seconds." property="og:description"/>
+<meta content="website" property="og:type"/>
+
+
+<meta content="summary" name="twitter:card"/>
+<meta content="💼 2026 Severance &amp; Unemployment Benefit Calculator" name="twitter:title"/>
+<meta content="After-tax severance + your estimated 2026 unemployment benefit, in one place" name="twitter:description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BC%3C/text%3E%3C/svg%3E" rel="icon"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/en/severance-calc/#webapp",
+      "name": "2026 severance pay and unemployment benefit integrated calculator",
+      "url": "https://kkultem.github.io/en/severance-calc/",
+      "description": "A free web calculator that calculates severance pay (average daily wage, statutory severance pay, retirement income tax, actual after-tax amount received) and unemployment benefits (daily job-seeking benefit received, number of prescribed benefit days, total expected amount received) based on the 2026 Labor Standards Act, Employee Retirement Benefits Security Act, Income Tax Act, and Employment Insurance Act.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Modern browser with JavaScript support",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "Average daily wage ",
+        "Bonuses and annual leave allowances are added by 3/12 and the lower limit of ordinary wages is reflected.",
+        "Retirement & local income tax estimate and after-tax payout",
+        "2026 unemployment benefit upper limit of 68,100 KRW, lower limit of 66,048 KRW (8 hours) reflected",
+        "The number of days of prescribed benefits by age and employment insurance subscription period is 120 to 270 days."
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "kkultem Picks",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/en/severance-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://kkultem.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2026 severance pay and unemployment benefit integrated calculator",
+          "item": "https://kkultem.github.io/en/severance-calc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kkultem.github.io/en/severance-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is severance pay calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Take the total pay for the last 3 months (annual bonus and leave allowance added at 3/12), divide by the calendar days in that period for the average daily wage, multiply by 30, then by total days worked ÷ 365. You qualify after 1+ year of continuous service and 15+ hours a week on average."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I worked less than a year — can I get severance pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under 1 year of continuous service, statutory severance pay does not apply. If your company’s rules or contract promise it for shorter service, you may still receive it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are bonuses and unused leave included in severance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The regular bonus is 3/12 of the amount paid for the 12 months before retirement, and 3/12 of the unused annual leave allowance accrued in the year before retirement based on the attendance rate of the year before retirement is also included in the average wage. Annual leave allowance, which is paid only upon retirement, is not included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much tax is taken from severance pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Retirement income tax is calculated by applying the deduction for years of service and the converted salary deduction rather than directly multiplying the entire amount of severance pay by the tax rate, and a 10% local income tax is added to this. The longer the years of service, the lower the tax burden, and if you transfer severance pay to an IRP account within 60 days from the date you receive it, retirement income tax is deferred."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the 2026 unemployment benefit caps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For job changes after 1 Jan 2026, the daily cap is 68,100 KRW (60% of the 113,500 KRW base cap) and the floor is 80% of the 2026 minimum wage (10,320 KRW), or 66,048 KRW for 8 hours. The floor scales with your daily hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can I receive unemployment benefit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depending on your age on your last day and how long you paid employment insurance, you can receive 120–270 days (120–270 for 50+ or disability; 120–240 under 50). Claim all remaining days within 12 months of the day after leaving."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get unemployment benefit if I quit voluntarily?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In principle the job loss must be involuntary (redundancy, contract ending, layoff) and you need 180+ insured days in the 18 months before leaving. If you had good cause — unpaid wages or workplace harassment — voluntary resignation can still qualify."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #111827;
+      --ink-2: #475467;
+      --ink-3: #667085;
+      --ink-4: #98a2b3;
+      --line: #e4e7ec;
+      --line-soft: #f0f2f6;
+      --main: #4f46e5;
+      --main-dark: #4338ca;
+      --main-deep: #312e81;
+      --main-soft: #eef2ff;
+      --main-line: #c7d2fe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-deep: #115e59;
+      --teal-soft: #e6f7f5;
+      --teal-line: #b5e6e0;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --tab: var(--main);
+      --tab-dark: var(--main-dark);
+      --tab-soft: var(--main-soft);
+      --tab-line: var(--main-line);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #e3e7ff 0%, rgba(227, 231, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #e0f5f2 0%, rgba(224, 245, 242, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- topbar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--main-dark); border-color: var(--main-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--main-dark);
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--main); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 37px); font-weight: 900;
+      letter-spacing: -.035em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 700px; line-height: 1.65;
+    }
+    .hero-sub strong { color: var(--main-dark); font-weight: 800; }
+
+    /* ---------- tabs ---------- */
+    .tabs {
+      display: flex; gap: 6px; margin: 16px 0 16px; padding: 6px;
+      border-radius: 18px; background: #e8ebf4; border: 1px solid var(--line);
+    }
+    .tab-btn {
+      flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 50px; padding: 9px 10px; border: 0; border-radius: 13px;
+      background: transparent; cursor: pointer;
+      font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2);
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .tab-btn:hover { color: var(--main-dark); }
+    .tab-btn[data-tab="unemp"]:hover { color: var(--teal-dark); }
+    .tab-btn.is-active { background: #fff; color: var(--main-dark); box-shadow: 0 2px 10px rgba(16, 24, 40, .12); }
+    .tab-btn[data-tab="unemp"].is-active { color: var(--teal-dark); }
+    .tab-btn .tab-ico { font-size: 18px; line-height: 1; }
+    .tab-panel[hidden] { display: none !important; }
+
+    /* ---------- cards / layout ---------- */
+    .calc-layout {
+      display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      gap: 16px; align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(228, 231, 236, .95);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    main.wrap { padding-bottom: 28px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; }
+    .card-title small { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .quick-hint { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .quick-hint strong { color: var(--tab-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ---------- form ---------- */
+    .form-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+    .form-block:first-of-type { border-top: 0; padding-top: 0; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field-box { min-width: 0; }
+    .field-box.is-full { grid-column: 1 / -1; }
+    .f-label {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em;
+    }
+    .f-hint { font-size: 11px; font-weight: 600; color: var(--ink-4); }
+    .input-wrap { position: relative; display: flex; align-items: center; margin-top: 7px; }
+    .input-wrap input, .input-wrap select, .field-box > input, .field-box > select {
+      width: 100%; height: 46px; padding: 0 12px;
+      border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fbfcfe; font-size: 15px; font-weight: 700;
+      color: var(--ink); outline: 0;
+      font-variant-numeric: tabular-nums;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input-wrap input { padding-right: 34px; text-align: right; }
+    .input-wrap .unit { position: absolute; right: 11px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); pointer-events: none; }
+    .input-wrap input:focus, .input-wrap select:focus, .field-box > input:focus, .field-box > select:focus {
+      border-color: var(--tab); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12);
+    }
+    #panelUnemp .input-wrap input:focus, #panelUnemp .field-box > input:focus, #panelUnemp select:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14);
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .field-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .field-note strong { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* segmented choices */
+    .seg { display: flex; width: 100%; margin-top: 7px; padding: 4px; gap: 4px; background: #eff1f7; border: 1px solid var(--line); border-radius: 12px; }
+    .choice-btn {
+      flex: 1 1 0; min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 9px;
+      background: transparent; cursor: pointer;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.02em;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .choice-btn:hover { color: var(--tab-dark); }
+    .choice-btn.is-active { background: #fff; color: var(--tab-dark); box-shadow: 0 2px 8px rgba(16, 24, 40, .12); }
+    .choice-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+    .choice-grid-5 .choice-btn { height: 42px; border: 1.5px solid var(--line); border-radius: 11px; background: #fbfcfe; }
+    .choice-grid-5 .choice-btn.is-active { border-color: var(--tab); background: var(--tab-soft); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelSeverance .choice-grid-5 .choice-btn.is-active { border-color: var(--main); background: var(--main-soft); box-shadow: 0 0 0 3px rgba(79, 70, 229, .12); }
+
+    /* action buttons */
+    .btn-row { display: flex; gap: 8px; margin-top: 16px; }
+    .btn-ghost {
+      flex: 1 1 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fff; cursor: pointer; font-size: 14px; font-weight: 800; color: var(--ink-2);
+      letter-spacing: -.01em; transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .btn-ghost:active { transform: scale(.985); }
+
+    /* ---------- result ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--tab-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: clamp(18px, 4.2vw, 22px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .result-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; color: var(--tab-dark);
+      background: var(--tab-soft); border: 1px solid var(--tab-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      color: #fff; box-shadow: 0 10px 22px rgba(49, 46, 129, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+    }
+    .total-panel.is-unemp {
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2db5a8 100%);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .9; letter-spacing: .01em; }
+    .total { margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+    .total-value { font-size: clamp(28px, 8vw, 38px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 17px; font-weight: 800; opacity: .92; }
+    .side-box {
+      margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 1px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .22); min-width: 0;
+    }
+    .side-cap { font-size: 11px; font-weight: 700; opacity: .9; }
+    .side-box strong { font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .side-sub { font-size: 11px; font-weight: 700; opacity: .88; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .annual-line {
+      margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .22);
+      font-size: 12.5px; font-weight: 600; opacity: .96;
+    }
+    .annual-line strong { font-size: 14.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .annual-sub { opacity: .82; font-size: 11px; }
+
+    .not-eligible {
+      border-radius: 18px; padding: 18px 16px;
+      background: #fff7ed; border: 1.5px solid #fed7aa; color: #9a3412;
+    }
+    .not-eligible strong { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 4px; }
+    .not-eligible p { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.65; }
+
+    /* composition bar */
+    .composition { margin-top: 15px; }
+    .comp-bar { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; background: #edf0f6; box-shadow: inset 0 1px 2px rgba(16, 24, 40, .06); }
+    .comp-seg { display: block; height: 100%; transition: width .25s ease; }
+    .seg-net { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .seg-tax { background: #f59e0b; }
+    .seg-local { background: #fcd34d; }
+    .comp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .comp-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .comp-legend b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-net { background: #4f46e5; }
+    .dot-tax { background: #f59e0b; }
+    .dot-local { background: #fcd34d; }
+
+    /* breakdown */
+    .break-head { margin: 20px 0 6px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .break-head .step-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--tab-soft); color: var(--tab-dark); font-size: 11px; font-weight: 900; }
+    .break-group { padding: 2px 0 4px; }
+    .kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line-soft); font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .kv-row:first-child { border-top: 0; }
+    .kv-row b { font-size: 13.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+    .kv-row.is-sub { padding-left: 10px; font-size: 12.5px; color: var(--ink-3); }
+    .kv-row.is-sub b { font-size: 12.5px; color: var(--ink-2); }
+    .kv-row.is-minus b { color: #b45309; }
+    .kv-row.is-total { border-top: 1.5px solid var(--line); margin-top: 2px; padding-top: 12px; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .kv-row.is-total b { font-size: 16px; font-weight: 900; color: var(--main-deep); }
+    .result-card.theme-teal .kv-row.is-total b { color: var(--teal-deep); }
+    .kv-row.is-total.is-strong b { font-size: 18px; }
+    .row-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .row-note:empty { display: none; }
+    .break-note { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.6; }
+
+    .copy-btn {
+      width: 100%; height: 48px; margin-top: 14px; border: 0; border-radius: var(--radius-md);
+      background: var(--ink); color: #fff; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+      transition: opacity .15s ease, transform .1s ease;
+    }
+    .copy-btn:hover { opacity: .88; }
+    .copy-btn:active { transform: scale(.985); }
+
+    /* day table */
+    .day-table-wrap { margin-top: 10px; overflow-x: auto; }
+    .day-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .day-table th, .day-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .day-table th { font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .day-table th:first-child { border-radius: 10px 0 0 0; text-align: left; padding-left: 10px; }
+    .day-table th:last-child { border-radius: 0 10px 0 0; }
+    .day-table td { font-weight: 700; color: var(--ink-2); }
+    .day-table td:first-child { text-align: left; padding-left: 10px; color: var(--ink-2); font-weight: 800; }
+    .day-table td.is-current { background: var(--teal-soft); color: var(--teal-dark); font-weight: 900; box-shadow: inset 0 0 0 1.5px var(--teal-line); border-radius: 8px; }
+    .day-table th.is-current { background: var(--teal-soft); color: var(--teal-dark); }
+
+    /* ---------- summary ---------- */
+    .summary-card {
+      margin-top: 16px; border-radius: var(--radius-lg); padding: 22px 20px 18px;
+      color: #fff; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 135%);
+      box-shadow: 0 22px 46px -26px rgba(30, 27, 75, .55);
+    }
+    .summary-card::before {
+      content: ""; position: absolute; top: -120px; right: -80px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(129, 140, 248, .45), rgba(129, 140, 248, 0)); pointer-events: none;
+    }
+    .summary-head { position: relative; z-index: 1; }
+    .summary-eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: #a5b4fc; }
+    .summary-head h2 { margin: 0; font-size: clamp(18px, 3.6vw, 22px); font-weight: 900; letter-spacing: -.03em; }
+    .summary-head p { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #c7d2fe; }
+    .summary-grid {
+      position: relative; z-index: 1; display: flex; align-items: stretch; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .summary-item {
+      flex: 1 1 180px; min-width: 0; padding: 14px 15px; border-radius: 15px;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+    }
+    .summary-item span { display: block; font-size: 12px; font-weight: 700; color: #c7d2fe; }
+    .summary-item strong { display: block; margin-top: 4px; font-size: clamp(17px, 3.4vw, 21px); font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .summary-item small { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: #a5b4fc; }
+    .summary-item.is-total { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .26); }
+    .summary-item.is-total strong { color: #fff; }
+    .summary-op { display: grid; place-items: center; flex: 0 0 18px; font-size: 20px; font-weight: 800; color: #a5b4fc; }
+
+    /* ---------- basis ---------- */
+    .basis-card { margin-top: 16px; }
+    .basis-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .basis-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line-soft);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55;
+    }
+    .basis-list li b { color: var(--ink); font-weight: 800; }
+    .basis-list li span { color: var(--ink-3); font-size: 11.5px; }
+    .basis-note { margin: 11px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.65; }
+
+    /* ---------- FAQ ---------- */
+    .faq-card { margin-top: 16px; }
+    .faq-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -.03em; }
+    .faq-card .faq-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+    .faq-card details { border-top: 1px solid var(--line-soft); padding: 13px 0; }
+    .faq-card details:first-of-type { border-top: 0; }
+    .faq-card summary {
+      list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); line-height: 1.5;
+    }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-card summary::after { content: "+"; flex: none; font-size: 19px; font-weight: 700; color: var(--main); line-height: 1.2; }
+    .faq-card details[open] summary::after { content: "−"; }
+    .faq-card details p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); font-weight: 500; }
+
+    /* ---------- affiliate ---------- */
+    .aff-zone { margin-top: 16px; }
+    .aff-zone-title { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .aff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .aff-card {
+      padding: 15px 16px 13px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column;
+    }
+    .aff-badge {
+      align-self: flex-start; display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .aff-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.42; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.55; }
+    .aff-go { margin-left: auto; flex: none; font-size: 19px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    /* ---------- cross links / banners ---------- */
+    .home-banner {
+      margin-top: 12px; display: flex; align-items: center; gap: 13px;
+      padding: 15px 17px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #f5f6ff 100%);
+      border: 1.5px solid var(--main-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:first-of-type { margin-top: 20px; }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #eef2ff; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 19px; color: var(--main-dark); flex: none; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--main-dark); border-bottom-color: var(--main-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #111827; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    :focus-visible { outline: 3px solid rgba(79, 70, 229, .5); outline-offset: 2px; }
+    #panelUnemp :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .field-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+      .field-grid.cols-3 .field-box.is-full { grid-column: 1 / -1; }
+      .tabs { gap: 4px; padding: 5px; border-radius: 16px; }
+      .tab-btn { font-size: 14px; min-height: 46px; gap: 5px; }
+      .tab-btn .tab-ico { font-size: 16px; }
+      .aff-grid { grid-template-columns: 1fr; }
+      .summary-op { display: none; }
+      .summary-item { flex: 1 1 100%; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 420px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .choice-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .choice-grid-5 .choice-btn { font-size: 11.5px; }
+      .total-value { font-size: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  
+    /* ---------- kkultem language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- kkultem language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://kkultem.github.io/en/severance-calc/" rel="canonical"/> <link href="https://kkultem.github.io/severance-calc/" hreflang="ko" rel="alternate"/>
+<link href="https://kkultem.github.io/en/severance-calc/" hreflang="en" rel="alternate"/>
+<link href="https://kkultem.github.io/es/severance-calc/" hreflang="es" rel="alternate"/>
+<link href="https://kkultem.github.io/fr/severance-calc/" hreflang="fr" rel="alternate"/>
+<link href="https://kkultem.github.io/ar/severance-calc/" hreflang="ar" rel="alternate"/>
+<link href="https://kkultem.github.io/pt/severance-calc/" hreflang="pt" rel="alternate"/>
+<link href="https://kkultem.github.io/ja/severance-calc/" hreflang="ja" rel="alternate"/>
+<link href="https://kkultem.github.io/zh/severance-calc/" hreflang="zh" rel="alternate"/>
+<link href="https://kkultem.github.io/de/severance-calc/" hreflang="de" rel="alternate"/>
+<link href="https://kkultem.github.io/hi/severance-calc/" hreflang="hi" rel="alternate"/>
+<link href="https://kkultem.github.io/id/severance-calc/" hreflang="id" rel="alternate"/>
+<link href="https://kkultem.github.io/en/severance-calc/" hreflang="x-default" rel="alternate"/>
+<meta content="https://kkultem.github.io/en/severance-calc/" property="og:url"/><meta content="en_US" property="og:locale"/></head>
+<body>
+
+
+<nav aria-label="Language" class="kk-langbar">
+<div class="kk-langbar-inner">
+<span class="kk-langbar-label">🌐 Language</span>
+<div class="kk-langbar-links">
+<a href="/severance-calc/" hreflang="ko" lang="ko">한국어</a>
+<a aria-current="page" href="/en/severance-calc/" hreflang="en" lang="en">English</a>
+<a href="/es/severance-calc/" hreflang="es" lang="es">Español</a>
+<a href="/fr/severance-calc/" hreflang="fr" lang="fr">Français</a>
+<a href="/ar/severance-calc/" hreflang="ar" lang="ar">العربية</a>
+<a href="/pt/severance-calc/" hreflang="pt" lang="pt">Português</a>
+<a href="/ja/severance-calc/" hreflang="ja" lang="ja">日本語</a>
+<a href="/zh/severance-calc/" hreflang="zh" lang="zh-CN">中文</a>
+<a href="/de/severance-calc/" hreflang="de" lang="de">Deutsch</a>
+<a href="/hi/severance-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="/id/severance-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+</div>
+</div>
+</nav><nav aria-label="Language" class="kk-langbar">
+<div class="kk-langbar-inner">
+<span class="kk-langbar-label">🌐 Language</span>
+<div class="kk-langbar-links">
+<a aria-current="page" href="/severance-calc/" hreflang="ko" lang="ko">한국어</a>
+<a href="/en/severance-calc/" hreflang="en" lang="en">English</a>
+<a href="/es/severance-calc/" hreflang="es" lang="es">Español</a>
+<a href="/fr/severance-calc/" hreflang="fr" lang="fr">Français</a>
+<a href="/ar/severance-calc/" hreflang="ar" lang="ar">العربية</a>
+<a href="/pt/severance-calc/" hreflang="pt" lang="pt">Português</a>
+<a href="/ja/severance-calc/" hreflang="ja" lang="ja">日本語</a>
+<a href="/zh/severance-calc/" hreflang="zh" lang="zh-CN">中文</a>
+<a href="/de/severance-calc/" hreflang="de" lang="de">Deutsch</a>
+<a href="/hi/severance-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="/id/severance-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+</div>
+</div>
+</nav>
+<div class="topbar">
+<div class="wrap topbar-inner">
+<a class="home-pill" href="../">← kkultem Picks</a>
+<span class="topbar-badge">Free calculator · 2026</span>
+</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<p class="hero-eyebrow">2026 Severance &amp; Unemployment Calculator</p>
+<h1>💼 2026 Severance &amp; Unemployment Benefit Calculator</h1>
+<p class="hero-sub">Just enter your start date, end date and salary to see your <strong>statutory severance pay</strong>, the <strong>payout after retirement income tax</strong>, and your <strong>estimated 2026 unemployment benefit</strong> — all on one screen. Everything is calculated in your browser and never sent anywhere.</p>
+</div>
+</header>
+<main class="wrap">
+<!-- 탭 -->
+<div aria-label="Select calculator" class="tabs" role="tablist">
+<button aria-controls="panelSeverance" aria-selected="true" class="tab-btn is-active" data-tab="severance" id="tabBtnSeverance" role="tab" tabindex="0" type="button">Severance pay</button>
+<button aria-controls="panelUnemp" aria-selected="false" class="tab-btn" data-tab="unemp" id="tabBtnUnemp" role="tab" tabindex="-1" type="button">Unemployment benefit</button>
+</div>
+<!-- ================= 퇴직금 탭 ================= -->
+<section aria-labelledby="tabBtnSeverance" class="tab-panel" id="panelSeverance" role="tabpanel">
+<div class="calc-layout">
+<!-- 입력 -->
+<section aria-label="Enter severance pay calculation" class="card input-card">
+<h2 class="card-title">Your employment <small>before-tax amounts</small></h2>
+<p class="quick-hint">Enter your last working day and we’ll work out your days of service and the average-wage period automatically.</p>
+<div class="form-block">
+<div class="field-grid">
+<div class="field-box">
+<label class="f-label" for="svStart">Start date</label>
+<input id="svStart" max="2099-12-31" type="date" value="2020-01-02"/>
+</div>
+<div class="field-box">
+<label class="f-label" for="svEnd">End date <span class="f-hint">last working day</span></label>
+<input id="svEnd" max="2099-12-31" type="date" value="2026-09-30"/>
+</div>
+</div>
+<p class="field-note" id="svPeriodHint">Worked <strong>2,464 days</strong> · average-wage period <strong>30 Jun 2026 – 29 Sep 2026 (92 days)</strong></p>
+</div>
+<div class="form-block">
+<div class="field-box is-full">
+<label class="f-label" for="svSalary">Gross pay, last 3 months <span class="f-hint">including base pay &amp; allowances</span></label>
+<span class="input-wrap">
+<input id="svSalary" inputmode="numeric" min="0" step="10000" type="number" value="11400000"/>
+<span class="unit"> KRW</span>
+</span>
+</div>
+<p class="field-note" id="svSalaryHint">3-month total = monthly average <strong>3,800,000 KRW</strong> · enter bonus and leave allowance below</p>
+<div class="field-grid" style="margin-top:12px">
+<div class="field-box">
+<label class="f-label" for="svBonus">Annual bonus <span class="f-hint">× 3/12 added</span></label>
+<span class="input-wrap">
+<input id="svBonus" inputmode="numeric" min="0" step="100000" type="number" value="4000000"/>
+<span class="unit"> KRW</span>
+</span>
+</div>
+<div class="field-box">
+<label class="f-label" for="svLeave">Annual leave allowance <span class="f-hint">× 3/12 added</span></label>
+<span class="input-wrap">
+<input id="svLeave" inputmode="numeric" min="0" step="100000" type="number" value="600000"/>
+<span class="unit"> KRW</span>
+</span>
+</div>
+<div class="field-box is-full">
+<label class="f-label" for="svOrdinary">Ordinary daily wage <span class="f-hint">Optional · used as a floor when average wage is lower</span></label>
+<span class="input-wrap">
+<input id="svOrdinary" inputmode="numeric" min="0" placeholder="Leave blank if you don't know" step="1000" type="number" value=""/>
+<span class="unit"> KRW</span>
+</span>
+</div>
+</div>
+<p class="field-note">For unused annual leave, enter the annual allowance earned in the year before you left (based on the prior year’s attendance). Leave paid out on termination is not included in average wage.</p>
+</div>
+<div class="btn-row">
+<button class="btn-ghost" id="svExample" type="button">Fill example</button>
+<button class="btn-ghost" id="svReset" type="button">Reset</button>
+</div>
+</section>
+<!-- 결과 -->
+<section aria-label="Severance pay calculation results" aria-live="polite" class="card result-card">
+<div class="result-head">
+<div class="result-heading">
+<p class="result-eyebrow">2026 · estimated severance pay</p>
+<h2 class="result-title" id="svTitle">Severance pay (before tax)</h2>
+<p class="result-sub" id="svSub">2,464 days worked · 7 years of service for tax</p>
+</div>
+<span aria-hidden="true" class="result-badge">💼 Severance</span>
+</div>
+<div class="total-panel" id="svTotalPanel">
+<div class="total-top">
+<div>
+<p class="total-cap">Statutory severance pay (before tax)</p>
+<p class="total"><span class="total-value" id="svGross">27,626,444</span><span class="total-unit"> KRW</span></p>
+</div>
+<div class="side-box">
+<span class="side-cap">Estimated payout after tax</span>
+<strong id="svNet">27,257,907 KRW</strong>
+<span class="side-sub" id="svTaxSub">Tax 368,537 KRW</span>
+</div>
+</div>
+<p class="annual-line">Average daily wage <strong id="svAvgLine">136,413 KRW</strong> <span class="annual-sub">× 30 days × days worked/365</span></p>
+</div>
+<div class="not-eligible" hidden="" id="svNotEligible">
+<strong id="svNotEligibleTitle">No severance pay due</strong>
+<p id="svNotEligibleText">Under the Guarantee of Workers’ Retirement Benefits Act, severance pay applies only after 1 year of continuous service.</p>
+</div>
+<div aria-label="severance pay composition bar" class="composition" id="svComp">
+<div aria-label="Severance split: net payout, retirement income tax, local income tax" class="comp-bar" role="img">
+<span class="comp-seg seg-net" id="svCompNet"></span>
+<span class="comp-seg seg-tax" id="svCompTax"></span>
+<span class="comp-seg seg-local" id="svCompLocal"></span>
+</div>
+<div class="comp-legend">
+<span><i class="dot dot-net"></i>Net <b id="svLegendNet">27,257,907 KRW</b></span>
+<span><i class="dot dot-tax"></i>Retirement income tax <b id="svLegendTax">335,034 KRW</b></span>
+<span><i class="dot dot-local"></i>Local income tax <b id="svLegendLocal">33,503 KRW</b></span>
+</div>
+</div>
+<div id="svDetails">
+<h3 class="break-head">Average wage &amp; severance</h3>
+<div class="break-group">
+<div class="kv-row"><span>Days worked (start to end)</span><b id="svDays">2,464 days</b></div>
+<div class="kv-row"><span>Average-wage period</span><b id="svPeriod">2026.06.30 ~ 2026.09.29 · 92 days</b></div>
+<div class="kv-row"><span>Last 3 months’ pay</span><b id="svSalary3m">11,400,000 KRW</b></div>
+<div class="kv-row"><span>Bonus added (annual × 3/12)</span><b id="svBonusAdd">1,000,000 KRW</b></div>
+<div class="kv-row"><span>Leave allowance added (annual × 3/12)</span><b id="svLeaveAdd">150,000 KRW</b></div>
+<div class="kv-row"><span>Average daily wage</span><b id="svAvgDaily">136,413 KRW</b></div>
+<div class="kv-row is-total"><span>statutory severance pay</span><b id="svGross2">27,626,444 KRW</b></div>
+<p class="row-note" id="svOrdNote"></p>
+</div>
+<h3 class="break-head">Retirement income tax</h3>
+<div class="break-group">
+<div class="kv-row"><span>Retirement income (gross severance)</span><b id="svTaxGross">27,626,444 KRW</b></div>
+<div class="kv-row is-minus"><span>(−) Service-years deduction <span id="svYearsLabel">7 years</span></span><b id="svServiceDed">9,000,000 KRW</b></div>
+<div class="kv-row"><span>Converted salary (÷ years × 12)</span><b id="svConverted">31,931,047 KRW</b></div>
+<div class="kv-row is-minus"><span>(−) Converted salary deduction</span><b id="svConvertedDed">22,358,628 KRW</b></div>
+<div class="kv-row"><span>Taxable retirement income</span><b id="svTaxBase">9,572,419 KRW</b></div>
+<div class="kv-row"><span>Converted tax <span id="svTaxRate">Base rate 6%</span></span><b id="svConvTax">574,345 KRW</b></div>
+<div class="kv-row"><span>Retirement income tax (converted tax × years/12)</span><b id="svIncomeTax">335,034 KRW</b></div>
+<div class="kv-row"><span>Local income tax (10% of retirement tax)</span><b id="svLocalTax">33,503 KRW</b></div>
+<div class="kv-row is-total"><span>Total tax</span><b id="svTaxTotal">368,537 KRW</b></div>
+<div class="kv-row is-total is-strong"><span>Estimated payout</span><b id="svNet2">27,257,907 KRW</b></div>
+<p class="row-note" id="svTaxNote"></p>
+</div>
+<button class="copy-btn" id="svCopy" type="button">📋 Copy severance summary</button>
+</div>
+</section>
+</div>
+</section>
+<!-- ================= 실업급여 탭 ================= -->
+<section aria-labelledby="tabBtnUnemp" class="tab-panel" hidden="" id="panelUnemp" role="tabpanel">
+<div class="calc-layout">
+<!-- 입력 -->
+<section aria-label="Enter unemployment benefit calculation" class="card input-card">
+<h2 class="card-title">Your situation <small>for job changes in 2026</small></h2>
+<p class="quick-hint">Your age on your last day and how long you paid into employment insurance decide how many days of benefit you get.</p>
+<div class="form-block">
+<div class="field-box">
+<span class="f-label">Age on your last day <span class="f-hint">For people with disabilities, the 50+ rules apply at any age</span></span>
+<div aria-label="Age on your last day" class="seg" role="group">
+<button aria-pressed="true" class="choice-btn is-active" data-age="under" type="button">Under 50</button>
+<button aria-pressed="false" class="choice-btn" data-age="over" type="button">50 or over · disability</button>
+</div>
+</div>
+<div class="field-box" style="margin-top:14px">
+<span class="f-label">Employment insurance period <span class="f-hint">insured period</span></span>
+<div aria-label="Employment insurance period" class="choice-grid-5" role="group">
+<button aria-pressed="false" class="choice-btn" data-period="0" type="button">Under 1 year</button>
+<button aria-pressed="false" class="choice-btn" data-period="1" type="button">1–3 years</button>
+<button aria-pressed="true" class="choice-btn is-active" data-period="2" type="button">3–5 years</button>
+<button aria-pressed="false" class="choice-btn" data-period="3" type="button">5–10 years</button>
+<button aria-pressed="false" class="choice-btn" data-period="4" type="button">10+ years</button>
+</div>
+</div>
+</div>
+<div class="form-block">
+<div class="field-box is-full">
+<label class="f-label" for="unMonthly">Average monthly gross pay, last 3 months</label>
+<span class="input-wrap">
+<input id="unMonthly" inputmode="numeric" min="0" step="100000" type="number" value="3800000"/>
+<span class="unit"> KRW</span>
+</span>
+</div>
+<p class="field-note" id="unMonthlyHint">3-month total <strong>11,400,000 KRW</strong> ÷ 91 days ≈ average daily wage <strong>125,275 KRW</strong></p>
+<div class="field-grid" style="margin-top:12px">
+<div class="field-box">
+<label class="f-label" for="unHours">Scheduled daily hours <span class="f-hint">floor scales with hours</span></label>
+<select id="unHours">
+<option selected="" value="8">8 hours (40 h/week)</option>
+<option value="7">7 hours</option>
+<option value="6">6 hours</option>
+<option value="5">5 hours</option>
+<option value="4">4 hours (20 h/week)</option>
+<option value="3">3 hours</option>
+<option value="2">2 hours</option>
+<option value="1">1 hour</option>
+</select>
+</div>
+<div class="field-box">
+<span class="f-label">Eligibility <span class="f-hint">note</span></span>
+<div class="field-note" style="margin-top:12px">You need <strong>180+ days</strong> of insured work in the 18 months before leaving, plus an involuntary job loss.</div>
+</div>
+</div>
+</div>
+<div class="btn-row">
+<button class="btn-ghost" id="unExample" type="button">Fill example</button>
+<button class="btn-ghost" id="unReset" type="button">Reset</button>
+</div>
+</section>
+<!-- 결과 -->
+<section aria-label="Unemployment benefit calculation results" aria-live="polite" class="card result-card theme-teal">
+<div class="result-head">
+<div class="result-heading">
+<p class="result-eyebrow">2026 · estimated unemployment benefit</p>
+<h2 class="result-title" id="unTitle">Under 50 · 3–5 years of employment insurance</h2>
+<p class="result-sub" id="unSub">180 days of benefit · 68,100 KRW/day</p>
+</div>
+<span aria-hidden="true" class="result-badge">📨 Job-seeking benefit</span>
+</div>
+<div class="total-panel is-unemp">
+<div class="total-top">
+<div>
+<p class="total-cap">Estimated total benefit (before tax)</p>
+<p class="total"><span class="total-value" id="unTotal">12,258,000</span><span class="total-unit"> KRW</span></p>
+</div>
+<div class="side-box">
+<span class="side-cap">Daily benefit</span>
+<strong id="unDaily">68,100 KRW</strong>
+<span class="side-sub" id="unDaysSub">× 180 days</span>
+</div>
+</div>
+<p class="annual-line">About  <strong id="unMonthlyApprox">2,043,000 KRW</strong> <span class="annual-sub">(30-day basis · paid at each job-search check-in)</span></p>
+</div>
+<h3 class="break-head" style="margin-top:16px">Daily benefit</h3>
+<div class="break-group">
+<div class="kv-row"><span>Average wage (3-month average × 3 ÷ 91 days)</span><b id="unBaseDaily">125,275 KRW</b></div>
+<div class="kv-row"><span>60% of average wage</span><b id="unSixty">75,165 KRW</b></div>
+<div class="kv-row"><span>2026 floor <span id="unFloorLabel">(minimum wage 10,320 KRW × 8 h × 80%)</span></span><b id="unFloor">66,048 KRW</b></div>
+<div class="kv-row"><span>2026 cap (base daily wage 113,500 KRW × 60%)</span><b id="unCap">68,100 KRW</b></div>
+<div class="kv-row is-total"><span>Daily benefit applied <span class="row-note" id="unBound" style="display:inline;margin:0">cap applied</span></span><b id="unDaily2">68,100 KRW</b></div>
+</div>
+<h3 class="break-head">Benefit days &amp; total</h3>
+<div class="break-group">
+<div class="kv-row"><span>Age on your last day</span><b id="unAgeLabel">Under 50</b></div>
+<div class="kv-row"><span>Employment insurance period</span><b id="unPeriodLabel">3–5 years</b></div>
+<div class="kv-row"><span>Benefit days </span><b id="unDays">180 days</b></div>
+<div class="kv-row"><span>Total range (floor–cap)</span><b id="unRange">11,888,640 – 12,258,000 KRW</b></div>
+<div class="kv-row is-total is-strong"><span>Estimated total benefit</span><b id="unTotal2">12,258,000 KRW</b></div>
+<p class="row-note" id="unNote"></p>
+</div>
+<h3 class="break-head"><span aria-hidden="true" class="step-no">3</span>Benefit days table <span class="row-note" style="margin:0;font-weight:600">(Employment Insurance Act, Schedule 1)</span></h3>
+<div class="day-table-wrap">
+<table aria-label="Number of prescribed benefit days according to age and employment insurance subscription period" class="day-table">
+<thead>
+<tr>
+<th scope="col">Insured period</th>
+<th scope="col">Under 50</th>
+<th scope="col">50+ · disability</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Under 1 year</td><td data-age="under" data-period="0">120 days</td><td data-age="over" data-period="0">120 days</td></tr>
+<tr><td>1–3 years</td><td data-age="under" data-period="1">150 days</td><td data-age="over" data-period="1">180 days</td></tr>
+<tr><td>3–5 years</td><td data-age="under" data-period="2">180 days</td><td data-age="over" data-period="2">210 days</td></tr>
+<tr><td>5–10 years</td><td data-age="under" data-period="3">210 days</td><td data-age="over" data-period="3">240 days</td></tr>
+<tr><td>10+ years</td><td data-age="under" data-period="4">240 days</td><td data-age="over" data-period="4">270 days</td></tr>
+</tbody>
+</table>
+</div>
+<button class="copy-btn" id="unCopy" type="button">📋 Copy unemployment summary</button>
+</section>
+</div>
+</section>
+<!-- ================= 통합 요약 ================= -->
+<section aria-label="Summary of expected gross receipts after retirement" class="summary-card">
+<div class="summary-head">
+<p class="summary-eyebrow">TOTAL SUMMARY</p>
+<h2>Your expected payouts after leaving, at a glance</h2>
+<p>Both results together. Unemployment assumes you qualify and receive every benefit day.</p>
+</div>
+<div class="summary-grid">
+<div class="summary-item">
+<span>Severance payout (after tax)</span>
+<strong id="sumSeverance">27,257,907 KRW</strong>
+<small id="sumSeveranceNote">27,626,444 KRW before tax</small>
+</div>
+<div aria-hidden="true" class="summary-op">+</div>
+<div class="summary-item">
+<span>Estimated total unemployment benefit</span>
+<strong id="sumUnemp">12,258,000 KRW</strong>
+<small id="sumUnempNote">180 days × 68,100 KRW</small>
+</div>
+<div aria-hidden="true" class="summary-op">=</div>
+<div class="summary-item is-total">
+<span>Total expected after leaving</span>
+<strong id="sumTotal">39,515,907 KRW</strong>
+<small>Estimate only · actual amounts may differ</small>
+</div>
+</div>
+</section>
+<!-- ================= 계산 기준 ================= -->
+<section aria-label="2026 calculation basis" class="card basis-card">
+<h2 class="card-title">2026 calculation basis <small>based on the law and official rates</small></h2>
+<ul class="basis-list">
+<li><span>Average daily wage </span><span>Workers’ Retirement Benefits Act §4, §8 · 1+ year of continuous service, 15+ hours a week on average</span></li>
+<li><span><b>Average wage</b> = total pay in the last 3 months ÷ total calendar days in that period</span><span>Labour Standards Act §2 · bonuses and leave allowance added at 3/12 of the annual amount · if lower than ordinary wage, ordinary wage applies</span></li>
+<li><span><b>Retirement income tax</b> service deduction → converted salary → converted-salary deduction → base rate 6–45% → × years/12</span><span>Income Tax Act §48, §55(2) · service under 1 year rounds up to 1 year · local income tax 10% extra</span></li>
+<li><span><b>Job-seeking benefit</b> 60% of average wage · 2026 cap 68,100 KRW / floor 66,048 KRW (8 h)</span><span>Employment Insurance Act §45, §46 · capped base daily wage 113,500 KRW (job changes on/after 1 Jan 2026) · floor = 2026 minimum wage 10,320 KRW × daily hours × 80%</span></li>
+<li><span><b>Benefit days</b> 120–270 days</span><span>Employment Insurance Act §50, Schedule 1 · based on age on your last day (under 50 / 50+ or disability) and insured period</span></li>
+<li><span><b>Eligibility</b> 180+ insured days in the 18 months before leaving + involuntary job loss</span><span>7-day waiting period after reporting unemployment · Receive within 12 months from the day after the date of job change · Re-employment activities (recognition of unemployment) required</span></li>
+</ul>
+<p class="basis-note">Estimates based on 2026 published laws and notices — not legal, tax or labour advice. Actual severance can differ with unpaid leave, company rules and withholding; unemployment benefit depends on the reason for leaving, insured days and the employment centre’s review.</p>
+</section>
+<!-- ================= FAQ ================= -->
+<section aria-label="Frequently Asked Questions" class="card faq-card">
+<h2>Frequently asked questions (FAQ)</h2>
+<p class="faq-lead">The questions people ask most about severance and unemployment benefit.</p>
+<details>
+<summary>How is severance pay calculated?</summary>
+<p>Take the total pay for the last 3 months (annual bonus and leave allowance added at 3/12), divide by the calendar days in that period for the average daily wage, multiply by 30, then by total days worked ÷ 365. You qualify after 1+ year of continuous service and 15+ hours a week on average.</p>
+</details>
+<details>
+<summary>I worked less than a year — can I get severance pay?</summary>
+<p>Under 1 year of continuous service, statutory severance pay does not apply. If your company’s rules or contract promise it for shorter service, you may still receive it.</p>
+</details>
+<details>
+<summary>Are bonuses and unused leave included in severance?</summary>
+<p>The regular bonus is 3/12 of the amount paid for the 12 months before retirement, and 3/12 of the unused annual leave allowance accrued in the year before retirement based on the attendance rate of the year before retirement is also included in the average wage. Annual leave allowance, which is paid only upon retirement, is not included.</p>
+</details>
+<details>
+<summary>How much tax is taken from severance pay?</summary>
+<p>Retirement income tax is calculated by applying the deduction for years of service and the converted salary deduction rather than directly multiplying the entire amount of severance pay by the tax rate, and a 10% local income tax is added to this. The longer the length of service, the lower the tax burden, and if the severance pay is transferred to an IRP account within 60 days from the date of receipt, retirement income tax is deferred (except for severance pay of 3 million won or less and retirement after age 55).</p>
+</details>
+<details>
+<summary>What are the 2026 unemployment benefit caps?</summary>
+<p>For job changes after 1 Jan 2026, the daily cap is 68,100 KRW (60% of the 113,500 KRW base cap) and the floor is 80% of the 2026 minimum wage (10,320 KRW), or 66,048 KRW for 8 hours. The floor scales with your daily hours.</p>
+</details>
+<details>
+<summary>How long can I receive unemployment benefit?</summary>
+<p>Depending on your age on your last day and how long you paid employment insurance, you can receive 120–270 days (120–270 for 50+ or disability; 120–240 under 50). Claim all remaining days within 12 months of the day after leaving.</p>
+</details>
+<details>
+<summary>Can I get unemployment benefit if I quit voluntarily?</summary>
+<p>In principle the job loss must be involuntary (redundancy, contract ending, layoff) and you need 180+ insured days in the 18 months before leaving. If you had good cause — unpaid wages or workplace harassment — voluntary resignation can still qualify.</p>
+</details>
+</section>
+<!-- ================= 제휴 추천 ================= -->
+<section aria-label="Affiliate Tool Recommendations" class="aff-zone">
+<h2 class="aff-zone-title">Tools to help after leaving your job</h2>
+<div class="aff-grid">
+<div class="aff-card">
+<span class="aff-badge">Partner picks</span>
+<a class="aff-link" href="https://partner.pcloud.com/r/160231" rel="noopener sponsored" target="_blank">
+<span aria-hidden="true" class="aff-ico">☁️</span>
+<span class="aff-text"><strong>Keep your documents &amp; portfolio safe after leaving (pCloud)</strong> <small>Secure cloud storage for résumés, work records and contracts. Start free and add space only when you need it.</small></span>
+<span aria-hidden="true" class="aff-go">→</span>
+</a>
+</div>
+<div class="aff-card">
+<span class="aff-badge">Partner picks</span>
+<a class="aff-link" href="https://systeme.io/?sa=sa0289369787bd70a899808853016f68f54b2b8afb" rel="noopener sponsored" target="_blank">
+<span aria-hidden="true" class="aff-ico">🚀</span>
+<span class="aff-text"><strong>Build your first page as a freelancer or solo founder (systeme.io)</strong> <small>Start with free plans for landing pages, email automation and newsletters — a low-cost way to test a side idea.</small></span>
+<span aria-hidden="true" class="aff-go">→</span>
+</a>
+</div>
+</div>
+<p class="aff-note">Affiliate note: these are pCloud and systeme.io affiliate links — we may earn a commission if you sign up or subscribe, at no extra cost to you.</p>
+</section>
+<!-- ================= 다른 도구 교차 링크 ================= -->
+<a class="home-banner" href="../salary-calc/">
+<span aria-hidden="true" class="banner-ico">💰</span>
+<span class="banner-text"><strong>2026 Salary Take-Home Pay Calculator</strong> <small>Monthly take-home pay from the 2026 four-insurance rates and NTS withholding table</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../mvno-calc/">
+<span aria-hidden="true" class="banner-ico">📱</span>
+<span class="banner-text"><strong>MVNO Real Total Cost Calculator</strong> <small>Cut your fixed bills after leaving — real cost over 1 and 2 years</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+<a class="home-banner" href="../">
+<span aria-hidden="true" class="banner-ico">🛍️</span>
+<span class="banner-text"><strong>Back to kkultem Picks</strong> <small>The hub for money-saving everyday calculators — see every free tool</small></span>
+<span aria-hidden="true" class="banner-arrow">→</span>
+</a>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p class="footer-brand">💼 2026 Severance &amp; Unemployment Benefit Calculator · kkultem Picks</p>
+<p class="footer-disclosure">Estimates based on the 2026 Labour Standards Act, Workers’ Retirement Benefits Act, Income Tax Act and Employment Insurance Act. Actual severance, tax and benefits depend on your company’s settlement, withholding and the employment centre’s review — check with the relevant agency before important decisions.</p>
+<nav aria-label="Site information" class="footer-links">
+<a href="../">Home</a><span aria-hidden="true">·</span><a href="../../about.html">About</a><span aria-hidden="true">·</span><a href="../../privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="../../pricing.html">Pricing</a><span aria-hidden="true">·</span><a href="../../terms.html">Terms of Service</a><span aria-hidden="true">·</span><a href="../../refund.html">Refund Policy</a>
+</nav>
+<p class="footer-copy">© 2026 kkultem Picks</p>
+</div>
+</footer>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     2026년 기준 상수
+     - 최저임금: 10,320원 (고용노동부고시 제2025-47호)
+     - 구직급여 상한: 68,100원/일 (기초일액 상한 113,500원 × 60%, 2026.1.1 이후 이직자)
+     - 구직급여 하한: 최저임금 × 1일 소정근로시간 × 80% (8시간 → 66,048원)
+     ============================================================ */
+  var R = {
+    minWage: 10320,
+    uiRate: 0.60,
+    uiFloorRate: 0.80,
+    uiCapDaily: 68100,
+    uiCapBase: 113500,
+    localTaxRate: 0.10,
+    uiPeriodDays: 91        /* 퇴직 전 3개월 평균 일수 근사 (실제 89~92일) */
+  };
+
+  /* 소정급여일수 (고용보험법 별표 1) */
+  var UI_TABLE = {
+    under: [120, 150, 180, 210, 240],
+    over:  [120, 180, 210, 240, 270]
+  };
+  var PERIOD_LABELS = ['Under 1 year', 'More than 1 year but less than 3 years', '3–5 years', 'More than 5 years but less than 10 years', '10+ years'];
+
+  /* 기본세율 (소득세법 제55조 제1항) : 상한, 세율, 누진공제 */
+  var TAX_BRACKETS = [
+    [14000000, 0.06, 0],
+    [50000000, 0.15, 1260000],
+    [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000],
+    [300000000, 0.38, 19940000],
+    [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000],
+    [Infinity, 0.45, 65940000]
+  ];
+
+  var DEFAULT_SEV = { start: '2020-01-02', end: '2026-09-30', salary: 11400000, bonus: 4000000, leave: 600000, ordinary: '' };
+  var EXAMPLE_SEV = { start: '2017-05-02', end: '2026-12-31', salary: 13500000, bonus: 6000000, leave: 1000000, ordinary: '' };
+  var DEFAULT_UN = { age: 'under', period: 2, monthly: 3800000, hours: '8' };
+  var EXAMPLE_UN = { age: 'over', period: 4, monthly: 4500000, hours: '8' };
+
+  var DAY = 86400000;
+  var toastTimer = 0;
+  var copyTimer = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(n) + ' KRW'; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- 날짜 유틸 (UTC 기준으로 일관 계산) ---------- */
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var ms = Date.UTC(y, mo - 1, d);
+    var dt = new Date(ms);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y: y, m: mo, d: d, ms: ms };
+  }
+  function fromMs(ms) {
+    var dt = new Date(ms);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), ms: ms };
+  }
+  function addMonthsClamped(dt, delta) {
+    var t = dt.y * 12 + (dt.m - 1) + delta;
+    var ny = Math.floor(t / 12), nm = t - ny * 12;
+    var last = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
+    var nd = Math.min(dt.d, last);
+    return { y: ny, m: nm + 1, d: nd, ms: Date.UTC(ny, nm, nd) };
+  }
+  function fmtDate(dt) { return dt.y + '.' + pad2(dt.m) + '.' + pad2(dt.d); }
+
+  /* 세법상 근속연수: 총근속월수(1개월 미만 일수는 1개월) ÷ 12, 1년 미만 월수는 1년 → 올림 */
+  function serviceYears(start, end) {
+    var total = (end.y - start.y) * 12 + (end.m - start.m);
+    var dd = end.d - start.d;
+    if (dd < 0) total -= 1;
+    if (dd !== 0) total += 1;
+    total = Math.max(1, total);
+    return Math.max(1, Math.ceil(total / 12));
+  }
+
+  function basicTax(base) {
+    for (var i = 0; i < TAX_BRACKETS.length; i++) {
+      var b = TAX_BRACKETS[i];
+      if (base <= b[0]) return Math.max(0, base * b[1] - b[2]);
+    }
+    return 0;
+  }
+  function taxRateLabel(base) {
+    for (var i = 0; i < TAX_BRACKETS.length; i++) {
+      if (base <= TAX_BRACKETS[i][0]) return 'basic tax rate' + Math.round(TAX_BRACKETS[i][1] * 100) + '%';
+    }
+    return 'Basic tax rate 45%';
+  }
+
+  /* ---------- 퇴직금 계산 ---------- */
+  function computeSeverance(o) {
+    var start = parseDate(o.start), end = parseDate(o.end);
+    if (!start || !end) return { error: 'Please enter both the start date and the end date.' };
+    if (end.ms < start.ms) return { error: 'The end date cannot be earlier than the start date. Please check the dates.' };
+
+    var days = Math.round((end.ms - start.ms) / DAY) + 1;
+    var oneYearLater = addMonthsClamped(start, 12).ms;
+    var eligible = end.ms >= oneYearLater - DAY;
+
+    var periodStart = addMonthsClamped(end, -3);
+    var periodEnd = fromMs(end.ms - DAY);
+    var periodDays = Math.round((periodEnd.ms - periodStart.ms) / DAY) + 1;
+
+    var salary3m = Math.max(0, Number(o.salary) || 0);
+    var bonus = Math.max(0, Number(o.bonus) || 0);
+    var leave = Math.max(0, Number(o.leave) || 0);
+    var bonusAdd = bonus * 3 / 12;
+    var leaveAdd = leave * 3 / 12;
+    var wageTotal = salary3m + bonusAdd + leaveAdd;
+    var avgDaily = periodDays > 0 ? wageTotal / periodDays : 0;
+
+    var ordinary = Math.max(0, Number(o.ordinary) || 0);
+    var usedOrdinary = ordinary > 0 && ordinary > avgDaily;
+    var appliedAvg = usedOrdinary ? ordinary : avgDaily;
+
+    var years = serviceYears(start, end);
+    var result = {
+      eligible: eligible, days: days, years: years,
+      periodStart: periodStart, periodEnd: periodEnd, periodDays: periodDays,
+      salary3m: salary3m, bonus: bonus, leave: leave, bonusAdd: bonusAdd, leaveAdd: leaveAdd,
+      wageTotal: wageTotal, avgDaily: avgDaily, ordinary: ordinary, usedOrdinary: usedOrdinary, appliedAvg: appliedAvg,
+      severance: 0, tax: null
+    };
+
+    if (eligible) {
+      result.severance = Math.round(appliedAvg * 30 * days / 365);
+      result.tax = computeRetirementTax(result.severance, years);
+    }
+    return result;
+  }
+
+  /* 퇴직소득세 (소득세법 제48조·제55조 제2항, 2023.1.1 이후 퇴직분 기준) */
+  function computeRetirementTax(gross, years) {
+    var serviceDed;
+    if (years <= 5) serviceDed = 1000000 * years;
+    else if (years <= 10) serviceDed = 5000000 + 2000000 * (years - 5);
+    else if (years <= 20) serviceDed = 15000000 + 2500000 * (years - 10);
+    else serviceDed = 40000000 + 3000000 * (years - 20);
+
+    var appliedServiceDed = Math.min(gross, serviceDed);
+    var afterDed = Math.max(0, gross - appliedServiceDed);
+    var converted = afterDed * 12 / years;
+
+    var convertedDed;
+    if (converted <= 8000000) convertedDed = converted;
+    else if (converted <= 70000000) convertedDed = 8000000 + (converted - 8000000) * 0.60;
+    else if (converted <= 100000000) convertedDed = 45200000 + (converted - 70000000) * 0.55;
+    else if (converted <= 300000000) convertedDed = 61700000 + (converted - 100000000) * 0.45;
+    else convertedDed = 151700000 + (converted - 300000000) * 0.35;
+
+    var taxBase = Math.max(0, converted - convertedDed);
+    var convertedTax = basicTax(taxBase);
+    var incomeTax = Math.floor(convertedTax / 12 * years);
+    if (incomeTax < 1000) incomeTax = 0;            /* 소액부징수 (원천징수세액 1,000원 미만) */
+    var localTax = Math.floor(incomeTax * R.localTaxRate);
+
+    return {
+      serviceDed: appliedServiceDed, afterDed: afterDed, converted: converted, convertedDed: convertedDed,
+      taxBase: taxBase, convertedTax: convertedTax, taxRateText: taxRateLabel(taxBase),
+      incomeTax: incomeTax, localTax: localTax, totalTax: incomeTax + localTax,
+      net: gross - incomeTax - localTax
+    };
+  }
+
+  /* ---------- 실업급여 계산 ---------- */
+  function computeUnemployment(o) {
+    var avgMonthly = Math.max(0, Number(o.monthly) || 0);
+    var hours = Math.min(8, Math.max(1, Number(o.hours) || 8));
+    var baseDaily = avgMonthly * 3 / R.uiPeriodDays;
+    var sixty = baseDaily * R.uiRate;
+    var floor = R.minWage * hours * R.uiFloorRate;
+    var cap = R.uiCapDaily;
+
+    var daily, bound;
+    if (sixty > cap) { daily = cap; bound = 'cap'; }
+    else if (sixty < floor) { daily = floor; bound = 'floor'; }
+    else { daily = sixty; bound = 'nay'; }
+
+    var dailyWon = Math.round(daily);
+    var days = UI_TABLE[o.age][o.period];
+    return {
+      avgMonthly: avgMonthly, hours: hours, baseDaily: baseDaily, sixty: sixty,
+      floor: floor, cap: cap, daily: dailyWon, bound: bound, days: days,
+      total: dailyWon * days, monthlyApprox: dailyWon * 30
+    };
+  }
+
+  /* ============================================================
+     상태 & DOM 반영
+     ============================================================ */
+  var sv = { start: DEFAULT_SEV.start, end: DEFAULT_SEV.end, salary: DEFAULT_SEV.salary, bonus: DEFAULT_SEV.bonus, leave: DEFAULT_SEV.leave, ordinary: DEFAULT_SEV.ordinary };
+  var un = { age: DEFAULT_UN.age, period: DEFAULT_UN.period, monthly: DEFAULT_UN.monthly, hours: DEFAULT_UN.hours };
+  var lastSv = null, lastUn = null;
+
+  function syncSvInputs() {
+    $('svStart').value = sv.start;
+    $('svEnd').value = sv.end;
+    $('svSalary').value = sv.salary;
+    $('svBonus').value = sv.bonus;
+    $('svLeave').value = sv.leave;
+    $('svOrdinary').value = sv.ordinary === '' ? '' : sv.ordinary;
+  }
+  function syncUnInputs() {
+    $('unMonthly').value = un.monthly;
+    $('unHours').value = String(un.hours);
+    document.querySelectorAll('[data-age]').forEach(function (btn) {
+      if (btn.classList.contains('choice-btn')) {
+        var on = btn.getAttribute('data-age') === un.age;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      }
+    });
+    document.querySelectorAll('.choice-grid-5 [data-period]').forEach(function (btn) {
+      var on = Number(btn.getAttribute('data-period')) === un.period;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function showToast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('is-show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove('is-show'); }, 2600);
+  }
+
+  /* ---------- 퇴직금 렌더 ---------- */
+  function setSvError(message) {
+    $('svTotalPanel').hidden = true;
+    $('svComp').hidden = true;
+    $('svDetails').hidden = true;
+    $('svNotEligible').hidden = false;
+    $('svNotEligibleTitle').textContent = 'Please check your input';
+    $('svNotEligibleText').textContent = message;
+    $('svTitle').textContent = 'Waiting for input';
+    $('svSub').textContent = 'Please check the start and end dates';
+    $('svPeriodHint').innerHTML = 'Please check your input';
+  }
+
+  function renderSeverance() {
+    var r = computeSeverance(sv);
+    if (r.error) {
+      lastSv = null;
+      setSvError(r.error);
+      renderSummary();
+      return;
+    }
+    lastSv = r;
+
+    $('svPeriodHint').innerHTML = 'Worked ' + fmt(r.days) + ' days</strong> · average-wage period <strong>' +
+      fmtDate(r.periodStart) + ' ~ ' + fmtDate(r.periodEnd) + ' (' + r.periodDays + ' days)</strong>';
+    $('svSalaryHint').innerHTML = '3-month total = monthly average <strong>3,800,000 KRW</strong> · enter bonus and leave allowance separately below' + won(r.salary3m / 3) +
+      '</strong> · Enter bonus and annual leave allowance separately below.';
+
+    if (!r.eligible) {
+      $('svTotalPanel').hidden = true;
+      $('svComp').hidden = true;
+      $('svDetails').hidden = true;
+      $('svNotEligible').hidden = false;
+      $('svNotEligibleTitle').textContent = 'No severance pay for under 1 year of service';
+      $('svNotEligibleText').textContent = 'Continuous service is ' + fmt(r.days) + 'It\'s a day (less than a year). According to the Employee Retirement Benefit Security Act, statutory severance pay is payable if an employee continues to work for more than one year. You can receive it if it is specifically stipulated in the company\'s employment rules or employment contract.';
+      $('svTitle').textContent = ' (worked ' + fmt(r.days) + 'day)';
+      $('svSub').textContent = 'Under 1 year of service · not eligible';
+      renderSummary();
+      return;
+    }
+
+    var t = r.tax;
+    $('svTotalPanel').hidden = false;
+    $('svComp').hidden = false;
+    $('svDetails').hidden = false;
+    $('svNotEligible').hidden = true;
+
+    $('svTitle').textContent = 'Worked ' + fmt(r.days) + ' days · service years for tax: ' + r.years + 'year';
+    $('svSub').textContent = 'Average daily wage' + won(r.appliedAvg) + ' · gross severance ' + won(r.severance);
+
+    $('svGross').textContent = fmt(r.severance);
+    $('svNet').textContent = won(t.net);
+    $('svTaxSub').textContent = 'Tax' + won(t.totalTax);
+    $('svAvgLine').textContent = won(r.appliedAvg);
+
+    $('svCompNet').style.width = (t.net / r.severance * 100) + '%';
+    $('svCompTax').style.width = (t.incomeTax / r.severance * 100) + '%';
+    $('svCompLocal').style.width = (t.localTax / r.severance * 100) + '%';
+    $('svLegendNet').textContent = won(t.net);
+    $('svLegendTax').textContent = won(t.incomeTax);
+    $('svLegendLocal').textContent = won(t.localTax);
+
+    $('svDays').textContent = fmt(r.days) + 'work';
+    $('svPeriod').textContent = fmtDate(r.periodStart) + ' ~ ' + fmtDate(r.periodEnd) + ' · ' + r.periodDays + 'work';
+    $('svSalary3m').textContent = won(r.salary3m);
+    $('svBonusAdd').textContent = won(r.bonusAdd);
+    $('svLeaveAdd').textContent = won(r.leaveAdd);
+    $('svAvgDaily').textContent = won(r.avgDaily);
+    $('svGross2').textContent = won(r.severance);
+
+    if (r.usedOrdinary) {
+      $('svOrdNote').textContent = 'Average daily wage (' + won(r.avgDaily) + 'Normal daily wage entered by ) (' + won(r.ordinary) + '), so the normal wage was applied as the average wage. (Article 2, Paragraph 2 of the Labor Standards Act)';
+    } else if (r.ordinary > 0) {
+      $('svOrdNote').textContent = 'Entered daily normal wage (' + won(r.ordinary) + ') was lower than the average wage, so the average wage was applied as is.';
+    } else {
+      $('svOrdNote').textContent = '';
+    }
+
+    $('svTaxGross').textContent = won(r.severance);
+    $('svYearsLabel').textContent = 'Service ' + r.years + 'year';
+    $('svServiceDed').textContent = won(t.serviceDed);
+    $('svConverted').textContent = won(t.converted);
+    $('svConvertedDed').textContent = won(t.convertedDed);
+    $('svTaxBase').textContent = won(t.taxBase);
+    $('svTaxRate').textContent = t.taxBase > 0 ? t.taxRateText : 'Taxable income 0 KRW';
+    $('svConvTax').textContent = won(t.convertedTax);
+    $('svIncomeTax').textContent = won(t.incomeTax);
+    $('svLocalTax').textContent = won(t.localTax);
+    $('svTaxTotal').textContent = won(t.totalTax);
+    $('svNet2').textContent = won(t.net);
+
+    var note = 'Per Income Tax Act §48, §55(2) · service years rounded up to whole years (' + r.years + 'Year) Local income tax is 10% of retirement income tax';
+    if (t.incomeTax === 0) note += ' · no tax (deductions exceed severance or withholding is under 1,000 KRW)';
+    $('svTaxNote').textContent = note;
+
+    renderSummary();
+  }
+
+  /* ---------- 실업급여 렌더 ---------- */
+  function renderUnemployment() {
+    var r = computeUnemployment(un);
+    lastUn = r;
+
+    var ageLabel = un.age === 'over' ? '50 or over · disability' : 'Under 50';
+    var periodLabel = PERIOD_LABELS[un.period];
+
+    $('unTitle').textContent = ageLabel + ' · employment insurance ' + periodLabel;
+    $('unSub').textContent = 'Benefit days ' + r.days + ' days · ' + won(r.daily);
+    $('unTotal').textContent = fmt(r.total);
+    $('unDaily').textContent = won(r.daily);
+    $('unDaysSub').textContent = '× ' + r.days + 'work';
+    $('unMonthlyApprox').textContent = won(r.monthlyApprox);
+    $('unMonthlyHint').innerHTML = '3-month total <strong>' + won(r.avgMonthly * 3) + '</strong> ÷ 91 days ≈ average daily wage <strong>' + won(r.baseDaily) + '</strong>';
+
+    $('unBaseDaily').textContent = won(r.baseDaily);
+    $('unSixty').textContent = won(r.sixty);
+    $('unFloorLabel').textContent = '(minimum wage 10,320 KRW × ' + r.hours + ' h × 80%)';
+    $('unFloor').textContent = won(r.floor);
+    $('unCap').textContent = won(r.cap);
+    $('unDaily2').textContent = won(r.daily);
+
+    var boundText;
+    if (r.bound === 'cap') boundText = 'cap applied';
+    else if (r.bound === 'floor') boundText = 'floor applied';
+    else boundText = '60% of average wage applied';
+    $('unBound').textContent = boundText;
+
+    $('unAgeLabel').textContent = ageLabel;
+    $('unPeriodLabel').textContent = periodLabel;
+    $('unDays').textContent = r.days + 'work';
+    $('unRange').textContent = fmt(r.floor * r.days) + ' ~ ' + fmt(r.cap * r.days) + ' KRW';
+    $('unTotal2').textContent = won(r.total);
+
+    $('unNote').textContent = 'For job changes on/after 1 Jan 2026 · cap 68,100 KRW / floor 66,048 KRW (8 h) · 91-day approximation · average wage = last 3 months’ pay ÷ calendar days (89–92). There is a 7-day waiting period; claim within 12 months of the day after leaving.';
+
+    document.querySelectorAll('.day-table td[data-age]').forEach(function (td) {
+      var on = td.getAttribute('data-age') === un.age && Number(td.getAttribute('data-period')) === un.period;
+      td.classList.toggle('is-current', on);
+    });
+
+    renderSummary();
+  }
+
+  /* ---------- 통합 요약 ---------- */
+  function renderSummary() {
+    var sevNet = (lastSv && lastSv.eligible && lastSv.tax) ? lastSv.tax.net : 0;
+    var sevText = (lastSv && lastSv.eligible) ? won(sevNet) : '0 KRW';
+    $('sumSeverance').textContent = sevText;
+    $('sumSeveranceNote').textContent = (lastSv && lastSv.eligible)
+      ? ('Before tax ' + won(lastSv.severance))
+      : (lastSv && lastSv.error ? 'Please check the dates' : 'Under 1 year · no severance');
+
+    var unTotal = lastUn ? lastUn.total : 0;
+    $('sumUnemp').textContent = won(unTotal);
+    $('sumUnempNote').textContent = lastUn ? (lastUn.days + 'work ×' + won(lastUn.daily)) : '—';
+    $('sumTotal').textContent = won(sevNet + unTotal);
+  }
+
+  /* ---------- 이벤트: 퇴직금 ---------- */
+  $('svStart').addEventListener('change', function () { sv.start = this.value; renderSeverance(); });
+  $('svEnd').addEventListener('change', function () { sv.end = this.value; renderSeverance(); });
+  $('svStart').addEventListener('input', function () { sv.start = this.value; renderSeverance(); });
+  $('svEnd').addEventListener('input', function () { sv.end = this.value; renderSeverance(); });
+
+  function bindNumber(id, key, onChange) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      if (this.value === '') { sv[key] = 0; onChange(); return; }
+      var v = Number(this.value);
+      if (!isFinite(v) || v < 0) return;
+      sv[key] = v;
+      onChange();
+    });
+    el.addEventListener('change', function () {
+      var v = Number(this.value);
+      if (!isFinite(v) || v < 0) v = 0;
+      this.value = v;
+      sv[key] = v;
+      onChange();
+    });
+  }
+  bindNumber('svSalary', 'salary', renderSeverance);
+  bindNumber('svBonus', 'bonus', renderSeverance);
+  bindNumber('svLeave', 'leave', renderSeverance);
+
+  var svOrd = $('svOrdinary');
+  svOrd.addEventListener('input', function () {
+    if (this.value === '') { sv.ordinary = ''; renderSeverance(); return; }
+    var v = Number(this.value);
+    if (!isFinite(v) || v < 0) return;
+    sv.ordinary = v;
+    renderSeverance();
+  });
+  svOrd.addEventListener('change', function () {
+    if (this.value === '') { sv.ordinary = ''; renderSeverance(); return; }
+    var v = Number(this.value);
+    if (!isFinite(v) || v < 0) v = 0;
+    this.value = v;
+    sv.ordinary = v;
+    renderSeverance();
+  });
+
+  $('svExample').addEventListener('click', function () {
+    sv = { start: EXAMPLE_SEV.start, end: EXAMPLE_SEV.end, salary: EXAMPLE_SEV.salary, bonus: EXAMPLE_SEV.bonus, leave: EXAMPLE_SEV.leave, ordinary: EXAMPLE_SEV.ordinary };
+    syncSvInputs();
+    renderSeverance();
+    showToast('Example filled — started 2017, 9 years 8 months of service');
+  });
+  $('svReset').addEventListener('click', function () {
+    sv = { start: DEFAULT_SEV.start, end: DEFAULT_SEV.end, salary: DEFAULT_SEV.salary, bonus: DEFAULT_SEV.bonus, leave: DEFAULT_SEV.leave, ordinary: DEFAULT_SEV.ordinary };
+    syncSvInputs();
+    renderSeverance();
+    showToast('Inputs cleared');
+  });
+
+  /* ---------- 이벤트: 실업급여 ---------- */
+  document.querySelectorAll('.seg [data-age]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      un.age = btn.getAttribute('data-age');
+      syncUnInputs();
+      renderUnemployment();
+    });
+  });
+  document.querySelectorAll('.choice-grid-5 [data-period]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      un.period = Number(btn.getAttribute('data-period'));
+      syncUnInputs();
+      renderUnemployment();
+    });
+  });
+  $('unMonthly').addEventListener('input', function () {
+    if (this.value === '') { un.monthly = 0; renderUnemployment(); return; }
+    var v = Number(this.value);
+    if (!isFinite(v) || v < 0) return;
+    un.monthly = v;
+    renderUnemployment();
+  });
+  $('unMonthly').addEventListener('change', function () {
+    var v = Number(this.value);
+    if (!isFinite(v) || v < 0) v = 0;
+    this.value = v;
+    un.monthly = v;
+    renderUnemployment();
+  });
+  $('unHours').addEventListener('change', function () {
+    un.hours = this.value;
+    renderUnemployment();
+  });
+
+  $('unExample').addEventListener('click', function () {
+    un = { age: EXAMPLE_UN.age, period: EXAMPLE_UN.period, monthly: EXAMPLE_UN.monthly, hours: EXAMPLE_UN.hours };
+    syncUnInputs();
+    renderUnemployment();
+    showToast('Example filled — age 50+, 10+ years of employment insurance');
+  });
+  $('unReset').addEventListener('click', function () {
+    un = { age: DEFAULT_UN.age, period: DEFAULT_UN.period, monthly: DEFAULT_UN.monthly, hours: DEFAULT_UN.hours };
+    syncUnInputs();
+    renderUnemployment();
+    showToast('Inputs cleared');
+  });
+
+  /* ---------- 탭 전환 ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function selectTab(tab) {
+    tabBtns.forEach(function (btn) {
+      var on = btn.getAttribute('data-tab') === tab;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+      btn.setAttribute('tabindex', on ? '0' : '-1');
+      var panel = $(btn.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  tabBtns.forEach(function (btn, idx) {
+    btn.addEventListener('click', function () { selectTab(btn.getAttribute('data-tab')); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault();
+      var next = idx;
+      if (e.key === 'ArrowRight') next = (idx + 1) % tabBtns.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabBtns.length) % tabBtns.length;
+      else if (e.key === 'Home') next = 0;
+      else next = tabBtns.length - 1;
+      tabBtns[next].focus();
+      selectTab(tabBtns[next].getAttribute('data-tab'));
+    });
+  });
+
+  /* ---------- 복사 ---------- */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done) {
+    var fail = function () {
+      if (legacyCopy(text)) done();
+      else showToast('Couldn’t copy automatically. Long-press the result to copy it manually.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fail);
+    } else {
+      fail();
+    }
+  }
+  function flashCopyButton(btn, origLabel) {
+    window.clearTimeout(copyTimer);
+    btn.textContent = '✅ Copied!';
+    copyTimer = window.setTimeout(function () { btn.textContent = origLabel; }, 2200);
+  }
+
+  function buildSeveranceSummary() {
+    var r = lastSv;
+    if (!r) return 'No severance result yet. Please check your start and end dates.';
+    if (!r.eligible) {
+      return [
+        '💼 2026 Severance Pay — result (kkultem Picks)',
+        '• Worked ' + fmt(r.days) + ' days (under 1 year) → no statutory severance',
+        '* Under the Workers’ Retirement Benefits Act, 1+ year of continuous service is required (company rules may differ).'
+      ].join('\n');
+    }
+    var t = r.tax;
+    return [
+      '💼 2026 Severance Pay — result (kkultem Picks)',
+      '• Start ' + sv.start + ' → end ' + sv.end + ' (worked ' + fmt(r.days) + ' days, service years for tax ' + r.years + 'year)',
+      '• Average-wage period: ' + fmtDate(r.periodStart) + ' ~ ' + fmtDate(r.periodEnd) + ' (' + r.periodDays + 'day)',
+      '• 3-month pay ' + won(r.salary3m) + ' + bonus added ' + won(r.bonusAdd) + ' + leave allowance added ' + won(r.leaveAdd),
+      '• Average daily wage: ' + won(r.appliedAvg) + (r.usedOrdinary ? ' (ordinary wage applied)' : ''),
+      '• Statutory severance (gross): ' + won(r.severance),
+      '• Retirement income tax ' + won(t.incomeTax) + ' + local income tax ' + won(t.localTax) + ' = total tax ' + won(t.totalTax),
+      '• Estimated payout (after tax): ' + won(t.net),
+      '* Estimate under the 2026 Labour Standards Act and Income Tax Act (actual settlement may differ)'
+    ].join('\n');
+  }
+
+  function buildUnemploymentSummary() {
+    var r = lastUn;
+    if (!r) return 'No unemployment result yet.';
+    var ageLabel = un.age === 'over' ? '50+ · disability' : 'Under 50';
+    var boundText = r.bound === 'cap' ? 'cap applied' : (r.bound === 'floor' ? 'floor applied' : '60% of average wage');
+    return [
+      '📨 2026 Unemployment Benefit — result (kkultem Picks)',
+      '• ' + ageLabel + ' · employment insurance ' + PERIOD_LABELS[un.period] + ' · daily hours ' + r.hours + ' h',
+      '• Average monthly pay, last 3 months: ' + won(r.avgMonthly) + ' → average daily wage ' + won(r.baseDaily) + ' (91-day approximation)',
+      '• 60% of average wage: ' + won(r.sixty) + ' / floor ' + won(r.floor) + ' / cap ' + won(r.cap),
+      '• Daily benefit applied: ' + won(r.daily) + ' (' + boundText + ')',
+      '• Benefit days: ' + r.days + 'work',
+      '• Estimated total benefit: ' + won(r.total) + ' (about ' + won(r.monthlyApprox) + ')',
+      '* For job changes on/after 1 Jan 2026 · assumes eligibility (180+ insured days, involuntary job loss)'
+    ].join('\n');
+  }
+
+  $('svCopy').addEventListener('click', function () {
+    var btn = $('svCopy');
+    var orig = '📋 Copy severance summary';
+    copyText(buildSeveranceSummary(), function () {
+      flashCopyButton(btn, orig);
+      showToast('Severance summary copied to your clipboard');
+    });
+  });
+  $('unCopy').addEventListener('click', function () {
+    var btn = $('unCopy');
+    var orig = '📋 Copy unemployment summary';
+    copyText(buildUnemploymentSummary(), function () {
+      flashCopyButton(btn, orig);
+      showToast('Unemployment summary copied to your clipboard');
+    });
+  });
+
+  /* ---------- 초기화 ---------- */
+  syncSvInputs();
+  syncUnInputs();
+  renderSeverance();
+  renderUnemployment();
+})();
+</script>
+<script src="https://s.skimresources.com/js/315282X1804148.skimlinks.js" type="text/javascript"></script>
+</body>
+</html>
