@@ -307,6 +307,24 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/en/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -410,6 +428,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/loan-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/en/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -523,6 +559,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/es/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/fr/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -626,6 +680,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/loan-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/fr/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -739,6 +811,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/ar/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/pt/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -842,6 +932,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/loan-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/pt/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -955,6 +1063,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/ja/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/zh/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -1058,6 +1184,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/loan-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/zh/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1171,6 +1315,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/de/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/hi/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -1279,6 +1441,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/hi/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/id/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -1382,6 +1562,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/loan-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/loan-calc/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/id/hourly-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/hourly-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/hourly-calc/"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
