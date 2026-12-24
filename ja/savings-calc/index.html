@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>🏦 2027 貯金・定期預金の利息・複利計算ツール — 毎月積立・一括預入、税引後の満期受取額を30秒で | kkultem Picks</title>
+  <meta name="description" content="毎月いくら貯めたら満期にいくら受け取れる？積立額か一括預入額、期間、金利を入れるだけで、単利・月複利の利息と、税金を引いたあとの受取額まで計算します。「3年後に100万円」のような目標があるときは、2つ目のタブで必要な毎月の積立額を逆算できます。無料・登録不要。">
+  <link rel="canonical" href="https://kkultem.github.io/ja/savings-calc/">
+  <meta property="og:site_name" content="kkultem Picks">
+  <meta property="og:title" content="🏦 貯金・定期預金の利息・複利計算ツール">
+  <meta property="og:description" content="単利・月複利、税金を引いた満期受取額を30秒で。目標金額からの逆算も。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkultem.github.io/ja/savings-calc/">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🏦 貯金・定期預金の利息・複利計算ツール">
+  <meta name="twitter:description" content="税引後の満期受取額を30秒で計算">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A6%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="ko" href="https://kkultem.github.io/savings-calc/">
+  <link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/savings-calc/">
+  <link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/savings-calc/">
+  <link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/savings-calc/">
+  <link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/savings-calc/">
+  <link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/savings-calc/">
+  <link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/savings-calc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kkultem.github.io/zh/savings-calc/">
+  <link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/savings-calc/">
+  <link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/savings-calc/">
+  <link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/savings-calc/">
+  <link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/savings-calc/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/ja/savings-calc/#webapp",
+      "name": "貯金・定期預金の利息・複利計算ツール",
+      "url": "https://kkultem.github.io/ja/savings-calc/",
+      "description": "毎月いくら貯めたら満期にいくら受け取れる？積立額か一括預入額、期間、金利を入れるだけで、単利・月複利の利息と、税金を引いたあとの受取額まで計算します。「3年後に100万円」のような目標があるときは、2つ目のタブで必要な毎月の積立額を逆算できます。無料・登録不要。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "積立預金の利息は単利で計算するのが正しい？",
+        "月複利を選ぶとどのくらい増える？",
+        "利息にかかる税金はどのくらい？",
+        "目標金額から必要な毎月の積立額はどう計算する？",
+        "途中で解約すると利息はどうなる？"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "kkultem Picks",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/ja/savings-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://kkultem.github.io/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "貯金・定期預金の利息・複利計算ツール",
+          "item": "https://kkultem.github.io/ja/savings-calc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kkultem.github.io/ja/savings-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "積立預金の利息は単利で計算するのが正しい？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "銀行の積立預金はほとんどが単利です。毎月3万円を3年、年3%の単利で積み立てると、積立元本は108万円、利息（税引前）は 30,000 × 0.03 ÷ 12 × (36 × 37 ÷ 2) = 49,950円です。税金20.315%を引くと10,147円、税引後の利息は39,803円、満期受取額は1,119,803円になります。利息が元本につく商品なら「月複利」を選んでみてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "月複利を選ぶとどのくらい増える？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "毎月3万円・3年・年3%で、単利の利息（税引前）は49,950円、月複利は51,438円で約1,488円多くなります。期間が長いほど、金利が高いほど差は広がります。ただし銀行の積立預金で月複利の商品は多くないので、まず商品説明書に書いてある方式を確認してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "利息にかかる税金はどのくらい？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "日本の利息には所得税15.315%（復興特別所得税込み）と住民税5%を合わせて20.315%がかかります。100万円を年3%・1年の単利で預けると利息は30,000円、税金は6,095円、税引後の利息は23,906円、満期受取額は1,023,906円です。NISAなど非課税の口座なら税金は0円になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "目標金額から必要な毎月の積立額はどう計算する？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目標金額と期間、金利を入れると「目標 ÷ 利息まで含めた満期係数」で逆算します。税引後100万円を3年後にためるには、年3%・単利・税金20.315%で毎月約26,790円が必要です。同じお金を一括で預けるなら約93.3万円で足ります。2つ目のタブで税引後・税引前を切り替えて比べてみてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "途中で解約すると利息はどうなる？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "定期預金や積立預金を満期前に解約すると、約束の金利より低い中途解約利率が適用され、利息がほとんどつかないか、大きく減ります。急な出費に備えるお金は、満期の短い商品や普通預金など、いつでも出し入れできる場所に分けておくと安心です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "毎月の積立はいつ入金した前提で計算している？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "毎月初めに入金した前提です。だから最初の積立は満期まで全期間、最後の1回は1か月分の利息がつきます。銀行が月末に積み立てる場合、実際の利息は表示より少し少なくなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "この計算結果を実際の利息として信じていい？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "公開されている計算式にもとづく参考値です。実際は銀行ごとの計算方法（日割り・優遇金利の条件）、税制、満期日の扱いで差が出ます。ご契約前に商品説明書の金利と課税方式を必ず確認してください。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #111827;
+      --ink-2: #475467;
+      --ink-3: #667085;
+      --ink-4: #98a2b3;
+      --line: #e4e7ec;
+      --line-soft: #f0f2f6;
+      --main: #4f46e5;
+      --main-dark: #4338ca;
+      --main-deep: #312e81;
+      --main-soft: #eef2ff;
+      --main-line: #c7d2fe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-deep: #115e59;
+      --teal-soft: #e6f7f5;
+      --teal-line: #b5e6e0;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --tab: var(--main);
+      --tab-dark: var(--main-dark);
+      --tab-soft: var(--main-soft);
+      --tab-line: var(--main-line);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #e3e7ff 0%, rgba(227, 231, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #e0f5f2 0%, rgba(224, 245, 242, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- topbar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--main-dark); border-color: var(--main-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--main-dark);
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--main); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 37px); font-weight: 900;
+      letter-spacing: -.035em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 700px; line-height: 1.65;
+    }
+    .hero-sub strong { color: var(--main-dark); font-weight: 800; }
+
+    /* ---------- tabs ---------- */
+    .tabs {
+      display: flex; gap: 6px; margin: 16px 0 16px; padding: 6px;
+      border-radius: 18px; background: #e8ebf4; border: 1px solid var(--line);
+    }
+    .tab-btn {
+      flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 50px; padding: 9px 10px; border: 0; border-radius: 13px;
+      background: transparent; cursor: pointer;
+      font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2);
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .tab-btn:hover { color: var(--main-dark); }
+    .tab-btn[data-tab="early"]:hover { color: var(--teal-dark); }
+    .tab-btn.is-active { background: #fff; color: var(--main-dark); box-shadow: 0 2px 10px rgba(16, 24, 40, .12); }
+    .tab-btn[data-tab="early"].is-active { color: var(--teal-dark); }
+    .tab-btn .tab-ico { font-size: 18px; line-height: 1; }
+    .tab-panel[hidden] { display: none !important; }
+
+    /* ---------- cards / layout ---------- */
+    .calc-layout {
+      display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      gap: 16px; align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(228, 231, 236, .95);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    main.wrap { padding-bottom: 28px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; }
+    .card-title small { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .quick-hint { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .quick-hint strong { color: var(--tab-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ---------- form ---------- */
+    .form-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+    .form-block:first-of-type { border-top: 0; padding-top: 0; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field-box { min-width: 0; }
+    .field-box.is-full { grid-column: 1 / -1; }
+    .f-label {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em;
+    }
+    .f-hint { font-size: 11px; font-weight: 600; color: var(--ink-4); }
+    .input-wrap { position: relative; display: flex; align-items: center; margin-top: 7px; }
+    .input-wrap input, .input-wrap select, .field-box > input, .field-box > select {
+      width: 100%; height: 46px; padding: 0 12px;
+      border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fbfcfe; font-size: 15px; font-weight: 700;
+      color: var(--ink); outline: 0;
+      font-variant-numeric: tabular-nums;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input-wrap input { padding-right: 34px; text-align: right; }
+    .input-wrap .unit { position: absolute; right: 11px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); pointer-events: none; }
+    .input-wrap input:focus, .input-wrap select:focus, .field-box > input:focus, .field-box > select:focus {
+      border-color: var(--tab); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12);
+    }
+    #panelEarly .input-wrap input:focus, #panelEarly .field-box > input:focus, #panelEarly select:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14);
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .field-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .field-note strong { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* segmented choices */
+    .seg { display: flex; width: 100%; margin-top: 7px; padding: 4px; gap: 4px; background: #eff1f7; border: 1px solid var(--line); border-radius: 12px; }
+    .choice-btn {
+      flex: 1 1 0; min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 9px;
+      background: transparent; cursor: pointer;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.02em;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .choice-btn:hover { color: var(--tab-dark); }
+    .choice-btn.is-active { background: #fff; color: var(--tab-dark); box-shadow: 0 2px 8px rgba(16, 24, 40, .12); }
+    .choice-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+    .choice-grid-5 .choice-btn { height: 42px; border: 1.5px solid var(--line); border-radius: 11px; background: #fbfcfe; }
+    .choice-grid-5 .choice-btn.is-active { border-color: var(--tab); background: var(--tab-soft); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelSeverance .choice-grid-5 .choice-btn.is-active { border-color: var(--main); background: var(--main-soft); box-shadow: 0 0 0 3px rgba(79, 70, 229, .12); }
+
+    /* action buttons */
+    .btn-row { display: flex; gap: 8px; margin-top: 16px; }
+    .btn-ghost {
+      flex: 1 1 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fff; cursor: pointer; font-size: 14px; font-weight: 800; color: var(--ink-2);
+      letter-spacing: -.01em; transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .btn-ghost:active { transform: scale(.985); }
+
+    /* ---------- result ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--tab-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: clamp(18px, 4.2vw, 22px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .result-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; color: var(--tab-dark);
+      background: var(--tab-soft); border: 1px solid var(--tab-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      color: #fff; box-shadow: 0 10px 22px rgba(49, 46, 129, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+    }
+    .total-panel.is-unemp {
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2db5a8 100%);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .9; letter-spacing: .01em; }
+    .total { margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+    .total-value { font-size: clamp(28px, 8vw, 38px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 17px; font-weight: 800; opacity: .92; }
+    .side-box {
+      margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 1px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .22); min-width: 0;
+    }
+    .side-cap { font-size: 11px; font-weight: 700; opacity: .9; }
+    .side-box strong { font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .side-sub { font-size: 11px; font-weight: 700; opacity: .88; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .annual-line {
+      margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .22);
+      font-size: 12.5px; font-weight: 600; opacity: .96;
+    }
+    .annual-line strong { font-size: 14.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .annual-sub { opacity: .82; font-size: 11px; }
+
+    .not-eligible {
+      border-radius: 18px; padding: 18px 16px;
+      background: #fff7ed; border: 1.5px solid #fed7aa; color: #9a3412;
+    }
+    .not-eligible strong { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 4px; }
+    .not-eligible p { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.65; }
+
+    /* composition bar */
+    .composition { margin-top: 15px; }
+    .comp-bar { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; background: #edf0f6; box-shadow: inset 0 1px 2px rgba(16, 24, 40, .06); }
+    .comp-seg { display: block; height: 100%; transition: width .25s ease; }
+    .seg-net { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .seg-tax { background: #f59e0b; }
+    .seg-local { background: #fcd34d; }
+    .comp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .comp-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .comp-legend b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-net { background: #4f46e5; }
+    .dot-tax { background: #f59e0b; }
+    .dot-local { background: #fcd34d; }
+
+    /* breakdown */
+    .break-head { margin: 20px 0 6px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .break-head .step-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--tab-soft); color: var(--tab-dark); font-size: 11px; font-weight: 900; }
+    .break-group { padding: 2px 0 4px; }
+    .kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line-soft); font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .kv-row:first-child { border-top: 0; }
+    .kv-row b { font-size: 13.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+    .kv-row.is-sub { padding-left: 10px; font-size: 12.5px; color: var(--ink-3); }
+    .kv-row.is-sub b { font-size: 12.5px; color: var(--ink-2); }
+    .kv-row.is-minus b { color: #b45309; }
+    .kv-row.is-total { border-top: 1.5px solid var(--line); margin-top: 2px; padding-top: 12px; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .kv-row.is-total b { font-size: 16px; font-weight: 900; color: var(--main-deep); }
+    .result-card.theme-teal .kv-row.is-total b { color: var(--teal-deep); }
+    .kv-row.is-total.is-strong b { font-size: 18px; }
+    .row-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .row-note:empty { display: none; }
+    .break-note { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.6; }
+
+    .copy-btn {
+      width: 100%; height: 48px; margin-top: 14px; border: 0; border-radius: var(--radius-md);
+      background: var(--ink); color: #fff; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+      transition: opacity .15s ease, transform .1s ease;
+    }
+    .copy-btn:hover { opacity: .88; }
+    .copy-btn:active { transform: scale(.985); }
+
+    /* day table */
+    .day-table-wrap { margin-top: 10px; overflow-x: auto; }
+    .day-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .day-table th, .day-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .day-table th { font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .day-table th:first-child { border-radius: 10px 0 0 0; text-align: left; padding-left: 10px; }
+    .day-table th:last-child { border-radius: 0 10px 0 0; }
+    .day-table td { font-weight: 700; color: var(--ink-2); }
+    .day-table td:first-child { text-align: left; padding-left: 10px; color: var(--ink-2); font-weight: 800; }
+    .day-table td.is-current { background: var(--teal-soft); color: var(--teal-dark); font-weight: 900; box-shadow: inset 0 0 0 1.5px var(--teal-line); border-radius: 8px; }
+    .day-table th.is-current { background: var(--teal-soft); color: var(--teal-dark); }
+
+    /* ---------- summary ---------- */
+    .summary-card {
+      margin-top: 16px; border-radius: var(--radius-lg); padding: 22px 20px 18px;
+      color: #fff; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 135%);
+      box-shadow: 0 22px 46px -26px rgba(30, 27, 75, .55);
+    }
+    .summary-card::before {
+      content: ""; position: absolute; top: -120px; right: -80px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(129, 140, 248, .45), rgba(129, 140, 248, 0)); pointer-events: none;
+    }
+    .summary-head { position: relative; z-index: 1; }
+    .summary-eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: #a5b4fc; }
+    .summary-head h2 { margin: 0; font-size: clamp(18px, 3.6vw, 22px); font-weight: 900; letter-spacing: -.03em; }
+    .summary-head p { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #c7d2fe; }
+    .summary-grid {
+      position: relative; z-index: 1; display: flex; align-items: stretch; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .summary-item {
+      flex: 1 1 180px; min-width: 0; padding: 14px 15px; border-radius: 15px;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+    }
+    .summary-item span { display: block; font-size: 12px; font-weight: 700; color: #c7d2fe; }
+    .summary-item strong { display: block; margin-top: 4px; font-size: clamp(17px, 3.4vw, 21px); font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .summary-item small { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: #a5b4fc; }
+    .summary-item.is-total { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .26); }
+    .summary-item.is-total strong { color: #fff; }
+    .summary-op { display: grid; place-items: center; flex: 0 0 18px; font-size: 20px; font-weight: 800; color: #a5b4fc; }
+
+    /* ---------- basis ---------- */
+    .basis-card { margin-top: 16px; }
+    .basis-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .basis-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line-soft);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55;
+    }
+    .basis-list li b { color: var(--ink); font-weight: 800; }
+    .basis-list li span { color: var(--ink-3); font-size: 11.5px; }
+    .basis-note { margin: 11px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.65; }
+
+    /* ---------- FAQ ---------- */
+    .faq-card { margin-top: 16px; }
+    .faq-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -.03em; }
+    .faq-card .faq-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+    .faq-card details { border-top: 1px solid var(--line-soft); padding: 13px 0; }
+    .faq-card details:first-of-type { border-top: 0; }
+    .faq-card summary {
+      list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); line-height: 1.5;
+    }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-card summary::after { content: "+"; flex: none; font-size: 19px; font-weight: 700; color: var(--main); line-height: 1.2; }
+    .faq-card details[open] summary::after { content: "−"; }
+    .faq-card details p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); font-weight: 500; }
+
+    /* ---------- affiliate ---------- */
+    .aff-zone { margin-top: 16px; }
+    .aff-zone-title { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .aff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .aff-card {
+      padding: 15px 16px 13px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column;
+    }
+    .aff-badge {
+      align-self: flex-start; display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .aff-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.42; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.55; }
+    .aff-go { margin-left: auto; flex: none; font-size: 19px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    /* ---------- cross links / banners ---------- */
+    .home-banner {
+      margin-top: 12px; display: flex; align-items: center; gap: 13px;
+      padding: 15px 17px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #f5f6ff 100%);
+      border: 1.5px solid var(--main-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:first-of-type { margin-top: 20px; }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #eef2ff; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 19px; color: var(--main-dark); flex: none; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--main-dark); border-bottom-color: var(--main-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #111827; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    :focus-visible { outline: 3px solid rgba(79, 70, 229, .5); outline-offset: 2px; }
+    #panelEarly :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .field-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+      .field-grid.cols-3 .field-box.is-full { grid-column: 1 / -1; }
+      .tabs { gap: 4px; padding: 5px; border-radius: 16px; }
+      .tab-btn { font-size: 14px; min-height: 46px; gap: 5px; }
+      .tab-btn .tab-ico { font-size: 16px; }
+      .aff-grid { grid-template-columns: 1fr; }
+      .summary-op { display: none; }
+      .summary-item { flex: 1 1 100%; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 420px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .choice-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .choice-grid-5 .choice-btn { font-size: 11.5px; }
+      .total-value { font-size: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ---------- savings-calc additions ---------- */
+    .tab-btn[data-tab="rev"]:hover { color: var(--teal-dark); }
+    .tab-btn[data-tab="rev"].is-active { color: var(--teal-dark); }
+    #panelRev .input-wrap input:focus, #panelRev .field-box > input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14); }
+    #panelRev .choice-btn.is-active { color: var(--teal-dark); }
+    #panelRev .btn-ghost:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelRev :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+    #panelRev .break-head .step-no { background: var(--teal-soft); color: var(--teal-dark); }
+    #panelRev .result-eyebrow { color: var(--teal-dark); }
+    #panelRev .result-badge { color: var(--teal-dark); background: var(--teal-soft); border-color: var(--teal-line); }
+    #panelRev .kv-row.is-total b { color: var(--teal-deep); }
+    #panelRev .cond-line { background: var(--teal-soft); border-color: var(--teal-line); }
+
+    .field-box[hidden] { display: none !important; }
+    .method-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.6; }
+    .method-note strong { color: var(--ink-2); font-weight: 800; }
+    .deduct-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .deduct-note strong { color: var(--ink-2); font-weight: 800; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-chip { padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; }
+    .preset-chip:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .preset-chip.is-active { border-color: var(--tab); background: var(--tab-soft); color: var(--tab-dark); box-shadow: 0 0 0 3px rgba(79, 70, 229, .10); }
+
+    .cond-line { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--teal-soft); border: 1px solid var(--teal-line); font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.6; }
+    .cond-line b { color: var(--teal-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .sched-wrap { margin-top: 10px; max-height: 372px; overflow: auto; border: 1px solid var(--line-soft); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+    .sched-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; min-width: 430px; }
+    .sched-table th, .sched-table td { padding: 8px 8px; text-align: right; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .sched-table th { position: sticky; top: 0; z-index: 1; font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .sched-table th:first-child, .sched-table td:first-child { text-align: left; padding-left: 12px; font-weight: 800; color: var(--ink-2); }
+    .sched-table td { font-weight: 700; color: var(--ink-2); }
+    .sched-table td.is-interest { color: #b45309; }
+    .sched-table td.is-strong { color: var(--ink); font-weight: 800; }
+    .sched-table tr:last-child td { border-bottom: 0; }
+    .sched-table tr.is-final td { background: var(--main-soft); color: var(--main-dark); font-weight: 900; }
+    .hours-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+
+    .seg-interest { background: #0d9488; }
+    .dot-interest { background: #0d9488; }
+
+    /* ---------- language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar-links { display: flex; flex-wrap: wrap; gap: 2px 4px; justify-content: center; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- script fonts / rtl ---------- */
+    html:not([lang="ko"]) body { word-break: normal; }
+    html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, system-ui, sans-serif; }
+    html[lang="zh"] body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+    html[lang="hi"] body { font-family: "Noto Sans Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif; }
+    html[lang="ar"] body { font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif; }
+    html[dir="rtl"] .side-box { margin-left: 0; margin-right: auto; text-align: left; }
+    html[dir="rtl"] .input-wrap input { padding-right: 12px; padding-left: 34px; text-align: left; direction: ltr; }
+    html[dir="rtl"] .input-wrap .unit { right: auto; left: 11px; }
+    html[dir="rtl"] .field-box > input { direction: ltr; }
+    html[dir="rtl"] .aff-go,
+    html[dir="rtl"] .banner-arrow { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
+    html[dir="rtl"] .aff-link:hover .aff-go { transform: scaleX(-1) translateX(3px); }
+    html[dir="rtl"] .sched-table th, html[dir="rtl"] .sched-table td { text-align: left; }
+    html[dir="rtl"] .sched-table th:first-child, html[dir="rtl"] .sched-table td:first-child { text-align: right; padding-left: 8px; padding-right: 12px; }
+    html[dir="rtl"] .kv-row b { text-align: left; }
+
+    /* ---------- narrow screens: never let a card push the page sideways ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: minmax(0, 1fr); }
+      .card, .input-card, .result-card, .summary-card { min-width: 0; }
+    }
+    @media (max-width: 640px) {
+      .seg { flex-wrap: wrap; }
+      .choice-btn { flex: 1 1 auto; min-width: 30%; white-space: normal; height: auto; min-height: 38px; padding: 6px 6px; line-height: 1.25; }
+      .kv-row { flex-wrap: wrap; }
+      .kv-row b { max-width: 100%; }
+      .result-title { overflow-wrap: anywhere; }
+      .cond-line { overflow-wrap: anywhere; }
+    }
+
+</style>
+</head>
+<body>
+<nav class="kk-langbar" aria-label="Language">
+  <div class="kk-langbar-inner">
+    <span class="kk-langbar-label">🌐 Language</span>
+    <div class="kk-langbar-links">
+      <a href="/savings-calc/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/en/savings-calc/" hreflang="en" lang="en">English</a>
+      <a href="/es/savings-calc/" hreflang="es" lang="es">Español</a>
+      <a href="/fr/savings-calc/" hreflang="fr" lang="fr">Français</a>
+      <a href="/ar/savings-calc/" hreflang="ar" lang="ar">العربية</a>
+      <a href="/pt/savings-calc/" hreflang="pt" lang="pt">Português</a>
+      <a href="/ja/savings-calc/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+      <a href="/zh/savings-calc/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="/de/savings-calc/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/hi/savings-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/id/savings-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    </div>
+  </div>
+</nav>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="home-pill" href="../">← kkultem Picks</a>
+    <span class="topbar-badge">無料ツール · 2027</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">貯金と複利 · 2027</p>
+    <h1>🏦 貯金・定期預金の利息・複利計算ツール</h1>
+    <p class="hero-sub">毎月積み立てるか、まとまったお金を預けるかを選んで、<strong>期間</strong>と<strong>金利</strong>を入れてみてください。<strong>単利・月複利</strong>で利息を計算し、<strong>利息にかかる税金</strong>を引いた<strong>満期の受取額</strong>までその場で出ます。「3年後に100万円」のような<strong>目標金額</strong>があるなら、2つ目のタブで必要な毎月の積立額を逆算できます。入力した数字はブラウザの中だけで計算され、どこにも送信されません。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 탭 -->
+  <div class="tabs" role="tablist" aria-label="計算ツールを選ぶ">
+    <button type="button" class="tab-btn is-active" id="tabBtnSave" role="tab" aria-selected="true" aria-controls="panelSave" data-tab="save" tabindex="0"><span class="tab-ico" aria-hidden="true">🏦</span>利息・満期受取額</button>
+    <button type="button" class="tab-btn" id="tabBtnGoal" role="tab" aria-selected="false" aria-controls="panelGoal" data-tab="rev" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎯</span>目標金額から逆算</button>
+  </div>
+
+  <!-- ================= 탭 1: 저축 → 만기 수령액 ================= -->
+  <section id="panelSave" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSave">
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="預け方の条件入力">
+        <h2 class="card-title">預け方の条件 <small>金額・期間・金利を入れるだけ</small></h2>
+        <p class="quick-hint">銀行の商品説明書やアプリに書いてある金利と期間をそのまま入れてみてください。満期前に解約すると、約束の利息より少なくなることが多いです。</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <span class="f-label">貯め方</span>
+            <div class="seg" id="modeSeg" role="group" aria-label="貯め方">
+              <button type="button" class="choice-btn is-active" data-mode="monthly" aria-pressed="true">毎月積立（積立預金）</button>
+              <button type="button" class="choice-btn" data-mode="lump" aria-pressed="false">一括預入（定期預金）</button>
+            </div>
+          </div>
+
+          <div class="field-box is-full" id="monthlyBox" style="margin-top:14px">
+            <label class="f-label" for="hcMonthly">毎月の積立額</label>
+            <span class="input-wrap">
+              <input id="hcMonthly" type="number" inputmode="decimal" min="0" step="10" value="30000" placeholder="例：30000">
+              <span class="unit">円</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" id="lumpBox" style="margin-top:14px" hidden>
+            <label class="f-label" for="hcLump">預ける金額</label>
+            <span class="input-wrap">
+              <input id="hcLump" type="number" inputmode="decimal" min="0" step="100" value="1e+06" placeholder="例：1000000">
+              <span class="unit">円</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" id="extraBox" style="margin-top:14px" hidden>
+            <label class="f-label" for="hcExtra">毎月の追加積立 <span class="f-hint">なしなら0</span></label>
+            <span class="input-wrap">
+              <input id="hcExtra" type="number" inputmode="decimal" min="0" step="10" value="0">
+              <span class="unit">円</span>
+            </span>
+          </div>
+
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box">
+              <label class="f-label" for="hcYears">期間 <span class="f-hint">6か月は0.5</span></label>
+              <span class="input-wrap">
+                <input id="hcYears" type="number" inputmode="decimal" min="0.5" max="50" step="0.5" value="3">
+                <span class="unit">年</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="hcRate">年利 <span class="f-hint">税引前・優遇金利込み</span></label>
+              <span class="input-wrap">
+                <input id="hcRate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="3">
+                <span class="unit">%</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-box is-full" style="margin-top:14px">
+          <span class="f-label">利息の計算方法 <span class="f-hint">商品説明書に単利・複利と書いてあります</span></span>
+          <div class="seg" id="methodSeg" role="group" aria-label="利息の計算方法">
+            <button type="button" class="choice-btn is-active" data-method="simple" aria-pressed="true">単利</button>
+            <button type="button" class="choice-btn" data-method="compound" aria-pressed="false">月複利</button>
+          </div>
+          <p class="method-note">銀行の積立預金・定期預金はほとんどが<strong>単利</strong>です。利息を元本に足してまた利息がつく商品なら<strong>月複利</strong>を選んでください。毎月の積立はその月の初めに入金すると計算しています。</p>
+        </div>
+
+        <div class="field-box is-full" style="margin-top:14px">
+          <label class="f-label" for="hcTax">利息にかかる税金 <span class="f-hint">わからなければ20.315%のまま</span></label>
+          <span class="input-wrap">
+            <input id="hcTax" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="20.315">
+            <span class="unit">%</span>
+          </span>
+          
+          <p class="deduct-note">日本の利息には所得税15.315%（復興特別所得税込み）＋住民税5%の<strong>20.315%</strong>がかかります。NISAなど非課税の口座なら0%に変えてみてください。</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="hcExample">例を入れる</button>
+          <button type="button" class="btn-ghost" id="hcReset">クリア</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="利息・満期受取額の計算結果" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">満期に受け取るお金</p>
+            <h2 class="result-title" id="resTitle">毎月 30,000円 · 3年</h2>
+            <p class="result-sub" id="resSub">利息（税引前）49,950円 · 税金 10,147円</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">🏦 利息</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap">満期受取額（税引後）</p>
+              <p class="total"><span class="total-value" id="resTotal">1,119,803</span><span class="total-unit">円</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap">積立元本の合計</span>
+              <strong id="resPrincipal">1,080,000円</strong>
+              <span class="side-sub">税金は利息にだけかかります</span>
+            </div>
+          </div>
+          <p class="annual-line" id="resLine">税引後の利回り <strong>3.69%</strong> · 税引後の利息 39,803円</p>
+        </div>
+
+        <div class="composition" aria-label="満期受取額の内訳：元本と税引後の利息">
+          <div class="comp-bar" role="img" aria-label="満期受取額の内訳：元本と税引後の利息">
+            <span class="comp-seg seg-net" id="compPrincipal"></span>
+            <span class="comp-seg seg-interest" id="compInterest"></span>
+          </div>
+          <div class="comp-legend">
+            <span><i class="dot dot-net"></i>元本 <b id="legPrincipal">1,080,000円</b></span>
+            <span><i class="dot dot-interest"></i>税引後の利息 <b id="legInterest">39,803円</b></span>
+          </div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>計算の内訳</h3>
+        <div class="break-group">
+          <div class="kv-row"><span>預け方</span><b id="kvMode">毎月 30,000円 × 36か月</b></div>
+          <div class="kv-row"><span>期間</span><b id="kvTerm">3年（36か月）</b></div>
+          <div class="kv-row"><span>年利（税引前）</span><b id="kvRate">3%</b></div>
+          <div class="kv-row"><span>利息の計算方法</span><b id="kvMethod">単利</b></div>
+          <div class="kv-row"><span>積立元本の合計</span><b id="kvPrincipal">1,080,000円</b></div>
+          <div class="kv-row"><span>利息（税引前）</span><b id="kvInterest">49,950円</b></div>
+          <div class="kv-row is-minus"><span id="kvTaxL">税金（20.315%）</span><b id="kvTax">10,147円（20.315%）</b></div>
+          <div class="kv-row"><span>利息（税引後）</span><b id="kvNetInt">39,803円</b></div>
+          <div class="kv-row is-total is-strong"><span>満期受取額（税引後）</span><b id="kvTotal">1,119,803円</b></div>
+          <div class="kv-row"><span>税引後の利回り（元本比）</span><b id="kvYield">3.69%</b></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span><span id="tableTitle">3%・3年の年ごとの積立状況</span></h3>
+        <div class="sched-wrap" id="tableWrap">
+<table class="sched-table" aria-label="期間">
+  <thead>
+  <tr><th scope="col">期間</th><th scope="col">累計元本</th><th scope="col">累計利息（税引前）</th><th scope="col">税引後評価額</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>1年</td><td>360,000</td><td class="is-interest">5,850</td><td class="is-strong">364,662</td></tr>
+  <tr><td>2年</td><td>720,000</td><td class="is-interest">22,500</td><td class="is-strong">737,929</td></tr>
+  <tr class="is-final"><td>3年</td><td>1,080,000</td><td class="is-interest">49,950</td><td class="is-strong">1,119,803</td></tr>
+  </tbody>
+</table>
+</div>
+        <p class="hours-note">その年で満期を迎えたと仮定したときの税引後の評価額です。途中で解約すると、約束の利息より少なくなることがあります。</p>
+
+        <button id="copySave" class="copy-btn" type="button">📋 結果の要約をコピー</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 탭 2: 목표 금액 → 필요 월 납입액 ================= -->
+  <section id="panelGoal" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnGoal" hidden>
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="目標金額の入力">
+        <h2 class="card-title">目標金額を入力 <small>1つ目のタブの期間・金利のまま計算</small></h2>
+        <p class="quick-hint">「3年後に100万円ためるには、毎月いくら積み立てればいい？」を逆算します。期間・金利・利息の計算方法・税金は1つ目のタブで変えてください。</p>
+        <p class="cond-line" id="goalCond">期間 3年 · 年 3% · 単利 · 税金 20.315%</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <span class="f-label">目標の基準</span>
+            <div class="seg" id="goalSeg" role="group" aria-label="目標の基準">
+              <button type="button" class="choice-btn is-active" data-goal="net" aria-pressed="true">税引後で受け取りたい</button>
+              <button type="button" class="choice-btn" data-goal="gross" aria-pressed="false">税引前で貯めたい</button>
+            </div>
+          </div>
+          <div class="field-box is-full" style="margin-top:14px">
+            <label class="f-label" for="goalAmt">目標金額 <span class="f-hint">満期に手元に残したい額</span></label>
+            <span class="input-wrap">
+              <input id="goalAmt" type="number" inputmode="numeric" min="0" step="1000" value="1e+06">
+              <span class="unit">円</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="goalExample">例を入れる</button>
+          <button type="button" class="btn-ghost" id="goalReset">クリア</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="目標金額から逆算した結果" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">逆算した積立額</p>
+            <h2 class="result-title" id="goalTitle">税引後 目標 1,000,000円</h2>
+            <p class="result-sub" id="goalSub">期間 3年 · 年 3% · 単利</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">🎯 毎月</span>
+        </div>
+
+        <div class="total-panel is-unemp">
+          <div class="total-top">
+            <div>
+              <p class="total-cap">毎月積み立てる金額</p>
+              <p class="total"><span class="total-value" id="goalAmtBig">26,790</span><span class="total-unit">円</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap">一括で貯めるなら</span>
+              <strong id="goalSide">933,083円</strong>
+              <span class="side-sub">定期預金で預ける場合</span>
+            </div>
+          </div>
+          <p class="annual-line" id="goalLine">積立元本 964,456円 · 利息（税引前）44,606円 · 税金 9,062円</p>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>計算の流れ</h3>
+        <div class="break-group">
+          <div class="kv-row"><span id="rkvGoalL">目標金額（税引後）</span><b id="rkvGoal">1,000,000円</b></div>
+          <div class="kv-row"><span>税引前の目標換算</span><b id="rkvGross">1,009,062円</b></div>
+          <div class="kv-row"><span>期間</span><b id="rkvTerm">3年（36か月）</b></div>
+          <div class="kv-row is-total"><span>必要な毎月の積立額</span><b id="rkvMonthly">26,790円</b></div>
+          <div class="kv-row"><span>必要な一括預入額</span><b id="rkvLump">933,083円</b></div>
+          <div class="kv-row"><span>積立元本の合計</span><b id="rkvPrincipal">964,456円</b></div>
+          <div class="kv-row"><span>利息の見込み（税引前）</span><b id="rkvInterest">44,606円</b></div>
+          <div class="kv-row is-minus"><span id="rkvTaxL">税金の見込み（20.315%）</span><b id="rkvTax">9,062円</b></div>
+          <p class="row-note" id="goalNote">目標金額は満期に手元に残したい額です。金利・期間・税金の設定は1つ目のタブのままです。</p>
+        </div>
+
+        <button id="copyGoal" class="copy-btn" type="button">📋 結果の要約をコピー</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 통합 요약 ================= -->
+  <section class="summary-card" aria-label="ひと目でわかる貯金のまとめ">
+    <div class="summary-head">
+      <p class="summary-eyebrow">SAVINGS SUMMARY</p>
+      <h2>ひと目でわかる貯金のまとめ</h2>
+      <p>1つ目のタブの条件のまま満期まで貯めた場合のまとめです。実際の受取額は銀行の利息計算方法や途中解約の有無で変わることがあります。</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item is-total">
+        <span>満期受取額（税引後）</span>
+        <strong id="sumTotal">1,119,803円</strong>
+        <small id="sumTotalNote">税引前 1,129,950円</small>
+      </div>
+      <div class="summary-item">
+        <span>利息（税引前）</span>
+        <strong id="sumInterest">49,950円</strong>
+        <small id="sumInterestNote">税金 10,147円</small>
+      </div>
+      <div class="summary-item">
+        <span>税引後の利回り</span>
+        <strong id="sumYield">3.69%</strong>
+        <small id="sumYieldNote">計 3年 · 税引後の利息 39,803円</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card basis-card" aria-label="計算の基準">
+    <h2 class="card-title">計算の基準 <small>計算式と前提</small></h2>
+    <ul class="basis-list">
+      <li><span><b>積立預金の利息（単利）</b> 利息 = 毎月の積立額 × 年利 ÷ 12 × m(m+1) ÷ 2</span><span>毎月初めに入金すると仮定：最初の積立がmか月、最後の1回が1か月分の利息 · m = 積立月数</span></li>
+      <li><span><b>定期預金の利息（単利）</b> 利息 = 元本 × 年利 × 期間（年）</span><span>定期預金はほとんどが単利 · 途中解約は約束の利息より少なくなります</span></li>
+      <li><span><b>月複利</b> 元利合計 = 元本 × (1 + r)^m + 毎月の積立額 × (1 + r) × ((1 + r)^m − 1) ÷ r</span><span>利息を毎月元本に足して翌月も利息がつく方式 · r = 年利 ÷ 12</span></li>
+      <li><span><b>税金</b> 税金 = 利息 × 税率 · 税引後の利息 = 利息 × (1 − 税率)</span><span>日本は20.315%（所得税15.315%＋住民税5%） · NISAは0% · 韓国は15.4%</span></li>
+      <li><span><b>目標金額の逆算</b> 必要な毎月の積立額 = 目標金額 ÷ (m + 利息係数 × (1 − 税率))</span><span>税引後の目標は税引後の係数で、税引前の目標は税引前の係数で割ります</span></li>
+    </ul>
+    <p class="basis-note">毎月の積立は毎月初めに預け入れ、満期までそのままにすると仮定した参考値です。実際の利息は銀行ごとの計算方法（日複利・月複利など）、優遇金利の条件、途中解約、税金の条件で変わることがあります。入力した値はブラウザの中だけで計算され、どこにも送信されません。</p>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card faq-card" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <p class="faq-lead">貯金・定期預金の利息計算でよく聞かれることをまとめました。</p>
+    <details>
+      <summary>積立預金の利息は単利で計算するのが正しい？</summary>
+      <p>銀行の積立預金はほとんどが単利です。毎月3万円を3年、年3%の単利で積み立てると、積立元本は108万円、利息（税引前）は 30,000 × 0.03 ÷ 12 × (36 × 37 ÷ 2) = 49,950円です。税金20.315%を引くと10,147円、税引後の利息は39,803円、満期受取額は1,119,803円になります。利息が元本につく商品なら「月複利」を選んでみてください。</p>
+    </details>
+    <details>
+      <summary>月複利を選ぶとどのくらい増える？</summary>
+      <p>毎月3万円・3年・年3%で、単利の利息（税引前）は49,950円、月複利は51,438円で約1,488円多くなります。期間が長いほど、金利が高いほど差は広がります。ただし銀行の積立預金で月複利の商品は多くないので、まず商品説明書に書いてある方式を確認してください。</p>
+    </details>
+    <details>
+      <summary>利息にかかる税金はどのくらい？</summary>
+      <p>日本の利息には所得税15.315%（復興特別所得税込み）と住民税5%を合わせて20.315%がかかります。100万円を年3%・1年の単利で預けると利息は30,000円、税金は6,095円、税引後の利息は23,906円、満期受取額は1,023,906円です。NISAなど非課税の口座なら税金は0円になります。</p>
+    </details>
+    <details>
+      <summary>目標金額から必要な毎月の積立額はどう計算する？</summary>
+      <p>目標金額と期間、金利を入れると「目標 ÷ 利息まで含めた満期係数」で逆算します。税引後100万円を3年後にためるには、年3%・単利・税金20.315%で毎月約26,790円が必要です。同じお金を一括で預けるなら約93.3万円で足ります。2つ目のタブで税引後・税引前を切り替えて比べてみてください。</p>
+    </details>
+    <details>
+      <summary>途中で解約すると利息はどうなる？</summary>
+      <p>定期預金や積立預金を満期前に解約すると、約束の金利より低い中途解約利率が適用され、利息がほとんどつかないか、大きく減ります。急な出費に備えるお金は、満期の短い商品や普通預金など、いつでも出し入れできる場所に分けておくと安心です。</p>
+    </details>
+    <details>
+      <summary>毎月の積立はいつ入金した前提で計算している？</summary>
+      <p>毎月初めに入金した前提です。だから最初の積立は満期まで全期間、最後の1回は1か月分の利息がつきます。銀行が月末に積み立てる場合、実際の利息は表示より少し少なくなります。</p>
+    </details>
+    <details>
+      <summary>この計算結果を実際の利息として信じていい？</summary>
+      <p>公開されている計算式にもとづく参考値です。実際は銀行ごとの計算方法（日割り・優遇金利の条件）、税制、満期日の扱いで差が出ます。ご契約前に商品説明書の金利と課税方式を必ず確認してください。</p>
+    </details>
+  </section>
+
+  <!-- ================= 제휴 추천 ================= -->
+  <section class="aff-zone" aria-label="貯めるのにお役立ちのツール">
+    <h2 class="aff-zone-title">貯めるのにお役立ちのツール</h2>
+    <div class="aff-grid">
+      <div class="aff-card">
+        <span class="aff-badge">おすすめ提携先</span>
+        <a class="aff-link" href="https://partner.pcloud.com/r/160231" target="_blank" rel="noopener sponsored">
+          <span class="aff-ico" aria-hidden="true">☁️</span>
+          <span class="aff-text">
+            <strong>預金の商品説明書と満期日をひとつにまとめて保管（pCloud）</strong>
+            <small>商品説明書や満期日の一覧、明細はなくなりがち。クラウドに整理しておけば満期のときに迷いません。無料プランから始めて、必要になったら容量を増やせます。</small>
+          </span>
+          <span class="aff-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="aff-card">
+        <span class="aff-badge">おすすめ提携先</span>
+        <a class="aff-link" href="https://systeme.io/?sa=sa0289369787bd70a899808853016f68f54b2b8afb" target="_blank" rel="noopener sponsored">
+          <span class="aff-ico" aria-hidden="true">🚀</span>
+          <span class="aff-text">
+            <strong>余ったお金で小さな副収入を始めてみる（systeme.io）</strong>
+            <small>ランディングページ・メールニュースレター・メール自動化が無料プランで使えます。毎月の貯金額を増やしたいときの小さな副収入づくりにどうぞ。</small>
+          </span>
+          <span class="aff-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <p class="aff-note">※ 提携のご案内：このリンクは pCloud・systeme.io のアフィリエイトリンクです。リンク経由で登録・購入された場合、当サイトが少額の報酬を受け取ることがあります。利用者の負担額は変わりません。</p>
+  </section>
+
+  <!-- ================= 다른 도구 교차 링크 ================= -->
+  <a class="home-banner" href="../loan-calc/">
+    <span class="banner-ico" aria-hidden="true">🏦</span>
+    <span class="banner-text">
+      <strong>ローン返済・利息計算ツール</strong>
+      <small>毎月返済額・利息総額・繰上返済の節約額</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../salary-calc/">
+    <span class="banner-ico" aria-hidden="true">💰</span>
+    <span class="banner-text">
+      <strong>2026年 給与手取り計算ツール</strong>
+      <small>2026年の社会保険料率と源泉徴収表で月の手取りを計算</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../">
+    <span class="banner-ico" aria-hidden="true">🛍️</span>
+    <span class="banner-text">
+      <strong>kkultem Picks トップへ</strong>
+      <small>お金を節約する無料計算ツールをまとめてチェック</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">🏦 貯金・定期預金の利息・複利計算ツール · kkultem Picks</p>
+    <p class="footer-disclosure">この計算ツールは毎月初めの積立・満期までの継続を前提とした参考値です。実際の利息・税金は金融機関の約款、優遇金利の条件、途中解約、税制によって変わります。ご契約前に商品説明書を必ずご確認ください。</p>
+    <nav class="footer-links" aria-label="サイトリンク">
+      <a href="../">ホーム</a><span aria-hidden="true">·</span><a href="../../about.html">サイトについて</a><span aria-hidden="true">·</span><a href="../../privacy.html">プライバシー</a><span aria-hidden="true">·</span><a href="../../pricing.html">料金</a><span aria-hidden="true">·</span><a href="../../terms.html">利用規約</a><span aria-hidden="true">·</span><a href="../../refund.html">返金ポリシー</a>
+    </nav>
+    <p class="footer-copy">© 2026 kkultem Picks</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Savings & compound interest calculator — logic
+     (strings per language in I18N)
+     · Tab 1: monthly savings (적금) / lump sum (예금) + optional
+       monthly top-up -> interest, tax, after-tax maturity value,
+       year-by-year growth table
+     · Tab 2: target amount -> monthly amount needed (and lump sum)
+     Every calculation stays inside this browser.
+     ============================================================ */
+  var I = {"locale": "ja-JP", "unit": "円", "url": "https://kkultem.github.io/ja/savings-calc/", "def": {"mode": "monthly", "method": "simple", "monthly": 30000, "lump": 1000000, "extra": 0, "years": 3, "rate": 3, "tax": 20.315, "goal": 1000000}, "ex": {"mode": "monthly", "method": "compound", "monthly": 50000, "lump": 2000000, "extra": 0, "years": 5, "rate": 3.5, "tax": 20.315, "goal": 2000000}, "needInput": "金額を入力してください", "titleMonthly": "毎月 {amount} · {term}", "titleLump": "{amount} を一括預入 · {term}", "subSave": "利息（税引前）{interest} · 税金 {tax}", "totalLine": "税引後の利回り <strong>{yieldPct}%</strong> · 税引後の利息 {netInterest}", "yearsCell": "{y}年", "yearsCellOne": "{y}年", "yearsMonthsCell": "{y}年{m}か月", "termMonthsCell": "{m}か月", "termMonthsCellOne": "{m}か月", "monthsCell": "{n}か月", "monthsCellOne": "{n}か月", "termRow": "{term}（{nlabel}）", "kvModeMonthly": "毎月 {amount} × {n}か月", "kvModeLump": "一括 {amount}", "kvModeLumpExtra": "一括 {amount} ＋ 毎月 {extra}", "methodSimple": "単利", "methodComp": "月複利", "kvTaxL": "税金（{pct}%）", "taxRow": "{amt}（{pct}%）", "tableNoteTitle": "年ごとの積立状況", "tableTitle": "{rate}%・{term}の年ごとの積立状況", "thTerm": "期間", "thPrincipal": "累計元本", "thInterest": "累計利息（税引前）", "thBalance": "税引後評価額", "sumTotalNote": "税引前 {gross}", "sumInterestNote": "税金 {tax}", "sumYieldNote": "計 {term} · 税引後の利息 {netInterest}", "copyToast": "要約をコピーしました 📋", "copySave": "[貯金の満期計算]\n{mode}\n期間: {term} · 年 {rate}% · {method}\n積立元本: {principal}\n利息（税引前）: {interest}\n税金: {tax}\n利息（税引後）: {netInterest}\n満期受取額（税引後）: {total}\n税引後の利回り: {yieldPct}%\n{url}", "goalCond": "期間 {term} · 年 {rate}% · {method} · 税金 {pct}%", "goalTitle": "{mode} 目標 {amount}", "goalSub": "期間 {term} · 年 {rate}% · {method}", "goalNet": "税引後", "goalGross": "税引前", "goalLine": "積立元本 {principal} · 利息（税引前）{interest} · 税金 {tax}", "rkvGoalNet": "目標金額（税引後）", "rkvGoalGross": "目標金額（税引前）", "rkvTax": "税金の見込み（{pct}%）", "goalNote": "目標金額は満期に手元に残したい額です。金利・期間・税金の設定は1つ目のタブのままです。", "copyGoal": "[目標金額 → 必要な毎月の積立額]\n目標: {mode} {goal}\n期間: {term} · 年 {rate}%\n必要な毎月の積立額: {monthly}\n一括で預けるなら: {lump}\n{url}"};
+  var LOC = I.locale || 'en-US';
+  var UNIT = I.unit || '';
+  var nf0 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 0 });
+  var nf1 = new Intl.NumberFormat(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var hfmt = new Intl.NumberFormat(LOC, { maximumFractionDigits: 2 });
+  var rfmt = new Intl.NumberFormat(LOC, { maximumFractionDigits: 2 });
+  var tf = new Intl.NumberFormat(LOC, { maximumFractionDigits: 3 });
+
+  function round(n) { return Math.round(Number(n) || 0); }
+  function fmt(n) { return nf0.format(round(n)); }
+  function fmt1(n) { return nf1.format(Number(n) || 0); }
+  function hstr(n) { return hfmt.format(Number(n) || 0); }
+  function rstr(n) { return rfmt.format(Number(n) || 0); }
+  function tstr(n) { return tf.format(Number(n) || 0); }
+  function W(n) { return fmt(n) + UNIT; }
+  function $(id) { return document.getElementById(id); }
+  function tpl(s, map) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return (map[k] !== undefined && map[k] !== null) ? map[k] : m; });
+  }
+  function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+  function setHTML(id, v) { var el = $(id); if (el) el.innerHTML = v; }
+
+  var DEF0 = I.def || {};
+  var state = { mode: DEF0.mode || 'monthly', method: DEF0.method || 'simple', goalBasis: 'net' };
+
+  function methodName(m) { return m === 'compound' ? I.methodComp : I.methodSimple; }
+
+  function termName(n) {
+    n = Math.max(0, Math.round(Number(n) || 0));
+    var y = Math.floor(n / 12), m = n % 12;
+    if (m === 0) return tpl((y === 1 && I.yearsCellOne) ? I.yearsCellOne : I.yearsCell, { y: fmt(y) });
+    if (y === 0) return tpl((m === 1 && I.termMonthsCellOne) ? I.termMonthsCellOne : I.termMonthsCell, { m: fmt(m) });
+    return tpl(I.yearsMonthsCell, { y: fmt(y), m: fmt(m) });
+  }
+
+  function monthsCount(n) {
+    return tpl((n === 1 && I.monthsCellOne) ? I.monthsCellOne : I.monthsCell, { n: fmt(n) });
+  }
+
+  /* interest for a given number of months (m) using the same settings */
+  function calcMonths(m, o) {
+    m = Math.max(0, Math.round(m));
+    var r = o.rate / 100 / 12;
+    var t = o.tax / 100;
+    var P0 = o.mode === 'lump' ? o.lump : 0;
+    var A = o.mode === 'monthly' ? o.monthly : o.extra;
+    var principal = P0 + A * m;
+    var interest;
+    if (o.method === 'compound') {
+      var f = Math.pow(1 + r, m);
+      interest = P0 * (f - 1) + (r > 0 ? A * (1 + r) * (f - 1) / r - A * m : 0);
+    } else {
+      interest = P0 * (o.rate / 100) * (m / 12) + A * r * m * (m + 1) / 2;
+    }
+    var taxAmt = interest * t;
+    var netInt = interest - taxAmt;
+    var total = principal + netInt;
+    var yieldPct = principal > 0 ? netInt / principal * 100 : 0;
+    return { n: m, principal: principal, interest: interest, taxAmt: taxAmt, netInt: netInt,
+             total: total, gross: principal + interest, yieldPct: yieldPct };
+  }
+
+  function readSave() {
+    var monthly = Math.max(0, Number($('hcMonthly').value) || 0);
+    var lump = Math.max(0, Number($('hcLump').value) || 0);
+    var extra = Math.max(0, Number($('hcExtra').value) || 0);
+    var years = Math.max(0, Number($('hcYears').value) || 0); if (years > 50) years = 50;
+    var rate = Math.max(0, Number($('hcRate').value) || 0); if (rate > 100) rate = 100;
+    var tax = Math.max(0, Math.min(100, Number($('hcTax').value) || 0));
+    return { mode: state.mode, method: state.method, monthly: monthly, lump: lump, extra: extra,
+             years: years, rate: rate, tax: tax, n: Math.round(years * 12) };
+  }
+
+  function tableHTML(o, r) {
+    var rows = '';
+    var n = r.n;
+    var marks = [];
+    for (var y = 12; y <= n; y += 12) marks.push(y);
+    if (n % 12 !== 0 && n > 0) marks.push(n);
+    marks.forEach(function (m, idx) {
+      var c = calcMonths(m, o);
+      var label = termName(m);
+      var cls = idx === marks.length - 1 ? ' class="is-final"' : '';
+      rows += '<tr' + cls + '><td>' + label + '</td><td>' + fmt(c.principal) + '</td><td class="is-interest">' +
+        fmt(c.interest) + '</td><td class="is-strong">' + fmt(c.total) + '</td></tr>';
+    });
+    var head = '<tr><th scope="col">' + I.thTerm + '</th><th scope="col">' + I.thPrincipal + '</th><th scope="col">' +
+      I.thInterest + '</th><th scope="col">' + I.thBalance + '</th></tr>';
+    return '<table class="sched-table" aria-label="' + I.thTerm + '"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  var lastSave = null;
+
+  function renderSave() {
+    var o = readSave();
+    var n = o.n;
+    var amount = o.mode === 'monthly' ? o.monthly : o.lump;
+    var valid = n > 0 && amount > 0;
+    var r = calcMonths(n, o);
+
+    setText('resTitle', valid
+      ? tpl(o.mode === 'monthly' ? I.titleMonthly : I.titleLump, { amount: W(amount), term: termName(n) })
+      : I.needInput);
+    setText('resSub', valid ? tpl(I.subSave, { interest: W(r.interest), tax: W(r.taxAmt) }) : '—');
+    setText('resTotal', valid ? fmt(r.total) : '—');
+    setText('resPrincipal', valid ? W(r.principal) : '—');
+    if (valid) setHTML('resLine', tpl(I.totalLine, { yieldPct: rstr(r.yieldPct), netInterest: W(r.netInt) }));
+    else setHTML('resLine', I.needInput);
+
+    var tot = r.total > 0 ? r.total : 1;
+    var cp = $('compPrincipal'), ci = $('compInterest');
+    if (cp) cp.style.width = (r.principal / tot * 100).toFixed(2) + '%';
+    if (ci) ci.style.width = (r.netInt / tot * 100).toFixed(2) + '%';
+    setText('legPrincipal', W(r.principal));
+    setText('legInterest', W(r.netInt));
+
+    var modeTxt;
+    if (o.mode === 'monthly') modeTxt = tpl(I.kvModeMonthly, { amount: W(o.monthly), n: fmt(n) });
+    else if (o.extra > 0) modeTxt = tpl(I.kvModeLumpExtra, { amount: W(o.lump), extra: W(o.extra) });
+    else modeTxt = tpl(I.kvModeLump, { amount: W(o.lump) });
+    setText('kvMode', valid ? modeTxt : '—');
+    setText('kvTerm', valid ? tpl(I.termRow, { term: termName(n), nlabel: monthsCount(n) }) : '—');
+    setText('kvRate', valid ? rstr(o.rate) + '%' : '—');
+    setText('kvMethod', valid ? methodName(o.method) : '—');
+    setText('kvPrincipal', valid ? W(r.principal) : '—');
+    setText('kvInterest', valid ? W(r.interest) : '—');
+    setText('kvTaxL', tpl(I.kvTaxL, { pct: tstr(o.tax) }));
+    setText('kvTax', valid ? tpl(I.taxRow, { amt: W(r.taxAmt), pct: tstr(o.tax) }) : '—');
+    setText('kvNetInt', valid ? W(r.netInt) : '—');
+    setText('kvTotal', valid ? W(r.total) : '—');
+    setText('kvYield', valid ? rstr(r.yieldPct) + '%' : '—');
+
+    setText('tableTitle', valid ? tpl(I.tableTitle, { rate: rstr(o.rate), term: termName(n) }) : I.tableNoteTitle);
+    setHTML('tableWrap', valid ? tableHTML(o, r) : '<p class="row-note">' + I.needInput + '</p>');
+
+    setText('sumTotal', valid ? W(r.total) : '—');
+    setText('sumTotalNote', valid ? tpl(I.sumTotalNote, { gross: W(r.gross) }) : '—');
+    setText('sumInterest', valid ? W(r.interest) : '—');
+    setText('sumInterestNote', valid ? tpl(I.sumInterestNote, { tax: W(r.taxAmt) }) : '—');
+    setText('sumYield', valid ? rstr(r.yieldPct) + '%' : '—');
+    setText('sumYieldNote', valid ? tpl(I.sumYieldNote, { term: termName(n), netInterest: W(r.netInt) }) : '—');
+
+    lastSave = { o: o, r: r, valid: valid, amount: amount };
+
+    setHTML('goalCond', goalCondHTML());
+    renderGoal();
+  }
+
+  function goalCondHTML() {
+    var o = readSave();
+    return tpl(I.goalCond, { term: termName(o.n), rate: rstr(o.rate), method: methodName(o.method), pct: tstr(o.tax) });
+  }
+
+  /* ---------- tab 2: target amount -> monthly amount ---------- */
+  function calcGoal(goal, o) {
+    var n = o.n;
+    var r = o.rate / 100 / 12;
+    var t = o.tax / 100;
+    var rateY = o.rate / 100;
+    var gA, gL;
+    if (o.method === 'compound') {
+      var f = Math.pow(1 + r, n);
+      gA = r > 0 ? (1 + r) * (f - 1) / r : n;
+      gL = f;
+    } else {
+      gA = n + r * n * (n + 1) / 2;
+      gL = 1 + rateY * (n / 12);
+    }
+    var fA = n + (gA - n) * (1 - t);
+    var fL = 1 + (gL - 1) * (1 - t);
+    var netBasis = state.goalBasis === 'net';
+    var A = netBasis ? (fA > 0 ? goal / fA : 0) : (gA > 0 ? goal / gA : 0);
+    var P = netBasis ? (fL > 0 ? goal / fL : 0) : (gL > 0 ? goal / gL : 0);
+    var principal = A * n;
+    var interest = A * (gA - n);
+    var taxAmt = interest * t;
+    var grossNeed = A * gA;
+    return { A: A, P: P, principal: principal, interest: interest, taxAmt: taxAmt, grossNeed: grossNeed };
+  }
+
+  var lastGoal = null;
+
+  function renderGoal() {
+    var elG = $('goalAmt');
+    if (!elG) return;
+    var o = readSave();
+    var goal = Math.max(0, Number(elG.value) || 0);
+    var valid = goal > 0 && o.n > 0;
+    var g = calcGoal(goal, o);
+    var netBasis = state.goalBasis === 'net';
+
+    setText('goalTitle', valid ? tpl(I.goalTitle, { mode: netBasis ? I.goalNet : I.goalGross, amount: W(goal) }) : I.needInput);
+    setText('goalSub', valid ? tpl(I.goalSub, { term: termName(o.n), rate: rstr(o.rate), method: methodName(o.method) }) : '—');
+    setText('goalAmtBig', valid ? fmt(g.A) : '—');
+    setText('goalSide', valid ? W(g.P) : '—');
+    if (valid) setHTML('goalLine', tpl(I.goalLine, { principal: W(g.principal), interest: W(g.interest), tax: W(g.taxAmt) }));
+    else setText('goalLine', '—');
+
+    setText('rkvGoalL', netBasis ? I.rkvGoalNet : I.rkvGoalGross);
+    setText('rkvGoal', W(goal));
+    setText('rkvGross', W(g.grossNeed));
+    setText('rkvTerm', tpl(I.termRow, { term: termName(o.n), nlabel: monthsCount(o.n) }));
+    setText('rkvMonthly', W(g.A));
+    setText('rkvLump', W(g.P));
+    setText('rkvPrincipal', W(g.principal));
+    setText('rkvInterest', W(g.interest));
+    setText('rkvTaxL', tpl(I.rkvTax, { pct: tstr(o.tax) }));
+    setText('rkvTax', W(g.taxAmt));
+    setText('goalNote', valid ? I.goalNote : '');
+
+    lastGoal = { goal: goal, o: o, g: g, valid: valid, netBasis: netBasis };
+  }
+
+  /* ---------- toast / copy ---------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+  function copyText(text) {
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(I.copyToast); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(I.copyToast); }, fb);
+    } else { fb(); }
+  }
+
+  function copySave() {
+    if (!lastSave || !lastSave.valid) { showToast(I.needInput); return; }
+    var d = lastSave, o = d.o, r = d.r;
+    var modeTxt = o.mode === 'monthly'
+      ? tpl(I.kvModeMonthly, { amount: W(o.monthly), n: fmt(o.n) })
+      : (o.extra > 0 ? tpl(I.kvModeLumpExtra, { amount: W(o.lump), extra: W(o.extra) }) : tpl(I.kvModeLump, { amount: W(o.lump) }));
+    copyText(tpl(I.copySave, {
+      mode: modeTxt, term: termName(o.n), rate: rstr(o.rate), method: methodName(o.method),
+      principal: W(r.principal), interest: W(r.interest), tax: tpl(I.taxRow, { amt: W(r.taxAmt), pct: tstr(o.tax) }),
+      netInterest: W(r.netInt), total: W(r.total), yieldPct: rstr(r.yieldPct), url: I.url
+    }));
+  }
+  function copyGoal() {
+    if (!lastGoal || !lastGoal.valid) { showToast(I.needInput); return; }
+    var d = lastGoal;
+    copyText(tpl(I.copyGoal, {
+      mode: d.netBasis ? I.goalNet : I.goalGross, goal: W(d.goal), term: termName(d.o.n),
+      rate: rstr(d.o.rate), monthly: W(d.g.A), lump: W(d.g.P), url: I.url
+    }));
+  }
+
+  /* ---------- events ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function activateTab(btn) {
+    tabBtns.forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    var target = btn.getAttribute('data-tab') === 'rev' ? 'panelGoal' : 'panelSave';
+    ['panelSave', 'panelGoal'].forEach(function (pid) { var el = $(pid); if (el) el.hidden = (pid !== target); });
+    if (target === 'panelGoal') renderGoal();
+  }
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { activateTab(btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = tabBtns.indexOf(btn);
+      var next = tabBtns[(i + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+      activateTab(next); next.focus();
+    });
+  });
+
+  function bindSeg(containerId, attr, onPick) {
+    var box = $(containerId);
+    if (!box) return;
+    var btns = Array.prototype.slice.call(box.querySelectorAll('.choice-btn'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        onPick(b.getAttribute(attr));
+      });
+    });
+  }
+  function setSeg(containerId, attr, value) {
+    var box = $(containerId);
+    if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.choice-btn')).forEach(function (x) {
+      var on = x.getAttribute(attr) === String(value);
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function syncModeBoxes() {
+    var mBox = $('monthlyBox'), lBox = $('lumpBox'), eBox = $('extraBox');
+    if (mBox) mBox.hidden = state.mode !== 'monthly';
+    if (lBox) lBox.hidden = state.mode !== 'lump';
+    if (eBox) eBox.hidden = state.mode !== 'lump';
+  }
+
+  bindSeg('modeSeg', 'data-mode', function (v) { state.mode = v; syncModeBoxes(); renderSave(); });
+  bindSeg('methodSeg', 'data-method', function (v) { state.method = v; renderSave(); });
+  bindSeg('goalSeg', 'data-goal', function (v) { state.goalBasis = v; renderGoal(); });
+
+  ['hcMonthly', 'hcLump', 'hcExtra', 'hcYears', 'hcRate', 'hcTax'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener('input', renderSave);
+  });
+  var elGoal = $('goalAmt'); if (elGoal) elGoal.addEventListener('input', renderGoal);
+
+  /* tax presets (Korean build: 15.4% / 0%) */
+  var presetsBox = $('taxPresets');
+  if (presetsBox) {
+    var chips = Array.prototype.slice.call(presetsBox.querySelectorAll('.preset-chip'));
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        $('hcTax').value = c.getAttribute('data-tax');
+        chips.forEach(function (x) { x.classList.toggle('is-active', x === c); });
+        renderSave();
+      });
+    });
+  }
+
+  var EX = I.ex || {};
+  var bEx = $('hcExample');
+  if (bEx) bEx.addEventListener('click', function () {
+    $('hcMonthly').value = EX.monthly; $('hcLump').value = EX.lump; $('hcExtra').value = EX.extra;
+    $('hcYears').value = EX.years; $('hcRate').value = EX.rate; $('hcTax').value = EX.tax;
+    state.mode = EX.mode || 'monthly'; state.method = EX.method || 'simple';
+    setSeg('modeSeg', 'data-mode', state.mode); setSeg('methodSeg', 'data-method', state.method);
+    syncModeBoxes();
+    if (presetsBox) Array.prototype.slice.call(presetsBox.querySelectorAll('.preset-chip')).forEach(function (x) {
+      x.classList.toggle('is-active', x.getAttribute('data-tax') === String(EX.tax));
+    });
+    renderSave();
+  });
+  var bRs = $('hcReset');
+  if (bRs) bRs.addEventListener('click', function () {
+    $('hcMonthly').value = ''; $('hcLump').value = ''; $('hcExtra').value = '';
+    $('hcYears').value = ''; $('hcRate').value = ''; $('hcTax').value = '0';
+    state.mode = 'monthly'; state.method = 'simple';
+    setSeg('modeSeg', 'data-mode', 'monthly'); setSeg('methodSeg', 'data-method', 'simple');
+    syncModeBoxes();
+    if (presetsBox) Array.prototype.slice.call(presetsBox.querySelectorAll('.preset-chip')).forEach(function (x) {
+      x.classList.toggle('is-active', x.getAttribute('data-tax') === '0');
+    });
+    renderSave();
+  });
+  var gEx = $('goalExample');
+  if (gEx) gEx.addEventListener('click', function () {
+    $('goalAmt').value = EX.goal || 10000;
+    state.goalBasis = 'net'; setSeg('goalSeg', 'data-goal', 'net');
+    renderGoal();
+  });
+  var gRs = $('goalReset');
+  if (gRs) gRs.addEventListener('click', function () {
+    $('goalAmt').value = '';
+    state.goalBasis = 'net'; setSeg('goalSeg', 'data-goal', 'net');
+    renderGoal();
+  });
+
+  var c1 = $('copySave'); if (c1) c1.addEventListener('click', copySave);
+  var c2 = $('copyGoal'); if (c2) c2.addEventListener('click', copyGoal);
+
+  syncModeBoxes();
+  renderSave();
+})();
+
+</script>
+<script type="text/javascript" src="https://s.skimresources.com/js/315282X1804148.skimlinks.js"></script>
+</body>
+</html>
