@@ -27,7 +27,7 @@
   <link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/">
   <meta property="og:site_name" content="꿀템 픽스">
   <meta property="og:title" content="꿀템 픽스 | 돈 아끼는 생활 계산기 허브">
-  <meta property="og:description" content="여행 예산·알뜰폰 총액·해외직구 관세·2026 연봉 실수령액·퇴직금·실업급여 — 검색 한 번에 끝내는 무료 생활 절약 계산기">
+  <meta property="og:description" content="여행 예산·알뜰폰 총액·해외직구 관세·2026 연봉 실수령액·퇴직금·실업급여·대출 이자·상환 — 검색 한 번에 끝내는 무료 생활 절약 계산기">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kkultem.github.io/">
   <meta property="og:locale" content="ko_KR">
@@ -44,7 +44,7 @@
         "url": "https://kkultem.github.io/",
         "name": "꿀템 픽스",
         "alternateName": "kkultem",
-        "description": "여행 예산, 알뜰폰 총액, 해외직구 관세, 2026 연봉 실수령액까지 — 검색 한 번에 끝내는 무료 생활 절약 계산기 허브.",
+        "description": "여행 예산, 알뜰폰 총액, 해외직구 관세, 2026 연봉 실수령액, 퇴직금·실업급여, 대출 이자·상환까지 — 검색 한 번에 끝내는 무료 생활 절약 계산기 허브.",
         "inLanguage": "ko-KR"
       },
       {
@@ -55,7 +55,8 @@
           { "@type": "ListItem", "position": 2, "name": "알뜰폰 진짜 총액 계산기", "url": "https://kkultem.github.io/mvno-calc/" },
           { "@type": "ListItem", "position": 3, "name": "해외직구 관세·부가세 계산기", "url": "https://kkultem.github.io/customs-calc/" },
           { "@type": "ListItem", "position": 4, "name": "2026 연봉·월급 실수령액 계산기", "url": "https://kkultem.github.io/salary-calc/" },
-          { "@type": "ListItem", "position": 5, "name": "2026 퇴직금·실업급여 통합 계산기", "url": "https://kkultem.github.io/severance-calc/" }
+          { "@type": "ListItem", "position": 5, "name": "2026 퇴직금·실업급여 통합 계산기", "url": "https://kkultem.github.io/severance-calc/" },
+          { "@type": "ListItem", "position": 6, "name": "2026 대출 이자·상환 계산기", "url": "https://kkultem.github.io/loan-calc/" }
         ]
       }
     ]
@@ -338,6 +339,7 @@
     .qc-customs .ico { color: #D97706; }
     .qc-salary .ico { color: #059669; }
     .qc-severance .ico { color: #E11D48; }
+    .qc-loan .ico { color: #0D9488; }
     .hero-trust {
       display: flex;
       flex-wrap: wrap;
@@ -488,6 +490,7 @@
     .calc-customs { --accent: #D97706; --accent-ink: #B45309; --tint-bg: #FEF3C7; --tint: rgba(217, 119, 6, .20); }
     .calc-salary { --accent: #059669; --accent-ink: #047857; --tint-bg: #D1FAE5; --tint: rgba(5, 150, 105, .18); }
     .calc-severance { --accent: #E11D48; --accent-ink: #BE123C; --tint-bg: #FFE4E6; --tint: rgba(225, 29, 72, .16); }
+    .calc-loan { --accent: #0D9488; --accent-ink: #0F766E; --tint-bg: #CCFBF1; --tint: rgba(13, 148, 136, .18); }
 
     .card-top {
       display: flex;
@@ -871,7 +874,7 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-won" viewBox="0 0 24 24"><path d="M4.5 5 8 13.5 12 5l4 8.5L19.5 5"/><path d="M5.5 14.5h13M5.5 18h13"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-loan" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/></symbol>
   </svg>
 
   <!-- ---------- Header ---------- -->
@@ -896,15 +899,16 @@
     <section class="hero-wrap wrap" aria-labelledby="heroTitle">
       <div class="hero">
         <div class="hero-content">
-          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>2026 최신 요율 반영 · 업데이트 2026.12.23</p>
+          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>2026 최신 요율 반영 · 업데이트 2026.12.24</p>
           <h1 id="heroTitle">검색 한 번에 끝내는<br><span class="grad">생활 절약 계산기</span></h1>
-          <p class="hero-lead">여행 예산부터 알뜰폰 총액, 해외직구 관세, 연봉 실수령액, 퇴직금·실업급여까지.<br>복잡한 계산은 꿀템 픽스에 맡기고 <strong>30초</strong> 만에 확인하세요.</p>
+          <p class="hero-lead">여행 예산부터 알뜰폰 총액, 해외직구 관세, 연봉 실수령액, 퇴직금·실업급여, 대출 이자·상환까지.<br>복잡한 계산은 꿀템 픽스에 맡기고 <strong>30초</strong> 만에 확인하세요.</p>
           <nav class="quick-chips" aria-label="도구 빠른 이동">
             <a class="quick-chip qc-travel" href="./travel-calc/"><svg class="ico" aria-hidden="true"><use href="#i-plane"/></svg>여행 예산</a>
             <a class="quick-chip qc-mvno" href="./mvno-calc/"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>알뜰폰 총액</a>
             <a class="quick-chip qc-customs" href="./customs-calc/"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>직구 관세</a>
             <a class="quick-chip qc-salary" href="./salary-calc/"><svg class="ico" aria-hidden="true"><use href="#i-money"/></svg>연봉 실수령액</a>
             <a class="quick-chip qc-severance" href="./severance-calc/"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>퇴직금·실업급여</a>
+            <a class="quick-chip qc-loan" href="./loan-calc/"><svg class="ico" aria-hidden="true"><use href="#i-loan"/></svg>대출 이자·상환</a>
           </nav>
           <ul class="hero-trust" aria-label="서비스 특징">
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>로그인 없이 바로 계산</li>
@@ -1016,6 +1020,22 @@
             <span class="card-meta">무료 · 30초</span>
           </div>
         </a>
+        <a class="calc-card calc-loan" href="./loan-calc/">
+          <div class="card-top">
+            <span class="icon-tile" aria-hidden="true"><svg class="ico"><use href="#i-loan"/></svg></span>
+            <span class="cat-badge">대출</span>
+          </div>
+          <h3>2026 대출 이자·상환 계산기</h3>
+          <p class="card-desc">원리금균등·원금균등·만기일시의 <strong>월 상환액</strong>과 <strong>총 이자</strong>, 연차별 상환 스케줄, 중도상환으로 아끼는 이자까지 한 화면에서 계산해요.</p>
+          <ul class="card-points">
+            <li>월 상환액·총 이자</li>
+            <li>중도상환 절약 계산</li>
+          </ul>
+          <div class="card-foot">
+            <span class="cta-btn">바로 계산하기 <span class="cta-arrow" aria-hidden="true">→</span></span>
+            <span class="card-meta">무료 · 30초</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -1044,7 +1064,7 @@
             <p>입력한 금액은 서버로 보내지 않고 브라우저에서만 계산해요. 개인정보를 묻지 않아요.</p>
           </li>
         </ul>
-        <p class="promise-note"><span class="note-dot" aria-hidden="true"></span>업데이트 기준 2026.12.23 · 요율·면세 한도가 바뀌면 가장 먼저 반영해요</p>
+        <p class="promise-note"><span class="note-dot" aria-hidden="true"></span>업데이트 기준 2026.12.24 · 요율·면세 한도가 바뀌면 가장 먼저 반영해요</p>
       </div>
     </section>
 
