@@ -712,6 +712,49 @@
     }
 
 </style>
+<style id="reco-css">
+    /* ===== reco-zone: Tools & Templates ===== */
+    .reco-zone{
+      --reco-accent: var(--main, var(--sky, var(--indigo, #4f46e5)));
+      --reco-accent-dark: var(--main-dark, var(--sky-dark, var(--indigo-700, #4338ca)));
+      --reco-soft: var(--main-soft, var(--sky-soft, var(--indigo-soft, #eef2ff)));
+      --reco-line: var(--main-line, var(--sky-line, var(--indigo-line, #c7d2fe)));
+      margin-top: 28px;
+    }
+    .reco-zone, .reco-zone *{ word-break: normal; overflow-wrap: anywhere; }
+    .reco-zone.wrap{ padding-top: 72px; }
+    .reco-head{ margin: 0 0 14px; }
+    .reco-eyebrow{ margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--reco-accent); }
+    .reco-title{ margin: 0 0 6px; font-size: 21px; font-weight: 900; letter-spacing: -.03em; line-height: 1.32; color: var(--ink); }
+    .reco-sub{ margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.65; color: var(--ink-2); }
+    .reco-prods{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .reco-prod{ display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: var(--radius-lg, 22px); background: linear-gradient(160deg, #ffffff 0%, var(--reco-soft) 100%); border: 1.5px solid var(--reco-line); box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); }
+    .reco-prod-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .reco-badge{ display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .01em; color: var(--reco-accent-dark); background: #fff; border: 1px solid var(--reco-line); }
+    .reco-badge-aff{ color: #c2410c; background: #ffe7d6; border-color: #ffd0b0; }
+    .reco-ico{ width: 40px; height: 40px; border-radius: 12px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; background: #fff; border: 1px solid var(--reco-line); }
+    .reco-name{ margin: 0 0 6px; font-size: 16.5px; font-weight: 900; letter-spacing: -.025em; line-height: 1.35; color: var(--ink); }
+    .reco-desc{ margin: 0; font-size: 13px; font-weight: 600; line-height: 1.62; color: var(--ink-2); }
+    .reco-buys{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 14px; }
+    .reco-buy{ display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 800; line-height: 1.2; text-decoration: none; color: var(--ink); background: #fff; border: 1.5px solid var(--reco-line); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-buy:hover{ transform: translateY(-1px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 10px 24px rgba(16, 24, 40, .12))); }
+    .reco-buy-main{ color: #fff; background: var(--reco-accent); border-color: var(--reco-accent); }
+    .reco-affs{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+    .reco-aff{ display: flex; flex-direction: column; padding: 18px 18px 15px; border-radius: 20px; text-decoration: none; background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%); border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-aff:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 18px 38px rgba(16, 24, 40, .11))); }
+    .reco-aff .reco-ico{ border-color: #ffd7bf; }
+    .reco-aff .reco-name{ font-size: 15.5px; }
+    .reco-aff:hover .reco-name{ color: #c2410c; }
+    .reco-more{ margin-top: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #c2410c; }
+    .reco-go{ display: inline-block; }
+    .reco-note{ margin: 12px 0 0; font-size: 11px; font-weight: 500; line-height: 1.65; color: var(--ink-3); }
+    html[dir="rtl"] .reco-go{ transform: scaleX(-1); }
+    @media (max-width: 640px){
+      .reco-prods, .reco-affs{ grid-template-columns: 1fr; }
+      .reco-title{ font-size: 19px; }
+      .reco-zone.wrap{ padding-top: 52px; }
+    }
+</style>
 </head>
 <body>
 <nav class="kk-langbar" aria-label="Language">
@@ -1123,6 +1166,75 @@
     </details>
   </section>
 
+<!-- RECO-ZONE:start -->
+  <section class="reco-zone" id="reco" aria-label="Tools &amp; Vorlagen, die zu diesem Rechner passen">
+    <header class="reco-head">
+      <p class="reco-eyebrow">TOOLS &amp; TEMPLATES</p>
+      <h2 class="reco-title">Tools &amp; Vorlagen, die zu diesem Rechner passen</h2>
+      <p class="reco-sub">Der Rechner ist nur der Anfang. Diese praktischen Vorlagen und Dienste helfen dir, aus der Zahl echte Schritte zu machen.</p>
+    </header>
+    <div class="reco-prods">
+      <article class="reco-prod" data-reco="product-1">
+        <div class="reco-prod-top">
+          <span class="reco-badge">Vorlage Nr. 1</span>
+          <span class="reco-ico" aria-hidden="true">🧾</span>
+        </div>
+        <h3 class="reco-name">2027 Ultimate Budget Spreadsheet</h3>
+        <p class="reco-desc">Das Budget 2027, das wirklich genutzt wird: 9 Blätter für Excel &amp; Google Sheets zu Einnahmen, Ausgaben, Sparen und Schulden, plus druckbares Planer-PDF.</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/9pb1k21222" target="_blank" rel="sponsored nofollow noopener">Selar · $9.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9502408" target="_blank" rel="sponsored nofollow noopener">BOOTH · 1,200 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/0JobQ" target="_blank" rel="sponsored nofollow noopener">Payhip · US$9.00</a>
+        </div>
+      </article>
+      <article class="reco-prod" data-reco="product-3">
+        <div class="reco-prod-top">
+          <span class="reco-badge">Vorlage Nr. 3</span>
+          <span class="reco-ico" aria-hidden="true">🏗️</span>
+        </div>
+        <h3 class="reco-name">Contractor Quote &amp; Margin Protection OS 2027</h3>
+        <p class="reco-desc">Ein Angebots- und Margen-OS für Bau-, Renovierungs- und Installationsbetriebe: 9-Blatt-Excel (EN/KO) für Preise, Angebote und Nachträge plus Baustellen-PDFs mit automatischer Untergrenze und Zielsumme.</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/0q0028qr1w" target="_blank" rel="sponsored nofollow noopener">Selar · $39.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9508844" target="_blank" rel="sponsored nofollow noopener">BOOTH · 4,800 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/oSUjx" target="_blank" rel="sponsored nofollow noopener">Payhip · US$39.00</a>
+          <a class="reco-buy" href="https://md-marketplace.com/products/시공인테리어-견적마진-방어-os-2027-견적-계산기추가공사-정산원가-대비-엑셀-현장-양식-my2ko7au" target="_blank" rel="sponsored nofollow noopener">MDMarket · ₩39,000</a>
+          <a class="reco-buy" href="https://takemm.com/paper/view/4685" target="_blank" rel="sponsored nofollow noopener">TMM Paper · ₩39,000</a>
+        </div>
+      </article>
+    </div>
+    <div class="reco-affs">
+      <a class="reco-aff" data-reco="aff-aihomedesign" href="https://aihomedesign.com/?via=jeongdae" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Partner-Tipp</span>
+          <span class="reco-ico" aria-hidden="true">🏠</span>
+        </div>
+        <h3 class="reco-name">AI HomeDesign</h3>
+        <p class="reco-desc">Vor Umzug, Renovierung oder Verkauf: KI skizziert Einrichtungsideen und virtuelles Home Staging aus einem Foto.</p>
+        <span class="reco-more">Details ansehen <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-workiz" href="https://partner.workiz.com/kkultem" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Partner-Tipp</span>
+          <span class="reco-ico" aria-hidden="true">🔧</span>
+        </div>
+        <h3 class="reco-name">Workiz</h3>
+        <p class="reco-desc">Reparatur-, Sanitär- oder Renovierungsbetrieb? Termine, Angebote, Einsatzplan und SMS in einer Field-Service-App.</p>
+        <span class="reco-more">Details ansehen <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-urbanplanning" href="https://urbanplanning.app/?ref=wjdeo828827" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Partner-Tipp</span>
+          <span class="reco-ico" aria-hidden="true">🏙️</span>
+        </div>
+        <h3 class="reco-name">UrbanPlanning.app</h3>
+        <p class="reco-desc">Stadt, Gebäude oder Immobilien studieren oder planen? Urbane und architektonische Pläne mit Planungstools entwerfen.</p>
+        <span class="reco-more">Details ansehen <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="reco-note">Hinweis: „Partner-Tipp“-Karten sind Affiliate-Links – wir erhalten ggf. eine kleine Provision, ohne Mehrkosten für dich. Die Vorlagen sind eigene digitale Produkte.</p>
+  </section>
+  <!-- RECO-ZONE:end -->
   <!-- ================= 제휴 추천 ================= -->
   <section class="aff-zone" aria-label="Praktische Helfer für Umzug und Miete">
     <h2 class="aff-zone-title">Praktische Helfer für Umzug und Miete</h2>

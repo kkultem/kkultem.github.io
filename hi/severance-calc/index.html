@@ -625,7 +625,51 @@
 <link href="https://kkultem.github.io/hi/severance-calc/" hreflang="hi" rel="alternate"/>
 <link href="https://kkultem.github.io/id/severance-calc/" hreflang="id" rel="alternate"/>
 <link href="https://kkultem.github.io/en/severance-calc/" hreflang="x-default" rel="alternate"/>
-<meta content="https://kkultem.github.io/hi/severance-calc/" property="og:url"/><meta content="hi_IN" property="og:locale"/></head>
+<meta content="https://kkultem.github.io/hi/severance-calc/" property="og:url"/><meta content="hi_IN" property="og:locale"/>
+<style id="reco-css">
+    /* ===== reco-zone: Tools & Templates ===== */
+    .reco-zone{
+      --reco-accent: var(--main, var(--sky, var(--indigo, #4f46e5)));
+      --reco-accent-dark: var(--main-dark, var(--sky-dark, var(--indigo-700, #4338ca)));
+      --reco-soft: var(--main-soft, var(--sky-soft, var(--indigo-soft, #eef2ff)));
+      --reco-line: var(--main-line, var(--sky-line, var(--indigo-line, #c7d2fe)));
+      margin-top: 28px;
+    }
+    .reco-zone, .reco-zone *{ word-break: normal; overflow-wrap: anywhere; }
+    .reco-zone.wrap{ padding-top: 72px; }
+    .reco-head{ margin: 0 0 14px; }
+    .reco-eyebrow{ margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--reco-accent); }
+    .reco-title{ margin: 0 0 6px; font-size: 21px; font-weight: 900; letter-spacing: -.03em; line-height: 1.32; color: var(--ink); }
+    .reco-sub{ margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.65; color: var(--ink-2); }
+    .reco-prods{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .reco-prod{ display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: var(--radius-lg, 22px); background: linear-gradient(160deg, #ffffff 0%, var(--reco-soft) 100%); border: 1.5px solid var(--reco-line); box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); }
+    .reco-prod-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .reco-badge{ display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .01em; color: var(--reco-accent-dark); background: #fff; border: 1px solid var(--reco-line); }
+    .reco-badge-aff{ color: #c2410c; background: #ffe7d6; border-color: #ffd0b0; }
+    .reco-ico{ width: 40px; height: 40px; border-radius: 12px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; background: #fff; border: 1px solid var(--reco-line); }
+    .reco-name{ margin: 0 0 6px; font-size: 16.5px; font-weight: 900; letter-spacing: -.025em; line-height: 1.35; color: var(--ink); }
+    .reco-desc{ margin: 0; font-size: 13px; font-weight: 600; line-height: 1.62; color: var(--ink-2); }
+    .reco-buys{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 14px; }
+    .reco-buy{ display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 800; line-height: 1.2; text-decoration: none; color: var(--ink); background: #fff; border: 1.5px solid var(--reco-line); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-buy:hover{ transform: translateY(-1px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 10px 24px rgba(16, 24, 40, .12))); }
+    .reco-buy-main{ color: #fff; background: var(--reco-accent); border-color: var(--reco-accent); }
+    .reco-affs{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+    .reco-aff{ display: flex; flex-direction: column; padding: 18px 18px 15px; border-radius: 20px; text-decoration: none; background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%); border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-aff:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 18px 38px rgba(16, 24, 40, .11))); }
+    .reco-aff .reco-ico{ border-color: #ffd7bf; }
+    .reco-aff .reco-name{ font-size: 15.5px; }
+    .reco-aff:hover .reco-name{ color: #c2410c; }
+    .reco-more{ margin-top: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #c2410c; }
+    .reco-go{ display: inline-block; }
+    .reco-note{ margin: 12px 0 0; font-size: 11px; font-weight: 500; line-height: 1.65; color: var(--ink-3); }
+    html[dir="rtl"] .reco-go{ transform: scaleX(-1); }
+    @media (max-width: 640px){
+      .reco-prods, .reco-affs{ grid-template-columns: 1fr; }
+      .reco-title{ font-size: 19px; }
+      .reco-zone.wrap{ padding-top: 52px; }
+    }
+</style>
+</head>
 <body>
 
 
@@ -993,6 +1037,74 @@
 <p>सिद्धांत रूप में नौकरी छूटना अनैच्छिक होना चाहिए (अतिरेक, अनुबंध समाप्त होना, छंटनी) और आपको जाने से पहले 18 महीनों में 180+ बीमाकृत दिनों की आवश्यकता होती है। यदि आपके पास अच्छा कारण है - अवैतनिक वेतन या कार्यस्थल उत्पीड़न - तो स्वैच्छिक इस्तीफा अभी भी योग्य हो सकता है।</p>
 </details>
 </section>
+<!-- RECO-ZONE:start -->
+  <section class="reco-zone" id="reco" aria-label="इस कैलकुलेटर के साथ काम आने वाले टूल्स और टेम्पलेट">
+    <header class="reco-head">
+      <p class="reco-eyebrow">TOOLS &amp; TEMPLATES</p>
+      <h2 class="reco-title">इस कैलकुलेटर के साथ काम आने वाले टूल्स और टेम्पलेट</h2>
+      <p class="reco-sub">कैलकुलेटर तो बस शुरुआत है। ये प्रैक्टिकल टेम्पलेट और सेवाएँ आपको नंबर से असली ज़िंदगी तक ले जाती हैं।</p>
+    </header>
+    <div class="reco-prods">
+      <article class="reco-prod" data-reco="product-1">
+        <div class="reco-prod-top">
+          <span class="reco-badge">टेम्पलेट #1</span>
+          <span class="reco-ico" aria-hidden="true">🧾</span>
+        </div>
+        <h3 class="reco-name">2027 Ultimate Budget Spreadsheet</h3>
+        <p class="reco-desc">2027 का बजट जो सच में काम आता है: Excel और Google Sheets की 9 शीट में आय, खर्च, बचत और कर्ज़, साथ में प्रिंट करने लायक प्लानर PDF।</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/9pb1k21222" target="_blank" rel="sponsored nofollow noopener">Selar · $9.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9502408" target="_blank" rel="sponsored nofollow noopener">BOOTH · 1,200 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/0JobQ" target="_blank" rel="sponsored nofollow noopener">Payhip · US$9.00</a>
+        </div>
+      </article>
+      <article class="reco-prod" data-reco="product-2">
+        <div class="reco-prod-top">
+          <span class="reco-badge">टेम्पलेट #2</span>
+          <span class="reco-ico" aria-hidden="true">🎯</span>
+        </div>
+        <h3 class="reco-name">ADHD-Friendly Focus Planner 2027</h3>
+        <p class="reco-desc">ADHD-अनुकूल 28 पेज का प्रिंट करने लायक प्लानर, छह PDF संस्करणों में (EN·KO·JA, A4·Letter): डेली फ़ोकस, साप्ताहिक टाइम-ब्लॉकिंग, हैबिट ट्रैकर और ज़्यादा। 5 पेज का मुफ़्त सैंपल भी आज़माएँ।</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/s11907q096" target="_blank" rel="sponsored nofollow noopener">Selar · $7.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9503158" target="_blank" rel="sponsored nofollow noopener">BOOTH · 1,000 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/CTAIG" target="_blank" rel="sponsored nofollow noopener">Payhip · US$7.00</a>
+          <a class="reco-buy" href="https://kkultem.itch.io/adhd-focus-planner-2027-sample" target="_blank" rel="sponsored nofollow noopener">itch.io · मुफ़्त</a>
+        </div>
+      </article>
+    </div>
+    <div class="reco-affs">
+      <a class="reco-aff" data-reco="aff-inmyresume" href="https://www.inmyresume.com/p/kkultem" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">पार्टनर पिक</span>
+          <span class="reco-ico" aria-hidden="true">📑</span>
+        </div>
+        <h3 class="reco-name">InMyResume</h3>
+        <p class="reco-desc">नौकरी या वेतन बढ़ाने का पहला कदम अच्छा रिज़्यूमे है। पेशेवरों से बनवाएँ — कोड WJDEO828820 पर 20% छूट।</p>
+        <span class="reco-more">विवरण देखें <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-careerfitter" href="https://www.careerfitter.com/free_test/careerbuilder/test?afid=3015" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">पार्टनर पिक</span>
+          <span class="reco-ico" aria-hidden="true">🧭</span>
+        </div>
+        <h3 class="reco-name">CareerFitter</h3>
+        <p class="reco-desc">समझ नहीं आ रहा किस दिशा में जाएँ? करियर और व्यक्तित्व टेस्ट आपकी ताक़तों को एक साफ़ दिशा देता है।</p>
+        <span class="reco-more">विवरण देखें <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-stockanalysis" href="https://stockanalysis.com/pro/?ref=jeongdae" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">पार्टनर पिक</span>
+          <span class="reco-ico" aria-hidden="true">📊</span>
+        </div>
+        <h3 class="reco-name">StockAnalysis Pro</h3>
+        <p class="reco-desc">तनख़्वाह संभालने के बाद निवेश सीखें। अमेरिका और वैश्विक शेयरों के वित्तीय विवरण व आय देखने के लिए साफ़ डैशबोर्ड।</p>
+        <span class="reco-more">विवरण देखें <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="reco-note">नोट: ‘पार्टनर पिक’ कार्ड एफ़िलिएट लिंक हैं — इनसे साइन अप या ख़रीद पर हमें छोटा कमीशन मिल सकता है, आपको अतिरिक्त ख़र्च नहीं। टेम्पलेट हमारे अपने डिजिटल उत्पाद हैं।</p>
+  </section>
+  <!-- RECO-ZONE:end -->
 <!-- ================= 제휴 추천 ================= -->
 <section aria-label="संबद्ध उपकरण अनुशंसाएँ" class="aff-zone">
 <h2 class="aff-zone-title">नौकरी छोड़ने के बाद मदद के लिए उपकरण</h2>
