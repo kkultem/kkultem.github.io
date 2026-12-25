@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>🏠 2027 전월세 전환·주거비 비교 계산기 — 보증금↔월세 전환율, 전세대출 vs 월세 30초 | 꿀템 픽스</title>
+  <meta name="description" content="전세 보증금을 얼마나 낮추면 월세가 얼마가 될까요? 보증금과 전환율만 넣으면 월세가 바로 나오고, 반대로 월세를 없애려면 보증금을 얼마나 더 내야 하는지도 알려드려요. 전세대출 이자와 반전세·월세(관리비·월세 세액공제 15%·17% 반영) 중 어느 쪽이 한 달에 얼마나 싼지도 표와 그래프로 비교해 드려요. 무료, 로그인 없음.">
+  <link rel="canonical" href="https://kkultem.github.io/jeonse-calc/">
+  <meta property="og:site_name" content="꿀템 픽스">
+  <meta property="og:title" content="🏠 2027 전월세 전환·주거비 비교 계산기">
+  <meta property="og:description" content="보증금↔월세 전환과 전세대출 vs 월세 실질 주거비 비교를 30초 만에.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkultem.github.io/jeonse-calc/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🏠 2027 전월세 전환·주거비 비교 계산기">
+  <meta name="twitter:description" content="보증금↔월세 전환, 전세대출 vs 월세 뭐가 싼지 30초 만에">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/">
+  <link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/">
+  <link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/">
+  <link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/">
+  <link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/">
+  <link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/">
+  <link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kkultem.github.io/zh/jeonse-calc/">
+  <link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/">
+  <link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/">
+  <link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/">
+  <link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/jeonse-calc/#webapp",
+      "name": "2027 전월세 전환·주거비 비교 계산기",
+      "url": "https://kkultem.github.io/jeonse-calc/",
+      "description": "전세 보증금을 얼마나 낮추면 월세가 얼마가 될까요? 보증금과 전환율만 넣으면 월세가 바로 나오고, 반대로 월세를 없애려면 보증금을 얼마나 더 내야 하는지도 알려드려요. 전세대출 이자와 반전세·월세(관리비·월세 세액공제 15%·17% 반영) 중 어느 쪽이 한 달에 얼마나 싼지도 표와 그래프로 비교해 드려요. 무료, 로그인 없음.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "보증금 3억 원짜리 전세를 1억 원으로 낮추면 월세는 얼마인가요?",
+        "월세 50만 원을 없애고 전세로 가려면 보증금을 얼마나 더 내야 하나요?",
+        "전세대출 이자와 월세, 어느 쪽이 유리한가요?",
+        "월세 세액공제는 얼마나 돌려받나요?",
+        "법정 전월세 전환율 상한은 얼마인가요?"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "꿀템 픽스",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/jeonse-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://kkultem.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2027 전월세 전환·주거비 비교 계산기",
+          "item": "https://kkultem.github.io/jeonse-calc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kkultem.github.io/jeonse-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "보증금 3억 원짜리 전세를 1억 원으로 낮추면 월세는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전환율 5%로 계산하면 (3억 − 1억) × 5% ÷ 12 = 833,333원이에요. 2026년 11월 기준 법정 상한은 연 5.25%(기준금리 3.25% + 2.0%p)라서 상한을 적용하면 875,000원이에요. 이보다 높은 월세를 부르면 초과분은 청구할 수 없으니 계약서에 적힌 전환율을 꼭 확인해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 50만 원을 없애고 전세로 가려면 보증금을 얼마나 더 내야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연 5% 기준이면 500,000 × 12 ÷ 5% = 1억 2,000만 원이에요. 지금 보증금이 1억 원이라면 총 2억 2,000만 원이 돼요. 전환율이 4.5%면 약 1억 3,333만 원, 5.25%면 약 1억 1,429만 원이 필요해요. 전환율이 낮을수록 같은 월세를 없애는 데 보증금이 더 많이 들어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전세대출 이자와 월세, 어느 쪽이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전세 3억 원을 70% 대출(2억 1,000만 원), 금리 4%로 빌리면 월 이자는 70만 원이에요. 월세 80만 원 + 관리비 10만 원인 집은 세액공제 15%(매달 12만 원)를 빼면 월 78만 원이라 전세가 한 달에 8만 원, 1년에 96만 원 싸요. 다만 전세는 자기자본 9,000만 원이 묶이고, 월세 쪽 보증금은 1억 원이에요. 목돈 사정과 금리 변동까지 함께 따져 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 세액공제는 얼마나 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총급여 5,500만 원 이하면 월세의 17%, 5,500만~8,000만 원 이하면 15%를 연말정산에서 세액공제로 돌려받아요. 연간 월세 1,000만 원까지 공제돼서 최대 170만 원(17%) 또는 150만 원(15%)이에요. 무주택 세대주(요건을 갖춘 세대원·배우자 포함)이고, 국민주택규모(85㎡) 이하이거나 기준시가 4억 원 이하 주택이어야 해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "법정 전월세 전환율 상한은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택 월차임 전환율 상한은 한국은행 기준금리에 2.0%p를 더한 비율(최대 10%)이에요. 2026년 11월 26일 기준금리가 3.25%라서 연 5.25%가 상한이에요. 기준금리가 바뀌면 상한도 같이 움직여요. 상한을 넘겨 정한 월세는 임차인이 초과분을 내지 않거나 돌려받을 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전세대출 이자도 소득공제되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무주택 세대주이고 총급여 8,000만 원(종합소득금액 7,000만 원) 이하라면 장기주택임차차입금 원리금상환액의 40%를 소득공제받을 수 있어요. 이 계산기에는 반영하지 않았으니 해당된다면 전세가 조금 더 유리해질 수 있어요. 자세한 요건과 한도는 국세청 안내를 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관리비는 왜 월세 쪽에만 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전세와 월세 모두 관리비가 나오지만 보통 비슷한 수준이라, 두 집의 관리비 차이만 월세 칸에 적으면 돼요. 월세 쪽 관리비가 더 크면 그 차액만 넣어 보세요. 전세 쪽 관리비가 더 크다면 차액을 빼고 비교하려고 해도 0 밑으로는 넣을 수 없으니, 그만큼 전세가 더 유리하다고 생각하면 돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산기 결과를 그대로 믿어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개된 공식과 2026년 11월 기준 제도를 바탕으로 한 참고용 예상치예요. 실제 월세 협상, 대출 금리·한도, 세액공제 요건에 따라 달라질 수 있으니 계약 전에 임대인·은행·국세청 안내를 꼭 확인해 주세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #111827;
+      --ink-2: #475467;
+      --ink-3: #667085;
+      --ink-4: #98a2b3;
+      --line: #e4e7ec;
+      --line-soft: #f0f2f6;
+      --main: #4f46e5;
+      --main-dark: #4338ca;
+      --main-deep: #312e81;
+      --main-soft: #eef2ff;
+      --main-line: #c7d2fe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-deep: #115e59;
+      --teal-soft: #e6f7f5;
+      --teal-line: #b5e6e0;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --tab: var(--main);
+      --tab-dark: var(--main-dark);
+      --tab-soft: var(--main-soft);
+      --tab-line: var(--main-line);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #e3e7ff 0%, rgba(227, 231, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #e0f5f2 0%, rgba(224, 245, 242, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- topbar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--main-dark); border-color: var(--main-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--main-dark);
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--main); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 37px); font-weight: 900;
+      letter-spacing: -.035em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 700px; line-height: 1.65;
+    }
+    .hero-sub strong { color: var(--main-dark); font-weight: 800; }
+
+    /* ---------- tabs ---------- */
+    .tabs {
+      display: flex; gap: 6px; margin: 16px 0 16px; padding: 6px;
+      border-radius: 18px; background: #e8ebf4; border: 1px solid var(--line);
+    }
+    .tab-btn {
+      flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 50px; padding: 9px 10px; border: 0; border-radius: 13px;
+      background: transparent; cursor: pointer;
+      font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2);
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .tab-btn:hover { color: var(--main-dark); }
+    .tab-btn[data-tab="early"]:hover { color: var(--teal-dark); }
+    .tab-btn.is-active { background: #fff; color: var(--main-dark); box-shadow: 0 2px 10px rgba(16, 24, 40, .12); }
+    .tab-btn[data-tab="early"].is-active { color: var(--teal-dark); }
+    .tab-btn .tab-ico { font-size: 18px; line-height: 1; }
+    .tab-panel[hidden] { display: none !important; }
+
+    /* ---------- cards / layout ---------- */
+    .calc-layout {
+      display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      gap: 16px; align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(228, 231, 236, .95);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    main.wrap { padding-bottom: 28px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; }
+    .card-title small { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .quick-hint { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .quick-hint strong { color: var(--tab-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ---------- form ---------- */
+    .form-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+    .form-block:first-of-type { border-top: 0; padding-top: 0; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field-box { min-width: 0; }
+    .field-box.is-full { grid-column: 1 / -1; }
+    .f-label {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em;
+    }
+    .f-hint { font-size: 11px; font-weight: 600; color: var(--ink-4); }
+    .input-wrap { position: relative; display: flex; align-items: center; margin-top: 7px; }
+    .input-wrap input, .input-wrap select, .field-box > input, .field-box > select {
+      width: 100%; height: 46px; padding: 0 12px;
+      border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fbfcfe; font-size: 15px; font-weight: 700;
+      color: var(--ink); outline: 0;
+      font-variant-numeric: tabular-nums;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input-wrap input { padding-right: 34px; text-align: right; }
+    .input-wrap .unit { position: absolute; right: 11px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); pointer-events: none; }
+    .input-wrap input:focus, .input-wrap select:focus, .field-box > input:focus, .field-box > select:focus {
+      border-color: var(--tab); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12);
+    }
+    #panelEarly .input-wrap input:focus, #panelEarly .field-box > input:focus, #panelEarly select:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14);
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .field-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .field-note strong { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* segmented choices */
+    .seg { display: flex; width: 100%; margin-top: 7px; padding: 4px; gap: 4px; background: #eff1f7; border: 1px solid var(--line); border-radius: 12px; }
+    .choice-btn {
+      flex: 1 1 0; min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 9px;
+      background: transparent; cursor: pointer;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.02em;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .choice-btn:hover { color: var(--tab-dark); }
+    .choice-btn.is-active { background: #fff; color: var(--tab-dark); box-shadow: 0 2px 8px rgba(16, 24, 40, .12); }
+    .choice-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+    .choice-grid-5 .choice-btn { height: 42px; border: 1.5px solid var(--line); border-radius: 11px; background: #fbfcfe; }
+    .choice-grid-5 .choice-btn.is-active { border-color: var(--tab); background: var(--tab-soft); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelSeverance .choice-grid-5 .choice-btn.is-active { border-color: var(--main); background: var(--main-soft); box-shadow: 0 0 0 3px rgba(79, 70, 229, .12); }
+
+    /* action buttons */
+    .btn-row { display: flex; gap: 8px; margin-top: 16px; }
+    .btn-ghost {
+      flex: 1 1 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fff; cursor: pointer; font-size: 14px; font-weight: 800; color: var(--ink-2);
+      letter-spacing: -.01em; transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .btn-ghost:active { transform: scale(.985); }
+
+    /* ---------- result ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--tab-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: clamp(18px, 4.2vw, 22px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .result-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; color: var(--tab-dark);
+      background: var(--tab-soft); border: 1px solid var(--tab-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      color: #fff; box-shadow: 0 10px 22px rgba(49, 46, 129, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+    }
+    .total-panel.is-unemp {
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2db5a8 100%);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .9; letter-spacing: .01em; }
+    .total { margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+    .total-value { font-size: clamp(28px, 8vw, 38px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 17px; font-weight: 800; opacity: .92; }
+    .side-box {
+      margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 1px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .22); min-width: 0;
+    }
+    .side-cap { font-size: 11px; font-weight: 700; opacity: .9; }
+    .side-box strong { font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .side-sub { font-size: 11px; font-weight: 700; opacity: .88; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .annual-line {
+      margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .22);
+      font-size: 12.5px; font-weight: 600; opacity: .96;
+    }
+    .annual-line strong { font-size: 14.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .annual-sub { opacity: .82; font-size: 11px; }
+
+    .not-eligible {
+      border-radius: 18px; padding: 18px 16px;
+      background: #fff7ed; border: 1.5px solid #fed7aa; color: #9a3412;
+    }
+    .not-eligible strong { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 4px; }
+    .not-eligible p { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.65; }
+
+    /* composition bar */
+    .composition { margin-top: 15px; }
+    .comp-bar { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; background: #edf0f6; box-shadow: inset 0 1px 2px rgba(16, 24, 40, .06); }
+    .comp-seg { display: block; height: 100%; transition: width .25s ease; }
+    .seg-net { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .seg-tax { background: #f59e0b; }
+    .seg-local { background: #fcd34d; }
+    .comp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .comp-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .comp-legend b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-net { background: #4f46e5; }
+    .dot-tax { background: #f59e0b; }
+    .dot-local { background: #fcd34d; }
+
+    /* breakdown */
+    .break-head { margin: 20px 0 6px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .break-head .step-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--tab-soft); color: var(--tab-dark); font-size: 11px; font-weight: 900; }
+    .break-group { padding: 2px 0 4px; }
+    .kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line-soft); font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .kv-row:first-child { border-top: 0; }
+    .kv-row b { font-size: 13.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+    .kv-row.is-sub { padding-left: 10px; font-size: 12.5px; color: var(--ink-3); }
+    .kv-row.is-sub b { font-size: 12.5px; color: var(--ink-2); }
+    .kv-row.is-minus b { color: #b45309; }
+    .kv-row.is-total { border-top: 1.5px solid var(--line); margin-top: 2px; padding-top: 12px; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .kv-row.is-total b { font-size: 16px; font-weight: 900; color: var(--main-deep); }
+    .result-card.theme-teal .kv-row.is-total b { color: var(--teal-deep); }
+    .kv-row.is-total.is-strong b { font-size: 18px; }
+    .row-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .row-note:empty { display: none; }
+    .break-note { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.6; }
+
+    .copy-btn {
+      width: 100%; height: 48px; margin-top: 14px; border: 0; border-radius: var(--radius-md);
+      background: var(--ink); color: #fff; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+      transition: opacity .15s ease, transform .1s ease;
+    }
+    .copy-btn:hover { opacity: .88; }
+    .copy-btn:active { transform: scale(.985); }
+
+    /* day table */
+    .day-table-wrap { margin-top: 10px; overflow-x: auto; }
+    .day-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .day-table th, .day-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .day-table th { font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .day-table th:first-child { border-radius: 10px 0 0 0; text-align: left; padding-left: 10px; }
+    .day-table th:last-child { border-radius: 0 10px 0 0; }
+    .day-table td { font-weight: 700; color: var(--ink-2); }
+    .day-table td:first-child { text-align: left; padding-left: 10px; color: var(--ink-2); font-weight: 800; }
+    .day-table td.is-current { background: var(--teal-soft); color: var(--teal-dark); font-weight: 900; box-shadow: inset 0 0 0 1.5px var(--teal-line); border-radius: 8px; }
+    .day-table th.is-current { background: var(--teal-soft); color: var(--teal-dark); }
+
+    /* ---------- summary ---------- */
+    .summary-card {
+      margin-top: 16px; border-radius: var(--radius-lg); padding: 22px 20px 18px;
+      color: #fff; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 135%);
+      box-shadow: 0 22px 46px -26px rgba(30, 27, 75, .55);
+    }
+    .summary-card::before {
+      content: ""; position: absolute; top: -120px; right: -80px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(129, 140, 248, .45), rgba(129, 140, 248, 0)); pointer-events: none;
+    }
+    .summary-head { position: relative; z-index: 1; }
+    .summary-eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: #a5b4fc; }
+    .summary-head h2 { margin: 0; font-size: clamp(18px, 3.6vw, 22px); font-weight: 900; letter-spacing: -.03em; }
+    .summary-head p { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #c7d2fe; }
+    .summary-grid {
+      position: relative; z-index: 1; display: flex; align-items: stretch; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .summary-item {
+      flex: 1 1 180px; min-width: 0; padding: 14px 15px; border-radius: 15px;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+    }
+    .summary-item span { display: block; font-size: 12px; font-weight: 700; color: #c7d2fe; }
+    .summary-item strong { display: block; margin-top: 4px; font-size: clamp(17px, 3.4vw, 21px); font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .summary-item small { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: #a5b4fc; }
+    .summary-item.is-total { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .26); }
+    .summary-item.is-total strong { color: #fff; }
+    .summary-op { display: grid; place-items: center; flex: 0 0 18px; font-size: 20px; font-weight: 800; color: #a5b4fc; }
+
+    /* ---------- basis ---------- */
+    .basis-card { margin-top: 16px; }
+    .basis-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .basis-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line-soft);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55;
+    }
+    .basis-list li b { color: var(--ink); font-weight: 800; }
+    .basis-list li span { color: var(--ink-3); font-size: 11.5px; }
+    .basis-note { margin: 11px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.65; }
+
+    /* ---------- FAQ ---------- */
+    .faq-card { margin-top: 16px; }
+    .faq-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -.03em; }
+    .faq-card .faq-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+    .faq-card details { border-top: 1px solid var(--line-soft); padding: 13px 0; }
+    .faq-card details:first-of-type { border-top: 0; }
+    .faq-card summary {
+      list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); line-height: 1.5;
+    }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-card summary::after { content: "+"; flex: none; font-size: 19px; font-weight: 700; color: var(--main); line-height: 1.2; }
+    .faq-card details[open] summary::after { content: "−"; }
+    .faq-card details p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); font-weight: 500; }
+
+    /* ---------- affiliate ---------- */
+    .aff-zone { margin-top: 16px; }
+    .aff-zone-title { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .aff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .aff-card {
+      padding: 15px 16px 13px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column;
+    }
+    .aff-badge {
+      align-self: flex-start; display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .aff-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.42; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.55; }
+    .aff-go { margin-left: auto; flex: none; font-size: 19px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    /* ---------- cross links / banners ---------- */
+    .home-banner {
+      margin-top: 12px; display: flex; align-items: center; gap: 13px;
+      padding: 15px 17px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #f5f6ff 100%);
+      border: 1.5px solid var(--main-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:first-of-type { margin-top: 20px; }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #eef2ff; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 19px; color: var(--main-dark); flex: none; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--main-dark); border-bottom-color: var(--main-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #111827; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    :focus-visible { outline: 3px solid rgba(79, 70, 229, .5); outline-offset: 2px; }
+    #panelEarly :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .field-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+      .field-grid.cols-3 .field-box.is-full { grid-column: 1 / -1; }
+      .tabs { gap: 4px; padding: 5px; border-radius: 16px; }
+      .tab-btn { font-size: 14px; min-height: 46px; gap: 5px; }
+      .tab-btn .tab-ico { font-size: 16px; }
+      .aff-grid { grid-template-columns: 1fr; }
+      .summary-op { display: none; }
+      .summary-item { flex: 1 1 100%; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 420px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .choice-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .choice-grid-5 .choice-btn { font-size: 11.5px; }
+      .total-value { font-size: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ---------- jeonse-calc additions ---------- */
+    .tab-btn[data-tab="cmp"]:hover { color: var(--teal-dark); }
+    .tab-btn[data-tab="cmp"].is-active { color: var(--teal-dark); }
+    #panelCmp .input-wrap input:focus, #panelCmp .field-box > input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14); }
+    #panelCmp .choice-btn.is-active { color: var(--teal-dark); }
+    #panelCmp .btn-ghost:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelCmp .break-head .step-no { background: var(--teal-soft); color: var(--teal-dark); }
+    #panelCmp .result-eyebrow { color: var(--teal-dark); }
+    #panelCmp .result-badge { color: var(--teal-dark); background: var(--teal-soft); border-color: var(--teal-line); }
+    #panelCmp .kv-row.is-total b { color: var(--teal-deep); }
+    #panelCmp .group-label { border-left-color: var(--teal); }
+    #panelCmp :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+    #panelCmp .copy-btn { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+
+    .field-box[hidden] { display: none !important; }
+    .group-label { margin: 0 0 10px; padding-left: 10px; border-left: 3px solid var(--tab); font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.35; }
+    .deduct-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .deduct-note strong { color: var(--ink-2); font-weight: 800; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-chip { padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; }
+    .preset-chip:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .preset-chip.is-active { border-color: var(--tab); background: var(--tab-soft); color: var(--tab-dark); box-shadow: 0 0 0 3px rgba(79, 70, 229, .10); }
+    #panelCmp .preset-chip:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelCmp .preset-chip.is-active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+
+    .sched-wrap { margin-top: 10px; max-height: 372px; overflow: auto; border: 1px solid var(--line-soft); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+    .sched-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; min-width: 430px; }
+    .sched-table th, .sched-table td { padding: 8px 8px; text-align: right; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .sched-table th { position: sticky; top: 0; z-index: 1; font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .sched-table th:first-child, .sched-table td:first-child { text-align: left; padding-left: 12px; font-weight: 800; color: var(--ink-2); }
+    .sched-table td { font-weight: 700; color: var(--ink-2); }
+    .sched-table td.is-interest { color: #b45309; }
+    .sched-table td.is-strong { color: var(--ink); font-weight: 800; }
+    .sched-table tr:last-child td { border-bottom: 0; }
+    .sched-table tr.is-final td { background: var(--main-soft); color: var(--main-dark); font-weight: 900; }
+    .hours-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .hours-note strong { color: var(--ink-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .seg-interest { background: #0d9488; }
+    .dot-interest { background: #0d9488; }
+
+    /* ---------- monthly burden chart ---------- */
+    .vs-chart { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding: 14px 14px 13px; border-radius: 16px; background: #f8fafc; border: 1px solid var(--line-soft); }
+    .vs-row { display: flex; flex-direction: column; gap: 6px; }
+    .vs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .vs-label { font-size: 12.5px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; }
+    .vs-val { font-size: 15px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .vs-track { width: 100%; height: 16px; border-radius: 999px; background: #e9edf5; overflow: hidden; box-shadow: inset 0 1px 2px rgba(16, 24, 40, .06); }
+    .vs-fill { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .25s ease; }
+    .vs-fill-j { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .vs-fill-m { background: linear-gradient(90deg, #0d9488, #2dd4bf); }
+    .vs-row.is-win .vs-label::after { content: " ✓"; color: var(--teal-dark); font-weight: 900; }
+    .vs-row.is-lose .vs-val { color: var(--ink-2); }
+
+    .cmp-table-wrap { margin-top: 10px; overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+    .cmp-table { min-width: 470px; }
+    .cmp-table tr.is-final td { background: var(--teal-soft); color: var(--teal-dark); font-weight: 900; }
+    .cmp-table td.is-minus { color: #0f766e; }
+
+    /* ---------- language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar-links { display: flex; flex-wrap: wrap; gap: 2px 4px; justify-content: center; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- script fonts / rtl ---------- */
+    html:not([lang="ko"]) body { word-break: normal; }
+    html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, system-ui, sans-serif; }
+    html[lang="zh"] body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+    html[lang="hi"] body { font-family: "Noto Sans Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif; }
+    html[lang="ar"] body { font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif; }
+    html[dir="rtl"] .side-box { margin-left: 0; margin-right: auto; text-align: left; }
+    html[dir="rtl"] .input-wrap input { padding-right: 12px; padding-left: 34px; text-align: left; direction: ltr; }
+    html[dir="rtl"] .input-wrap .unit { right: auto; left: 11px; }
+    html[dir="rtl"] .field-box > input { direction: ltr; }
+    html[dir="rtl"] .aff-go,
+    html[dir="rtl"] .banner-arrow { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
+    html[dir="rtl"] .aff-link:hover .aff-go { transform: scaleX(-1) translateX(3px); }
+    html[dir="rtl"] .sched-table th, html[dir="rtl"] .sched-table td { text-align: left; }
+    html[dir="rtl"] .sched-table th:first-child, html[dir="rtl"] .sched-table td:first-child { text-align: right; padding-left: 8px; padding-right: 12px; }
+    html[dir="rtl"] .kv-row b { text-align: left; }
+    html[dir="rtl"] .group-label { padding-left: 0; padding-right: 10px; border-left: 0; border-right: 3px solid var(--tab); }
+    html[dir="rtl"] .vs-fill { margin-left: auto; }
+    html[dir="rtl"] .vs-label::after { content: none; }
+    html[dir="rtl"] .vs-row.is-win .vs-label::before { content: "✓ "; color: var(--teal-dark); font-weight: 900; }
+
+    /* ---------- narrow screens: never let a card push the page sideways ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: minmax(0, 1fr); }
+      .card, .input-card, .result-card, .summary-card { min-width: 0; }
+    }
+    @media (max-width: 640px) {
+      .seg { flex-wrap: wrap; }
+      .choice-btn { flex: 1 1 auto; min-width: 30%; white-space: normal; height: auto; min-height: 38px; padding: 6px 6px; line-height: 1.25; }
+      .kv-row { flex-wrap: wrap; }
+      .kv-row b { max-width: 100%; }
+      .result-title { overflow-wrap: anywhere; }
+      .group-label { font-size: 12.5px; }
+      .vs-head { flex-wrap: wrap; }
+    }
+
+</style>
+</head>
+<body>
+<nav class="kk-langbar" aria-label="Language">
+  <div class="kk-langbar-inner">
+    <span class="kk-langbar-label">🌐 Language</span>
+    <div class="kk-langbar-links">
+      <a href="/jeonse-calc/" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+      <a href="/en/jeonse-calc/" hreflang="en" lang="en">English</a>
+      <a href="/es/jeonse-calc/" hreflang="es" lang="es">Español</a>
+      <a href="/fr/jeonse-calc/" hreflang="fr" lang="fr">Français</a>
+      <a href="/ar/jeonse-calc/" hreflang="ar" lang="ar">العربية</a>
+      <a href="/pt/jeonse-calc/" hreflang="pt" lang="pt">Português</a>
+      <a href="/ja/jeonse-calc/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/zh/jeonse-calc/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="/de/jeonse-calc/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/hi/jeonse-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/id/jeonse-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    </div>
+  </div>
+</nav>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="home-pill" href="../">← 오늘의 꿀템 PICK</a>
+    <span class="topbar-badge">무료 계산기 · 2027</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">2027 JEONSE & RENT CALCULATOR</p>
+    <h1>🏠 전월세 전환·주거비 비교 계산기</h1>
+    <p class="hero-sub">전세 보증금을 <strong>월세</strong>로 바꾸면 얼마가 될까요? <strong>보증금</strong>과 <strong>전환율</strong>만 넣으면 월세가 뚝 나오고, 반대로 월세를 없애려면 <strong>보증금을 얼마나 더</strong> 내야 하는지도 계산해요. 두 번째 탭에서는 <strong>전세대출 이자</strong>와 <strong>반전세·월세</strong>(관리비·월세 세액공제 반영) 중 어느 쪽이 한 달에 얼마나 나은지 표와 그래프로 비교해 드려요. 입력한 값은 브라우저 안에서만 계산돼요.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 탭 -->
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button type="button" class="tab-btn is-active" id="tabBtnConv" role="tab" aria-selected="true" aria-controls="panelConv" data-tab="conv" tabindex="0"><span class="tab-ico" aria-hidden="true">🔄</span>보증금 ↔ 월세 전환</button>
+    <button type="button" class="tab-btn" id="tabBtnCmp" role="tab" aria-selected="false" aria-controls="panelCmp" data-tab="cmp" tabindex="-1"><span class="tab-ico" aria-hidden="true">⚖️</span>전세대출 vs 월세</button>
+  </div>
+
+  <!-- ================= 탭 1: 보증금 ↔ 월세 전환 ================= -->
+  <section id="panelConv" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnConv">
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="보증금·월세 전환 계산 입력">
+        <h2 class="card-title">전환 조건 입력 <small>보증금·전환율만 넣으면 끝</small></h2>
+        <p class="quick-hint">보증금과 월세는 정해진 전환율로 서로 바꿔 계산해요. 주택 전환율은 보통 연 4~5% 사이에서 정해져요.</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <span class="f-label">어느 쪽으로 바꿀까요?</span>
+            <div class="seg" id="dirSeg" role="group" aria-label="어느 쪽으로 바꿀까요?">
+              <button type="button" class="choice-btn is-active" data-dir="toRent" aria-pressed="true">보증금 줄이고 월세 받기</button>
+              <button type="button" class="choice-btn" data-dir="toDeposit" aria-pressed="false">월세 없애고 보증금 더 내기</button>
+            </div>
+          </div>
+
+          <div class="field-box is-full" style="margin-top:14px">
+            <label class="f-label" for="cFull" id="cFullL">기존 보증금 (전세금)</label>
+            <span class="input-wrap">
+              <input id="cFull" type="number" inputmode="decimal" min="0" step="1000" value="300000000" placeholder="예: 300000000">
+              <span class="unit">원</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" id="newDepBox" style="margin-top:12px">
+            <label class="f-label" for="cNew">바꿀 보증금 <span class="f-hint">줄이고 남길 보증금</span></label>
+            <span class="input-wrap">
+              <input id="cNew" type="number" inputmode="decimal" min="0" step="1000" value="100000000" placeholder="예: 100000000">
+              <span class="unit">원</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" id="targetRentBox" style="margin-top:12px" hidden>
+            <label class="f-label" for="cRent">없애고 싶은 월세 <span class="f-hint">매달 내고 있는 월세</span></label>
+            <span class="input-wrap">
+              <input id="cRent" type="number" inputmode="decimal" min="0" step="100" value="500000">
+              <span class="unit">원</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" style="margin-top:12px">
+            <label class="f-label" for="cRate">전환율 (연) <span class="f-hint">모르면 법정 상한 5.25%</span></label>
+            <span class="input-wrap">
+              <input id="cRate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="5">
+              <span class="unit">%</span>
+            </span>
+                      <div class="preset-row" id="ratePresets">
+            <button type="button" class="preset-chip" data-rate="5.25">법정 상한 5.25%</button>
+            <button type="button" class="preset-chip is-active" data-rate="5">5.0%</button>
+            <button type="button" class="preset-chip" data-rate="4.5">4.5%</button>
+          </div>
+
+            <p class="deduct-note">2026년 11월 26일 기준 한국은행 기준금리 3.25%에 2.0%p를 더한 <strong>연 5.25%</strong>가 주택 월세 전환율 상한이에요(최대 연 10%). 이 상한을 넘겨 정한 월세는 초과분을 청구하지 못해요.</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="convExample">예시 입력</button>
+          <button type="button" class="btn-ghost" id="convReset">초기화</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="보증금·월세 전환 계산 결과" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">전환 결과</p>
+            <h2 class="result-title" id="convTitle">300,000,000원 중 200,000,000원을 월세로</h2>
+            <p class="result-sub" id="convSub">전환율 연 5% · 전세 보증금 300,000,000원</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">🔄 전환</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap" id="convTotalCap">월세 (매달 내는 돈)</p>
+              <p class="total"><span class="total-value" id="convBig">833,333</span><span class="total-unit">원</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap" id="convSideCap">월세로 바뀌는 보증금</span>
+              <strong id="convSide">200,000,000원</strong>
+              <span class="side-sub" id="convSideSub">남기는 보증금 100,000,000원</span>
+            </div>
+          </div>
+          <p class="annual-line" id="convLine">연 월세 <strong>10,000,000원</strong> · 2년이면 <strong>20,000,000원</strong></p>
+        </div>
+
+        <div class="composition" aria-label="보증금과 월세로 바뀌는 금액 구성">
+          <div class="comp-bar" role="img" aria-label="보증금과 월세로 바뀌는 금액 구성">
+            <span class="comp-seg seg-net" id="convSegA" style="width:33.33%"></span>
+            <span class="comp-seg seg-interest" id="convSegB" style="width:66.67%"></span>
+          </div>
+          <div class="comp-legend">
+            <span><i class="dot dot-net"></i><span id="convLegA">남기는 보증금</span> <b id="convLegAv">100,000,000원</b></span>
+            <span><i class="dot dot-interest"></i><span id="convLegB">월세로 바꾸는 보증금</span> <b id="convLegBv">200,000,000원</b></span>
+          </div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>계산 내역</h3>
+        <div class="break-group">
+          <div class="kv-row"><span id="kvRow1L">기존 보증금</span><b id="kvRow1">300,000,000원</b></div>
+          <div class="kv-row"><span id="kvRow2L">바꿀 보증금</span><b id="kvRow2">100,000,000원</b></div>
+          <div class="kv-row"><span id="kvRow3L">월세로 전환되는 금액</span><b id="kvRow3">200,000,000원</b></div>
+          <div class="kv-row"><span id="kvRow4L">적용 전환율 (연)</span><b id="kvRow4">5%</b></div>
+          <div class="kv-row is-total is-strong"><span id="kvRow5L">월세</span><b id="kvRow5">833,333원</b></div>
+          <div class="kv-row"><span id="kvRow6L">연 월세</span><b id="kvRow6">10,000,000원</b></div>
+          <div class="kv-row"><span id="kvRow7L">2년 월세 합계</span><b id="kvRow7">20,000,000원</b></div>
+          <div class="kv-row" id="kvCapRow"><span id="kvCapL">법정 상한 연 5.25% 기준 월세</span><b id="kvCap">875,000원</b></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span><span id="convTableTitle">연 5% 기준 · 보증금을 낮추면 월세는?</span></h3>
+        <div class="sched-wrap" id="convTableWrap">
+<table class="sched-table" aria-label="월세">
+  <thead>
+  <tr><th scope="col">남기는 보증금</th><th scope="col">월세로 바꾸는 돈</th><th scope="col">월세</th><th scope="col">연 월세</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>300,000,000</td><td>0</td><td class="is-interest">0</td><td class="is-strong">0</td></tr>
+  <tr><td>150,000,000</td><td>150,000,000</td><td class="is-interest">625,000</td><td class="is-strong">7,500,000</td></tr>
+  <tr class="is-final"><td>100,000,000</td><td>200,000,000</td><td class="is-interest">833,333</td><td class="is-strong">10,000,000</td></tr>
+  <tr><td>75,000,000</td><td>225,000,000</td><td class="is-interest">937,500</td><td class="is-strong">11,250,000</td></tr>
+  <tr><td>0</td><td>300,000,000</td><td class="is-interest">1,250,000</td><td class="is-strong">15,000,000</td></tr>
+  </tbody>
+</table>
+</div>
+        <p class="hours-note" id="convTableNote">보증금을 얼마나 남기느냐에 따라 월세가 어떻게 달라지는지 보여 드려요. 지금 입력한 보증금과 가장 가까운 줄은 진하게 표시했어요.</p>
+
+        <button id="copyConv" class="copy-btn" type="button">📋 결과 요약 복사하기</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 탭 2: 전세대출 vs 반전세·월세 ================= -->
+  <section id="panelCmp" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnCmp" hidden>
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="전세대출 vs 월세 주거비 비교 입력">
+        <h2 class="card-title">두 집의 조건을 넣어 보세요 <small>전세 vs 반전세·월세</small></h2>
+        <p class="quick-hint">전세로 살 때의 대출 이자와, 반전세·월세로 살 때의 월세·관리비·세액공제를 나란히 놓고 한 달에 얼마씩 나가는지 비교해요.</p>
+
+        <div class="form-block">
+          <p class="group-label">① 전세로 살 때</p>
+          <div class="field-grid">
+            <div class="field-box">
+              <label class="f-label" for="jeonseAmt">전세 보증금 <span class="f-hint">전세 계약 금액</span></label>
+              <span class="input-wrap">
+                <input id="jeonseAmt" type="number" inputmode="decimal" min="0" step="1000" value="300000000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="loanRatio">전세대출 비율 <span class="f-hint">보증금의 몇 %를 빌릴까</span></label>
+              <span class="input-wrap">
+                <input id="loanRatio" type="number" inputmode="decimal" min="0" max="100" step="1" value="70">
+                <span class="unit">%</span>
+              </span>
+            </div>
+          </div>
+          <div class="field-box is-full" style="margin-top:12px">
+            <label class="f-label" for="loanRate">전세대출 금리 (연) <span class="f-hint">예: 4.0</span></label>
+            <span class="input-wrap">
+              <input id="loanRate" type="number" inputmode="decimal" min="0" max="30" step="0.01" value="4">
+              <span class="unit">%</span>
+            </span>
+          </div>
+
+          <p class="group-label" style="margin-top:18px">② 반전세·월세로 살 때</p>
+          <div class="field-grid">
+            <div class="field-box">
+              <label class="f-label" for="altDeposit">보증금 <span class="f-hint">반전세·월세 보증금</span></label>
+              <span class="input-wrap">
+                <input id="altDeposit" type="number" inputmode="decimal" min="0" step="1000" value="100000000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="altRent">월세 <span class="f-hint">매달 내는 월세</span></label>
+              <span class="input-wrap">
+                <input id="altRent" type="number" inputmode="decimal" min="0" step="100" value="800000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+          </div>
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box">
+              <label class="f-label" for="altMaint">월 관리비 <span class="f-hint">없으면 0</span></label>
+              <span class="input-wrap">
+                <input id="altMaint" type="number" inputmode="decimal" min="0" step="100" value="100000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="altTax">월세 세액공제율 <span class="f-hint">해당 없으면 0%</span></label>
+              <span class="input-wrap">
+                <input id="altTax" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="15">
+                <span class="unit">%</span>
+              </span>
+            </div>
+          </div>
+                    <div class="preset-row" id="taxCreditPresets">
+          <button type="button" class="preset-chip" data-tc="0">0%</button>
+          <button type="button" class="preset-chip is-active" data-tc="15">15%</button>
+          <button type="button" class="preset-chip" data-tc="17">17%</button>
+          </div>
+          <p class="deduct-note">월세 세액공제는 총급여 5,500만 원 이하 17%, 5,500만~8,000만 원 이하 15%예요. 연간 월세 1,000만 원까지 공제돼요(무주택 세대주 등 요건 충족 시).</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="cmpExample">예시 입력</button>
+          <button type="button" class="btn-ghost" id="cmpReset">초기화</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card theme-teal" aria-label="전세대출 vs 월세 주거비 비교 결과" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">한 달 실질 주거비</p>
+            <h2 class="result-title" id="cmpTitle">전세가 월 80,000원 더 싸요</h2>
+            <p class="result-sub" id="cmpSub">전세 월 700,000원 vs 월세 월 780,000원 — 관리비·세액공제 반영</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">⚖️ 비교</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap">한 달 차이</p>
+              <p class="total"><span class="total-value" id="cmpBig">80,000</span><span class="total-unit">원</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap">1년 차이</span>
+              <strong id="cmpSide">960,000</strong>
+              <span class="side-sub">12개월 기준</span>
+            </div>
+          </div>
+          <p class="annual-line" id="cmpLine">1년이면 <strong>960,000원</strong> · 2년이면 1,920,000원 차이</p>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>월 실질 부담 나란히 보기</h3>
+        <div class="vs-chart" id="vsChart" role="img" aria-label="월 실질 부담 나란히 보기">
+          <div class="vs-row" id="vsRowJ">
+            <div class="vs-head"><span class="vs-label">전세 — 대출 이자</span><strong class="vs-val" id="chJVal">700,000원</strong></div>
+            <div class="vs-track"><span class="vs-fill vs-fill-j" id="chJBar" style="width:89.74%"></span></div>
+          </div>
+          <div class="vs-row" id="vsRowM">
+            <div class="vs-head"><span class="vs-label">월세 — 월세+관리비−세액공제</span><strong class="vs-val" id="chMVal">780,000원</strong></div>
+            <div class="vs-track"><span class="vs-fill vs-fill-m" id="chMBar" style="width:100.00%"></span></div>
+          </div>
+        </div>
+        <p class="hours-note" id="cmpRentBreak">월세 800,000원 + 관리비 100,000원 − 세액공제 120,000원 = 780,000원</p>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span>항목별로 비교</h3>
+        <div class="cmp-table-wrap">
+          <table class="sched-table cmp-table" aria-label="항목별로 비교">
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">전세</th><th scope="col">반전세·월세</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>초기 목돈 (자기자본)</td><td id="rJCash">90,000,000원</td><td id="rMCash">100,000,000원</td></tr>
+              <tr><td>전세대출 금액</td><td id="rJLoan">210,000,000원</td><td>—</td></tr>
+              <tr><td>월 이자 / 월세</td><td id="rJInt">700,000원</td><td id="rMRent">800,000원</td></tr>
+              <tr><td>월 관리비</td><td>—</td><td id="rMMaint">100,000원</td></tr>
+              <tr><td>월 세액공제</td><td>—</td><td id="rMCredit" class="is-minus">−120,000원</td></tr>
+              <tr class="is-final"><td>월 실질 부담</td><td id="rJTotal">700,000원</td><td id="rMTotal">780,000원</td></tr>
+              <tr><td>연 실질 부담</td><td id="rJAnnual">8,400,000원</td><td id="rMAnnual">9,360,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hours-note">전세 쪽은 대출 이자만, 월세 쪽은 월세·관리비에서 세액공제를 뺀 금액이에요. 보증금은 나중에 돌려받으니 월 부담에서 빼고, 초기 목돈으로 따로 보여 드려요.</p>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">3</span>계산 내역</h3>
+        <div class="break-group">
+          <div class="kv-row"><span>전세대출 금액</span><b id="kvLoan">전세대출 210,000,000원 (70% · 연 4%)</b></div>
+          <div class="kv-row"><span>전세 월 부담</span><b id="kvJTotal">700,000원</b></div>
+          <div class="kv-row"><span>월세 월 부담</span><b id="kvMTotal">780,000원</b></div>
+          <div class="kv-row is-total is-strong"><span>월 차이</span><b id="kvDiff">전세가 80,000원 유리</b></div>
+          <div class="kv-row"><span>연 차이</span><b id="kvAnnDiff">전세가 960,000원 유리</b></div>
+          <div class="kv-row"><span>초기 목돈 차이</span><b id="kvCashDiff">월세 쪽이 10,000,000원 더 묶여요</b></div>
+        </div>
+
+        <button id="copyCmp" class="copy-btn" type="button">📋 결과 요약 복사하기</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 통합 요약 ================= -->
+  <section class="summary-card" aria-label="한눈에 보는 주거비 요약">
+    <div class="summary-head">
+      <p class="summary-eyebrow">HOUSING COST SUMMARY</p>
+      <h2>한눈에 보는 주거비 요약</h2>
+      <p>두 번째 탭에 넣은 조건으로 전세대출 이자와 반전세·월세의 한 달 실질 부담을 견줘 봤어요. 대출 금리와 세액공제 요건은 사람마다 다르니 내 조건을 넣어 다시 확인해 보세요.</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item is-total">
+        <span>월 실질 부담 차이</span>
+        <strong id="sumDiff">80,000원</strong>
+        <small id="sumDiffNote">전세 700,000원 · 월세 780,000원</small>
+      </div>
+      <div class="summary-item">
+        <span>1년 차이</span>
+        <strong id="sumAnnual">960,000원</strong>
+        <small id="sumAnnualNote">2년이면 1,920,000원</small>
+      </div>
+      <div class="summary-item">
+        <span>더 유리한 쪽</span>
+        <strong id="sumWin">전세</strong>
+        <small id="sumWinNote">80,000원 차이</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card basis-card" aria-label="계산 기준">
+    <h2 class="card-title">계산 기준 <small>공식과 가정</small></h2>
+    <ul class="basis-list">
+      <li><span><b>보증금 → 월세</b> 월세 = (기존 보증금 − 바꿀 보증금) × 전환율 ÷ 12</span><span>보증금 차액에 연 전환율을 곱해 12개월로 나눠요</span></li>
+      <li><span><b>월세 → 보증금</b> 필요 추가 보증금 = (월세 × 12) ÷ 전환율</span><span>월세를 없애고 전세로 돌리려면 그만큼 보증금을 더 내면 돼요</span></li>
+      <li><span><b>법정 전환율 상한</b> 기준금리 + 2.0%p (주택) · 최대 10%</span><span>2026.11.26 기준 3.25% + 2.0%p = 연 5.25% · 상한을 넘는 월세는 초과분을 청구하지 못해요</span></li>
+      <li><span><b>전세대출 이자</b> 월 이자 = 전세 보증금 × 대출 비율 × 금리 ÷ 12</span><span>원금을 갚지 않고 이자만 내는 방식으로 계산해요</span></li>
+      <li><span><b>월세 세액공제</b> 월 부담 = 월세 + 관리비 − (연간 월세 × 공제율 ÷ 12)</span><span>총급여 5,500만 원 이하 17% · 8,000만 원 이하 15% · 연간 월세 1,000만 원 한도 · 무주택 세대주 등 요건 충족 시</span></li>
+    </ul>
+    <p class="basis-note">전환율은 보증금 차액에 연 전환율을 곱해 12개월로 나눠 계산해요. 전세대출은 보증금에 대출 비율을 곱한 금액의 이자만, 월세는 월세와 관리비에서 세액공제를 뺀 금액으로 계산해요. 실제 대출 금리·한도, 관리비, 세액공제 요건에 따라 달라질 수 있으니 계약 전에 꼭 확인해 주세요. 입력한 값은 브라우저 안에서만 계산되며 어디에도 전송되지 않아요.</p>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card faq-card" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <p class="faq-lead">전월세 전환과 전세·월세 비교에서 가장 많이 궁금해하는 것들을 모았어요.</p>
+    <details>
+      <summary>보증금 3억 원짜리 전세를 1억 원으로 낮추면 월세는 얼마인가요?</summary>
+      <p>전환율 5%로 계산하면 (3억 − 1억) × 5% ÷ 12 = 833,333원이에요. 2026년 11월 기준 법정 상한은 연 5.25%(기준금리 3.25% + 2.0%p)라서 상한을 적용하면 875,000원이에요. 이보다 높은 월세를 부르면 초과분은 청구할 수 없으니 계약서에 적힌 전환율을 꼭 확인해 보세요.</p>
+    </details>
+    <details>
+      <summary>월세 50만 원을 없애고 전세로 가려면 보증금을 얼마나 더 내야 하나요?</summary>
+      <p>연 5% 기준이면 500,000 × 12 ÷ 5% = 1억 2,000만 원이에요. 지금 보증금이 1억 원이라면 총 2억 2,000만 원이 돼요. 전환율이 4.5%면 약 1억 3,333만 원, 5.25%면 약 1억 1,429만 원이 필요해요. 전환율이 낮을수록 같은 월세를 없애는 데 보증금이 더 많이 들어요.</p>
+    </details>
+    <details>
+      <summary>전세대출 이자와 월세, 어느 쪽이 유리한가요?</summary>
+      <p>전세 3억 원을 70% 대출(2억 1,000만 원), 금리 4%로 빌리면 월 이자는 70만 원이에요. 월세 80만 원 + 관리비 10만 원인 집은 세액공제 15%(매달 12만 원)를 빼면 월 78만 원이라 전세가 한 달에 8만 원, 1년에 96만 원 싸요. 다만 전세는 자기자본 9,000만 원이 묶이고, 월세 쪽 보증금은 1억 원이에요. 목돈 사정과 금리 변동까지 함께 따져 보세요.</p>
+    </details>
+    <details>
+      <summary>월세 세액공제는 얼마나 돌려받나요?</summary>
+      <p>총급여 5,500만 원 이하면 월세의 17%, 5,500만~8,000만 원 이하면 15%를 연말정산에서 세액공제로 돌려받아요. 연간 월세 1,000만 원까지 공제돼서 최대 170만 원(17%) 또는 150만 원(15%)이에요. 무주택 세대주(요건을 갖춘 세대원·배우자 포함)이고, 국민주택규모(85㎡) 이하이거나 기준시가 4억 원 이하 주택이어야 해요.</p>
+    </details>
+    <details>
+      <summary>법정 전월세 전환율 상한은 얼마인가요?</summary>
+      <p>주택 월차임 전환율 상한은 한국은행 기준금리에 2.0%p를 더한 비율(최대 10%)이에요. 2026년 11월 26일 기준금리가 3.25%라서 연 5.25%가 상한이에요. 기준금리가 바뀌면 상한도 같이 움직여요. 상한을 넘겨 정한 월세는 임차인이 초과분을 내지 않거나 돌려받을 수 있어요.</p>
+    </details>
+    <details>
+      <summary>전세대출 이자도 소득공제되나요?</summary>
+      <p>무주택 세대주이고 총급여 8,000만 원(종합소득금액 7,000만 원) 이하라면 장기주택임차차입금 원리금상환액의 40%를 소득공제받을 수 있어요. 이 계산기에는 반영하지 않았으니 해당된다면 전세가 조금 더 유리해질 수 있어요. 자세한 요건과 한도는 국세청 안내를 확인해 주세요.</p>
+    </details>
+    <details>
+      <summary>관리비는 왜 월세 쪽에만 넣나요?</summary>
+      <p>전세와 월세 모두 관리비가 나오지만 보통 비슷한 수준이라, 두 집의 관리비 차이만 월세 칸에 적으면 돼요. 월세 쪽 관리비가 더 크면 그 차액만 넣어 보세요. 전세 쪽 관리비가 더 크다면 차액을 빼고 비교하려고 해도 0 밑으로는 넣을 수 없으니, 그만큼 전세가 더 유리하다고 생각하면 돼요.</p>
+    </details>
+    <details>
+      <summary>이 계산기 결과를 그대로 믿어도 되나요?</summary>
+      <p>공개된 공식과 2026년 11월 기준 제도를 바탕으로 한 참고용 예상치예요. 실제 월세 협상, 대출 금리·한도, 세액공제 요건에 따라 달라질 수 있으니 계약 전에 임대인·은행·국세청 안내를 꼭 확인해 주세요.</p>
+    </details>
+  </section>
+
+  <!-- ================= 제휴 추천 ================= -->
+  <section class="aff-zone" aria-label="이사 준비에 도움이 되는 도구">
+    <h2 class="aff-zone-title">이사 준비에 도움이 되는 도구</h2>
+    <div class="aff-grid">
+      <div class="aff-card">
+        <span class="aff-badge">제휴 추천</span>
+        <a class="aff-link" href="https://partner.pcloud.com/r/160231" target="_blank" rel="noopener sponsored">
+          <span class="aff-ico" aria-hidden="true">☁️</span>
+          <span class="aff-text">
+            <strong>계약서·영수증을 한곳에 — 이사 서류 보관 (pCloud)</strong>
+            <small>전월세 계약서, 납부 영수증, 이사 견적서까지 클라우드에 모아 두면 갱신·만기 때 찾기 쉬워요. 무료 플랜으로 시작해요.</small>
+          </span>
+          <span class="aff-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="aff-card">
+        <span class="aff-badge">제휴 추천</span>
+        <a class="aff-link" href="https://systeme.io/?sa=sa0289369787bd70a899808853016f68f54b2b8afb" target="_blank" rel="noopener sponsored">
+          <span class="aff-ico" aria-hidden="true">🚀</span>
+          <span class="aff-text">
+            <strong>월세 부담 줄일 부수입 하나 시작해 보기 (systeme.io)</strong>
+            <small>랜딩페이지·뉴스레터·이메일 자동화를 무료 플랜으로 써 볼 수 있어요. 고정 지출을 줄일 부수입을 만들고 싶을 때 가볍게 시험해 보기 좋아요.</small>
+          </span>
+          <span class="aff-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <p class="aff-note">※ 제휴 안내: 이 링크는 pCloud·systeme.io 제휴(어필리에이트) 링크로, 링크를 통한 가입·결제 시 일정액의 수수료를 제공받을 수 있습니다. 이용자가 내는 금액은 달라지지 않아요.</p>
+  </section>
+
+  <!-- ================= 다른 도구 교차 링크 ================= -->
+  <a class="home-banner" href="../loan-calc/">
+    <span class="banner-ico" aria-hidden="true">🏦</span>
+    <span class="banner-text">
+      <strong>2026 대출 이자·상환 계산기</strong>
+      <small>원리금균등·원금균등의 월 상환액과 총 이자, 중도상환 절약액</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../savings-calc/">
+    <span class="banner-ico" aria-hidden="true">🏦</span>
+    <span class="banner-text">
+      <strong>2027 적금·예금 이자·복리 계산기</strong>
+      <small>목돈을 모을 때 얼마가 되는지 단리·월복리로 계산</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../">
+    <span class="banner-ico" aria-hidden="true">🛍️</span>
+    <span class="banner-text">
+      <strong>오늘의 꿀템 PICK 메인으로</strong>
+      <small>돈 아끼는 생활 계산기 허브 — 모든 무료 도구 모아보기</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">🏠 전월세 전환·주거비 비교 계산기 · 오늘의 꿀템 PICK</p>
+    <p class="footer-disclosure">이 계산기는 보증금·월세 전환율과 전세대출 이자, 월세 세액공제를 단순화한 참고용 예상치입니다. 실제 월세·대출 금리·세액공제는 계약 조건과 세법에 따라 달라질 수 있으니 계약 전에 꼭 확인해 주세요.</p>
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="../">홈</a><span aria-hidden="true">·</span><a href="../about.html">사이트 소개</a><span aria-hidden="true">·</span><a href="../privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="../pricing.html">가격 안내</a><span aria-hidden="true">·</span><a href="../terms.html">이용약관</a><span aria-hidden="true">·</span><a href="../refund.html">환불정책</a>
+    </nav>
+    <p class="footer-copy">© 2026 오늘의 꿀템 PICK</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Jeonse / deposit-to-rent conversion & housing-cost comparison
+     (strings per language in I18N)
+     · Tab 1: deposit -> monthly rent, and target rent -> extra deposit
+     · Tab 2: jeonse loan interest vs half-jeonse / monthly rent
+       (rent + maintenance - rent tax credit)
+     Every calculation stays inside this browser.
+     ============================================================ */
+  var I = {"locale": "ko-KR", "unit": "원", "needInput": "금액을 입력해 주세요", "convTitleRent": "{full} 중 {gap}을 월세로", "convTitleDep": "월세 {rent} → 전세로 돌리려면", "convSubRent": "전환율 연 {rate}% · 전세 보증금 {full}", "convSubDep": "전환율 연 {rate}% · 현재 보증금 {cur}", "convLineRent": "연 월세 <strong>{annual}</strong> · 2년이면 <strong>{twoYear}</strong>", "convLineDep": "현재 {cur} + 추가 {extra} = <strong>{total}</strong>", "capRent": "월세 (매달 내는 돈)", "capDep": "더 내야 하는 보증금", "sideCapRent": "월세로 바뀌는 보증금", "sideCapDep": "월세 0원이 되는 보증금", "sideSubRent": "남기는 보증금 {newD}", "sideSubDep": "현재 {cur} + 추가 {extra}", "legKeep": "남기는 보증금", "legConvert": "월세로 바꾸는 보증금", "legCurrent": "현재 보증금", "legExtra": "추가할 보증금", "lblFull": "기존 보증금", "lblCurrent": "현재 보증금", "lblNew": "바꿀 보증금", "lblGap": "월세로 전환되는 금액", "lblRate": "적용 전환율 (연)", "lblMonthly": "월세", "lblAnnual": "연 월세", "lblTwoYear": "2년 월세 합계", "lblTargetRent": "없애려는 월세", "lblExtra": "필요한 추가 보증금", "lblTotalDeposit": "월세 0원이 되는 총 보증금", "lblSaveTwoYear": "2년 동안 아끼는 월세", "lblCap": "법정 상한 연 {rate}% 기준 월세", "tblTitleRent": "연 {rate}% 기준 · 보증금을 낮추면 월세는?", "tblTitleDep": "목표 월세별 필요 추가 보증금", "thKeepDeposit": "남기는 보증금", "thConverted": "월세로 바꾸는 돈", "thMonthly": "월세", "thAnnual": "연 월세", "thTargetRent": "목표 월세", "thExtraDeposit": "필요 추가 보증금", "thTotalDeposit": "총 보증금", "tblNoteRent": "보증금을 얼마나 남기느냐에 따라 월세가 어떻게 달라지는지 보여 드려요. 지금 입력한 보증금과 가장 가까운 줄은 진하게 표시했어요.", "tblNoteDep": "없애고 싶은 월세가 커질수록 필요한 보증금도 그만큼 늘어나요. 지금 입력한 월세 줄을 진하게 표시했어요.", "copyToast": "결과 요약을 복사했어요 📋", "copyConvRent": "[보증금 → 월세 전환]\n기존 보증금: {full}\n바꿀 보증금: {newD}\n월세로 바뀌는 금액: {gap}\n전환율: 연 {rate}%\n월세: {monthly}\n연 월세: {annual}\n{url}", "copyConvDep": "[월세 → 보증금 전환]\n현재 보증금: {cur}\n없애려는 월세: {rent}\n전환율: 연 {rate}%\n필요한 추가 보증금: {extra}\n월세 0원이 되는 총 보증금: {total}\n{url}", "cmpWinJ": "전세가 월 {diff} 더 싸요", "cmpWinM": "월세가 월 {diff} 더 싸요", "cmpSame": "월 부담이 거의 비슷해요", "cmpSub": "전세 월 {j} vs 월세 월 {m} — 관리비·세액공제 반영", "cmpLine": "1년이면 <strong>{annual}</strong> · 2년이면 {twoYear} 차이", "cmpLineSame": "두 선택의 월 부담이 거의 같아요", "chartRentBreak": "월세 {rent} + 관리비 {maint} − 세액공제 {credit} = {net}", "kvLoanRow": "전세대출 {loan} ({ratio}% · 연 {rate}%)", "kvWinJ": "전세가 {amt} 유리", "kvWinM": "월세가 {amt} 유리", "kvSame": "차이 없음", "cashMoreJ": "전세 쪽이 {amt} 더 묶여요", "cashMoreM": "월세 쪽이 {amt} 더 묶여요", "cashSame": "목돈 차이 없음", "sumWinJ": "전세", "sumWinM": "월세", "sumWinSame": "비슷해요", "sumWinNote": "{amt} 차이", "sumDiffNote": "전세 {j} · 월세 {m}", "sumAnnualNote": "2년이면 {two}", "copyCmp": "[전세 vs 반전세·월세 비교]\n전세 월 부담: {j}\n월세 월 부담: {m}\n월 차이: {diff}\n연 차이: {annual}\n{url}", "def": {"full": 300000000, "newD": 100000000, "targetRent": 500000, "rate": 5.0, "jeonse": 300000000, "ratio": 70, "loanRate": 4.0, "altDeposit": 100000000, "altRent": 800000, "maint": 100000, "taxCredit": 15}, "ex": {"full": 400000000, "newD": 150000000, "targetRent": 600000, "rate": 4.5, "jeonse": 400000000, "ratio": 70, "loanRate": 3.8, "altDeposit": 150000000, "altRent": 1000000, "maint": 120000, "taxCredit": 15}, "hasCap": true, "rentTaxCap": 10000000, "url": "https://kkultem.github.io/jeonse-calc/"};
+  var LOC = I.locale || 'en-US';
+  var UNIT = I.unit || '';
+  var nf0 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 0 });
+  var nf1 = new Intl.NumberFormat(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var hfmt = new Intl.NumberFormat(LOC, { maximumFractionDigits: 2 });
+  var rfmt = new Intl.NumberFormat(LOC, { maximumFractionDigits: 2 });
+  var tf = new Intl.NumberFormat(LOC, { maximumFractionDigits: 3 });
+  var CAP_RATE = 5.25;          /* Korea: BOK base rate 3.25% + 2.0%p (housing), cap 10% — as of 26 Nov 2026 */
+  var RENT_TAX_CAP = Number(I.rentTaxCap) || 0;   /* annual rent cap for the rent tax credit (0 = no cap) */
+
+  function round(n) { return Math.round(Number(n) || 0); }
+  function fmt(n) { return nf0.format(round(n)); }
+  function fmt1(n) { return nf1.format(Number(n) || 0); }
+  function hstr(n) { return hfmt.format(Number(n) || 0); }
+  function rstr(n) { return rfmt.format(Number(n) || 0); }
+  function tstr(n) { return tf.format(Number(n) || 0); }
+  function W(n) { return fmt(n) + UNIT; }
+  function $(id) { return document.getElementById(id); }
+  function tpl(s, map) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return (map[k] !== undefined && map[k] !== null) ? map[k] : m; });
+  }
+  function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+  function setHTML(id, v) { var el = $(id); if (el) el.innerHTML = v; }
+  function setWidth(id, pct) { var el = $(id); if (el) el.style.width = Math.max(0, Math.min(100, pct)).toFixed(2) + '%'; }
+
+  var DEF0 = I.def || {};
+  var state = { dir: 'toRent' };
+
+  /* ---------- tab 1 calculations ---------- */
+  function readConv() {
+    return {
+      dir: state.dir,
+      full: Math.max(0, Number($('cFull').value) || 0),
+      newD: Math.max(0, Number($('cNew').value) || 0),
+      targetRent: Math.max(0, Number($('cRent').value) || 0),
+      rate: Math.max(0, Math.min(100, Number($('cRate').value) || 0))
+    };
+  }
+
+  function calcConvRent(o) {
+    var gap = Math.max(0, o.full - o.newD);
+    var monthly = gap * (o.rate / 100) / 12;
+    return { gap: gap, monthly: monthly, annual: monthly * 12, twoYear: monthly * 24, capMonthly: gap * (CAP_RATE / 100) / 12 };
+  }
+
+  function calcConvDep(o) {
+    var annual = o.targetRent * 12;
+    var extra = o.rate > 0 ? annual / (o.rate / 100) : 0;
+    return { annual: annual, extra: extra, total: o.full + extra, twoYear: o.targetRent * 24 };
+  }
+
+  function convTableRent(o) {
+    var keeps = [o.full, o.full * 0.5, o.full * 0.25, 0];
+    if (o.newD <= o.full) keeps.push(o.newD);
+    keeps = keeps.map(function (v) { return Math.round(v); });
+    keeps = keeps.filter(function (v, i) { return keeps.indexOf(v) === i; }).sort(function (a, b) { return b - a; });
+    var best = 0, bestDiff = Infinity;
+    keeps.forEach(function (k, i) { var d = Math.abs(k - o.newD); if (d < bestDiff - 0.01) { bestDiff = d; best = i; } });
+    var rows = '';
+    keeps.forEach(function (keep, i) {
+      var gap = Math.max(0, o.full - keep);
+      var monthly = gap * (o.rate / 100) / 12;
+      var cls = i === best ? ' class="is-final"' : '';
+      rows += '<tr' + cls + '><td>' + fmt(keep) + '</td><td>' + fmt(gap) + '</td><td class="is-interest">' + fmt(monthly) +
+        '</td><td class="is-strong">' + fmt(monthly * 12) + '</td></tr>';
+    });
+    var head = '<tr><th scope="col">' + I.thKeepDeposit + '</th><th scope="col">' + I.thConverted + '</th><th scope="col">' +
+      I.thMonthly + '</th><th scope="col">' + I.thAnnual + '</th></tr>';
+    return '<table class="sched-table" aria-label="' + I.thMonthly + '"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function convTableDep(o) {
+    var mults = [0.5, 0.75, 1, 1.25, 1.5];
+    var rows = '';
+    mults.forEach(function (m, i) {
+      var rent = o.targetRent * m;
+      var extra = o.rate > 0 ? rent * 12 / (o.rate / 100) : 0;
+      var cls = i === 2 ? ' class="is-final"' : '';
+      rows += '<tr' + cls + '><td>' + fmt(rent) + '</td><td class="is-interest">' + fmt(extra) + '</td><td class="is-strong">' +
+        fmt(o.full + extra) + '</td></tr>';
+    });
+    var head = '<tr><th scope="col">' + I.thTargetRent + '</th><th scope="col">' + I.thExtraDeposit + '</th><th scope="col">' +
+      I.thTotalDeposit + '</th></tr>';
+    return '<table class="sched-table" aria-label="' + I.thExtraDeposit + '"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function syncRateChips(rate) {
+    var box = $('ratePresets'); if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.preset-chip')).forEach(function (c) {
+      c.classList.toggle('is-active', Math.abs(parseFloat(c.getAttribute('data-rate')) - rate) < 0.005);
+    });
+  }
+
+  var lastConv = null;
+
+  function renderConv() {
+    var o = readConv();
+    var isRent = o.dir === 'toRent';
+    var r = isRent ? calcConvRent(o) : calcConvDep(o);
+    var valid = isRent ? (o.full > 0 && r.gap > 0) : (o.full > 0 && o.targetRent > 0 && o.rate > 0);
+
+    setText('cFullL', isRent ? I.lblFull : I.lblCurrent);
+    setText('convTitle', valid
+      ? (isRent ? tpl(I.convTitleRent, { full: W(o.full), gap: W(r.gap) }) : tpl(I.convTitleDep, { rent: W(o.targetRent) }))
+      : I.needInput);
+    setText('convSub', valid
+      ? (isRent ? tpl(I.convSubRent, { rate: rstr(o.rate), full: W(o.full) }) : tpl(I.convSubDep, { rate: rstr(o.rate), cur: W(o.full) }))
+      : '—');
+    setText('convTotalCap', isRent ? I.capRent : I.capDep);
+    setText('convBig', valid ? fmt(isRent ? r.monthly : r.extra) : '—');
+    setText('convSideCap', isRent ? I.sideCapRent : I.sideCapDep);
+    setText('convSide', valid ? W(isRent ? r.gap : r.total) : '—');
+    setText('convSideSub', valid
+      ? (isRent ? tpl(I.sideSubRent, { newD: W(o.newD) }) : tpl(I.sideSubDep, { cur: W(o.full), extra: W(r.extra) }))
+      : '—');
+    if (valid) setHTML('convLine', isRent
+      ? tpl(I.convLineRent, { annual: W(r.annual), twoYear: W(r.twoYear) })
+      : tpl(I.convLineDep, { cur: W(o.full), extra: W(r.extra), total: W(r.total) }));
+    else setText('convLine', '—');
+
+    /* composition bar */
+    var a = isRent ? o.newD : o.full;
+    var b = valid ? (isRent ? r.gap : r.extra) : 0;
+    var tot = a + b;
+    if (!(tot > 0)) tot = 1;
+    setWidth('convSegA', a / tot * 100);
+    setWidth('convSegB', b / tot * 100);
+    setText('convLegA', isRent ? I.legKeep : I.legCurrent);
+    setText('convLegB', isRent ? I.legConvert : I.legExtra);
+    setText('convLegAv', W(a));
+    setText('convLegBv', valid ? W(b) : '—');
+
+    if (isRent) {
+      setText('kvRow1L', I.lblFull); setText('kvRow1', valid || o.full > 0 ? W(o.full) : '—');
+      setText('kvRow2L', I.lblNew); setText('kvRow2', o.full > 0 ? W(o.newD) : '—');
+      setText('kvRow3L', I.lblGap); setText('kvRow3', o.full > 0 ? W(r.gap) : '—');
+      setText('kvRow4L', I.lblRate); setText('kvRow4', rstr(o.rate) + '%');
+      setText('kvRow5L', I.lblMonthly); setText('kvRow5', valid ? W(r.monthly) : '—');
+      setText('kvRow6L', I.lblAnnual); setText('kvRow6', valid ? W(r.annual) : '—');
+      setText('kvRow7L', I.lblTwoYear); setText('kvRow7', valid ? W(r.twoYear) : '—');
+      if (I.hasCap) {
+        var capRow = $('kvCapRow'); if (capRow) capRow.hidden = false;
+        setText('kvCapL', tpl(I.lblCap, { rate: rstr(CAP_RATE) }));
+        setText('kvCap', valid ? W(r.capMonthly) : '—');
+      } else {
+        var capRow2 = $('kvCapRow'); if (capRow2) capRow2.hidden = true;
+      }
+    } else {
+      setText('kvRow1L', I.lblCurrent); setText('kvRow1', o.full > 0 ? W(o.full) : '—');
+      setText('kvRow2L', I.lblTargetRent); setText('kvRow2', o.targetRent > 0 ? W(o.targetRent) : '—');
+      setText('kvRow3L', I.lblAnnual); setText('kvRow3', o.targetRent > 0 ? W(r.annual) : '—');
+      setText('kvRow4L', I.lblRate); setText('kvRow4', rstr(o.rate) + '%');
+      setText('kvRow5L', I.lblExtra); setText('kvRow5', valid ? W(r.extra) : '—');
+      setText('kvRow6L', I.lblTotalDeposit); setText('kvRow6', valid ? W(r.total) : '—');
+      setText('kvRow7L', I.lblSaveTwoYear); setText('kvRow7', valid ? W(r.twoYear) : '—');
+      if (I.hasCap) { var cr = $('kvCapRow'); if (cr) cr.hidden = true; }
+    }
+
+    setText('convTableTitle', valid
+      ? (isRent ? tpl(I.tblTitleRent, { rate: rstr(o.rate) }) : I.tblTitleDep)
+      : I.tblTitleRent.replace(/\{rate\}/g, rstr(o.rate)));
+    setHTML('convTableWrap', valid
+      ? (isRent ? convTableRent(o) : convTableDep(o))
+      : '<p class="row-note">' + I.needInput + '</p>');
+    setText('convTableNote', isRent ? I.tblNoteRent : I.tblNoteDep);
+
+    syncRateChips(o.rate);
+    lastConv = { o: o, r: r, valid: valid, isRent: isRent };
+  }
+
+  /* ---------- tab 2 calculations ---------- */
+  function readCmp() {
+    return {
+      jeonse: Math.max(0, Number($('jeonseAmt').value) || 0),
+      ratio: Math.max(0, Math.min(100, Number($('loanRatio').value) || 0)),
+      loanRate: Math.max(0, Math.min(30, Number($('loanRate').value) || 0)),
+      altDeposit: Math.max(0, Number($('altDeposit').value) || 0),
+      altRent: Math.max(0, Number($('altRent').value) || 0),
+      maint: Math.max(0, Number($('altMaint').value) || 0),
+      tax: Math.max(0, Math.min(100, Number($('altTax').value) || 0))
+    };
+  }
+
+  function calcCmp(o) {
+    var loan = o.jeonse * o.ratio / 100;
+    var jInt = loan * (o.loanRate / 100) / 12;
+    var jCash = o.jeonse - loan;
+    var gross = o.altRent + o.maint;
+    var rentForCredit = o.altRent * 12;
+    if (RENT_TAX_CAP > 0) rentForCredit = Math.min(rentForCredit, RENT_TAX_CAP);
+    var creditAnnual = rentForCredit * (o.tax / 100);
+    var creditMonthly = creditAnnual / 12;
+    var mMonthly = gross - creditMonthly;
+    var diff = mMonthly - jInt;      /* positive: jeonse is cheaper by this much per month */
+    return { loan: loan, jInt: jInt, jCash: jCash, gross: gross, creditAnnual: creditAnnual,
+             creditMonthly: creditMonthly, mMonthly: mMonthly, diff: diff, annDiff: diff * 12, twoDiff: diff * 24,
+             cashDiff: jCash - o.altDeposit };
+  }
+
+  function syncTaxChips(tax) {
+    var box = $('taxCreditPresets'); if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.preset-chip')).forEach(function (c) {
+      c.classList.toggle('is-active', Math.abs(parseFloat(c.getAttribute('data-tc')) - tax) < 0.005);
+    });
+  }
+
+  var lastCmp = null;
+
+  function renderCmp() {
+    var o = readCmp();
+    var r = calcCmp(o);
+    var valid = o.jeonse > 0;
+    var d = r.diff;
+    var ad = Math.abs(d);
+    var same = ad < 1;
+    var jWin = d > 0;
+
+    setText('cmpTitle', !valid ? I.needInput : (same ? I.cmpSame : (jWin ? tpl(I.cmpWinJ, { diff: W(ad) }) : tpl(I.cmpWinM, { diff: W(ad) }))));
+    setText('cmpSub', valid ? tpl(I.cmpSub, { j: W(r.jInt), m: W(r.mMonthly) }) : '—');
+    setText('cmpBig', valid ? fmt(ad) : '—');
+    setText('cmpSide', valid ? fmt(Math.abs(r.annDiff)) : '—');
+    if (valid && !same) setHTML('cmpLine', tpl(I.cmpLine, { annual: W(Math.abs(r.annDiff)), twoYear: W(Math.abs(r.twoDiff)) }));
+    else setText('cmpLine', valid ? I.cmpLineSame : '—');
+
+    /* chart */
+    var mx = Math.max(r.jInt, r.mMonthly, 1);
+    setText('chJVal', valid ? W(r.jInt) : '—');
+    setText('chMVal', valid ? W(r.mMonthly) : '—');
+    setWidth('chJBar', valid ? r.jInt / mx * 100 : 0);
+    setWidth('chMBar', valid ? r.mMonthly / mx * 100 : 0);
+    var rowJ = $('vsRowJ'), rowM = $('vsRowM');
+    if (rowJ && rowM) {
+      rowJ.classList.toggle('is-win', valid && !same && jWin);
+      rowJ.classList.toggle('is-lose', valid && !same && !jWin);
+      rowM.classList.toggle('is-win', valid && !same && !jWin);
+      rowM.classList.toggle('is-lose', valid && !same && jWin);
+    }
+    setText('cmpRentBreak', valid ? tpl(I.chartRentBreak, { rent: W(o.altRent), maint: W(o.maint), credit: W(r.creditMonthly), net: W(r.mMonthly) }) : '—');
+
+    /* table */
+    setText('rJCash', valid ? W(r.jCash) : '—');
+    setText('rMCash', valid ? W(o.altDeposit) : '—');
+    setText('rJLoan', valid ? W(r.loan) : '—');
+    setText('rJInt', valid ? W(r.jInt) : '—');
+    setText('rMRent', valid ? W(o.altRent) : '—');
+    setText('rMMaint', valid ? W(o.maint) : '—');
+    setText('rMCredit', valid ? (r.creditMonthly > 0 ? '\u2212' + W(r.creditMonthly) : W(0)) : '—');
+    setText('rJTotal', valid ? W(r.jInt) : '—');
+    setText('rMTotal', valid ? W(r.mMonthly) : '—');
+    setText('rJAnnual', valid ? W(r.jInt * 12) : '—');
+    setText('rMAnnual', valid ? W(r.mMonthly * 12) : '—');
+
+    /* breakdown */
+    setText('kvLoan', valid ? tpl(I.kvLoanRow, { loan: W(r.loan), ratio: rstr(o.ratio), rate: rstr(o.loanRate) }) : '—');
+    setText('kvJTotal', valid ? W(r.jInt) : '—');
+    setText('kvMTotal', valid ? W(r.mMonthly) : '—');
+    setText('kvDiff', !valid ? '—' : (same ? I.kvSame : (jWin ? tpl(I.kvWinJ, { amt: W(ad) }) : tpl(I.kvWinM, { amt: W(ad) }))));
+    setText('kvAnnDiff', !valid ? '—' : (same ? I.kvSame : (jWin ? tpl(I.kvWinJ, { amt: W(Math.abs(r.annDiff)) }) : tpl(I.kvWinM, { amt: W(Math.abs(r.annDiff)) }))));
+    if (!valid) setText('kvCashDiff', '—');
+    else if (r.cashDiff > 1) setText('kvCashDiff', tpl(I.cashMoreJ, { amt: W(r.cashDiff) }));
+    else if (r.cashDiff < -1) setText('kvCashDiff', tpl(I.cashMoreM, { amt: W(-r.cashDiff) }));
+    else setText('kvCashDiff', I.cashSame);
+
+    /* summary */
+    setText('sumDiff', valid ? W(ad) : '—');
+    setText('sumDiffNote', valid ? tpl(I.sumDiffNote, { j: W(r.jInt), m: W(r.mMonthly) }) : '—');
+    setText('sumAnnual', valid ? W(Math.abs(r.annDiff)) : '—');
+    setText('sumAnnualNote', valid ? tpl(I.sumAnnualNote, { two: W(Math.abs(r.twoDiff)) }) : '—');
+    setText('sumWin', !valid ? '—' : (same ? I.sumWinSame : (jWin ? I.sumWinJ : I.sumWinM)));
+    setText('sumWinNote', !valid ? '—' : (same ? I.kvSame : tpl(I.sumWinNote, { amt: W(ad) })));
+
+    syncTaxChips(o.tax);
+    lastCmp = { o: o, r: r, valid: valid, same: same, jWin: jWin };
+  }
+
+  /* ---------- toast / copy ---------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+  function copyText(text) {
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(I.copyToast); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(I.copyToast); }, fb);
+    } else { fb(); }
+  }
+
+  function copyConv() {
+    if (!lastConv || !lastConv.valid) { showToast(I.needInput); return; }
+    var d = lastConv, o = d.o, r = d.r;
+    if (d.isRent) {
+      copyText(tpl(I.copyConvRent, {
+        full: W(o.full), newD: W(o.newD), gap: W(r.gap), rate: rstr(o.rate), monthly: W(r.monthly), annual: W(r.annual), url: I.url
+      }));
+    } else {
+      copyText(tpl(I.copyConvDep, {
+        cur: W(o.full), rent: W(o.targetRent), rate: rstr(o.rate), extra: W(r.extra), total: W(r.total), url: I.url
+      }));
+    }
+  }
+
+  function copyCmp() {
+    if (!lastCmp || !lastCmp.valid) { showToast(I.needInput); return; }
+    var d = lastCmp, o = d.o, r = d.r;
+    var diffTxt = d.same ? I.kvSame : (d.jWin ? tpl(I.kvWinJ, { amt: W(Math.abs(r.diff)) }) : tpl(I.kvWinM, { amt: W(Math.abs(r.diff)) }));
+    var annTxt = d.same ? I.kvSame : (d.jWin ? tpl(I.kvWinJ, { amt: W(Math.abs(r.annDiff)) }) : tpl(I.kvWinM, { amt: W(Math.abs(r.annDiff)) }));
+    copyText(tpl(I.copyCmp, { j: W(r.jInt), m: W(r.mMonthly), diff: diffTxt, annual: annTxt, url: I.url }));
+  }
+
+  /* ---------- events ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function activateTab(btn) {
+    tabBtns.forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    var target = btn.getAttribute('data-tab') === 'cmp' ? 'panelCmp' : 'panelConv';
+    ['panelConv', 'panelCmp'].forEach(function (pid) { var el = $(pid); if (el) el.hidden = (pid !== target); });
+    if (target === 'panelCmp') renderCmp(); else renderConv();
+  }
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { activateTab(btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = tabBtns.indexOf(btn);
+      var next = tabBtns[(i + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+      activateTab(next); next.focus();
+    });
+  });
+
+  function bindSeg(containerId, attr, onPick) {
+    var box = $(containerId);
+    if (!box) return;
+    var btns = Array.prototype.slice.call(box.querySelectorAll('.choice-btn'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        onPick(b.getAttribute(attr));
+      });
+    });
+  }
+  function setSeg(containerId, attr, value) {
+    var box = $(containerId);
+    if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.choice-btn')).forEach(function (x) {
+      var on = x.getAttribute(attr) === String(value);
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function syncDirBoxes() {
+    var nBox = $('newDepBox'), tBox = $('targetRentBox');
+    if (nBox) nBox.hidden = state.dir !== 'toRent';
+    if (tBox) tBox.hidden = state.dir !== 'toDeposit';
+  }
+
+  bindSeg('dirSeg', 'data-dir', function (v) { state.dir = v; syncDirBoxes(); renderConv(); });
+
+  ['cFull', 'cNew', 'cRent', 'cRate'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener('input', renderConv);
+  });
+  ['jeonseAmt', 'loanRatio', 'loanRate', 'altDeposit', 'altRent', 'altMaint', 'altTax'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener('input', renderCmp);
+  });
+
+  var rateBox = $('ratePresets');
+  if (rateBox) {
+    Array.prototype.slice.call(rateBox.querySelectorAll('.preset-chip')).forEach(function (c) {
+      c.addEventListener('click', function () {
+        $('cRate').value = c.getAttribute('data-rate');
+        renderConv();
+      });
+    });
+  }
+  var taxBox = $('taxCreditPresets');
+  if (taxBox) {
+    Array.prototype.slice.call(taxBox.querySelectorAll('.preset-chip')).forEach(function (c) {
+      c.addEventListener('click', function () {
+        $('altTax').value = c.getAttribute('data-tc');
+        renderCmp();
+      });
+    });
+  }
+
+  var EX = I.ex || {};
+  var cEx = $('convExample');
+  if (cEx) cEx.addEventListener('click', function () {
+    $('cFull').value = EX.full; $('cNew').value = EX.newD; $('cRent').value = EX.targetRent; $('cRate').value = EX.rate;
+    state.dir = 'toRent'; setSeg('dirSeg', 'data-dir', 'toRent'); syncDirBoxes();
+    renderConv();
+  });
+  var cRs = $('convReset');
+  if (cRs) cRs.addEventListener('click', function () {
+    $('cFull').value = ''; $('cNew').value = ''; $('cRent').value = ''; $('cRate').value = '';
+    renderConv();
+  });
+  var mEx = $('cmpExample');
+  if (mEx) mEx.addEventListener('click', function () {
+    $('jeonseAmt').value = EX.jeonse; $('loanRatio').value = EX.ratio; $('loanRate').value = EX.loanRate;
+    $('altDeposit').value = EX.altDeposit; $('altRent').value = EX.altRent; $('altMaint').value = EX.maint; $('altTax').value = EX.taxCredit;
+    renderCmp();
+  });
+  var mRs = $('cmpReset');
+  if (mRs) mRs.addEventListener('click', function () {
+    $('jeonseAmt').value = ''; $('loanRatio').value = ''; $('loanRate').value = '';
+    $('altDeposit').value = ''; $('altRent').value = ''; $('altMaint').value = ''; $('altTax').value = '';
+    renderCmp();
+  });
+
+  var c1 = $('copyConv'); if (c1) c1.addEventListener('click', copyConv);
+  var c2 = $('copyCmp'); if (c2) c2.addEventListener('click', copyCmp);
+
+  syncDirBoxes();
+  renderConv();
+  renderCmp();
+})();
+
+</script>
+<script type="text/javascript" src="https://s.skimresources.com/js/315282X1804148.skimlinks.js"></script>
+</body>
+</html>

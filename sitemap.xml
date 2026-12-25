@@ -343,6 +343,24 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/en/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -482,6 +500,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/savings-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/en/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -631,6 +667,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/es/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/fr/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -770,6 +824,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/savings-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/fr/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -919,6 +991,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/ar/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/pt/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -1058,6 +1148,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/savings-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/pt/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1207,6 +1315,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/ja/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/zh/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -1346,6 +1472,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/savings-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/zh/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1495,6 +1639,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/de/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/hi/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -1639,6 +1801,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kkultem.github.io/hi/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kkultem.github.io/id/travel-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/travel-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/travel-calc/"/>
@@ -1778,6 +1958,24 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/savings-calc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/savings-calc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kkultem.github.io/id/jeonse-calc/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kkultem.github.io/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kkultem.github.io/zh/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/jeonse-calc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/jeonse-calc/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
