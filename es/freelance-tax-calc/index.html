@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>🧾 Calculadora de 2027 para autónomos — retención de IRPF, neto por factura e IRPF anual en 30 segundos | 꿀템 픽스</title>
+  <meta name="description" content="¿Cuánto te queda de una factura después de la retención? Calcula el neto de cualquier importe, cuánto facturar para cobrar un neto objetivo (con IVA opcional) y una estimación del IRPF anual con tramos progresivos. Gratis y sin registro.">
+  <link rel="canonical" href="https://kkultem.github.io/es/freelance-tax-calc/">
+  <meta property="og:site_name" content="꿀템 픽스">
+  <meta property="og:title" content="🧾 Calculadora de 2027 para autónomos: neto, factura y IRPF">
+  <meta property="og:description" content="Neto tras retención, cuánto facturar para tu objetivo y tu IRPF anual, en 30 segundos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkultem.github.io/es/freelance-tax-calc/">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🧾 Calculadora de 2027 para autónomos">
+  <meta name="twitter:description" content="Neto tras retención, factura objetivo e IRPF anual en 30 segundos">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="ko" href="https://kkultem.github.io/freelance-tax-calc/">
+  <link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/freelance-tax-calc/">
+  <link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/freelance-tax-calc/">
+  <link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/freelance-tax-calc/">
+  <link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/freelance-tax-calc/">
+  <link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/freelance-tax-calc/">
+  <link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/freelance-tax-calc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kkultem.github.io/zh/freelance-tax-calc/">
+  <link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/freelance-tax-calc/">
+  <link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/freelance-tax-calc/">
+  <link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/freelance-tax-calc/">
+  <link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/freelance-tax-calc/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/es/freelance-tax-calc/#webapp",
+      "name": "Calculadora de 2027 para autónomos: neto, factura y IRPF",
+      "url": "https://kkultem.github.io/es/freelance-tax-calc/",
+      "description": "¿Cuánto te queda de una factura después de la retención? Calcula el neto de cualquier importe, cuánto facturar para cobrar un neto objetivo (con IVA opcional) y una estimación del IRPF anual con tramos progresivos. Gratis y sin registro.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "¿Cuánto me retienen en una factura siendo autónomo?",
+        "¿Qué pongo: el neto o el precio con IVA?",
+        "¿Por qué me sale a devolver o a pagar?",
+        "¿Puedo usar un porcentaje de gastos en vez de guardar todas las facturas?",
+        "¿Las cuotas de autónomos están incluidas?"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "꿀템 픽스",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/es/freelance-tax-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://kkultem.github.io/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculadora de 2027 para autónomos: neto, factura y IRPF",
+          "item": "https://kkultem.github.io/es/freelance-tax-calc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kkultem.github.io/es/freelance-tax-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto me retienen en una factura siendo autónomo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La retención general para profesionales es del 15% de IRPF. Durante el año en que te das de alta y los dos siguientes puedes aplicar el 7%. Si tus servicios no están sujetos a retención, pon el porcentaje a 0% en la primera pestaña. Con una factura de 3.000 € al 15% te retienen 450 € y cobras 2.550 €."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pongo: el neto o el precio con IVA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En la segunda pestaña escribe lo que quieres cobrar limpio y la calculadora te dice cuánto facturar. Si llevas IVA, activa el interruptor y verás el total que paga el cliente. Recuerda que el IVA no es tuyo: lo ingresas a Hacienda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué me sale a devolver o a pagar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La retención del 15% es un adelanto. Si tus gastos y tu mínimo personal hacen que el IRPF real sea menor, te devuelven la diferencia. Si ganas más o tienes menos gastos, pagas la diferencia en la declaración. La tercera pestaña te da una orientación rápida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar un porcentaje de gastos en vez de guardar todas las facturas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para hacerte una idea, sí: escribe el porcentaje de tus ingresos que se va en gastos del negocio (ordenador, cuota de coworking, software, formación). Un 30% es una referencia habitual. Si llevas contabilidad de verdad, cambia a «Gastos reales» y pon el total."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Las cuotas de autónomos están incluidas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La cuota de la Seguridad Social se paga aparte y depende de tu base de cotización y de tu tramo de ingresos; esta calculadora solo estima el IRPF. Tampoco incluye las deducciones autonómicas ni las de vivienda o donativos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Y el IVA de la factura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El IVA no es un impuesto sobre tu beneficio: lo repercutís al cliente y luego lo liquidas con Hacienda (IVA devengado menos IVA soportado de tus gastos). Por eso la calculadora lo suma encima de la factura pero no lo mete en tu neto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo fiarme de estos números?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es una estimación simplificada con los tramos estatales de referencia 2026. Deducciones, rendimientos de otro tipo, tributación conjunta y normativa autonómica pueden cambiarla bastante. Antes de presentar la declaración, mira la web de la Agencia Tributaria o pregunta a tu asesor."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #111827;
+      --ink-2: #475467;
+      --ink-3: #667085;
+      --ink-4: #98a2b3;
+      --line: #e4e7ec;
+      --line-soft: #f0f2f6;
+      --main: #4f46e5;
+      --main-dark: #4338ca;
+      --main-deep: #312e81;
+      --main-soft: #eef2ff;
+      --main-line: #c7d2fe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-deep: #115e59;
+      --teal-soft: #e6f7f5;
+      --teal-line: #b5e6e0;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --tab: var(--main);
+      --tab-dark: var(--main-dark);
+      --tab-soft: var(--main-soft);
+      --tab-line: var(--main-line);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #e3e7ff 0%, rgba(227, 231, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #e0f5f2 0%, rgba(224, 245, 242, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- topbar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--main-dark); border-color: var(--main-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--main-dark);
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--main); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 37px); font-weight: 900;
+      letter-spacing: -.035em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 700px; line-height: 1.65;
+    }
+    .hero-sub strong { color: var(--main-dark); font-weight: 800; }
+
+    /* ---------- tabs ---------- */
+    .tabs {
+      display: flex; gap: 6px; margin: 16px 0 16px; padding: 6px;
+      border-radius: 18px; background: #e8ebf4; border: 1px solid var(--line);
+    }
+    .tab-btn {
+      flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 50px; padding: 9px 10px; border: 0; border-radius: 13px;
+      background: transparent; cursor: pointer;
+      font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2);
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .tab-btn:hover { color: var(--main-dark); }
+    .tab-btn[data-tab="early"]:hover { color: var(--teal-dark); }
+    .tab-btn.is-active { background: #fff; color: var(--main-dark); box-shadow: 0 2px 10px rgba(16, 24, 40, .12); }
+    .tab-btn[data-tab="early"].is-active { color: var(--teal-dark); }
+    .tab-btn .tab-ico { font-size: 18px; line-height: 1; }
+    .tab-panel[hidden] { display: none !important; }
+
+    /* ---------- cards / layout ---------- */
+    .calc-layout {
+      display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      gap: 16px; align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(228, 231, 236, .95);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    main.wrap { padding-bottom: 28px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; }
+    .card-title small { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .quick-hint { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .quick-hint strong { color: var(--tab-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ---------- form ---------- */
+    .form-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+    .form-block:first-of-type { border-top: 0; padding-top: 0; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field-box { min-width: 0; }
+    .field-box.is-full { grid-column: 1 / -1; }
+    .f-label {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em;
+    }
+    .f-hint { font-size: 11px; font-weight: 600; color: var(--ink-4); }
+    .input-wrap { position: relative; display: flex; align-items: center; margin-top: 7px; }
+    .input-wrap input, .input-wrap select, .field-box > input, .field-box > select {
+      width: 100%; height: 46px; padding: 0 12px;
+      border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fbfcfe; font-size: 15px; font-weight: 700;
+      color: var(--ink); outline: 0;
+      font-variant-numeric: tabular-nums;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input-wrap input { padding-right: 34px; text-align: right; }
+    .input-wrap .unit { position: absolute; right: 11px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); pointer-events: none; }
+    .input-wrap input:focus, .input-wrap select:focus, .field-box > input:focus, .field-box > select:focus {
+      border-color: var(--tab); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12);
+    }
+    #panelEarly .input-wrap input:focus, #panelEarly .field-box > input:focus, #panelEarly select:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14);
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .field-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .field-note strong { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* segmented choices */
+    .seg { display: flex; width: 100%; margin-top: 7px; padding: 4px; gap: 4px; background: #eff1f7; border: 1px solid var(--line); border-radius: 12px; }
+    .choice-btn {
+      flex: 1 1 0; min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 9px;
+      background: transparent; cursor: pointer;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.02em;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .choice-btn:hover { color: var(--tab-dark); }
+    .choice-btn.is-active { background: #fff; color: var(--tab-dark); box-shadow: 0 2px 8px rgba(16, 24, 40, .12); }
+    .choice-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+    .choice-grid-5 .choice-btn { height: 42px; border: 1.5px solid var(--line); border-radius: 11px; background: #fbfcfe; }
+    .choice-grid-5 .choice-btn.is-active { border-color: var(--tab); background: var(--tab-soft); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelSeverance .choice-grid-5 .choice-btn.is-active { border-color: var(--main); background: var(--main-soft); box-shadow: 0 0 0 3px rgba(79, 70, 229, .12); }
+
+    /* action buttons */
+    .btn-row { display: flex; gap: 8px; margin-top: 16px; }
+    .btn-ghost {
+      flex: 1 1 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fff; cursor: pointer; font-size: 14px; font-weight: 800; color: var(--ink-2);
+      letter-spacing: -.01em; transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .btn-ghost:active { transform: scale(.985); }
+
+    /* ---------- result ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--tab-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: clamp(18px, 4.2vw, 22px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .result-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; color: var(--tab-dark);
+      background: var(--tab-soft); border: 1px solid var(--tab-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      color: #fff; box-shadow: 0 10px 22px rgba(49, 46, 129, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+    }
+    .total-panel.is-unemp {
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2db5a8 100%);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .9; letter-spacing: .01em; }
+    .total { margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+    .total-value { font-size: clamp(28px, 8vw, 38px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 17px; font-weight: 800; opacity: .92; }
+    .side-box {
+      margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 1px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .22); min-width: 0;
+    }
+    .side-cap { font-size: 11px; font-weight: 700; opacity: .9; }
+    .side-box strong { font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .side-sub { font-size: 11px; font-weight: 700; opacity: .88; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .annual-line {
+      margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .22);
+      font-size: 12.5px; font-weight: 600; opacity: .96;
+    }
+    .annual-line strong { font-size: 14.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .annual-sub { opacity: .82; font-size: 11px; }
+
+    .not-eligible {
+      border-radius: 18px; padding: 18px 16px;
+      background: #fff7ed; border: 1.5px solid #fed7aa; color: #9a3412;
+    }
+    .not-eligible strong { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 4px; }
+    .not-eligible p { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.65; }
+
+    /* composition bar */
+    .composition { margin-top: 15px; }
+    .comp-bar { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; background: #edf0f6; box-shadow: inset 0 1px 2px rgba(16, 24, 40, .06); }
+    .comp-seg { display: block; height: 100%; transition: width .25s ease; }
+    .seg-net { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .seg-tax { background: #f59e0b; }
+    .seg-local { background: #fcd34d; }
+    .comp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .comp-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .comp-legend b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-net { background: #4f46e5; }
+    .dot-tax { background: #f59e0b; }
+    .dot-local { background: #fcd34d; }
+
+    /* breakdown */
+    .break-head { margin: 20px 0 6px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .break-head .step-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--tab-soft); color: var(--tab-dark); font-size: 11px; font-weight: 900; }
+    .break-group { padding: 2px 0 4px; }
+    .kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line-soft); font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .kv-row:first-child { border-top: 0; }
+    .kv-row b { font-size: 13.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+    .kv-row.is-sub { padding-left: 10px; font-size: 12.5px; color: var(--ink-3); }
+    .kv-row.is-sub b { font-size: 12.5px; color: var(--ink-2); }
+    .kv-row.is-minus b { color: #b45309; }
+    .kv-row.is-total { border-top: 1.5px solid var(--line); margin-top: 2px; padding-top: 12px; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .kv-row.is-total b { font-size: 16px; font-weight: 900; color: var(--main-deep); }
+    .result-card.theme-teal .kv-row.is-total b { color: var(--teal-deep); }
+    .kv-row.is-total.is-strong b { font-size: 18px; }
+    .row-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .row-note:empty { display: none; }
+    .break-note { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.6; }
+
+    .copy-btn {
+      width: 100%; height: 48px; margin-top: 14px; border: 0; border-radius: var(--radius-md);
+      background: var(--ink); color: #fff; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+      transition: opacity .15s ease, transform .1s ease;
+    }
+    .copy-btn:hover { opacity: .88; }
+    .copy-btn:active { transform: scale(.985); }
+
+    /* day table */
+    .day-table-wrap { margin-top: 10px; overflow-x: auto; }
+    .day-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .day-table th, .day-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .day-table th { font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .day-table th:first-child { border-radius: 10px 0 0 0; text-align: left; padding-left: 10px; }
+    .day-table th:last-child { border-radius: 0 10px 0 0; }
+    .day-table td { font-weight: 700; color: var(--ink-2); }
+    .day-table td:first-child { text-align: left; padding-left: 10px; color: var(--ink-2); font-weight: 800; }
+    .day-table td.is-current { background: var(--teal-soft); color: var(--teal-dark); font-weight: 900; box-shadow: inset 0 0 0 1.5px var(--teal-line); border-radius: 8px; }
+    .day-table th.is-current { background: var(--teal-soft); color: var(--teal-dark); }
+
+    /* ---------- summary ---------- */
+    .summary-card {
+      margin-top: 16px; border-radius: var(--radius-lg); padding: 22px 20px 18px;
+      color: #fff; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 135%);
+      box-shadow: 0 22px 46px -26px rgba(30, 27, 75, .55);
+    }
+    .summary-card::before {
+      content: ""; position: absolute; top: -120px; right: -80px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(129, 140, 248, .45), rgba(129, 140, 248, 0)); pointer-events: none;
+    }
+    .summary-head { position: relative; z-index: 1; }
+    .summary-eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: #a5b4fc; }
+    .summary-head h2 { margin: 0; font-size: clamp(18px, 3.6vw, 22px); font-weight: 900; letter-spacing: -.03em; }
+    .summary-head p { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #c7d2fe; }
+    .summary-grid {
+      position: relative; z-index: 1; display: flex; align-items: stretch; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .summary-item {
+      flex: 1 1 180px; min-width: 0; padding: 14px 15px; border-radius: 15px;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+    }
+    .summary-item span { display: block; font-size: 12px; font-weight: 700; color: #c7d2fe; }
+    .summary-item strong { display: block; margin-top: 4px; font-size: clamp(17px, 3.4vw, 21px); font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .summary-item small { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: #a5b4fc; }
+    .summary-item.is-total { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .26); }
+    .summary-item.is-total strong { color: #fff; }
+    .summary-op { display: grid; place-items: center; flex: 0 0 18px; font-size: 20px; font-weight: 800; color: #a5b4fc; }
+
+    /* ---------- basis ---------- */
+    .basis-card { margin-top: 16px; }
+    .basis-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .basis-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line-soft);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55;
+    }
+    .basis-list li b { color: var(--ink); font-weight: 800; }
+    .basis-list li span { color: var(--ink-3); font-size: 11.5px; }
+    .basis-note { margin: 11px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.65; }
+
+    /* ---------- FAQ ---------- */
+    .faq-card { margin-top: 16px; }
+    .faq-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -.03em; }
+    .faq-card .faq-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+    .faq-card details { border-top: 1px solid var(--line-soft); padding: 13px 0; }
+    .faq-card details:first-of-type { border-top: 0; }
+    .faq-card summary {
+      list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); line-height: 1.5;
+    }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-card summary::after { content: "+"; flex: none; font-size: 19px; font-weight: 700; color: var(--main); line-height: 1.2; }
+    .faq-card details[open] summary::after { content: "−"; }
+    .faq-card details p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); font-weight: 500; }
+
+    /* ---------- affiliate ---------- */
+    .aff-zone { margin-top: 16px; }
+    .aff-zone-title { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .aff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .aff-card {
+      padding: 15px 16px 13px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column;
+    }
+    .aff-badge {
+      align-self: flex-start; display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .aff-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.42; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.55; }
+    .aff-go { margin-left: auto; flex: none; font-size: 19px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    /* ---------- cross links / banners ---------- */
+    .home-banner {
+      margin-top: 12px; display: flex; align-items: center; gap: 13px;
+      padding: 15px 17px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #f5f6ff 100%);
+      border: 1.5px solid var(--main-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:first-of-type { margin-top: 20px; }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #eef2ff; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 19px; color: var(--main-dark); flex: none; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--main-dark); border-bottom-color: var(--main-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #111827; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    :focus-visible { outline: 3px solid rgba(79, 70, 229, .5); outline-offset: 2px; }
+    #panelEarly :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .field-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+      .field-grid.cols-3 .field-box.is-full { grid-column: 1 / -1; }
+      .tabs { gap: 4px; padding: 5px; border-radius: 16px; }
+      .tab-btn { font-size: 14px; min-height: 46px; gap: 5px; }
+      .tab-btn .tab-ico { font-size: 16px; }
+      .aff-grid { grid-template-columns: 1fr; }
+      .summary-op { display: none; }
+      .summary-item { flex: 1 1 100%; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 420px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .choice-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .choice-grid-5 .choice-btn { font-size: 11.5px; }
+      .total-value { font-size: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ---------- freelance-tax-calc additions ---------- */
+    .tab-btn[data-tab="b"]:hover { color: var(--teal-dark); }
+    .tab-btn[data-tab="b"].is-active { color: var(--teal-dark); }
+    #panelB .input-wrap input:focus, #panelB .field-box > input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14); }
+    #panelB .choice-btn.is-active { color: var(--teal-dark); }
+    #panelB .btn-ghost:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelB .break-head .step-no { background: var(--teal-soft); color: var(--teal-dark); }
+    #panelB .result-eyebrow { color: var(--teal-dark); }
+    #panelB .result-badge { color: var(--teal-dark); background: var(--teal-soft); border-color: var(--teal-line); }
+    #panelB .kv-row.is-total b { color: var(--teal-deep); }
+    #panelB .group-label { border-left-color: var(--teal); }
+    #panelB :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+    #panelB .copy-btn { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+    #panelB .preset-chip:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelB .preset-chip.is-active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelB .sched-table tr.is-final td { background: var(--teal-soft); color: var(--teal-dark); }
+
+    .tab-btn[data-tab="c"]:hover { color: #b45309; }
+    .tab-btn[data-tab="c"].is-active { color: #b45309; }
+    #panelC .input-wrap input:focus, #panelC .field-box > input:focus { border-color: #d97706; box-shadow: 0 0 0 4px rgba(217, 119, 6, .14); }
+    #panelC .choice-btn.is-active { color: #b45309; }
+    #panelC .btn-ghost:hover { border-color: #fcd34d; color: #b45309; background: #fef3c7; }
+    #panelC .break-head .step-no { background: #fef3c7; color: #b45309; }
+    #panelC .result-eyebrow { color: #b45309; }
+    #panelC .result-badge { color: #b45309; background: #fef3c7; border-color: #fcd34d; }
+    #panelC .result-card .kv-row.is-total b { color: #92400e; }
+    #panelC .group-label { border-left-color: #d97706; }
+    #panelC :focus-visible { outline-color: rgba(217, 119, 6, .55); }
+    #panelC .copy-btn { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    #panelC .preset-chip:hover { border-color: #fcd34d; color: #b45309; background: #fef3c7; }
+    #panelC .preset-chip.is-active { border-color: #d97706; background: #fef3c7; color: #b45309; box-shadow: 0 0 0 3px rgba(217, 119, 6, .12); }
+    #panelC .sched-table tr.is-final td { background: #fef3c7; color: #92400e; }
+    #panelC .result-card { border-color: rgba(252, 211, 77, .55); }
+    #panelC .result-badge { white-space: nowrap; }
+
+    [hidden] { display: none !important; }
+    .field-box[hidden] { display: none !important; }
+    .group-label { margin: 0 0 10px; padding-left: 10px; border-left: 3px solid var(--tab); font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.35; }
+    .deduct-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .deduct-note strong { color: var(--ink-2); font-weight: 800; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-chip { padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; }
+    .preset-chip:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .preset-chip.is-active { border-color: var(--tab); background: var(--tab-soft); color: var(--tab-dark); box-shadow: 0 0 0 3px rgba(79, 70, 229, .10); }
+
+    .sched-wrap { margin-top: 10px; max-height: 372px; overflow: auto; border: 1px solid var(--line-soft); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+    .sched-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; min-width: 430px; }
+    .sched-table th, .sched-table td { padding: 8px 8px; text-align: right; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .sched-table th { position: sticky; top: 0; z-index: 1; font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .sched-table th:first-child, .sched-table td:first-child { text-align: left; padding-left: 12px; font-weight: 800; color: var(--ink-2); }
+    .sched-table td { font-weight: 700; color: var(--ink-2); }
+    .sched-table td.is-interest { color: #b45309; }
+    .sched-table td.is-strong { color: var(--ink); font-weight: 800; }
+    .sched-table tr:last-child td { border-bottom: 0; }
+    .sched-table tr.is-final td { background: var(--main-soft); color: var(--main-dark); font-weight: 900; }
+    .hours-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .hours-note strong { color: var(--ink-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .seg-local { background: #f59e0b; }
+    .dot-local { background: #f59e0b; }
+
+    /* ---------- language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar-links { display: flex; flex-wrap: wrap; gap: 2px 4px; justify-content: center; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- script fonts / rtl ---------- */
+    html:not([lang="ko"]) body { word-break: normal; }
+    html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, system-ui, sans-serif; }
+    html[lang="zh"] body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+    html[lang="hi"] body { font-family: "Noto Sans Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif; }
+    html[lang="ar"] body { font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif; }
+    html[dir="rtl"] .side-box { margin-left: 0; margin-right: auto; text-align: left; }
+    html[dir="rtl"] .input-wrap input { padding-right: 12px; padding-left: 34px; text-align: left; direction: ltr; }
+    html[dir="rtl"] .input-wrap .unit { right: auto; left: 11px; }
+    html[dir="rtl"] .field-box > input { direction: ltr; }
+    html[dir="rtl"] .aff-go,
+    html[dir="rtl"] .banner-arrow { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
+    html[dir="rtl"] .aff-link:hover .aff-go { transform: scaleX(-1) translateX(3px); }
+    html[dir="rtl"] .sched-table th, html[dir="rtl"] .sched-table td { text-align: left; }
+    html[dir="rtl"] .sched-table th:first-child, html[dir="rtl"] .sched-table td:first-child { text-align: right; padding-left: 8px; padding-right: 12px; }
+    html[dir="rtl"] .kv-row b { text-align: left; }
+    html[dir="rtl"] .group-label { padding-left: 0; padding-right: 10px; border-left: 0; border-right: 3px solid var(--tab); }
+
+    /* ---------- narrow screens: never let a card push the page sideways ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: minmax(0, 1fr); }
+      .card, .input-card, .result-card, .summary-card { min-width: 0; }
+    }
+    @media (max-width: 640px) {
+      .seg { flex-wrap: wrap; }
+      .choice-btn { flex: 1 1 auto; min-width: 30%; white-space: normal; height: auto; min-height: 38px; padding: 6px 6px; line-height: 1.25; }
+      .kv-row { flex-wrap: wrap; }
+      .kv-row b { max-width: 100%; }
+      .result-title { overflow-wrap: anywhere; }
+      .group-label { font-size: 12.5px; }
+    }
+
+</style>
+<style id="reco-css">
+    /* ===== reco-zone: Tools & Templates ===== */
+    .reco-zone{
+      --reco-accent: var(--main, var(--sky, var(--indigo, #4f46e5)));
+      --reco-accent-dark: var(--main-dark, var(--sky-dark, var(--indigo-700, #4338ca)));
+      --reco-soft: var(--main-soft, var(--sky-soft, var(--indigo-soft, #eef2ff)));
+      --reco-line: var(--main-line, var(--sky-line, var(--indigo-line, #c7d2fe)));
+      margin-top: 28px;
+    }
+    .reco-zone, .reco-zone *{ word-break: normal; overflow-wrap: anywhere; }
+    .reco-zone.wrap{ padding-top: 72px; }
+    .reco-head{ margin: 0 0 14px; }
+    .reco-eyebrow{ margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--reco-accent); }
+    .reco-title{ margin: 0 0 6px; font-size: 21px; font-weight: 900; letter-spacing: -.03em; line-height: 1.32; color: var(--ink); }
+    .reco-sub{ margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.65; color: var(--ink-2); }
+    .reco-prods{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .reco-prod{ display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: var(--radius-lg, 22px); background: linear-gradient(160deg, #ffffff 0%, var(--reco-soft) 100%); border: 1.5px solid var(--reco-line); box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); }
+    .reco-prod-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .reco-badge{ display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .01em; color: var(--reco-accent-dark); background: #fff; border: 1px solid var(--reco-line); }
+    .reco-badge-aff{ color: #c2410c; background: #ffe7d6; border-color: #ffd0b0; }
+    .reco-ico{ width: 40px; height: 40px; border-radius: 12px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; background: #fff; border: 1px solid var(--reco-line); }
+    .reco-name{ margin: 0 0 6px; font-size: 16.5px; font-weight: 900; letter-spacing: -.025em; line-height: 1.35; color: var(--ink); }
+    .reco-desc{ margin: 0; font-size: 13px; font-weight: 600; line-height: 1.62; color: var(--ink-2); }
+    .reco-buys{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 14px; }
+    .reco-buy{ display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 800; line-height: 1.2; text-decoration: none; color: var(--ink); background: #fff; border: 1.5px solid var(--reco-line); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-buy:hover{ transform: translateY(-1px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 10px 24px rgba(16, 24, 40, .12))); }
+    .reco-buy-main{ color: #fff; background: var(--reco-accent); border-color: var(--reco-accent); }
+    .reco-affs{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+    .reco-aff{ display: flex; flex-direction: column; padding: 18px 18px 15px; border-radius: 20px; text-decoration: none; background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%); border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-aff:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 18px 38px rgba(16, 24, 40, .11))); }
+    .reco-aff .reco-ico{ border-color: #ffd7bf; }
+    .reco-aff .reco-name{ font-size: 15.5px; }
+    .reco-aff:hover .reco-name{ color: #c2410c; }
+    .reco-more{ margin-top: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #c2410c; }
+    .reco-go{ display: inline-block; }
+    .reco-note{ margin: 12px 0 0; font-size: 11px; font-weight: 500; line-height: 1.65; color: var(--ink-3); }
+    html[dir="rtl"] .reco-go{ transform: scaleX(-1); }
+    @media (max-width: 640px){
+      .reco-prods, .reco-affs{ grid-template-columns: 1fr; }
+      .reco-title{ font-size: 19px; }
+      .reco-zone.wrap{ padding-top: 52px; }
+    }
+</style>
+
+</head>
+<body>
+<nav class="kk-langbar" aria-label="Language">
+  <div class="kk-langbar-inner">
+    <span class="kk-langbar-label">🌐 Idioma</span>
+    <div class="kk-langbar-links">
+      <a href="/freelance-tax-calc/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/en/freelance-tax-calc/" hreflang="en" lang="en">English</a>
+      <a href="/es/freelance-tax-calc/" hreflang="es" lang="es" aria-current="page">Español</a>
+      <a href="/fr/freelance-tax-calc/" hreflang="fr" lang="fr">Français</a>
+      <a href="/ar/freelance-tax-calc/" hreflang="ar" lang="ar">العربية</a>
+      <a href="/pt/freelance-tax-calc/" hreflang="pt" lang="pt">Português</a>
+      <a href="/ja/freelance-tax-calc/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/zh/freelance-tax-calc/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="/de/freelance-tax-calc/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/hi/freelance-tax-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/id/freelance-tax-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    </div>
+  </div>
+</nav>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="home-pill" href="../">← Hoy en 꿀템 PICK</a>
+    <span class="topbar-badge">Calculadora gratis · 2027</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">CALCULADORA DE AUTÓNOMOS 2027</p>
+    <h1>🧾 Calculadora de neto, factura e IRPF para autónomos</h1>
+    <p class="hero-sub">¿Cuánto te <strong>llega de verdad</strong> de esa factura tras la retención? ¿Cuánto <strong>facturar</strong> para ingresar en neto lo que quieres (con IVA aparte si lo necesitas)? Y cuando toque la declaración, ¿te sale a <strong>devolver o a pagar</strong>? Mete unos cuantos números y listo: todo se calcula en tu navegador.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 탭 -->
+  <div class="tabs" role="tablist" aria-label="Elige una calculadora">
+    <button type="button" class="tab-btn is-active" id="tabBtnA" role="tab" aria-selected="true" aria-controls="panelA" data-tab="a" tabindex="0"><span class="tab-ico" aria-hidden="true">🧾</span>Neto de la factura</button>
+    <button type="button" class="tab-btn" id="tabBtnB" role="tab" aria-selected="false" aria-controls="panelB" data-tab="b" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎯</span>Factura desde objetivo</button>
+    <button type="button" class="tab-btn" id="tabBtnC" role="tab" aria-selected="false" aria-controls="panelC" data-tab="c" tabindex="-1"><span class="tab-ico" aria-hidden="true">📊</span>IRPF anual</button>
+  </div>
+
+  <!-- ================= 탭 A: 계약금액 → 실수령액 ================= -->
+  <section id="panelA" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnA">
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="Datos para calcular el neto de una factura">
+        <h2 class="card-title">Tu importe de factura <small>¿Cuánto te entra?</small></h2>
+        <p class="quick-hint">A un autónomo le retienen un porcentaje en cada factura a empresas: lo habitual es el 15% de IRPF (7% si acabas de empezar). Puedes cambiarlo por el que te apliquen.</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <label class="f-label" for="aAmt">Importe de la factura (sin IVA) <span class="f-hint">Lo que le pones al cliente</span></label>
+            <span class="input-wrap">
+              <input id="aAmt" type="number" inputmode="decimal" min="0" step="1000" value="3000" placeholder="Ej.: 3000">
+              <span class="unit">€</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" style="margin-top:14px">
+            <label class="f-label" for="aRate">Porcentaje de retención <span class="f-hint">Suele ser el 15%</span></label>
+            <span class="input-wrap">
+              <input id="aRate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="15">
+              <span class="unit">%</span>
+            </span>
+                      <div class="preset-row" id="ratePresetsA">
+            <button type="button" class="preset-chip is-active" data-rate="15">15% retención</button>
+            <button type="button" class="preset-chip" data-rate="7">7% nuevos</button>
+            <button type="button" class="preset-chip" data-rate="30">30% reserva</button>
+          </div>
+
+            <p class="deduct-note">La retención habitual para profesionales es el 15% de IRPF (7% durante el año de inicio y los dos siguientes). Si tus servicios no están sujetos a retención, ponlo a 0%.</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="aExample">Probar un ejemplo</button>
+          <button type="button" class="btn-ghost" id="aReset">Borrar</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="Resultado: neto de la factura" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">Lo que te queda de esta factura</p>
+            <h2 class="result-title" id="aTitle">Factura de 3.000€ → 2.550€ netos</h2>
+            <p class="result-sub" id="aSub">Te retienen el 15% de cada factura</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">🧾 Neto</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap">Neto a cobrar</p>
+              <p class="total"><span class="total-unit"></span><span class="total-value" id="aBig">2.550</span><span class="total-unit">€</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap">Retención de IRPF</span>
+              <strong id="aSide">450€</strong>
+              <span class="side-sub" id="aSideSub">IRPF retenido 450€</span>
+            </div>
+          </div>
+          <p class="annual-line" id="aLine">Si repites esto todo el año: 36.000€ facturados · 5.400€ retenidos · <strong>30.600€</strong> a tu bolsillo</p>
+        </div>
+
+        <div class="composition" aria-label="Reparto entre neto y retención">
+          <div class="comp-bar" role="img" aria-label="Reparto entre neto y retención">
+            <span class="comp-seg seg-net" id="aSegNet" style="width:85.00%"></span>
+            <span class="comp-seg seg-tax" id="aSegTax" style="width:15.00%"></span>
+            <span class="comp-seg seg-local" id="aSegLocal" style="width:0.00%"></span>
+          </div>
+          <div class="comp-legend">
+            <span><i class="dot dot-net"></i><span>Neto</span> <b id="aLegNet">2.550€</b></span>
+            <span><i class="dot dot-tax"></i><span id="aLegTaxL">IRPF 15%</span> <b id="aLegTax">450€</b></span>
+            <span id="aLegLocalWrap" hidden><i class="dot dot-local"></i><span id="aLegLocalL">Autonómico 0%</span> <b id="aLegLocal">0€</b></span>
+          </div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>Los números</h3>
+        <div class="break-group">
+          <div class="kv-row"><span>Importe factura</span><b id="akvGross">3.000€</b></div>
+          <div class="kv-row"><span id="akvTaxL">IRPF retenido (15%)</span><b id="akvTax">−450€</b></div>
+          <div class="kv-row" id="aLocalRow" hidden><span id="akvLocalL">Tramo autonómico (0%)</span><b id="akvLocal">−0€</b></div>
+          <div class="kv-row"><span>Retención</span><b id="akvTotal">−450€</b></div>
+          <div class="kv-row is-total is-strong"><span>Neto a cobrar</span><b id="akvNet">2.550€</b></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span>Neto según el importe de la factura</h3>
+        <div class="sched-wrap" id="aTableWrap">
+<table class="sched-table" aria-label="Neto">
+  <thead>
+  <tr><th scope="col">Importe factura</th><th scope="col">Retención</th><th scope="col">Neto</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>1.500</td><td class="is-interest">225</td><td class="is-strong">1.275</td></tr>
+  <tr class="is-final"><td>3.000</td><td class="is-interest">450</td><td class="is-strong">2.550</td></tr>
+  <tr><td>6.000</td><td class="is-interest">900</td><td class="is-strong">5.100</td></tr>
+  <tr><td>9.000</td><td class="is-interest">1.350</td><td class="is-strong">7.650</td></tr>
+  <tr><td>15.000</td><td class="is-interest">2.250</td><td class="is-strong">12.750</td></tr>
+  </tbody>
+</table>
+</div>
+        <p class="hours-note" id="aTableNote">Media, 1×, 2×, 3× y 5× del importe que has escrito. Tu fila está resaltada.</p>
+
+        <button id="copyA" class="copy-btn" type="button">📋 Copiar resumen</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 탭 B: 목표 실수령액 → 견적가 역산 ================= -->
+  <section id="panelB" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnB" hidden>
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="Datos para calcular cuánto facturar">
+        <h2 class="card-title">El neto que quieres cobrar <small>Hacia atrás</small></h2>
+        <p class="quick-hint">«Quiero cobrar 2.500 € limpios.» ¿Y cuánto pongo en la factura? Escribe tu objetivo y te digo el importe. Si llevas IVA, añádelo aparte con el interruptor.</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <label class="f-label" for="bTarget">Neto objetivo <span class="f-hint">Lo que quieres que te quede</span></label>
+            <span class="input-wrap">
+              <input id="bTarget" type="number" inputmode="decimal" min="0" step="1000" value="2500" placeholder="Ej.: 2500">
+              <span class="unit">€</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" style="margin-top:14px">
+            <label class="f-label" for="bRate">Porcentaje de retención <span class="f-hint">Va enlazado con la pestaña 1</span></label>
+            <span class="input-wrap">
+              <input id="bRate" type="number" inputmode="decimal" min="0" max="99.99" step="0.01" value="15">
+              <span class="unit">%</span>
+            </span>
+                      <div class="preset-row" id="ratePresetsB">
+            <button type="button" class="preset-chip is-active" data-rate="15">15% retención</button>
+            <button type="button" class="preset-chip" data-rate="7">7% nuevos</button>
+            <button type="button" class="preset-chip" data-rate="30">30% reserva</button>
+          </div>
+
+          </div>
+
+          <div class="field-box is-full" style="margin-top:14px">
+            <span class="f-label">¿IVA?</span>
+            <div class="seg" id="vatSeg" role="group" aria-label="¿IVA?">
+              <button type="button" class="choice-btn is-active" data-vat="on" aria-pressed="true">Añadir IVA</button>
+              <button type="button" class="choice-btn" data-vat="off" aria-pressed="false">Sin IVA</button>
+            </div>
+          </div>
+
+          <div class="field-box is-full" id="vatRateBox" style="margin-top:12px">
+            <label class="f-label" for="bVat">Tipo de IVA <span class="f-hint">General: 21%</span></label>
+            <span class="input-wrap">
+              <input id="bVat" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="21">
+              <span class="unit">%</span>
+            </span>
+                      <div class="preset-row" id="vatPresets">
+            <button type="button" class="preset-chip is-active" data-vat="21">21% IVA</button>
+            <button type="button" class="preset-chip" data-vat="10">10% reducido</button>
+            <button type="button" class="preset-chip" data-vat="0">0%</button>
+          </div>
+
+            <p class="deduct-note">El IVA no es tuyo: lo cobras al cliente y lo liquidas con Hacienda. Por eso se suma a la factura, pero no cuenta como tu neto.</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="bExample">Probar un ejemplo</button>
+          <button type="button" class="btn-ghost" id="bReset">Borrar</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="Resultado: factura necesaria" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">Factura esto y cobras tu objetivo</p>
+            <h2 class="result-title" id="bTitle">Objetivo 2.500€ netos → factura de 2.941€</h2>
+            <p class="result-sub" id="bSub">Retención 15% · 441€ retenidos</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">🎯 Factura</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap">Factura necesaria (sin IVA)</p>
+              <p class="total"><span class="total-unit"></span><span class="total-value" id="bBig">2.941</span><span class="total-unit">€</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap" id="bSideCap">Total con IVA</span>
+              <strong id="bSide">3.559€</strong>
+              <span class="side-sub" id="bSideSub">Factura 2.941€ + IVA 618€</span>
+            </div>
+          </div>
+          <p class="annual-line" id="bLine">Con el 21% de IVA el total sube a <strong>3.559€</strong> · te retienen 441€ · te llegan <strong>2.500€</strong></p>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>Los números</h3>
+        <div class="break-group">
+          <div class="kv-row"><span>Neto objetivo</span><b id="bkvTarget">2.500€</b></div>
+          <div class="kv-row"><span>Retención</span><b id="bkvRate">15%</b></div>
+          <div class="kv-row"><span>IRPF retenido</span><b id="bkvWh">441€</b></div>
+          <div class="kv-row is-total is-strong"><span>Factura (sin IVA)</span><b id="bkvQuote">2.941€</b></div>
+          <div class="kv-row" id="bVatRow"><span id="bkvVatL">IVA (21%)</span><b id="bkvVat">618€</b></div>
+          <div class="kv-row"><span>Total a cobrar</span><b id="bkvTotal">3.559€</b></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span>Factura para distintos objetivos de neto</h3>
+        <div class="sched-wrap" id="bTableWrap">
+<table class="sched-table" aria-label="Factura (sin IVA)">
+  <thead>
+  <tr><th scope="col">Neto objetivo</th><th scope="col">Factura (sin IVA)</th><th scope="col">Retención</th><th scope="col">Total a cobrar</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>1.250</td><td class="is-strong">1.471</td><td class="is-interest">221</td><td>1.779</td></tr>
+  <tr class="is-final"><td>2.500</td><td class="is-strong">2.941</td><td class="is-interest">441</td><td>3.559</td></tr>
+  <tr><td>5.000</td><td class="is-strong">5.882</td><td class="is-interest">882</td><td>7.118</td></tr>
+  <tr><td>7.500</td><td class="is-strong">8.824</td><td class="is-interest">1.324</td><td>10.676</td></tr>
+  <tr><td>12.500</td><td class="is-strong">14.706</td><td class="is-interest">2.206</td><td>17.794</td></tr>
+  </tbody>
+</table>
+</div>
+        <p class="hours-note" id="bTableNote">Si duplicas o triplicas el objetivo, la factura crece en la misma proporción. Tu fila está resaltada.</p>
+
+        <button id="copyB" class="copy-btn" type="button">📋 Copiar resumen</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 탭 C: 연간 종합소득세·환급/추납 ================= -->
+  <section id="panelC" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnC" hidden>
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="Datos para estimar el IRPF anual">
+        <h2 class="card-title">Tu año en cifras <small>¿A devolver o a pagar?</small></h2>
+        <p class="quick-hint">Estimación rápida del IRPF anual con los tramos generales, a partir de tus ingresos menos gastos y la reducción por mínimo personal. No incluye cuotas de autónomos ni deducciones autonómicas; tómalo como una orientación.</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <label class="f-label" for="cIncome">Ingresos anuales de autónomo <span class="f-hint">Antes de gastos, 12 meses</span></label>
+            <span class="input-wrap">
+              <input id="cIncome" type="number" inputmode="decimal" min="0" step="1000" value="45000">
+              <span class="unit">€</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" style="margin-top:14px">
+            <span class="f-label">¿Cómo contamos los gastos?</span>
+            <div class="seg" id="expSeg" role="group" aria-label="¿Cómo contamos los gastos?">
+              <button type="button" class="choice-btn is-active" data-exp="simple" aria-pressed="true">Porcentaje rápido</button>
+              <button type="button" class="choice-btn" data-exp="actual" aria-pressed="false">Gastos reales</button>
+            </div>
+          </div>
+
+          <div class="field-box is-full" id="expRateBox" style="margin-top:12px">
+            <label class="f-label" for="cExpRate">Porcentaje de gastos <span class="f-hint">Un 30% es una referencia habitual</span></label>
+            <span class="input-wrap">
+              <input id="cExpRate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="30">
+              <span class="unit">%</span>
+            </span>
+          </div>
+
+          <div class="field-box is-full" id="expAmtBox" style="margin-top:12px" hidden>
+            <label class="f-label" for="cExpAmt">Gastos del negocio <span class="f-hint">Lo que te has gastado en el año</span></label>
+            <span class="input-wrap">
+              <input id="cExpAmt" type="number" inputmode="decimal" min="0" step="1000" value="10000">
+              <span class="unit">€</span>
+            </span>
+          </div>
+
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box" id="depsBox">
+              <label class="f-label" for="cDeps">Familiares a cargo <span class="f-hint">No se usa en esta estimación</span></label>
+              <input id="cDeps" type="number" inputmode="numeric" min="0" max="10" step="1" value="0">
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="cDed">Mínimo personal <span class="f-hint">Mínimo personal: 5.550 €</span></label>
+              <span class="input-wrap">
+                <input id="cDed" type="number" inputmode="decimal" min="0" step="1000" value="5550">
+                <span class="unit">€</span>
+              </span>
+            </div>
+          </div>
+          <p class="deduct-note">Por defecto va el mínimo personal general (5.550 €). Si tienes hijos, ascendientes o discapacidad, pon aquí tu mínimo personal y familiar total.</p>
+
+          <div class="field-box is-full" style="margin-top:12px">
+            <label class="f-label" for="cPrepaid">IRPF ya retenido (o reservado) <span class="f-hint">Se rellena con ingresos × retención</span></label>
+            <span class="input-wrap">
+              <input id="cPrepaid" type="number" inputmode="decimal" min="0" step="1000" value="6750">
+              <span class="unit">€</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="cExample">Probar un ejemplo</button>
+          <button type="button" class="btn-ghost" id="cReset">Borrar</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="Resultado: estimación del IRPF anual" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">Un vistazo a la declaración</p>
+            <h2 class="result-title" id="cTitle">Unos 800€ de más — te sale a devolver</h2>
+            <p class="result-sub" id="cSub">Cuota estimada 5.951€ · tipo efectivo 13,22%</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">📊 IRPF</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap" id="cTotalCap">Te devuelven</p>
+              <p class="total"><span class="total-unit"></span><span class="total-value" id="cBig">800</span><span class="total-unit">€</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap">Cuota estimada</span>
+              <strong id="cSide">5.951€</strong>
+              <span class="side-sub" id="cSideSub">Tipo efectivo 13,22%</span>
+            </div>
+          </div>
+          <p class="annual-line" id="cLine">Base 25.950€ · tramo del 30% · ya retenido 6.750€</p>
+        </div>
+
+        <div class="composition" aria-label="Reparto entre lo que te queda y el IRPF">
+          <div class="comp-bar" role="img" aria-label="Reparto entre lo que te queda y el IRPF">
+            <span class="comp-seg seg-net" id="cSegNet" style="width:86.78%"></span>
+            <span class="comp-seg seg-tax" id="cSegTax" style="width:13.22%"></span>
+          </div>
+          <div class="comp-legend">
+            <span><i class="dot dot-net"></i><span>Lo que te queda</span> <b id="cLegNet">39.050€</b></span>
+            <span><i class="dot dot-tax"></i><span id="cLegTaxL">IRPF</span> <b id="cLegTax">5.951€</b></span>
+          </div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>Los números</h3>
+        <div class="break-group">
+          <div class="kv-row"><span>Ingresos totales</span><b id="ckvIncome">45.000€</b></div>
+          <div class="kv-row is-minus"><span id="ckvExpL">Gastos deducibles (estimación 30%)</span><b id="ckvExp">−13.500€</b></div>
+          <div class="kv-row"><span>Beneficio neto</span><b id="ckvNet">31.500€</b></div>
+          <div class="kv-row is-minus"><span id="ckvDedL">Mínimo personal</span><b id="ckvDed">−5.550€</b></div>
+          <div class="kv-row"><span>Base imponible</span><b id="ckvBase">25.950€</b></div>
+          <div class="kv-row"><span id="ckvTaxL">Cuota íntegra (tramo 30%)</span><b id="ckvTax">5.951€</b></div>
+          <div class="kv-row" id="cSeRow" hidden><span id="ckvSeL">Cuota de autónomos (0%)</span><b id="ckvSe">—</b></div>
+          <div class="kv-row" id="cLocalRow" hidden><span>Tramo autonómico</span><b id="ckvLocal">0€</b></div>
+          <div class="kv-row"><span>Cuota estimada</span><b id="ckvTotal">5.951€</b></div>
+          <div class="kv-row is-minus"><span>Ya retenido</span><b id="ckvPrepaid">−6.750€</b></div>
+          <div class="kv-row is-total is-strong"><span>Diferencia</span><b id="ckvDiff">A devolver 800€</b></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span>Tramos del IRPF estatal (referencia 2026)</h3>
+        <div class="sched-wrap" id="cTableWrap">
+<table class="sched-table" aria-label="Tipo">
+  <thead>
+  <tr><th scope="col">Base imponible</th><th scope="col">Tipo</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>0€ – 12.450€</td><td class="is-strong">19%</td></tr>
+  <tr><td>12.450€ – 20.200€</td><td class="is-strong">24%</td></tr>
+  <tr class="is-final"><td>20.200€ – 35.200€</td><td class="is-strong">30%</td></tr>
+  <tr><td>35.200€ – 60.000€</td><td class="is-strong">37%</td></tr>
+  <tr><td>60.000€ – 300.000€</td><td class="is-strong">45%</td></tr>
+  <tr><td>Más de 300.000€</td><td class="is-strong">47%</td></tr>
+  </tbody>
+</table>
+</div>
+        <p class="hours-note" id="cTableNote">Está resaltado el tramo en el que cae tu base imponible. Cada parte de tus ingresos tributa solo a su tipo.</p>
+
+        <button id="copyC" class="copy-btn" type="button">📋 Copiar resumen</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 통합 요약 ================= -->
+  <section class="summary-card" aria-label="Tus números de autónomo, de un vistazo">
+    <div class="summary-head">
+      <p class="summary-eyebrow">DE UN VISTAZO</p>
+      <h2>Tus números de autónomo, de un vistazo</h2>
+      <p>Con lo que has escrito arriba. Si cambias la factura, el objetivo o los ingresos del año, esto se actualiza al momento.</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item is-total">
+        <span>Neto tras retención</span>
+        <strong id="sumA">2.550€</strong>
+        <small id="sumANote">Factura 3.000€ · retención 15%</small>
+      </div>
+      <div class="summary-item">
+        <span>Factura para tu objetivo</span>
+        <strong id="sumB">2.941€</strong>
+        <small id="sumBNote">Objetivo 2.500€ · con IVA aparte</small>
+      </div>
+      <div class="summary-item">
+        <span>Estimación anual</span>
+        <strong id="sumC">A devolver 800€</strong>
+        <small id="sumCNote">Ingresos 45.000€ · retenido 6.750€</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card basis-card" aria-label="Cómo se calcula">
+    <h2 class="card-title">Cómo se calcula <small>Fórmulas y supuestos</small></h2>
+    <ul class="basis-list">
+      <li><span><b>Retención de IRPF</b> Neto = factura × (1 − retención)</span><span>El 15% es lo habitual en profesionales (7% en los primeros años)</span></li>
+      <li><span><b>Factura desde un objetivo</b> Factura = neto objetivo ÷ (1 − retención)</span><span>El IVA se suma encima de la factura y no forma parte de tu neto</span></li>
+      <li><span><b>Tramos del IRPF</b> Base imponible = beneficio − mínimo personal → del 19% al 47%</span><span>Tramos estatales de referencia 2026, aplicados por partes</span></li>
+      <li><span><b>Mínimo personal</b> 5.550 € por defecto</span><span>Súmalo con hijos, ascendientes o discapacidad en el campo de deducción</span></li>
+      <li><span><b>Lo que no entra</b> Cuotas de autónomos, deducciones autonómicas y gastos reales al detalle</span><span>Son la principal diferencia entre esta estimación y tu declaración real</span></li>
+    </ul>
+    <p class="basis-note">El porcentaje de retención, el IVA, el porcentaje de gastos y el mínimo personal son tuyos para cambiarlos. Los tramos del IRPF son los estatales de referencia 2026 y no incluyen las cuotas de autónomos ni las deducciones autonómicas. Para un número fiable, consulta la web de la Agencia Tributaria o a tu asesor. Lo que escribes no sale de tu navegador.</p>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card faq-card" aria-label="Preguntas que de verdad se hacen los autónomos">
+    <h2>Preguntas que de verdad se hacen los autónomos</h2>
+    <p class="faq-lead">Lo que más nos preguntan cuando alguien empieza por su cuenta.</p>
+    <details>
+      <summary>¿Cuánto me retienen en una factura siendo autónomo?</summary>
+      <p>La retención general para profesionales es del 15% de IRPF. Durante el año en que te das de alta y los dos siguientes puedes aplicar el 7%. Si tus servicios no están sujetos a retención, pon el porcentaje a 0% en la primera pestaña. Con una factura de 3.000 € al 15% te retienen 450 € y cobras 2.550 €.</p>
+    </details>
+    <details>
+      <summary>¿Qué pongo: el neto o el precio con IVA?</summary>
+      <p>En la segunda pestaña escribe lo que quieres cobrar limpio y la calculadora te dice cuánto facturar. Si llevas IVA, activa el interruptor y verás el total que paga el cliente. Recuerda que el IVA no es tuyo: lo ingresas a Hacienda.</p>
+    </details>
+    <details>
+      <summary>¿Por qué me sale a devolver o a pagar?</summary>
+      <p>La retención del 15% es un adelanto. Si tus gastos y tu mínimo personal hacen que el IRPF real sea menor, te devuelven la diferencia. Si ganas más o tienes menos gastos, pagas la diferencia en la declaración. La tercera pestaña te da una orientación rápida.</p>
+    </details>
+    <details>
+      <summary>¿Puedo usar un porcentaje de gastos en vez de guardar todas las facturas?</summary>
+      <p>Para hacerte una idea, sí: escribe el porcentaje de tus ingresos que se va en gastos del negocio (ordenador, cuota de coworking, software, formación). Un 30% es una referencia habitual. Si llevas contabilidad de verdad, cambia a «Gastos reales» y pon el total.</p>
+    </details>
+    <details>
+      <summary>¿Las cuotas de autónomos están incluidas?</summary>
+      <p>No. La cuota de la Seguridad Social se paga aparte y depende de tu base de cotización y de tu tramo de ingresos; esta calculadora solo estima el IRPF. Tampoco incluye las deducciones autonómicas ni las de vivienda o donativos.</p>
+    </details>
+    <details>
+      <summary>¿Y el IVA de la factura?</summary>
+      <p>El IVA no es un impuesto sobre tu beneficio: lo repercutís al cliente y luego lo liquidas con Hacienda (IVA devengado menos IVA soportado de tus gastos). Por eso la calculadora lo suma encima de la factura pero no lo mete en tu neto.</p>
+    </details>
+    <details>
+      <summary>¿Puedo fiarme de estos números?</summary>
+      <p>Es una estimación simplificada con los tramos estatales de referencia 2026. Deducciones, rendimientos de otro tipo, tributación conjunta y normativa autonómica pueden cambiarla bastante. Antes de presentar la declaración, mira la web de la Agencia Tributaria o pregunta a tu asesor.</p>
+    </details>
+  </section>
+
+<!-- RECO-ZONE:start -->
+  <section class="reco-zone" id="reco" aria-label="Herramientas y plantillas que van bien con esta calculadora">
+    <header class="reco-head">
+      <p class="reco-eyebrow">HERRAMIENTAS Y PLANTILLAS</p>
+      <h2 class="reco-title">Herramientas y plantillas que van bien con esta calculadora</h2>
+      <p class="reco-sub">La calculadora es solo el principio. Estas plantillas y servicios te ayudan a llevar el número a la vida real.</p>
+    </header>
+    <div class="reco-prods">
+      <article class="reco-prod" data-reco="product-1">
+        <div class="reco-prod-top">
+          <span class="reco-badge">Plantilla n.º 1</span>
+          <span class="reco-ico" aria-hidden="true">🧾</span>
+        </div>
+        <h3 class="reco-name">2027 Ultimate Budget Spreadsheet</h3>
+        <p class="reco-desc">La hoja de presupuesto 2027 que sí se usa: libro de 9 hojas en Excel y Google Sheets para ingresos, gastos, ahorro y deudas, más un planificador PDF imprimible.</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/9pb1k21222" target="_blank" rel="sponsored nofollow noopener">Selar · $9.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9502408" target="_blank" rel="sponsored nofollow noopener">BOOTH · 1,200 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/0JobQ" target="_blank" rel="sponsored nofollow noopener">Payhip · US$9.00</a>
+        </div>
+      </article>
+      <article class="reco-prod" data-reco="product-4">
+        <div class="reco-prod-top">
+          <span class="reco-badge">Plantilla n.º 4</span>
+          <span class="reco-ico" aria-hidden="true">💇</span>
+        </div>
+        <h3 class="reco-name">Solo Studio &amp; Salon Client Package, No-Show Guard &amp; Revenue OS 2027</h3>
+        <p class="reco-desc">OS de ingresos en 9 hojas para estudios de belleza, pilates y entrenamiento personal: bonos de sesiones, anticancelaciones y beneficio neto, más PDF de fichas de clientes.</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/8t17287sg7" target="_blank" rel="sponsored nofollow noopener">Selar · $29.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9516226" target="_blank" rel="sponsored nofollow noopener">BOOTH · 3,500 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/Tzfyj" target="_blank" rel="sponsored nofollow noopener">Payhip · US$29.00</a>
+          <a class="reco-buy" href="https://md-marketplace.com/products/1인-샵스튜디오-예약노쇼-방어회차권-정산-os-2027-my38qzrj" target="_blank" rel="sponsored nofollow noopener">MDMarket · ₩29,000</a>
+          <a class="reco-buy" href="https://takemm.com/paper/view/4686" target="_blank" rel="sponsored nofollow noopener">TMM Paper · ₩29,000</a>
+        </div>
+      </article>
+    </div>
+    <div class="reco-affs">
+      <a class="reco-aff" data-reco="aff-gohighlevel" href="https://www.gohighlevel.com/?fp_ref=jeongdae-9378b0" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Recomendado de socio</span>
+          <span class="reco-ico" aria-hidden="true">🚀</span>
+        </div>
+        <h3 class="reco-name">GoHighLevel</h3>
+        <p class="reco-desc">CRM todo en uno para consultas, presupuestos, reservas y pagos: menos pestañas y ningún mensaje de cliente sin responder.</p>
+        <span class="reco-more">Ver detalles <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-makecom" href="https://www.make.com/en/register?pc=kkultem" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Recomendado de socio</span>
+          <span class="reco-ico" aria-hidden="true">⚙️</span>
+        </div>
+        <h3 class="reco-name">Make.com</h3>
+        <p class="reco-desc">Automatización sin código que conecta formularios, facturas y hojas de cálculo para que lo repetitivo se haga solo.</p>
+        <span class="reco-more">Ver detalles <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-pcloud" href="https://partner.pcloud.com/r/160231" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Recomendado de socio</span>
+          <span class="reco-ico" aria-hidden="true">☁️</span>
+        </div>
+        <h3 class="reco-name">pCloud</h3>
+        <p class="reco-desc">Almacenamiento en la nube para contratos, documentos fiscales y recibos: que la declaración no sea una búsqueda del tesoro.</p>
+        <span class="reco-more">Ver detalles <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="reco-note">Nota: las tarjetas «Recomendado de socio» son enlaces de afiliado; si te registras o compras a través de ellos, podemos ganar una pequeña comisión sin coste extra para ti. Las plantillas son productos digitales propios.</p>
+  </section>
+  <!-- RECO-ZONE:end -->
+
+
+  <!-- ================= 다른 도구 교차 링크 ================= -->
+  <a class="home-banner" href="../salary-calc/">
+    <span class="banner-ico" aria-hidden="true">💰</span>
+    <span class="banner-text">
+      <strong>Calculadora de nómina neta 2026</strong>
+      <small>Seguridad Social e IRPF de un asalariado, tras descuentos</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../hourly-calc/">
+    <span class="banner-ico" aria-hidden="true">⏰</span>
+    <span class="banner-text">
+      <strong>Calculadora de salario por hora 2027</strong>
+      <small>Complementos, horas extra y retención del 3,3%</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../">
+    <span class="banner-ico" aria-hidden="true">🛍️</span>
+    <span class="banner-text">
+      <strong>Volver a 꿀템 PICK</strong>
+      <small>El hub de calculadoras gratis para ahorrar</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">🧾 Calculadora de neto, factura e IRPF para autónomos · 꿀템 픽스</p>
+    <p class="footer-disclosure">Esta calculadora es una estimación simplificada del neto por factura y del IRPF anual de un autónomo. El resultado real depende de tu actividad, deducciones y normativa autonómica; confírmalo antes de presentar nada.</p>
+    <nav class="footer-links" aria-label="Enlaces del sitio">
+      <a href="../">Inicio</a><span aria-hidden="true">·</span><a href="../../about.html">Sobre el sitio</a><span aria-hidden="true">·</span><a href="../../privacy.html">Privacidad</a><span aria-hidden="true">·</span><a href="../../pricing.html">Precios</a><span aria-hidden="true">·</span><a href="../../terms.html">Términos</a><span aria-hidden="true">·</span><a href="../../refund.html">Devoluciones</a>
+    </nav>
+    <p class="footer-copy">© 2026 꿀템 픽스</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Freelance tax calculator (strings per language in I18N)
+     · Tab A: contract amount -> take-home after withholding
+     · Tab B: target take-home -> quote (gross-up), optional VAT
+     · Tab C: annual income tax estimate, refund vs extra due
+     Every calculation stays inside this browser.
+     ============================================================ */
+  var I = {"locale": "es-ES", "unit": "€", "needInput": "Escribe un importe para ver los números", "copyToast": "Resumen copiado 📋", "aTitleTpl": "Factura de {amt} → {net} netos", "aSubTpl": "Retención {rate}% · IRPF estatal {taxRate}% + tramo autonómico {localRate}%", "aSubTplNoLocal": "Te retienen el {rate}% de cada factura", "aSideSubTpl": "IRPF {tax} + autonómico {local}", "aSideSubNoLocalTpl": "IRPF retenido {tax}", "aLineTpl": "Si repites esto todo el año: {annual} facturados · {annualWh} retenidos · <strong>{annualNet}</strong> a tu bolsillo", "thContract": "Importe factura", "thWithhold": "Retención", "thNet": "Neto", "legTaxTpl": "IRPF {rate}%", "legLocalTpl": "Autonómico {rate}%", "kvIncomeLbl": "IRPF retenido ({rate}%)", "kvLocalLbl": "Tramo autonómico ({rate}%)", "bTitleTpl": "Objetivo {target} netos → factura de {quote}", "bSubTpl": "Retención {rate}% · {wh} retenidos", "bSideCapOn": "Total con IVA", "bSideCapOff": "Total a cobrar", "bSideSubOn": "Factura {quote} + IVA {vat}", "bSideSubOff": "Factura tal cual", "bLineOn": "Con el {vatRate}% de IVA el total sube a <strong>{invoice}</strong> · te retienen {wh} · te llegan <strong>{target}</strong>", "bLineOff": "Total de la factura: <strong>{invoice}</strong> · te retienen {wh} · te llegan <strong>{target}</strong>", "thTarget": "Neto objetivo", "thQuote": "Factura (sin IVA)", "thInvoice": "Total a cobrar", "bKvVatLbl": "IVA ({rate}%)", "cRefundTpl": "Unos {amt} de más — te sale a devolver", "cDueTpl": "Te faltan unos {amt} — te saldrá a pagar", "cEven": "Clavado: ni a devolver ni a pagar", "cSubTpl": "Cuota estimada {total} · tipo efectivo {eff}%", "cCapRefund": "Te devuelven", "cCapDue": "Te queda por pagar", "cCapEven": "Diferencia", "cSideSubTpl": "Tipo efectivo {eff}%", "cLineTpl": "Base {base} · tramo del {marginal}% · ya retenido {prepaid}", "cKvExpLbl": "Gastos deducibles (estimación {rate}%)", "cKvExpLblActual": "Gastos deducibles (reales)", "cKvDedLbl": "Mínimo personal (con {n} a cargo)", "cKvDedLblNoDeps": "Mínimo personal", "cKvTaxLbl": "Cuota íntegra (tramo {rate}%)", "cKvTaxPlain": "Cuota íntegra", "cKvSeLbl": "Cuota de autónomos ({rate}%)", "cRefundShort": "A devolver {amt}", "cDueShort": "A pagar {amt}", "cEvenShort": "Sin diferencia", "bracketRange": "{a} – {b}", "bracketOver": "Más de {amt}", "thBracket": "Base imponible", "thRate": "Tipo", "sumANote": "Factura {amt} · retención {rate}%", "sumBNote": "Objetivo {target} · con IVA aparte", "sumCNote": "Ingresos {income} · retenido {prepaid}", "copyA": "[Neto tras retención]\nImporte factura: {amt}\nRetención: {rate}%\nIRPF: {tax}\nTramo autonómico: {local}\nTotal retenido: {wh}\nNeto: {net}\n{url}", "copyB": "[Objetivo de neto → factura]\nNeto objetivo: {target}\nRetención: {rate}%\nFactura (sin IVA): {quote}\nRetención: {wh}\nIVA: {vat}\nTotal a cobrar: {invoice}\n{url}", "copyC": "[Estimación del IRPF anual]\nIngresos: {income}\nGastos: {exp}\nBase imponible: {base}\nCuota estimada: {total}\nYa retenido: {prepaid}\nDiferencia: {diff}\n{url}", "unitBefore": false, "def": {"amt": 3000, "target": 2500, "rate": 15, "vat": 21, "income": 45000, "expRate": 30, "expAmt": 10000, "deps": 0, "ded": 5550, "prepaid": 6750}, "ex": {"amt": 5000, "target": 4000, "rate": 15, "vat": 21, "income": 60000, "expRate": 30, "expAmt": 15000, "deps": 0, "ded": 5550, "prepaid": 9000}, "brackets": [[12450, 19], [20200, 24], [35200, 30], [60000, 37], [300000, 45], [0, 47]], "localRate": 0.0, "seRate": 0.0, "seFactor": 1.0, "depDeduction": 0.0, "hasDeps": false, "url": "https://kkultem.github.io/es/freelance-tax-calc/"};
+  var LOC = I.locale || 'en-US';
+  var UNIT = I.unit || '';
+  var nf0 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 0 });
+  var rfmt = new Intl.NumberFormat(LOC, { maximumFractionDigits: 2 });
+  var LOCAL_RATE = Number(I.localRate) || 0;
+  var SE_RATE = Number(I.seRate) || 0;
+  var SE_FACTOR = Number(I.seFactor) || 0.9235;
+  var DEP_DED = Number(I.depDeduction) || 0;
+  var HAS_DEPS = !!I.hasDeps;
+  var BRACKETS = I.brackets || [[0, 0]];
+  var SIGN = '\u2212';
+  var NBSP = '\u00a0';
+
+  function round(n) { return Math.round(Number(n) || 0); }
+  function fmt(n) { return nf0.format(round(n)); }
+  function rstr(n) { return rfmt.format(Number(n) || 0); }
+  var UNIT_BEFORE = !!I.unitBefore;
+  function W(n) { return UNIT_BEFORE ? (UNIT + fmt(n)) : (fmt(n) + UNIT); }
+  function $(id) { return document.getElementById(id); }
+  function tpl(s, map) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return (map[k] !== undefined && map[k] !== null) ? map[k] : m; });
+  }
+  function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+  function setHTML(id, v) { var el = $(id); if (el) el.innerHTML = v; }
+  function setWidth(id, pct) { var el = $(id); if (el) el.style.width = Math.max(0, Math.min(100, pct)).toFixed(2) + '%'; }
+  function num(id, d) { var el = $(id); var v = el ? Number(el.value) : 0; return isFinite(v) ? v : (d || 0); }
+
+  var state = { exp: 'simple', vat: 'on' };
+  var prepaidAuto = true;
+  var lastA = null, lastB = null, lastC = null;
+
+  /* ---------- Tab A: contract -> take-home ---------- */
+  function readA() {
+    return {
+      amt: Math.max(0, num('aAmt', 0)),
+      rate: Math.max(0, Math.min(100, num('aRate', 0)))
+    };
+  }
+  function calcA(o) {
+    var wh = o.amt * (o.rate / 100);
+    var income = LOCAL_RATE > 0 ? wh / (1 + LOCAL_RATE / 100) : wh;
+    var local = wh - income;
+    var net = o.amt - wh;
+    return { wh: wh, income: income, local: local, net: net };
+  }
+  function tableA(o, r) {
+    var mults = [0.5, 1, 2, 3, 5];
+    var rows = '';
+    mults.forEach(function (m, i) {
+      var amt = o.amt * m;
+      var wh = amt * (o.rate / 100);
+      var net = amt - wh;
+      var cls = i === 1 ? ' class="is-final"' : '';
+      rows += '<tr' + cls + '><td>' + fmt(amt) + '</td><td class="is-interest">' + fmt(wh) +
+        '</td><td class="is-strong">' + fmt(net) + '</td></tr>';
+    });
+    var head = '<tr><th scope="col">' + I.thContract + '</th><th scope="col">' + I.thWithhold +
+      '</th><th scope="col">' + I.thNet + '</th></tr>';
+    return '<table class="sched-table" aria-label="' + I.thNet + '"><thead>' + head +
+      '</thead><tbody>' + rows + '</tbody></table>';
+  }
+  function renderA() {
+    var o = readA();
+    var r = calcA(o);
+    var valid = o.amt > 0;
+    var taxPct = LOCAL_RATE > 0 ? o.rate / (1 + LOCAL_RATE / 100) : o.rate;
+    var locPct = o.rate - taxPct;
+
+    setText('aTitle', valid ? tpl(I.aTitleTpl, { amt: W(o.amt), net: W(r.net) }) : I.needInput);
+    setText('aSub', valid ? (LOCAL_RATE > 0 ? tpl(I.aSubTpl, { rate: rstr(o.rate), taxRate: rstr(taxPct), localRate: rstr(locPct) }) : tpl(I.aSubTplNoLocal, { rate: rstr(o.rate) })) : '\u2014');
+    setText('aBig', valid ? fmt(r.net) : '\u2014');
+    setText('aSide', valid ? W(r.wh) : '\u2014');
+    setText('aSideSub', valid ? (LOCAL_RATE > 0
+      ? tpl(I.aSideSubTpl, { tax: W(r.income), local: W(r.local) })
+      : tpl(I.aSideSubNoLocalTpl, { tax: W(r.income) })) : '\u2014');
+    if (valid) setHTML('aLine', tpl(I.aLineTpl, {
+      annual: W(o.amt * 12), annualWh: W(r.wh * 12), annualNet: W(r.net * 12)
+    })); else setText('aLine', '\u2014');
+
+    var tot = o.amt > 0 ? o.amt : 1;
+    setWidth('aSegNet', valid ? r.net / tot * 100 : 0);
+    setWidth('aSegTax', valid ? r.income / tot * 100 : 0);
+    setWidth('aSegLocal', valid ? r.local / tot * 100 : 0);
+    setText('aLegTaxL', tpl(I.legTaxTpl, { rate: rstr(taxPct) }));
+    setText('aLegLocalL', tpl(I.legLocalTpl, { rate: rstr(locPct) }));
+    setText('aLegNet', valid ? W(r.net) : '\u2014');
+    setText('aLegTax', valid ? W(r.income) : '\u2014');
+    setText('aLegLocal', valid ? W(r.local) : '\u2014');
+
+    setText('akvGross', valid ? W(o.amt) : '\u2014');
+    setText('akvTaxL', tpl(I.kvIncomeLbl, { rate: rstr(taxPct) }));
+    setText('akvTax', valid ? (SIGN + W(r.income)) : '\u2014');
+    var lrow = $('aLocalRow');
+    if (lrow) lrow.hidden = !(LOCAL_RATE > 0);
+    setText('akvLocalL', tpl(I.kvLocalLbl, { rate: rstr(locPct) }));
+    setText('akvLocal', valid ? (SIGN + W(r.local)) : '\u2014');
+    setText('akvTotal', valid ? (SIGN + W(r.wh)) : '\u2014');
+    setText('akvNet', valid ? W(r.net) : '\u2014');
+
+    setHTML('aTableWrap', valid ? tableA(o, r) : '<p class="row-note">' + I.needInput + '</p>');
+
+    syncRateChips('ratePresetsA', 'data-rate', o.rate);
+    lastA = { o: o, r: r, valid: valid };
+    renderSummary();
+  }
+
+  /* ---------- Tab B: target take-home -> quote ---------- */
+  function readB() {
+    return {
+      target: Math.max(0, num('bTarget', 0)),
+      rate: Math.max(0, Math.min(99.99, num('bRate', 0))),
+      vat: Math.max(0, Math.min(100, num('bVat', 0)))
+    };
+  }
+  function calcB(o) {
+    var quote = o.rate < 100 ? o.target / (1 - o.rate / 100) : 0;
+    var wh = quote - o.target;
+    var vat = state.vat === 'on' ? quote * (o.vat / 100) : 0;
+    var invoice = quote + vat;
+    return { quote: quote, wh: wh, vat: vat, invoice: invoice };
+  }
+  function tableB(o, r) {
+    var mults = [0.5, 1, 2, 3, 5];
+    var rows = '';
+    mults.forEach(function (m, i) {
+      var target = o.target * m;
+      var quote = o.rate < 100 ? target / (1 - o.rate / 100) : 0;
+      var wh = quote - target;
+      var vat = state.vat === 'on' ? quote * (o.vat / 100) : 0;
+      var cls = i === 1 ? ' class="is-final"' : '';
+      rows += '<tr' + cls + '><td>' + fmt(target) + '</td><td class="is-strong">' + fmt(quote) +
+        '</td><td class="is-interest">' + fmt(wh) + '</td><td>' + fmt(quote + vat) + '</td></tr>';
+    });
+    var head = '<tr><th scope="col">' + I.thTarget + '</th><th scope="col">' + I.thQuote +
+      '</th><th scope="col">' + I.thWithhold + '</th><th scope="col">' + I.thInvoice + '</th></tr>';
+    return '<table class="sched-table" aria-label="' + I.thQuote + '"><thead>' + head +
+      '</thead><tbody>' + rows + '</tbody></table>';
+  }
+  function renderB() {
+    var o = readB();
+    var r = calcB(o);
+    var valid = o.target > 0 && o.rate < 100;
+    var vatOn = state.vat === 'on';
+
+    setText('bTitle', valid ? tpl(I.bTitleTpl, { target: W(o.target), quote: W(r.quote) }) : I.needInput);
+    setText('bSub', valid ? tpl(I.bSubTpl, { rate: rstr(o.rate), wh: W(r.wh) }) : '\u2014');
+    setText('bBig', valid ? fmt(r.quote) : '\u2014');
+    setText('bSideCap', vatOn ? I.bSideCapOn : I.bSideCapOff);
+    setText('bSide', valid ? W(r.invoice) : '\u2014');
+    setText('bSideSub', valid ? (vatOn
+      ? tpl(I.bSideSubOn, { quote: W(r.quote), vat: W(r.vat) })
+      : I.bSideSubOff) : '\u2014');
+    if (valid) setHTML('bLine', tpl(vatOn ? I.bLineOn : I.bLineOff, {
+      vatRate: rstr(o.vat), invoice: W(r.invoice), wh: W(r.wh), target: W(o.target)
+    })); else setText('bLine', '\u2014');
+
+    setText('bkvTarget', valid ? W(o.target) : '\u2014');
+    setText('bkvRate', rstr(o.rate) + '%');
+    setText('bkvWh', valid ? W(r.wh) : '\u2014');
+    setText('bkvQuote', valid ? W(r.quote) : '\u2014');
+    var vrow = $('bVatRow');
+    if (vrow) vrow.hidden = !vatOn;
+    setText('bkvVatL', tpl(I.bKvVatLbl, { rate: rstr(o.vat) }));
+    setText('bkvVat', valid && vatOn ? W(r.vat) : '\u2014');
+    setText('bkvTotal', valid ? W(r.invoice) : '\u2014');
+
+    setHTML('bTableWrap', valid ? tableB(o, r) : '<p class="row-note">' + I.needInput + '</p>');
+
+    var vr = $('vatRateBox'); if (vr) vr.hidden = !vatOn;
+    syncRateChips('ratePresetsB', 'data-rate', o.rate);
+    lastB = { o: o, r: r, valid: valid, vatOn: vatOn };
+    renderSummary();
+  }
+
+  /* ---------- Tab C: annual income tax estimate ---------- */
+  function readC() {
+    return {
+      income: Math.max(0, num('cIncome', 0)),
+      expRate: Math.max(0, Math.min(100, num('cExpRate', 0))),
+      expAmt: Math.max(0, num('cExpAmt', 0)),
+      deps: Math.max(0, Math.min(10, round(num('cDeps', 0)))),
+      ded: Math.max(0, num('cDed', 0)),
+      prepaid: Math.max(0, num('cPrepaid', 0))
+    };
+  }
+  function calcC(o) {
+    var exp = state.exp === 'simple' ? o.income * (o.expRate / 100) : o.expAmt;
+    exp = Math.min(exp, o.income);
+    var net = Math.max(0, o.income - exp);
+    var ded = Math.min(o.ded, net);
+    var base = Math.max(0, net - ded);
+    var tax = 0, prev = 0, marginal = 0;
+    for (var i = 0; i < BRACKETS.length; i++) {
+      var lim = BRACKETS[i][0], rate = BRACKETS[i][1];
+      if (lim > 0) {
+        if (base > prev) tax += (Math.min(base, lim) - prev) * (rate / 100);
+        if (base <= lim) { marginal = rate; break; }
+        prev = lim;
+      } else {
+        tax += (base - prev) * (rate / 100);
+        marginal = rate;
+        break;
+      }
+    }
+    var se = SE_RATE > 0 ? net * SE_FACTOR * (SE_RATE / 100) : 0;
+    var local = tax * (LOCAL_RATE / 100);
+    var total = tax + se + local;
+    var diff = total - o.prepaid;
+    var eff = o.income > 0 ? total / o.income * 100 : 0;
+    return { exp: exp, net: net, ded: ded, base: base, tax: tax, se: se, local: local,
+             total: total, diff: diff, eff: eff, marginal: marginal };
+  }
+  function tableC(r) {
+    var prev = 0;
+    var best = -1;
+    BRACKETS.forEach(function (b, i) {
+      var lim = b[0];
+      if (r.base > prev && (lim === 0 || r.base <= lim)) best = i;
+      prev = lim;
+    });
+    var rows = '';
+    prev = 0;
+    BRACKETS.forEach(function (b, i) {
+      var lim = b[0];
+      var label = lim > 0
+        ? tpl(I.bracketRange, { a: W(prev), b: W(lim) })
+        : tpl(I.bracketOver, { amt: W(prev) });
+      var cls = i === best ? ' class="is-final"' : '';
+      rows += '<tr' + cls + '><td>' + label + '</td><td class="is-strong">' + rstr(b[1]) + '%</td></tr>';
+      if (lim > 0) prev = lim;
+    });
+    var head = '<tr><th scope="col">' + I.thBracket + '</th><th scope="col">' + I.thRate + '</th></tr>';
+    return '<table class="sched-table" aria-label="' + I.thRate + '"><thead>' + head +
+      '</thead><tbody>' + rows + '</tbody></table>';
+  }
+  function renderC() {
+    var o = readC();
+    var r = calcC(o);
+    var valid = o.income > 0;
+    var refund = r.diff < -0.5, due = r.diff > 0.5;
+    var ad = Math.abs(r.diff);
+
+    var title = !valid ? I.needInput : (refund ? tpl(I.cRefundTpl, { amt: W(ad) })
+      : (due ? tpl(I.cDueTpl, { amt: W(ad) }) : I.cEven));
+    setText('cTitle', title);
+    setText('cSub', valid ? tpl(I.cSubTpl, { total: W(r.total), eff: rstr(r.eff) }) : '\u2014');
+    setText('cBig', valid ? fmt(ad) : '\u2014');
+    setText('cTotalCap', refund ? I.cCapRefund : (due ? I.cCapDue : I.cCapEven));
+    setText('cSide', valid ? W(r.total) : '\u2014');
+    setText('cSideSub', valid ? tpl(I.cSideSubTpl, { eff: rstr(r.eff) }) : '\u2014');
+    if (valid) setHTML('cLine', tpl(I.cLineTpl, {
+      base: W(r.base), marginal: rstr(r.marginal), prepaid: W(o.prepaid)
+    })); else setText('cLine', '\u2014');
+
+    var takeHome = Math.max(0, o.income - r.total);
+    var tot = o.income > 0 ? o.income : 1;
+    setWidth('cSegNet', valid ? takeHome / tot * 100 : 0);
+    setWidth('cSegTax', valid ? r.total / tot * 100 : 0);
+    setText('cLegNet', valid ? W(takeHome) : '\u2014');
+    setText('cLegTax', valid ? W(r.total) : '\u2014');
+
+    setText('ckvIncome', valid ? W(o.income) : '\u2014');
+    setText('ckvExpL', state.exp === 'simple' ? tpl(I.cKvExpLbl, { rate: rstr(o.expRate) }) : I.cKvExpLblActual);
+    setText('ckvExp', valid ? (SIGN + W(r.exp)) : '\u2014');
+    setText('ckvNet', valid ? W(r.net) : '\u2014');
+    setText('ckvDedL', HAS_DEPS ? tpl(I.cKvDedLbl, { n: o.deps }) : I.cKvDedLblNoDeps);
+    setText('ckvDed', valid ? (SIGN + W(r.ded)) : '\u2014');
+    setText('ckvBase', valid ? W(r.base) : '\u2014');
+    setText('ckvTaxL', valid ? tpl(I.cKvTaxLbl, { rate: rstr(r.marginal) }) : I.cKvTaxPlain);
+    setText('ckvTax', valid ? W(r.tax) : '\u2014');
+    var srow = $('cSeRow'); if (srow) srow.hidden = !(SE_RATE > 0);
+    setText('ckvSeL', tpl(I.cKvSeLbl, { rate: rstr(SE_RATE) }));
+    setText('ckvSe', valid && SE_RATE > 0 ? W(r.se) : '\u2014');
+    var lrow = $('cLocalRow'); if (lrow) lrow.hidden = !(LOCAL_RATE > 0);
+    setText('ckvLocal', valid ? W(r.local) : '\u2014');
+    setText('ckvTotal', valid ? W(r.total) : '\u2014');
+    setText('ckvPrepaid', valid ? (SIGN + W(o.prepaid)) : '\u2014');
+    setText('ckvDiff', !valid ? '\u2014' : (refund ? tpl(I.cRefundShort, { amt: W(ad) })
+      : (due ? tpl(I.cDueShort, { amt: W(ad) }) : I.cEvenShort)));
+
+    setHTML('cTableWrap', valid ? tableC(r) : '<p class="row-note">' + I.needInput + '</p>');
+
+    lastC = { o: o, r: r, valid: valid, refund: refund, due: due };
+    renderSummary();
+  }
+
+  function renderSummary() {
+    var a = lastA, b = lastB, c = lastC;
+    if (a) {
+      setText('sumA', a.valid ? W(a.r.net) : '\u2014');
+      setText('sumANote', a.valid ? tpl(I.sumANote, { amt: W(a.o.amt), rate: rstr(a.o.rate) }) : '\u2014');
+    }
+    if (b) {
+      setText('sumB', b.valid ? W(b.r.quote) : '\u2014');
+      setText('sumBNote', b.valid ? tpl(I.sumBNote, { target: W(b.o.target) }) : '\u2014');
+    }
+    if (c) {
+      var ad = Math.abs(c.r.diff);
+      setText('sumC', !c.valid ? '\u2014' : (c.refund ? tpl(I.cRefundShort, { amt: W(ad) })
+        : (c.due ? tpl(I.cDueShort, { amt: W(ad) }) : I.cEvenShort)));
+      setText('sumCNote', c.valid ? tpl(I.sumCNote, { income: W(c.o.income), prepaid: W(c.o.prepaid) }) : '\u2014');
+    }
+  }
+
+  /* ---------- shared UI helpers ---------- */
+  function syncRateChips(boxId, attr, rate) {
+    var box = $(boxId); if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.preset-chip')).forEach(function (c) {
+      c.classList.toggle('is-active', Math.abs(parseFloat(c.getAttribute(attr)) - rate) < 0.005);
+    });
+  }
+  function syncRates(src) {
+    var v = src === 'a' ? $('aRate').value : $('bRate').value;
+    if (src === 'a' && $('bRate')) $('bRate').value = v;
+    if (src === 'b' && $('aRate')) $('aRate').value = v;
+    syncPrepaid();
+  }
+  function syncPrepaid() {
+    if (!prepaidAuto) return;
+    var el = $('cPrepaid');
+    if (!el) return;
+    var inc = num('cIncome', 0), rate = num('aRate', 0);
+    el.value = Math.max(0, round(inc * rate / 100));
+  }
+  function syncDed() {
+    if (!HAS_DEPS) return;
+    var el = $('cDed'); if (!el) return;
+    el.value = (1 + Math.max(0, round(num('cDeps', 0)))) * DEP_DED;
+  }
+  function syncExpBoxes() {
+    var rBox = $('expRateBox'), aBox = $('expAmtBox');
+    if (rBox) rBox.hidden = state.exp !== 'simple';
+    if (aBox) aBox.hidden = state.exp !== 'actual';
+  }
+  function syncVatBox() {
+    var box = $('vatRateBox');
+    if (box) box.hidden = state.vat !== 'on';
+  }
+  function setSeg(containerId, attr, value) {
+    var box = $(containerId);
+    if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.choice-btn')).forEach(function (x) {
+      var on = x.getAttribute(attr) === String(value);
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- toast / copy ---------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+  function copyText(text) {
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(I.copyToast); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(I.copyToast); }, fb);
+    } else { fb(); }
+  }
+  function copyA() {
+    if (!lastA || !lastA.valid) { showToast(I.needInput); return; }
+    var d = lastA, o = d.o, r = d.r;
+    copyText(tpl(I.copyA, {
+      amt: W(o.amt), rate: rstr(o.rate), wh: W(r.wh), tax: W(r.income), local: W(r.local), net: W(r.net), url: I.url
+    }));
+  }
+  function copyB() {
+    if (!lastB || !lastB.valid) { showToast(I.needInput); return; }
+    var d = lastB, o = d.o, r = d.r;
+    copyText(tpl(I.copyB, {
+      target: W(o.target), rate: rstr(o.rate), quote: W(r.quote), wh: W(r.wh),
+      vat: W(r.vat), invoice: W(r.invoice), url: I.url
+    }));
+  }
+  function copyC() {
+    if (!lastC || !lastC.valid) { showToast(I.needInput); return; }
+    var d = lastC, o = d.o, r = d.r;
+    var diffTxt = d.refund ? tpl(I.cRefundShort, { amt: W(-r.diff) })
+      : (d.due ? tpl(I.cDueShort, { amt: W(r.diff) }) : I.cEvenShort);
+    copyText(tpl(I.copyC, {
+      income: W(o.income), exp: W(r.exp), base: W(r.base), total: W(r.total),
+      prepaid: W(o.prepaid), diff: diffTxt, url: I.url
+    }));
+  }
+
+  /* ---------- events ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function activateTab(btn) {
+    tabBtns.forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    var t = btn.getAttribute('data-tab');
+    ['panelA', 'panelB', 'panelC'].forEach(function (pid) {
+      var el = $(pid); if (el) el.hidden = (pid !== 'panel' + t.toUpperCase());
+    });
+    if (t === 'a') renderA(); else if (t === 'b') renderB(); else renderC();
+  }
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { activateTab(btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = tabBtns.indexOf(btn);
+      var next = tabBtns[(i + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+      activateTab(next); next.focus();
+    });
+  });
+
+  var box = $('ratePresetsA');
+  if (box) Array.prototype.slice.call(box.querySelectorAll('.preset-chip')).forEach(function (c) {
+    c.addEventListener('click', function () {
+      $('aRate').value = c.getAttribute('data-rate'); syncRates('a'); renderA(); renderB(); renderC();
+    });
+  });
+  var boxB = $('ratePresetsB');
+  if (boxB) Array.prototype.slice.call(boxB.querySelectorAll('.preset-chip')).forEach(function (c) {
+    c.addEventListener('click', function () {
+      $('bRate').value = c.getAttribute('data-rate'); syncRates('b'); renderB(); renderA(); renderC();
+    });
+  });
+  var vbox = $('vatPresets');
+  if (vbox) Array.prototype.slice.call(vbox.querySelectorAll('.preset-chip')).forEach(function (c) {
+    c.addEventListener('click', function () { $('bVat').value = c.getAttribute('data-vat'); renderB(); });
+  });
+
+  $('aAmt').addEventListener('input', renderA);
+  $('aRate').addEventListener('input', function () { syncRates('a'); renderA(); renderB(); renderC(); });
+  $('bTarget').addEventListener('input', renderB);
+  $('bRate').addEventListener('input', function () { syncRates('b'); renderB(); renderA(); renderC(); });
+  $('bVat').addEventListener('input', renderB);
+
+  var vatSeg = $('vatSeg');
+  if (vatSeg) Array.prototype.slice.call(vatSeg.querySelectorAll('.choice-btn')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.vat = b.getAttribute('data-vat');
+      setSeg('vatSeg', 'data-vat', state.vat);
+      syncVatBox();
+      renderB();
+    });
+  });
+
+  $('cIncome').addEventListener('input', function () { syncPrepaid(); renderC(); });
+  $('cExpRate').addEventListener('input', renderC);
+  $('cExpAmt').addEventListener('input', renderC);
+  $('cDeps').addEventListener('input', function () { syncDed(); renderC(); });
+  $('cDed').addEventListener('input', renderC);
+  $('cPrepaid').addEventListener('input', function () { prepaidAuto = false; renderC(); });
+
+  var expSeg = $('expSeg');
+  if (expSeg) Array.prototype.slice.call(expSeg.querySelectorAll('.choice-btn')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.exp = b.getAttribute('data-exp');
+      setSeg('expSeg', 'data-exp', state.exp);
+      syncExpBoxes();
+      renderC();
+    });
+  });
+
+  var EX = I.ex || {};
+  $('aExample').addEventListener('click', function () {
+    $('aAmt').value = EX.amt; $('aRate').value = EX.rate; syncRates('a'); renderA(); renderB(); renderC();
+  });
+  $('aReset').addEventListener('click', function () {
+    $('aAmt').value = ''; $('aRate').value = ''; renderA();
+  });
+  $('bExample').addEventListener('click', function () {
+    $('bTarget').value = EX.target; $('bRate').value = EX.rate; syncRates('b');
+    $('bVat').value = EX.vat; state.vat = 'on'; setSeg('vatSeg', 'data-vat', 'on'); syncVatBox();
+    renderB(); renderA(); renderC();
+  });
+  $('bReset').addEventListener('click', function () {
+    $('bTarget').value = ''; renderB();
+  });
+  $('cExample').addEventListener('click', function () {
+    $('cIncome').value = EX.income; $('cExpRate').value = EX.expRate; $('cExpAmt').value = EX.expAmt;
+    if (HAS_DEPS) $('cDeps').value = EX.deps; else $('cDed').value = EX.ded;
+    state.exp = 'simple'; setSeg('expSeg', 'data-exp', 'simple'); syncExpBoxes();
+    prepaidAuto = true; syncPrepaid();
+    if (HAS_DEPS) syncDed();
+    renderC();
+  });
+  $('cReset').addEventListener('click', function () {
+    $('cIncome').value = ''; $('cPrepaid').value = ''; prepaidAuto = false;
+    renderC();
+  });
+
+  $('copyA').addEventListener('click', copyA);
+  $('copyB').addEventListener('click', copyB);
+  $('copyC').addEventListener('click', copyC);
+
+  if (!HAS_DEPS) { var db = $('depsBox'); if (db) db.hidden = true; }
+  syncVatBox();
+  syncExpBoxes();
+  renderA();
+  renderB();
+  renderC();
+})();
+
+</script>
+<script type="text/javascript" src="https://s.skimresources.com/js/315282X1804148.skimlinks.js"></script>
+</body>
+</html>
