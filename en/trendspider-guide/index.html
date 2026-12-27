@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>TrendSpider for Beginners: Custom Charts, Automated Technical Analysis, the Market Scanner &amp; Sidekick | kkultem</title>
+  <meta name="description" content="A practical beginner's walkthrough of TrendSpider: how to customize charts into a repeatable template, how automated technical analysis draws trendlines, Fibonacci levels and chart patterns, how the Market Scanner turns an idea into a filter, and what the Sidekick AI assistant is good for. Includes an affiliate disclosure and risk disclaimer.">
+  <link rel="canonical" href="https://kkultem.github.io/en/trendspider-guide/">
+  <meta property="og:site_name" content="kkultem">
+  <meta property="og:title" content="TrendSpider for Beginners: Custom Charts, Automated Analysis, the Market Scanner &amp; Sidekick">
+  <meta property="og:description" content="A practical, no-hype walkthrough of the four TrendSpider features worth learning first — chart customization, automated technical analysis, the Market Scanner and Sidekick AI.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kkultem.github.io/en/trendspider-guide/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TrendSpider for Beginners: Custom Charts, Automated Analysis, Scanner &amp; Sidekick">
+  <meta name="twitter:description" content="A practical, no-hype walkthrough of TrendSpider's chart customization, automated technical analysis, Market Scanner and Sidekick AI.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M32 12a20 20 0 1 0 0 40 20 20 0 0 0 0-40zM12 32h40M32 12c6 6 6 34 0 40M32 12c-6 6-6 34 0 40' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "TrendSpider for Beginners: Custom Charts, Automated Technical Analysis, the Market Scanner, and Sidekick",
+  "description": "A practical beginner's walkthrough of TrendSpider: chart customization, automated technical analysis, the Market Scanner and the Sidekick AI assistant.",
+  "author": { "@type": "Person", "name": "kkultem", "url": "https://kkultem.github.io/en/" },
+  "publisher": { "@type": "Organization", "name": "kkultem", "url": "https://kkultem.github.io/en/" },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "mainEntityOfPage": "https://kkultem.github.io/en/trendspider-guide/",
+  "inLanguage": "en"
+}
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #111827;
+      --ink-2: #475467;
+      --ink-3: #667085;
+      --ink-4: #98a2b3;
+      --line: #e4e7ec;
+      --line-soft: #f0f2f6;
+      --main: #4f46e5;
+      --main-dark: #4338ca;
+      --main-deep: #312e81;
+      --main-soft: #eef2ff;
+      --main-line: #c7d2fe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #e6f7f5;
+      --teal-line: #b5e6e0;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #e3e7ff 0%, rgba(227, 231, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #e0f5f2 0%, rgba(224, 245, 242, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img, svg { display: block; }
+    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 18px; }
+    .wrap-wide { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- topbar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--main-dark); border-color: var(--main-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--main-dark);
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero { padding: 26px 0 8px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--main); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(26px, 5.2vw, 38px); font-weight: 900;
+      letter-spacing: -.035em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 12px 0 0; font-size: 15.5px; color: var(--ink-2); font-weight: 500;
+      line-height: 1.7;
+    }
+    .byline {
+      margin: 14px 0 0; font-size: 12.5px; color: var(--ink-3); font-weight: 700;
+      display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+    }
+    .byline span.dot { color: var(--ink-4); }
+
+    /* ---------- article ---------- */
+    article.post { padding: 8px 0 10px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+      padding: 22px 22px 20px; margin: 16px 0;
+    }
+    .post h2 {
+      margin: 0 0 10px; font-size: clamp(20px, 3.4vw, 25px); font-weight: 900;
+      letter-spacing: -.03em; line-height: 1.3;
+    }
+    .post h3 {
+      margin: 18px 0 6px; font-size: 17px; font-weight: 800; letter-spacing: -.02em;
+    }
+    .post p { margin: 10px 0; font-size: 15.5px; color: var(--ink-2); }
+    .post p strong, .post li strong { color: var(--ink); font-weight: 800; }
+    .post ul, .post ol { margin: 10px 0; padding-left: 22px; color: var(--ink-2); font-size: 15.5px; }
+    .post li { margin: 5px 0; }
+    .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 10px; margin-right: 8px;
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      color: var(--main-dark); font-weight: 900; font-size: 15px;
+      vertical-align: middle;
+    }
+    .lead { font-size: 16.5px !important; color: var(--ink) !important; }
+    .note {
+      border-radius: var(--radius-md); padding: 14px 16px; margin: 14px 0;
+      font-size: 14px; line-height: 1.65; color: var(--ink-2);
+    }
+    .note-disclosure { background: var(--amber-soft); border: 1px solid #fde68a; }
+    .note-tip { background: var(--teal-soft); border: 1px solid var(--teal-line); }
+    .note-warn { background: #fff1f2; border: 1px solid #fecdd3; }
+    .note strong { color: var(--ink); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      background: var(--main-soft); color: var(--main-dark); border: 1px solid var(--main-line);
+      text-decoration: none;
+    }
+    .pill.teal { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal-line); }
+    a.inline { color: var(--main-dark); font-weight: 700; text-decoration: underline; text-decoration-color: var(--main-line); text-underline-offset: 2px; }
+    a.inline:hover { color: var(--main-deep); }
+
+    .cta-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #e6f7f5 100%);
+      border: 1px solid var(--main-line); border-radius: var(--radius-lg);
+      padding: 22px 22px 18px; margin: 16px 0; text-align: center;
+    }
+    .cta-box h2 { margin-top: 0; }
+    .cta-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 8px 0 6px; padding: 13px 22px; border-radius: 14px;
+      background: var(--main); color: #fff; font-weight: 900; font-size: 15.5px;
+      text-decoration: none; box-shadow: 0 10px 24px rgba(79, 70, 229, .28);
+    }
+    .cta-btn:hover { background: var(--main-dark); }
+    .cta-sub { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-3); }
+
+    table.tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    table.tbl th, table.tbl td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--ink-2); }
+    table.tbl th { background: var(--line-soft); color: var(--ink); font-weight: 800; }
+    .tbl-wrap { overflow-x: auto; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--main-dark); border-bottom-color: var(--main-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap-wide topbar-inner">
+    <a class="home-pill" href="/en/">← kkultem Picks</a>
+    <span class="topbar-badge">Guide · Chart research · Dec 2026</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Beginner guide · Chart analysis &amp; research</p>
+    <h1>TrendSpider for Beginners: Custom Charts, Automated Technical Analysis, the Market Scanner, and Sidekick</h1>
+    <p class="hero-sub">A practical walkthrough of the four parts of TrendSpider worth learning first — a chart template that tells the same story every time, automated technical analysis that draws the obvious structure for you, a Market Scanner that turns an idea into a repeatable filter, and the Sidekick AI assistant. No hype, no predictions: just how the tools work and how I'd set them up as a beginner.</p>
+    <p class="byline">By <strong>kkultem</strong> <span class="dot">·</span> December 28, 2026 <span class="dot">·</span> ~9 min read</p>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="post">
+
+  <div class="note note-disclosure">
+    <strong>Affiliate disclosure:</strong> This page contains affiliate links for TrendSpider. If you subscribe through them, I may earn a commission at no extra cost to you. I also have access to TrendSpider through its affiliate/partner program, which is how I'm able to walk through the platform here. I'm writing about the workflow the tools support — not about profits, signals, or what you should buy.
+  </div>
+
+  <div class="card">
+    <h2>What TrendSpider is (and what it isn't)</h2>
+    <p class="lead">TrendSpider is a charting and market-research platform. Its pitch is that a lot of the manual work around a chart — drawing trendlines, marking Fibonacci levels, spotting chart patterns, checking fundamentals, scanning a watchlist — can be automated or at least pre-filled, so you can spend your time thinking instead of clicking.</p>
+    <p>The four areas I'd learn first, and the ones the TrendSpider team itself recommends for beginners, are:</p>
+    <div class="pill-row">
+      <a class="pill" href="#chart-customization">1. Chart customization</a>
+      <a class="pill" href="#automated-technical-analysis">2. Automated technical analysis</a>
+      <a class="pill teal" href="#market-scanner">3. Market Scanner</a>
+      <a class="pill teal" href="#sidekick">4. Sidekick AI</a>
+    </div>
+    <p>One thing to get out of the way: <strong>TrendSpider is a chart analysis system and does not provide trading or investing advice.</strong> It will draw what the chart shows and run whatever you ask it to test — it won't tell you what to do. Everything below is about studying charts, not about making money.</p>
+  </div>
+
+  <div class="card" id="chart-customization">
+    <h2><span class="num">1</span>Chart customization: build one clean template first</h2>
+    <p>The easiest way to make TrendSpider feel complicated is to throw every indicator and widget at your chart on day one. The opposite approach works much better: build <strong>one deliberate chart template</strong>, save it as a workspace, and look at every candidate through the same lens.</p>
+
+    <h3>What you can customize</h3>
+    <ul>
+      <li><strong>Chart types and views:</strong> standard candlesticks plus TrendSpider's <strong>Raindrop® charts</strong>, which use volume-weighted candles to show where volume was distributed inside each period.</li>
+      <li><strong>Indicators:</strong> a built-in library of 200+ indicators (moving averages, RSI, MACD, volume tools and more), additional indicators from the TrendSpider Store, and even custom indicators written in JavaScript — which Sidekick can help you generate.</li>
+      <li><strong>Layouts and workspaces:</strong> show one to four charts at once, use a Multi Symbol View, and save layouts so your setup comes back exactly as you left it.</li>
+      <li><strong>Multi-timeframe analysis:</strong> overlay indicators, patterns, and trendlines from a higher timeframe onto your working chart, so longer-term context sits next to the shorter-term setup.</li>
+      <li><strong>Anchored studies:</strong> AVWAP (anchored VWAP), Anchored Volume-by-Price, Anchored OBV and similar studies from a starting point you choose.</li>
+      <li><strong>Relative performance and relative strength:</strong> compare a symbol against a benchmark or other symbols directly on the chart.</li>
+    </ul>
+
+    <h3>How I'd set up a starter template</h3>
+    <ol>
+      <li>Pick a daily chart for the symbol and add a long-term moving average (for example a 200-period SMA) plus volume.</li>
+      <li>Turn on <strong>Relative Strength</strong> against a broad index so you can see whether the symbol is keeping up with the market.</li>
+      <li>Add one Short-term indicator you actually understand — RSI or a faster moving average — and stop there.</li>
+      <li>Save the layout as a workspace named something like "Daily — clean". When you open a new symbol, apply that workspace before you look at anything else.</li>
+    </ol>
+
+    <div class="note note-tip">
+      <strong>Why this matters:</strong> Customization is only useful if it makes charts comparable. A saved workspace means every chart you open has the same yardsticks, so you're comparing the setup to your process — not comparing one chart to another from memory.
+    </div>
+  </div>
+
+  <div class="card" id="automated-technical-analysis">
+    <h2><span class="num">2</span>Automated technical analysis: let the algorithm draw the obvious lines</h2>
+    <p>Classic charting means drawing every trendline, swing point, and Fibonacci grid by hand. TrendSpider's automated technical analysis does a first pass for you, using algorithms whose settings you can adjust. Think of it as a fast, consistent assistant — then verify with your own eyes.</p>
+
+    <h3>What the automation covers</h3>
+    <ul>
+      <li><strong>Automated trendlines:</strong> identifies and displays qualifying trendlines using configurable analysis settings, so you can see the structure the algorithm considers meaningful.</li>
+      <li><strong>Automated Fibonacci retracements:</strong> anchors retracement levels to algorithmically selected swing points, and you can customize how the levels are presented.</li>
+      <li><strong>Chart pattern recognition:</strong> detects classical chart formations (head-and-shoulders, cup-and-handle and similar) alongside candlestick patterns. Detection settings are adjustable so the pattern finder matches the style you're studying.</li>
+      <li><strong>Anchored indicators:</strong> apply AVWAP, Anchored Volume-by-Price, Anchored OBV and other studies from a chosen starting point — useful when a chart has an obvious event date.</li>
+    </ul>
+
+    <h3>How to use it without getting lazy</h3>
+    <ol>
+      <li>Open the chart and read the automated trendlines and patterns <strong>before</strong> you form an opinion.</li>
+      <li>Open the detection settings and adjust sensitivity once. The default is a starting point, not gospel — a line the algorithm draws is a hypothesis about structure.</li>
+      <li>Ask yourself whether the line still makes sense if you nudge it. If a trendline only "works" to the pixel, treat it as decoration.</li>
+      <li>Confirm anything that looks important with the multi-timeframe view: does the same level show up on the weekly chart?</li>
+    </ol>
+
+    <div class="note note-warn">
+      <strong>Reality check:</strong> An automated pattern is not a signal. Backtests and pattern detections describe the past; they don't guarantee what happens next. TrendSpider itself warns that trading and investing involve a significant risk of losing your principal.
+    </div>
+  </div>
+
+  <div class="card" id="market-scanner">
+    <h2><span class="num">3</span>Market Scanner: turn an idea into a repeatable filter</h2>
+    <p>Scanning is where TrendSpider starts to feel like a research desk instead of a chart app. The <strong>Market Scanner</strong> lets you combine technical, fundamental, and event-based conditions, across symbols and timeframes, and run them on live data — with no coding.</p>
+
+    <h3>What it can do</h3>
+    <ul>
+      <li><strong>Multi-factor scans:</strong> mix chart patterns, indicators, financial data, and several timeframes on one screen.</li>
+      <li><strong>Visual editor or templates:</strong> build from scratch, adapt a template, or import a scanner from the TrendSpider Store.</li>
+      <li><strong>Natural language:</strong> describe the scan in plain English and let Sidekick build it for you.</li>
+      <li><strong>Scheduled scans:</strong> save a scan and have it run automatically on a schedule you set.</li>
+      <li><strong>Market Maps and Smart Lists:</strong> compare symbols visually, spot outliers, and start from automatically maintained groups of symbols by market activity, sector, or industry.</li>
+    </ul>
+
+    <h3>A simple first scan you can build in a few minutes</h3>
+    <p>TrendSpider's own documentation uses this example, and it's a good starter because it combines two timeframes:</p>
+    <div class="note note-tip">
+      <strong>Example conditions:</strong> stocks above their daily 200-period moving average, with an hourly RSI below 30.
+      <br>Translation: the longer-term trend is up, but the shorter-term momentum is stretched to the downside. That's a screening idea to study — not a buy list.
+    </div>
+    <ol>
+      <li>Open the Market Scanner and start a new scan (or just tell Sidekick: "Build a scan for S&amp;P 500 stocks trading above their daily 200-period moving average with an hourly RSI below 30.").</li>
+      <li>Save the scan with a descriptive name, e.g. <em>Daily uptrend + hourly pullback</em>.</li>
+      <li>Add it to a schedule so it checks for new matches without you staring at the screen.</li>
+      <li>When the scan returns matches, open each one in your saved workspace (from section 1) and look at the chart the same way every time.</li>
+    </ol>
+
+    <h3>A neat trick: "find charts like this one"</h3>
+    <p>If you're looking at a chart and like its shape, you can ask Sidekick to analyse it, turn its characteristics into scan conditions, and find other symbols that match. You still own the conditions — you can inspect, tweak, save, or reuse them — which is exactly how a scanner should work.</p>
+  </div>
+
+  <div class="card" id="sidekick">
+    <h2><span class="num">4</span>Sidekick: an AI analyst that can actually operate the platform</h2>
+    <p><strong>Sidekick</strong> is TrendSpider's built-in AI assistant. The important difference from a general-purpose chatbot is that it works inside your workspace: it can see your charts, drawings, and indicators, review backtest results, and turn a request into a real object in the platform — a scanner, an indicator, an alert, or a strategy.</p>
+
+    <h3>What people use it for</h3>
+    <ul>
+      <li><strong>Research and analysis:</strong> ask about a chart, a company, fundamentals, filings, or options data, and get an answer grounded in TrendSpider's data.</li>
+      <li><strong>Idea generation:</strong> build and run scans, review the matches, and refine the search.</li>
+      <li><strong>Strategy development:</strong> describe rules in plain language, run a backtest, and compare the results — for example, "build a trend-following strategy for Apple and compare it with buy-and-hold."</li>
+      <li><strong>Tools that persist:</strong> ask it to build a scanner, code an indicator in JavaScript, or create an alert; the result lives in TrendSpider, not in a chat window.</li>
+      <li><strong>Deep Research:</strong> research several symbols in parallel so you can compare them side by side.</li>
+    </ul>
+
+    <h3>Beginner-friendly prompts to try</h3>
+    <ul>
+      <li>"Explain what this chart is showing and mark the key support and resistance levels."</li>
+      <li>"Look at my chart and find other charts that look like it."</li>
+      <li>"Compare the balance sheet of Microsoft and Google for me."</li>
+      <li>"Build a scan for large-cap stocks that are above their 200-day moving average and had a volume spike this week."</li>
+      <li>"Review this strategy's drawdowns and test a different exit rule."</li>
+    </ul>
+
+    <div class="note note-warn">
+      <strong>Keep your judgment:</strong> AI can make mistakes — TrendSpider says so on its own site. Check the numbers behind any answer, and never treat a Sidekick output as a reason to trade. It's a research accelerator, not an oracle.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Putting it together: a 15-minute chart-study routine</h2>
+    <p>Here's the loop I'd use as a beginner. It's entirely about study, and it takes about fifteen minutes per session:</p>
+    <ol>
+      <li><strong>Start with a list.</strong> Open a Smart List or your watchlist — a small, defined group of symbols you actually follow.</li>
+      <li><strong>Let the scanner narrow it.</strong> Run your saved scan (or ask Sidekick to build one) and look at the matches.</li>
+      <li><strong>Open a match in your template.</strong> Apply the saved workspace from section 1 so the chart looks the same as every other one you've studied.</li>
+      <li><strong>Read the automated analysis first.</strong> Look at the trendlines, Fibonacci levels, and patterns the platform drew, and adjust the settings if something looks off.</li>
+      <li><strong>Ask Sidekick one specific question.</strong> Not "should I buy?" — something checkable, like "where did this stock last find support on the weekly chart?" or "what do the last two earnings calls say about margins?"</li>
+      <li><strong>Write down the setup and the risk.</strong> In your own notes, describe what you see and what would make you wrong. A trade plan you write for yourself is study; a prediction you outsourced to an AI is not.</li>
+      <li><strong>Review later.</strong> Come back to your notes in a few weeks and see what the chart did — the point is to learn how you read charts, not to prove anything.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>What I'd skip at first</h2>
+    <ul>
+      <li><strong>Strategy Bots and webhooks.</strong> Automation before you've studied charts is a way to lose money faster. Learn the chart first.</li>
+      <li><strong>Ten indicators on one chart.</strong> More lines don't mean more insight. One trend tool, one momentum tool, volume.</li>
+      <li><strong>Chasing every new feature.</strong> TrendSpider ships a lot — options data, machine-learning models, earnings-call search. Pick the four areas in this guide and get comfortable before exploring.</li>
+      <li><strong>Buying the biggest plan on day one.</strong> Plans differ mostly in limits (workspaces, alerts, scanning frequency, backtest depth), so start where you'll actually use it.</li>
+    </ul>
+  </div>
+
+  <div class="cta-box" id="pricing">
+    <h2>Checking out TrendSpider?</h2>
+    <p>TrendSpider is a paid platform with a trial and several plan tiers (Standard, Premium, Enhanced, Advanced) that differ mainly in limits such as workspaces, alerts, scanning frequency, and Sidekick messages. At the time of writing, TrendSpider's <strong>2026 Holiday Sale</strong> is advertised on its blog as running through <strong>Sunday, December 27, 2026 at 11:59 PM CT</strong>, with up to <strong>67% off yearly plans</strong>. Sale terms and prices change — always check the pricing page for the live details before you buy, and remember that yearly plans renew unless you cancel.</p>
+    <a class="cta-btn" href="https://trendspider.com?_go=kkultem" rel="sponsored noopener" target="_blank">Check TrendSpider pricing →</a>
+    <p class="cta-sub">Affiliate link: if you subscribe through this link I may earn a commission at no extra cost to you. <a class="inline" href="https://trendspider.com/pricing/" rel="noopener" target="_blank">See the official pricing page</a> for current terms.</p>
+  </div>
+
+  <div class="card" id="disclaimer">
+    <h2>Disclosures &amp; disclaimers</h2>
+    <ul>
+      <li><strong>Not financial advice.</strong> This article is for educational purposes only. It is not investment, trading, tax, or legal advice, and nothing here is a recommendation to buy or sell any security.</li>
+      <li><strong>TrendSpider is a chart analysis system</strong> and does not offer trading or investing advice. All product names, features, and terms are TrendSpider's and may change.</li>
+      <li><strong>Risk.</strong> Trading and investing are risky and involve a significant risk of losing your principal. Past performance, backtests, scans, and pattern detections do not guarantee future results.</li>
+      <li><strong>AI can make mistakes.</strong> Sidekick and any automated analysis should be verified against the underlying data before you rely on them.</li>
+      <li><strong>Affiliate relationship.</strong> Some links in this article are affiliate links, and I have access to TrendSpider through its partner/affiliate program. That relationship doesn't change the price you pay, and opinions here are my own.</li>
+    </ul>
+  </div>
+
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">📈 TrendSpider for Beginners · kkultem</p>
+    <p class="footer-disclosure">This is an independent educational guide to TrendSpider's charting and research features. Features and pricing described reflect what was published in December 2026 and may change — check TrendSpider's official site for current details. Affiliate disclosure: this page includes affiliate links and I may earn a commission if you subscribe through them, at no extra cost to you.</p>
+    <nav class="footer-links" aria-label="Site links">
+      <a href="/en/">Home</a><span aria-hidden="true">·</span><a href="/about.html">About</a><span aria-hidden="true">·</span><a href="/privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="/pricing.html">Pricing</a><span aria-hidden="true">·</span><a href="/terms.html">Terms</a><span aria-hidden="true">·</span><a href="/refund.html">Refund Policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 kkultem</p>
+  </div>
+</footer>
+
+</body>
+</html>
