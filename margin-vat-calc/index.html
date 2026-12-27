@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>🏷️ 2027 판매가·마진율·부가세(VAT)·수수료 역산 계산기 — 순이익·손익분기 ROAS, 권장 판매가 30초 | 꿀템 픽스</title>
+  <meta name="description" content="판매가에서 매입원가·플랫폼 수수료·배송비·광고비·부가세 10%를 빼고 순이익이 얼마 남는지, 마진율·마크업·손익분기 ROAS까지 바로 계산해요. 목표 마진율만 넣으면 권장 판매가도 거꾸로 뽑아 주고요. 무료, 로그인 없음.">
+  <link rel="canonical" href="https://kkultem.github.io/margin-vat-calc/">
+  <meta property="og:site_name" content="꿀템 픽스">
+  <meta property="og:title" content="🏷️ 2027 판매가·마진율·부가세·수수료 역산 계산기">
+  <meta property="og:description" content="이 가격에 팔면 얼마 남을까? 마진율·손익분기 ROAS·권장 판매가를 30초에.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkultem.github.io/margin-vat-calc/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🏷️ 2027 판매가·마진율·부가세·수수료 역산 계산기">
+  <meta name="twitter:description" content="판매가·마진율·부가세·수수료·손익분기 ROAS·권장 판매가 30초 계산">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%B7%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="ko" href="https://kkultem.github.io/margin-vat-calc/">
+  <link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/margin-vat-calc/">
+  <link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/margin-vat-calc/">
+  <link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/margin-vat-calc/">
+  <link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/margin-vat-calc/">
+  <link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/margin-vat-calc/">
+  <link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/margin-vat-calc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kkultem.github.io/zh/margin-vat-calc/">
+  <link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/margin-vat-calc/">
+  <link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/margin-vat-calc/">
+  <link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/margin-vat-calc/">
+  <link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/margin-vat-calc/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/margin-vat-calc/#webapp",
+      "name": "2027 판매가·마진율·부가세·수수료 역산 계산기",
+      "url": "https://kkultem.github.io/margin-vat-calc/",
+      "description": "판매가에서 매입원가·플랫폼 수수료·배송비·광고비·부가세 10%를 빼고 순이익이 얼마 남는지, 마진율·마크업·손익분기 ROAS까지 바로 계산해요. 목표 마진율만 넣으면 권장 판매가도 거꾸로 뽑아 주고요. 무료, 로그인 없음.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "부가세 포함이랑 별도는 뭐가 달라요?",
+        "수수료는 판매가에 붙나요, 공급가에 붙나요?",
+        "마진율과 마크업은 어떻게 달라요?",
+        "손익분기 ROAS가 뭐예요?",
+        "권장 판매가는 어떻게 거꾸로 계산하나요?"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "꿀템 픽스",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/margin-vat-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://kkultem.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2027 판매가·마진율·부가세·수수료 역산 계산기",
+          "item": "https://kkultem.github.io/margin-vat-calc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kkultem.github.io/margin-vat-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부가세 포함이랑 별도는 뭐가 달라요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고객이 보는 가격에 부가세가 이미 들어 있으면 '포함'이에요. 30,000원짜리 상품이면 공급가 27,273원 + 부가세 2,727원으로 나뉘고, 내 매출은 공급가 27,273원이 돼요. '별도'는 판매가가 공급가이고 고객이 부가세를 따로 더 내는 경우예요(30,000원 + 부가세 3,000원)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료는 판매가에 붙나요, 공급가에 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 부가세를 뺀 공급가에 수수료율을 곱해요. 쿠팡·스마트스토어처럼 판매가(부가세 포함) 기준으로 수수료를 떼는 곳도 있으니, 실제 정산서와 1~2% 차이가 나면 수수료율을 조금 조정해서 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마진율과 마크업은 어떻게 달라요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "마진율은 판매가에서 순이익이 차지하는 비율(순이익 ÷ 판매가)이고, 마크업은 원가 대비 얼마나 남겼는지(순이익 ÷ 원가)예요. 같은 5,000원이라도 판매가 20,000원이면 마진율 25%, 원가 10,000원이면 마크업 50%가 돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 ROAS가 뭐예요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "광고비를 써서 본전을 뽑는 데 필요한 ROAS(매출 ÷ 광고비)예요. 공급가 27,273원에서 수수료·배송·원가를 빼고 9,545원이 남는다면 손익분기 ROAS는 286%예요. 실제 ROAS가 이보다 높으면 흑자, 낮으면 광고가 손해라는 뜻이에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "권장 판매가는 어떻게 거꾸로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매가에서 수수료와 부가세를 떼고, 매입원가·배송비를 빼고도 목표 마진율이 남도록 방정식을 풀어요. 예를 들어 원가 12,000원, 배송 3,000원, 수수료 10%, 부가세 10% 포함가로 마진율 20%를 원하면 약 24,265원이 나와요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세 납부액은 왜 따로 보여 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "순이익은 부가세를 뺀 공급가 기준으로 계산해요. 부가세는 고객에게서 받았다가 나라에 내는 돈이라 내 매출이 아니에요. 참고로 (공급가 − 매입원가) × 10% 정도를 신고 때 내면 되고, 간이과세자는 업종별 부가가치율을 곱해 더 적게 내요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산기 결과를 그대로 믿어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "플랫폼 수수료·부가세·배송비를 단순화한 참고용 예상치예요. 실제 정산 금액은 플랫폼 정책과 과세 유형에 따라 달라질 수 있으니, 큰 결정 전에는 실제 정산서와 세무사 안내를 확인해 주세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #111827;
+      --ink-2: #475467;
+      --ink-3: #667085;
+      --ink-4: #98a2b3;
+      --line: #e4e7ec;
+      --line-soft: #f0f2f6;
+      --main: #4f46e5;
+      --main-dark: #4338ca;
+      --main-deep: #312e81;
+      --main-soft: #eef2ff;
+      --main-line: #c7d2fe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-deep: #115e59;
+      --teal-soft: #e6f7f5;
+      --teal-line: #b5e6e0;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --tab: var(--main);
+      --tab-dark: var(--main-dark);
+      --tab-soft: var(--main-soft);
+      --tab-line: var(--main-line);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #e3e7ff 0%, rgba(227, 231, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #e0f5f2 0%, rgba(224, 245, 242, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- topbar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--main-dark); border-color: var(--main-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--main-dark);
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--main); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 37px); font-weight: 900;
+      letter-spacing: -.035em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 700px; line-height: 1.65;
+    }
+    .hero-sub strong { color: var(--main-dark); font-weight: 800; }
+
+    /* ---------- tabs ---------- */
+    .tabs {
+      display: flex; gap: 6px; margin: 16px 0 16px; padding: 6px;
+      border-radius: 18px; background: #e8ebf4; border: 1px solid var(--line);
+    }
+    .tab-btn {
+      flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 50px; padding: 9px 10px; border: 0; border-radius: 13px;
+      background: transparent; cursor: pointer;
+      font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2);
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .tab-btn:hover { color: var(--main-dark); }
+    .tab-btn[data-tab="early"]:hover { color: var(--teal-dark); }
+    .tab-btn.is-active { background: #fff; color: var(--main-dark); box-shadow: 0 2px 10px rgba(16, 24, 40, .12); }
+    .tab-btn[data-tab="early"].is-active { color: var(--teal-dark); }
+    .tab-btn .tab-ico { font-size: 18px; line-height: 1; }
+    .tab-panel[hidden] { display: none !important; }
+
+    /* ---------- cards / layout ---------- */
+    .calc-layout {
+      display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      gap: 16px; align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(228, 231, 236, .95);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    main.wrap { padding-bottom: 28px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; }
+    .card-title small { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .quick-hint { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .quick-hint strong { color: var(--tab-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ---------- form ---------- */
+    .form-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+    .form-block:first-of-type { border-top: 0; padding-top: 0; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field-box { min-width: 0; }
+    .field-box.is-full { grid-column: 1 / -1; }
+    .f-label {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em;
+    }
+    .f-hint { font-size: 11px; font-weight: 600; color: var(--ink-4); }
+    .input-wrap { position: relative; display: flex; align-items: center; margin-top: 7px; }
+    .input-wrap input, .input-wrap select, .field-box > input, .field-box > select {
+      width: 100%; height: 46px; padding: 0 12px;
+      border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fbfcfe; font-size: 15px; font-weight: 700;
+      color: var(--ink); outline: 0;
+      font-variant-numeric: tabular-nums;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input-wrap input { padding-right: 34px; text-align: right; }
+    .input-wrap .unit { position: absolute; right: 11px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); pointer-events: none; }
+    .input-wrap input:focus, .input-wrap select:focus, .field-box > input:focus, .field-box > select:focus {
+      border-color: var(--tab); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12);
+    }
+    #panelEarly .input-wrap input:focus, #panelEarly .field-box > input:focus, #panelEarly select:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14);
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .field-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .field-note strong { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* segmented choices */
+    .seg { display: flex; width: 100%; margin-top: 7px; padding: 4px; gap: 4px; background: #eff1f7; border: 1px solid var(--line); border-radius: 12px; }
+    .choice-btn {
+      flex: 1 1 0; min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 9px;
+      background: transparent; cursor: pointer;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.02em;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .choice-btn:hover { color: var(--tab-dark); }
+    .choice-btn.is-active { background: #fff; color: var(--tab-dark); box-shadow: 0 2px 8px rgba(16, 24, 40, .12); }
+    .choice-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+    .choice-grid-5 .choice-btn { height: 42px; border: 1.5px solid var(--line); border-radius: 11px; background: #fbfcfe; }
+    .choice-grid-5 .choice-btn.is-active { border-color: var(--tab); background: var(--tab-soft); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelSeverance .choice-grid-5 .choice-btn.is-active { border-color: var(--main); background: var(--main-soft); box-shadow: 0 0 0 3px rgba(79, 70, 229, .12); }
+
+    /* action buttons */
+    .btn-row { display: flex; gap: 8px; margin-top: 16px; }
+    .btn-ghost {
+      flex: 1 1 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fff; cursor: pointer; font-size: 14px; font-weight: 800; color: var(--ink-2);
+      letter-spacing: -.01em; transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .btn-ghost:active { transform: scale(.985); }
+
+    /* ---------- result ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--tab-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: clamp(18px, 4.2vw, 22px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .result-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; color: var(--tab-dark);
+      background: var(--tab-soft); border: 1px solid var(--tab-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      color: #fff; box-shadow: 0 10px 22px rgba(49, 46, 129, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+    }
+    .total-panel.is-unemp {
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2db5a8 100%);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .9; letter-spacing: .01em; }
+    .total { margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+    .total-value { font-size: clamp(28px, 8vw, 38px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 17px; font-weight: 800; opacity: .92; }
+    .side-box {
+      margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 1px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .22); min-width: 0;
+    }
+    .side-cap { font-size: 11px; font-weight: 700; opacity: .9; }
+    .side-box strong { font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .side-sub { font-size: 11px; font-weight: 700; opacity: .88; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .annual-line {
+      margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .22);
+      font-size: 12.5px; font-weight: 600; opacity: .96;
+    }
+    .annual-line strong { font-size: 14.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .annual-sub { opacity: .82; font-size: 11px; }
+
+    .not-eligible {
+      border-radius: 18px; padding: 18px 16px;
+      background: #fff7ed; border: 1.5px solid #fed7aa; color: #9a3412;
+    }
+    .not-eligible strong { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 4px; }
+    .not-eligible p { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.65; }
+
+    /* composition bar */
+    .composition { margin-top: 15px; }
+    .comp-bar { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; background: #edf0f6; box-shadow: inset 0 1px 2px rgba(16, 24, 40, .06); }
+    .comp-seg { display: block; height: 100%; transition: width .25s ease; }
+    .seg-net { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .seg-tax { background: #f59e0b; }
+    .seg-local { background: #fcd34d; }
+    .comp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .comp-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .comp-legend b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-net { background: #4f46e5; }
+    .dot-tax { background: #f59e0b; }
+    .dot-local { background: #fcd34d; }
+
+    /* breakdown */
+    .break-head { margin: 20px 0 6px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .break-head .step-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--tab-soft); color: var(--tab-dark); font-size: 11px; font-weight: 900; }
+    .break-group { padding: 2px 0 4px; }
+    .kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line-soft); font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .kv-row:first-child { border-top: 0; }
+    .kv-row b { font-size: 13.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+    .kv-row.is-sub { padding-left: 10px; font-size: 12.5px; color: var(--ink-3); }
+    .kv-row.is-sub b { font-size: 12.5px; color: var(--ink-2); }
+    .kv-row.is-minus b { color: #b45309; }
+    .kv-row.is-total { border-top: 1.5px solid var(--line); margin-top: 2px; padding-top: 12px; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .kv-row.is-total b { font-size: 16px; font-weight: 900; color: var(--main-deep); }
+    .result-card.theme-teal .kv-row.is-total b { color: var(--teal-deep); }
+    .kv-row.is-total.is-strong b { font-size: 18px; }
+    .row-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .row-note:empty { display: none; }
+    .break-note { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.6; }
+
+    .copy-btn {
+      width: 100%; height: 48px; margin-top: 14px; border: 0; border-radius: var(--radius-md);
+      background: var(--ink); color: #fff; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+      transition: opacity .15s ease, transform .1s ease;
+    }
+    .copy-btn:hover { opacity: .88; }
+    .copy-btn:active { transform: scale(.985); }
+
+    /* day table */
+    .day-table-wrap { margin-top: 10px; overflow-x: auto; }
+    .day-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .day-table th, .day-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .day-table th { font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .day-table th:first-child { border-radius: 10px 0 0 0; text-align: left; padding-left: 10px; }
+    .day-table th:last-child { border-radius: 0 10px 0 0; }
+    .day-table td { font-weight: 700; color: var(--ink-2); }
+    .day-table td:first-child { text-align: left; padding-left: 10px; color: var(--ink-2); font-weight: 800; }
+    .day-table td.is-current { background: var(--teal-soft); color: var(--teal-dark); font-weight: 900; box-shadow: inset 0 0 0 1.5px var(--teal-line); border-radius: 8px; }
+    .day-table th.is-current { background: var(--teal-soft); color: var(--teal-dark); }
+
+    /* ---------- summary ---------- */
+    .summary-card {
+      margin-top: 16px; border-radius: var(--radius-lg); padding: 22px 20px 18px;
+      color: #fff; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 135%);
+      box-shadow: 0 22px 46px -26px rgba(30, 27, 75, .55);
+    }
+    .summary-card::before {
+      content: ""; position: absolute; top: -120px; right: -80px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(129, 140, 248, .45), rgba(129, 140, 248, 0)); pointer-events: none;
+    }
+    .summary-head { position: relative; z-index: 1; }
+    .summary-eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: #a5b4fc; }
+    .summary-head h2 { margin: 0; font-size: clamp(18px, 3.6vw, 22px); font-weight: 900; letter-spacing: -.03em; }
+    .summary-head p { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #c7d2fe; }
+    .summary-grid {
+      position: relative; z-index: 1; display: flex; align-items: stretch; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .summary-item {
+      flex: 1 1 180px; min-width: 0; padding: 14px 15px; border-radius: 15px;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+    }
+    .summary-item span { display: block; font-size: 12px; font-weight: 700; color: #c7d2fe; }
+    .summary-item strong { display: block; margin-top: 4px; font-size: clamp(17px, 3.4vw, 21px); font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .summary-item small { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: #a5b4fc; }
+    .summary-item.is-total { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .26); }
+    .summary-item.is-total strong { color: #fff; }
+    .summary-op { display: grid; place-items: center; flex: 0 0 18px; font-size: 20px; font-weight: 800; color: #a5b4fc; }
+
+    /* ---------- basis ---------- */
+    .basis-card { margin-top: 16px; }
+    .basis-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .basis-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line-soft);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55;
+    }
+    .basis-list li b { color: var(--ink); font-weight: 800; }
+    .basis-list li span { color: var(--ink-3); font-size: 11.5px; }
+    .basis-note { margin: 11px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.65; }
+
+    /* ---------- FAQ ---------- */
+    .faq-card { margin-top: 16px; }
+    .faq-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -.03em; }
+    .faq-card .faq-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+    .faq-card details { border-top: 1px solid var(--line-soft); padding: 13px 0; }
+    .faq-card details:first-of-type { border-top: 0; }
+    .faq-card summary {
+      list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); line-height: 1.5;
+    }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-card summary::after { content: "+"; flex: none; font-size: 19px; font-weight: 700; color: var(--main); line-height: 1.2; }
+    .faq-card details[open] summary::after { content: "−"; }
+    .faq-card details p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); font-weight: 500; }
+
+    /* ---------- affiliate ---------- */
+    .aff-zone { margin-top: 16px; }
+    .aff-zone-title { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .aff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .aff-card {
+      padding: 15px 16px 13px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column;
+    }
+    .aff-badge {
+      align-self: flex-start; display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .aff-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.42; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.55; }
+    .aff-go { margin-left: auto; flex: none; font-size: 19px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    /* ---------- cross links / banners ---------- */
+    .home-banner {
+      margin-top: 12px; display: flex; align-items: center; gap: 13px;
+      padding: 15px 17px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #f5f6ff 100%);
+      border: 1.5px solid var(--main-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:first-of-type { margin-top: 20px; }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #eef2ff; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 19px; color: var(--main-dark); flex: none; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--main-dark); border-bottom-color: var(--main-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #111827; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    :focus-visible { outline: 3px solid rgba(79, 70, 229, .5); outline-offset: 2px; }
+    #panelEarly :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .field-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+      .field-grid.cols-3 .field-box.is-full { grid-column: 1 / -1; }
+      .tabs { gap: 4px; padding: 5px; border-radius: 16px; }
+      .tab-btn { font-size: 14px; min-height: 46px; gap: 5px; }
+      .tab-btn .tab-ico { font-size: 16px; }
+      .aff-grid { grid-template-columns: 1fr; }
+      .summary-op { display: none; }
+      .summary-item { flex: 1 1 100%; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 420px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .choice-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .choice-grid-5 .choice-btn { font-size: 11.5px; }
+      .total-value { font-size: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ---------- margin-vat-calc additions ---------- */
+    .tab-btn[data-tab="b"]:hover { color: var(--teal-dark); }
+    .tab-btn[data-tab="b"].is-active { color: var(--teal-dark); }
+    #panelB .input-wrap input:focus, #panelB .field-box > input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14); }
+    #panelB .choice-btn.is-active { color: var(--teal-dark); }
+    #panelB .btn-ghost:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelB .break-head .step-no { background: var(--teal-soft); color: var(--teal-dark); }
+    #panelB .result-eyebrow { color: var(--teal-dark); }
+    #panelB .result-badge { color: var(--teal-dark); background: var(--teal-soft); border-color: var(--teal-line); }
+    #panelB .kv-row.is-total b { color: var(--teal-deep); }
+    #panelB .group-label { border-left-color: var(--teal); }
+    #panelB :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+    #panelB .copy-btn { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+    #panelB .preset-chip:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelB .preset-chip.is-active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelB .sched-table tr.is-final td { background: var(--teal-soft); color: var(--teal-dark); }
+    #panelB .result-card { border-color: rgba(181, 230, 224, .75); }
+    #panelB .total-panel {
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2db5a8 100%);
+    }
+
+    [hidden] { display: none !important; }
+    .field-box[hidden] { display: none !important; }
+    .deduct-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .deduct-note strong { color: var(--ink-2); font-weight: 800; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-chip { padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; }
+    .preset-chip:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .preset-chip.is-active { border-color: var(--tab); background: var(--tab-soft); color: var(--tab-dark); box-shadow: 0 0 0 3px rgba(79, 70, 229, .10); }
+
+    /* KPI tiles (margin, markup, break-even ROAS, ad limit) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 13px; }
+    .kpi { min-width: 0; padding: 10px 10px 9px; border-radius: 13px; background: #fff; border: 1.5px solid var(--line-soft); }
+    .kpi span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-3); line-height: 1.35; }
+    .kpi strong { display: block; margin-top: 3px; font-size: 15px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #panelA .kpi { border-color: var(--main-line); background: linear-gradient(160deg, #fff 0%, var(--main-soft) 100%); }
+    #panelA .kpi strong { color: var(--main-deep); }
+    #panelB .kpi { border-color: var(--teal-line); background: linear-gradient(160deg, #fff 0%, var(--teal-soft) 100%); }
+    #panelB .kpi strong { color: var(--teal-deep); }
+
+    .sched-wrap { margin-top: 10px; max-height: 372px; overflow: auto; border: 1px solid var(--line-soft); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+    .sched-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; min-width: 430px; }
+    .sched-table th, .sched-table td { padding: 8px 8px; text-align: right; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .sched-table th { position: sticky; top: 0; z-index: 1; font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .sched-table th:first-child, .sched-table td:first-child { text-align: left; padding-left: 12px; font-weight: 800; color: var(--ink-2); }
+    .sched-table td { font-weight: 700; color: var(--ink-2); }
+    .sched-table td.is-interest { color: #b45309; }
+    .sched-table td.is-strong { color: var(--ink); font-weight: 800; }
+    .sched-table tr:last-child td { border-bottom: 0; }
+    .sched-table tr.is-final td { background: var(--main-soft); color: var(--main-dark); font-weight: 900; }
+    .hours-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .hours-note strong { color: var(--ink-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .row-note { margin: 0; padding: 14px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); text-align: center; }
+
+    /* ---------- language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar-links { display: flex; flex-wrap: wrap; gap: 2px 4px; justify-content: center; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- script fonts / rtl ---------- */
+    html:not([lang="ko"]) body { word-break: normal; }
+    html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, system-ui, sans-serif; }
+    html[lang="zh"] body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+    html[lang="hi"] body { font-family: "Noto Sans Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif; }
+    html[lang="ar"] body { font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif; }
+    html[dir="rtl"] .side-box { margin-left: 0; margin-right: auto; text-align: left; }
+    html[dir="rtl"] .input-wrap input { padding-right: 12px; padding-left: 34px; text-align: left; direction: ltr; }
+    html[dir="rtl"] .input-wrap .unit { right: auto; left: 11px; }
+    html[dir="rtl"] .field-box > input { direction: ltr; }
+    html[dir="rtl"] .banner-arrow { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
+    html[dir="rtl"] .sched-table th, html[dir="rtl"] .sched-table td { text-align: left; }
+    html[dir="rtl"] .sched-table th:first-child, html[dir="rtl"] .sched-table td:first-child { text-align: right; padding-left: 8px; padding-right: 12px; }
+    html[dir="rtl"] .kv-row b { text-align: left; }
+    html[dir="rtl"] .kpi strong { text-align: right; }
+    html[dir="rtl"] .group-label { padding-left: 0; padding-right: 10px; border-left: 0; border-right: 3px solid var(--tab); }
+
+    /* ---------- narrow screens: never let a card push the page sideways ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: minmax(0, 1fr); }
+      .card, .input-card, .result-card, .summary-card { min-width: 0; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .seg { flex-wrap: wrap; }
+      .choice-btn { flex: 1 1 auto; min-width: 30%; white-space: normal; height: auto; min-height: 38px; padding: 6px 6px; line-height: 1.25; }
+      .kv-row { flex-wrap: wrap; }
+      .kv-row b { max-width: 100%; }
+      .result-title { overflow-wrap: anywhere; }
+      .group-label { font-size: 12.5px; }
+      .kpi strong { font-size: 13.5px; }
+    }
+
+</style>
+<style id="reco-css">
+    /* ===== reco-zone: Tools & Templates ===== */
+    .reco-zone{
+      --reco-accent: var(--main, var(--sky, var(--indigo, #4f46e5)));
+      --reco-accent-dark: var(--main-dark, var(--sky-dark, var(--indigo-700, #4338ca)));
+      --reco-soft: var(--main-soft, var(--sky-soft, var(--indigo-soft, #eef2ff)));
+      --reco-line: var(--main-line, var(--sky-line, var(--indigo-line, #c7d2fe)));
+      margin-top: 28px;
+    }
+    .reco-zone, .reco-zone *{ word-break: normal; overflow-wrap: anywhere; }
+    .reco-zone.wrap{ padding-top: 72px; }
+    .reco-head{ margin: 0 0 14px; }
+    .reco-eyebrow{ margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--reco-accent); }
+    .reco-title{ margin: 0 0 6px; font-size: 21px; font-weight: 900; letter-spacing: -.03em; line-height: 1.32; color: var(--ink); }
+    .reco-sub{ margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.65; color: var(--ink-2); }
+    .reco-prods{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .reco-prod{ display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: var(--radius-lg, 22px); background: linear-gradient(160deg, #ffffff 0%, var(--reco-soft) 100%); border: 1.5px solid var(--reco-line); box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); }
+    .reco-prod-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .reco-badge{ display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .01em; color: var(--reco-accent-dark); background: #fff; border: 1px solid var(--reco-line); }
+    .reco-badge-aff{ color: #c2410c; background: #ffe7d6; border-color: #ffd0b0; }
+    .reco-ico{ width: 40px; height: 40px; border-radius: 12px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; background: #fff; border: 1px solid var(--reco-line); }
+    .reco-name{ margin: 0 0 6px; font-size: 16.5px; font-weight: 900; letter-spacing: -.025em; line-height: 1.35; color: var(--ink); }
+    .reco-desc{ margin: 0; font-size: 13px; font-weight: 600; line-height: 1.62; color: var(--ink-2); }
+    .reco-buys{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 14px; }
+    .reco-buy{ display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 800; line-height: 1.2; text-decoration: none; color: var(--ink); background: #fff; border: 1.5px solid var(--reco-line); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-buy:hover{ transform: translateY(-1px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 10px 24px rgba(16, 24, 40, .12))); }
+    .reco-buy-main{ color: #fff; background: var(--reco-accent); border-color: var(--reco-accent); }
+    .reco-affs{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+    .reco-aff{ display: flex; flex-direction: column; padding: 18px 18px 15px; border-radius: 20px; text-decoration: none; background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%); border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-aff:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 18px 38px rgba(16, 24, 40, .11))); }
+    .reco-aff .reco-ico{ border-color: #ffd7bf; }
+    .reco-aff .reco-name{ font-size: 15.5px; }
+    .reco-aff:hover .reco-name{ color: #c2410c; }
+    .reco-more{ margin-top: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #c2410c; }
+    .reco-go{ display: inline-block; }
+    .reco-note{ margin: 12px 0 0; font-size: 11px; font-weight: 500; line-height: 1.65; color: var(--ink-3); }
+    html[dir="rtl"] .reco-go{ transform: scaleX(-1); }
+    @media (max-width: 640px){
+      .reco-prods, .reco-affs{ grid-template-columns: 1fr; }
+      .reco-title{ font-size: 19px; }
+      .reco-zone.wrap{ padding-top: 52px; }
+    }
+</style>
+
+</head>
+<body>
+<nav class="kk-langbar" aria-label="Language">
+  <div class="kk-langbar-inner">
+    <span class="kk-langbar-label">🌐 Language</span>
+    <div class="kk-langbar-links">
+      <a href="/margin-vat-calc/" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+      <a href="/en/margin-vat-calc/" hreflang="en" lang="en">English</a>
+      <a href="/es/margin-vat-calc/" hreflang="es" lang="es">Español</a>
+      <a href="/fr/margin-vat-calc/" hreflang="fr" lang="fr">Français</a>
+      <a href="/ar/margin-vat-calc/" hreflang="ar" lang="ar">العربية</a>
+      <a href="/pt/margin-vat-calc/" hreflang="pt" lang="pt">Português</a>
+      <a href="/ja/margin-vat-calc/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/zh/margin-vat-calc/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="/de/margin-vat-calc/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/hi/margin-vat-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/id/margin-vat-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    </div>
+  </div>
+</nav>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="home-pill" href="../">← 오늘의 꿀템 PICK</a>
+    <span class="topbar-badge">무료 계산기 · 2027</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">2027 MARGIN & VAT CALCULATOR</p>
+    <h1>🏷️ 판매가·마진율·부가세(VAT) 계산기</h1>
+    <p class="hero-sub">판매가에서 <strong>부가세</strong>와 <strong>플랫폼 수수료</strong>, 매입원가·배송비·광고비를 빼면 진짜 <strong>순이익</strong>이 얼마 남는지 바로 보여 드려요. 목표 마진율만 넣으면 <strong>권장 판매가</strong>를 거꾸로 계산해 드리고요. 숫자는 브라우저 안에서만 돌아요.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 탭 -->
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button type="button" class="tab-btn is-active" id="tabBtnA" role="tab" aria-selected="true" aria-controls="panelA" data-tab="a" tabindex="0"><span class="tab-ico" aria-hidden="true">🏷️</span>마진율·순이익</button>
+    <button type="button" class="tab-btn" id="tabBtnB" role="tab" aria-selected="false" aria-controls="panelB" data-tab="b" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎯</span>권장 판매가 역산</button>
+  </div>
+
+  <!-- ================= 탭 A: 판매가 → 마진율·순이익 ================= -->
+  <section id="panelA" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnA">
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="마진율·순이익 계산 입력">
+        <h2 class="card-title">판매가 넣기 <small>팔면 얼마 남지?</small></h2>
+        <p class="quick-hint">판매가와 원가, 수수료율만 넣으면 순이익·마진율·마크업·손익분기 ROAS가 한 번에 나와요. 부가세가 가격에 포함인지 별도인지 골라 주세요.</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <label class="f-label" for="aPrice">판매가 <span class="f-hint">고객이 보는 가격</span></label>
+            <span class="input-wrap">
+              <input id="aPrice" type="number" inputmode="decimal" min="0" step="100" value="30000" placeholder="예: 30000">
+              <span class="unit">원</span>
+            </span>
+          </div>
+
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box">
+              <span class="f-label">부가세</span>
+              <div class="seg" id="vatSegA" role="group" aria-label="부가세">
+                <button type="button" class="choice-btn is-active" data-vat="in" aria-pressed="true">포함</button>
+                <button type="button" class="choice-btn" data-vat="ex" aria-pressed="false">별도</button>
+              </div>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="aVat">부가세율 <span class="f-hint">보통 10%</span></label>
+              <span class="input-wrap">
+                <input id="aVat" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10">
+                <span class="unit">%</span>
+              </span>
+            </div>
+          </div>
+                    <div class="preset-row" id="vatPresetsA">
+            <button type="button" class="preset-chip is-active" data-vat="10">10% 부가세</button>
+            <button type="button" class="preset-chip" data-vat="0">면세·0%</button>
+          </div>
+
+
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box">
+              <label class="f-label" for="aCost">매입원가 <span class="f-hint">부가세 별도</span></label>
+              <span class="input-wrap">
+                <input id="aCost" type="number" inputmode="decimal" min="0" step="100" value="12000" placeholder="예: 12000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="aFee">플랫폼·결제 수수료 <span class="f-hint">공급가 기준</span></label>
+              <span class="input-wrap">
+                <input id="aFee" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="10">
+                <span class="unit">%</span>
+              </span>
+            </div>
+          </div>
+                    <div class="preset-row" id="feePresetsA">
+            <button type="button" class="preset-chip" data-fee="0">수수료 0%</button>
+            <button type="button" class="preset-chip" data-fee="3">3% 결제</button>
+            <button type="button" class="preset-chip is-active" data-fee="10">10% 마켓</button>
+            <button type="button" class="preset-chip" data-fee="15">15% 해외몰</button>
+          </div>
+
+
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box">
+              <label class="f-label" for="aShip">포장·배송비 <span class="f-hint">건당</span></label>
+              <span class="input-wrap">
+                <input id="aShip" type="number" inputmode="decimal" min="0" step="100" value="3000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="aAds">건당 광고비 <span class="f-hint">없으면 0</span></label>
+              <span class="input-wrap">
+                <input id="aAds" type="number" inputmode="decimal" min="0" step="100" value="2000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+          </div>
+          <p class="deduct-note">수수료는 부가세를 뺀 공급가에 곱해요. 매입원가는 부가세 별도 금액으로 넣으면 매입세액 공제까지 반영해 부가세 납부액을 따로 보여 드려요.</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="aExample">예시 입력</button>
+          <button type="button" class="btn-ghost" id="aReset">초기화</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="마진율·순이익 계산 결과" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">판매가에서 다 빼고 남는 돈</p>
+            <h2 class="result-title" id="aTitle">30,000원 판매 → 순이익 7,545원</h2>
+            <p class="result-sub" id="aSub">공급가 27,273원 · 마진율 25.2%</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">🏷️ 순이익</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap">건당 순이익</p>
+              <p class="total"><span class="total-unit"></span><span class="total-value" id="aBig">7,545</span><span class="total-unit">원</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap">마진율 (순이익 ÷ 판매가)</span>
+              <strong id="aSide">25.2%</strong>
+              <span class="side-sub" id="aSideSub">마크업 50.3% · 손익분기 ROAS 285.7%</span>
+            </div>
+          </div>
+          <p class="annual-line" id="aLine">이 가격에 100개 팔면 순이익 <strong>754,545원</strong> · 손익분기 ROAS 285.7% · 지금 ROAS 1,363.6%</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span>마진율</span><strong id="aKpiMargin">25.2%</strong></div>
+          <div class="kpi"><span>마크업 (원가 대비)</span><strong id="aKpiMarkup">50.3%</strong></div>
+          <div class="kpi"><span>손익분기 ROAS</span><strong id="aKpiRoas">285.7%</strong></div>
+          <div class="kpi"><span>건당 광고 한도</span><strong id="aKpiAd">9,545원</strong></div>
+        </div>
+
+        <div class="composition" aria-label="순이익·원가·비용 구성">
+          <div class="comp-bar" role="img" aria-label="순이익·원가·비용 구성">
+            <span class="comp-seg seg-net" id="aSegNet" style="width:27.67%"></span>
+            <span class="comp-seg seg-tax" id="aSegCost" style="width:44.00%"></span>
+            <span class="comp-seg seg-local" id="aSegOther" style="width:28.33%"></span>
+          </div>
+          <div class="comp-legend">
+            <span><i class="dot dot-net"></i><span>순이익</span> <b id="aLegNet">7,545원</b></span>
+            <span><i class="dot dot-tax"></i><span>매입원가</span> <b id="aLegCost">12,000원</b></span>
+            <span><i class="dot dot-local"></i><span>수수료·배송·광고</span> <b id="aLegOther">7,727원</b></span>
+          </div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>계산 내역</h3>
+        <div class="break-group">
+          <div class="kv-row"><span>판매가</span><b id="akvPrice">30,000원</b></div>
+          <div class="kv-row"><span>공급가 (부가세 제외)</span><b id="akvSupply">27,273원</b></div>
+          <div class="kv-row"><span>매출세액 (부가세)</span><b id="akvVatOut">2,727원</b></div>
+          <div class="kv-row is-minus"><span id="akvFeeL">플랫폼·결제 수수료 (10%)</span><b id="akvFee">−2,727원</b></div>
+          <div class="kv-row is-minus"><span>매입원가</span><b id="akvCost">−12,000원</b></div>
+          <div class="kv-row is-minus"><span>포장·배송비</span><b id="akvShip">−3,000원</b></div>
+          <div class="kv-row is-minus"><span>광고비</span><b id="akvAds">−2,000원</b></div>
+          <div class="kv-row"><span>부가세 납부액 (참고)</span><b id="akvVatDue">1,527원</b></div>
+          <div class="kv-row is-total is-strong"><span>순이익</span><b id="akvProfit">7,545원</b></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span>판매가를 바꾸면?</h3>
+        <div class="sched-wrap" id="aTableWrap">
+<table class="sched-table" aria-label="순이익">
+  <thead>
+  <tr><th scope="col">판매가</th><th scope="col">순이익</th><th scope="col">마진율</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>27,000원</td><td class="is-strong">5,091원</td><td class="is-interest">18.9%</td></tr>
+  <tr><td>28,500원</td><td class="is-strong">6,318원</td><td class="is-interest">22.2%</td></tr>
+  <tr class="is-final"><td>30,000원</td><td class="is-strong">7,545원</td><td class="is-interest">25.2%</td></tr>
+  <tr><td>31,500원</td><td class="is-strong">8,773원</td><td class="is-interest">27.8%</td></tr>
+  <tr><td>33,000원</td><td class="is-strong">10,000원</td><td class="is-interest">30.3%</td></tr>
+  </tbody>
+</table>
+</div>
+        <p class="hours-note" id="aTableNote">지금 넣은 판매가의 90%·95%·100%·105%·110%로 팔았을 때를 비교했어요. 지금 판매가 줄은 진하게 표시했어요.</p>
+
+        <button id="copyA" class="copy-btn" type="button">📋 결과 요약 복사하기</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 탭 B: 목표 마진 → 권장 판매가 역산 ================= -->
+  <section id="panelB" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnB" hidden>
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="권장 판매가 역산 입력">
+        <h2 class="card-title">목표 마진율 넣기 <small>얼마에 팔아야 하지?</small></h2>
+        <p class="quick-hint">원가와 수수료, 배송비는 정해져 있는데 남고 싶은 마진율이 있다면? 목표 마진율을 넣으면 그만큼 남는 판매가를 거꾸로 계산해 드려요.</p>
+
+        <div class="form-block">
+          <div class="field-grid">
+            <div class="field-box">
+              <label class="f-label" for="bCost">매입원가 <span class="f-hint">부가세 별도</span></label>
+              <span class="input-wrap">
+                <input id="bCost" type="number" inputmode="decimal" min="0" step="100" value="12000" placeholder="예: 12000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="bShip">포장·배송비 <span class="f-hint">건당</span></label>
+              <span class="input-wrap">
+                <input id="bShip" type="number" inputmode="decimal" min="0" step="100" value="3000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box">
+              <label class="f-label" for="bFee">플랫폼·결제 수수료 <span class="f-hint">1번 탭과 같이 움직여요</span></label>
+              <span class="input-wrap">
+                <input id="bFee" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="10">
+                <span class="unit">%</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="bVat">부가세율 <span class="f-hint">보통 10%</span></label>
+              <span class="input-wrap">
+                <input id="bVat" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10">
+                <span class="unit">%</span>
+              </span>
+            </div>
+          </div>
+                    <div class="preset-row" id="vatPresetsB">
+            <button type="button" class="preset-chip is-active" data-vat="10">10% 부가세</button>
+            <button type="button" class="preset-chip" data-vat="0">면세·0%</button>
+          </div>
+
+                    <div class="preset-row" id="feePresetsB">
+            <button type="button" class="preset-chip" data-fee="0">수수료 0%</button>
+            <button type="button" class="preset-chip" data-fee="3">3% 결제</button>
+            <button type="button" class="preset-chip is-active" data-fee="10">10% 마켓</button>
+            <button type="button" class="preset-chip" data-fee="15">15% 해외몰</button>
+          </div>
+
+
+          <div class="field-box is-full" style="margin-top:12px">
+            <span class="f-label">부가세</span>
+            <div class="seg" id="vatSegB" role="group" aria-label="부가세">
+              <button type="button" class="choice-btn is-active" data-vat="in" aria-pressed="true">포함</button>
+              <button type="button" class="choice-btn" data-vat="ex" aria-pressed="false">별도</button>
+            </div>
+          </div>
+
+          <div class="field-box is-full" style="margin-top:12px">
+            <label class="f-label" for="bMargin">목표 순이익률 (마진율) <span class="f-hint">판매가 대비</span></label>
+            <span class="input-wrap">
+              <input id="bMargin" type="number" inputmode="decimal" min="0" max="95" step="0.5" value="20">
+              <span class="unit">%</span>
+            </span>
+                      <div class="preset-row" id="marginPresets">
+            <button type="button" class="preset-chip" data-margin="10">10%</button>
+            <button type="button" class="preset-chip is-active" data-margin="20">20%</button>
+            <button type="button" class="preset-chip" data-margin="30">30%</button>
+            <button type="button" class="preset-chip" data-margin="40">40%</button>
+          </div>
+
+          </div>
+          <p class="deduct-note">목표 마진율은 판매가에서 차지하는 순이익 비율이에요. 수수료와 부가세를 감안해 공급가와 부가세를 다시 계산해 드려요.</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="bExample">예시 입력</button>
+          <button type="button" class="btn-ghost" id="bReset">초기화</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="권장 판매가 역산 결과" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">이만큼 남으려면 이 가격에</p>
+            <h2 class="result-title" id="bTitle">목표 마진 20% → 권장 판매가 24,265원</h2>
+            <p class="result-sub" id="bSub">공급가 22,059원 · 순이익 4,853원</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">🎯 권장 판매가</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap" id="bTotalCap">권장 판매가 (부가세 포함)</p>
+              <p class="total"><span class="total-unit"></span><span class="total-value" id="bBig">24,265</span><span class="total-unit">원</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap" id="bSideCap">공급가 (부가세 제외)</span>
+              <strong id="bSide">22,059원</strong>
+              <span class="side-sub" id="bSideSub">부가세 2,206원</span>
+            </div>
+          </div>
+          <p class="annual-line" id="bLine">이 가격에 팔면 수수료 2,206원 · 부가세 2,206원 · 순이익 <strong>4,853원</strong></p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span>목표 마진율</span><strong id="bKpiMargin">20%</strong></div>
+          <div class="kpi"><span>마크업 (원가 대비)</span><strong id="bKpiMarkup">32.4%</strong></div>
+          <div class="kpi"><span>순이익</span><strong id="bKpiProfit">4,853원</strong></div>
+          <div class="kpi"><span id="bKpiFeeL">수수료</span><strong id="bKpiFee">2,206원</strong></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>계산 내역</h3>
+        <div class="break-group">
+          <div class="kv-row"><span>매입원가</span><b id="bkvCost">12,000원</b></div>
+          <div class="kv-row"><span>포장·배송비</span><b id="bkvShip">3,000원</b></div>
+          <div class="kv-row is-minus"><span id="bkvFeeL">플랫폼·결제 수수료 (10%)</span><b id="bkvFee">−2,206원</b></div>
+          <div class="kv-row"><span id="bkvVatL">부가세 (10%)</span><b id="bkvVat">2,206원</b></div>
+          <div class="kv-row"><span>순이익</span><b id="bkvProfit">4,853원</b></div>
+          <div class="kv-row"><span>마진율 (순이익 ÷ 판매가)</span><b id="bkvMargin">20%</b></div>
+          <div class="kv-row is-total is-strong"><span>마크업 (원가 대비)</span><b id="bkvMarkup">32.4%</b></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span>목표 마진 ±5% 비교</h3>
+        <div class="sched-wrap" id="bTableWrap">
+<table class="sched-table" aria-label="권장 판매가">
+  <thead>
+  <tr><th scope="col">목표 마진율</th><th scope="col">권장 판매가</th><th scope="col">공급가</th><th scope="col">순이익</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>15%</td><td class="is-strong">22,449원</td><td>20,408원</td><td class="is-interest">3,367원</td></tr>
+  <tr class="is-final"><td>20%</td><td class="is-strong">24,265원</td><td>22,059원</td><td class="is-interest">4,853원</td></tr>
+  <tr><td>25%</td><td class="is-strong">26,400원</td><td>24,000원</td><td class="is-interest">6,600원</td></tr>
+  </tbody>
+</table>
+</div>
+        <p class="hours-note" id="bTableNote">목표 마진을 5%p 낮추거나 높이면 판매가가 얼마나 달라지는지 나란히 봤어요. 지금 목표 줄은 진하게 표시했어요.</p>
+
+        <button id="copyB" class="copy-btn" type="button">📋 결과 요약 복사하기</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 통합 요약 ================= -->
+  <section class="summary-card" aria-label="한눈에 보는 가격·마진 요약">
+    <div class="summary-head">
+      <p class="summary-eyebrow">AT A GLANCE</p>
+      <h2>한눈에 보는 가격·마진 요약</h2>
+      <p>지금 넣은 숫자 기준이에요. 판매가나 원가를 바꾸면 아래 값도 바로 따라 움직여요.</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item is-total">
+        <span>건당 순이익</span>
+        <strong id="sumA">7,545원</strong>
+        <small id="sumANote">판매가 30,000원 · 마진율 25.2%</small>
+      </div>
+      <div class="summary-item">
+        <span>마진율</span>
+        <strong id="sumB">25.2%</strong>
+        <small id="sumBNote">마크업 50.3%</small>
+      </div>
+      <div class="summary-item">
+        <span>손익분기 ROAS</span>
+        <strong id="sumC">285.7%</strong>
+        <small id="sumCNote">광고비를 9,545원까지 써도 본전</small>
+      </div>
+      <div class="summary-item">
+        <span>권장 판매가</span>
+        <strong id="sumD">24,265원</strong>
+        <small id="sumDNote">목표 마진 20% 기준</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card basis-card" aria-label="계산 기준">
+    <h2 class="card-title">계산 기준 <small>공식과 가정</small></h2>
+    <ul class="basis-list">
+      <li><span><b>부가세 포함/별도</b> 포함: 공급가 = 판매가 ÷ (1 + 부가세율) · 별도: 공급가 = 판매가</span><span>부가세는 내 매출이 아니라 나라에 내는 돈이라 순이익에서는 빼요. 포함이면 판매가에서 부가세를 떼고, 별도면 판매가가 곧 공급가예요</span></li>
+      <li><span><b>수수료</b> 수수료 = 공급가 × 수수료율</span><span>플랫폼·결제 수수료는 부가세를 뺀 공급가에 곱해요. 플랫폼마다 기준이 조금씩 다를 수 있어요</span></li>
+      <li><span><b>순이익·마진율·마크업</b> 순이익 = 공급가 − 매입원가 − 수수료 − 포장·배송비 − 광고비</span><span>마진율 = 순이익 ÷ 판매가 · 마크업 = 순이익 ÷ (매입원가 + 포장·배송비)</span></li>
+      <li><span><b>손익분기 ROAS·광고 한도</b> 손익분기 ROAS = 공급가 ÷ (공급가 − 매입원가 − 수수료 − 배송비) × 100</span><span>광고비를 이 비율보다 적게 쓰면 흑자예요. 건당 광고 한도는 광고비를 빼기 전 남는 돈이에요</span></li>
+      <li><span><b>권장 판매가 역산</b> 판매가 = (매입원가 + 배송비) ÷ ((1 − 수수료율) ÷ (1 + 부가세율) − 목표 마진율)</span><span>부가세 포함 판매가 기준이에요. 별도로 바꾸면 (1 + 부가세율)로 나누는 과정 없이 계산해요</span></li>
+      <li><span><b>부가세 납부액 (참고)</b> 납부액 = 매출세액 − 매입세액 = (공급가 − 매입원가) × 부가세율</span><span>일반과세자 기준 참고값이에요. 간이과세자는 매출 × 업종 부가가치율 × 10%로 따로 계산해요</span></li>
+    </ul>
+    <p class="basis-note">모든 금액은 원 단위로 반올림했어요. 부가세는 일반과세자 기준으로 매출세액에서 매입세액을 뺀 참고값이고, 간이과세자는 업종별 부가가치율을 곱해 따로 계산해요. 플랫폼마다 수수료 기준이 조금씩 다를 수 있으니 실제 정산서와 비교해 보세요. 입력한 값은 브라우저 안에서만 계산되고 어디에도 보내지 않아요.</p>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card faq-card" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <p class="faq-lead">판매가·마진·부가세 계산에서 자주 걸리는 것들만 모았어요.</p>
+    <details>
+      <summary>부가세 포함이랑 별도는 뭐가 달라요?</summary>
+      <p>고객이 보는 가격에 부가세가 이미 들어 있으면 '포함'이에요. 30,000원짜리 상품이면 공급가 27,273원 + 부가세 2,727원으로 나뉘고, 내 매출은 공급가 27,273원이 돼요. '별도'는 판매가가 공급가이고 고객이 부가세를 따로 더 내는 경우예요(30,000원 + 부가세 3,000원).</p>
+    </details>
+    <details>
+      <summary>수수료는 판매가에 붙나요, 공급가에 붙나요?</summary>
+      <p>이 계산기는 부가세를 뺀 공급가에 수수료율을 곱해요. 쿠팡·스마트스토어처럼 판매가(부가세 포함) 기준으로 수수료를 떼는 곳도 있으니, 실제 정산서와 1~2% 차이가 나면 수수료율을 조금 조정해서 보세요.</p>
+    </details>
+    <details>
+      <summary>마진율과 마크업은 어떻게 달라요?</summary>
+      <p>마진율은 판매가에서 순이익이 차지하는 비율(순이익 ÷ 판매가)이고, 마크업은 원가 대비 얼마나 남겼는지(순이익 ÷ 원가)예요. 같은 5,000원이라도 판매가 20,000원이면 마진율 25%, 원가 10,000원이면 마크업 50%가 돼요.</p>
+    </details>
+    <details>
+      <summary>손익분기 ROAS가 뭐예요?</summary>
+      <p>광고비를 써서 본전을 뽑는 데 필요한 ROAS(매출 ÷ 광고비)예요. 공급가 27,273원에서 수수료·배송·원가를 빼고 9,545원이 남는다면 손익분기 ROAS는 286%예요. 실제 ROAS가 이보다 높으면 흑자, 낮으면 광고가 손해라는 뜻이에요.</p>
+    </details>
+    <details>
+      <summary>권장 판매가는 어떻게 거꾸로 계산하나요?</summary>
+      <p>판매가에서 수수료와 부가세를 떼고, 매입원가·배송비를 빼고도 목표 마진율이 남도록 방정식을 풀어요. 예를 들어 원가 12,000원, 배송 3,000원, 수수료 10%, 부가세 10% 포함가로 마진율 20%를 원하면 약 24,265원이 나와요.</p>
+    </details>
+    <details>
+      <summary>부가세 납부액은 왜 따로 보여 주나요?</summary>
+      <p>순이익은 부가세를 뺀 공급가 기준으로 계산해요. 부가세는 고객에게서 받았다가 나라에 내는 돈이라 내 매출이 아니에요. 참고로 (공급가 − 매입원가) × 10% 정도를 신고 때 내면 되고, 간이과세자는 업종별 부가가치율을 곱해 더 적게 내요.</p>
+    </details>
+    <details>
+      <summary>이 계산기 결과를 그대로 믿어도 되나요?</summary>
+      <p>플랫폼 수수료·부가세·배송비를 단순화한 참고용 예상치예요. 실제 정산 금액은 플랫폼 정책과 과세 유형에 따라 달라질 수 있으니, 큰 결정 전에는 실제 정산서와 세무사 안내를 확인해 주세요.</p>
+    </details>
+  </section>
+
+<!-- RECO-ZONE:start -->
+  <section class="reco-zone" id="reco" aria-label="이 계산기와 함께 쓰면 좋은 도구 &amp; 실무 템플릿">
+    <header class="reco-head">
+      <p class="reco-eyebrow">TOOLS &amp; TEMPLATES</p>
+      <h2 class="reco-title">이 계산기와 함께 쓰면 좋은 도구 &amp; 실무 템플릿</h2>
+      <p class="reco-sub">계산은 시작일 뿐이에요. 결과를 실제 생활에 옮기는 데 도움이 되는 실무 템플릿과 도구를 골라 봤어요.</p>
+    </header>
+    <div class="reco-prods">
+      <article class="reco-prod" data-reco="product-12">
+        <div class="reco-prod-top">
+          <span class="reco-badge">실무 템플릿 12호</span>
+          <span class="reco-ico" aria-hidden="true">🛒</span>
+        </div>
+        <h3 class="reco-name">이커머스 사입·구매대행 셀러 SKU 원가·관세·광고 ROAS·재고 OS 2027</h3>
+        <p class="reco-desc">사입·구매대행·이커머스 셀러용 11시트 엑셀 OS. SKU별 착지원가·관부가세, 손익분기 ROAS, 주문·광고·재고 발주점·반품, 12개월 손익까지 한 파일에 담았고 A4 현장양식 PDF 8쪽도 들어 있어요.</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/77z7ste274" target="_blank" rel="sponsored nofollow noopener">Selar · $34.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9523735" target="_blank" rel="sponsored nofollow noopener">BOOTH · 4,200 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/DBYLl" target="_blank" rel="sponsored nofollow noopener">Payhip · US$34.00</a>
+          <a class="reco-buy" href="https://md-marketplace.com/products/이커머스사입-셀러-os-2027-sku-착지원가관세광고-roas재고-회전-엑셀-11시트-현장양식-pdf-8쪽-my487i02" target="_blank" rel="sponsored nofollow noopener">MDMarket · ₩34,000</a>
+          <a class="reco-buy" href="https://takemm.com/paper/view/4697" target="_blank" rel="sponsored nofollow noopener">TMM 페이퍼 · ₩34,000</a>
+        </div>
+      </article>
+      <article class="reco-prod" data-reco="product-3">
+        <div class="reco-prod-top">
+          <span class="reco-badge">실무 템플릿 3호</span>
+          <span class="reco-ico" aria-hidden="true">🏗️</span>
+        </div>
+        <h3 class="reco-name">시공·인테리어 견적·마진 방어 OS 2027</h3>
+        <p class="reco-desc">시공·인테리어·설비 업자용 견적·마진 방어 OS. 영·한 엑셀 9시트(단가표·견적 계산기·추가공사 정산)와 현장 양식 PDF로 하한가·목표가를 자동 계산해요.</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/0q0028qr1w" target="_blank" rel="sponsored nofollow noopener">Selar · $39.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9508844" target="_blank" rel="sponsored nofollow noopener">BOOTH · 4,800 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/oSUjx" target="_blank" rel="sponsored nofollow noopener">Payhip · US$39.00</a>
+          <a class="reco-buy" href="https://md-marketplace.com/products/시공인테리어-견적마진-방어-os-2027-견적-계산기추가공사-정산원가-대비-엑셀-현장-양식-my2ko7au" target="_blank" rel="sponsored nofollow noopener">MDMarket · ₩39,000</a>
+          <a class="reco-buy" href="https://takemm.com/paper/view/4685" target="_blank" rel="sponsored nofollow noopener">TMM 페이퍼 · ₩39,000</a>
+        </div>
+      </article>
+    </div>
+    <div class="reco-affs">
+      <a class="reco-aff" data-reco="aff-makecom" href="https://www.make.com/en/register?pc=kkultem" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">제휴 추천</span>
+          <span class="reco-ico" aria-hidden="true">⚙️</span>
+        </div>
+        <h3 class="reco-name">Make.com</h3>
+        <p class="reco-desc">견적서 발송·입금 확인·장부 정리를 자동으로 이어 주는 노코드 자동화. 반복 업무를 줄이고 일에 집중하세요.</p>
+        <span class="reco-more">자세히 보기 <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-systemeio" href="https://systeme.io/?sa=sa0289369787bd70a899808853016f68f54b2b8afb" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">제휴 추천</span>
+          <span class="reco-ico" aria-hidden="true">🛍️</span>
+        </div>
+        <h3 class="reco-name">systeme.io</h3>
+        <p class="reco-desc">판매 페이지·결제·이메일·쿠폰까지 한 곳에서. 무료로 시작해서 주문 확인과 고객 후속 관리까지 자동으로 돌려 보세요.</p>
+        <span class="reco-more">자세히 보기 <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-pcloud" href="https://partner.pcloud.com/r/160231" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">제휴 추천</span>
+          <span class="reco-ico" aria-hidden="true">☁️</span>
+        </div>
+        <h3 class="reco-name">pCloud</h3>
+        <p class="reco-desc">계약서·세금 서류·영수증을 한곳에 모아 두는 클라우드 저장소. 종합소득세 신고 때 파일 찾느라 헤매지 않도록요.</p>
+        <span class="reco-more">자세히 보기 <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="reco-note">※ 제휴·광고 안내: ‘제휴 추천’ 카드는 제휴(어필리에이트) 링크로, 링크를 통한 가입·결제 시 일정액의 수수료를 받을 수 있어요. 이용자가 내는 금액은 달라지지 않습니다. 템플릿 카드는 직접 만든 디지털 상품이에요.</p>
+  </section>
+  <!-- RECO-ZONE:end -->
+
+
+  <!-- ================= 다른 도구 교차 링크 ================= -->
+  <a class="home-banner" href="../customs-calc/">
+    <span class="banner-ico" aria-hidden="true">📦</span>
+    <span class="banner-text">
+      <strong>해외직구 관세·부가세 계산기</strong>
+      <small>해외에서 사입할 때 드는 관세·부가세까지 한 번에</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../freelance-tax-calc/">
+    <span class="banner-ico" aria-hidden="true">🧾</span>
+    <span class="banner-text">
+      <strong>2027 프리랜서 3.3% 실수령·종합소득세 계산기</strong>
+      <small>사업소득 원천징수·견적가 역산·5월 종합소득세까지</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../">
+    <span class="banner-ico" aria-hidden="true">🛍️</span>
+    <span class="banner-text">
+      <strong>오늘의 꿀템 PICK 메인으로</strong>
+      <small>돈 아끼는 생활 계산기 허브 — 모든 무료 도구 모아보기</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">🏷️ 판매가·마진율·부가세(VAT) 계산기 · 오늘의 꿀템 PICK</p>
+    <p class="footer-disclosure">이 계산기는 판매가·원가·수수료·부가세를 단순화한 참고용 예상치입니다. 실제 정산 금액과 세액은 플랫폼 정책, 과세 유형, 부가세 신고 방식에 따라 달라질 수 있어요.</p>
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="../">홈</a><span aria-hidden="true">·</span><a href="../about.html">사이트 소개</a><span aria-hidden="true">·</span><a href="../privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="../pricing.html">가격 안내</a><span aria-hidden="true">·</span><a href="../terms.html">이용약관</a><span aria-hidden="true">·</span><a href="../refund.html">환불정책</a>
+    </nav>
+    <p class="footer-copy">© 2026 오늘의 꿀템 PICK</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Margin & VAT calculator (strings per language in I18N)
+     · Tab A: selling price -> net profit, margin, markup, break-even ROAS
+     · Tab B: target margin -> recommended selling price (reverse)
+     VAT mode: 'in' = the price you type includes VAT, 'ex' = VAT is added on top.
+     Every calculation stays inside this browser.
+     ============================================================ */
+  var I = {"needInput": "값을 입력해 주세요", "copyToast": "결과 요약을 복사했어요 📋", "aTitleTpl": "{price} 판매 → 순이익 {profit}", "aSubTpl": "공급가 {supply} · 마진율 {margin}%", "aSideSubTpl": "마크업 {markup} · 손익분기 ROAS {roas}", "aLineTpl": "이 가격에 100개 팔면 순이익 <strong>{p100}</strong> · 손익분기 ROAS {roas}% · 지금 ROAS {cur}%", "aLineNoAdsTpl": "이 가격에 100개 팔면 순이익 <strong>{p100}</strong> · 손익분기 ROAS {roas}%", "aKvFeeLbl": "플랫폼·결제 수수료 ({rate}%)", "thPrice": "판매가", "thProfit": "순이익", "thMargin": "마진율", "bTitleTpl": "목표 마진 {margin}% → 권장 판매가 {price}", "bSubTpl": "공급가 {supply} · 순이익 {profit}", "bImpossible": "수수료와 목표 마진이 너무 높아 판매가를 계산할 수 없어요. 수수료나 목표 마진을 낮춰 보세요.", "bCapInc": "권장 판매가 (부가세 포함)", "bCapExc": "권장 판매가 (부가세 별도)", "bSideCapInc": "공급가 (부가세 제외)", "bSideCapExc": "고객 결제가 (부가세 포함)", "bSideSubTpl": "부가세 {vat}", "bLineTpl": "이 가격에 팔면 수수료 {fee} · 부가세 {vat} · 순이익 <strong>{profit}</strong>", "bKvFeeLbl": "플랫폼·결제 수수료 ({rate}%)", "bKvVatLbl": "부가세 ({rate}%)", "thTargetMargin": "목표 마진율", "thPriceB": "권장 판매가", "thSupply": "공급가", "thProfitB": "순이익", "sumANote": "판매가 {price} · 마진율 {margin}", "sumBNote": "마크업 {markup}", "sumCNote": "광고비를 {limit}까지 써도 본전", "sumDNote": "목표 마진 {margin} 기준", "copyA": "[마진·순이익]\n판매가: {price}\n공급가(부가세 제외): {supply}\n부가세: {vat}\n수수료: {fee}\n매입원가: {cost}\n배송비: {ship}\n광고비: {ads}\n부가세 납부액(참고): {vatdue}\n순이익: {profit}\n마진율: {margin} · 마크업: {markup} · 손익분기 ROAS: {roas}\n{url}", "copyB": "[권장 판매가]\n권장 판매가: {price}\n공급가: {supply}\n수수료: {fee}\n부가세: {vat}\n순이익: {profit}\n마진율: {margin} · 마크업: {markup}\n{url}", "locale": "ko-KR", "unit": "원", "unitBefore": false, "def": {"price": 30000, "vat": 10, "cost": 12000, "fee": 10, "ship": 3000, "ads": 2000, "margin": 20}, "ex": {"price": 49800, "vat": 10, "cost": 21000, "fee": 12, "ship": 3500, "ads": 3000, "margin": 25}, "url": "https://kkultem.github.io/margin-vat-calc/"};
+  var LOC = I.locale || 'en-US';
+  var UNIT = I.unit || '';
+  var UNIT_BEFORE = !!I.unitBefore;
+  var nf0 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 0 });
+  var rfmt = new Intl.NumberFormat(LOC, { maximumFractionDigits: 1 });
+  var SIGN = '\u2212';
+  var DASH = '\u2014';
+
+  function round(n) { return Math.round(Number(n) || 0); }
+  function fmt(n) { return nf0.format(round(n)); }
+  function rstr(n) { return rfmt.format(Number(n) || 0); }
+  function W(n) { return UNIT_BEFORE ? (UNIT + fmt(n)) : (fmt(n) + UNIT); }
+  function $(id) { return document.getElementById(id); }
+  function tpl(s, map) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return (map[k] !== undefined && map[k] !== null) ? map[k] : m; });
+  }
+  function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+  function setHTML(id, v) { var el = $(id); if (el) el.innerHTML = v; }
+  function setWidth(id, pct) { var el = $(id); if (el) el.style.width = Math.max(0, Math.min(100, pct)).toFixed(2) + '%'; }
+  function num(id, d) { var el = $(id); var v = el ? Number(el.value) : 0; return isFinite(v) ? v : (d || 0); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var state = { vat: 'in' };
+  var lastA = null, lastB = null;
+
+  /* ---------- Tab A: price -> net profit ---------- */
+  function readA() {
+    return {
+      price: Math.max(0, num('aPrice', 0)),
+      vat: Math.max(0, Math.min(100, num('aVat', 0))),
+      cost: Math.max(0, num('aCost', 0)),
+      fee: Math.max(0, Math.min(100, num('aFee', 0))),
+      ship: Math.max(0, num('aShip', 0)),
+      ads: Math.max(0, num('aAds', 0))
+    };
+  }
+  function calcA(o, price) {
+    var p = price === undefined ? o.price : price;
+    var v = o.vat / 100;
+    var S = state.vat === 'in' ? p / (1 + v) : p;
+    var vatOut = S * v;
+    var buyer = S + vatOut;
+    var fee = S * (o.fee / 100);
+    var vatIn = o.cost * v;
+    var vatDue = vatOut - vatIn;
+    var profit = S - o.cost - o.ship - o.ads - fee;
+    var margin = p > 0 ? profit / p * 100 : 0;
+    var costBase = o.cost + o.ship;
+    var markup = costBase > 0 ? profit / costBase * 100 : 0;
+    var contrib = S - o.cost - o.ship - fee;
+    var beRoas = contrib > 0 ? S / contrib * 100 : 0;
+    var curRoas = o.ads > 0 ? S / o.ads * 100 : 0;
+    return { price: p, S: S, vatOut: vatOut, buyer: buyer, fee: fee, vatIn: vatIn, vatDue: vatDue,
+             profit: profit, margin: margin, markup: markup, contrib: contrib, beRoas: beRoas, curRoas: curRoas };
+  }
+  function tableA(o) {
+    var mults = [0.9, 0.95, 1, 1.05, 1.1];
+    var rows = '';
+    mults.forEach(function (m, i) {
+      var p = o.price * m;
+      var r = calcA(o, p);
+      var cls = i === 2 ? ' class="is-final"' : '';
+      rows += '<tr' + cls + '><td>' + W(p) + '</td><td class="is-strong">' + W(r.profit) +
+        '</td><td class="is-interest">' + rstr(r.margin) + '%</td></tr>';
+    });
+    var head = '<tr><th scope="col">' + esc(I.thPrice) + '</th><th scope="col">' + esc(I.thProfit) +
+      '</th><th scope="col">' + esc(I.thMargin) + '</th></tr>';
+    return '<table class="sched-table" aria-label="' + esc(I.thProfit) + '"><thead>' + head +
+      '</thead><tbody>' + rows + '</tbody></table>';
+  }
+  function renderA() {
+    var o = readA();
+    var r = calcA(o);
+    var valid = o.price > 0;
+
+    setText('aTitle', valid ? tpl(I.aTitleTpl, { price: W(o.price), profit: W(r.profit) }) : I.needInput);
+    setText('aSub', valid ? tpl(I.aSubTpl, { supply: W(r.S), margin: rstr(r.margin) }) : DASH);
+    setText('aBig', valid ? fmt(r.profit) : DASH);
+    setText('aSide', valid ? (rstr(r.margin) + '%') : DASH);
+    setText('aSideSub', valid ? tpl(I.aSideSubTpl, { markup: rstr(r.markup) + '%', roas: r.contrib > 0 ? (rstr(r.beRoas) + '%') : DASH }) : DASH);
+    if (valid) setHTML('aLine', tpl(o.ads > 0 ? I.aLineTpl : I.aLineNoAdsTpl, {
+      p100: W(r.profit * 100), roas: r.contrib > 0 ? rstr(r.beRoas) : DASH, cur: rstr(r.curRoas)
+    })); else setText('aLine', DASH);
+
+    setText('aKpiMargin', valid ? (rstr(r.margin) + '%') : DASH);
+    setText('aKpiMarkup', valid ? (rstr(r.markup) + '%') : DASH);
+    setText('aKpiRoas', valid && r.contrib > 0 ? (rstr(r.beRoas) + '%') : DASH);
+    setText('aKpiAd', valid && r.contrib > 0 ? W(r.contrib) : DASH);
+
+    var other = r.fee + o.ship + o.ads;
+    var denom = Math.max(r.S, o.cost + other, 1e-9);
+    setWidth('aSegNet', valid ? Math.max(0, r.profit) / denom * 100 : 0);
+    setWidth('aSegCost', valid ? o.cost / denom * 100 : 0);
+    setWidth('aSegOther', valid ? other / denom * 100 : 0);
+    setText('aLegNet', valid ? W(r.profit) : DASH);
+    setText('aLegCost', valid ? W(o.cost) : DASH);
+    setText('aLegOther', valid ? W(other) : DASH);
+
+    setText('akvPrice', valid ? W(o.price) : DASH);
+    setText('akvSupply', valid ? W(r.S) : DASH);
+    setText('akvVatOut', valid ? W(r.vatOut) : DASH);
+    setText('akvFeeL', tpl(I.aKvFeeLbl, { rate: rstr(o.fee) }));
+    setText('akvFee', valid ? (SIGN + W(r.fee)) : DASH);
+    setText('akvCost', valid ? (SIGN + W(o.cost)) : DASH);
+    setText('akvShip', valid ? (SIGN + W(o.ship)) : DASH);
+    setText('akvAds', valid ? (SIGN + W(o.ads)) : DASH);
+    setText('akvVatDue', valid ? W(r.vatDue) : DASH);
+    setText('akvProfit', valid ? W(r.profit) : DASH);
+
+    setHTML('aTableWrap', valid ? tableA(o) : '<p class="row-note">' + esc(I.needInput) + '</p>');
+
+    syncChips('vatPresetsA', 'data-vat', o.vat);
+    syncChips('feePresetsA', 'data-fee', o.fee);
+    lastA = { o: o, r: r, valid: valid };
+    renderSummary();
+  }
+
+  /* ---------- Tab B: target margin -> recommended price ---------- */
+  function readB() {
+    return {
+      cost: Math.max(0, num('bCost', 0)),
+      ship: Math.max(0, num('bShip', 0)),
+      fee: Math.max(0, Math.min(100, num('bFee', 0))),
+      vat: Math.max(0, Math.min(100, num('bVat', 0))),
+      margin: Math.max(0, Math.min(95, num('bMargin', 0)))
+    };
+  }
+  function calcB(o, mPct) {
+    var m = (mPct === undefined ? o.margin : mPct) / 100;
+    var f = o.fee / 100, v = o.vat / 100;
+    var k = state.vat === 'in' ? ((1 - f) / (1 + v) - m) : ((1 - f) - m);
+    var base = o.cost + o.ship;
+    var ok = k > 0.0001 && base > 0;
+    var P = ok ? base / k : 0;
+    var S = state.vat === 'in' ? P / (1 + v) : P;
+    var vatAmt = S * v;
+    var fee = S * f;
+    var profit = S - o.cost - o.ship - fee;
+    var markup = base > 0 ? profit / base * 100 : 0;
+    return { ok: ok, k: k, P: P, S: S, vatAmt: vatAmt, fee: fee, profit: profit, markup: markup };
+  }
+  function tableB(o) {
+    var ms = [Math.max(0, o.margin - 5), o.margin, o.margin + 5];
+    var rows = '';
+    ms.forEach(function (m, i) {
+      var r = calcB(o, m);
+      var cls = i === 1 ? ' class="is-final"' : '';
+      rows += '<tr' + cls + '><td>' + rstr(m) + '%</td><td class="is-strong">' + (r.ok ? W(r.P) : DASH) +
+        '</td><td>' + (r.ok ? W(r.S) : DASH) + '</td><td class="is-interest">' + (r.ok ? W(r.profit) : DASH) + '</td></tr>';
+    });
+    var head = '<tr><th scope="col">' + esc(I.thTargetMargin) + '</th><th scope="col">' + esc(I.thPriceB) +
+      '</th><th scope="col">' + esc(I.thSupply) + '</th><th scope="col">' + esc(I.thProfitB) + '</th></tr>';
+    return '<table class="sched-table" aria-label="' + esc(I.thPriceB) + '"><thead>' + head +
+      '</thead><tbody>' + rows + '</tbody></table>';
+  }
+  function renderB() {
+    var o = readB();
+    var r = calcB(o);
+    var ok = r.ok;
+
+    setText('bTitle', ok ? tpl(I.bTitleTpl, { margin: rstr(o.margin), price: W(r.P) }) : I.bImpossible);
+    setText('bSub', ok ? tpl(I.bSubTpl, { supply: W(r.S), profit: W(r.profit) }) : DASH);
+    setText('bTotalCap', state.vat === 'in' ? I.bCapInc : I.bCapExc);
+    setText('bBig', ok ? fmt(r.P) : DASH);
+    setText('bSideCap', state.vat === 'in' ? I.bSideCapInc : I.bSideCapExc);
+    setText('bSide', ok ? W(state.vat === 'in' ? r.S : (r.S + r.vatAmt)) : DASH);
+    setText('bSideSub', ok ? tpl(I.bSideSubTpl, { vat: W(r.vatAmt) }) : DASH);
+    if (ok) setHTML('bLine', tpl(I.bLineTpl, { fee: W(r.fee), vat: W(r.vatAmt), profit: W(r.profit) }));
+    else setText('bLine', ok ? '' : I.bImpossible);
+
+    setText('bKpiMargin', ok ? (rstr(o.margin) + '%') : DASH);
+    setText('bKpiMarkup', ok ? (rstr(r.markup) + '%') : DASH);
+    setText('bKpiProfit', ok ? W(r.profit) : DASH);
+    setText('bKpiFeeL', tpl(I.bKvFeeLbl, { rate: rstr(o.fee) }));
+    setText('bKpiFee', ok ? W(r.fee) : DASH);
+
+    setText('bkvCost', ok ? W(o.cost) : W(o.cost));
+    setText('bkvShip', W(o.ship));
+    setText('bkvFeeL', tpl(I.bKvFeeLbl, { rate: rstr(o.fee) }));
+    setText('bkvFee', ok ? (SIGN + W(r.fee)) : DASH);
+    setText('bkvVatL', tpl(I.bKvVatLbl, { rate: rstr(o.vat) }));
+    setText('bkvVat', ok ? W(r.vatAmt) : DASH);
+    setText('bkvProfit', ok ? W(r.profit) : DASH);
+    setText('bkvMargin', ok ? (rstr(o.margin) + '%') : DASH);
+    setText('bkvMarkup', ok ? (rstr(r.markup) + '%') : DASH);
+
+    setHTML('bTableWrap', tableB(o));
+
+    syncChips('vatPresetsB', 'data-vat', o.vat);
+    syncChips('feePresetsB', 'data-fee', o.fee);
+    syncChips('marginPresets', 'data-margin', o.margin);
+    lastB = { o: o, r: r, ok: ok };
+    renderSummary();
+  }
+
+  function renderSummary() {
+    var a = lastA, b = lastB;
+    if (a) {
+      setText('sumA', a.valid ? W(a.r.profit) : DASH);
+      setText('sumANote', a.valid ? tpl(I.sumANote, { price: W(a.o.price), margin: rstr(a.r.margin) + '%' }) : DASH);
+      setText('sumB', a.valid ? (rstr(a.r.margin) + '%') : DASH);
+      setText('sumBNote', a.valid ? tpl(I.sumBNote, { markup: rstr(a.r.markup) + '%' }) : DASH);
+      setText('sumC', a.valid && a.r.contrib > 0 ? (rstr(a.r.beRoas) + '%') : DASH);
+      setText('sumCNote', a.valid && a.r.contrib > 0 ? tpl(I.sumCNote, { limit: W(a.r.contrib) }) : DASH);
+    }
+    if (b) {
+      setText('sumD', b.ok ? W(b.r.P) : DASH);
+      setText('sumDNote', b.ok ? tpl(I.sumDNote, { margin: rstr(b.o.margin) + '%' }) : I.bImpossible);
+    }
+  }
+
+  /* ---------- shared UI helpers ---------- */
+  function syncChips(boxId, attr, value) {
+    var box = $(boxId); if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.preset-chip')).forEach(function (c) {
+      c.classList.toggle('is-active', Math.abs(parseFloat(c.getAttribute(attr)) - value) < 0.005);
+    });
+  }
+  function setSeg(containerId, attr, value) {
+    var box = $(containerId);
+    if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.choice-btn')).forEach(function (x) {
+      var on = x.getAttribute(attr) === String(value);
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function syncVatRate(src) {
+    var v = src === 'a' ? $('aVat').value : $('bVat').value;
+    if (src === 'a' && $('bVat')) $('bVat').value = v;
+    if (src === 'b' && $('aVat')) $('aVat').value = v;
+  }
+  function syncFee(src) {
+    var v = src === 'a' ? $('aFee').value : $('bFee').value;
+    if (src === 'a' && $('bFee')) $('bFee').value = v;
+    if (src === 'b' && $('aFee')) $('aFee').value = v;
+  }
+
+  /* ---------- toast / copy ---------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+  function copyText(text) {
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(I.copyToast); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(I.copyToast); }, fb);
+    } else { fb(); }
+  }
+  function copyA() {
+    if (!lastA || !lastA.valid) { showToast(I.needInput); return; }
+    var d = lastA, o = d.o, r = d.r;
+    copyText(tpl(I.copyA, {
+      price: W(o.price), supply: W(r.S), vat: W(r.vatOut), fee: W(r.fee), cost: W(o.cost), ship: W(o.ship),
+      ads: W(o.ads), vatdue: W(r.vatDue), profit: W(r.profit), margin: rstr(r.margin) + '%',
+      markup: rstr(r.markup) + '%', roas: r.contrib > 0 ? (rstr(r.beRoas) + '%') : DASH, url: I.url
+    }));
+  }
+  function copyB() {
+    if (!lastB || !lastB.ok) { showToast(I.needInput); return; }
+    var d = lastB, o = d.o, r = d.r;
+    copyText(tpl(I.copyB, {
+      cost: W(o.cost), ship: W(o.ship), fee: W(r.fee), vat: W(r.vatAmt), price: W(r.P), supply: W(r.S),
+      profit: W(r.profit), margin: rstr(o.margin) + '%', markup: rstr(r.markup) + '%', url: I.url
+    }));
+  }
+
+  /* ---------- tabs ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function activateTab(btn) {
+    tabBtns.forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    var t = btn.getAttribute('data-tab');
+    ['panelA', 'panelB'].forEach(function (pid) {
+      var el = $(pid); if (el) el.hidden = (pid !== 'panel' + t.toUpperCase());
+    });
+    if (t === 'a') renderA(); else renderB();
+  }
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { activateTab(btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = tabBtns.indexOf(btn);
+      var next = tabBtns[(i + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+      activateTab(next); next.focus();
+    });
+  });
+
+  /* ---------- preset chips ---------- */
+  function bindChips(boxId, attr, fn) {
+    var box = $(boxId);
+    if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.preset-chip')).forEach(function (c) {
+      c.addEventListener('click', function () { fn(c.getAttribute(attr)); });
+    });
+  }
+  bindChips('vatPresetsA', 'data-vat', function (v) { $('aVat').value = v; syncVatRate('a'); renderA(); renderB(); });
+  bindChips('vatPresetsB', 'data-vat', function (v) { $('bVat').value = v; syncVatRate('b'); renderB(); renderA(); });
+  bindChips('feePresetsA', 'data-fee', function (v) { $('aFee').value = v; syncFee('a'); renderA(); renderB(); });
+  bindChips('feePresetsB', 'data-fee', function (v) { $('bFee').value = v; syncFee('b'); renderB(); renderA(); });
+  bindChips('marginPresets', 'data-margin', function (v) { $('bMargin').value = v; renderB(); });
+
+  /* ---------- VAT mode (shared by both tabs) ---------- */
+  function setVatMode(mode) {
+    state.vat = mode;
+    setSeg('vatSegA', 'data-vat', mode);
+    setSeg('vatSegB', 'data-vat', mode);
+    renderA(); renderB();
+  }
+  ['vatSegA', 'vatSegB'].forEach(function (id) {
+    var seg = $(id);
+    if (!seg) return;
+    Array.prototype.slice.call(seg.querySelectorAll('.choice-btn')).forEach(function (b) {
+      b.addEventListener('click', function () { setVatMode(b.getAttribute('data-vat')); });
+    });
+  });
+
+  /* ---------- inputs ---------- */
+  $('aPrice').addEventListener('input', renderA);
+  $('aVat').addEventListener('input', function () { syncVatRate('a'); renderA(); renderB(); });
+  $('aCost').addEventListener('input', renderA);
+  $('aFee').addEventListener('input', function () { syncFee('a'); renderA(); renderB(); });
+  $('aShip').addEventListener('input', renderA);
+  $('aAds').addEventListener('input', renderA);
+
+  $('bCost').addEventListener('input', renderB);
+  $('bShip').addEventListener('input', renderB);
+  $('bFee').addEventListener('input', function () { syncFee('b'); renderB(); renderA(); });
+  $('bVat').addEventListener('input', function () { syncVatRate('b'); renderB(); renderA(); });
+  $('bMargin').addEventListener('input', renderB);
+
+  /* ---------- example / reset ---------- */
+  var EX = I.ex || {};
+  $('aExample').addEventListener('click', function () {
+    $('aPrice').value = EX.price; $('aCost').value = EX.cost; $('aFee').value = EX.fee;
+    $('aShip').value = EX.ship; $('aAds').value = EX.ads; $('aVat').value = EX.vat;
+    $('bCost').value = EX.cost; $('bShip').value = EX.ship; $('bFee').value = EX.fee;
+    $('bVat').value = EX.vat; $('bMargin').value = EX.margin;
+    state.vat = 'in'; setSeg('vatSegA', 'data-vat', 'in'); setSeg('vatSegB', 'data-vat', 'in');
+    renderA(); renderB();
+  });
+  $('aReset').addEventListener('click', function () {
+    $('aPrice').value = ''; $('aCost').value = ''; $('aFee').value = ''; $('aShip').value = ''; $('aAds').value = '';
+    renderA();
+  });
+  $('bExample').addEventListener('click', function () {
+    $('bCost').value = EX.cost; $('bShip').value = EX.ship; $('bFee').value = EX.fee;
+    $('bVat').value = EX.vat; $('bMargin').value = EX.margin;
+    state.vat = 'in'; setSeg('vatSegA', 'data-vat', 'in'); setSeg('vatSegB', 'data-vat', 'in');
+    renderB(); renderA();
+  });
+  $('bReset').addEventListener('click', function () {
+    $('bCost').value = ''; $('bShip').value = ''; $('bMargin').value = '';
+    renderB();
+  });
+
+  $('copyA').addEventListener('click', copyA);
+  $('copyB').addEventListener('click', copyB);
+
+  renderA();
+  renderB();
+})();
+
+</script>
+<script type="text/javascript" src="https://s.skimresources.com/js/315282X1804148.skimlinks.js"></script>
+</body>
+</html>
