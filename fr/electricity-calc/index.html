@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>⚡ Calculateur de facture d’électricité 2027 — tarif unique ou progressif, prix du kWh et consommation des appareils en 30 secondes | 꿀템 픽스</title>
+  <meta name="description" content="Entrez vos kWh du mois et voyez ce que votre électricité coûte vraiment : part consommation, abonnement et taxes, tout est détaillé. Choisissez un tarif unique ou progressif et ajoutez la puissance de n'importe quel appareil (radiateur soufflant, couverture chauffante, clim, sèche-linge) pour savoir ce qu'il ajoute chaque mois. Gratuit, sans inscription.">
+  <link rel="canonical" href="https://kkultem.github.io/fr/electricity-calc/">
+  <meta property="og:site_name" content="꿀템 픽스">
+  <meta property="og:title" content="⚡ Calculateur de facture d’électricité et de consommation">
+  <meta property="og:description" content="Combien coûte vraiment votre kWh ? Tarif unique ou progressif, abonnement, taxes — et ce que chaque appareil ajoute.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkultem.github.io/fr/electricity-calc/">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="⚡ Calculateur de facture d’électricité et de consommation">
+  <meta name="twitter:description" content="Facture d’électricité, tarif progressif et consommation des appareils en 30 secondes">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="ko" href="https://kkultem.github.io/electricity-calc/">
+  <link rel="alternate" hreflang="en" href="https://kkultem.github.io/en/electricity-calc/">
+  <link rel="alternate" hreflang="es" href="https://kkultem.github.io/es/electricity-calc/">
+  <link rel="alternate" hreflang="fr" href="https://kkultem.github.io/fr/electricity-calc/">
+  <link rel="alternate" hreflang="ar" href="https://kkultem.github.io/ar/electricity-calc/">
+  <link rel="alternate" hreflang="pt" href="https://kkultem.github.io/pt/electricity-calc/">
+  <link rel="alternate" hreflang="ja" href="https://kkultem.github.io/ja/electricity-calc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kkultem.github.io/zh/electricity-calc/">
+  <link rel="alternate" hreflang="de" href="https://kkultem.github.io/de/electricity-calc/">
+  <link rel="alternate" hreflang="hi" href="https://kkultem.github.io/hi/electricity-calc/">
+  <link rel="alternate" hreflang="id" href="https://kkultem.github.io/id/electricity-calc/">
+  <link rel="alternate" hreflang="x-default" href="https://kkultem.github.io/en/electricity-calc/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kkultem.github.io/fr/electricity-calc/#webapp",
+      "name": "Calculateur de facture d’électricité et de consommation",
+      "url": "https://kkultem.github.io/fr/electricity-calc/",
+      "description": "Entrez vos kWh du mois et voyez ce que votre électricité coûte vraiment : part consommation, abonnement et taxes, tout est détaillé. Choisissez un tarif unique ou progressif et ajoutez la puissance de n'importe quel appareil (radiateur soufflant, couverture chauffante, clim, sèche-linge) pour savoir ce qu'il ajoute chaque mois. Gratuit, sans inscription.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "Comment est calculée ma facture mensuelle ?",
+        "Qu’est-ce qu’un tarif progressif ?",
+        "Où trouver mes kWh et mon prix ?",
+        "Combien ajoute un radiateur soufflant ou la clim ?",
+        "Les tarifs par défaut ne sont pas ceux de mon pays, je fais quoi ?"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "꿀템 픽스",
+        "url": "https://kkultem.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kkultem.github.io/fr/electricity-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://kkultem.github.io/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculateur de facture d’électricité et de consommation",
+          "item": "https://kkultem.github.io/fr/electricity-calc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kkultem.github.io/fr/electricity-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment est calculée ma facture mensuelle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On additionne la part consommation (kWh × votre prix, tranche par tranche si le tarif est progressif), l'abonnement du mois, puis on applique les taxes au taux indiqué. Par exemple, 350 kWh à 0,17 €/kWh font 59,50 € de consommation, plus 12,00 € d'abonnement = 71,50 €, et avec 20 % de taxes la facture tourne autour de 85,80 €."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce qu’un tarif progressif ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Au lieu d'un seul prix par kWh, les tranches découpent votre consommation. Par exemple les 100 premiers kWh à 0,15 €, les 200 suivants à 0,18 € et au-delà de 300 à 0,22 €. Chaque tranche est facturée à son prix : seuls les kWh supplémentaires paient plus cher."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Où trouver mes kWh et mon prix ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Votre facture indique la consommation de la période en kWh et le prix du kWh (ou la grille tarifaire au verso). L'abonnement apparaît comme « abonnement » ou « part fixe ». Si la facture couvre deux mois, divisez les kWh par 2 pour avoir le mois."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien ajoute un radiateur soufflant ou la clim ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prenez les watts sur l'étiquette, multipliez par les heures d'utilisation et les jours du mois, puis divisez par 1 000. Un radiateur de 1 500 W, 6 h par jour, 30 jours par mois, c'est 270 kWh : mettez-le dans l'onglet « Coût d'un appareil » et on l'ajoute à votre consommation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les tarifs par défaut ne sont pas ceux de mon pays, je fais quoi ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous les changez. La carte « Votre tarif » en haut est entièrement modifiable : choisissez unique ou progressif, entrez le prix du kWh, l'abonnement et les taxes ou surtaxes. Rien n'est verrouillé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi ma vraie facture est différente ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les heures creuses, la puissance souscrite, les remises, le chèque énergie, les dates de relevé et les taxes peuvent décaler le chiffre. Servez-vous-en comme d'une estimation proche et comparez avec votre facture."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #111827;
+      --ink-2: #475467;
+      --ink-3: #667085;
+      --ink-4: #98a2b3;
+      --line: #e4e7ec;
+      --line-soft: #f0f2f6;
+      --main: #4f46e5;
+      --main-dark: #4338ca;
+      --main-deep: #312e81;
+      --main-soft: #eef2ff;
+      --main-line: #c7d2fe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-deep: #115e59;
+      --teal-soft: #e6f7f5;
+      --teal-line: #b5e6e0;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 30px rgba(16, 24, 40, .07);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 38px rgba(16, 24, 40, .11);
+      --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --tab: var(--main);
+      --tab-dark: var(--main-dark);
+      --tab-soft: var(--main-soft);
+      --tab-line: var(--main-line);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #e3e7ff 0%, rgba(227, 231, 255, 0) 62%),
+        radial-gradient(900px 460px at 100% 2%, #e0f5f2 0%, rgba(224, 245, 242, 0) 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    img, svg { display: block; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- topbar / hero ---------- */
+    .topbar { padding: 14px 0 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .home-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+      text-decoration: none; backdrop-filter: blur(6px);
+    }
+    .home-pill:hover { color: var(--main-dark); border-color: var(--main-line); }
+    .topbar-badge {
+      font-size: 12px; font-weight: 800; color: var(--main-dark);
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero { padding: 22px 0 10px; }
+    .hero-eyebrow {
+      margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      color: var(--main); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(25px, 5.2vw, 37px); font-weight: 900;
+      letter-spacing: -.035em; line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 500;
+      max-width: 700px; line-height: 1.65;
+    }
+    .hero-sub strong { color: var(--main-dark); font-weight: 800; }
+
+    /* ---------- tabs ---------- */
+    .tabs {
+      display: flex; gap: 6px; margin: 16px 0 16px; padding: 6px;
+      border-radius: 18px; background: #e8ebf4; border: 1px solid var(--line);
+    }
+    .tab-btn {
+      flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 50px; padding: 9px 10px; border: 0; border-radius: 13px;
+      background: transparent; cursor: pointer;
+      font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2);
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .tab-btn:hover { color: var(--main-dark); }
+    .tab-btn[data-tab="early"]:hover { color: var(--teal-dark); }
+    .tab-btn.is-active { background: #fff; color: var(--main-dark); box-shadow: 0 2px 10px rgba(16, 24, 40, .12); }
+    .tab-btn[data-tab="early"].is-active { color: var(--teal-dark); }
+    .tab-btn .tab-ico { font-size: 18px; line-height: 1; }
+    .tab-panel[hidden] { display: none !important; }
+
+    /* ---------- cards / layout ---------- */
+    .calc-layout {
+      display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      gap: 16px; align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(228, 231, 236, .95);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+    main.wrap { padding-bottom: 28px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; }
+    .card-title small { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .quick-hint { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .quick-hint strong { color: var(--tab-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ---------- form ---------- */
+    .form-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+    .form-block:first-of-type { border-top: 0; padding-top: 0; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field-box { min-width: 0; }
+    .field-box.is-full { grid-column: 1 / -1; }
+    .f-label {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em;
+    }
+    .f-hint { font-size: 11px; font-weight: 600; color: var(--ink-4); }
+    .input-wrap { position: relative; display: flex; align-items: center; margin-top: 7px; }
+    .input-wrap input, .input-wrap select, .field-box > input, .field-box > select {
+      width: 100%; height: 46px; padding: 0 12px;
+      border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fbfcfe; font-size: 15px; font-weight: 700;
+      color: var(--ink); outline: 0;
+      font-variant-numeric: tabular-nums;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input-wrap input { padding-right: 34px; text-align: right; }
+    .input-wrap .unit { position: absolute; right: 11px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); pointer-events: none; }
+    .input-wrap input:focus, .input-wrap select:focus, .field-box > input:focus, .field-box > select:focus {
+      border-color: var(--tab); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12);
+    }
+    #panelEarly .input-wrap input:focus, #panelEarly .field-box > input:focus, #panelEarly select:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14);
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .field-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .field-note strong { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* segmented choices */
+    .seg { display: flex; width: 100%; margin-top: 7px; padding: 4px; gap: 4px; background: #eff1f7; border: 1px solid var(--line); border-radius: 12px; }
+    .choice-btn {
+      flex: 1 1 0; min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 9px;
+      background: transparent; cursor: pointer;
+      font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.02em;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .choice-btn:hover { color: var(--tab-dark); }
+    .choice-btn.is-active { background: #fff; color: var(--tab-dark); box-shadow: 0 2px 8px rgba(16, 24, 40, .12); }
+    .choice-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+    .choice-grid-5 .choice-btn { height: 42px; border: 1.5px solid var(--line); border-radius: 11px; background: #fbfcfe; }
+    .choice-grid-5 .choice-btn.is-active { border-color: var(--tab); background: var(--tab-soft); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelSeverance .choice-grid-5 .choice-btn.is-active { border-color: var(--main); background: var(--main-soft); box-shadow: 0 0 0 3px rgba(79, 70, 229, .12); }
+
+    /* action buttons */
+    .btn-row { display: flex; gap: 8px; margin-top: 16px; }
+    .btn-ghost {
+      flex: 1 1 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fff; cursor: pointer; font-size: 14px; font-weight: 800; color: var(--ink-2);
+      letter-spacing: -.01em; transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .btn-ghost:active { transform: scale(.985); }
+
+    /* ---------- result ---------- */
+    .result-card { padding: 18px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .result-heading { min-width: 0; }
+    .result-eyebrow { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; color: var(--tab-dark); letter-spacing: -.01em; }
+    .result-title { margin: 0; font-size: clamp(18px, 4.2vw, 22px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .result-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .result-badge {
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 800; color: var(--tab-dark);
+      background: var(--tab-soft); border: 1px solid var(--tab-line);
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .total-panel {
+      border-radius: 18px; padding: 17px 17px 14px;
+      color: #fff; box-shadow: 0 10px 22px rgba(49, 46, 129, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+    }
+    .total-panel.is-unemp {
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2db5a8 100%);
+    }
+    .total-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .total-cap { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .9; letter-spacing: .01em; }
+    .total { margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+    .total-value { font-size: clamp(28px, 8vw, 38px); font-variant-numeric: tabular-nums; }
+    .total-unit { font-size: 17px; font-weight: 800; opacity: .92; }
+    .side-box {
+      margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 1px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .22); min-width: 0;
+    }
+    .side-cap { font-size: 11px; font-weight: 700; opacity: .9; }
+    .side-box strong { font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .side-sub { font-size: 11px; font-weight: 700; opacity: .88; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .annual-line {
+      margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .22);
+      font-size: 12.5px; font-weight: 600; opacity: .96;
+    }
+    .annual-line strong { font-size: 14.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .annual-sub { opacity: .82; font-size: 11px; }
+
+    .not-eligible {
+      border-radius: 18px; padding: 18px 16px;
+      background: #fff7ed; border: 1.5px solid #fed7aa; color: #9a3412;
+    }
+    .not-eligible strong { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 4px; }
+    .not-eligible p { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.65; }
+
+    /* composition bar */
+    .composition { margin-top: 15px; }
+    .comp-bar { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; background: #edf0f6; box-shadow: inset 0 1px 2px rgba(16, 24, 40, .06); }
+    .comp-seg { display: block; height: 100%; transition: width .25s ease; }
+    .seg-net { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .seg-tax { background: #f59e0b; }
+    .seg-local { background: #fcd34d; }
+    .comp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .comp-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .comp-legend b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot-net { background: #4f46e5; }
+    .dot-tax { background: #f59e0b; }
+    .dot-local { background: #fcd34d; }
+
+    /* breakdown */
+    .break-head { margin: 20px 0 6px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .break-head .step-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--tab-soft); color: var(--tab-dark); font-size: 11px; font-weight: 900; }
+    .break-group { padding: 2px 0 4px; }
+    .kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line-soft); font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .kv-row:first-child { border-top: 0; }
+    .kv-row b { font-size: 13.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+    .kv-row.is-sub { padding-left: 10px; font-size: 12.5px; color: var(--ink-3); }
+    .kv-row.is-sub b { font-size: 12.5px; color: var(--ink-2); }
+    .kv-row.is-minus b { color: #b45309; }
+    .kv-row.is-total { border-top: 1.5px solid var(--line); margin-top: 2px; padding-top: 12px; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .kv-row.is-total b { font-size: 16px; font-weight: 900; color: var(--main-deep); }
+    .result-card.theme-teal .kv-row.is-total b { color: var(--teal-deep); }
+    .kv-row.is-total.is-strong b { font-size: 18px; }
+    .row-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .row-note:empty { display: none; }
+    .break-note { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.6; }
+
+    .copy-btn {
+      width: 100%; height: 48px; margin-top: 14px; border: 0; border-radius: var(--radius-md);
+      background: var(--ink); color: #fff; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+      transition: opacity .15s ease, transform .1s ease;
+    }
+    .copy-btn:hover { opacity: .88; }
+    .copy-btn:active { transform: scale(.985); }
+
+    /* day table */
+    .day-table-wrap { margin-top: 10px; overflow-x: auto; }
+    .day-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .day-table th, .day-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .day-table th { font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .day-table th:first-child { border-radius: 10px 0 0 0; text-align: left; padding-left: 10px; }
+    .day-table th:last-child { border-radius: 0 10px 0 0; }
+    .day-table td { font-weight: 700; color: var(--ink-2); }
+    .day-table td:first-child { text-align: left; padding-left: 10px; color: var(--ink-2); font-weight: 800; }
+    .day-table td.is-current { background: var(--teal-soft); color: var(--teal-dark); font-weight: 900; box-shadow: inset 0 0 0 1.5px var(--teal-line); border-radius: 8px; }
+    .day-table th.is-current { background: var(--teal-soft); color: var(--teal-dark); }
+
+    /* ---------- summary ---------- */
+    .summary-card {
+      margin-top: 16px; border-radius: var(--radius-lg); padding: 22px 20px 18px;
+      color: #fff; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 135%);
+      box-shadow: 0 22px 46px -26px rgba(30, 27, 75, .55);
+    }
+    .summary-card::before {
+      content: ""; position: absolute; top: -120px; right: -80px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(129, 140, 248, .45), rgba(129, 140, 248, 0)); pointer-events: none;
+    }
+    .summary-head { position: relative; z-index: 1; }
+    .summary-eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: #a5b4fc; }
+    .summary-head h2 { margin: 0; font-size: clamp(18px, 3.6vw, 22px); font-weight: 900; letter-spacing: -.03em; }
+    .summary-head p { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #c7d2fe; }
+    .summary-grid {
+      position: relative; z-index: 1; display: flex; align-items: stretch; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .summary-item {
+      flex: 1 1 180px; min-width: 0; padding: 14px 15px; border-radius: 15px;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+    }
+    .summary-item span { display: block; font-size: 12px; font-weight: 700; color: #c7d2fe; }
+    .summary-item strong { display: block; margin-top: 4px; font-size: clamp(17px, 3.4vw, 21px); font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .summary-item small { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: #a5b4fc; }
+    .summary-item.is-total { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .26); }
+    .summary-item.is-total strong { color: #fff; }
+    .summary-op { display: grid; place-items: center; flex: 0 0 18px; font-size: 20px; font-weight: 800; color: #a5b4fc; }
+
+    /* ---------- basis ---------- */
+    .basis-card { margin-top: 16px; }
+    .basis-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .basis-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line-soft);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55;
+    }
+    .basis-list li b { color: var(--ink); font-weight: 800; }
+    .basis-list li span { color: var(--ink-3); font-size: 11.5px; }
+    .basis-note { margin: 11px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.65; }
+
+    /* ---------- FAQ ---------- */
+    .faq-card { margin-top: 16px; }
+    .faq-card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -.03em; }
+    .faq-card .faq-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+    .faq-card details { border-top: 1px solid var(--line-soft); padding: 13px 0; }
+    .faq-card details:first-of-type { border-top: 0; }
+    .faq-card summary {
+      list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); line-height: 1.5;
+    }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-card summary::after { content: "+"; flex: none; font-size: 19px; font-weight: 700; color: var(--main); line-height: 1.2; }
+    .faq-card details[open] summary::after { content: "−"; }
+    .faq-card details p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); font-weight: 500; }
+
+    /* ---------- affiliate ---------- */
+    .aff-zone { margin-top: 16px; }
+    .aff-zone-title { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .aff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .aff-card {
+      padding: 15px 16px 13px; border-radius: 20px;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%);
+      border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column;
+    }
+    .aff-badge {
+      align-self: flex-start; display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      color: #c2410c; background: #ffe7d6; border: 1px solid #ffd0b0;
+    }
+    .aff-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .aff-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #fff; border: 1px solid #ffd7bf; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .aff-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .aff-text strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.42; }
+    .aff-link:hover .aff-text strong { color: #c2410c; }
+    .aff-text small { font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.55; }
+    .aff-go { margin-left: auto; flex: none; font-size: 19px; color: #c2410c; transition: transform .15s ease; }
+    .aff-link:hover .aff-go { transform: translateX(3px); }
+    .aff-note { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-3); font-weight: 500; }
+
+    /* ---------- cross links / banners ---------- */
+    .home-banner {
+      margin-top: 12px; display: flex; align-items: center; gap: 13px;
+      padding: 15px 17px; border-radius: 20px; text-decoration: none;
+      background: linear-gradient(135deg, #fff 0%, #f5f6ff 100%);
+      border: 1.5px solid var(--main-line); box-shadow: var(--shadow-card);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .home-banner:first-of-type { margin-top: 20px; }
+    .home-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .home-banner .banner-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: #eef2ff; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 21px;
+    }
+    .home-banner .banner-text { display: flex; flex-direction: column; min-width: 0; }
+    .home-banner strong { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; }
+    .home-banner small { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .home-banner .banner-arrow { margin-left: auto; font-size: 19px; color: var(--main-dark); flex: none; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-brand { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .footer-disclosure { margin: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 500; line-height: 1.6; max-width: 760px; }
+    .footer-links { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .footer-links a:hover { color: var(--main-dark); border-bottom-color: var(--main-line); }
+    .footer-links span { color: var(--ink-4); }
+    .footer-copy { margin: 4px 0 0; font-size: 11px; color: var(--ink-4); font-weight: 600; }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: calc(100vw - 36px);
+      padding: 12px 18px; border-radius: 14px;
+      background: #111827; color: #fff; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, .28);
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .2s ease, transform .2s ease;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    :focus-visible { outline: 3px solid rgba(79, 70, 229, .5); outline-offset: 2px; }
+    #panelEarly :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding: 18px 0 8px; }
+      .hero-sub { font-size: 14px; }
+      .card { padding: 16px 15px; border-radius: 20px; }
+      .field-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+      .field-grid.cols-3 .field-box.is-full { grid-column: 1 / -1; }
+      .tabs { gap: 4px; padding: 5px; border-radius: 16px; }
+      .tab-btn { font-size: 14px; min-height: 46px; gap: 5px; }
+      .tab-btn .tab-ico { font-size: 16px; }
+      .aff-grid { grid-template-columns: 1fr; }
+      .summary-op { display: none; }
+      .summary-item { flex: 1 1 100%; }
+      .result-card { padding: 15px 14px; }
+      .total-panel { padding: 15px 14px 13px; }
+      .toast { bottom: 18px; }
+    }
+    @media (max-width: 420px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .choice-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .choice-grid-5 .choice-btn { font-size: 11.5px; }
+      .total-value { font-size: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ---------- electricity-calc additions ---------- */
+    .tab-btn[data-tab="b"]:hover { color: var(--teal-dark); }
+    .tab-btn[data-tab="b"].is-active { color: var(--teal-dark); }
+    #panelB .input-wrap input:focus, #panelB .field-box > input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, .14); }
+    #panelB .choice-btn.is-active { color: var(--teal-dark); }
+    #panelB .btn-ghost:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelB .break-head .step-no { background: var(--teal-soft); color: var(--teal-dark); }
+    #panelB .result-eyebrow { color: var(--teal-dark); }
+    #panelB .result-badge { color: var(--teal-dark); background: var(--teal-soft); border-color: var(--teal-line); }
+    #panelB .kv-row.is-total b { color: var(--teal-deep); }
+    #panelB :focus-visible { outline-color: rgba(13, 148, 136, .55); }
+    #panelB .copy-btn { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+    #panelB .preset-chip:hover { border-color: var(--teal-line); color: var(--teal-dark); background: var(--teal-soft); }
+    #panelB .preset-chip.is-active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(13, 148, 136, .12); }
+    #panelB .sched-table tr.is-final td { background: var(--teal-soft); color: var(--teal-dark); }
+    #panelB .result-card { border-color: rgba(181, 230, 224, .75); }
+    #panelB .total-panel {
+      box-shadow: 0 10px 22px rgba(15, 118, 110, .26);
+      background:
+        radial-gradient(240px 130px at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2db5a8 100%);
+    }
+    #panelB .hint-strip { background: var(--teal-soft); border-color: var(--teal-line); color: var(--teal-dark); }
+
+    [hidden] { display: none !important; }
+    .field-box[hidden] { display: none !important; }
+    .deduct-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .deduct-note strong { color: var(--ink-2); font-weight: 800; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-chip { padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; }
+    .preset-chip:hover { border-color: var(--tab-line); color: var(--tab-dark); background: var(--tab-soft); }
+    .preset-chip.is-active { border-color: var(--tab); background: var(--tab-soft); color: var(--tab-dark); box-shadow: 0 0 0 3px rgba(79, 70, 229, .10); }
+
+    /* ---------- shared tariff context card ---------- */
+    .ctx-card { margin-bottom: 14px; }
+    .ctx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .ctx-grid.cols-4 { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+    .input-wrap input { padding-right: 46px; }
+    .ctx-card .input-wrap input { padding-right: 66px; }
+    .ctx-card select {
+      width: 100%; height: 46px; padding: 0 12px; margin-top: 7px;
+      border: 1.5px solid var(--line); border-radius: 12px;
+      background: #fbfcfe; font-size: 13px; font-weight: 700; color: var(--ink); outline: 0;
+    }
+    .ctx-card select:focus { border-color: var(--main); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12); }
+    .tier-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .tier-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .tier-arrow { display: flex; align-items: center; min-height: 46px; margin-top: 7px; font-size: 12px; font-weight: 700; color: var(--ink-3); }
+    .hint-strip {
+      margin: 12px 0 0; padding: 10px 12px; border-radius: 12px;
+      background: var(--main-soft); border: 1px solid var(--main-line);
+      font-size: 12.5px; font-weight: 700; color: var(--main-dark); line-height: 1.55;
+    }
+    .hint-strip:empty { display: none; }
+
+    /* composition segment colours (4 parts) */
+    .seg-energy { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .seg-basefee { background: #14b8a6; }
+    .seg-climate { background: #f59e0b; }
+    .seg-taxfee { background: #fb7185; }
+    .dot-energy { background: #4f46e5; }
+    .dot-basefee { background: #14b8a6; }
+    .dot-climate { background: #f59e0b; }
+    .dot-taxfee { background: #fb7185; }
+
+    /* KPI tiles */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 13px; }
+    .kpi { min-width: 0; padding: 10px 10px 9px; border-radius: 13px; background: #fff; border: 1.5px solid var(--line-soft); }
+    .kpi span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-3); line-height: 1.35; }
+    .kpi strong { display: block; margin-top: 3px; font-size: 15px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #panelA .kpi { border-color: var(--main-line); background: linear-gradient(160deg, #fff 0%, var(--main-soft) 100%); }
+    #panelA .kpi strong { color: var(--main-deep); }
+    #panelB .kpi { border-color: var(--teal-line); background: linear-gradient(160deg, #fff 0%, var(--teal-soft) 100%); }
+    #panelB .kpi strong { color: var(--teal-deep); }
+
+    .sched-wrap { margin-top: 10px; max-height: 372px; overflow: auto; border: 1px solid var(--line-soft); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+    .sched-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; min-width: 430px; }
+    .sched-table th, .sched-table td { padding: 8px 8px; text-align: right; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    .sched-table th { position: sticky; top: 0; z-index: 1; font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: #f7f9fc; }
+    .sched-table th:first-child, .sched-table td:first-child { text-align: left; padding-left: 12px; font-weight: 800; color: var(--ink-2); }
+    .sched-table td { font-weight: 700; color: var(--ink-2); }
+    .sched-table td.is-interest { color: #b45309; }
+    .sched-table td.is-strong { color: var(--ink); font-weight: 800; }
+    .sched-table tr:last-child td { border-bottom: 0; }
+    .sched-table tr.is-final td { background: var(--main-soft); color: var(--main-dark); font-weight: 900; }
+    .hours-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; }
+    .hours-note strong { color: var(--ink-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .row-note { margin: 0; padding: 14px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); text-align: center; }
+
+    /* ---------- language bar ---------- */
+    .kk-langbar { background: #0f172a; color: #cbd5e1; font-size: 12.5px; line-height: 1.2; }
+    .kk-langbar-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 6px; max-width: 1080px; margin: 0 auto; padding: 8px 14px; }
+    .kk-langbar-label { font-weight: 700; color: #94a3b8; margin-right: 4px; white-space: nowrap; }
+    .kk-langbar-links { display: flex; flex-wrap: wrap; gap: 2px 4px; justify-content: center; }
+    .kk-langbar a { color: #cbd5e1; text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .kk-langbar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .kk-langbar a[aria-current="page"] { background: #fff; color: #0f172a; font-weight: 700; }
+
+    /* ---------- script fonts / rtl ---------- */
+    html:not([lang="ko"]) body { word-break: normal; }
+    html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, system-ui, sans-serif; }
+    html[lang="zh"] body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+    html[lang="hi"] body { font-family: "Noto Sans Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif; }
+    html[lang="ar"] body { font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif; }
+    html[dir="rtl"] .side-box { margin-left: 0; margin-right: auto; text-align: left; }
+    html[dir="rtl"] .input-wrap input { padding-right: 12px; padding-left: 46px; text-align: left; direction: ltr; }
+    html[dir="rtl"] .ctx-card .input-wrap input { padding-left: 66px; }
+    html[dir="rtl"] .input-wrap .unit { right: auto; left: 11px; }
+    html[dir="rtl"] .field-box > input { direction: ltr; }
+    html[dir="rtl"] .ctx-card select { direction: rtl; }
+    html[dir="rtl"] .banner-arrow { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
+    html[dir="rtl"] .sched-table th, html[dir="rtl"] .sched-table td { text-align: left; }
+    html[dir="rtl"] .sched-table th:first-child, html[dir="rtl"] .sched-table td:first-child { text-align: right; padding-left: 8px; padding-right: 12px; }
+    html[dir="rtl"] .kv-row b { text-align: left; }
+    html[dir="rtl"] .kpi strong { text-align: right; }
+
+    /* ---------- narrow screens: never let a card push the page sideways ---------- */
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: minmax(0, 1fr); }
+      .card, .input-card, .result-card, .summary-card { min-width: 0; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ctx-grid, .ctx-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .seg { flex-wrap: wrap; }
+      .choice-btn { flex: 1 1 auto; min-width: 30%; white-space: normal; height: auto; min-height: 38px; padding: 6px 6px; line-height: 1.25; }
+      .kv-row { flex-wrap: wrap; }
+      .kv-row b { max-width: 100%; }
+      .result-title { overflow-wrap: anywhere; }
+      .kpi strong { font-size: 13.5px; }
+      .ctx-grid, .ctx-grid.cols-4 { grid-template-columns: 1fr; }
+    }
+
+</style>
+<style id="reco-css">
+    /* ===== reco-zone: Tools & Templates ===== */
+    .reco-zone{
+      --reco-accent: var(--main, var(--sky, var(--indigo, #4f46e5)));
+      --reco-accent-dark: var(--main-dark, var(--sky-dark, var(--indigo-700, #4338ca)));
+      --reco-soft: var(--main-soft, var(--sky-soft, var(--indigo-soft, #eef2ff)));
+      --reco-line: var(--main-line, var(--sky-line, var(--indigo-line, #c7d2fe)));
+      margin-top: 28px;
+    }
+    .reco-zone, .reco-zone *{ word-break: normal; overflow-wrap: anywhere; }
+    .reco-zone.wrap{ padding-top: 72px; }
+    .reco-head{ margin: 0 0 14px; }
+    .reco-eyebrow{ margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--reco-accent); }
+    .reco-title{ margin: 0 0 6px; font-size: 21px; font-weight: 900; letter-spacing: -.03em; line-height: 1.32; color: var(--ink); }
+    .reco-sub{ margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.65; color: var(--ink-2); }
+    .reco-prods{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .reco-prod{ display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: var(--radius-lg, 22px); background: linear-gradient(160deg, #ffffff 0%, var(--reco-soft) 100%); border: 1.5px solid var(--reco-line); box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); }
+    .reco-prod-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .reco-badge{ display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .01em; color: var(--reco-accent-dark); background: #fff; border: 1px solid var(--reco-line); }
+    .reco-badge-aff{ color: #c2410c; background: #ffe7d6; border-color: #ffd0b0; }
+    .reco-ico{ width: 40px; height: 40px; border-radius: 12px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; background: #fff; border: 1px solid var(--reco-line); }
+    .reco-name{ margin: 0 0 6px; font-size: 16.5px; font-weight: 900; letter-spacing: -.025em; line-height: 1.35; color: var(--ink); }
+    .reco-desc{ margin: 0; font-size: 13px; font-weight: 600; line-height: 1.62; color: var(--ink-2); }
+    .reco-buys{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 14px; }
+    .reco-buy{ display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 800; line-height: 1.2; text-decoration: none; color: var(--ink); background: #fff; border: 1.5px solid var(--reco-line); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-buy:hover{ transform: translateY(-1px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 10px 24px rgba(16, 24, 40, .12))); }
+    .reco-buy-main{ color: #fff; background: var(--reco-accent); border-color: var(--reco-accent); }
+    .reco-affs{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+    .reco-aff{ display: flex; flex-direction: column; padding: 18px 18px 15px; border-radius: 20px; text-decoration: none; background: linear-gradient(135deg, #fffaf5 0%, #fff1e6 100%); border: 1.5px solid #ffd7bf; box-shadow: var(--shadow-card, var(--shadow-md, 0 12px 30px rgba(16, 24, 40, .07))); transition: transform .15s ease, box-shadow .15s ease; }
+    .reco-aff:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover, var(--shadow-lg, 0 18px 38px rgba(16, 24, 40, .11))); }
+    .reco-aff .reco-ico{ border-color: #ffd7bf; }
+    .reco-aff .reco-name{ font-size: 15.5px; }
+    .reco-aff:hover .reco-name{ color: #c2410c; }
+    .reco-more{ margin-top: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #c2410c; }
+    .reco-go{ display: inline-block; }
+    .reco-note{ margin: 12px 0 0; font-size: 11px; font-weight: 500; line-height: 1.65; color: var(--ink-3); }
+    html[dir="rtl"] .reco-go{ transform: scaleX(-1); }
+    @media (max-width: 640px){
+      .reco-prods, .reco-affs{ grid-template-columns: 1fr; }
+      .reco-title{ font-size: 19px; }
+      .reco-zone.wrap{ padding-top: 52px; }
+    }
+</style>
+
+</head>
+<body>
+<nav class="kk-langbar" aria-label="Language">
+  <div class="kk-langbar-inner">
+    <span class="kk-langbar-label">🌐 Langue</span>
+    <div class="kk-langbar-links">
+      <a href="/electricity-calc/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/en/electricity-calc/" hreflang="en" lang="en">English</a>
+      <a href="/es/electricity-calc/" hreflang="es" lang="es">Español</a>
+      <a href="/fr/electricity-calc/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+      <a href="/ar/electricity-calc/" hreflang="ar" lang="ar">العربية</a>
+      <a href="/pt/electricity-calc/" hreflang="pt" lang="pt">Português</a>
+      <a href="/ja/electricity-calc/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/zh/electricity-calc/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="/de/electricity-calc/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/hi/electricity-calc/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/id/electricity-calc/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    </div>
+  </div>
+</nav>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="home-pill" href="../">← 꿀템 PICK du jour</a>
+    <span class="topbar-badge">Calculateur gratuit · 2027</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">CALCULATEUR D’ÉLECTRICITÉ 2027</p>
+    <h1>⚡ Calculateur de facture d’électricité et de consommation</h1>
+    <p class="hero-sub">Entrez vos <strong>kWh du mois</strong> et voyez votre facture détaillée comme le fait votre fournisseur : <strong>part consommation</strong>, <strong>abonnement</strong> et <strong>taxes</strong>. Choisissez un <strong>tarif unique</strong> ou <strong>progressif</strong>, puis ajoutez la <strong>puissance</strong> de n'importe quel appareil pour savoir ce qu'il coûte chaque mois. Tout reste dans votre navigateur.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 요금 설정 (두 탭이 함께 써요) -->
+<section class="card ctx-card" aria-label="Votre tarif">
+  <h2 class="card-title">Votre tarif <small>Les chiffres de votre facture</small></h2>
+  <div class="ctx-grid cols-4">
+    <div class="field-box">
+      <span class="f-label">Type de tarif</span>
+      <div class="seg" id="planSeg" role="group" aria-label="Type de tarif">
+        <button type="button" class="choice-btn is-active" data-plan="flat" aria-pressed="true">Tarif unique</button>
+        <button type="button" class="choice-btn" data-plan="tiered" aria-pressed="false">Tarif progressif</button>
+      </div>
+    </div>
+    <div class="field-box" id="flatBox">
+      <label class="f-label" for="flatRate">Prix du kWh</label>
+      <span class="input-wrap"><input id="flatRate" type="number" inputmode="decimal" min="0" step="0.01" value="0.17"><span class="unit">€/kWh</span></span>
+    </div>
+    <div class="field-box">
+      <label class="f-label" for="fixedFee">Abonnement mensuel</label>
+      <span class="input-wrap"><input id="fixedFee" type="number" inputmode="decimal" min="0" step="0.01" value="12"><span class="unit"> €</span></span>
+    </div>
+    <div class="field-box">
+      <label class="f-label" for="taxRate">Taxes / surtaxe %</label>
+      <span class="input-wrap"><input id="taxRate" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="20"><span class="unit">%</span></span>
+    </div>
+  </div>
+  <div class="tier-grid" id="tierBox" hidden>
+    <div class="tier-row">
+      <div class="field-box"><label class="f-label" for="t1End">Tranche 1 jusqu’à</label><span class="input-wrap"><input id="t1End" type="number" inputmode="decimal" min="0" step="10" value="100"><span class="unit">€/kWh</span></span></div>
+      <div class="field-box"><label class="f-label" for="t1Rate">Prix tranche 1</label><span class="input-wrap"><input id="t1Rate" type="number" inputmode="decimal" min="0" step="0.01" value="0.15"><span class="unit">€/kWh</span></span></div>
+    </div>
+    <div class="tier-row">
+      <div class="field-box"><label class="f-label" for="t2End">Tranche 2 jusqu’à</label><span class="input-wrap"><input id="t2End" type="number" inputmode="decimal" min="0" step="10" value="300"><span class="unit">€/kWh</span></span></div>
+      <div class="field-box"><label class="f-label" for="t2Rate">Prix tranche 2</label><span class="input-wrap"><input id="t2Rate" type="number" inputmode="decimal" min="0" step="0.01" value="0.18"><span class="unit">€/kWh</span></span></div>
+    </div>
+    <div class="tier-row">
+      <div class="field-box"><span class="f-label">Au-delà de la tranche 2</span><span class="tier-arrow">→</span></div>
+      <div class="field-box"><label class="f-label" for="t3Rate">Prix tranche 3</label><span class="input-wrap"><input id="t3Rate" type="number" inputmode="decimal" min="0" step="0.01" value="0.22"><span class="unit">€/kWh</span></span></div>
+    </div>
+  </div>
+  <p class="deduct-note">Ce sont des tarifs d'exemple pour démarrer : prenez votre dernière facture et entrez votre prix du kWh (ainsi que l'abonnement et les taxes s'ils sont détaillés). En France, on affiche souvent le kWh hors taxes puis la TVA de 20 % à part : ajustez le taux selon votre facture.</p>
+</section>
+
+
+  <!-- 탭 -->
+  <div class="tabs" role="tablist" aria-label="Choisir un calculateur">
+    <button type="button" class="tab-btn is-active" id="tabBtnA" role="tab" aria-selected="true" aria-controls="panelA" data-tab="a" tabindex="0"><span class="tab-ico" aria-hidden="true">⚡</span>Facture mensuelle</button>
+    <button type="button" class="tab-btn" id="tabBtnB" role="tab" aria-selected="false" aria-controls="panelB" data-tab="b" tabindex="-1"><span class="tab-ico" aria-hidden="true">🔌</span>Coût d’un appareil</button>
+  </div>
+
+  <!-- ================= 탭 A: 월 사용량 → 전기요금 ================= -->
+  <section id="panelA" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnA">
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="Données de la facture mensuelle">
+        <h2 class="card-title">Vos kWh du mois <small>Ça fait combien ?</small></h2>
+        <p class="quick-hint">Prenez le chiffre de kWh sur votre facture et mettez-le ici. On applique le tarif réglé plus haut, unique ou progressif, et on affiche chaque ligne.</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <label class="f-label" for="aUsage">Consommation mensuelle <span class="f-hint">Sur votre facture (kWh)</span></label>
+            <span class="input-wrap">
+              <input id="aUsage" type="number" inputmode="decimal" min="0" step="1" value="350" placeholder="ex. 350">
+              <span class="unit">€/kWh</span>
+            </span>
+          </div>
+                    <div class="preset-row" id="usagePresets">
+            <button type="button" class="preset-chip" data-usage="150" aria-pressed="false">150 kWh</button>
+            <button type="button" class="preset-chip" data-usage="200" aria-pressed="false">200 kWh</button>
+            <button type="button" class="preset-chip is-active" data-usage="350" aria-pressed="true">350 kWh</button>
+            <button type="button" class="preset-chip" data-usage="500" aria-pressed="false">500 kWh</button>
+            <button type="button" class="preset-chip" data-usage="700" aria-pressed="false">700 kWh</button>
+            <button type="button" class="preset-chip" data-usage="900" aria-pressed="false">900 kWh</button>
+          </div>
+
+          <p class="deduct-note">L'abonnement est ajouté une fois par mois et la consommation est calculée sur les kWh utilisés. Les taxes et surtaxes s'ajoutent par-dessus, au taux que vous avez indiqué.</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="aExample">Essayer un exemple</button>
+          <button type="button" class="btn-ghost" id="aReset">Effacer</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="Résultat de la facture mensuelle" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">Calculé comme chez votre fournisseur</p>
+            <h2 class="result-title" id="aTitle">—</h2>
+            <p class="result-sub" id="aSub">—</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">⚡ Facture estimée</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap">Facture mensuelle estimée</p>
+              <p class="total"><span class="total-unit"></span><span class="total-value" id="aBig">—</span><span class="total-unit"> €</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap">Coût tout compris par kWh</span>
+              <strong id="aSide">—</strong>
+              <span class="side-sub" id="aSideSub">—</span>
+            </div>
+          </div>
+          <p class="annual-line" id="aLine">—</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span>Tout compris / kWh</span><strong id="aKpi1">—</strong></div>
+          <div class="kpi"><span>Consommation</span><strong id="aKpi2">—</strong></div>
+          <div class="kpi"><span>Abonnement</span><strong id="aKpi3">—</strong></div>
+          <div class="kpi"><span>Taxes et surtaxes</span><strong id="aKpi4">—</strong></div>
+        </div>
+
+        <p class="hint-strip" id="aNextNote">—</p>
+
+        <div class="composition" aria-label="Répartition consommation, abonnement et taxes">
+          <div class="comp-bar" role="img" aria-label="Répartition consommation, abonnement et taxes" id="aCompBar">—</div>
+          <div class="comp-legend" id="aCompLegend">—</div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>Le détail</h3>
+        <div class="break-group" id="aBreak">—</div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span>Si votre consommation change</h3>
+        <div class="sched-wrap" id="aTableWrap">—</div>
+        <p class="hours-note" id="aTableNote">Votre consommation à 80 %, 90 %, 100 %, 110 % et 120 %. Votre ligne actuelle est en gras.</p>
+
+        <button id="copyA" class="copy-btn" type="button">📋 Copier le résumé</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 탭 B: 가전 소비전력 → 추가 전기세 ================= -->
+  <section id="panelB" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnB" hidden>
+    <div class="calc-layout">
+
+      <!-- 입력 -->
+      <section class="card input-card" aria-label="Données de consommation d’un appareil">
+        <h2 class="card-title">Ajouter un appareil <small>Ça ajoute combien ?</small></h2>
+        <p class="quick-hint">Choisissez un appareil ou entrez vous-même la puissance et les heures. On l'ajoute à votre consommation actuelle et on vous dit ce qu'il pèse sur la facture du mois.</p>
+
+        <div class="form-block">
+          <div class="field-box is-full">
+            <span class="f-label">Choisir un appareil</span>
+            <div class="preset-row" id="appliancePresets">              <button type="button" class="preset-chip" data-name="Radiateur soufflant" data-watt="1500" data-hours="6" data-days="30" data-qty="1" aria-pressed="false">Radiateur soufflant</button>
+              <button type="button" class="preset-chip" data-name="Couverture chauffante" data-watt="200" data-hours="8" data-days="30" data-qty="1" aria-pressed="false">Couverture chauffante</button>
+              <button type="button" class="preset-chip" data-name="Climatiseur" data-watt="1200" data-hours="6" data-days="30" data-qty="1" aria-pressed="false">Climatiseur</button>
+              <button type="button" class="preset-chip" data-name="Sèche-linge" data-watt="2200" data-hours="1.5" data-days="30" data-qty="1" aria-pressed="false">Sèche-linge</button>
+              <button type="button" class="preset-chip" data-name="Déshumidificateur" data-watt="300" data-hours="8" data-days="30" data-qty="1" aria-pressed="false">Déshumidificateur</button>
+              <button type="button" class="preset-chip" data-name="Chauffe-eau" data-watt="3000" data-hours="2" data-days="30" data-qty="1" aria-pressed="false">Chauffe-eau</button></div>
+          </div>
+
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box">
+              <label class="f-label" for="bWatt">Puissance <span class="f-hint">Sur l’étiquette ou la boîte</span></label>
+              <span class="input-wrap">
+                <input id="bWatt" type="number" inputmode="decimal" min="0" step="10" value="1500">
+                <span class="unit">W</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="bHours">Heures par jour <span class="f-hint">Combien d’heures ?</span></label>
+              <span class="input-wrap">
+                <input id="bHours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6">
+                <span class="unit">h</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:12px">
+            <div class="field-box">
+              <label class="f-label" for="bDays">Jours par mois</label>
+              <span class="input-wrap">
+                <input id="bDays" type="number" inputmode="decimal" min="1" max="31" step="1" value="30">
+                <span class="unit">jours</span>
+              </span>
+            </div>
+            <div class="field-box">
+              <label class="f-label" for="bQty">Combien</label>
+              <span class="input-wrap">
+                <input id="bQty" type="number" inputmode="decimal" min="0" step="1" value="1">
+                <span class="unit">u.</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="field-box is-full" style="margin-top:12px">
+            <label class="f-label" for="bUsage">Votre consommation mensuelle actuelle <span class="f-hint">Suit l’onglet 1</span></label>
+            <span class="input-wrap">
+              <input id="bUsage" type="number" inputmode="decimal" min="0" step="1" value="350">
+              <span class="unit">€/kWh</span>
+            </span>
+          </div>
+          <p class="deduct-note">Watts × heures par jour × jours ÷ 1 000 = les kWh du mois. La consommation réelle varie selon le modèle et la pièce ; pour un appareil inverter, prenez la puissance moyenne.</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="bExample">Essayer un exemple</button>
+          <button type="button" class="btn-ghost" id="bReset">Effacer</button>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="card result-card" aria-label="Résultat du coût de l’appareil" aria-live="polite">
+        <div class="result-head">
+          <div class="result-heading">
+            <p class="result-eyebrow">Ajouté à votre consommation actuelle</p>
+            <h2 class="result-title" id="bTitle">—</h2>
+            <p class="result-sub" id="bSub">—</p>
+          </div>
+          <span class="result-badge" aria-hidden="true">🔌 Coût en plus</span>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-top">
+            <div>
+              <p class="total-cap">En plus sur la facture du mois</p>
+              <p class="total"><span class="total-unit"></span><span class="total-value" id="bBig">—</span><span class="total-unit"> €</span></p>
+            </div>
+            <div class="side-box">
+              <span class="side-cap">Consommation mensuelle</span>
+              <strong id="bSide">—</strong>
+              <span class="side-sub" id="bSideSub">—</span>
+            </div>
+          </div>
+          <p class="annual-line" id="bLine">—</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span>kWh par mois</span><strong id="bKpi1">—</strong></div>
+          <div class="kpi"><span>Coût en plus</span><strong id="bKpi2">—</strong></div>
+          <div class="kpi"><span>Facture totale</span><strong id="bKpi3">—</strong></div>
+          <div class="kpi"><span>Coût par kWh en plus</span><strong id="bKpi4">—</strong></div>
+        </div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">1</span>Le détail</h3>
+        <div class="break-group" id="bBreak">—</div>
+
+        <h3 class="break-head"><span class="step-no" aria-hidden="true">2</span>Si vous changez les heures</h3>
+        <div class="sched-wrap" id="bTableWrap">—</div>
+        <p class="hours-note" id="bTableNote">Le même appareil à 50 %, 75 %, 100 %, 125 % et 150 % de vos heures par jour. Votre ligne actuelle est en gras.</p>
+
+        <button id="copyB" class="copy-btn" type="button">📋 Copier le résumé</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 통합 요약 ================= -->
+  <section class="summary-card" aria-label="Votre facture d’électricité en un coup d’œil">
+    <div class="summary-head">
+      <p class="summary-eyebrow">EN UN COUP D’ŒIL</p>
+      <h2>Votre facture d’électricité en un coup d’œil</h2>
+      <p>D'après les chiffres saisis. Changez la consommation ou l'appareil et tout se met à jour aussitôt.</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item is-total">
+        <span>Facture mensuelle estimée</span>
+        <strong id="sum1">—</strong>
+        <small id="sum1Note">—</small>
+      </div>
+      <div class="summary-item">
+        <span>Tout compris par kWh</span>
+        <strong id="sum2">—</strong>
+        <small id="sum2Note">—</small>
+      </div>
+      <div class="summary-item">
+        <span>Coût en plus de l’appareil</span>
+        <strong id="sum3">—</strong>
+        <small id="sum3Note">—</small>
+      </div>
+      <div class="summary-item">
+        <span>Facture avec l’appareil</span>
+        <strong id="sum4">—</strong>
+        <small id="sum4Note">—</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card basis-card" aria-label="Comment c’est calculé">
+    <h2 class="card-title">Comment c’est calculé <small>Formules et hypothèses</small></h2>
+    <ul class="basis-list">
+      <li><span><b>Part consommation</b> Tarif unique : kWh × prix · Progressif : chaque tranche × son prix</span><span>Avec un tarif progressif, chaque tranche est facturée à son propre prix ; seuls les kWh au-dessus du seuil paient le prix fort</span></li>
+      <li><span><b>Abonnement</b> Ajouté une fois par mois, quelle que soit la consommation</span><span>C'est l'abonnement ou la part fixe de votre contrat. Mettez 0 s'il n'y en a pas</span></li>
+      <li><span><b>Taxes et surtaxes</b> (consommation + abonnement) × % de taxe</span><span>Les règles fiscales varient selon le pays. Si votre prix au kWh inclut déjà les taxes, laissez 0</span></li>
+      <li><span><b>Total de la facture</b> Consommation + abonnement + taxes</span><span>C'est la facture mensuelle estimée pour la consommation saisie</span></li>
+      <li><span><b>kWh d’un appareil</b> Watts × heures par jour × jours × unités ÷ 1 000</span><span>Un radiateur de 1 500 W, 6 h par jour, 30 jours par mois : 1 500 × 6 × 30 ÷ 1 000 = 270 kWh</span></li>
+      <li><span><b>Coût en plus d’un appareil</b> Facture avec l’appareil − facture sans</span><span>On ajoute les kWh de l'appareil à votre consommation actuelle puis on recalcule : le saut de tranche et l'abonnement sont traités comme chez votre fournisseur</span></li>
+    </ul>
+    <p class="basis-note">Les tarifs par défaut sont des exemples indicatifs, pas un tarif officiel : entrez les chiffres de votre propre facture dans la carte « Votre tarif ». Les tarifs heures creuses/heures pleines, la puissance souscrite, les remises et le chèque énergie ne sont pas modélisés. Ce que vous saisissez est calculé uniquement dans votre navigateur et n'est envoyé nulle part.</p>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card faq-card" aria-label="Les questions que tout le monde se pose">
+    <h2>Les questions que tout le monde se pose</h2>
+    <p class="faq-lead">Les petites questions qui reviennent à chaque facture.</p>
+    <details>
+      <summary>Comment est calculée ma facture mensuelle ?</summary>
+      <p>On additionne la part consommation (kWh × votre prix, tranche par tranche si le tarif est progressif), l'abonnement du mois, puis on applique les taxes au taux indiqué. Par exemple, 350 kWh à 0,17 €/kWh font 59,50 € de consommation, plus 12,00 € d'abonnement = 71,50 €, et avec 20 % de taxes la facture tourne autour de 85,80 €.</p>
+    </details>
+    <details>
+      <summary>Qu’est-ce qu’un tarif progressif ?</summary>
+      <p>Au lieu d'un seul prix par kWh, les tranches découpent votre consommation. Par exemple les 100 premiers kWh à 0,15 €, les 200 suivants à 0,18 € et au-delà de 300 à 0,22 €. Chaque tranche est facturée à son prix : seuls les kWh supplémentaires paient plus cher.</p>
+    </details>
+    <details>
+      <summary>Où trouver mes kWh et mon prix ?</summary>
+      <p>Votre facture indique la consommation de la période en kWh et le prix du kWh (ou la grille tarifaire au verso). L'abonnement apparaît comme « abonnement » ou « part fixe ». Si la facture couvre deux mois, divisez les kWh par 2 pour avoir le mois.</p>
+    </details>
+    <details>
+      <summary>Combien ajoute un radiateur soufflant ou la clim ?</summary>
+      <p>Prenez les watts sur l'étiquette, multipliez par les heures d'utilisation et les jours du mois, puis divisez par 1 000. Un radiateur de 1 500 W, 6 h par jour, 30 jours par mois, c'est 270 kWh : mettez-le dans l'onglet « Coût d'un appareil » et on l'ajoute à votre consommation.</p>
+    </details>
+    <details>
+      <summary>Les tarifs par défaut ne sont pas ceux de mon pays, je fais quoi ?</summary>
+      <p>Vous les changez. La carte « Votre tarif » en haut est entièrement modifiable : choisissez unique ou progressif, entrez le prix du kWh, l'abonnement et les taxes ou surtaxes. Rien n'est verrouillé.</p>
+    </details>
+    <details>
+      <summary>Pourquoi ma vraie facture est différente ?</summary>
+      <p>Les heures creuses, la puissance souscrite, les remises, le chèque énergie, les dates de relevé et les taxes peuvent décaler le chiffre. Servez-vous-en comme d'une estimation proche et comparez avec votre facture.</p>
+    </details>
+  </section>
+
+<!-- RECO-ZONE:start -->
+  <section class="reco-zone" id="reco" aria-label="Outils et modèles qui vont bien avec ce calculateur">
+    <header class="reco-head">
+      <p class="reco-eyebrow">OUTILS ET MODÈLES</p>
+      <h2 class="reco-title">Outils et modèles qui vont bien avec ce calculateur</h2>
+      <p class="reco-sub">Le calcul n’est qu’un début. Ces modèles et services vous aident à passer du chiffre à la vraie vie.</p>
+    </header>
+    <div class="reco-prods">
+      <article class="reco-prod" data-reco="product-1">
+        <div class="reco-prod-top">
+          <span class="reco-badge">Modèle n°1</span>
+          <span class="reco-ico" aria-hidden="true">🧾</span>
+        </div>
+        <h3 class="reco-name">2027 Ultimate Budget Spreadsheet</h3>
+        <p class="reco-desc">Le tableur budget 2027 qui sert vraiment : 9 feuilles Excel et Google Sheets pour revenus, dépenses, épargne et dettes, plus un planner PDF imprimable.</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/9pb1k21222" target="_blank" rel="sponsored nofollow noopener">Selar · $9.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9502408" target="_blank" rel="sponsored nofollow noopener">BOOTH · 1,200 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/0JobQ" target="_blank" rel="sponsored nofollow noopener">Payhip · US$9.00</a>
+        </div>
+      </article>
+      <article class="reco-prod" data-reco="product-3">
+        <div class="reco-prod-top">
+          <span class="reco-badge">Modèle n°3</span>
+          <span class="reco-ico" aria-hidden="true">🏗️</span>
+        </div>
+        <h3 class="reco-name">Contractor Quote &amp; Margin Protection OS 2027</h3>
+        <p class="reco-desc">Un OS devis et protection de marge pour artisans, rénovateurs et installateurs : Excel 9 feuilles (EN/KO) pour tarifs, devis et avenants, plus PDF chantier qui calculent prix plancher et cible.</p>
+        <div class="reco-buys">
+          <a class="reco-buy reco-buy-main" href="https://selar.com/0q0028qr1w" target="_blank" rel="sponsored nofollow noopener">Selar · $39.00 USD</a>
+          <a class="reco-buy" href="https://wjdeo82.booth.pm/items/9508844" target="_blank" rel="sponsored nofollow noopener">BOOTH · 4,800 JPY</a>
+          <a class="reco-buy" href="https://payhip.com/b/oSUjx" target="_blank" rel="sponsored nofollow noopener">Payhip · US$39.00</a>
+          <a class="reco-buy" href="https://md-marketplace.com/products/시공인테리어-견적마진-방어-os-2027-견적-계산기추가공사-정산원가-대비-엑셀-현장-양식-my2ko7au" target="_blank" rel="sponsored nofollow noopener">MDMarket · ₩39,000</a>
+          <a class="reco-buy" href="https://takemm.com/paper/view/4685" target="_blank" rel="sponsored nofollow noopener">TMM Paper · ₩39,000</a>
+        </div>
+      </article>
+    </div>
+    <div class="reco-affs">
+      <a class="reco-aff" data-reco="aff-workiz" href="https://partner.workiz.com/kkultem" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Choix partenaire</span>
+          <span class="reco-ico" aria-hidden="true">🔧</span>
+        </div>
+        <h3 class="reco-name">Workiz</h3>
+        <p class="reco-desc">Artisan, plombier ou rénovateur ? Gérez rendez-vous, devis, planning et SMS dans une seule appli de terrain.</p>
+        <span class="reco-more">Voir les détails <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-makecom" href="https://www.make.com/en/register?pc=kkultem" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Choix partenaire</span>
+          <span class="reco-ico" aria-hidden="true">⚙️</span>
+        </div>
+        <h3 class="reco-name">Make.com</h3>
+        <p class="reco-desc">Automatisation sans code qui relie formulaires, factures et tableurs : le répétitif tourne tout seul.</p>
+        <span class="reco-more">Voir les détails <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-pcloud" href="https://partner.pcloud.com/r/160231" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Choix partenaire</span>
+          <span class="reco-ico" aria-hidden="true">☁️</span>
+        </div>
+        <h3 class="reco-name">pCloud</h3>
+        <p class="reco-desc">Stockage cloud pour contrats, documents fiscaux et reçus : la déclaration ne devient plus une chasse au trésor.</p>
+        <span class="reco-more">Voir les détails <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="reco-note">Note : les cartes « Choix partenaire » sont des liens d’affiliation ; une petite commission peut nous revenir si vous vous inscrivez ou achetez par leur biais, sans surcoût pour vous. Les modèles sont nos propres produits numériques.</p>
+  </section>
+  <!-- RECO-ZONE:end -->
+
+
+  <!-- ================= 다른 도구 교차 링크 ================= -->
+  <a class="home-banner" href="../jeonse-calc/">
+    <span class="banner-ico" aria-hidden="true">🏠</span>
+    <span class="banner-text">
+      <strong>Calculateur loyer et caution (Corée)</strong>
+      <small>Conversion caution ↔ loyer mensuel et comparaison du coût</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../savings-calc/">
+    <span class="banner-ico" aria-hidden="true">🏦</span>
+    <span class="banner-text">
+      <strong>Calculateur d’épargne et d’intérêts composés 2027</strong>
+      <small>Intérêts simples et composés mensuels, après impôts</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="home-banner" href="../">
+    <span class="banner-ico" aria-hidden="true">🛍️</span>
+    <span class="banner-text">
+      <strong>Retour à 꿀템 PICK du jour</strong>
+      <small>Le hub des calculateurs gratuits pour économiser</small>
+    </span>
+    <span class="banner-arrow" aria-hidden="true">→</span>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">⚡ Calculateur de facture d’électricité et de consommation · 꿀템 픽스</p>
+    <p class="footer-disclosure">Ce calculateur est une estimation simplifiée à partir des tarifs que vous entrez. La vraie facture varie selon votre contrat, les taxes, les dates de relevé et les remises ; comparez avec votre facture avant de vous y fier.</p>
+    <nav class="footer-links" aria-label="Liens du site">
+      <a href="../">Accueil</a><span aria-hidden="true">·</span><a href="../../about.html">À propos</a><span aria-hidden="true">·</span><a href="../../privacy.html">Confidentialité</a><span aria-hidden="true">·</span><a href="../../pricing.html">Tarifs</a><span aria-hidden="true">·</span><a href="../../terms.html">Conditions</a><span aria-hidden="true">·</span><a href="../../refund.html">Remboursements</a>
+    </nav>
+    <p class="footer-copy">© 2026 꿀템 픽스</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Electricity bill calculator
+     · Tab A: monthly kWh -> bill (Korea KEPCO 3-tier progress /
+       or flat / tiered tariff for other countries)
+     · Tab B: appliance W x hours x days -> extra kWh & extra cost
+     Everything stays inside this browser.
+     ============================================================ */
+  var I = {"needInput": "Entrez d’abord un nombre", "copyToast": "Résumé copié 📋", "applianceWord": "Appareil", "aTitleTpl": "{usage} kWh → {bill}", "aSubTpl": "{tier} · {perKwh} tout compris par kWh", "aSideSubTpl": "Consommation {energy} · Abonnement {fixed}", "aLineTpl": "Une année à ce rythme : <strong>{yearly}</strong> · {half} kWh → {bHalf} · {more} kWh → {bMore}", "kpiTop": "Tranche haute", "nextTierTpl": "Encore {n} avant la tranche suivante, qui commence à {next} kWh (prix {rateNow} → {rateNext})", "topTierTpl": "Dernière tranche : chaque kWh en plus coûte {rateNow}", "flatNoteTpl": "Tarif unique : chaque kWh en plus coûte {rateNow}", "kvEnergy": "Part consommation", "kvFixed": "Abonnement mensuel", "kvSubtotal": "Sous-total", "kvTax": "Taxes et surtaxes ({rate} %)", "kvBill": "Facture mensuelle estimée", "tierRowTpl": "{name} · {kwh} × {rate}", "thUsage": "Conso. mois", "thBill": "Facture", "thTier": "Tranche", "thPerKwh": "Tout compris / kWh", "compEnergy": "Consommation", "compBase": "Abonnement", "compClimate": "Autre", "compTax": "Taxes", "copyA": "[Facture d’électricité]\n{usage} kWh · {tier}\nConsommation : {energy}\nAbonnement : {fixed}\nSous-total : {subtotal}\nTaxes et surtaxes : {tax}\nFacture estimée : {bill} ({perKwh} par kWh)\n{url}", "bTitleTpl": "{name} {watt}W × {hours}h × {days} jours → {kwh} kWh, +{extra}", "bSubTpl": "{kwh} kWh par mois · {from} → {to} kWh ({tierFrom} → {tierTo})", "bSideSubTpl": "{daily} kWh par jour · {rate} par kWh en plus", "bLineTpl": "Facture actuelle {old} → avec l’appareil {new} · une année comme ça ajoute {year}", "bkvCalcTpl": "{watt} W × {hours} h × {days} jours × {qty}", "bkvFromTo": "{from} kWh → {to} kWh", "bkvEnergyDelta": "Consommation en plus", "bkvFixedDelta": "Changement d’abonnement", "bkvTaxDelta": "Taxes sur le surplus", "bkvOldBill": "Facture actuelle", "bkvNewBill": "Facture avec l’appareil", "bkvTotal": "En plus sur votre facture", "thHours": "Heures par jour", "thKwh": "kWh par mois", "thExtra": "Coût en plus", "thTotal": "Facture totale", "sum1NoteTpl": "{usage} kWh · {tier}", "sum2NoteTpl": "Tout compris par kWh", "sum3NoteTpl": "pour {kwh} kWh en plus", "sum4NoteTpl": "{old} + {extra}", "copyB": "[Coût de l’appareil]\n{name} {watt}W × {hours}h × {days} jours × {qty} = {kwh} kWh\n{from} kWh → {to} kWh\nFacture actuelle : {old}\nAvec l’appareil : {new}\nEn plus : +{extra} ({rate} par kWh)\n{url}", "locale": "fr-FR", "unit": " €", "unitBefore": false, "decimals": 2, "ko": false, "url": "https://kkultem.github.io/fr/electricity-calc/", "def": {"usage": 350, "watt": 1500, "hours": 6, "days": 30, "qty": 1}, "ex": {"usage": 520, "watt": 1200, "hours": 8, "days": 30, "qty": 1}, "hourShort": "h", "tierNames": {"t1": "Tranche 1", "t2": "Tranche 2", "t3": "Tranche 3", "flat": "Tarif unique", "sup": "Tranche haute"}, "tariff": {"plan": "flat", "flat": 0.17, "fixed": 12, "tax": 20, "t1end": 100, "t1rate": 0.15, "t2end": 300, "t2rate": 0.18, "t3rate": 0.22}};
+  var KO = !!I.ko;
+  var LOC = I.locale || 'en-US';
+  var DEC = (I.decimals === 0) ? 0 : 2;
+  var UNIT = I.unit || '';
+  var UNIT_BEFORE = !!I.unitBefore;
+  var nf = new Intl.NumberFormat(LOC, { minimumFractionDigits: DEC, maximumFractionDigits: DEC });
+  var nf1 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 1 });
+  var nfR = new Intl.NumberFormat(LOC, { maximumFractionDigits: 3 });
+  var DASH = '\u2014';
+  var SIGN = '\u2212';
+  var PLUS = '+';
+
+  function $(id) { return document.getElementById(id); }
+  function tpl(s, map) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) {
+      return (map && map[k] !== undefined && map[k] !== null) ? map[k] : m;
+    });
+  }
+  function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+  function setHTML(id, v) { var el = $(id); if (el) el.innerHTML = v; }
+  function num(id, d) { var el = $(id); if (!el) return 0; var v = Number(el.value); return isFinite(v) ? v : (d || 0); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fmt(n) { return nf.format(Number(n) || 0); }
+  function fmtKwh(n) { return nf1.format(Math.round((Number(n) || 0) * 100) / 100); }
+  function W(n) { return UNIT_BEFORE ? (UNIT + fmt(n)) : (fmt(n) + UNIT); }
+  function W1(n) { return UNIT_BEFORE ? (UNIT + nf1.format(n)) : (nf1.format(n) + UNIT); }
+  function WK(x) {
+    if (KO) return W1(x);
+    return (UNIT_BEFORE ? (UNIT + nfR.format(x)) : (nfR.format(x) + ' ' + UNIT)) + '/kWh';
+  }
+  function kwhTxt(n) { return fmtKwh(n) + ' kWh'; }
+  function roundTo(x, d) { var m = Math.pow(10, d); return Math.round((Number(x) || 0) * m + 1e-9) / m; }
+  function kfloor(x) { return Math.floor(x + 1e-9); }
+  function kfloor10(x) { return Math.floor(x / 10 + 1e-9) * 10; }
+  function sgnW(x) {
+    if (Math.abs(x) < 0.005) return W(0);
+    return (x > 0 ? PLUS : SIGN) + W(Math.abs(x));
+  }
+
+  /* ---------- Korea (KEPCO residential) ---------- */
+  var KT = {
+    low:  { base: [910, 1600, 7300], rate: [120.0, 214.6, 307.3], sup: 736.2 },
+    high: { base: [730, 1260, 6060], rate: [105.0, 174.0, 242.3], sup: 601.3 }
+  };
+  var K_CLIMATE = 9.0, K_FUEL = 5.0, K_VAT = 0.10, K_FUND = 0.027;
+
+  function koCalc(usage, opt) {
+    usage = Math.max(0, Number(usage) || 0);
+    var T = KT[opt.volt] || KT.low;
+    var bd = opt.season === 'summer' ? [300, 450] : [200, 400];
+    var hasSuper = (opt.season === 'summer' || opt.season === 'winter');
+    var k1 = Math.min(usage, bd[0]);
+    var k2 = Math.min(Math.max(usage - bd[0], 0), bd[1] - bd[0]);
+    var k3, ksup = 0;
+    if (hasSuper) {
+      k3 = Math.min(Math.max(usage - bd[1], 0), Math.max(0, 1000 - bd[1]));
+      ksup = Math.max(usage - 1000, 0);
+    } else {
+      k3 = Math.max(usage - bd[1], 0);
+    }
+    var tierIdx = usage <= bd[0] ? 0 : (usage <= bd[1] ? 1 : 2);
+    var base = T.base[tierIdx];
+    var s10 = Math.round(T.rate[0] * 10), s20 = Math.round(T.rate[1] * 10), s30 = Math.round(T.rate[2] * 10), s40 = Math.round(T.sup * 10);
+    var e1 = kfloor(k1 * s10 / 10);
+    var e2 = kfloor(k2 * s20 / 10);
+    var e3 = kfloor(k3 * s30 / 10);
+    var e4 = kfloor(ksup * s40 / 10);
+    var energy = kfloor((k1 * s10 + k2 * s20 + k3 * s30 + ksup * s40) / 10);
+    var climate = kfloor(usage * K_CLIMATE);
+    var fuel = kfloor(usage * K_FUEL);
+    var subtotal = base + energy + climate + fuel;
+    var summer = opt.season === 'summer';
+    var disc = 0;
+    if (opt.discount === 'family') disc = Math.min(kfloor(subtotal * 0.30), 16000);
+    else if (opt.discount === 'basic16') disc = Math.min(summer ? 20000 : 16000, subtotal);
+    else if (opt.discount === 'basic10') disc = Math.min(summer ? 12000 : 10000, subtotal);
+    else if (opt.discount === 'low8') disc = Math.min(summer ? 10000 : 8000, subtotal);
+    var after = Math.max(0, subtotal - disc);
+    var vat = Math.round(after * K_VAT);
+    var fund = kfloor10(after * K_FUND);
+    var bill = kfloor10(after + vat + fund);
+    return {
+      usage: usage, bd: bd, hasSuper: hasSuper, k1: k1, k2: k2, k3: k3, ksup: ksup,
+      e1: e1, e2: e2, e3: e3, e4: e4, energy: energy, base: base, tierIdx: tierIdx,
+      climate: climate, fuel: fuel, subtotal: subtotal, disc: disc, after: after,
+      vat: vat, fund: fund, bill: bill, perKwh: usage > 0 ? bill / usage : 0,
+      rate: T.rate, sup: T.sup, baseArr: T.base
+    };
+  }
+
+  /* ---------- Global (flat / tiered tariff) ---------- */
+  function readTariff() {
+    return {
+      plan: state.plan,
+      flat: Math.max(0, num('flatRate', 0)),
+      fixed: Math.max(0, num('fixedFee', 0)),
+      tax: Math.max(0, Math.min(100, num('taxRate', 0))),
+      t1End: Math.max(0, num('t1End', 0)), t1Rate: Math.max(0, num('t1Rate', 0)),
+      t2End: Math.max(0, num('t2End', 0)), t2Rate: Math.max(0, num('t2Rate', 0)),
+      t3Rate: Math.max(0, num('t3Rate', 0))
+    };
+  }
+  function gCalc(usage, t) {
+    usage = Math.max(0, Number(usage) || 0);
+    var a = Math.max(0, t.t1End), b = Math.max(a, t.t2End);
+    var k1 = 0, k2 = 0, k3 = 0, rows = [], energy = 0, tierIdx = -1;
+    if (t.plan === 'flat') {
+      energy = usage * t.flat;
+      rows.push({ name: I.tierNames.flat, kwh: usage, rate: t.flat, amt: roundTo(energy, DEC) });
+    } else {
+      k1 = Math.min(usage, a); k2 = Math.min(Math.max(usage - a, 0), b - a); k3 = Math.max(usage - b, 0);
+      energy = k1 * t.t1Rate + k2 * t.t2Rate + k3 * t.t3Rate;
+      rows.push({ name: I.tierNames.t1, kwh: k1, rate: t.t1Rate, amt: roundTo(k1 * t.t1Rate, DEC) });
+      rows.push({ name: I.tierNames.t2, kwh: k2, rate: t.t2Rate, amt: roundTo(k2 * t.t2Rate, DEC) });
+      rows.push({ name: I.tierNames.t3, kwh: k3, rate: t.t3Rate, amt: roundTo(k3 * t.t3Rate, DEC) });
+      tierIdx = usage <= a ? 0 : (usage <= b ? 1 : 2);
+    }
+    var subtotal = roundTo(energy + t.fixed, 4);
+    var tax = roundTo(subtotal * t.tax / 100, 4);
+    var total = roundTo(subtotal + tax, DEC);
+    return {
+      usage: usage, k1: k1, k2: k2, k3: k3, rows: rows, energy: energy, fixed: t.fixed,
+      subtotal: subtotal, tax: tax, total: total, tierIdx: tierIdx,
+      perKwh: usage > 0 ? total / usage : 0, a: a, b: b
+    };
+  }
+
+  var state = KO ? { volt: (I.defCtx && I.defCtx.volt) || 'low', season: (I.defCtx && I.defCtx.season) || 'winter', discount: (I.defCtx && I.defCtx.discount) || 'none' }
+                 : { plan: (I.tariff && I.tariff.plan) || 'flat' };
+  var applName = I.applianceWord || '';
+  var lastA = null, lastB = null;
+
+  function koTierNames() { return [I.tierNames.t1, I.tierNames.t2, I.tierNames.t3]; }
+  function currentTierLabel(idx) { return idx >= 0 ? koTierNames()[idx] : I.tierNames.flat; }
+
+  /* ============================================================
+     Tab A: monthly usage -> bill
+     ============================================================ */
+  function renderA() {
+    var usage = Math.max(0, num('aUsage', 0));
+    var valid = usage > 0;
+
+    if (KO) {
+      var opt = { volt: state.volt, season: state.season, discount: state.discount };
+      var r = koCalc(usage, opt);
+      var tierLabel = currentTierLabel(r.tierIdx);
+
+      setText('aTitle', valid ? tpl(I.aTitleTpl, { usage: fmtKwh(usage), volt: I.voltNames[state.volt], season: I.seasonNames[state.season], bill: W(r.bill), tier: tierLabel }) : I.needInput);
+      setText('aSub', valid ? tpl(I.aSubTpl, { subtotal: W(r.subtotal), perKwh: W(Math.round(r.perKwh)), tier: tierLabel }) : DASH);
+      setText('aBig', valid ? fmt(r.bill) : DASH);
+      setText('aSide', valid ? W(Math.round(r.perKwh)) : DASH);
+      setText('aSideSub', valid ? tpl(I.aSideSubTpl, { energy: W(r.energy), base: W(r.base) }) : DASH);
+
+      var sumR = koCalc(usage, { volt: state.volt, season: 'summer', discount: state.discount });
+      var othR = koCalc(usage, { volt: state.volt, season: 'other', discount: state.discount });
+      var diff = r.bill - sumR.bill;
+      var diffNote = diff > 0 ? tpl(I.aLineDiffLess, { diff: W(diff) }) : (diff < 0 ? tpl(I.aLineDiffMore, { diff: W(-diff) }) : I.aLineDiffSame);
+      setHTML('aLine', valid ? tpl(I.aLineTpl, { yearly: W(r.bill * 12), usage: fmtKwh(usage), summer: W(sumR.bill), other: W(othR.bill), diffNote: diffNote }) : DASH);
+
+      setText('aKpi1', valid ? tierLabel : DASH);
+      setText('aKpi2', valid ? W(r.base) : DASH);
+      setText('aKpi3', valid ? W(r.climate + r.fuel) : DASH);
+
+      var nextNote = '';
+      if (valid) {
+        if (r.tierIdx < 2) {
+          var nxt = r.bd[r.tierIdx];
+          var remain = Math.max(0, Math.ceil(nxt - usage));
+          var nextBase = r.baseArr[r.tierIdx + 1];
+          setText('aKpi4', kwhTxt(remain));
+          nextNote = tpl(I.nextTierTpl, { n: kwhTxt(remain), next: fmtKwh(nxt + 1), tier: koTierNames()[r.tierIdx + 1], baseNow: W(r.base), baseNext: W(nextBase), diff: W(nextBase - r.base) });
+        } else if (r.hasSuper) {
+          setText('aKpi4', I.kpiTop);
+          if (usage < 1000) nextNote = tpl(I.superNearTpl, { n: kwhTxt(Math.ceil(1000 - usage)), rate: W1(r.sup) });
+          else nextNote = tpl(I.superOverTpl, { n: kwhTxt(usage - 1000), rate: W1(r.sup) });
+        } else {
+          setText('aKpi4', I.kpiTop);
+          nextNote = tpl(I.topTierTpl, { rate: W1(r.sup) });
+        }
+      } else {
+        setText('aKpi4', DASH);
+      }
+      setHTML('aNextNote', nextNote);
+      if (!nextNote) { var nn = $('aNextNote'); if (nn) nn.style.display = 'none'; } else { var nn2 = $('aNextNote'); if (nn2) nn2.style.display = ''; }
+
+      /* composition: energy / base / climate+fuel / vat+fund */
+      if (valid) {
+        var cf = r.climate + r.fuel, tf = r.vat + r.fund;
+        var den = Math.max(r.energy + r.base + cf + tf, 1);
+        setHTML('aCompBar',
+          '<span class="comp-seg seg-energy" style="width:' + (r.energy / den * 100).toFixed(2) + '%"></span>' +
+          '<span class="comp-seg seg-basefee" style="width:' + (r.base / den * 100).toFixed(2) + '%"></span>' +
+          '<span class="comp-seg seg-climate" style="width:' + (cf / den * 100).toFixed(2) + '%"></span>' +
+          '<span class="comp-seg seg-taxfee" style="width:' + (tf / den * 100).toFixed(2) + '%"></span>');
+        setHTML('aCompLegend',
+          '<span><i class="dot dot-energy"></i><span>' + esc(I.compEnergy) + '</span> <b>' + W(r.energy) + '</b></span>' +
+          '<span><i class="dot dot-basefee"></i><span>' + esc(I.compBase) + '</span> <b>' + W(r.base) + '</b></span>' +
+          '<span><i class="dot dot-climate"></i><span>' + esc(I.compClimate) + '</span> <b>' + W(cf) + '</b></span>' +
+          '<span><i class="dot dot-taxfee"></i><span>' + esc(I.compTax) + '</span> <b>' + W(tf) + '</b></span>');
+      } else {
+        setHTML('aCompBar', '');
+        setHTML('aCompLegend', '<span>' + esc(I.needInput) + '</span>');
+      }
+
+      /* breakdown */
+      var bh = '';
+      if (valid) {
+        bh += '<div class="kv-row"><span>' + esc(tpl(I.kvBase, { tier: tierLabel })) + '</span><b>' + W(r.base) + '</b></div>';
+        bh += '<div class="kv-row"><span>' + esc(I.kvEnergy) + '</span><b>' + W(r.energy) + '</b></div>';
+        bh += '<div class="kv-row is-sub"><span>' + esc(tpl(I.tierRowTpl, { name: koTierNames()[0], kwh: kwhTxt(r.k1), rate: WK(r.rate[0]) })) + '</span><b>' + W(r.e1) + '</b></div>';
+        if (r.k2 > 0) bh += '<div class="kv-row is-sub"><span>' + esc(tpl(I.tierRowTpl, { name: koTierNames()[1], kwh: kwhTxt(r.k2), rate: WK(r.rate[1]) })) + '</span><b>' + W(r.e2) + '</b></div>';
+        if (r.k3 > 0) bh += '<div class="kv-row is-sub"><span>' + esc(tpl(I.tierRowTpl, { name: koTierNames()[2], kwh: kwhTxt(r.k3), rate: WK(r.rate[2]) })) + '</span><b>' + W(r.e3) + '</b></div>';
+        if (r.ksup > 0) bh += '<div class="kv-row is-sub"><span>' + esc(tpl(I.tierRowTpl, { name: I.tierNames.sup, kwh: kwhTxt(r.ksup), rate: WK(r.sup) })) + '</span><b>' + W(r.e4) + '</b></div>';
+        bh += '<div class="kv-row"><span>' + esc(tpl(I.kvClimate, { kwh: kwhTxt(r.usage), rate: WK(K_CLIMATE) })) + '</span><b>' + W(r.climate) + '</b></div>';
+        bh += '<div class="kv-row"><span>' + esc(tpl(I.kvFuel, { kwh: kwhTxt(r.usage), rate: WK(K_FUEL) })) + '</span><b>' + W(r.fuel) + '</b></div>';
+        bh += '<div class="kv-row"><span>' + esc(I.kvSubtotal) + '</span><b>' + W(r.subtotal) + '</b></div>';
+        if (r.disc > 0) bh += '<div class="kv-row is-minus"><span>' + esc(tpl(I.kvDisc, { name: I.discNames[state.discount] })) + '</span><b>' + SIGN + W(r.disc) + '</b></div>';
+        bh += '<div class="kv-row"><span>' + esc(I.kvVat) + '</span><b>' + W(r.vat) + '</b></div>';
+        bh += '<div class="kv-row"><span>' + esc(I.kvFund) + '</span><b>' + W(r.fund) + '</b></div>';
+        bh += '<div class="kv-row is-total is-strong"><span>' + esc(I.kvBill) + '</span><b>' + W(r.bill) + '</b></div>';
+      } else {
+        bh = '<p class="row-note">' + esc(I.needInput) + '</p>';
+      }
+      setHTML('aBreak', bh);
+
+      lastA = { usage: usage, valid: valid, bill: r.bill, perKwh: r.perKwh, tier: tierLabel, r: r,
+                old: r, copy: { usage: fmtKwh(usage), volt: I.voltNames[state.volt], season: I.seasonNames[state.season], base: W(r.base), energy: W(r.energy), climate: W(r.climate), fuel: W(r.fuel), subtotal: W(r.subtotal), disc: W(r.disc), vat: W(r.vat), fund: W(r.fund), bill: W(r.bill), perKwh: W(Math.round(r.perKwh)) } };
+    } else {
+      var t = readTariff();
+      var g = gCalc(usage, t);
+      var tl = currentTierLabel(g.tierIdx);
+
+      setText('aTitle', valid ? tpl(I.aTitleTpl, { usage: fmtKwh(usage), bill: W(g.total), tier: tl }) : I.needInput);
+      setText('aSub', valid ? tpl(I.aSubTpl, { tier: tl, perKwh: W(g.perKwh) }) : DASH);
+      setText('aBig', valid ? fmt(g.total) : DASH);
+      setText('aSide', valid ? W(g.perKwh) : DASH);
+      setText('aSideSub', valid ? tpl(I.aSideSubTpl, { energy: W(g.energy), fixed: W(g.fixed) }) : DASH);
+
+      var halfU = Math.max(1, Math.round(usage * 0.5)), moreU = Math.max(1, Math.round(usage * 1.5));
+      var halfB = gCalc(halfU, t).total, moreB = gCalc(moreU, t).total;
+      setHTML('aLine', valid ? tpl(I.aLineTpl, { yearly: W(g.total * 12), half: fmtKwh(halfU), bHalf: W(halfB), more: fmtKwh(moreU), bMore: W(moreB) }) : DASH);
+
+      setText('aKpi1', valid ? W(g.perKwh) : DASH);
+      setText('aKpi2', valid ? W(g.energy) : DASH);
+      setText('aKpi3', valid ? W(g.fixed) : DASH);
+      setText('aKpi4', valid ? W(g.tax) : DASH);
+
+      var gNote = '';
+      if (valid) {
+        if (t.plan === 'flat') {
+          gNote = tpl(I.flatNoteTpl, { rateNow: WK(t.flat) });
+        } else if (g.tierIdx < 2) {
+          var bound = g.tierIdx === 0 ? g.a : g.b;
+          var curRate = g.tierIdx === 0 ? t.t1Rate : t.t2Rate;
+          var nextRate = g.tierIdx === 0 ? t.t2Rate : t.t3Rate;
+          gNote = tpl(I.nextTierTpl, { n: kwhTxt(Math.max(0, Math.ceil(bound - usage))), next: fmtKwh(bound + 1), rateNow: WK(curRate), rateNext: WK(nextRate) });
+        } else {
+          gNote = tpl(I.topTierTpl, { rateNow: WK(t.t3Rate) });
+        }
+      }
+      setHTML('aNextNote', gNote);
+      var gnn = $('aNextNote'); if (gnn) gnn.style.display = gNote ? '' : 'none';
+
+      if (valid) {
+        var tden = Math.max(g.total, 0.0001);
+        setHTML('aCompBar',
+          '<span class="comp-seg seg-energy" style="width:' + (g.energy / tden * 100).toFixed(2) + '%"></span>' +
+          '<span class="comp-seg seg-basefee" style="width:' + (g.fixed / tden * 100).toFixed(2) + '%"></span>' +
+          '<span class="comp-seg seg-taxfee" style="width:' + (g.tax / tden * 100).toFixed(2) + '%"></span>');
+        setHTML('aCompLegend',
+          '<span><i class="dot dot-energy"></i><span>' + esc(I.compEnergy) + '</span> <b>' + W(g.energy) + '</b></span>' +
+          '<span><i class="dot dot-basefee"></i><span>' + esc(I.compBase) + '</span> <b>' + W(g.fixed) + '</b></span>' +
+          '<span><i class="dot dot-taxfee"></i><span>' + esc(I.compTax) + '</span> <b>' + W(g.tax) + '</b></span>');
+      } else {
+        setHTML('aCompBar', '');
+        setHTML('aCompLegend', '<span>' + esc(I.needInput) + '</span>');
+      }
+
+      var gb = '';
+      if (valid) {
+        gb += '<div class="kv-row"><span>' + esc(I.kvEnergy) + '</span><b>' + W(g.energy) + '</b></div>';
+        if (t.plan === 'tiered') {
+          g.rows.forEach(function (row) {
+            if (row.kwh > 0) gb += '<div class="kv-row is-sub"><span>' + esc(tpl(I.tierRowTpl, { name: row.name, kwh: kwhTxt(row.kwh), rate: WK(row.rate) })) + '</span><b>' + W(row.amt) + '</b></div>';
+          });
+        } else {
+          gb += '<div class="kv-row is-sub"><span>' + esc(tpl(I.tierRowTpl, { name: I.tierNames.flat, kwh: kwhTxt(g.usage), rate: WK(t.flat) })) + '</span><b>' + W(g.energy) + '</b></div>';
+        }
+        gb += '<div class="kv-row"><span>' + esc(I.kvFixed) + '</span><b>' + W(g.fixed) + '</b></div>';
+        gb += '<div class="kv-row"><span>' + esc(I.kvSubtotal) + '</span><b>' + W(g.subtotal) + '</b></div>';
+        gb += '<div class="kv-row"><span>' + esc(tpl(I.kvTax, { rate: nf1.format(t.tax) })) + '</span><b>' + W(g.tax) + '</b></div>';
+        gb += '<div class="kv-row is-total is-strong"><span>' + esc(I.kvBill) + '</span><b>' + W(g.total) + '</b></div>';
+      } else {
+        gb = '<p class="row-note">' + esc(I.needInput) + '</p>';
+      }
+      setHTML('aBreak', gb);
+
+      lastA = { usage: usage, valid: valid, bill: g.total, perKwh: g.perKwh, tier: tl, g: g,
+                copy: { usage: fmtKwh(usage), tier: tl, energy: W(g.energy), fixed: W(g.fixed), subtotal: W(g.subtotal), tax: W(g.tax), bill: W(g.total), perKwh: W(g.perKwh) } };
+    }
+
+    renderTableA(usage, valid);
+    renderSummary();
+  }
+
+  function renderTableA(usage, valid) {
+    var wrap = $('aTableWrap');
+    if (!wrap) return;
+    if (!valid) { wrap.innerHTML = '<p class="row-note">' + esc(I.needInput) + '</p>'; return; }
+    var mults = [0.8, 0.9, 1, 1.1, 1.2];
+    var rows = '';
+    if (KO) {
+      mults.forEach(function (m, i) {
+        var u = Math.round(usage * m);
+        var r = koCalc(u, { volt: state.volt, season: state.season, discount: state.discount });
+        var cls = i === 2 ? ' class="is-final"' : '';
+        rows += '<tr' + cls + '><td>' + kwhTxt(u) + '</td><td class="is-strong">' + W(r.bill) + '</td><td>' + esc(koTierNames()[r.tierIdx]) + '</td><td class="is-interest">' + W(Math.round(r.perKwh)) + '</td></tr>';
+      });
+      wrap.innerHTML = '<table class="sched-table" aria-label="' + esc(I.thBill) + '"><thead><tr><th scope="col">' + esc(I.thUsage) + '</th><th scope="col">' + esc(I.thBill) + '</th><th scope="col">' + esc(I.thTier) + '</th><th scope="col">' + esc(I.thPerKwh) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    } else {
+      var t = readTariff();
+      mults.forEach(function (m, i) {
+        var u = Math.round(usage * m);
+        var g = gCalc(u, t);
+        var cls = i === 2 ? ' class="is-final"' : '';
+        rows += '<tr' + cls + '><td>' + kwhTxt(u) + '</td><td class="is-strong">' + W(g.total) + '</td><td class="is-interest">' + W(g.perKwh) + '</td></tr>';
+      });
+      wrap.innerHTML = '<table class="sched-table" aria-label="' + esc(I.thBill) + '"><thead><tr><th scope="col">' + esc(I.thUsage) + '</th><th scope="col">' + esc(I.thBill) + '</th><th scope="col">' + esc(I.thPerKwh) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+  }
+
+  /* ============================================================
+     Tab B: appliance -> extra kWh & extra bill
+     ============================================================ */
+  function readB() {
+    return {
+      usage: Math.max(0, num('bUsage', 0)),
+      watt: Math.max(0, num('bWatt', 0)),
+      hours: Math.max(0, Math.min(24, num('bHours', 0))),
+      days: Math.max(0, num('bDays', 0)),
+      qty: Math.max(0, num('bQty', 0))
+    };
+  }
+
+  function renderB() {
+    var o = readB();
+    var added = o.watt * o.hours * o.days * o.qty / 1000;
+    var valid = o.watt > 0 && o.hours > 0 && o.days > 0 && o.qty > 0 && added > 0;
+    var from = o.usage, to = o.usage + added;
+
+    if (KO) {
+      var opt = { volt: state.volt, season: state.season, discount: state.discount };
+      var oldR = koCalc(from, opt), newR = koCalc(to, opt);
+      var extra = newR.bill - oldR.bill;
+      var oldTier = currentTierLabel(oldR.tierIdx), newTier = currentTierLabel(newR.tierIdx);
+
+      setText('bTitle', valid ? tpl(I.bTitleTpl, { name: applName, watt: fmtKwh(o.watt), hours: fmtKwh(o.hours), days: fmtKwh(o.days), kwh: fmtKwh(added), extra: W(extra), qty: fmtKwh(o.qty) }) : I.needInput);
+      setText('bSub', valid ? tpl(I.bSubTpl, { kwh: fmtKwh(added), from: fmtKwh(from), to: fmtKwh(to), tierFrom: oldTier, tierTo: newTier }) : DASH);
+      setText('bBig', valid ? fmt(extra) : DASH);
+      setText('bSide', valid ? kwhTxt(added) : DASH);
+      setText('bSideSub', valid ? tpl(I.bSideSubTpl, { daily: fmtKwh(o.watt * o.hours * o.qty / 1000), rate: W(Math.round(extra / added)) }) : DASH);
+      setHTML('bLine', valid ? tpl(I.bLineTpl, { old: W(oldR.bill), new: W(newR.bill), year: W(extra * 12), extra: W(extra) }) : DASH);
+
+      setText('bKpi1', valid ? kwhTxt(added) : DASH);
+      setText('bKpi2', valid ? W(extra) : DASH);
+      setText('bKpi3', valid ? W(newR.bill) : DASH);
+      setText('bKpi4', valid ? W(Math.round(extra / added)) : DASH);
+
+      var bbh = '';
+      if (valid) {
+        bbh += '<div class="kv-row"><span>' + esc(tpl(I.bkvCalcTpl, { watt: fmtKwh(o.watt), hours: fmtKwh(o.hours), days: fmtKwh(o.days), qty: fmtKwh(o.qty) })) + '</span><b>' + kwhTxt(added) + '</b></div>';
+        bbh += '<div class="kv-row"><span>' + esc(tpl(I.bkvFromTo, { from: fmtKwh(from), to: fmtKwh(to) })) + '</span><b>' + esc(oldTier) + ' → ' + esc(newTier) + '</b></div>';
+        var addEnergy = newR.energy - oldR.energy;
+        bbh += '<div class="kv-row"><span>' + esc(I.bkvEnergyDelta) + '</span><b>' + sgnW(addEnergy) + '</b></div>';
+        /* added kWh per tier */
+        var bands = [
+          { lo: 0, hi: oldR.bd[0], name: koTierNames()[0], rate: oldR.rate[0] },
+          { lo: oldR.bd[0], hi: oldR.bd[1], name: koTierNames()[1], rate: oldR.rate[1] },
+          { lo: oldR.bd[1], hi: oldR.hasSuper ? 1000 : Infinity, name: koTierNames()[2], rate: oldR.rate[2] }
+        ];
+        if (oldR.hasSuper) bands.push({ lo: 1000, hi: Infinity, name: I.tierNames.sup, rate: oldR.sup });
+        bands.forEach(function (bd) {
+          var k = Math.max(0, Math.min(to, bd.hi) - Math.max(from, bd.lo));
+          if (k > 0.0001) {
+            bbh += '<div class="kv-row is-sub"><span>' + esc(tpl(I.tierRowTpl, { name: bd.name, kwh: kwhTxt(k), rate: WK(bd.rate) })) + '</span><b>+' + W(Math.floor(k * Math.round(bd.rate * 10) / 10 + 1e-9)) + '</b></div>';
+          }
+        });
+        bbh += '<div class="kv-row"><span>' + esc(tpl(I.bkvBaseDelta, { from: W(oldR.base), to: W(newR.base) })) + '</span><b>' + sgnW(newR.base - oldR.base) + '</b></div>';
+        var cfDelta = (newR.climate + newR.fuel) - (oldR.climate + oldR.fuel);
+        bbh += '<div class="kv-row"><span>' + esc(tpl(I.bkvClimateFuelDelta, { kwh: kwhTxt(added), rate: W1(K_CLIMATE + K_FUEL) })) + '</span><b>' + sgnW(cfDelta) + '</b></div>';
+        if (oldR.disc > 0 || newR.disc > 0) {
+          bbh += '<div class="kv-row"><span>' + esc(I.bkvDiscDelta) + '</span><b>' + sgnW(-(newR.disc - oldR.disc)) + '</b></div>';
+        }
+        var tfDelta = (newR.vat + newR.fund) - (oldR.vat + oldR.fund);
+        bbh += '<div class="kv-row"><span>' + esc(I.bkvTaxFundDelta) + '</span><b>' + sgnW(tfDelta) + '</b></div>';
+        bbh += '<div class="kv-row"><span>' + esc(I.bkvOldBill) + '</span><b>' + W(oldR.bill) + '</b></div>';
+        bbh += '<div class="kv-row"><span>' + esc(I.bkvNewBill) + '</span><b>' + W(newR.bill) + '</b></div>';
+        bbh += '<div class="kv-row is-total is-strong"><span>' + esc(I.bkvTotal) + '</span><b>' + sgnW(extra) + '</b></div>';
+      } else {
+        bbh = '<p class="row-note">' + esc(I.needInput) + '</p>';
+      }
+      setHTML('bBreak', bbh);
+
+      lastB = { valid: valid, extra: extra, newBill: newR.bill, oldBill: oldR.bill, added: added, perKwh: added > 0 ? extra / added : 0,
+                copy: { name: applName, watt: fmtKwh(o.watt), hours: fmtKwh(o.hours), days: fmtKwh(o.days), qty: fmtKwh(o.qty), kwh: fmtKwh(added), from: fmtKwh(from), to: fmtKwh(to), old: W(oldR.bill), new: W(newR.bill), extra: W(extra), rate: W(Math.round(extra / added)) } };
+    } else {
+      var t = readTariff();
+      var oldG = gCalc(from, t), newG = gCalc(to, t);
+      var gExtra = roundTo(newG.total - oldG.total, DEC);
+      var gOldTier = currentTierLabel(oldG.tierIdx), gNewTier = currentTierLabel(newG.tierIdx);
+
+      setText('bTitle', valid ? tpl(I.bTitleTpl, { name: applName, watt: fmtKwh(o.watt), hours: fmtKwh(o.hours), days: fmtKwh(o.days), kwh: fmtKwh(added), extra: W(gExtra), qty: fmtKwh(o.qty) }) : I.needInput);
+      setText('bSub', valid ? tpl(I.bSubTpl, { kwh: fmtKwh(added), from: fmtKwh(from), to: fmtKwh(to), tierFrom: gOldTier, tierTo: gNewTier }) : DASH);
+      setText('bBig', valid ? fmt(gExtra) : DASH);
+      setText('bSide', valid ? kwhTxt(added) : DASH);
+      setText('bSideSub', valid ? tpl(I.bSideSubTpl, { daily: fmtKwh(o.watt * o.hours * o.qty / 1000), rate: W(gExtra / added) }) : DASH);
+      setHTML('bLine', valid ? tpl(I.bLineTpl, { old: W(oldG.total), new: W(newG.total), year: W(gExtra * 12), extra: W(gExtra) }) : DASH);
+
+      setText('bKpi1', valid ? kwhTxt(added) : DASH);
+      setText('bKpi2', valid ? W(gExtra) : DASH);
+      setText('bKpi3', valid ? W(newG.total) : DASH);
+      setText('bKpi4', valid ? W(gExtra / added) : DASH);
+
+      var gbh = '';
+      if (valid) {
+        gbh += '<div class="kv-row"><span>' + esc(tpl(I.bkvCalcTpl, { watt: fmtKwh(o.watt), hours: fmtKwh(o.hours), days: fmtKwh(o.days), qty: fmtKwh(o.qty) })) + '</span><b>' + kwhTxt(added) + '</b></div>';
+        gbh += '<div class="kv-row"><span>' + esc(tpl(I.bkvFromTo, { from: fmtKwh(from), to: fmtKwh(to) })) + '</span><b>' + esc(gOldTier) + ' → ' + esc(gNewTier) + '</b></div>';
+        var gAddEnergy = newG.energy - oldG.energy;
+        gbh += '<div class="kv-row"><span>' + esc(I.bkvEnergyDelta) + '</span><b>' + sgnW(gAddEnergy) + '</b></div>';
+        if (t.plan === 'tiered') {
+          var gBands = [
+            { lo: 0, hi: oldG.a, name: I.tierNames.t1, rate: t.t1Rate },
+            { lo: oldG.a, hi: oldG.b, name: I.tierNames.t2, rate: t.t2Rate },
+            { lo: oldG.b, hi: Infinity, name: I.tierNames.t3, rate: t.t3Rate }
+          ];
+          gBands.forEach(function (bd) {
+            var k = Math.max(0, Math.min(to, bd.hi) - Math.max(from, bd.lo));
+            if (k > 0.0001) {
+              gbh += '<div class="kv-row is-sub"><span>' + esc(tpl(I.tierRowTpl, { name: bd.name, kwh: kwhTxt(k), rate: WK(bd.rate) })) + '</span><b>+' + W(roundTo(k * bd.rate, DEC)) + '</b></div>';
+            }
+          });
+        }
+        gbh += '<div class="kv-row"><span>' + esc(I.bkvFixedDelta) + '</span><b>' + sgnW(0) + '</b></div>';
+        gbh += '<div class="kv-row"><span>' + esc(I.bkvTaxDelta) + '</span><b>' + sgnW(newG.tax - oldG.tax) + '</b></div>';
+        gbh += '<div class="kv-row"><span>' + esc(I.bkvOldBill) + '</span><b>' + W(oldG.total) + '</b></div>';
+        gbh += '<div class="kv-row"><span>' + esc(I.bkvNewBill) + '</span><b>' + W(newG.total) + '</b></div>';
+        gbh += '<div class="kv-row is-total is-strong"><span>' + esc(I.bkvTotal) + '</span><b>' + sgnW(gExtra) + '</b></div>';
+      } else {
+        gbh = '<p class="row-note">' + esc(I.needInput) + '</p>';
+      }
+      setHTML('bBreak', gbh);
+
+      lastB = { valid: valid, extra: gExtra, newBill: newG.total, oldBill: oldG.total, added: added, perKwh: added > 0 ? gExtra / added : 0,
+                copy: { name: applName, watt: fmtKwh(o.watt), hours: fmtKwh(o.hours), days: fmtKwh(o.days), qty: fmtKwh(o.qty), kwh: fmtKwh(added), from: fmtKwh(from), to: fmtKwh(to), old: W(oldG.total), new: W(newG.total), extra: W(gExtra), rate: W(gExtra / added) } };
+    }
+
+    renderTableB(o, valid);
+    renderSummary();
+  }
+
+  function renderTableB(o, valid) {
+    var wrap = $('bTableWrap');
+    if (!wrap) return;
+    if (!valid) { wrap.innerHTML = '<p class="row-note">' + esc(I.needInput) + '</p>'; return; }
+    var mults = [0.5, 0.75, 1, 1.25, 1.5];
+    var rows = '';
+    if (KO) {
+      mults.forEach(function (m, i) {
+        var h = o.hours * m;
+        var add = o.watt * h * o.days * o.qty / 1000;
+        var opt = { volt: state.volt, season: state.season, discount: state.discount };
+        var r0 = koCalc(o.usage, opt), r1 = koCalc(o.usage + add, opt);
+        var cls = i === 2 ? ' class="is-final"' : '';
+        rows += '<tr' + cls + '><td>' + fmtKwh(h) + ' ' + I.hourShort + '</td><td>' + kwhTxt(add) + '</td><td class="is-interest">+' + W(r1.bill - r0.bill) + '</td><td class="is-strong">' + W(r1.bill) + '</td></tr>';
+      });
+      wrap.innerHTML = '<table class="sched-table" aria-label="' + esc(I.thExtra) + '"><thead><tr><th scope="col">' + esc(I.thHours) + '</th><th scope="col">' + esc(I.thKwh) + '</th><th scope="col">' + esc(I.thExtra) + '</th><th scope="col">' + esc(I.thTotal) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    } else {
+      var t = readTariff();
+      mults.forEach(function (m, i) {
+        var h = o.hours * m;
+        var add = o.watt * h * o.days * o.qty / 1000;
+        var r0 = gCalc(o.usage, t), r1 = gCalc(o.usage + add, t);
+        var cls = i === 2 ? ' class="is-final"' : '';
+        rows += '<tr' + cls + '><td>' + fmtKwh(h) + ' ' + I.hourShort + '</td><td>' + kwhTxt(add) + '</td><td class="is-interest">+' + W(r1.total - r0.total) + '</td><td class="is-strong">' + W(r1.total) + '</td></tr>';
+      });
+      wrap.innerHTML = '<table class="sched-table" aria-label="' + esc(I.thExtra) + '"><thead><tr><th scope="col">' + esc(I.thHours) + '</th><th scope="col">' + esc(I.thKwh) + '</th><th scope="col">' + esc(I.thExtra) + '</th><th scope="col">' + esc(I.thTotal) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+  }
+
+  function renderSummary() {
+    var a = lastA, b = lastB;
+    if (a) {
+      setText('sum1', a.valid ? W(a.bill) : DASH);
+      setText('sum1Note', a.valid ? tpl(I.sum1NoteTpl, { usage: fmtKwh(a.usage), tier: a.tier }) : DASH);
+      setText('sum2', a.valid ? W(KO ? Math.round(a.perKwh) : a.perKwh) : DASH);
+      setText('sum2Note', I.sum2NoteTpl);
+    }
+    if (b) {
+      setText('sum3', b.valid ? W(b.extra) : DASH);
+      setText('sum3Note', b.valid ? tpl(I.sum3NoteTpl, { kwh: fmtKwh(b.added) }) : DASH);
+      setText('sum4', b.valid ? W(b.newBill) : DASH);
+      setText('sum4Note', b.valid ? tpl(I.sum4NoteTpl, { old: W(b.oldBill), extra: W(b.extra) }) : DASH);
+    }
+  }
+
+  /* ---------- toast / copy ---------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+  function copyText(text) {
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(I.copyToast); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(I.copyToast); }, fb);
+    } else { fb(); }
+  }
+  function copyA() {
+    if (!lastA || !lastA.valid) { showToast(I.needInput); return; }
+    var c = lastA.copy;
+    c.url = I.url;
+    copyText(tpl(I.copyA, c));
+  }
+  function copyB() {
+    if (!lastB || !lastB.valid) { showToast(I.needInput); return; }
+    var c = lastB.copy;
+    c.url = I.url;
+    copyText(tpl(I.copyB, c));
+  }
+
+  /* ---------- tabs ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function activateTab(btn) {
+    tabBtns.forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    var t = btn.getAttribute('data-tab');
+    ['panelA', 'panelB'].forEach(function (pid) {
+      var el = $(pid); if (el) el.hidden = (pid !== 'panel' + t.toUpperCase());
+    });
+    if (t === 'a') renderA(); else renderB();
+  }
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { activateTab(btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = tabBtns.indexOf(btn);
+      var next = tabBtns[(i + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+      activateTab(next); next.focus();
+    });
+  });
+
+  /* ---------- shared helpers ---------- */
+  function setSeg(containerId, attr, value) {
+    var box = $(containerId);
+    if (!box) return;
+    Array.prototype.slice.call(box.querySelectorAll('.choice-btn')).forEach(function (x) {
+      var on = x.getAttribute(attr) === String(value);
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function syncUsage(src) {
+    var v = src === 'a' ? ($('aUsage') ? $('aUsage').value : '') : ($('bUsage') ? $('bUsage').value : '');
+    if (src === 'a' && $('bUsage')) $('bUsage').value = v;
+    if (src === 'b' && $('aUsage')) $('aUsage').value = v;
+  }
+
+  /* ---------- Korean context segment controls ---------- */
+  if (KO) {
+    var vs = $('voltSeg');
+    if (vs) Array.prototype.slice.call(vs.querySelectorAll('.choice-btn')).forEach(function (b) {
+      b.addEventListener('click', function () { state.volt = b.getAttribute('data-volt'); setSeg('voltSeg', 'data-volt', state.volt); renderA(); renderB(); });
+    });
+    var ss = $('seasonSeg');
+    if (ss) Array.prototype.slice.call(ss.querySelectorAll('.choice-btn')).forEach(function (b) {
+      b.addEventListener('click', function () { state.season = b.getAttribute('data-season'); setSeg('seasonSeg', 'data-season', state.season); renderA(); renderB(); });
+    });
+    var ds = $('discountSel');
+    if (ds) ds.addEventListener('change', function () { state.discount = ds.value; renderA(); renderB(); });
+  } else {
+    var ps = $('planSeg');
+    function applyPlan(plan) {
+      state.plan = plan;
+      setSeg('planSeg', 'data-plan', plan);
+      var fb = $('flatBox'), tb = $('tierBox');
+      if (fb) fb.hidden = (plan !== 'flat');
+      if (tb) tb.hidden = (plan !== 'tiered');
+      renderA(); renderB();
+    }
+    if (ps) Array.prototype.slice.call(ps.querySelectorAll('.choice-btn')).forEach(function (b) {
+      b.addEventListener('click', function () { applyPlan(b.getAttribute('data-plan')); });
+    });
+    ['flatRate', 'fixedFee', 'taxRate', 't1End', 't1Rate', 't2End', 't2Rate', 't3Rate'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('input', function () { renderA(); renderB(); });
+    });
+  }
+
+  /* ---------- inputs ---------- */
+  var aU = $('aUsage');
+  if (aU) aU.addEventListener('input', function () { syncUsage('a'); renderA(); renderB(); });
+  var bU = $('bUsage');
+  if (bU) bU.addEventListener('input', function () { syncUsage('b'); renderA(); renderB(); });
+  ['bWatt', 'bHours', 'bDays', 'bQty'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', function () { renderB(); });
+  });
+
+  /* ---------- usage preset chips (tab A) ---------- */
+  var upBox = $('usagePresets');
+  if (upBox) Array.prototype.slice.call(upBox.querySelectorAll('.preset-chip')).forEach(function (c) {
+    c.addEventListener('click', function () {
+      var v = c.getAttribute('data-usage');
+      if ($('aUsage')) $('aUsage').value = v;
+      syncUsage('a');
+      renderA(); renderB();
+    });
+  });
+
+  /* ---------- appliance presets (tab B) ---------- */
+  var apBox = $('appliancePresets');
+  if (apBox) Array.prototype.slice.call(apBox.querySelectorAll('.preset-chip')).forEach(function (c) {
+    c.addEventListener('click', function () {
+      if ($('bWatt')) $('bWatt').value = c.getAttribute('data-watt');
+      if ($('bHours')) $('bHours').value = c.getAttribute('data-hours');
+      if ($('bDays')) $('bDays').value = c.getAttribute('data-days');
+      if ($('bQty')) $('bQty').value = c.getAttribute('data-qty');
+      applName = c.getAttribute('data-name') || I.applianceWord || '';
+      Array.prototype.slice.call(apBox.querySelectorAll('.preset-chip')).forEach(function (x) {
+        x.classList.toggle('is-active', x === c);
+        x.setAttribute('aria-pressed', x === c ? 'true' : 'false');
+      });
+      renderB();
+    });
+  });
+
+  /* ---------- example / reset ---------- */
+  var EX = I.ex || {};
+  var DEF = I.def || {};
+  function setVal(id, v) { var el = $(id); if (el) el.value = v; }
+
+  if ($('aExample')) $('aExample').addEventListener('click', function () {
+    setVal('aUsage', EX.usage); setVal('bUsage', EX.usage);
+    setVal('bWatt', EX.watt); setVal('bHours', EX.hours); setVal('bDays', EX.days); setVal('bQty', EX.qty);
+    applName = I.applianceWord || '';
+    if (apBox) Array.prototype.slice.call(apBox.querySelectorAll('.preset-chip')).forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+    if (KO) {
+      state.volt = I.defCtx.volt; state.season = I.defCtx.season; state.discount = I.defCtx.discount;
+      setSeg('voltSeg', 'data-volt', state.volt);
+      setSeg('seasonSeg', 'data-season', state.season);
+      if ($('discountSel')) $('discountSel').value = state.discount;
+    } else if (I.tariff) {
+      setVal('flatRate', I.tariff.flat); setVal('fixedFee', I.tariff.fixed); setVal('taxRate', I.tariff.tax);
+      setVal('t1End', I.tariff.t1end); setVal('t1Rate', I.tariff.t1rate);
+      setVal('t2End', I.tariff.t2end); setVal('t2Rate', I.tariff.t2rate); setVal('t3Rate', I.tariff.t3rate);
+      state.plan = I.tariff.plan; setSeg('planSeg', 'data-plan', state.plan);
+      var fb0 = $('flatBox'), tb0 = $('tierBox');
+      if (fb0) fb0.hidden = (state.plan !== 'flat');
+      if (tb0) tb0.hidden = (state.plan !== 'tiered');
+    }
+    renderA(); renderB();
+  });
+
+  if ($('aReset')) $('aReset').addEventListener('click', function () {
+    setVal('aUsage', ''); setVal('bUsage', '');
+    renderA(); renderB();
+  });
+
+  if ($('bExample')) $('bExample').addEventListener('click', function () {
+    setVal('bWatt', EX.watt); setVal('bHours', EX.hours); setVal('bDays', EX.days); setVal('bQty', EX.qty);
+    applName = I.applianceWord || '';
+    if (apBox) Array.prototype.slice.call(apBox.querySelectorAll('.preset-chip')).forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+    renderB();
+  });
+
+  if ($('bReset')) $('bReset').addEventListener('click', function () {
+    setVal('bWatt', ''); setVal('bHours', ''); setVal('bDays', DEF.days); setVal('bQty', DEF.qty);
+    applName = I.applianceWord || '';
+    if (apBox) Array.prototype.slice.call(apBox.querySelectorAll('.preset-chip')).forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+    renderB();
+  });
+
+  if ($('copyA')) $('copyA').addEventListener('click', copyA);
+  if ($('copyB')) $('copyB').addEventListener('click', copyB);
+
+  renderA();
+  renderB();
+})();
+
+</script>
+<script type="text/javascript" src="https://s.skimresources.com/js/315282X1804148.skimlinks.js"></script>
+</body>
+</html>
