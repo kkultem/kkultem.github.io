@@ -634,6 +634,56 @@
     .chat-send { width: 43px; height: 43px; flex: none; border-radius: 12px; border: 0; background: var(--indigo-600); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .chat-send .ico { width: 18px; height: 18px; }
 
+    /* ===== 회원 (로그인 · 마이페이지 · 세팅 가이드) ===== */
+    .auth-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 750; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; flex: none; box-shadow: var(--shadow-sm); transition: border-color .2s, background .2s, color .2s; }
+    .auth-btn:hover { border-color: #CFD4DE; background: #FAFBFD; }
+    .auth-btn.is-member { background: var(--indigo-50); border-color: #D6DBFF; color: var(--indigo); }
+    .auth-avatar { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(140deg, #5B5BF6, #3730A3); color: #fff; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .pq-mine { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; background: var(--indigo-50); color: var(--indigo); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .pq-member-note { margin: -6px 0 14px; padding: 9px 11px; border-radius: 10px; background: var(--indigo-50); border: 1px solid #DDE2FF; font-size: 12px; font-weight: 650; color: #2B2A72; line-height: 1.5; }
+    .ac-dialog { max-width: 480px; }
+    .ac-tabs { display: flex; gap: 4px; padding: 3px; margin: 0 0 16px; background: #F1F3F7; border-radius: 12px; }
+    .ac-tab { flex: 1; height: 38px; border: 0; border-radius: 9px; background: transparent; font-size: 13.5px; font-weight: 750; color: var(--ink-3); cursor: pointer; }
+    .ac-tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(10,13,20,.14); }
+    .ac-form .field { margin-bottom: 12px; }
+    .ac-form .fb-submit-row { margin-top: 2px; }
+    .my-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 0 30px 12px 0; }
+    .my-head h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; word-break: break-word; }
+    .my-email { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); word-break: break-all; }
+    .my-plan { flex: none; display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .my-plan.is-trial { background: var(--indigo-50); color: var(--indigo); }
+    .my-plan.is-active { background: var(--green-bg); color: var(--green); }
+    .my-plan.is-expired { background: #FEE4E2; color: var(--red); }
+    .my-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+    .my-info div { padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line-soft); min-width: 0; }
+    .my-info dt { margin: 0 0 2px; font-size: 11px; font-weight: 700; color: var(--ink-4); }
+    .my-info dd { margin: 0; font-size: 13px; font-weight: 750; color: var(--ink); overflow-wrap: anywhere; }
+    .my-section { margin-top: 14px; }
+    .my-section h4 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; }
+    .my-empty { margin: 0; padding: 16px 12px; text-align: center; font-size: 12.5px; font-weight: 650; color: var(--ink-4); border: 1px dashed #D5DAE4; border-radius: 12px; background: var(--bg); }
+    .my-inq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .my-inq-item { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .my-inq-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .my-inq-cat { padding: 2px 8px; border-radius: 999px; background: #F1F3F8; font-size: 11px; font-weight: 800; color: var(--ink-2); }
+    .my-inq-state { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .my-inq-state.is-waiting { background: var(--amber-bg); color: var(--amber); }
+    .my-inq-state.is-answered { background: var(--green-bg); color: var(--green); }
+    .my-inq-date { margin-left: auto; font-size: 11px; font-weight: 650; color: var(--ink-4); white-space: nowrap; }
+    .my-inq-title { display: block; font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; }
+    .my-inq-msg { margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .my-inq-reply { margin-top: 8px; padding: 10px 12px; border-radius: 11px; background: var(--indigo-50); border: 1px solid #DDE2FF; font-size: 12.5px; line-height: 1.6; color: #2B2A72; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .my-inq-reply b { display: block; font-size: 11.5px; font-weight: 800; color: var(--indigo); margin-bottom: 2px; }
+    .my-guide-card { display: flex; align-items: center; gap: 11px; padding: 13px 14px; border-radius: 13px; border: 1px dashed #C9CFDD; background: var(--bg); }
+    .my-guide-ico, .guide-strip-ico { width: 32px; height: 32px; border-radius: 10px; background: var(--indigo-50); color: var(--indigo); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex: none; }
+    .my-guide-card b { display: block; font-size: 13.5px; font-weight: 800; }
+    .my-guide-card small { display: block; font-size: 11.5px; font-weight: 650; color: var(--ink-4); }
+    .my-foot { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .guide-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 18px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); }
+    .guide-strip-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .guide-strip b { display: block; font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+    .guide-strip small { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-4); }
+    .guide-strip .btn { flex: none; }
+
     /* Responsive */
     @media (max-width: 1040px) {
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
@@ -659,6 +709,13 @@
       .brand-text strong { font-size: 15.5px; }
       .brand-text span { font-size: 11.5px; }
       .lang-btn { min-width: 36px; height: 30px; }
+      .auth-btn { height: 30px; padding: 0 9px; font-size: 12px; border-radius: 9px; }
+      .auth-btn.is-member { padding: 0 5px; }
+      .auth-btn.is-member .auth-btn-label { display: none; }
+      .auth-avatar { width: 18px; height: 18px; font-size: 9px; }
+      .my-info { gap: 6px; }
+      .my-info div { padding: 9px 10px; }
+      .guide-strip { padding: 10px 11px; }
       .hero { padding: 26px 0 22px; }
       .hero-eyebrow { font-size: 11px; margin-bottom: 14px; padding: 6px 11px 6px 9px; }
       .hero h1 { font-size: clamp(2rem, 10vw, 2.6rem); margin-bottom: 10px; }
@@ -764,6 +821,7 @@
           <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true" lang="ko">KO</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
         </div>
+        <button type="button" class="auth-btn" id="authNavBtn" aria-haspopup="dialog">로그인</button>
         <a class="btn btn-primary btn-sm nav-cta" href="#feedback" data-tab-link="feedback" data-i18n="nav.cta">7일 무료 체험</a>
       </div>
     </div>
@@ -1124,6 +1182,14 @@
           <p class="sec-lead" data-i18n="sup.lead">맞춤 제작 · 기능 수정 · FAQ · 1:1 비공개 문의 · 24시간 AI 상담</p>
         </div>
 
+        <div class="guide-strip" id="guideStrip">
+          <div class="guide-strip-main">
+            <span class="guide-strip-ico" aria-hidden="true">▶</span>
+            <div><b data-i18n="guide.title">회원 전용 심화 세팅 동영상 가이드</b><small id="guideStripState" data-i18n="guide.guest">로그인 후 이용할 수 있어요 · 준비 중</small></div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="guideStripBtn" data-i18n="guide.login">로그인</button>
+        </div>
+
         <div class="sup-bar" id="supBar" role="tablist" aria-label="고객센터 메뉴" data-i18n-aria="sup.barAria">
           <button type="button" class="sup-chip" role="tab" id="supTab-custom" data-sup="custom" aria-controls="supPanel-custom" aria-selected="true" data-i18n="sup.tabCustom">맞춤 제작 의뢰</button>
           <button type="button" class="sup-chip" role="tab" id="supTab-edit" data-sup="edit" aria-controls="supPanel-edit" aria-selected="false" data-i18n="sup.tabEdit">기능 수정 요청</button>
@@ -1321,10 +1387,11 @@
                     <input class="input" type="email" id="pqEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
                   </div>
                 </div>
-                <div class="field">
+                <div class="field" id="pqPinField">
                   <label for="pqPin" data-i18n="sup.pqPin">조회 비밀번호 (숫자 4~6자리)</label>
                   <input class="input" type="password" id="pqPin" name="pin" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="예) 1234">
                 </div>
+                <p class="pq-member-note" id="pqMemberNote" hidden data-i18n="sup.pqMemberNote">회원 로그인 상태예요 · 비밀번호 없이 마이페이지에서 확인할 수 있어요.</p>
                 <div class="field">
                   <div class="fb-msg-head">
                     <label for="pqMessage" data-i18n="sup.pqMessage">내용</label>
@@ -1471,6 +1538,104 @@
     </div>
   </div>
 
+  <!-- ============ 로그인 / 간편 가입 모달 ============ -->
+  <div class="pq-modal" id="authModal" hidden>
+    <div class="pq-modal-back" data-auth-close></div>
+    <div class="pq-dialog ac-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" class="pq-close" id="authClose" data-i18n-aria="auth.closeAria" data-auth-close>×</button>
+      <p class="pq-dialog-eyebrow" data-i18n="auth.eyebrow">KKULTEM STUDIO 회원</p>
+      <h3 id="authTitle" data-i18n="auth.title">10초 간편 가입 · 카드 등록 없음</h3>
+      <div class="ac-tabs" role="tablist" aria-label="로그인 · 무료 가입">
+        <button type="button" class="ac-tab" id="authTabLogin" role="tab" aria-selected="true" data-auth-tab="login" data-i18n="auth.tabLogin">로그인</button>
+        <button type="button" class="ac-tab" id="authTabRegister" role="tab" aria-selected="false" data-auth-tab="register" data-i18n="auth.tabRegister">무료 가입</button>
+      </div>
+      <form id="authLoginForm" class="ac-form" novalidate>
+        <div class="field">
+          <label for="authLoginEmail" data-i18n="auth.email">이메일</label>
+          <input class="input" type="email" id="authLoginEmail" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
+        </div>
+        <div class="field">
+          <label for="authLoginPw" data-i18n="auth.password">비밀번호</label>
+          <input class="input" type="password" id="authLoginPw" maxlength="200" autocomplete="current-password" placeholder="••••••">
+        </div>
+        <div class="fb-submit-row">
+          <button type="submit" class="btn btn-primary" id="authLoginSubmit" data-i18n="auth.loginBtn">로그인</button>
+          <span class="fb-status" id="authLoginStatus" role="status" aria-live="polite"></span>
+        </div>
+        <p class="fb-privacy" data-i18n="auth.loginNote">가입한 이메일과 비밀번호로 로그인하세요.</p>
+      </form>
+      <form id="authRegForm" class="ac-form" novalidate hidden>
+        <div class="field">
+          <label for="authRegEmail" data-i18n="auth.email">이메일</label>
+          <input class="input" type="email" id="authRegEmail" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
+        </div>
+        <div class="field">
+          <label for="authRegPw" data-i18n="auth.passwordNew">비밀번호 (6자 이상)</label>
+          <input class="input" type="password" id="authRegPw" maxlength="200" autocomplete="new-password" placeholder="••••••">
+        </div>
+        <div class="fb-row">
+          <div class="field">
+            <label for="authRegName" data-i18n="auth.name">이름</label>
+            <input class="input" type="text" id="authRegName" maxlength="60" autocomplete="name" placeholder="예) 홍길동">
+          </div>
+          <div class="field">
+            <label for="authRegShop" data-i18n="auth.shopName">상호 (가게 이름)</label>
+            <input class="input" type="text" id="authRegShop" maxlength="80" autocomplete="organization" placeholder="예) ○○꽃집">
+          </div>
+        </div>
+        <div class="field">
+          <label for="authRegIndustry" data-i18n="auth.industry">업종</label>
+          <select class="select" id="authRegIndustry">
+            <option value="laundry" data-i18n="auth.indLaundry">세탁소 · 수선샵</option>
+            <option value="carcare" data-i18n="auth.indCarcare">카케어 · 썬팅 · 세차샵</option>
+            <option value="beauty" data-i18n="auth.indBeauty">뷰티 · 네일 · 속눈썹샵</option>
+            <option value="academy" data-i18n="auth.indAcademy">학원 · 교습소</option>
+            <option value="martial" data-i18n="auth.indMartial">격투기 · PT 도장</option>
+            <option value="other" data-i18n="auth.indOther">기타 업종</option>
+          </select>
+        </div>
+        <div class="fb-submit-row">
+          <button type="submit" class="btn btn-primary" id="authRegSubmit" data-i18n="auth.registerBtn">무료 가입 · 7일 체험 시작</button>
+          <span class="fb-status" id="authRegStatus" role="status" aria-live="polite"></span>
+        </div>
+        <p class="fb-privacy" data-i18n="auth.regNote">가입 즉시 7일 무료 체험이 시작돼요 · 카드 등록 없음.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ 마이페이지 모달 ============ -->
+  <div class="pq-modal" id="myModal" hidden>
+    <div class="pq-modal-back" data-my-close></div>
+    <div class="pq-dialog ac-dialog" role="dialog" aria-modal="true" aria-labelledby="myTitle">
+      <button type="button" class="pq-close" id="myClose" data-i18n-aria="auth.closeAria" data-my-close>×</button>
+      <p class="pq-dialog-eyebrow" data-i18n="my.eyebrow">마이페이지</p>
+      <div class="my-head">
+        <div>
+          <h3 id="myTitle">—</h3>
+          <p class="my-email" id="myEmail"></p>
+        </div>
+        <span class="my-plan" id="myPlan">—</span>
+      </div>
+      <dl class="my-info" id="myInfo"></dl>
+      <div class="my-section">
+        <h4 data-i18n="my.inqTitle">내 문의 · 의뢰 현황</h4>
+        <p class="my-empty" id="myInqEmpty" hidden data-i18n="my.inqEmpty">아직 남긴 문의가 없어요.</p>
+        <ul class="my-inq" id="myInq"></ul>
+      </div>
+      <div class="my-section">
+        <h4 data-i18n="my.guideTitle">회원 전용 세팅 가이드</h4>
+        <div class="my-guide-card">
+          <span class="my-guide-ico" aria-hidden="true">▶</span>
+          <div><b data-i18n="my.guideName">심화 세팅 동영상 가이드</b><small data-i18n="my.guideSoon">준비 중</small></div>
+        </div>
+      </div>
+      <div class="my-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="myLogout" data-i18n="my.logout">로그아웃</button>
+        <span class="fb-status" id="myStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1491,6 +1656,8 @@
     'use strict';
 
     var STUDIO_API = 'https://mathon-web.vercel.app/api/studio-feedback';
+    var AUTH_API = 'https://mathon-web.vercel.app/api/studio-auth';
+    var AUTH_KEY = 'kkultem.studio.auth';
     var LANG_KEY = 'kkultem.studio.lang';
     var TAB_NAMES = ['home', 'apps', 'pricing', 'feedback'];
     var currentLang = 'ko';
@@ -1601,6 +1768,24 @@
         'sup.chatCardT': '24시간 AI 상담', 'sup.chatCardD': '고객님의 상황에 맞게 바로 맞춰드립니다. 무료 체험·요금·맞춤 제작·메시지, 바로 물어보세요.', 'sup.chatCardBtn': 'AI 상담 시작하기', 'sup.chatCardNote': '사람 답변은 1:1 비공개 게시판이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로.',
         'sup.errNet': '보내지 못했어요. 잠시 후 다시 시도해 주세요.', 'sup.sending': '보내는 중…', 'sup.prefillTrial': '7일 무료 체험(도입)을 신청합니다.', 'sup.prefillMessages': '알림·문자 발송 설정 상담을 받고 싶어요.', 'sup.prefillOverseas': '해외 이용 방법을 상담받고 싶어요.',
         'sup.prefillTrialMemo': '7일 무료 체험 신청 · 앱: {app}',
+        'nav.login': '로그인', 'nav.mypage': '마이페이지',
+        'auth.eyebrow': 'KKULTEM STUDIO 회원', 'auth.title': '10초 간편 가입 · 카드 등록 없음', 'auth.closeAria': '닫기',
+        'auth.tabLogin': '로그인', 'auth.tabRegister': '무료 가입',
+        'auth.email': '이메일', 'auth.password': '비밀번호', 'auth.passwordNew': '비밀번호 (6자 이상)', 'auth.name': '이름', 'auth.shopName': '상호 (가게 이름)', 'auth.industry': '업종',
+        'auth.indLaundry': '세탁소 · 수선샵', 'auth.indCarcare': '카케어 · 썬팅 · 세차샵', 'auth.indBeauty': '뷰티 · 네일 · 속눈썹샵', 'auth.indAcademy': '학원 · 교습소', 'auth.indMartial': '격투기 · PT 도장', 'auth.indOther': '기타 업종',
+        'auth.loginBtn': '로그인', 'auth.registerBtn': '무료 가입 · 7일 체험 시작',
+        'auth.loginNote': '가입한 이메일과 비밀번호로 로그인하세요.', 'auth.regNote': '가입 즉시 7일 무료 체험이 시작돼요 · 카드 등록 없음.',
+        'auth.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'auth.errPwShort': '비밀번호는 6자 이상으로 정해 주세요.', 'auth.errPwEmpty': '비밀번호를 입력해 주세요.',
+        'auth.errLogin': '이메일 또는 비밀번호가 맞지 않아요.', 'auth.errNet': '연결하지 못했어요. 잠시 후 다시 시도해 주세요.',
+        'auth.loggingIn': '로그인 중…', 'auth.registering': '가입 중…', 'auth.regDone': '7일 무료 체험이 시작됐어요!',
+        'my.eyebrow': '마이페이지', 'my.shop': '상호 · 이름', 'my.industry': '업종', 'my.joined': '가입일', 'my.trialEnds': '체험 종료일', 'my.none': '—',
+        'my.planTrial': '7일 무료 체험 · D-{n}', 'my.planActive': '구독 중', 'my.planExpired': '만료',
+        'my.inqTitle': '내 문의 · 의뢰 현황', 'my.inqEmpty': '아직 남긴 문의가 없어요.',
+        'my.catCustom': '맞춤 제작 의뢰', 'my.catEdit': '기능 수정 요청', 'my.catQna': '1:1 비공개 문의', 'my.answered': '답변 완료', 'my.waiting': '답변 대기', 'my.replyLabel': '운영자 답변',
+        'my.guideTitle': '회원 전용 세팅 가이드', 'my.guideName': '심화 세팅 동영상 가이드', 'my.guideSoon': '준비 중',
+        'my.logout': '로그아웃', 'my.loading': '불러오는 중…', 'my.loadErr': '내 정보를 불러오지 못했어요.',
+        'guide.title': '회원 전용 심화 세팅 동영상 가이드', 'guide.guest': '로그인 후 이용할 수 있어요 · 준비 중', 'guide.member': '준비 중', 'guide.login': '로그인',
+        'sup.pqMine': '내 문의', 'sup.pqMemberNote': '회원 로그인 상태예요 · 비밀번호 없이 마이페이지에서 확인할 수 있어요.',
         'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구 15종', 'footer.note': '모든 기능은 계속 다듬어집니다.', 'footer.legalAria': '약관 및 정책', 'footer.terms': '이용약관', 'footer.privacy': '개인정보처리방침', 'footer.refund': '환불규정',
         'chat.openAria': '24시간 상담원 열기', 'chat.closeAria': '상담 창 닫기', 'chat.sendAria': '보내기', 'chat.fab': '24시간 상담', 'chat.title': 'KKULTEM 도우미', 'chat.sub': '24시간 · 자동 응답',
         'chat.welcome': '안녕하세요, 사장님! KKULTEM Studio 도우미예요. 아래 버튼을 누르거나 편하게 물어보세요.',
@@ -1722,6 +1907,24 @@
         'sup.chatCardT': '24/7 AI Chat', 'sup.chatCardD': 'Tailored to fit your shop, fast. Trial, pricing, custom builds, messaging — just ask.', 'sup.chatCardBtn': 'Start AI chat', 'sup.chatCardNote': 'Need a human? Use the Private Board or <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>.',
         'sup.errNet': "Couldn't send it. Please try again in a moment.", 'sup.sending': 'Sending…', 'sup.prefillTrial': 'I would like to start the 7-day free trial.', 'sup.prefillMessages': 'I would like advice on messages and notifications.', 'sup.prefillOverseas': 'I would like advice on using it outside Korea.',
         'sup.prefillTrialMemo': '7-day trial request · App: {app}',
+        'nav.login': 'Log in', 'nav.mypage': 'My page',
+        'auth.eyebrow': 'KKULTEM STUDIO MEMBER', 'auth.title': '10-second sign-up · No card needed', 'auth.closeAria': 'Close',
+        'auth.tabLogin': 'Log in', 'auth.tabRegister': 'Free sign-up',
+        'auth.email': 'Email', 'auth.password': 'Password', 'auth.passwordNew': 'Password (6+ characters)', 'auth.name': 'Name', 'auth.shopName': 'Shop name', 'auth.industry': 'Industry',
+        'auth.indLaundry': 'Laundry & alterations', 'auth.indCarcare': 'Car care · tinting · wash', 'auth.indBeauty': 'Beauty · nail · lash', 'auth.indAcademy': 'Academy · tutoring', 'auth.indMartial': 'Martial arts · PT gym', 'auth.indOther': 'Other',
+        'auth.loginBtn': 'Log in', 'auth.registerBtn': 'Sign up free · Start 7-day trial',
+        'auth.loginNote': 'Log in with your email and password.', 'auth.regNote': 'Your 7-day free trial starts right away · No card needed.',
+        'auth.errEmail': 'Please double-check your email address.', 'auth.errPwShort': 'Use a password of at least 6 characters.', 'auth.errPwEmpty': 'Please enter your password.',
+        'auth.errLogin': 'Email or password is incorrect.', 'auth.errNet': "Couldn't connect. Please try again shortly.",
+        'auth.loggingIn': 'Logging in…', 'auth.registering': 'Signing up…', 'auth.regDone': 'Your 7-day free trial has started!',
+        'my.eyebrow': 'My page', 'my.shop': 'Shop · Name', 'my.industry': 'Industry', 'my.joined': 'Joined', 'my.trialEnds': 'Trial ends', 'my.none': '—',
+        'my.planTrial': '7-day free trial · D-{n}', 'my.planActive': 'Subscribed', 'my.planExpired': 'Expired',
+        'my.inqTitle': 'My requests', 'my.inqEmpty': "You haven't sent anything yet.",
+        'my.catCustom': 'Custom build', 'my.catEdit': 'App update request', 'my.catQna': 'Private 1:1 inquiry', 'my.answered': 'Answered', 'my.waiting': 'Awaiting reply', 'my.replyLabel': 'Reply from KKULTEM',
+        'my.guideTitle': 'Member setup guide', 'my.guideName': 'Advanced setup video guide', 'my.guideSoon': 'Coming soon',
+        'my.logout': 'Log out', 'my.loading': 'Loading…', 'my.loadErr': 'Could not load your account.',
+        'guide.title': 'Advanced setup video guide for members', 'guide.guest': 'Log in to use · Coming soon', 'guide.member': 'Coming soon', 'guide.login': 'Log in',
+        'sup.pqMine': 'My post', 'sup.pqMemberNote': "You're logged in · Check it on My page without a password.",
         'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': '15 free Kkultem web tools', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
         'chat.qa.apps': 'Live now: Academy Manager and 15 free Kkultem web tools — and the Laundry & Alterations Shop OS, Car Care · Tinting · Wash Shop OS and Beauty · Nail · Lash Studio OS are open as free trials. Coming soon: Martial Arts/PT Gym OS. See them all in the Apps tab.',
         'chat.openAria': 'Open 24/7 assistant', 'chat.closeAria': 'Close chat', 'chat.sendAria': 'Send', 'chat.fab': '24/7 help', 'chat.title': 'KKULTEM Assistant', 'chat.sub': '24/7 · automated replies',
@@ -1777,6 +1980,7 @@
       }
       if (!opts.keepScroll) window.scrollTo(0, 0);
       if (name === 'feedback' && supSub === 'board') loadBoard();
+      trackTabView(name);
     }
 
     function tabFromHash() {
@@ -1858,6 +2062,7 @@
       renderChatQuick();
       renderChatLog();
       applyAppSearch();
+      updateAuthUI();
       try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
     }
 
@@ -1901,9 +2106,11 @@
 
     function postStudio(payload) {
       var body = Object.assign({ lang: currentLang, source: 'studio-web', page: location.pathname + location.hash }, payload);
+      var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+      if (auth.token) headers['Authorization'] = 'Bearer ' + auth.token;
       return fetch(STUDIO_API, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        headers: headers,
         body: JSON.stringify(body)
       }).then(function (res) {
         return res.json().catch(function () { return null; }).then(function (data) {
@@ -2077,10 +2284,11 @@
       pqBoardItems.forEach(function (it) {
         var answered = it.status === 'answered';
         var stateLabel = answered ? t('sup.pqAnswered') : t('sup.pqWaiting');
+        var mineBadge = it.mine ? '<span class="pq-mine">' + escHtml(t('sup.pqMine')) + '</span>' : '';
         html += '<li class="pq-item"><button type="button" class="pq-open" data-pq-id="' + escHtml(it.id) + '">' +
           '<span class="pq-lock" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>' +
           '<span class="pq-title">' + escHtml(it.title || '') + '</span>' +
-          '<span class="pq-meta"><span class="pq-state ' + (answered ? 'is-answered' : 'is-waiting') + '">' + escHtml(stateLabel) + '</span>' +
+          '<span class="pq-meta">' + mineBadge + '<span class="pq-state ' + (answered ? 'is-answered' : 'is-waiting') + '">' + escHtml(stateLabel) + '</span>' +
           '<span class="pq-date">' + escHtml(pqDateLabel(it.createdAtKst)) + '</span></span>' +
           '</button></li>';
       });
@@ -2119,7 +2327,7 @@
         var message = msg ? msg.value.trim() : '';
         var hp = ($('pqWebsite') && $('pqWebsite').value) || '';
         if (!title) { setStatus('pqStatus', t('sup.pqErrTitle'), 'err'); try { $('pqTitle').focus(); } catch (e2) {} return; }
-        if (!/^[0-9]{4,6}$/.test(pin)) { setStatus('pqStatus', t('sup.pqErrPin'), 'err'); try { $('pqPin').focus(); } catch (e2) {} return; }
+        if (!auth.member && !/^[0-9]{4,6}$/.test(pin)) { setStatus('pqStatus', t('sup.pqErrPin'), 'err'); try { $('pqPin').focus(); } catch (e2) {} return; }
         if (!validEmail(email)) { setStatus('pqStatus', t('sup.pqErrEmail'), 'err'); try { $('pqEmail').focus(); } catch (e2) {} return; }
         if (message.length < 2) { setStatus('pqStatus', t('sup.pqErrMsg'), 'err'); if (msg) msg.focus(); return; }
         pqSubmitting = true;
@@ -2127,7 +2335,7 @@
         var label = btn ? btn.textContent : '';
         if (btn) { btn.disabled = true; btn.textContent = t('sup.sending'); }
         setStatus('pqStatus', t('sup.sending'), '');
-        postStudio({ category: 'private_qna', title: title, name: name, email: email, pin: pin, message: message, website: hp })
+        postStudio({ category: 'private_qna', title: title, name: name, email: email, pin: auth.member ? '' : pin, message: message, website: hp })
           .then(function (r) {
             pqSubmitting = false;
             if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -2157,8 +2365,8 @@
       });
     }
 
-    function openPqModal(id, title) {
-      pqCurrent = { id: id, title: title || '' };
+    function openPqModal(id, title, mine) {
+      pqCurrent = { id: id, title: title || '', mine: Boolean(mine) };
       var modal = $('pqModal');
       if (!modal) return;
       var ttl = $('pqDialogTitle');
@@ -2171,6 +2379,20 @@
       if (body) body.hidden = true;
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
+      if (pqCurrent.mine && auth.member) {
+        /* 로그인 회원 본인 글 — 비밀번호 없이 바로 원문·답변 열기 */
+        if (form) form.hidden = true;
+        postStudio({ action: 'board-read', id: id }).then(function (r) {
+          if (!pqCurrent) return;
+          if (r.ok && r.data && r.data.ok === true) { showPqDetail(r.data); return; }
+          if (form) form.hidden = false;
+          if (err) { err.hidden = false; err.textContent = (r.data && r.data.error && r.data.error.message) || t('sup.pqReadNetErr'); }
+        }).catch(function () {
+          if (form) form.hidden = false;
+          if (err) { err.hidden = false; err.textContent = t('sup.pqReadNetErr'); }
+        });
+        return;
+      }
       window.setTimeout(function () {
         var pinEl = $('pqReadPin');
         if (pinEl) { try { pinEl.focus({ preventScroll: true }); } catch (e) { try { pinEl.focus(); } catch (e2) {} } }
@@ -2294,7 +2516,7 @@
         var id = btn.getAttribute('data-pq-id');
         var it = null;
         for (var i = 0; i < pqBoardItems.length; i++) if (pqBoardItems[i].id === id) it = pqBoardItems[i];
-        if (it) openPqModal(it.id, it.title);
+        if (it) openPqModal(it.id, it.title, it.mine);
       });
       document.querySelectorAll('[data-cta-app]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -2302,6 +2524,467 @@
         });
       });
       setSupSub('custom', { skipBoardLoad: true });
+    }
+
+    /* =====================================================================
+     * 0원 자체 방문 통계 (쿠키 없음 · 익명 랜덤 ID · 실패해도 조용히 무시)
+     * ===================================================================== */
+    var STATS_API = 'https://mathon-web.vercel.app/api/studio-stats';
+    var VISITOR_KEY = 'kkultem.studio.visitor';
+    var statsTabSent = {};
+    var statsAppSent = {};
+    var statsSearchTimer = null;
+    var statsLastSearch = '';
+
+    function getVisitorId() {
+      try {
+        var v = localStorage.getItem(VISITOR_KEY);
+        if (v && /^[A-Za-z0-9_-]{8,64}$/.test(v)) return v;
+      } catch (e) {}
+      var h = '';
+      try {
+        var arr = new Uint8Array(10);
+        crypto.getRandomValues(arr);
+        for (var i = 0; i < arr.length; i++) h += ('0' + arr[i].toString(16)).slice(-2);
+      } catch (e2) {
+        h = String(Date.now()) + Math.floor(Math.random() * 1e9);
+      }
+      var vid = 'v' + h;
+      try { localStorage.setItem(VISITOR_KEY, vid); } catch (e3) {}
+      return vid;
+    }
+
+    function sendHit(page, extra) {
+      try {
+        var payload = Object.assign({ action: 'hit', page: page, visitorId: getVisitorId(), lang: currentLang }, extra || {});
+        fetch(STATS_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    function trackTabView(name) {
+      var page = name === 'feedback' ? 'support' : name;
+      if (page !== 'home' && page !== 'apps' && page !== 'pricing' && page !== 'support') return;
+      if (statsTabSent[page]) return;
+      statsTabSent[page] = true;
+      sendHit(page);
+    }
+
+    function trackAppCards() {
+      var targets = [['laundry', '/apps/laundry/'], ['carcare', '/apps/carcare/'], ['beauty', '/apps/beauty/']];
+      var cards = [];
+      targets.forEach(function (p) {
+        var link = document.querySelector('a[href*="' + p[1] + '"]');
+        var card = link && link.closest ? link.closest('.app-card') : null;
+        if (card) cards.push([p[0], card, link]);
+      });
+      if (!cards.length) return;
+      if (typeof IntersectionObserver !== 'function') {
+        cards.forEach(function (c) {
+          c[2].addEventListener('click', function () {
+            if (statsAppSent[c[0]]) return;
+            statsAppSent[c[0]] = true;
+            sendHit(c[0]);
+          });
+        });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var page = en.target.getAttribute('data-track-app');
+          if (!page || statsAppSent[page]) return;
+          statsAppSent[page] = true;
+          sendHit(page);
+          io.unobserve(en.target);
+        });
+      }, { threshold: 0.5 });
+      cards.forEach(function (c) {
+        if (statsAppSent[c[0]]) return;
+        c[1].setAttribute('data-track-app', c[0]);
+        io.observe(c[1]);
+      });
+    }
+
+    function scheduleSearchHit() {
+      var input = $('appSearch');
+      if (!input) return;
+      if (statsSearchTimer) { window.clearTimeout(statsSearchTimer); statsSearchTimer = null; }
+      var q = String(input.value || '').trim().replace(/\s+/g, ' ');
+      if (q.length < 2) { statsLastSearch = ''; return; }
+      statsSearchTimer = window.setTimeout(function () {
+        statsSearchTimer = null;
+        if (q === statsLastSearch) return;
+        statsLastSearch = q;
+        var count = 0;
+        Array.prototype.forEach.call(document.querySelectorAll('#panel-apps .app-card'), function (c) { if (!c.hidden) count++; });
+        sendHit('apps', { search: q.slice(0, 40), searchZero: count === 0 });
+      }, 900);
+    }
+
+    /* =====================================================================
+     * 회원 (간편 가입 · 로그인 · 마이페이지 · 회원 전용 세팅 가이드)
+     * ===================================================================== */
+    var auth = { token: '', member: null, items: [], busy: false, loaded: false };
+
+    function loadAuthToken() { try { return localStorage.getItem(AUTH_KEY) || ''; } catch (e) { return ''; } }
+    function saveAuthToken(tok) { try { if (tok) localStorage.setItem(AUTH_KEY, tok); else localStorage.removeItem(AUTH_KEY); } catch (e) {} }
+
+    function authRequest(query, payload) {
+      var headers = { 'Accept': 'application/json' };
+      if (auth.token) headers['Authorization'] = 'Bearer ' + auth.token;
+      var opts = { method: payload ? 'POST' : 'GET', cache: 'no-store', headers: headers };
+      if (payload) {
+        headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(Object.assign({ lang: currentLang }, payload));
+      }
+      return fetch(AUTH_API + (query || ''), opts).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (data) {
+          return { ok: res.ok, status: res.status, data: data };
+        });
+      });
+    }
+
+    var INDUSTRY_KEYS = { laundry: 'auth.indLaundry', carcare: 'auth.indCarcare', beauty: 'auth.indBeauty', academy: 'auth.indAcademy', martial: 'auth.indMartial', other: 'auth.indOther' };
+    function industryLabel(key) {
+      var k = INDUSTRY_KEYS[key];
+      if (k) return t(k);
+      return key ? String(key) : t('my.none');
+    }
+
+    function authInitial(member) {
+      var s = (member && (member.shopName || member.name || member.email)) || '?';
+      return String(s).trim().charAt(0).toUpperCase() || '?';
+    }
+
+    function dateOnly(kst) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(kst || ''));
+      return m ? (m[1] + '.' + m[2] + '.' + m[3]) : '';
+    }
+
+    function planBadgeText(member) {
+      var plan = member && member.plan;
+      if (plan === 'active') return t('my.planActive');
+      if (plan === 'expired') return t('my.planExpired');
+      return t('my.planTrial').replace('{n}', String(member && typeof member.daysLeft === 'number' ? member.daysLeft : 0));
+    }
+
+    function applyMemberFormMode() {
+      var isMember = Boolean(auth.member);
+      var pinField = $('pqPinField'), note = $('pqMemberNote');
+      if (pinField) pinField.hidden = isMember;
+      if (note) note.hidden = !isMember;
+    }
+
+    var AUTO_FIELD_IDS = ['cbName', 'cbEmail', 'feName', 'feEmail', 'pqName', 'pqEmail', 'cbIndustry'];
+    function prefillMemberFields() {
+      var m = auth.member;
+      var map = {
+        cbName: m ? (m.shopName || m.name || '') : '',
+        cbEmail: m ? m.email : '',
+        feName: m ? (m.name || m.shopName || '') : '',
+        feEmail: m ? m.email : '',
+        pqName: m ? (m.shopName || m.name || '') : '',
+        pqEmail: m ? m.email : '',
+        cbIndustry: m && m.industry ? industryLabel(m.industry) : ''
+      };
+      AUTO_FIELD_IDS.forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        if (m) {
+          if (!el.value || el.dataset.auto === '1') { el.value = map[id] || ''; el.dataset.auto = '1'; }
+        } else if (el.dataset.auto === '1') {
+          el.value = '';
+          el.dataset.auto = '';
+        }
+      });
+    }
+
+    function updateAuthUI() {
+      var btn = $('authNavBtn');
+      if (btn) {
+        if (auth.member) {
+          btn.className = 'auth-btn is-member';
+          btn.setAttribute('aria-label', t('nav.mypage'));
+          btn.innerHTML = '<span class="auth-avatar" aria-hidden="true">' + escHtml(authInitial(auth.member)) + '</span><span class="auth-btn-label">' + escHtml(t('nav.mypage')) + '</span>';
+        } else {
+          btn.className = 'auth-btn';
+          btn.removeAttribute('aria-label');
+          btn.textContent = t('nav.login');
+        }
+      }
+      var gState = $('guideStripState'), gBtn = $('guideStripBtn');
+      if (gState) gState.textContent = auth.member ? t('guide.member') : t('guide.guest');
+      if (gBtn) gBtn.hidden = Boolean(auth.member);
+      applyMemberFormMode();
+      prefillMemberFields();
+      if (pqBoardItems.length) renderBoard();
+      if (auth.member) renderMypage();
+    }
+
+    /* ---------- 로그인 / 간편 가입 모달 ---------- */
+    function switchAuthTab(name) {
+      var login = name !== 'register';
+      var tl = $('authTabLogin'), tr = $('authTabRegister'), lf = $('authLoginForm'), rf = $('authRegForm');
+      if (tl) tl.setAttribute('aria-selected', login ? 'true' : 'false');
+      if (tr) tr.setAttribute('aria-selected', login ? 'false' : 'true');
+      if (lf) lf.hidden = !login;
+      if (rf) rf.hidden = login;
+    }
+
+    function openAuthModal(mode) {
+      var modal = $('authModal');
+      if (!modal) return;
+      switchAuthTab(mode === 'register' ? 'register' : 'login');
+      setStatus('authLoginStatus', '', '');
+      setStatus('authRegStatus', '', '');
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      window.setTimeout(function () {
+        var f = mode === 'register' ? $('authRegEmail') : $('authLoginEmail');
+        if (f) { try { f.focus({ preventScroll: true }); } catch (e) { try { f.focus(); } catch (e2) {} } }
+      }, 60);
+    }
+
+    function closeAuthModal() {
+      var modal = $('authModal');
+      if (modal) modal.hidden = true;
+      if ($('myModal') && !$('myModal').hidden) return;
+      if ($('pqModal') && !$('pqModal').hidden) return;
+      document.body.style.overflow = '';
+    }
+
+    function closeMypageModal() {
+      var modal = $('myModal');
+      if (modal) modal.hidden = true;
+      if ($('authModal') && !$('authModal').hidden) return;
+      if ($('pqModal') && !$('pqModal').hidden) return;
+      document.body.style.overflow = '';
+    }
+
+    function applyAuthSuccess(data, justRegistered) {
+      auth.token = data.token;
+      auth.member = data.member;
+      auth.items = [];
+      saveAuthToken(auth.token);
+      updateAuthUI();
+      closeAuthModal();
+      openMypageModal({ justRegistered: Boolean(justRegistered) });
+    }
+
+    function initAuthModal() {
+      var modal = $('authModal');
+      if (!modal) return;
+      modal.addEventListener('click', function (e) { if (e.target.closest('[data-auth-close]')) closeAuthModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeAuthModal(); });
+      document.querySelectorAll('[data-auth-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchAuthTab(btn.getAttribute('data-auth-tab')); });
+      });
+
+      var loginForm = $('authLoginForm');
+      if (loginForm) loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (auth.busy) return;
+        var email = ($('authLoginEmail') && $('authLoginEmail').value.trim()) || '';
+        var pw = ($('authLoginPw') && $('authLoginPw').value) || '';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus('authLoginStatus', t('auth.errEmail'), 'err'); try { $('authLoginEmail').focus(); } catch (e2) {} return; }
+        if (!pw) { setStatus('authLoginStatus', t('auth.errPwEmpty'), 'err'); try { $('authLoginPw').focus(); } catch (e2) {} return; }
+        auth.busy = true;
+        var btn = $('authLoginSubmit');
+        var label = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = t('auth.loggingIn'); }
+        setStatus('authLoginStatus', t('auth.loggingIn'), '');
+        authRequest('', { action: 'login', email: email, password: pw }).then(function (r) {
+          auth.busy = false;
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+          if (!r.ok || !r.data || r.data.ok !== true) {
+            setStatus('authLoginStatus', (r.data && r.data.error && r.data.error.message) || t('auth.errLogin'), 'err');
+            return;
+          }
+          setStatus('authLoginStatus', '', '');
+          loginForm.reset();
+          applyAuthSuccess(r.data, false);
+        }).catch(function () {
+          auth.busy = false;
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+          setStatus('authLoginStatus', t('auth.errNet'), 'err');
+        });
+      });
+
+      var regForm = $('authRegForm');
+      if (regForm) regForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (auth.busy) return;
+        var email = ($('authRegEmail') && $('authRegEmail').value.trim()) || '';
+        var pw = ($('authRegPw') && $('authRegPw').value) || '';
+        var name = ($('authRegName') && $('authRegName').value.trim()) || '';
+        var shopName = ($('authRegShop') && $('authRegShop').value.trim()) || '';
+        var industry = ($('authRegIndustry') && $('authRegIndustry').value) || 'other';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus('authRegStatus', t('auth.errEmail'), 'err'); try { $('authRegEmail').focus(); } catch (e2) {} return; }
+        if (pw.length < 6) { setStatus('authRegStatus', t('auth.errPwShort'), 'err'); try { $('authRegPw').focus(); } catch (e2) {} return; }
+        auth.busy = true;
+        var rbtn = $('authRegSubmit');
+        var rlabel = rbtn ? rbtn.textContent : '';
+        if (rbtn) { rbtn.disabled = true; rbtn.textContent = t('auth.registering'); }
+        setStatus('authRegStatus', t('auth.registering'), '');
+        authRequest('', { action: 'register', email: email, password: pw, name: name, shopName: shopName, industry: industry }).then(function (r) {
+          auth.busy = false;
+          if (rbtn) { rbtn.disabled = false; rbtn.textContent = rlabel; }
+          if (!r.ok || !r.data || r.data.ok !== true) {
+            setStatus('authRegStatus', (r.data && r.data.error && r.data.error.message) || t('auth.errNet'), 'err');
+            return;
+          }
+          setStatus('authRegStatus', '', '');
+          regForm.reset();
+          applyAuthSuccess(r.data, true);
+        }).catch(function () {
+          auth.busy = false;
+          if (rbtn) { rbtn.disabled = false; rbtn.textContent = rlabel; }
+          setStatus('authRegStatus', t('auth.errNet'), 'err');
+        });
+      });
+    }
+
+    /* ---------- 마이페이지 ---------- */
+    function categoryLabel(cat) {
+      if (cat === 'custom_build') return t('my.catCustom');
+      if (cat === 'feature_edit') return t('my.catEdit');
+      return t('my.catQna');
+    }
+
+    function renderMypage() {
+      var m = auth.member;
+      if (!m) return;
+      var title = m.shopName || m.name || m.email;
+      var sub = [];
+      if (m.name && m.shopName) sub.push(m.name);
+      sub.push(m.email);
+      var ttl = $('myTitle'); if (ttl) ttl.textContent = title || '—';
+      var em = $('myEmail'); if (em) em.textContent = sub.join(' · ');
+      var planEl = $('myPlan');
+      if (planEl) {
+        planEl.textContent = planBadgeText(m);
+        planEl.className = 'my-plan is-' + (m.plan === 'active' ? 'active' : (m.plan === 'expired' ? 'expired' : 'trial'));
+      }
+      var info = $('myInfo');
+      if (info) {
+        var shopLine = [m.shopName, m.name].filter(function (v) { return Boolean(v); }).join(' · ') || t('my.none');
+        var cells = [
+          [t('my.shop'), shopLine],
+          [t('my.industry'), industryLabel(m.industry)],
+          [t('my.joined'), dateOnly(m.createdAtKst) || t('my.none')],
+          [t('my.trialEnds'), dateOnly(m.trialEndsAt) || t('my.none')]
+        ];
+        var h = '';
+        cells.forEach(function (c) { h += '<div><dt>' + escHtml(c[0]) + '</dt><dd>' + escHtml(c[1]) + '</dd></div>'; });
+        info.innerHTML = h;
+      }
+      var list = $('myInq');
+      var empty = $('myInqEmpty');
+      if (list) {
+        var items = auth.items || [];
+        var html = '';
+        items.forEach(function (it) {
+          var answered = it.status === 'answered';
+          var stateLabel = answered ? t('my.answered') : t('my.waiting');
+          var heading = it.title || categoryLabel(it.category);
+          if (it.category === 'custom_build' && it.industry) heading = it.industry + ' · ' + heading;
+          html += '<li class="my-inq-item">' +
+            '<div class="my-inq-top"><span class="my-inq-cat">' + escHtml(categoryLabel(it.category)) + '</span>' +
+            '<span class="my-inq-state ' + (answered ? 'is-answered' : 'is-waiting') + '">' + escHtml(stateLabel) + '</span>' +
+            '<span class="my-inq-date">' + escHtml(dateOnly(it.createdAtKst)) + '</span></div>' +
+            '<b class="my-inq-title">' + escHtml(heading) + '</b>' +
+            '<p class="my-inq-msg">' + escHtml(it.message || '') + '</p>' +
+            (it.reply ? '<div class="my-inq-reply"><b>' + escHtml(t('my.replyLabel')) + (it.repliedAtKst ? ' · ' + escHtml(it.repliedAtKst) : '') + '</b>' + escHtml(it.reply) + '</div>' : '') +
+            '</li>';
+        });
+        list.innerHTML = html;
+        if (empty) empty.hidden = items.length !== 0;
+      }
+    }
+
+    function loadMe(silent) {
+      if (!auth.token) return Promise.resolve();
+      var st = $('myStatus');
+      return authRequest('?action=me', null).then(function (r) {
+        if (r.ok && r.data && r.data.ok === true) {
+          auth.member = r.data.member;
+          auth.items = Array.isArray(r.data.items) ? r.data.items : [];
+          auth.loaded = true;
+          renderMypage();
+          return;
+        }
+        if (r.status === 401) {
+          clearAuthLocal();
+          closeMypageModal();
+          if (!silent) {
+            openAuthModal('login');
+            setStatus('authLoginStatus', (r.data && r.data.error && r.data.error.message) || '', 'err');
+          }
+          return;
+        }
+        if (st && !st.textContent) setStatus('myStatus', t('my.loadErr'), 'err');
+      }).catch(function () {
+        if (st && !st.textContent) setStatus('myStatus', t('my.loadErr'), 'err');
+      });
+    }
+
+    function openMypageModal(opts) {
+      opts = opts || {};
+      if (!auth.member) { openAuthModal('login'); return; }
+      renderMypage();
+      var modal = $('myModal');
+      if (!modal) return;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      setStatus('myStatus', opts.justRegistered ? t('auth.regDone') : '', opts.justRegistered ? 'ok' : '');
+      loadMe(false);
+    }
+
+    function clearAuthLocal() {
+      auth.token = '';
+      auth.member = null;
+      auth.items = [];
+      auth.loaded = false;
+      saveAuthToken('');
+      updateAuthUI();
+    }
+
+    function logoutMember() {
+      var token = auth.token;
+      var done = function () { clearAuthLocal(); closeMypageModal(); };
+      if (!token) { done(); return; }
+      authRequest('', { action: 'logout' }).then(done).catch(done);
+    }
+
+    function initMypageModal() {
+      var modal = $('myModal');
+      if (!modal) return;
+      modal.addEventListener('click', function (e) { if (e.target.closest('[data-my-close]')) closeMypageModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeMypageModal(); });
+      var lo = $('myLogout');
+      if (lo) lo.addEventListener('click', logoutMember);
+    }
+
+    function initAuth() {
+      initAuthModal();
+      initMypageModal();
+      var nav = $('authNavBtn');
+      if (nav) nav.addEventListener('click', function () {
+        if (auth.member) openMypageModal(); else openAuthModal('login');
+      });
+      var gBtn = $('guideStripBtn');
+      if (gBtn) gBtn.addEventListener('click', function () { openAuthModal('login'); });
+      updateAuthUI();
+      var token = loadAuthToken();
+      if (token) {
+        auth.token = token;
+        loadMe(true).then(function () { updateAuthUI(); });
+      }
     }
 
     /* =====================================================================
@@ -2575,6 +3258,7 @@
       var input = $('appSearch');
       if (!input) return;
       input.value = '';
+      statsLastSearch = '';
       applyAppSearch();
       try { input.focus(); } catch (e) {}
     }
@@ -2584,8 +3268,8 @@
       var panel = $('panel-apps');
       if (!input || !panel || appSearchBound) return;
       appSearchBound = true;
-      input.addEventListener('input', applyAppSearch);
-      input.addEventListener('search', applyAppSearch);
+      input.addEventListener('input', function () { applyAppSearch(); scheduleSearchHit(); });
+      input.addEventListener('search', function () { applyAppSearch(); scheduleSearchHit(); });
       var clearBtn = $('appSearchClear');
       if (clearBtn) clearBtn.addEventListener('click', resetAppSearch);
       var resetBtn = $('appsEmptyReset');
@@ -2604,7 +3288,9 @@
       initSupport();
       initChat();
       initAppSearch();
+      initAuth();
       applyLang(currentLang);
+      trackAppCards();
 
       document.querySelectorAll('.lang-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
