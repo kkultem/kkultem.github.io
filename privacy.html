@@ -102,6 +102,23 @@
       font-size: 13px; font-weight: 600; color: #1e4e9a; line-height: 1.7;
     }
     .summary-box strong { color: #16407f; }
+
+    .scope-box {
+      margin-top: 6px; padding: 16px 18px; border-radius: 16px;
+      background: #ffffff; border: 2px solid var(--blue);
+      box-shadow: 0 6px 18px rgba(49, 130, 246, .12);
+      font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.72;
+    }
+    .scope-box .scope-title { margin: 0 0 6px; font-size: 13.5px; font-weight: 900; color: #16407f; letter-spacing: -.01em; line-height: 1.5; }
+    .scope-box p { margin: 4px 0 0; }
+    .scope-box ul { margin: 6px 0 0; padding-left: 19px; }
+    .scope-box li + li { margin-top: 2px; }
+    .scope-box a { color: var(--blue-dark); font-weight: 800; text-decoration: none; border-bottom: 1px solid var(--blue-line); word-break: break-all; }
+    .scope-box a:hover { border-bottom-color: var(--blue); }
+    .scope-box .scope-en { display: block; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--blue-line); font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .scope-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: var(--blue-soft); padding: 1px 5px; border-radius: 5px; color: #1e4e9a; }
+    .scope-qual { display: block; margin-top: 4px; font-style: normal; font-size: 12.5px; font-weight: 700; color: #16407f; }
+    .scope-qual a { color: var(--blue-dark); font-weight: 800; text-decoration: none; border-bottom: 1px solid var(--blue-line); }
     .table-wrap { margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; color: var(--ink-2); }
     th, td { padding: 9px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.55; }
@@ -152,12 +169,25 @@
 
 <main class="wrap">
 
+  <aside class="scope-box" role="note" aria-label="적용 범위 안내">
+    <p class="scope-title">⚠️ 적용 범위 안내 — 이 개인정보처리방침은 루트 페이지의 레거시 일회성 디지털 상품에만 적용됩니다</p>
+    <p>본 루트 정책(<code>terms.html</code>·<code>privacy.html</code>·<code>refund.html</code>·<code>pricing.html</code>)은 <strong>Paddle.com</strong>을 통해 판매하는 <strong>레거시 일회성 디지털 템플릿(엑셀·EPUB)</strong>에만 적용됩니다. <strong>KKULTEM Studio</strong>(<code>/studio/</code> 및 <code>/apps/*</code>)의 <strong>SaaS 웹앱 구독</strong> — 카드 등록 없는 7일 무료 체험, 해외 $2.9/월·$29/년, 국내 ₩3,900/월·₩39,000/년 — 에는 아래 별도 정책이 적용됩니다.</p>
+    <ul>
+      <li><a href="https://kkultem.github.io/studio/terms.html">KKULTEM Studio 이용약관 — /studio/terms.html</a></li>
+      <li><a href="https://kkultem.github.io/studio/privacy.html">KKULTEM Studio 개인정보처리방침 — /studio/privacy.html</a></li>
+      <li><a href="https://kkultem.github.io/studio/refund.html">KKULTEM Studio 환불 및 취소 규정 — /studio/refund.html</a></li>
+    </ul>
+    <p>KKULTEM Studio의 <strong>해외 유료 구독 결제는 Dodo Payments가 Merchant of Record</strong>로서 처리하며, 국내 결제는 <strong>토스페이먼츠(Toss Payments) / PortOne</strong>이 처리합니다.</p>
+    <span class="scope-en">Scope: These root pages cover only legacy one-time digital templates (Excel/EPUB) sold via Paddle.com. KKULTEM Studio SaaS web-app subscriptions (/studio/ and /apps/* — 7-day free trial with no card, $2.9/mo or $29/yr international, ₩3,900/mo or ₩39,000/yr domestic) are governed by the separate Studio policies at /studio/terms.html, /studio/privacy.html and /studio/refund.html. International paid Studio subscriptions are processed by Dodo Payments as Merchant of Record; domestic Korean payments are handled by Toss Payments / PortOne.</span>
+  </aside>
+
   <div class="summary-box">
     <strong>한눈에 보기</strong><br>
     • 사이트는 <strong>회원가입이 없고</strong> 이름·전화번호·주소 같은 개인정보를 직접 입력받지 않습니다.<br>
     • 계산기에 입력한 급여·나이·가족 수 등의 값은 <strong>브라우저 안에서만 계산</strong>되며 서버로 전송·저장되지 않습니다.<br>
     • 접속 기록·쿠키 등 일부 정보가 호스팅·통계·광고를 위해 자동 수집될 수 있으며, 이용자는 브라우저 설정으로 쿠키를 거부할 수 있습니다.<br>
-    • 유료 디지털 상품을 구매하는 경우 주문·결제·환불 처리는 결제 대행사 <strong>Paddle.com</strong>을 통해 이뤄지며, 그 과정에서 이메일 주소·결제 정보 등이 Paddle.com에 제공됩니다.
+    • 유료 디지털 상품을 구매하는 경우 주문·결제·환불 처리는 결제 대행사 <strong>Paddle.com</strong>을 통해 이뤄지며, 그 과정에서 이메일 주소·결제 정보 등이 Paddle.com에 제공됩니다.<br>
+    • <strong>KKULTEM Studio</strong>(<code>/studio/</code>·<code>/apps/*</code>)의 SaaS 구독 개인정보 처리는 별도 방침(<a class="inline" href="https://kkultem.github.io/studio/privacy.html" style="color:#16407f">/studio/privacy.html</a>)을 따릅니다.
   </div>
 
   <section class="card" aria-label="수집하는 개인정보 항목 및 수집 방법">

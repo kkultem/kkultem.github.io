@@ -129,6 +129,23 @@
     }
     .summary-box strong { color: #16407f; }
 
+    .scope-box {
+      margin-top: 6px; padding: 16px 18px; border-radius: 16px;
+      background: #ffffff; border: 2px solid var(--blue);
+      box-shadow: 0 6px 18px rgba(49, 130, 246, .12);
+      font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.72;
+    }
+    .scope-box .scope-title { margin: 0 0 6px; font-size: 13.5px; font-weight: 900; color: #16407f; letter-spacing: -.01em; line-height: 1.5; }
+    .scope-box p { margin: 4px 0 0; }
+    .scope-box ul { margin: 6px 0 0; padding-left: 19px; }
+    .scope-box li + li { margin-top: 2px; }
+    .scope-box a { color: var(--blue-dark); font-weight: 800; text-decoration: none; border-bottom: 1px solid var(--blue-line); word-break: break-all; }
+    .scope-box a:hover { border-bottom-color: var(--blue); }
+    .scope-box .scope-en { display: block; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--blue-line); font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .scope-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: var(--blue-soft); padding: 1px 5px; border-radius: 5px; color: #1e4e9a; }
+    .scope-qual { display: block; margin-top: 4px; font-style: normal; font-size: 12.5px; font-weight: 700; color: #16407f; }
+    .scope-qual a { color: var(--blue-dark); font-weight: 800; text-decoration: none; border-bottom: 1px solid var(--blue-line); }
+
     .notice-box {
       margin-top: 14px; padding: 14px 16px; border-radius: 16px;
       background: #fff8ec; border: 1px solid #ffe3b8;
@@ -173,17 +190,30 @@
   <div class="wrap">
     <p class="hero-eyebrow">Pricing</p>
     <h1>가격 및 상품 안내</h1>
-    <p>오늘의 꿀템 PICK이 직접 만들고 판매하는 디지털 상품입니다. 모든 상품은 <strong>일회성 결제(USD)</strong> 후 <strong>즉시 다운로드</strong>할 수 있으며, 구독이나 반복 청구는 없습니다.</p>
+    <p>오늘의 꿀템 PICK이 직접 만들고 판매하는 디지털 상품입니다. 모든 상품은 <strong>일회성 결제(USD)</strong> 후 <strong>즉시 다운로드</strong>할 수 있으며, 구독이나 반복 청구는 없습니다.<span class="scope-qual">(단, KKULTEM Studio SaaS 구독은 <a href="https://kkultem.github.io/studio/terms.html">/studio/terms.html</a> 별도 적용 — except KKULTEM Studio SaaS subscriptions under /studio/terms.html)</span></p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <aside class="scope-box" role="note" aria-label="적용 범위 안내">
+    <p class="scope-title">⚠️ 적용 범위 안내 — 이 가격 안내는 루트 페이지의 레거시 일회성 디지털 상품에만 적용됩니다</p>
+    <p>본 루트 정책(<code>terms.html</code>·<code>privacy.html</code>·<code>refund.html</code>·<code>pricing.html</code>)은 <strong>Paddle.com</strong>을 통해 판매하는 <strong>레거시 일회성 디지털 템플릿(엑셀·EPUB)</strong>에만 적용됩니다. <strong>KKULTEM Studio</strong>(<code>/studio/</code> 및 <code>/apps/*</code>)의 <strong>SaaS 웹앱 구독</strong> — 카드 등록 없는 7일 무료 체험, 해외 $2.9/월·$29/년, 국내 ₩3,900/월·₩39,000/년 — 에는 아래 별도 정책이 적용됩니다.</p>
+    <ul>
+      <li><a href="https://kkultem.github.io/studio/terms.html">KKULTEM Studio 이용약관 — /studio/terms.html</a></li>
+      <li><a href="https://kkultem.github.io/studio/privacy.html">KKULTEM Studio 개인정보처리방침 — /studio/privacy.html</a></li>
+      <li><a href="https://kkultem.github.io/studio/refund.html">KKULTEM Studio 환불 및 취소 규정 — /studio/refund.html</a></li>
+    </ul>
+    <p>KKULTEM Studio의 <strong>해외 유료 구독 결제는 Dodo Payments가 Merchant of Record</strong>로서 처리하며, 국내 결제는 <strong>토스페이먼츠(Toss Payments) / PortOne</strong>이 처리합니다.</p>
+    <span class="scope-en">Scope: These root pages cover only legacy one-time digital templates (Excel/EPUB) sold via Paddle.com. KKULTEM Studio SaaS web-app subscriptions (/studio/ and /apps/* — 7-day free trial with no card, $2.9/mo or $29/yr international, ₩3,900/mo or ₩39,000/yr domestic) are governed by the separate Studio policies at /studio/terms.html, /studio/privacy.html and /studio/refund.html. International paid Studio subscriptions are processed by Dodo Payments as Merchant of Record; domestic Korean payments are handled by Toss Payments / PortOne.</span>
+  </aside>
+
   <div class="summary-box">
     <strong>한눈에 보기</strong><br>
     • ① 2027 해외여행 예산·패킹 엑셀 템플릿 — <strong>$4.90</strong> (엑셀 .xlsx 1개 파일)<br>
     • ② 2027 서울·부산 로컬 푸디 영문 포켓 가이드 — <strong>$5.99</strong> (EPUB 전자책 1개 파일)<br>
-    • 결제는 Paddle.com(온라인 재판매 파트너)이 대행하며, 세금은 결제 화면에 표시되는 금액 기준으로 처리됩니다.
+    • 결제는 Paddle.com(온라인 재판매 파트너)이 대행하며, 세금은 결제 화면에 표시되는 금액 기준으로 처리됩니다.<br>
+    • 아래 상품은 레거시 일회성 디지털 템플릿입니다. <strong>KKULTEM Studio</strong>(<code>/studio/</code>·<code>/apps/*</code>) SaaS 구독은 별도 상품이며 <a class="inline" href="https://kkultem.github.io/studio/terms.html" style="color:#16407f">/studio/terms.html</a> 별도 정책을 따릅니다(해외 Dodo Payments Merchant of Record · 국내 토스페이먼츠/PortOne).
   </div>
 
   <section class="product" aria-label="2027 해외여행 예산·패킹 엑셀 템플릿">
@@ -250,7 +280,7 @@
       <li><strong>결제 대행(Merchant of Record)</strong>: Paddle.com. 주문 처리와 결제·세금 계산·징수, 환불 처리까지 Paddle.com이 담당합니다. 결제 화면에 표시되는 세금(VAT 등)이 최종 결제 금액에 반영됩니다.</li>
       <li><strong>결제 수단</strong>: Paddle 결제 화면에서 제공하는 신용·체크카드, PayPal 등</li>
       <li><strong>통화</strong>: 미국 달러(USD) 기준이며, 카드사 환율·해외 결제 수수료에 따라 원화 청구액은 달라질 수 있습니다.</li>
-      <li><strong>구독 없음</strong>: 모든 상품은 1회 결제로 영구 이용하며 자동 갱신되지 않습니다.</li>
+      <li><strong>구독 없음</strong>: 모든 상품은 1회 결제로 영구 이용하며 자동 갱신되지 않습니다.<span class="scope-qual">(단, KKULTEM Studio SaaS 구독은 <a href="https://kkultem.github.io/studio/terms.html">/studio/terms.html</a> 별도 적용 — except KKULTEM Studio SaaS subscriptions under /studio/terms.html)</span></li>
       <li><strong>환불</strong>: 디지털 상품 구매 후 14일 이내 <a class="inline" href="refund.html">환불정책</a>에 따라 요청할 수 있습니다.</li>
     </ul>
   </section>
