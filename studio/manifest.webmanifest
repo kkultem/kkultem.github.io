@@ -1,0 +1,16 @@
+{
+  "name": "KKULTEM Studio — 태블릿 하나로, 매장의 모든 것을 쉽게",
+  "short_name": "KKULTEM Studio",
+  "description": "현장 사장님을 위한 초간단 관리앱 스튜디오. 접수·고객·결제·정산 PDF까지 태블릿 하나로, PC와 스마트폰에서도 같은 화면으로 실시간 동기화.",
+  "lang": "ko",
+  "start_url": "/studio/",
+  "scope": "/studio/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#4338CA",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,67 @@
+/* KKULTEM 루트 서비스 워커 (scope: /)
+ * 안전한 네트워크 우선(Network-First) 전략만 사용한다.
+ *  - 같은 출처의 GET 요청만 다룬다 (외부 API·CDN·POST·/api/ 는 그대로 통과)
+ *  - 네트워크가 되면 항상 최신 응답을 쓰고, 성공한 200 응답만 캐시에 복사해 둔다
+ *  - 오프라인일 때만 캐시 → 없으면 조용히 오프라인 응답
+ *  - 설치 즉시 활성화(skipWaiting) · 이전 캐시는 activate 에서 정리
+ *  - /studio/ 하위는 전용 워커(/studio/sw.js)가 더 좁은 scope 로 맡는다
+ */
+var CACHE_NAME = 'kkultem-root-v1';
+var CORE_ASSETS = ['/', '/index.html', '/favicon.ico', '/apple-touch-icon.png', '/icon-512.png'];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(function (cache) {
+        return cache.addAll(CORE_ASSETS).catch(function () { /* 일부 실패해도 설치는 계속 */ });
+      })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys()
+      .then(function (keys) {
+        return Promise.all(keys.filter(function (k) {
+          return k.indexOf('kkultem-root-') === 0 && k !== CACHE_NAME;
+        }).map(function (k) { return caches.delete(k); }));
+      })
+      .then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (!req || req.method !== 'GET') return;
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/api/') === 0) return;
+
+  event.respondWith(
+    fetch(req)
+      .then(function (res) {
+        if (res && res.status === 200 && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) { return cache.put(req, copy); }).catch(function () {});
+        }
+        return res;
+      })
+      .catch(function () {
+        return caches.match(req).then(function (hit) {
+          if (hit) return hit;
+          if (req.mode === 'navigate') {
+            return caches.match('/index.html').then(function (page) {
+              if (page) return page;
+              return new Response('<h1>Offline</h1><p>KKULTEM — 인터넷에 연결한 뒤 다시 열어 주세요.</p>', {
+                status: 503,
+                headers: { 'Content-Type': 'text/html; charset=utf-8' }
+              });
+            });
+          }
+          return new Response('', { status: 503, statusText: 'Offline' });
+        });
+      })
+  );
+});

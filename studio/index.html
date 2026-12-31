@@ -17,6 +17,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/studio/manifest.webmanifest">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -678,6 +679,18 @@
     .my-guide-card b { display: block; font-size: 13.5px; font-weight: 800; }
     .my-guide-card small { display: block; font-size: 11.5px; font-weight: 650; color: var(--ink-4); }
     .my-foot { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .link-btn { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 750; color: var(--indigo); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .link-btn:hover { color: var(--indigo-600); }
+    .fb-forgot { margin: 10px 0 0; font-size: 12.5px; }
+    .my-plan.is-canceled { background: #F2F4F7; color: #344054; }
+    .my-sub { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .my-trial-note { margin: 0; font-size: 12.5px; font-weight: 650; line-height: 1.5; color: var(--ink-3); }
+    .my-cancel-done { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 650; color: var(--ink-2); line-height: 1.5; }
+    .my-cancel-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: #F2F4F7; color: #344054; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .my-cancel-btn { width: 100%; justify-content: center; color: var(--red); border-color: #F2C9C4; }
+    .my-cancel-btn:hover { background: #FEF3F2; border-color: #E9B4AE; }
+    .cancel-points { margin: 0 0 14px; padding: 0 0 0 18px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+    .cancel-points li { margin: 0 0 4px; }
     .guide-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 18px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); }
     .guide-strip-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .guide-strip b { display: block; font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
@@ -1567,6 +1580,34 @@
           <span class="fb-status" id="authLoginStatus" role="status" aria-live="polite"></span>
         </div>
         <p class="fb-privacy" data-i18n="auth.loginNote">가입한 이메일과 비밀번호로 로그인하세요.</p>
+        <p class="fb-forgot"><button type="button" class="link-btn" id="authForgotBtn" data-i18n="auth.forgot">비밀번호를 잊으셨나요?</button></p>
+      </form>
+      <form id="authResetForm" class="ac-form" novalidate hidden>
+        <p class="fb-privacy" data-i18n="auth.resetHint">가입한 이메일로 6자리 코드를 보내드려요 · 15분 안에 입력해 주세요.</p>
+        <div class="field">
+          <label for="authResetEmail" data-i18n="auth.email">이메일</label>
+          <input class="input" type="email" id="authResetEmail" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
+        </div>
+        <div class="fb-submit-row" id="authResetSendRow">
+          <button type="button" class="btn btn-primary" id="authResetSend" data-i18n="auth.resetSend">코드 받기</button>
+        </div>
+        <div id="authResetStep2" hidden>
+          <div class="field">
+            <label for="authResetCode" data-i18n="auth.resetCode">6자리 코드</label>
+            <input class="input" type="text" id="authResetCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="000000">
+          </div>
+          <div class="field">
+            <label for="authResetNewPw" data-i18n="auth.resetNewPw">새 비밀번호 (6자 이상)</label>
+            <input class="input" type="password" id="authResetNewPw" maxlength="200" autocomplete="new-password" placeholder="••••••">
+          </div>
+          <div class="fb-submit-row">
+            <button type="submit" class="btn btn-primary" id="authResetConfirm" data-i18n="auth.resetConfirm">비밀번호 바꾸기</button>
+          </div>
+        </div>
+        <div class="fb-submit-row">
+          <span class="fb-status" id="authResetStatus" role="status" aria-live="polite"></span>
+        </div>
+        <p class="fb-privacy"><button type="button" class="link-btn" id="authResetBack" data-i18n="auth.resetBack">로그인으로 돌아가기</button></p>
       </form>
       <form id="authRegForm" class="ac-form" novalidate hidden>
         <div class="field">
@@ -1621,6 +1662,15 @@
         <span class="my-plan" id="myPlan">—</span>
       </div>
       <dl class="my-info" id="myInfo"></dl>
+      <div class="my-section my-sub" id="mySubSection">
+        <h4 data-i18n="my.subTitle">구독 관리</h4>
+        <p class="my-trial-note" id="myTrialNote" hidden data-i18n="my.trialNoCard">카드 등록이 없어 자동 결제되지 않아요.</p>
+        <div class="my-cancel-done" id="myCancelDone" hidden>
+          <span class="my-cancel-badge" data-i18n="my.canceledBadge">해지 완료</span>
+          <span id="myCancelDoneText"></span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm my-cancel-btn" id="myCancelBtn" hidden data-i18n="my.cancelBtn">구독 해지</button>
+      </div>
       <div class="my-section">
         <h4 data-i18n="my.inqTitle">내 문의 · 의뢰 현황</h4>
         <p class="my-empty" id="myInqEmpty" hidden data-i18n="my.inqEmpty">아직 남긴 문의가 없어요.</p>
@@ -1636,6 +1686,36 @@
       <div class="my-foot">
         <button type="button" class="btn btn-ghost btn-sm" id="myLogout" data-i18n="my.logout">로그아웃</button>
         <span class="fb-status" id="myStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 구독 해지 확인 모달 ============ -->
+  <div class="pq-modal" id="cancelModal" hidden>
+    <div class="pq-modal-back" data-cancel-close></div>
+    <div class="pq-dialog ac-dialog" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+      <button type="button" class="pq-close" id="cancelClose" data-i18n-aria="auth.closeAria" data-cancel-close>×</button>
+      <p class="pq-dialog-eyebrow" data-i18n="cancel.eyebrow">구독 해지</p>
+      <h3 id="cancelTitle" data-i18n="cancel.title">구독을 해지할까요?</h3>
+      <ul class="cancel-points">
+        <li data-i18n="cancel.penalty">위약금 0원 — 남은 기간 이용료를 추가로 내지 않아요.</li>
+        <li data-i18n="cancel.keep">문의·의뢰 내역은 30일 동안 보관된 뒤 삭제돼요.</li>
+      </ul>
+      <div class="field">
+        <label for="cancelReason" data-i18n="cancel.reasonLabel">해지 사유 (선택)</label>
+        <select class="select" id="cancelReason">
+          <option value="" data-i18n="cancel.reason0">선택 안 함</option>
+          <option value="가격이 부담돼요" data-i18n="cancel.reason1">가격이 부담돼요</option>
+          <option value="매장에 맞지 않아요" data-i18n="cancel.reason2">매장에 맞지 않아요</option>
+          <option value="필요한 기능이 없어요" data-i18n="cancel.reason3">필요한 기능이 없어요</option>
+          <option value="다른 앱을 써요" data-i18n="cancel.reason4">다른 앱을 써요</option>
+          <option value="기타" data-i18n="cancel.reason5">기타</option>
+        </select>
+      </div>
+      <div class="fb-submit-row">
+        <button type="button" class="btn btn-primary" id="cancelConfirm" data-i18n="cancel.confirm">해지하기</button>
+        <button type="button" class="btn btn-ghost" id="cancelStay" data-i18n="cancel.stay">계속 이용하기</button>
+        <span class="fb-status" id="cancelStatus" role="status" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -1782,8 +1862,21 @@
         'auth.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'auth.errPwShort': '비밀번호는 6자 이상으로 정해 주세요.', 'auth.errPwEmpty': '비밀번호를 입력해 주세요.',
         'auth.errLogin': '이메일 또는 비밀번호가 맞지 않아요.', 'auth.errNet': '연결하지 못했어요. 잠시 후 다시 시도해 주세요.',
         'auth.loggingIn': '로그인 중…', 'auth.registering': '가입 중…', 'auth.regDone': '7일 무료 체험이 시작됐어요!',
+        'auth.forgot': '비밀번호를 잊으셨나요?', 'auth.resetHint': '가입한 이메일로 6자리 코드를 보내드려요 · 15분 안에 입력해 주세요.',
+        'auth.resetSend': '코드 받기', 'auth.resetSending': '보내는 중…',
+        'auth.resetSent': '가입된 이메일이라면 6자리 코드를 보냈어요. 메일함을 확인해 주세요. (15분 유효)',
+        'auth.resetCode': '6자리 코드', 'auth.resetNewPw': '새 비밀번호 (6자 이상)',
+        'auth.resetConfirm': '비밀번호 바꾸기', 'auth.resetConfirming': '바꾸는 중…', 'auth.resetBack': '로그인으로 돌아가기',
+        'auth.resetErrCode': '6자리 코드를 다시 확인해 주세요.', 'auth.resetDone': '비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.',
         'my.eyebrow': '마이페이지', 'my.shop': '상호 · 이름', 'my.industry': '업종', 'my.joined': '가입일', 'my.trialEnds': '체험 종료일', 'my.none': '—',
-        'my.planTrial': '7일 무료 체험 · D-{n}', 'my.planActive': '구독 중', 'my.planExpired': '만료',
+        'my.planTrial': '7일 무료 체험 · D-{n}', 'my.planActive': '구독 중', 'my.planExpired': '만료', 'my.planCanceled': '해지됨',
+        'my.subTitle': '구독 관리', 'my.trialNoCard': '카드 등록이 없어 자동 결제되지 않아요.',
+        'my.cancelBtn': '구독 해지', 'my.canceledBadge': '해지 완료', 'my.cancelDoneText': '{date} 해지 · 위약금 0원',
+        'cancel.eyebrow': '구독 해지', 'cancel.title': '구독을 해지할까요?',
+        'cancel.penalty': '위약금 0원 — 남은 기간 이용료를 추가로 내지 않아요.', 'cancel.keep': '문의·의뢰 내역은 30일 동안 보관된 뒤 삭제돼요.',
+        'cancel.reasonLabel': '해지 사유 (선택)', 'cancel.reason0': '선택 안 함', 'cancel.reason1': '가격이 부담돼요', 'cancel.reason2': '매장에 맞지 않아요',
+        'cancel.reason3': '필요한 기능이 없어요', 'cancel.reason4': '다른 앱을 써요', 'cancel.reason5': '기타',
+        'cancel.confirm': '해지하기', 'cancel.stay': '계속 이용하기', 'cancel.canceling': '해지 중…',
         'my.inqTitle': '내 문의 · 의뢰 현황', 'my.inqEmpty': '아직 남긴 문의가 없어요.',
         'my.catCustom': '맞춤 제작 의뢰', 'my.catEdit': '기능 수정 요청', 'my.catQna': '1:1 비공개 문의', 'my.answered': '답변 완료', 'my.waiting': '답변 대기', 'my.replyLabel': '운영자 답변',
         'my.guideTitle': '회원 전용 세팅 가이드', 'my.guideName': '심화 세팅 동영상 가이드', 'my.guideSoon': '준비 중',
@@ -1923,8 +2016,21 @@
         'auth.errEmail': 'Please double-check your email address.', 'auth.errPwShort': 'Use a password of at least 6 characters.', 'auth.errPwEmpty': 'Please enter your password.',
         'auth.errLogin': 'Email or password is incorrect.', 'auth.errNet': "Couldn't connect. Please try again shortly.",
         'auth.loggingIn': 'Logging in…', 'auth.registering': 'Signing up…', 'auth.regDone': 'Your 7-day free trial has started!',
+        'auth.forgot': 'Forgot password?', 'auth.resetHint': 'We will send a 6-digit code to your email · enter it within 15 minutes.',
+        'auth.resetSend': 'Send code', 'auth.resetSending': 'Sending…',
+        'auth.resetSent': 'If this email is registered, we sent a 6-digit code. Please check your inbox. (Valid for 15 minutes)',
+        'auth.resetCode': '6-digit code', 'auth.resetNewPw': 'New password (6+ characters)',
+        'auth.resetConfirm': 'Change password', 'auth.resetConfirming': 'Saving…', 'auth.resetBack': 'Back to log in',
+        'auth.resetErrCode': 'Please check the 6-digit code and try again.', 'auth.resetDone': 'Your password has been changed. Please log in with the new password.',
         'my.eyebrow': 'My page', 'my.shop': 'Shop · Name', 'my.industry': 'Industry', 'my.joined': 'Joined', 'my.trialEnds': 'Trial ends', 'my.none': '—',
-        'my.planTrial': '7-day free trial · D-{n}', 'my.planActive': 'Subscribed', 'my.planExpired': 'Expired',
+        'my.planTrial': '7-day free trial · D-{n}', 'my.planActive': 'Subscribed', 'my.planExpired': 'Expired', 'my.planCanceled': 'Canceled',
+        'my.subTitle': 'Subscription', 'my.trialNoCard': 'No card on file, so nothing is charged automatically.',
+        'my.cancelBtn': 'Cancel subscription', 'my.canceledBadge': 'Canceled', 'my.cancelDoneText': 'Canceled on {date} · ₩0 fee',
+        'cancel.eyebrow': 'Cancel subscription', 'cancel.title': 'Cancel your subscription?',
+        'cancel.penalty': '₩0 cancellation fee — no extra charge for the remaining days.', 'cancel.keep': 'Your inquiries and requests are kept for 30 days, then deleted.',
+        'cancel.reasonLabel': 'Reason (optional)', 'cancel.reason0': 'Prefer not to say', 'cancel.reason1': 'Too expensive', 'cancel.reason2': 'Not a fit for my shop',
+        'cancel.reason3': 'Missing a feature I need', 'cancel.reason4': 'Using another app', 'cancel.reason5': 'Other',
+        'cancel.confirm': 'Cancel subscription', 'cancel.stay': 'Keep my subscription', 'cancel.canceling': 'Canceling…',
         'my.inqTitle': 'My requests', 'my.inqEmpty': "You haven't sent anything yet.",
         'my.catCustom': 'Custom build', 'my.catEdit': 'App update request', 'my.catQna': 'Private 1:1 inquiry', 'my.answered': 'Answered', 'my.waiting': 'Awaiting reply', 'my.replyLabel': 'Reply from KKULTEM',
         'my.guideTitle': 'Member setup guide', 'my.guideName': 'Advanced setup video guide', 'my.guideSoon': 'Coming soon',
@@ -2687,7 +2793,16 @@
       var plan = member && member.plan;
       if (plan === 'active') return t('my.planActive');
       if (plan === 'expired') return t('my.planExpired');
+      if (plan === 'canceled') return t('my.planCanceled');
       return t('my.planTrial').replace('{n}', String(member && typeof member.daysLeft === 'number' ? member.daysLeft : 0));
+    }
+
+    function planClassOf(member) {
+      var plan = member && member.plan;
+      if (plan === 'active') return 'active';
+      if (plan === 'expired') return 'expired';
+      if (plan === 'canceled') return 'canceled';
+      return 'trial';
     }
 
     function applyMemberFormMode() {
@@ -2747,11 +2862,110 @@
     /* ---------- 로그인 / 간편 가입 모달 ---------- */
     function switchAuthTab(name) {
       var login = name !== 'register';
-      var tl = $('authTabLogin'), tr = $('authTabRegister'), lf = $('authLoginForm'), rf = $('authRegForm');
+      var tl = $('authTabLogin'), tr = $('authTabRegister'), lf = $('authLoginForm'), rf = $('authRegForm'), xf = $('authResetForm');
       if (tl) tl.setAttribute('aria-selected', login ? 'true' : 'false');
       if (tr) tr.setAttribute('aria-selected', login ? 'false' : 'true');
       if (lf) lf.hidden = !login;
       if (rf) rf.hidden = login;
+      if (xf) xf.hidden = true;
+      var s2 = $('authResetStep2'); if (s2) s2.hidden = true;
+      var sr = $('authResetSendRow'); if (sr) sr.hidden = false;
+      var re = $('authResetEmail'); if (re) re.readOnly = false;
+    }
+
+    /* ---------- 비밀번호 찾기 · 재설정 ---------- */
+    function openAuthReset() {
+      var xf = $('authResetForm');
+      if (!xf) return;
+      var tl = $('authTabLogin'), tr = $('authTabRegister'), lf = $('authLoginForm'), rf = $('authRegForm');
+      if (tl) tl.setAttribute('aria-selected', 'false');
+      if (tr) tr.setAttribute('aria-selected', 'false');
+      if (lf) lf.hidden = true;
+      if (rf) rf.hidden = true;
+      xf.hidden = false;
+      xf.reset();
+      var s2 = $('authResetStep2'); if (s2) s2.hidden = true;
+      var sr = $('authResetSendRow'); if (sr) sr.hidden = false;
+      var re = $('authResetEmail');
+      if (re) {
+        re.value = ($('authLoginEmail') && $('authLoginEmail').value.trim()) || '';
+        re.readOnly = false;
+      }
+      setStatus('authResetStatus', '', '');
+      window.setTimeout(function () {
+        var target = re && re.value ? (re.readOnly ? $('authResetCode') : re) : re;
+        if (target && target.focus) { try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) {} } }
+      }, 60);
+    }
+
+    function backToLoginFromReset() {
+      setStatus('authResetStatus', '', '');
+      switchAuthTab('login');
+      window.setTimeout(function () {
+        var pw = $('authLoginPw');
+        if (pw && pw.focus) { try { pw.focus({ preventScroll: true }); } catch (e) { try { pw.focus(); } catch (e2) {} } }
+      }, 60);
+    }
+
+    function requestResetCode() {
+      if (auth.busy) return;
+      var email = ($('authResetEmail') && $('authResetEmail').value.trim()) || '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus('authResetStatus', t('auth.errEmail'), 'err'); try { $('authResetEmail').focus(); } catch (e2) {} return; }
+      auth.busy = true;
+      var btn = $('authResetSend');
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = t('auth.resetSending'); }
+      setStatus('authResetStatus', t('auth.resetSending'), '');
+      authRequest('', { action: 'request-reset', email: email }).then(function (r) {
+        auth.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        if (!r.ok || !r.data || r.data.ok !== true) {
+          setStatus('authResetStatus', (r.data && r.data.error && r.data.error.message) || t('auth.errNet'), 'err');
+          return;
+        }
+        var step2 = $('authResetStep2'); if (step2) step2.hidden = false;
+        var sendRow = $('authResetSendRow'); if (sendRow) sendRow.hidden = true;
+        var re = $('authResetEmail'); if (re) re.readOnly = true;
+        setStatus('authResetStatus', t('auth.resetSent'), 'ok');
+        var codeEl = $('authResetCode');
+        if (codeEl) { try { codeEl.focus({ preventScroll: true }); } catch (e) { try { codeEl.focus(); } catch (e2) {} } }
+      }).catch(function () {
+        auth.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        setStatus('authResetStatus', t('auth.errNet'), 'err');
+      });
+    }
+
+    function confirmResetPassword() {
+      if (auth.busy) return;
+      var email = ($('authResetEmail') && $('authResetEmail').value.trim()) || '';
+      var code = String(($('authResetCode') && $('authResetCode').value) || '').replace(/\D/g, '').slice(0, 6);
+      var newPw = ($('authResetNewPw') && $('authResetNewPw').value) || '';
+      if (!/^[0-9]{6}$/.test(code)) { setStatus('authResetStatus', t('auth.resetErrCode'), 'err'); try { $('authResetCode').focus(); } catch (e2) {} return; }
+      if (newPw.length < 6) { setStatus('authResetStatus', t('auth.errPwShort'), 'err'); try { $('authResetNewPw').focus(); } catch (e2) {} return; }
+      auth.busy = true;
+      var btn = $('authResetConfirm');
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = t('auth.resetConfirming'); }
+      setStatus('authResetStatus', t('auth.resetConfirming'), '');
+      authRequest('', { action: 'confirm-reset', email: email, code: code, newPassword: newPw }).then(function (r) {
+        auth.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        if (!r.ok || !r.data || r.data.ok !== true) {
+          setStatus('authResetStatus', (r.data && r.data.error && r.data.error.message) || t('auth.resetErrCode'), 'err');
+          return;
+        }
+        setStatus('authResetStatus', '', '');
+        var xf = $('authResetForm'); if (xf) xf.reset();
+        switchAuthTab('login');
+        var le = $('authLoginEmail'); if (le) le.value = email;
+        var lp = $('authLoginPw'); if (lp) { lp.value = ''; try { lp.focus({ preventScroll: true }); } catch (e) { try { lp.focus(); } catch (e2) {} } }
+        setStatus('authLoginStatus', r.data.message || t('auth.resetDone'), 'ok');
+      }).catch(function () {
+        auth.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        setStatus('authResetStatus', t('auth.errNet'), 'err');
+      });
     }
 
     function openAuthModal(mode) {
@@ -2760,6 +2974,7 @@
       switchAuthTab(mode === 'register' ? 'register' : 'login');
       setStatus('authLoginStatus', '', '');
       setStatus('authRegStatus', '', '');
+      setStatus('authResetStatus', '', '');
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
       window.setTimeout(function () {
@@ -2801,6 +3016,19 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeAuthModal(); });
       document.querySelectorAll('[data-auth-tab]').forEach(function (btn) {
         btn.addEventListener('click', function () { switchAuthTab(btn.getAttribute('data-auth-tab')); });
+      });
+      var forgotBtn = $('authForgotBtn');
+      if (forgotBtn) forgotBtn.addEventListener('click', openAuthReset);
+      var resetBack = $('authResetBack');
+      if (resetBack) resetBack.addEventListener('click', backToLoginFromReset);
+      var resetSend = $('authResetSend');
+      if (resetSend) resetSend.addEventListener('click', requestResetCode);
+      var resetForm = $('authResetForm');
+      if (resetForm) resetForm.addEventListener('submit', function (e) { e.preventDefault(); confirmResetPassword(); });
+      var resetCodeEl = $('authResetCode');
+      if (resetCodeEl) resetCodeEl.addEventListener('input', function () {
+        var digits = String(resetCodeEl.value || '').replace(/\D/g, '').slice(0, 6);
+        if (resetCodeEl.value !== digits) resetCodeEl.value = digits;
       });
 
       var loginForm = $('authLoginForm');
@@ -2886,8 +3114,9 @@
       var planEl = $('myPlan');
       if (planEl) {
         planEl.textContent = planBadgeText(m);
-        planEl.className = 'my-plan is-' + (m.plan === 'active' ? 'active' : (m.plan === 'expired' ? 'expired' : 'trial'));
+        planEl.className = 'my-plan is-' + planClassOf(m);
       }
+      renderSubscriptionBox(m);
       var info = $('myInfo');
       if (info) {
         var shopLine = [m.shopName, m.name].filter(function (v) { return Boolean(v); }).join(' · ') || t('my.none');
@@ -2923,6 +3152,79 @@
         list.innerHTML = html;
         if (empty) empty.hidden = items.length !== 0;
       }
+    }
+
+    /* ---------- 구독 관리 · 구독 해지 ---------- */
+    function renderSubscriptionBox(m) {
+      var btn = $('myCancelBtn'), note = $('myTrialNote'), done = $('myCancelDone'), text = $('myCancelDoneText');
+      var plan = (m && m.plan) || 'trial';
+      if (btn) btn.hidden = plan !== 'active';
+      if (note) note.hidden = !(plan === 'trial' || plan === 'expired');
+      if (done) done.hidden = plan !== 'canceled';
+      if (text && plan === 'canceled') {
+        var when = dateOnly(m.cancelRequestedAtKst) || dateOnly(m.updatedAtKst) || t('my.none');
+        text.textContent = t('my.cancelDoneText').replace('{date}', when);
+      }
+    }
+
+    function openCancelModal() {
+      if (!auth.member || auth.member.plan !== 'active') return;
+      var modal = $('cancelModal');
+      if (!modal) return;
+      var sel = $('cancelReason');
+      if (sel) sel.value = '';
+      setStatus('cancelStatus', '', '');
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCancelModal() {
+      var modal = $('cancelModal');
+      if (modal) modal.hidden = true;
+      if ($('myModal') && !$('myModal').hidden) return;
+      if ($('authModal') && !$('authModal').hidden) return;
+      if ($('pqModal') && !$('pqModal').hidden) return;
+      document.body.style.overflow = '';
+    }
+
+    function confirmCancelSubscription() {
+      if (auth.busy) return;
+      auth.busy = true;
+      var btn = $('cancelConfirm');
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = t('cancel.canceling'); }
+      setStatus('cancelStatus', t('cancel.canceling'), '');
+      var reason = ($('cancelReason') && $('cancelReason').value) || '';
+      authRequest('', { action: 'cancel-subscription', reason: reason }).then(function (r) {
+        auth.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        if (!r.ok || !r.data || r.data.ok !== true) {
+          setStatus('cancelStatus', (r.data && r.data.error && r.data.error.message) || t('auth.errNet'), 'err');
+          return;
+        }
+        if (r.data.member) auth.member = r.data.member;
+        renderMypage();
+        closeCancelModal();
+        setStatus('myStatus', r.data.message || t('my.canceledBadge'), 'ok');
+        loadMe(false);
+      }).catch(function () {
+        auth.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        setStatus('cancelStatus', t('auth.errNet'), 'err');
+      });
+    }
+
+    function initCancelModal() {
+      var modal = $('cancelModal');
+      if (!modal) return;
+      modal.addEventListener('click', function (e) { if (e.target.closest('[data-cancel-close]')) closeCancelModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeCancelModal();
+      });
+      var cBtn = $('cancelConfirm');
+      if (cBtn) cBtn.addEventListener('click', confirmCancelSubscription);
+      var sBtn = $('cancelStay');
+      if (sBtn) sBtn.addEventListener('click', closeCancelModal);
     }
 
     function loadMe(silent) {
@@ -2983,14 +3285,22 @@
       var modal = $('myModal');
       if (!modal) return;
       modal.addEventListener('click', function (e) { if (e.target.closest('[data-my-close]')) closeMypageModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeMypageModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || modal.hidden) return;
+        var cm = $('cancelModal');
+        if (cm && !cm.hidden) return;
+        closeMypageModal();
+      });
       var lo = $('myLogout');
       if (lo) lo.addEventListener('click', logoutMember);
+      var cBtn = $('myCancelBtn');
+      if (cBtn) cBtn.addEventListener('click', openCancelModal);
     }
 
     function initAuth() {
       initAuthModal();
       initMypageModal();
+      initCancelModal();
       var nav = $('authNavBtn');
       if (nav) nav.addEventListener('click', function () {
         if (auth.member) openMypageModal(); else openAuthModal('login');
@@ -3300,8 +3610,20 @@
       applyAppSearch();
     }
 
+    function registerStudioSW() {
+      if (!('serviceWorker' in navigator)) return;
+      try {
+        window.addEventListener('load', function () {
+          try {
+            navigator.serviceWorker.register('/studio/sw.js').catch(function () { /* 실패해도 조용히 무시 */ });
+          } catch (e) { /* ignore */ }
+        });
+      } catch (e) { /* ignore */ }
+    }
+
     function init() {
       currentLang = detectLang();
+      registerStudioSW();
       initTabs();
       initSupport();
       initChat();
