@@ -661,6 +661,13 @@
     .my-info dd { margin: 0; font-size: 13px; font-weight: 750; color: var(--ink); overflow-wrap: anywhere; }
     .my-section { margin-top: 14px; }
     .my-section h4 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; }
+    .my-cloud-note { margin: 0 0 8px; font-size: 11.5px; color: var(--ink-4); font-weight: 600; }
+    .my-cloud-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .my-cloud-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--bg); }
+    .my-cloud-main { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .my-cloud-main b { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .my-cloud-main span { font-size: 11px; font-weight: 600; color: var(--ink-4); overflow-wrap: anywhere; }
+    .my-cloud-open { flex: none; font-size: 11.5px; font-weight: 800; color: var(--brand, #4f46e5); text-decoration: none; white-space: nowrap; padding: 5px 9px; border-radius: 8px; background: #eef2ff; }
     .my-empty { margin: 0; padding: 16px 12px; text-align: center; font-size: 12.5px; font-weight: 650; color: var(--ink-4); border: 1px dashed #D5DAE4; border-radius: 12px; background: var(--bg); }
     .my-inq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .my-inq-item { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
@@ -1701,6 +1708,10 @@
         <span class="my-plan" id="myPlan">—</span>
       </div>
       <dl class="my-info" id="myInfo"></dl>
+      <div class="my-section" id="myCloudSection">
+        <h4 data-i18n="my.cloudTitle">클라우드 동기화 현황</h4>
+        <div id="myCloudList" class="my-cloud"><p class="my-empty">불러오는 중…</p></div>
+      </div>
       <div class="my-section my-sub" id="mySubSection">
         <h4 data-i18n="my.subTitle">구독 관리</h4>
         <p class="my-trial-note" id="myTrialNote" hidden data-i18n="my.trialNoCard">카드 등록이 없어 자동 결제되지 않아요.</p>
@@ -1921,6 +1932,9 @@
         'my.inqTitle': '내 문의 · 의뢰 현황', 'my.inqEmpty': '아직 남긴 문의가 없어요.',
         'my.catCustom': '맞춤 제작 의뢰', 'my.catEdit': '기능 수정 요청', 'my.catQna': '1:1 비공개 문의', 'my.answered': '답변 완료', 'my.waiting': '답변 대기', 'my.replyLabel': '운영자 답변',
         'my.guideTitle': '회원 전용 세팅 가이드', 'my.guideName': '심화 세팅 동영상 가이드', 'my.guideSoon': '준비 중',
+        'my.cloudTitle': '클라우드 동기화 현황', 'my.cloudNote': '1~5호 앱 공통 · 최근 5개 백업 자동 유지 · 로그인한 기기끼리 실시간 동기화',
+        'my.cloudEmpty': '아직 클라우드에 동기화된 앱이 없어요. 앱에서 로그인하고 저장하면 여기에 표시돼요.',
+        'my.cloudRev': '리비전', 'my.cloudBackups': '백업', 'my.cloudOpen': '열기', 'my.cloudNever': '아직 동기화 전',
         'my.logout': '로그아웃', 'my.loading': '불러오는 중…', 'my.loadErr': '내 정보를 불러오지 못했어요.',
         'guide.title': '회원 전용 심화 세팅 동영상 가이드', 'guide.guest': '로그인 후 이용할 수 있어요 · 준비 중', 'guide.member': '준비 중', 'guide.login': '로그인',
         'sup.pqMine': '내 문의', 'sup.pqMemberNote': '회원 로그인 상태예요 · 비밀번호 없이 마이페이지에서 확인할 수 있어요.',
@@ -2077,6 +2091,9 @@
         'my.inqTitle': 'My requests', 'my.inqEmpty': "You haven't sent anything yet.",
         'my.catCustom': 'Custom build', 'my.catEdit': 'App update request', 'my.catQna': 'Private 1:1 inquiry', 'my.answered': 'Answered', 'my.waiting': 'Awaiting reply', 'my.replyLabel': 'Reply from KKULTEM',
         'my.guideTitle': 'Member setup guide', 'my.guideName': 'Advanced setup video guide', 'my.guideSoon': 'Coming soon',
+        'my.cloudTitle': 'Cloud sync status', 'my.cloudNote': 'Shared by apps 1–5 · latest 5 backups kept automatically · live sync across your logged-in devices',
+        'my.cloudEmpty': 'No app has synced to the cloud yet. Log in inside an app and save to see it here.',
+        'my.cloudRev': 'Revision', 'my.cloudBackups': 'Backups', 'my.cloudOpen': 'Open', 'my.cloudNever': 'Not synced yet',
         'my.logout': 'Log out', 'my.loading': 'Loading…', 'my.loadErr': 'Could not load your account.',
         'guide.title': 'Advanced setup video guide for members', 'guide.guest': 'Log in to use · Coming soon', 'guide.member': 'Coming soon', 'guide.login': 'Log in',
         'sup.pqMine': 'My post', 'sup.pqMemberNote': "You're logged in · Check it on My page without a password.",
@@ -3164,6 +3181,7 @@
         planEl.className = 'my-plan is-' + planClassOf(m);
       }
       renderSubscriptionBox(m);
+      loadCloudSummary();
       var info = $('myInfo');
       if (info) {
         var shopLine = [m.shopName, m.name].filter(function (v) { return Boolean(v); }).join(' · ') || t('my.none');
@@ -3199,6 +3217,55 @@
         list.innerHTML = html;
         if (empty) empty.hidden = items.length !== 0;
       }
+    }
+
+    /* ---------- 클라우드 동기화 현황 (1~5호 공통 · /api/studio-sync?action=summary) ---------- */
+    var CLOUD_SYNC_API = 'https://mathon-web.vercel.app/api/studio-sync';
+    var CLOUD_APPS = [
+      ['laundry', '세탁소·수선샵 OS', 'Laundry & Alterations OS', '/apps/laundry/'],
+      ['carcare', '카케어·썬팅·세차샵 OS', 'Car Care OS', '/apps/carcare/'],
+      ['beauty', '뷰티·네일·속눈썹샵 OS', 'Beauty Salon OS', '/apps/beauty/'],
+      ['pet', '펫케어 OS', 'Pet Care OS', '/apps/pet/'],
+      ['field', '출장설비 OS', 'Field Service OS', '/apps/field/']
+    ];
+    function cloudEmptyText() { return '<p class="my-empty">' + escHtml(t('my.cloudEmpty')) + '</p>'; }
+    function loadCloudSummary() {
+      var box = $('myCloudList');
+      if (!box || !auth.token) return;
+      if (!box.getAttribute('data-loaded')) box.innerHTML = '<p class="my-empty">' + escHtml(t('my.loading')) + '</p>';
+      fetch(CLOUD_SYNC_API + '?action=summary', { headers: { 'Authorization': 'Bearer ' + auth.token, 'Accept': 'application/json' }, cache: 'no-store' })
+        .then(function (res) { return res.json().catch(function () { return null; }).then(function (data) { return { ok: res.ok, status: res.status, data: data }; }); })
+        .then(function (r) {
+          if (r.status === 401 || !r.ok || !r.data || r.data.ok !== true) { box.innerHTML = cloudEmptyText(); return; }
+          renderCloudSummary(r.data.apps || {});
+        })
+        .catch(function () { box.innerHTML = cloudEmptyText(); });
+    }
+    function renderCloudSummary(apps) {
+      var box = $('myCloudList');
+      if (!box) return;
+      var isEn = currentLang === 'en';
+      var any = false;
+      var h = '<p class="my-cloud-note">' + escHtml(t('my.cloudNote')) + '</p><ul class="my-cloud-list">';
+      CLOUD_APPS.forEach(function (d) {
+        var s = apps[d[0]] || {};
+        var rev = Number(s.rev) || 0;
+        var bcnt = Number(s.backupCount) || 0;
+        var name = isEn ? d[2] : d[1];
+        var meta;
+        if (rev > 0) {
+          any = true;
+          var when = s.updatedAt ? dateOnly(s.updatedAt) + ' ' + String(s.updatedAt).slice(11, 16) : '';
+          meta = t('my.cloudRev') + ' #' + rev + ' · ' + t('my.cloudBackups') + ' ' + bcnt + '/5' + (when ? ' · ' + when : '');
+        } else {
+          meta = t('my.cloudNever');
+        }
+        h += '<li><div class="my-cloud-main"><b>' + escHtml(name) + '</b><span>' + escHtml(meta) + '</span></div>'
+          + '<a class="my-cloud-open" href="' + d[3] + '" target="_blank" rel="noopener">' + escHtml(t('my.cloudOpen')) + ' →</a></li>';
+      });
+      h += '</ul>';
+      box.innerHTML = h;
+      box.setAttribute('data-loaded', any ? '1' : '0');
     }
 
     /* ---------- 구독 관리 · 구독 해지 ---------- */

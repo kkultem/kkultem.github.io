@@ -503,6 +503,7 @@ body.modal-open{overflow:hidden}
 <div id="toastRoot"></div>
 <div id="printArea"></div>
 <style id="pageStyle"></style>
+<script src="../_shared/studio-sync.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1150,8 +1151,8 @@ function settingsHTML(){
     </div>
     <div class="set-col">
       <div class="info-card">
-        <h4>${L('1회 무료 맞춤 수정','One free customisation')}</h4>
-        <p>${L('매장에서 쓰다가 불편한 점을 알려 주시면 첫 맞춤 수정 1회는 무료예요. 공통 개선은 언제든 무료로 반영되고, 큰 전용 커스텀은 사전 안내 후 별도 비용으로 진행해요.','Tell us what feels off in daily use — your first customisation is free. Shared improvements are always free; larger bespoke work is quoted in advance.')}</p>
+        <h4>${L('구독자 맞춤 개선','Subscriber custom improvements')}</h4>
+        <p>${L('구독 중이면 매장에 맞춘 수정·개선 요청을 상시 접수해요. 모든 가게에 좋은 공통 개선은 무료로 반영되고, 큰 전용 커스텀은 사전 안내 후 별도 비용으로 진행해요.','Subscribers can send shop-specific tweaks and improvements any time. Shared improvements for every shop are free; larger bespoke work is quoted in advance.')}</p>
         <p style="margin-top:6px"><a href="../../studio/#feedback" style="color:var(--brand-ink);font-weight:800">${L('스튜디오 건의함 남기기 →','Leave a request in the Studio inbox →')}</a></p>
       </div>
       <div class="info-card">
@@ -1491,7 +1492,7 @@ ko:[
 </ul>
 <div class="g-note">플랫폼이 대신 등록·수금하지 않아 <b>플랫폼 무등록 PG 위험·세금 혼선이 없어요.</b></div>`},
  {id:'gs7', short:'맞춤·문의', title:'맞춤 수정 & 문의', html:`<ul>
-<li><b>첫 맞춤 수정 1회 무료</b> · 이후 변경은 사전 안내 후 소정의 추가금이 있어요. 모든 가게에 좋은 <b>공통 개선은 항상 무료</b>.</li>
+<li><b>구독자 맞춤 개선</b> — 구독 중이면 매장에 맞춘 수정·개선 요청을 상시 접수해요. 모든 가게에 좋은 <b>공통 개선은 항상 무료</b>, 큰 전용 커스텀은 사전 안내 후 별도 비용이에요.</li>
 <li><b>이메일</b> — <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></li>
 <li><b>건의함</b> — <a href="https://kkultem.github.io/studio/#feedback" target="_blank" rel="noopener">https://kkultem.github.io/studio/</a> (설정 화면에도 링크)</li>
 </ul>`}
@@ -1528,7 +1529,7 @@ en:[
 </ul>
 <div class="g-note">Nothing is registered or collected by the platform, so there is <b>no shared-PG risk and no tax mix-up.</b></div>`},
  {id:'gs7', short:'Custom & help', title:'Customisation & help', html:`<ul>
-<li><b>First customisation is free</b> · later changes are quoted in advance. <b>Shared improvements are always free</b> for every shop.</li>
+<li><b>Subscriber custom improvements</b> — subscribers can request shop-specific tweaks any time. <b>Shared improvements are always free</b> for every shop; larger bespoke work is quoted in advance.</li>
 <li><b>Email</b> — <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></li>
 <li><b>Request box</b> — <a href="https://kkultem.github.io/studio/#feedback" target="_blank" rel="noopener">https://kkultem.github.io/studio/</a> (also linked in Settings)</li>
 </ul>`}
@@ -1859,10 +1860,20 @@ document.addEventListener('keydown', function(e){ if(e.key!=='Escape') return; c
    ============================================================ */
 function boot(){
   let db=loadDB();
-  if(!db){ db=seedDatabase(); state.db=db; save(); }
+  let seeded=false;
+  if(!db){ db=seedDatabase(); state.db=db; save(); seeded=true; }
   else state.db=db;
   resetUI();
   render();
+  if(window.KKULTEM_SYNC){
+    window.KKULTEM_SYNC.init({
+      app:'laundry',
+      storeKey:STORE_KEY,
+      langKey:LANG_KEY,
+      seeded:seeded,
+      applyRemote:function(data){ state.db=data; try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.db)); }catch(e){} resetUI(); render(); }
+    });
+  }
 }
 boot();
 
