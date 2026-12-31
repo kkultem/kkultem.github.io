@@ -51,7 +51,8 @@
     space: { ko: '스터디카페·공유오피스·연습실 공간대여 OS', en: 'Study Cafe · Coworking · Practice Room OS' },
     workshop: { ko: '공방·원데이클래스·체험 스튜디오 OS', en: 'Craft Workshop · One-day Class · Experience Studio OS' },
     rental: { ko: '카메라·캠핑·행사·악기 렌탈샵 OS', en: 'Camera · Camping · Event AV · Instrument Rental Shop OS' },
-    bike: { ko: '자전거·전기자전거·전동킥보드 수리·대여·정기점검 OS', en: 'Bike · E-bike · Kick Scooter Repair · Rental OS' }
+    bike: { ko: '자전거·전기자전거·전동킥보드 수리·대여·정기점검 OS', en: 'Bike · E-bike · Kick Scooter Repair · Rental OS' },
+    dojo: { ko: '태권도·무술·격투기 도장 OS', en: 'Taekwondo · Martial Arts Dojang OS' }
   };
 
   var origSet = Storage.prototype.setItem;
