@@ -812,6 +812,7 @@
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
     <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="5.8" r="1.8"/><circle cx="14.2" cy="5.8" r="1.8"/><circle cx="18.2" cy="10" r="1.8"/><path d="M8.6 15.6c0-2.3 1.8-4.3 3.9-4.3s3.9 2 3.9 4.3c0 1.9-1.4 3.2-3 3.2-.8 0-1.4-.3-2-.3s-1.2.3-2 .3c-1.6 0-3-1.3-3-3.2z"/></symbol>
     <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></symbol>
   </svg>
@@ -1035,7 +1036,7 @@
 
         <div class="group-head mt" data-app-group="squad">
           <h3 data-i18n="apps.g2">전문앱1 · 선발대</h3>
-          <span class="group-count indigo" data-i18n="apps.g2b">5개 업종 · 4호 라이브</span>
+          <span class="group-count indigo" data-i18n="apps.g2b">6개 업종 · 5호 라이브</span>
         </div>
         <div class="apps-grid soon" data-app-grid="squad">
           <article class="app-card soon-card">
@@ -1098,6 +1099,22 @@
               <div class="soon-actions">
                 <a class="btn btn-indigo" href="https://kkultem.github.io/apps/pet/" target="_blank" rel="noopener" data-i18n="apps.pet.open">무료 체험 바로 열기 →</a>
                 <button type="button" class="btn btn-ghost" data-cta-app="pet" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 건의</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="app-card soon-card">
+            <div class="soon-top">
+              <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.field.live">5호 라이브</span></span>
+            </div>
+            <div class="soon-body">
+              <h4 data-i18n="apps.field.t">출장설비 OS — 에어컨 청소·수리·집수리</h4>
+              <p data-i18n="apps.field.d">출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수 다회권, A4 정산까지 — 현장 폰 하나로.</p>
+              <ul class="chips"><li data-i18n="apps.field.c1">출동·현장 상태 보드</li><li data-i18n="apps.field.c2">견적·추가 작업 승인 서명</li><li data-i18n="apps.field.c3">AS 보증·정기계약</li><li data-i18n="apps.field.c4">A4 정산 리포트</li></ul>
+              <div class="soon-actions">
+                <a class="btn btn-indigo" href="https://kkultem.github.io/apps/field/" target="_blank" rel="noopener" data-i18n="apps.field.open">무료 체험 바로 열기 →</a>
+                <button type="button" class="btn btn-ghost" data-cta-app="field" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 건의</button>
               </div>
             </div>
           </article>
@@ -1314,6 +1331,7 @@
                     <option value="carcare" data-i18n="sup.feOptCarcare">카케어 · 썬팅 · 세차샵 OS</option>
                     <option value="beauty" data-i18n="sup.feOptBeauty">뷰티 · 네일 · 속눈썹샵 OS</option>
                     <option value="pet" data-i18n="sup.feOptPet">펫케어 OS (미용·호텔·유치원)</option>
+                    <option value="field" data-i18n="sup.feOptField">출장설비 OS (에어컨 청소·수리·집수리)</option>
                     <option value="martial" data-i18n="sup.feOptMartial">격투기 · PT 도장 OS</option>
                     <option value="tools" data-i18n="sup.feOptTools">꿀템 무료 웹도구</option>
                     <option value="custom" data-i18n="sup.feOptCustom">기타 · 직접 입력</option>
@@ -1654,6 +1672,7 @@
             <option value="carcare" data-i18n="auth.indCarcare">카케어 · 썬팅 · 세차샵</option>
             <option value="beauty" data-i18n="auth.indBeauty">뷰티 · 네일 · 속눈썹샵</option>
             <option value="pet" data-i18n="auth.indPet">반려견 미용·호텔·유치원</option>
+            <option value="field" data-i18n="auth.indField">에어컨 청소·수리·집수리</option>
             <option value="academy" data-i18n="auth.indAcademy">학원 · 교습소</option>
             <option value="martial" data-i18n="auth.indMartial">격투기 · PT 도장</option>
             <option value="other" data-i18n="auth.indOther">기타 업종</option>
@@ -1806,7 +1825,7 @@
         'pr.s3t': '큰 전용 커스텀', 'pr.s3d': '사전 협의 후 별도 비용 · 지속 맞춤 개선',
         'pr.cta': '고객센터 가기',
         'apps.eyebrow': 'APPS', 'apps.h2': '현장에 꼭 필요한 것만 만듭니다.', 'apps.lead': '학원, 세탁·수선, 자동차 관리, 동네 가게까지 — 반복되는 귀찮은 일만 줄여요.',
-        'apps.g1': '지금 운영 중', 'apps.g1b': '2개 서비스', 'apps.g2': '전문앱1 · 선발대', 'apps.g2b': '5개 업종 · 4호 라이브',
+        'apps.g1': '지금 운영 중', 'apps.g1b': '2개 서비스', 'apps.g2': '전문앱1 · 선발대', 'apps.g2b': '6개 업종 · 5호 라이브',
         'apps.live': '운영 중', 'apps.soonBadge': '출시 준비 중', 'apps.edu': '교육', 'apps.free': '무료', 'apps.open': '앱 보기',
         'apps.cardTrial': '7일 무료 체험 · 사전 신청', 'apps.cardSuggest': '기능 수정 요청',
         'apps.note': '찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.', 'apps.noteLink': '맞춤 제작 의뢰 →',
@@ -1821,6 +1840,7 @@
         'apps.carcare.t': '카케어 · 썬팅 · 세차샵 OS', 'apps.carcare.live': '무료 체험 라이브', 'apps.carcare.open': '무료 체험 바로 열기 →', 'apps.carcare.d': '6면 흠집 체크·서명 입고 확인서, 시공·출고 보드, 전자 보증서·6개월/1년 점검, 다회권, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.carcare.c1': '6면 흠집 체크맵·서명', 'apps.carcare.c2': '시공·출고 보드', 'apps.carcare.c3': '전자 보증서·점검', 'apps.carcare.c4': 'A4 정산 리포트',
         'apps.beauty.t': '뷰티 · 네일 · 속눈썹샵 OS', 'apps.beauty.live': '무료 체험 라이브', 'apps.beauty.open': '무료 체험 바로 열기 →', 'apps.beauty.d': '예약금·노쇼 관리, 시술 차트·패치테스트 동의·서명, 회원권 자동 차감·환불 계산, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.beauty.c1': '예약금·노쇼 이력', 'apps.beauty.c2': '시술 차트·동의·서명', 'apps.beauty.c3': '회원권 차감·환불 계산', 'apps.beauty.c4': 'A4 정산 리포트',
         'apps.pet.t': '펫케어 OS — 반려견 미용·호텔·유치원', 'apps.pet.live': '4호 라이브', 'apps.pet.open': '무료 체험 바로 열기 →', 'apps.pet.d': '예방접종 만료 경고, 입소 전 피부·엉킴 체크·동의·서명, 호텔 일지·유치원 등원/하원, 이용권 차감·환불 계산, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.pet.c1': '예방접종 만료 경고', 'apps.pet.c2': '피부·엉킴 체크·동의·서명', 'apps.pet.c3': '호텔 일지·등원/하원', 'apps.pet.c4': 'A4 정산 리포트',
+        'apps.field.t': '출장설비 OS — 에어컨 청소·수리·집수리', 'apps.field.live': '5호 라이브', 'apps.field.open': '무료 체험 바로 열기 →', 'apps.field.d': '출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수, A4 정산까지 — 현장 폰 하나로.', 'apps.field.c1': '출동·현장 상태 보드', 'apps.field.c2': '견적·추가 작업 승인 서명', 'apps.field.c3': 'AS 보증·정기계약', 'apps.field.c4': 'A4 정산 리포트',
         'apps.martial.t': '격투기 · PT 도장 OS', 'apps.martial.d': '관원 출석·관 연습 기록·수강료 납부까지, 관장님도 관원도 한눈에.', 'apps.martial.c1': '출석 체크', 'apps.martial.c2': '관·주차 기록', 'apps.martial.c3': '수강료·정산',
         'pricing.eyebrow': 'PRICING', 'pricing.h2': '가격은 가볍게, 앱은 알차게.', 'pricing.lead': '저렴한 이용료 — 커피 한 잔 값이면 매일 쓰는 가게 앱 하나.',
         'pricing.p1n': '7일 무료 체험', 'pricing.p1tag': '카드 등록 없음', 'pricing.p1per': '/ 7일', 'pricing.p1alt': '해외 $0 · 카드 등록 없음', 'pricing.p1d': '먼저 써보고 결정하세요. 마음에 들면 그때 구독하면 돼요.',
@@ -1846,7 +1866,7 @@
         'sup.customUnder': '공통 개선 무료 업데이트 · 큰 맞춤 개발은 사전 협의 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
         'sup.editPolicy': '고객님의 상황에 맞게 바로 맞춰드립니다. 고객 니즈에 맞게 꾸준히 맞춤 제작·개선해 드립니다. (대규모 전용 개발은 사전 협의 후 진행)',
         'sup.editPrepay': '단순 체험은 카드 없는 7일 무료 그대로. 신규 맞춤 제작·전용 기능 추가는 첫 달 선결제(구독 시작) 후 진행.',
-        'sup.feApp': '어떤 앱에 대한 요청인가요?', 'sup.feOptGeneral': '공통 · 잘 모르겠어요', 'sup.feOptAcademy': '학원 관리', 'sup.feOptLaundry': '세탁소 · 수선샵 OS', 'sup.feOptCarcare': '카케어 · 썬팅 · 세차샵 OS', 'sup.feOptBeauty': '뷰티 · 네일 · 속눈썹샵 OS', 'sup.feOptPet': '펫케어 OS (미용·호텔·유치원)', 'sup.feOptMartial': '격투기 · PT 도장 OS', 'sup.feOptTools': '꿀템 무료 웹도구', 'sup.feOptCustom': '기타 · 직접 입력',
+        'sup.feApp': '어떤 앱에 대한 요청인가요?', 'sup.feOptGeneral': '공통 · 잘 모르겠어요', 'sup.feOptAcademy': '학원 관리', 'sup.feOptLaundry': '세탁소 · 수선샵 OS', 'sup.feOptCarcare': '카케어 · 썬팅 · 세차샵 OS', 'sup.feOptBeauty': '뷰티 · 네일 · 속눈썹샵 OS', 'sup.feOptPet': '펫케어 OS (미용·호텔·유치원)', 'sup.feOptField': '출장설비 OS (에어컨 청소·수리·집수리)', 'sup.feOptMartial': '격투기 · PT 도장 OS', 'sup.feOptTools': '꿀템 무료 웹도구', 'sup.feOptCustom': '기타 · 직접 입력',
         'sup.feMsg': '요청 내용', 'sup.feMsgP': '불편한 점·고쳤으면 하는 부분을 적어 주세요.', 'sup.feName': '이름 (선택)', 'sup.feEmail': '이메일 (선택 · 회신 원할 때)',
         'sup.feSubmit': '수정 요청 보내기', 'sup.fePrivacy': '이름·이메일 선택 · 앱 개선과 회신 목적으로만 사용.', 'sup.feErrMsg': '요청 내용을 두 글자 이상 적어 주세요.', 'sup.feErrEmail': '이메일 주소를 다시 한번 확인해 주세요.',
         'sup.feSuccessT': '수정 요청이 접수됐어요!', 'sup.feSuccessD': '읽고 꼭 반영해 볼게요.',
@@ -1877,7 +1897,7 @@
         'auth.eyebrow': 'KKULTEM STUDIO 회원', 'auth.title': '10초 간편 가입 · 카드 등록 없음', 'auth.closeAria': '닫기',
         'auth.tabLogin': '로그인', 'auth.tabRegister': '무료 가입',
         'auth.email': '이메일', 'auth.password': '비밀번호', 'auth.passwordNew': '비밀번호 (6자 이상)', 'auth.name': '이름', 'auth.shopName': '상호 (가게 이름)', 'auth.industry': '업종',
-        'auth.indLaundry': '세탁소 · 수선샵', 'auth.indCarcare': '카케어 · 썬팅 · 세차샵', 'auth.indBeauty': '뷰티 · 네일 · 속눈썹샵', 'auth.indPet': '반려견 미용·호텔·유치원', 'auth.indAcademy': '학원 · 교습소', 'auth.indMartial': '격투기 · PT 도장', 'auth.indOther': '기타 업종',
+        'auth.indLaundry': '세탁소 · 수선샵', 'auth.indCarcare': '카케어 · 썬팅 · 세차샵', 'auth.indBeauty': '뷰티 · 네일 · 속눈썹샵', 'auth.indPet': '반려견 미용·호텔·유치원', 'auth.indField': '에어컨 청소·수리·집수리', 'auth.indAcademy': '학원 · 교습소', 'auth.indMartial': '격투기 · PT 도장', 'auth.indOther': '기타 업종',
         'auth.loginBtn': '로그인', 'auth.registerBtn': '무료 가입 · 7일 체험 시작',
         'auth.loginNote': '가입한 이메일과 비밀번호로 로그인하세요.', 'auth.regNote': '가입 즉시 7일 무료 체험이 시작돼요 · 카드 등록 없음.',
         'auth.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'auth.errPwShort': '비밀번호는 6자 이상으로 정해 주세요.', 'auth.errPwEmpty': '비밀번호를 입력해 주세요.',
@@ -1961,7 +1981,7 @@
         'pr.s3t': 'Large custom work', 'pr.s3d': 'Quoted in advance · continuously tailored to your shop',
         'pr.cta': 'Go to Support',
         'apps.eyebrow': 'APPS', 'apps.h2': 'We only build what the floor actually needs.', 'apps.lead': 'Academies, laundry, car care, neighborhood shops — we just cut the busywork you repeat.',
-        'apps.g1': 'Live now', 'apps.g1b': '2 services', 'apps.g2': 'Pro Apps · Squad 1', 'apps.g2b': '5 trades · #4 live',
+        'apps.g1': 'Live now', 'apps.g1b': '2 services', 'apps.g2': 'Pro Apps · Squad 1', 'apps.g2b': '6 trades · #5 live',
         'apps.live': 'Live', 'apps.soonBadge': 'In preparation', 'apps.edu': 'Education', 'apps.free': 'Free', 'apps.open': 'Open app',
         'apps.cardTrial': '7-day trial · Early access', 'apps.cardSuggest': 'Request an edit',
         'apps.note': "Don't see your trade? Leave one line about the chore that bugs you most and we'll answer honestly.", 'apps.noteLink': 'Request a custom build →',
@@ -1976,6 +1996,7 @@
         'apps.carcare.t': 'Car Care · Tinting · Wash Shop OS', 'apps.carcare.live': 'Free trial live', 'apps.carcare.open': 'Open free trial →', 'apps.carcare.d': '6-side damage check & signed check-in sheet, work & pickup board, digital warranties with 6/12-month check-ups, wash passes and an A4 settlement report — from one counter tablet.', 'apps.carcare.c1': '6-side damage map & signature', 'apps.carcare.c2': 'Work & pickup board', 'apps.carcare.c3': 'Digital warranties & check-ups', 'apps.carcare.c4': 'A4 settlement report',
         'apps.beauty.t': 'Beauty · Nail · Lash Studio OS', 'apps.beauty.live': 'Free trial live', 'apps.beauty.open': 'Open free trial →', 'apps.beauty.d': 'Deposits and no-show history, treatment charts with patch-test consent and e-signature, pass deduction and refund calculations, and an A4 settlement report — from one counter tablet.', 'apps.beauty.c1': 'Deposits & no-show history', 'apps.beauty.c2': 'Chart · consent · signature', 'apps.beauty.c3': 'Pass deduction & refunds', 'apps.beauty.c4': 'A4 settlement report',
         'apps.pet.t': 'Pet Care OS — Grooming · Hotel · Daycare', 'apps.pet.live': '#4 live', 'apps.pet.open': 'Open free trial →', 'apps.pet.d': 'Vaccine expiry warnings, pre-entry skin and matting check with consent and e-signature, hotel log and daycare check-in/out, pass deduction and refunds, and an A4 settlement report — from one counter tablet.', 'apps.pet.c1': 'Vaccine expiry warnings', 'apps.pet.c2': 'Skin & matting check · consent', 'apps.pet.c3': 'Hotel log · daycare in/out', 'apps.pet.c4': 'A4 settlement report',
+        'apps.field.t': 'Field Service OS — AC Cleaning · Repair · Home repair', 'apps.field.live': '#5 live', 'apps.field.open': 'Open free trial →', 'apps.field.d': 'Visit schedule and site status board, labour/parts quote with signed approval, extra-work pre-approval, before/after photos, unit warranty D-day and maintenance contracts, and an A4 settlement report — from the phone in your hand.', 'apps.field.c1': 'Visit & site status board', 'apps.field.c2': 'Quote & extra-work e-sign', 'apps.field.c3': 'Warranty & contracts', 'apps.field.c4': 'A4 settlement report',
         'apps.martial.t': 'Martial Arts & PT Gym OS', 'apps.martial.d': 'Attendance, mat logs and tuition in one view — clear for owners and members.', 'apps.martial.c1': 'Attendance check', 'apps.martial.c2': 'Mat & weekly logs', 'apps.martial.c3': 'Tuition & settlements',
         'pricing.eyebrow': 'PRICING', 'pricing.h2': 'Light on the wallet. Heavy on value.', 'pricing.lead': 'Affordable pricing — the price of a coffee for a shop app you use daily.',
         'pricing.p1n': '7-day free trial', 'pricing.p1tag': 'No card required', 'pricing.p1per': '/ 7 days', 'pricing.p1alt': '$0 outside Korea · no card', 'pricing.p1d': 'Try it first, decide later. Subscribe only when it clicks.',
@@ -2001,7 +2022,7 @@
         'sup.customUnder': 'Shared improvements are free updates · Large builds quoted in advance · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
         'sup.editPolicy': 'Tailored to fit your shop, fast. We continuously tailor and improve your app to match your needs. (Major custom builds quoted separately in advance.)',
         'sup.editPrepay': 'Simple trials stay free for 7 days, no card. New custom builds and dedicated features start after the first month is prepaid.',
-        'sup.feApp': 'Which app is this about?', 'sup.feOptGeneral': 'General · not sure', 'sup.feOptAcademy': 'Academy Manager', 'sup.feOptLaundry': 'Laundry & Alterations Shop OS', 'sup.feOptCarcare': 'Car Care · Tinting · Wash Shop OS', 'sup.feOptBeauty': 'Beauty · Nail · Lash Studio OS', 'sup.feOptPet': 'Pet Care OS (grooming · hotel · daycare)', 'sup.feOptMartial': 'Martial Arts & PT Gym OS', 'sup.feOptTools': 'Kkultem free web tools', 'sup.feOptCustom': 'Other · describe it',
+        'sup.feApp': 'Which app is this about?', 'sup.feOptGeneral': 'General · not sure', 'sup.feOptAcademy': 'Academy Manager', 'sup.feOptLaundry': 'Laundry & Alterations Shop OS', 'sup.feOptCarcare': 'Car Care · Tinting · Wash Shop OS', 'sup.feOptBeauty': 'Beauty · Nail · Lash Studio OS', 'sup.feOptPet': 'Pet Care OS (grooming · hotel · daycare)', 'sup.feOptField': 'Field Service OS (AC cleaning · repair · home repair)', 'sup.feOptMartial': 'Martial Arts & PT Gym OS', 'sup.feOptTools': 'Kkultem free web tools', 'sup.feOptCustom': 'Other · describe it',
         'sup.feMsg': 'Your request', 'sup.feMsgP': 'What bugs you, or what should we fix?', 'sup.feName': 'Name (optional)', 'sup.feEmail': 'Email (optional · if you want a reply)',
         'sup.feSubmit': 'Send request', 'sup.fePrivacy': 'Name and email optional · used only to improve the app and reply.', 'sup.feErrMsg': 'Please write at least a couple of words.', 'sup.feErrEmail': 'Please double-check your email address.',
         'sup.feSuccessT': 'Request received!', 'sup.feSuccessD': "We'll read it and get it in.",
@@ -2032,7 +2053,7 @@
         'auth.eyebrow': 'KKULTEM STUDIO MEMBER', 'auth.title': '10-second sign-up · No card needed', 'auth.closeAria': 'Close',
         'auth.tabLogin': 'Log in', 'auth.tabRegister': 'Free sign-up',
         'auth.email': 'Email', 'auth.password': 'Password', 'auth.passwordNew': 'Password (6+ characters)', 'auth.name': 'Name', 'auth.shopName': 'Shop name', 'auth.industry': 'Industry',
-        'auth.indLaundry': 'Laundry & alterations', 'auth.indCarcare': 'Car care · tinting · wash', 'auth.indBeauty': 'Beauty · nail · lash', 'auth.indPet': 'Pet grooming · hotel · daycare', 'auth.indAcademy': 'Academy · tutoring', 'auth.indMartial': 'Martial arts · PT gym', 'auth.indOther': 'Other',
+        'auth.indLaundry': 'Laundry & alterations', 'auth.indCarcare': 'Car care · tinting · wash', 'auth.indBeauty': 'Beauty · nail · lash', 'auth.indPet': 'Pet grooming · hotel · daycare', 'auth.indField': 'AC cleaning · repair · home repair', 'auth.indAcademy': 'Academy · tutoring', 'auth.indMartial': 'Martial arts · PT gym', 'auth.indOther': 'Other',
         'auth.loginBtn': 'Log in', 'auth.registerBtn': 'Sign up free · Start 7-day trial',
         'auth.loginNote': 'Log in with your email and password.', 'auth.regNote': 'Your 7-day free trial starts right away · No card needed.',
         'auth.errEmail': 'Please double-check your email address.', 'auth.errPwShort': 'Use a password of at least 6 characters.', 'auth.errPwEmpty': 'Please enter your password.',
@@ -2627,7 +2648,7 @@
     /* ---------- 공통 CTA(Trial · 기능 요청 · 맞춤 제작) 연결 ---------- */
     var APP_LABEL_KEYS = {
       academy: 'sup.feOptAcademy', laundry: 'sup.feOptLaundry', carcare: 'sup.feOptCarcare',
-      beauty: 'sup.feOptBeauty', pet: 'sup.feOptPet', martial: 'sup.feOptMartial', tools: 'sup.feOptTools',
+      beauty: 'sup.feOptBeauty', pet: 'sup.feOptPet', field: 'sup.feOptField', martial: 'sup.feOptMartial', tools: 'sup.feOptTools',
       general: 'sup.feOptGeneral', custom: 'sup.feOptCustom'
     };
 
@@ -2720,7 +2741,7 @@
     }
 
     function trackAppCards() {
-      var targets = [['laundry', '/apps/laundry/'], ['carcare', '/apps/carcare/'], ['beauty', '/apps/beauty/'], ['pet', '/apps/pet/']];
+      var targets = [['laundry', '/apps/laundry/'], ['carcare', '/apps/carcare/'], ['beauty', '/apps/beauty/'], ['pet', '/apps/pet/'], ['field', '/apps/field/']];
       var cards = [];
       targets.forEach(function (p) {
         var link = document.querySelector('a[href*="' + p[1] + '"]');
@@ -2794,7 +2815,7 @@
       });
     }
 
-    var INDUSTRY_KEYS = { laundry: 'auth.indLaundry', carcare: 'auth.indCarcare', beauty: 'auth.indBeauty', pet: 'auth.indPet', academy: 'auth.indAcademy', martial: 'auth.indMartial', other: 'auth.indOther' };
+    var INDUSTRY_KEYS = { laundry: 'auth.indLaundry', carcare: 'auth.indCarcare', beauty: 'auth.indBeauty', pet: 'auth.indPet', field: 'auth.indField', academy: 'auth.indAcademy', martial: 'auth.indMartial', other: 'auth.indOther' };
     function industryLabel(key) {
       var k = INDUSTRY_KEYS[key];
       if (k) return t(k);
