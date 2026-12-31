@@ -49,7 +49,8 @@
     hair: { ko: '미용실·헤어·바버샵 OS', en: 'Hair Salon · Barber OS' },
     repair: { ko: '휴대폰·노트북·가전 수리점 OS', en: 'Phone · Laptop · Appliance Repair OS' },
     space: { ko: '스터디카페·공유오피스·연습실 공간대여 OS', en: 'Study Cafe · Coworking · Practice Room OS' },
-    workshop: { ko: '공방·원데이클래스·체험 스튜디오 OS', en: 'Craft Workshop · One-day Class · Experience Studio OS' }
+    workshop: { ko: '공방·원데이클래스·체험 스튜디오 OS', en: 'Craft Workshop · One-day Class · Experience Studio OS' },
+    rental: { ko: '카메라·캠핑·행사·악기 렌탈샵 OS', en: 'Camera · Camping · Event AV · Instrument Rental Shop OS' }
   };
 
   var origSet = Storage.prototype.setItem;
