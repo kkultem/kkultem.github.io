@@ -1,0 +1,2203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>카케어·썬팅·세차샵 OS — KKULTEM Studio</title>
+<meta name="description" content="썬팅·PPF·유리막·디테일링·세차샵 사장님을 위한 6면 흠집 체크 입고 확인서, 시공·출고 보드, 전자 보증서·점검 관리, 다회권, A4 정산 리포트. KKULTEM Studio 무료 체험.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+  --line:#e3e8f0; --line2:#eef1f6;
+  --brand:#4f46e5; --brand-2:#4338ca; --brand-soft:#eef2ff; --brand-ink:#3730a3;
+  --green:#047857; --green-soft:#e6f7f0; --amber:#b45309; --amber-soft:#fff6e5;
+  --red:#dc2626; --red-soft:#fef2f2; --slate-soft:#f1f5f9; --violet:#7c3aed; --violet-soft:#f3eeff;
+  --radius:18px; --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 26px -18px rgba(15,23,42,.18);
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+img{max-width:100%;display:block}
+.num{font-variant-numeric:tabular-nums}
+.hide{display:none !important}
+
+/* ============ sticky top ============ */
+.sticky-top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-home{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,#6366f1,#4338ca);color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -6px rgba(79,70,229,.6);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-sup{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.brand-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.top-right{display:flex;align-items:center;gap:8px;flex:none}
+.date-chip{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--slate-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.lang-seg{display:flex;background:#e9edf4;border-radius:10px;padding:3px;gap:2px}
+.lang-seg button{border:0;background:transparent;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.lang-seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(15,23,42,.14)}
+
+.tabs-in{max-width:1280px;margin:0 auto;padding:0 14px 9px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs-in::-webkit-scrollbar{display:none}
+.mobile-only{display:none}
+@media(max-width:700px){.mobile-only{display:block}}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:700;color:#475569;white-space:nowrap;transition:background .15s,color .15s}
+.tab svg{width:16px;height:16px;flex:none}
+.tab:hover{background:var(--slate-soft)}
+.tab.on{background:var(--ink);color:#fff;box-shadow:0 6px 14px -8px rgba(15,23,42,.5)}
+.tbadge{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#475569;min-width:18px;text-align:center}
+.tab.on .tbadge{background:rgba(255,255,255,.22);color:#fff}
+.tbadge.warn{background:#fee2e2;color:#b91c1c}
+.tab.on .tbadge.warn{background:rgba(254,226,226,.95);color:#b91c1c}
+
+/* ============ layout ============ */
+.wrap{max-width:1280px;margin:0 auto;padding:20px 20px 60px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.page-head h1{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.page-head p{color:var(--muted);font-size:13.5px;margin-top:3px}
+.foot{max-width:1280px;margin:0 auto;padding:0 20px 34px;color:var(--muted);font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot a{font-weight:700;color:var(--brand-ink)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card.pad{padding:18px}
+.sec-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:12px;letter-spacing:-.02em}
+.step{width:22px;height:22px;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.mt{margin-top:12px}
+
+/* ============ buttons / chips / pills ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:12px;border:1.2px solid transparent;font-weight:700;font-size:14px;white-space:nowrap;transition:transform .06s,filter .15s,background .15s;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 16px -10px rgba(79,70,229,.75)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:#fff;border-color:#d7dde8;color:var(--ink2)}
+.btn-ghost:hover{background:var(--slate-soft)}
+.btn-soft{background:var(--brand-soft);color:var(--brand-ink)}
+.btn-soft:hover{background:#e3e8ff}
+.btn-danger{background:var(--red-soft);color:var(--red)}
+.btn-lg{min-height:48px;font-size:15px;padding:0 20px}
+.btn-sm{min-height:36px;padding:0 11px;font-size:12.5px;border-radius:10px}
+.btn-block{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:11px;border:1.3px solid #d9dfea;background:#fff;font-size:13px;font-weight:700;color:var(--ink2);min-height:38px}
+.chip:hover{border-color:#b9c2d4}
+.chip.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.chip.ghost{border-style:dashed;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.4}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-rcv{background:#eff6ff;color:#1d4ed8}
+.st-work{background:var(--amber-soft);color:var(--amber)}
+.st-insp{background:var(--violet-soft);color:#6d28d9}
+.st-ready{background:var(--green-soft);color:var(--green)}
+.st-done{background:var(--slate-soft);color:#475569}
+.st-unpaid{background:var(--red-soft);color:#b91c1c}
+.st-paid{background:var(--slate-soft);color:#475569}
+.tag-reclean{background:#fff1e6;color:#c2410c}
+.tag-claim{background:#fee2e2;color:#b91c1c}
+.tno{font-weight:800;font-size:12.5px;letter-spacing:.02em;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+/* ============ KPI ============ */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}
+.kpi .k-lbl{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:5px}
+.kpi .k-val{font-size:25px;font-weight:800;letter-spacing:-.03em;margin-top:5px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .k-val small{font-size:14px;font-weight:700;color:var(--muted);margin-left:2px}
+.kpi .k-sub{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.acc-brand{border-top:3px solid var(--brand)}
+.kpi.acc-green{border-top:3px solid #10b981}
+.kpi.acc-amber{border-top:3px solid #f59e0b}
+.kpi.acc-red{border-top:3px solid #ef4444}
+.kpi.acc-red .k-val{color:#b91c1c}
+.kpi.acc-ink{border-top:3px solid var(--ink)}
+.dash-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+.dash-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.list-head h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.list-head .more{font-size:12px;font-weight:700;color:var(--brand-ink);background:none;border:0;padding:4px}
+.lrow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:10px}
+.lrow:last-child{border-bottom:0}
+.lrow:hover{background:#fafbff}
+.lrow-main{min-width:0;flex:1}
+.lrow-t{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lrow-name{font-weight:800;font-size:14px}
+.lrow-sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow-right{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.lrow-amt{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:13px}
+.empty b{display:block;color:var(--ink2);font-size:14px;margin-bottom:3px}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.banner{display:flex;gap:10px;align-items:center;border-radius:14px;padding:11px 14px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.banner.red{background:var(--red-soft);color:#991b1b;border:1px solid #fecaca}
+.banner.info{background:var(--brand-soft);color:var(--brand-ink);border:1px solid #dfe4ff}
+.banner .grow{flex:1;min-width:0}
+
+/* ============ board ============ */
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-bottom:6px;align-items:start}
+.col{background:#eaeef5;border-radius:16px;padding:9px;min-height:120px}
+.col-head{display:flex;align-items:center;justify-content:space-between;padding:4px 5px 8px;font-size:13px;font-weight:800;color:var(--ink2)}
+.col-head .cnt{font-size:11px;font-weight:800;background:#fff;color:var(--muted);border-radius:999px;padding:1px 7px}
+.ocol{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:8px;box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:pointer;transition:box-shadow .15s,transform .15s}
+.ocol:hover{box-shadow:0 8px 18px -12px rgba(15,23,42,.35)}
+.ocol.is-done{opacity:.72}
+.ocol-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.ocol-name{font-weight:800;font-size:14px}
+.ocol-name small{font-weight:600;color:var(--muted);font-size:12px;margin-left:3px}
+.ocol-items{font-size:12.5px;color:var(--muted);margin:3px 0 8px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ocol-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ocol-foot strong{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.ocol-due{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:4px}
+.ocol-due.over{color:#b91c1c}
+.ocol .btn{margin-top:8px}
+.col-empty{font-size:12px;color:#94a3b8;text-align:center;padding:14px 0}
+
+/* ============ unclaimed ============ */
+.u-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ucard{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:9px;box-shadow:0 1px 2px rgba(15,23,42,.04);flex-wrap:wrap}
+.ucard.b7{border-left:4px solid #f59e0b}
+.ucard.b30{border-left:4px solid #f97316}
+.ucard.b90{border-left:4px solid #dc2626;background:#fffafa}
+.ucard-d{flex:none;width:70px;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.ucard-d b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.ucard.b90 .ucard-d b{color:#b91c1c}
+.ucard-main{flex:1;min-width:180px}
+.ucard-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.ucard-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:5px;align-items:center}
+.ucard-btns{display:flex;gap:6px;flex:none}
+
+/* ============ customers / passes ============ */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cust-card{display:flex;gap:11px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);min-width:0}
+.cust-card:hover{border-color:#c7d0e2}
+.avatar{width:40px;height:40px;border-radius:13px;background:var(--brand-soft);color:var(--brand-ink);font-weight:800;font-size:16px;display:grid;place-items:center;flex:none}
+.cust-main{flex:1;min-width:0}
+.cust-main strong{font-size:14.5px;font-weight:800}
+.cust-main small{color:var(--muted);font-size:12px;margin-left:5px}
+.cust-memo{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust-stats{text-align:right;flex:none;font-size:11.5px;color:var(--muted)}
+.cust-stats strong{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pass-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(15,23,42,.04);display:flex;flex-direction:column;gap:7px;min-width:0}
+.pass-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pass-top strong{font-size:14px;font-weight:800}
+.pass-cust{font-size:12px;color:var(--muted)}
+.pass-big{font-size:23px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pass-big small{font-size:13px;color:var(--muted);font-weight:700}
+.bar{height:6px;border-radius:99px;background:#e8ecf3;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.pass-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;align-items:center}
+.pass-actions .inp{width:104px;min-height:36px;padding:6px 9px;font-size:13px}
+
+/* ============ forms ============ */
+.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink2);min-width:0}
+.field-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inp{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1.3px solid #d8dee9;background:#fff;font-size:15px;font-weight:600;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.14)}
+textarea.inp{resize:vertical;line-height:1.5;font-weight:600}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.date-inp{width:auto;min-width:150px;flex:none}
+.suggest{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sg-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#fafbff;font-size:12.5px;text-align:left}
+.sg-item b{font-size:13px}
+.sg-item .sg-memo{color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:flex;background:#edf0f6;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 8px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);min-height:38px}
+.seg button.on{background:#fff;color:var(--brand-ink);box-shadow:0 1px 3px rgba(15,23,42,.13)}
+.seg.sm button{font-size:12px;min-height:34px;padding:6px 8px}
+.check{display:flex;gap:9px;align-items:flex-start;margin-top:10px;font-size:12.5px;color:var(--ink2);line-height:1.5;font-weight:600;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:1px;accent-color:var(--brand);flex:none}
+
+/* ============ intake ============ */
+.intake-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start;padding-bottom:120px}
+.intake-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.pchip{position:relative;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 10px;border-radius:12px;text-align:left;min-height:52px}
+.pchip b{font-size:11.5px;font-weight:700;color:var(--muted)}
+.pchip.on b{color:var(--brand-ink);opacity:.8}
+.pchip .qbadge{position:absolute;top:-6px;right:-5px;background:var(--brand);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 4px;box-shadow:0 2px 6px rgba(79,70,229,.5)}
+.lines{margin-top:12px;border-top:1px solid var(--line2);padding-top:4px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}
+.line:last-child{border-bottom:0}
+.line-name{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line .item-name-input{min-height:38px;padding:6px 9px;font-size:13px}
+.qty{display:flex;align-items:center;border:1.2px solid #d8dee9;border-radius:10px;overflow:hidden;background:#fff}
+.qty button{width:32px;height:36px;border:0;background:#f8fafc;font-size:17px;font-weight:700;color:var(--ink2)}
+.qty span{min-width:26px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;font-size:13.5px}
+.unit{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--muted)}
+.unit .inp{width:76px;min-height:38px;padding:6px 8px;font-size:13px;text-align:right}
+.line-tot{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.line-del{width:28px;height:28px;border-radius:8px;border:0;background:transparent;color:#94a3b8;font-size:18px;line-height:1}
+.line-del:hover{background:var(--red-soft);color:var(--red)}
+.empty-line{font-size:13px;color:var(--muted);text-align:center;padding:16px 8px 4px}
+.photo-row{display:flex;gap:8px;flex-wrap:wrap}
+.photo{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(15,23,42,.72);color:#fff;font-size:13px;line-height:1;display:grid;place-items:center}
+.photo-add{width:76px;height:76px;border-radius:12px;border:1.5px dashed #c3cbd9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);cursor:pointer;background:#fafbfe}
+.photo-add .plus{font-size:22px;line-height:1;font-weight:600}
+.photo-add small{font-size:10.5px;font-weight:700;text-align:center;line-height:1.2}
+.pay-methods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.pm{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px;border-radius:12px;border:1.3px solid #d9dfea;background:#fff;min-height:54px}
+.pm b{font-size:15px;font-weight:800}
+.pm span{font-size:10.5px;color:var(--muted);font-weight:700}
+.pm.on{border-color:var(--brand);background:var(--brand-soft)}
+.pm.on b{color:var(--brand-ink)}
+.cashrc{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cashrc .lbl{font-size:12px;font-weight:700;color:var(--muted)}
+.cashrc .seg{flex:1;min-width:200px}
+.acc-head{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:0;font-weight:800;font-size:14px;color:var(--ink)}
+.acc-head i{width:24px;height:24px;border-radius:8px;background:var(--slate-soft);display:grid;place-items:center;font-style:normal;color:var(--ink2);font-size:16px}
+.comp{margin-top:12px}
+.comp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;align-items:end}
+.comp-out{background:var(--brand-soft);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--brand-ink);font-weight:700;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.comp-out b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sig-wrap{position:relative;border:1.5px dashed #c3cbd9;border-radius:14px;background:#fcfdff;overflow:hidden;scroll-margin:130px 0 170px}
+.sig-wrap canvas{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair}
+.sig-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;color:#94a3b8;font-weight:600;pointer-events:none}
+.sig-clear{position:absolute;top:7px;right:7px;border:0;background:#eef1f6;color:var(--ink2);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px}
+.save-bar{position:sticky;bottom:12px;padding:14px 16px;border-radius:18px;box-shadow:0 12px 30px -14px rgba(15,23,42,.35);background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+.save-line{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);font-weight:700}
+.save-line strong{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.save-sub{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:3px}
+.save-sub b{color:var(--ink2)}
+.disc{display:flex;align-items:center;gap:5px;font-weight:700}
+.disc input{width:80px;min-height:32px;padding:4px 8px;border-radius:9px;border:1.2px solid #d8dee9;text-align:right;font-size:13px;font-weight:700}
+.save-btns{display:flex;gap:8px;margin-top:11px}
+.save-btns .btn-primary{flex:1}
+
+/* ============ report sheet ============ */
+.rep-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rep-bar .month-nav{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
+.rep-bar .month-nav button{width:34px;height:34px;border:0;background:transparent;border-radius:9px;font-size:17px;color:var(--ink2);font-weight:700}
+.rep-bar .month-nav button:hover{background:var(--slate-soft)}
+.rep-bar .month-lbl{font-weight:800;font-size:14px;padding:0 8px;min-width:120px;text-align:center}
+.sheet-wrap{overflow-x:auto;padding-bottom:6px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 44px -24px rgba(15,23,42,.35);padding:30px 34px;min-width:760px;max-width:1020px;margin:0 auto;color:#0f172a}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px;gap:12px}
+.sh-store{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sh-sub{font-size:11.5px;color:#64748b;margin-top:2px}
+.sh-right{text-align:right}
+.sh-title{font-size:15px;font-weight:800}
+.sh-period{font-size:12px;color:#64748b;font-weight:700}
+.sh-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px}
+.sh-kpi{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}
+.sh-kpi small{display:block;font-size:10.5px;color:#64748b;font-weight:700}
+.sh-kpi b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.sh-kpi span{font-size:10px;color:#94a3b8}
+.sheet h3{font-size:12.5px;font-weight:800;margin:14px 0 6px;letter-spacing:-.01em}
+.sheet table{width:100%;border-collapse:collapse;font-size:11.5px}
+.sheet th{background:#f1f5f9;text-align:left;padding:6px 8px;font-weight:800;color:#334155;border-bottom:1.5px solid #cbd5e1}
+.sheet td{padding:6px 8px;border-bottom:1px solid #e2e8f0;font-variant-numeric:tabular-nums}
+.sheet td.r,.sheet th.r{text-align:right}
+.sheet tr.total td{font-weight:800;border-top:1.5px solid #0f172a;background:#f8fafc}
+.sheet .muted{color:#64748b}
+.sh-foot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:9px;border-top:1px solid #cbd5e1;font-size:10px;color:#64748b}
+
+/* ============ settings ============ */
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.set-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.info-card{background:linear-gradient(180deg,#fbfcff,#f5f7ff);border:1px solid #dfe4ff;border-radius:16px;padding:16px}
+.info-card h4{font-size:14px;font-weight:800;margin-bottom:5px}
+.info-card p,.info-card li{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.info-card ul{margin:6px 0 0;padding-left:16px}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.logo-prev{width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#6366f1,#4338ca);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;overflow:hidden;flex:none}
+.logo-prev img{width:100%;height:100%;object-fit:cover}
+.file-btn{position:relative;overflow:hidden;display:inline-flex}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.set-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.backup-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ============ modal ============ */
+body.modal-open{overflow:hidden}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:0;backdrop-filter:blur(2px)}
+.modal{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(15,23,42,.3);animation:up .2s ease}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+@media(min-width:640px){.overlay{align-items:center;padding:20px}.modal{border-radius:22px;animation:pop .16s ease}@keyframes pop{from{transform:scale(.97);opacity:.5}to{transform:none;opacity:1}}}
+.m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.m-head h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.m-head .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.m-close{width:34px;height:34px;border-radius:10px;border:0;background:var(--slate-soft);font-size:18px;color:var(--ink2);flex:none;line-height:1}
+.m-sec{margin-top:14px}
+.m-sec h4{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-bottom:6px;text-transform:uppercase}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.kv div{background:#f8fafc;border-radius:10px;padding:8px 10px}
+.kv small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.kv b{font-weight:700}
+.m-items{width:100%;border-collapse:collapse;font-size:13px}
+.m-items td{padding:7px 2px;border-bottom:1px solid var(--line2)}
+.m-items td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.tot-box{background:#f8fafc;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px}
+.tot-row{display:flex;justify-content:space-between;padding:2px 0;color:var(--ink2)}
+.tot-row.big{font-size:16px;font-weight:800;color:var(--ink);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.tot-row.big span:last-child{font-variant-numeric:tabular-nums}
+.tot-row.rem span:last-child{color:#b91c1c;font-weight:800}
+.m-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.m-actions .btn{flex:1;min-width:110px}
+.tag-btns{display:flex;gap:6px;flex-wrap:wrap}
+.tag-btn{padding:7px 11px;border-radius:10px;border:1.3px solid #d9dfea;background:#fff;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.tag-btn.on.reclean{border-color:#fdba74;background:#fff1e6;color:#c2410c}
+.tag-btn.on.claim{border-color:#fca5a5;background:#fee2e2;color:#b91c1c}
+.timeline{list-style:none;margin:0;padding:0;font-size:12.5px}
+.timeline li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
+.timeline li span:last-child{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.photo-mini{display:flex;gap:6px;flex-wrap:wrap}
+.photo-mini img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.sig-img{max-width:220px;max-height:80px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.msg-box{width:100%;min-height:170px;border-radius:14px;border:1.3px solid #d8dee9;padding:12px;font-size:13.5px;line-height:1.6;font-weight:600;background:#fbfcff;resize:vertical}
+.stage-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rpaper{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:#fff;font-size:13px}
+.rpaper .p-head{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px solid #0f172a;padding-bottom:8px}
+.rpaper .p-head strong{font-size:16px;font-weight:800}
+.rpaper .p-head small{font-size:11.5px;color:var(--muted);display:block}
+.rpaper .p-tno{text-align:right}
+.rpaper .p-tno b{font-size:19px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.rpaper .p-title{font-size:13px;font-weight:800;margin:10px 0 8px}
+.rpaper .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px;margin-bottom:8px}
+.rpaper .p-grid small{display:block;color:var(--muted);font-size:10.5px;font-weight:700}
+.rpaper table{width:100%;border-collapse:collapse;font-size:12.5px}
+.rpaper td{padding:5px 0;border-bottom:1px solid var(--line2)}
+.rpaper td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rpaper .p-cond{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.rpaper .p-terms{font-size:10.5px;color:var(--muted);line-height:1.55;border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:10px}
+.rpaper .p-sig{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px}
+.rpaper .p-sig img{max-height:56px;max-width:160px}
+
+/* ============ toast ============ */
+#toastRoot{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:420px}
+.toast{background:#0f172a;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:14px;box-shadow:0 12px 30px -10px rgba(15,23,42,.5);animation:up .18s ease;text-align:center;line-height:1.4}
+.toast.err{background:#b91c1c}
+.toast.ok{background:#065f46}
+
+/* ============ responsive ============ */
+@media(max-width:1080px){
+  .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .board{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dash-grid{grid-template-columns:1fr}
+  .intake-grid{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .set-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .board{display:flex;flex-direction:column;overflow:visible}
+  .col{width:100%}
+  .ocol .btn{width:auto}
+}
+@media(max-width:600px){
+  .wrap{padding:14px 13px 50px}
+  .top-in{padding:9px 13px}
+  .brand-name{max-width:140px;font-size:14px}
+  .brand-sup{font-size:9.5px}
+  .date-chip{display:none}
+  .page-head h1{font-size:20px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:12px 13px;border-radius:14px}
+  .kpi .k-val{font-size:21px}
+  .u-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pgrid,.cgrid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .photo-add,.photo{width:66px;height:66px}
+  .ucard{padding:12px 13px;gap:10px}
+  .ucard-d{width:54px}
+  .ucard-d b{font-size:21px}
+  .ucard-btns{width:100%}
+  .ucard-btns .btn{flex:1}
+  .field-2{grid-template-columns:1fr}
+  .comp-row{grid-template-columns:1fr}
+  .line{grid-template-columns:minmax(0,1fr) auto auto auto;gap:5px}
+  .line .unit{display:none}
+  .line-tot{min-width:54px;font-size:12.5px}
+  .save-bar{padding:12px 13px;bottom:8px}
+  .save-line strong{font-size:22px}
+  .pgrid .pass-actions .inp{width:88px}
+  .foot{padding:0 14px 28px}
+}
+
+/* ============ print ============ */
+#printArea{display:none}
+@media print{
+  html,body{background:#fff !important;height:auto !important;overflow:visible !important}
+  #app,#modalRoot,#toastRoot{display:none !important}
+  #printArea{display:block !important}
+  .sheet{border:0 !important;box-shadow:none !important;padding:0 !important;min-width:0 !important;max-width:none !important;width:100% !important;border-radius:0 !important;font-size:10.5px}
+  .sheet-head{padding-bottom:7px !important;margin-bottom:9px !important}
+  .sh-store{font-size:16px !important}
+  .sh-kpis{gap:6px !important;margin-bottom:9px !important}
+  .sh-kpi{padding:6px 9px !important}
+  .sh-kpi b{font-size:15px !important;margin-top:0 !important}
+  .sheet h3{font-size:10.5px !important;margin:8px 0 3px !important;break-after:avoid;page-break-after:avoid}
+  .sheet table{font-size:9.6px !important;break-inside:auto}
+  .sheet th{padding:3px 6px !important}
+  .sheet td{padding:3px 6px !important}
+  .sheet tr{break-inside:avoid;page-break-inside:avoid}
+  .sh-foot{margin-top:9px !important;padding-top:5px !important}
+  .sheet-wrap{overflow:visible !important}
+  .rpaper{border:0 !important;padding:0 !important;max-width:120mm;margin:0 auto}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+}
+/* ============ carcare additions ============ */
+.st-insp2{background:#e0f2fe;color:#0369a1}
+.dmg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.dmg-side{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 11px;border-radius:12px;border:1.3px solid #d9dfea;background:#fff;font-size:13px;font-weight:700;color:var(--ink2);min-height:44px}
+.dmg-side:hover{border-color:#b9c2d4}
+.dmg-side.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.dmg-side b{font-size:11px;font-weight:800;background:#e2e8f0;color:#475569;border-radius:999px;padding:1px 7px;min-width:20px;text-align:center}
+.dmg-side.on b{background:var(--brand);color:#fff}
+.dmg-side b.zero{opacity:.45}
+.dmg-body{margin-top:12px;border-top:1px solid var(--line2);padding-top:10px}
+.dmg-side-lbl{font-size:12.5px;font-weight:800;color:var(--ink2);margin-bottom:7px}
+.dmg-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dmg-sum .pill{white-space:normal}
+.line-wrap{border-bottom:1px solid var(--line2)}
+.line-wrap .line{border-bottom:0}
+.line-wrap:last-child{border-bottom:0}
+.line-film{display:grid;grid-template-columns:1.25fr .7fr 1fr;gap:6px;padding:0 0 9px}
+.line-film .inp{min-height:38px;padding:6px 9px;font-size:12.5px}
+.wcard{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:9px;box-shadow:0 1px 2px rgba(15,23,42,.04);flex-wrap:wrap}
+.wcard.b12{border-left:4px solid #f97316}
+.wcard.b6{border-left:4px solid #f59e0b}
+.wcard.bsoon{border-left:4px solid #38bdf8}
+.wcard.bexp{border-left:4px solid #dc2626;background:#fffafa}
+.wcard.bok{border-left:4px solid #10b981}
+.wcard-main{flex:1;min-width:200px}
+.wcard-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:5px;align-items:center}
+.wcard-btns{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+.wpaper{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:#fff;font-size:12.5px;color:#0f172a}
+.wpaper .p-head{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px solid #0f172a;padding-bottom:8px}
+.wpaper .p-head strong{font-size:17px;font-weight:800}
+.wpaper .p-head small{font-size:11px;color:var(--muted);display:block}
+.wpaper .p-tno{text-align:right}
+.wpaper .p-tno b{font-size:18px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.wpaper .p-title{font-size:14px;font-weight:800;margin:12px 0 8px;letter-spacing:-.01em}
+.wpaper .p-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 12px;font-size:11.5px;margin-bottom:10px}
+.wpaper .p-grid small{display:block;color:var(--muted);font-size:10px;font-weight:700}
+.wpaper table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:8px}
+.wpaper th{background:#f1f5f9;text-align:left;padding:5px 7px;font-weight:800;color:#334155;border-bottom:1.5px solid #cbd5e1}
+.wpaper td{padding:5px 7px;border-bottom:1px solid #e2e8f0}
+.wpaper td.r,.wpaper th.r{text-align:right}
+.wpaper tr.total td{border-top:1.5px solid #0f172a;background:#f8fafc}
+.wpaper .w-sec{margin-top:8px}
+.wpaper .w-sec h5{margin:0 0 4px;font-size:11px;color:#475569;font-weight:800;letter-spacing:.01em}
+.wpaper .w-sec p{font-size:11px;line-height:1.55;color:#334155;margin:0}
+.wpaper .p-terms{font-size:10px;color:var(--muted);line-height:1.55;border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:10px}
+.wpaper .p-sig{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:10px;font-size:11px}
+.wpaper .p-sig img{max-height:52px;max-width:150px}
+.sh-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.sheet.landscape{min-width:900px;max-width:1100px}
+.sheet th{white-space:nowrap}
+@media(max-width:1180px){ .board{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media(max-width:600px){
+  .dmg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .line-film{grid-template-columns:1fr 1fr}
+  .line-film .lot-input{grid-column:1 / -1}
+  .wpaper .p-grid{grid-template-columns:1fr 1fr}
+  .wcard{padding:12px 13px;gap:10px}
+  .wcard-btns{width:100%}
+  .wcard-btns .btn{flex:1}
+  .sh-cols{grid-template-columns:1fr}
+}
+@media print{
+  .sheet.landscape{min-width:0 !important;max-width:none !important;width:100% !important}
+  .sh-cols{gap:10px !important}
+  .wpaper{border:0 !important;padding:0 !important;max-width:170mm;margin:0 auto;font-size:10.5px}
+  .wpaper .p-head strong{font-size:15px !important}
+  .wpaper .p-grid{font-size:9.5px !important;gap:4px 10px !important}
+  .wpaper table{font-size:9.6px !important}
+  .wpaper th,.wpaper td{padding:3px 6px !important}
+  .wpaper .w-sec p{font-size:9.4px !important}
+  .wpaper table,.wpaper .w-sec,.wpaper .p-terms{break-inside:avoid;page-break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<div id="printArea"></div>
+<style id="pageStyle"></style>
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   KKULTEM Studio — 카케어 · 썬팅 · 세차샵 OS
+   Local-first (localStorage) · no external API · KO/EN
+   ============================================================ */
+const STORE_KEY='kkultem_carcare_os_v1';
+const LANG_KEY='kkultem_carcare_lang';
+
+const SIDES=[
+ {k:'front',ko:'전면',en:'Front',marks:['scratch','dent','chip','glass','film','peel']},
+ {k:'rear',ko:'후면',en:'Rear',marks:['scratch','dent','chip','glass','film','peel']},
+ {k:'left',ko:'좌측',en:'Left',marks:['scratch','dent','chip','glass','film','peel','wheel']},
+ {k:'right',ko:'우측',en:'Right',marks:['scratch','dent','chip','glass','film','peel','wheel']},
+ {k:'top',ko:'루프·본넷',en:'Roof & hood',marks:['scratch','dent','chip','peel','film']},
+ {k:'inside',ko:'실내·휠',en:'Interior & wheels',marks:['stain','seat','scratch','wheel','glass','film']}
+];
+const SIDE={}; SIDES.forEach(s=>{ SIDE[s.k]=s; });
+const MARKS={
+ scratch:{ko:'기스',en:'Scratch'}, dent:{ko:'덴트',en:'Dent'}, chip:{ko:'칩핑·돌빵',en:'Chip'},
+ glass:{ko:'유리 흠집',en:'Glass mark'}, wheel:{ko:'휠 기스',en:'Curb rash'},
+ stain:{ko:'실내 오염',en:'Interior stain'}, seat:{ko:'시트 손상',en:'Seat damage'},
+ film:{ko:'기존 필름 들뜸',en:'Lifted film'}, peel:{ko:'도색 벗김·부식',en:'Paint peel'}
+};
+const SHADES=['','80%','70%','50%','35%','30%','20%','15%','5%'];
+
+const CATALOG=[
+ {key:'tintFront',ko:'썬팅 · 전면',en:'Tint · windshield',price:150000,group:'tint',film:true,shade:true,warranty:'long'},
+ {key:'tintSide',ko:'썬팅 · 측후면',en:'Tint · side & rear',price:300000,group:'tint',film:true,shade:true,warranty:'long'},
+ {key:'tintRoof',ko:'썬팅 · 선루프',en:'Tint · sunroof',price:120000,group:'tint',film:true,shade:true,warranty:'long'},
+ {key:'tintRemoval',ko:'기존 필름 제거',en:'Old film removal',price:80000,group:'tint',warranty:0},
+ {key:'ppfFull',ko:'PPF · 전면 풀',en:'PPF · full front',price:1500000,group:'ppf',film:true,warranty:'long'},
+ {key:'ppfPartial',ko:'PPF · 부분',en:'PPF · partial panel',price:250000,group:'ppf',film:true,warranty:'long'},
+ {key:'coating',ko:'유리막코팅',en:'Ceramic coating',price:600000,group:'coating',film:true,warranty:'coating'},
+ {key:'coatingMaint',ko:'유리막 유지관리',en:'Ceramic maintenance',price:120000,group:'coating',film:true,warranty:0},
+ {key:'polish',ko:'광택 · 디테일링',en:'Polish & detailing',price:400000,group:'detail',warranty:'detail'},
+ {key:'interior',ko:'실내 크리닝',en:'Interior detailing',price:180000,group:'interior',warranty:0},
+ {key:'wash',ko:'손세차',en:'Hand wash',price:30000,group:'wash',warranty:0},
+ {key:'washFull',ko:'손세차+실내',en:'Wash & vacuum',price:55000,group:'wash',warranty:0},
+ {key:'packNew',ko:'신차패키지',en:'New-car package',price:900000,group:'package',warranty:'long'},
+ {key:'blackbox',ko:'블랙박스 설치',en:'Dashcam install',price:150000,group:'etc',warranty:'detail'},
+ {key:'hipass',ko:'하이패스 설치',en:'Hi-pass install',price:50000,group:'etc',warranty:'detail'},
+ {key:'headlight',ko:'헤드라이트 복원',en:'Headlight restoration',price:150000,group:'detail',warranty:'detail'}
+];
+const CAT={}; CATALOG.forEach(c=>{ CAT[c.key]=c; });
+const GROUPS={
+ tint:{ko:'썬팅',en:'Window tint'}, ppf:{ko:'PPF',en:'PPF'}, coating:{ko:'유리막·코팅',en:'Ceramic coating'},
+ detail:{ko:'광택·디테일링',en:'Detailing'}, interior:{ko:'실내 크리닝',en:'Interior'}, wash:{ko:'세차',en:'Wash'},
+ etc:{ko:'전장·기타',en:'Electronics & etc'}, package:{ko:'신차패키지',en:'New-car package'}
+};
+const GROUP_ORDER=['tint','ppf','coating','detail','interior','wash','package','etc'];
+
+const FLOW=['received','prep','work','inspect','ready','done'];
+const STATUS={
+ received:{ko:'입고',en:'Checked in',cls:'st-rcv'},
+ prep:{ko:'세차·전처리',en:'Wash & prep',cls:'st-work'},
+ work:{ko:'시공 중',en:'In progress',cls:'st-insp'},
+ inspect:{ko:'검수',en:'QC check',cls:'st-insp2'},
+ ready:{ko:'출고 대기',en:'Ready for pickup',cls:'st-ready'},
+ done:{ko:'출고 완료',en:'Picked up',cls:'st-done'}
+};
+const QC=[
+ {k:'bubble',ko:'기포·이물 없음',en:'No bubbles / dust'},
+ {k:'defrost',ko:'열선·전장 정상',en:'Defroster OK'},
+ {k:'electric',ko:'버튼·작동 정상',en:'Buttons & power OK'}
+];
+const PAY={
+ card:{ko:'카드',en:'Card',sKo:'카',sEn:'Card'},
+ app:{ko:'앱결제',en:'App pay',sKo:'앱',sEn:'App'},
+ bank:{ko:'계좌입금',en:'Bank transfer',sKo:'입',sEn:'Transfer'},
+ cash:{ko:'현금',en:'Cash',sKo:'현',sEn:'Cash'}
+};
+const PAY_ORDER=['card','app','bank','cash'];
+const MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD_KO=['일','월','화','수','목','금','토'];
+const WD_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+/* ---------- utils ---------- */
+const pad2=n=>String(n).padStart(2,'0');
+const pad3=n=>String(n).padStart(3,'0');
+function ymd(d){ d=(d instanceof Date)?d:new Date(d); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function todayYmd(){ return ymd(new Date()); }
+function addDays(dateYmd,n){ const d=new Date(dateYmd+'T00:00:00'); d.setDate(d.getDate()+n); return ymd(d); }
+function addMonths(dateYmd,m){ const d=new Date(dateYmd+'T00:00:00'); const day=d.getDate(); d.setMonth(d.getMonth()+m); if(d.getDate()<day) d.setDate(0); return ymd(d); }
+function daysBetween(aYmd,bYmd){ const a=new Date(aYmd+'T00:00:00'),b=new Date(bYmd+'T00:00:00'); return Math.round((b-a)/86400000); }
+function daysSince(iso){ if(!iso) return 0; return daysBetween(ymd(new Date(iso)), todayYmd()); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function uid(p){ return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function normPhone(p){ return String(p||'').replace(/[^0-9]/g,''); }
+function normPlate(p){ return String(p||'').replace(/\s+/g,'').toUpperCase(); }
+function isoAt(daysAgo,h,m){ const d=new Date(); d.setDate(d.getDate()-daysAgo); d.setHours(h,m||0,0,0); return d.toISOString(); }
+function nowISO(){ return new Date().toISOString(); }
+function intOf(v,d){ const n=parseInt(v,10); return isNaN(n)?d:n; }
+
+let state={lang:(localStorage.getItem(LANG_KEY)==='en'?'en':'ko'),tab:'dash',db:null,ui:{}};
+function L(ko,en){ return state.lang==='en'? en: ko; }
+function itemName(x){ return state.lang==='en' ? (x.en || x.ko || x.name || '') : (x.ko || x.en || x.name || ''); }
+function money(krw){
+  krw=Math.round(Number(krw)||0);
+  if(state.lang==='en'){
+    const rate=(state.db && state.db.settings && state.db.settings.rate)||1380;
+    return '$'+(krw/rate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  return '₩'+krw.toLocaleString('ko-KR');
+}
+function fmtDate(dateYmd,withWd){
+  if(!dateYmd) return '-';
+  const d=new Date(dateYmd+'T00:00:00');
+  if(isNaN(d.getTime())) return '-';
+  const m=d.getMonth(), day=d.getDate(), wd=d.getDay();
+  if(state.lang==='en') return MON_EN[m]+' '+day+(withWd===false?'':' ('+WD_EN[wd]+')');
+  return (m+1)+'월 '+day+'일'+(withWd===false?'':' ('+WD_KO[wd]+')');
+}
+function fmtDateISO(iso){ return iso? fmtDate(ymd(new Date(iso))):'-'; }
+function fmtTime(iso){ if(!iso) return ''; const d=new Date(iso); let h=d.getHours(), mm=pad2(d.getMinutes()); if(state.lang==='en'){ const ap=h<12?'AM':'PM'; h=h%12||12; return h+':'+mm+' '+ap; } return pad2(h)+':'+mm; }
+function fmtDateTime(iso){ return fmtDateISO(iso)+' '+fmtTime(iso); }
+function fmtMonth(ym){ const [y,m]=ym.split('-').map(Number); return state.lang==='en'? MON_EN[m-1]+' '+y : y+'년 '+m+'월'; }
+function shiftMonth(ym,d){ const [y,m]=ym.split('-').map(Number); const dt=new Date(y,m-1+d,1); return dt.getFullYear()+'-'+pad2(dt.getMonth()+1); }
+
+/* ---------- db ---------- */
+function defaultSettings(){
+  return {
+    name:'탕정 디테일 스튜디오', nameEn:'Tangjeong Detail & Tint',
+    phone:'041-555-0277', address:'충남 아산시 탕정면 탕정로 88', addressEn:'88 Tangjeong-ro, Tangjeong-myeon, Asan, Korea',
+    hours:'매일 09:00 – 19:00 (일요일 휴무)', hoursEn:'Mon–Sat 9:00 AM – 7:00 PM (closed Sun)',
+    logo:null, rate:1380,
+    warrantyLong:60, warrantyCoating:24, warrantyDetail:12,
+    terms:'입고 시 확인한 기존 흠집·손상·오염은 사진과 체크 기록으로 남기며, 노후 도색·필름·열선 등에 생길 수 있는 미세 손상은 사전 고지 후 진행합니다. 썬팅 농도는 도로교통법 기준(앞면 70% 이상, 운전석 좌우 옆면 40% 이상)을 안내하며, 고객 요청 농도로 시공한 경우 단속·검사 책임은 고객에게 있습니다. 유리막 코팅·PPF 보증은 보증 기간 내 정기 점검을 받아야 유지되며, 자동세차·강알칼리 세제·연마제 사용 시 보증이 제외될 수 있습니다. 출고 후 24시간 이내 기포·이물을 포함한 하자를 확인해 주세요.',
+    termsEn:'Existing scratches, damage and stains verified at check-in are recorded with photos and a checklist. Unavoidable micro-damage to aged paint, film or defroster lines is explained before work. Tint shades follow road law (windshield 70%+, front side windows 40%+); at the customer\'s requested shade the customer is responsible for compliance. Ceramic coating and PPF warranties require scheduled inspections; automatic washes, harsh alkaline cleaners or abrasives may void coverage. Please check for bubbles or defects within 24 hours of pickup.',
+    careNote:'시공 후 7일간 세차·자동세차를 피하고, 물티슈·연마제·강산/강알칼리 세제를 쓰지 마세요. 유리막·PPF는 시공 2~3주 뒤 무상 점검을 권장하며, 보증 기간 내 정기 점검(6개월·1년)을 받으면 보증이 유지됩니다.',
+    careNoteEn:'Avoid washing and automatic car washes for 7 days after application. Do not use wet wipes, abrasives or harsh acidic/alkaline cleaners. A free check-up 2–3 weeks after coating or PPF is recommended; scheduled 6-month and 1-year inspections keep the warranty valid.'
+  };
+}
+function emptyDatabase(){ return {settings:defaultSettings(), customers:[], vehicles:[], orders:[], passes:[]}; }
+function emptyDamage(){ const d={}; SIDES.forEach(s=>{ d[s.k]={marks:[],memo:''}; }); return d; }
+function normalizeOrder(o){
+  o.items=Array.isArray(o.items)?o.items:[];
+  o.damage=Object.assign(emptyDamage(), o.damage||{});
+  SIDES.forEach(s=>{ o.damage[s.k]=Object.assign({marks:[],memo:''}, o.damage[s.k]||{}); });
+  o.qc=Object.assign({bubble:false,defrost:false,electric:false}, o.qc||{});
+  o.tags=o.tags||[]; o.photos=o.photos||[]; o.history=o.history||[];
+  o.lossAmount=o.lossAmount||0; o.refund=o.refund||0; o.paid=o.paid||0;
+  return o;
+}
+function normalizeDB(db){
+  db.settings=Object.assign(defaultSettings(), db.settings||{});
+  db.customers=db.customers||[]; db.vehicles=db.vehicles||[]; db.passes=db.passes||[];
+  db.orders=db.orders||[];
+  db.orders.forEach(normalizeOrder);
+  return db;
+}
+function loadDB(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    if(raw){ const db=JSON.parse(raw); if(db && Array.isArray(db.orders)) return normalizeDB(db); }
+  }catch(e){}
+  return null;
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.db)); return true; }
+  catch(e){ toast(L('저장 공간이 부족해요. 사진을 줄이거나 백업 후 정리해 주세요.','Storage is full — remove some photos or back up and clean up first.'),'err'); return false; }
+}
+function balance(o){ return Math.max(0, (o.total||0)-(o.paid||0)-(o.refund||0)); }
+function findOrder(id){ return state.db.orders.find(o=>o.id===id); }
+function findCustomer(id){ return state.db.customers.find(c=>c.id===id); }
+function findVehicle(id){ return state.db.vehicles.find(v=>v.id===id); }
+function findPass(id){ return state.db.passes.find(p=>p.id===id); }
+function vehOf(o){ return state.db.vehicles.find(v=>v.id===o.vehicleId) || null; }
+function itemsSummary(o){ return (o.items&&o.items.length)? o.items.map(x=>itemName(x)+(x.qty>1?' ×'+x.qty:'')).join(', ') : '-'; }
+function filmTag(x){
+  const parts=[]; if(x.brand) parts.push(x.brand); if(x.shade) parts.push(x.shade); if(x.lot) parts.push('LOT '+x.lot);
+  return parts.join(' · ');
+}
+function itemsDetail(o){
+  return (o.items||[]).map(x=>{ const ft=filmTag(x); return itemName(x)+(x.qty>1?' ×'+x.qty:'')+(ft?' ['+ft+']':''); }).join('\n');
+}
+function statusLabel(st){ const m=STATUS[st]; return m? L(m.ko,m.en): st; }
+function statusPill(st){ const m=STATUS[st]||{cls:''}; return `<span class="pill ${m.cls}"><i class="dot"></i>${statusLabel(st)}</span>`; }
+function sideLabel(k){ const s=SIDE[k]; return s? L(s.ko,s.en):k; }
+function markLabel(k){ const m=MARKS[k]; return m? L(m.ko,m.en):k; }
+function damageList(o){
+  const out=[];
+  SIDES.forEach(s=>{ const d=o.damage&&o.damage[s.k]; if(d && ((d.marks&&d.marks.length)||d.memo)) out.push({side:s.k, label:sideLabel(s.k), marks:(d.marks||[]).map(markLabel), memo:d.memo||''}); });
+  return out;
+}
+function damageCount(o){ let n=0; SIDES.forEach(s=>{ const d=o.damage&&o.damage[s.k]; if(d) n+=(d.marks||[]).length; }); return n; }
+function damageSummaryText(o){
+  const l=damageList(o); if(!l.length) return '';
+  return l.map(x=>x.label+': '+[x.marks.join('·'), x.memo].filter(Boolean).join(' ')).join(' / ');
+}
+function qcAll(o){ return !!(o.qc&&o.qc.bubble&&o.qc.defrost&&o.qc.electric); }
+
+/* ---------- warranty ---------- */
+function itemWarrantyMonths(key){
+  const c=CAT[key]; if(!c) return 0;
+  const s=state.db.settings;
+  if(c.warranty==='long') return s.warrantyLong||60;
+  if(c.warranty==='coating') return s.warrantyCoating||24;
+  if(c.warranty==='detail') return s.warrantyDetail||12;
+  return 0;
+}
+function defaultWarrantyMonths(o){
+  let m=0; (o.items||[]).forEach(x=>{ if(x.key){ const mm=itemWarrantyMonths(x.key); if(mm>m) m=mm; } }); return m;
+}
+function warrantyInfo(o){
+  const w=o.warranty; if(!w) return null;
+  const start=w.startDate||ymd(new Date(w.issuedAt));
+  const expires=w.expiresAt||addMonths(start, w.months||12);
+  const due6=addMonths(start,6), due12=addMonths(start,12);
+  const today=todayYmd();
+  const expired=today>expires;
+  const d12=(w.months>=12) && today>=due12;
+  const d6=(w.months>=6) && today>=due6 && !d12;
+  const to6=daysBetween(today,due6);
+  const upcoming=!d12 && !d6 && w.months>=6 && to6>=0 && to6<=14;
+  let bucket = expired?'expired':(d12?'due12':(d6?'due6':(upcoming?'upcoming':'active')));
+  const dueKind = expired?null:(d12?'check12':(d6||upcoming?'check6':null));
+  return {w, start, expires, due6, due12, expired, bucket, dueKind, to6, toExpire:daysBetween(today,expires)};
+}
+function warrantyBucketLabel(b){
+  return b==='expired'? L('만료','Expired') : b==='due12'? L('1년 점검 도래','1-year check due') : b==='due6'? L('6개월 점검 도래','6-month check due') : b==='upcoming'? L('점검 임박','Check due soon') : L('유효','Active');
+}
+function warrantyBucketCls(b){
+  return b==='expired'?'st-unpaid' : b==='due12'?'st-work' : b==='due6'?'st-work' : b==='upcoming'?'st-insp2' : 'st-ready';
+}
+function warrantyCardCls(b){ return b==='expired'?'bexp':b==='due12'?'b12':b==='due6'?'b6':b==='upcoming'?'bsoon':'bok'; }
+function warrantyNotified(w,kind){ return !!(w && w.notices && w.notices.some(n=>n.kind===kind)); }
+function warrantyDueList(){
+  const arr=[];
+  state.db.orders.forEach(o=>{ if(!o.warranty) return; const info=warrantyInfo(o); if(info && ['due6','due12','upcoming'].includes(info.bucket)) arr.push({o, info}); });
+  return arr.sort((a,b)=>b.info.to6-a.info.to6);
+}
+
+/* ---------- signature & sample photos ---------- */
+function generateSignature(seed){
+  try{
+    const c=document.createElement('canvas'); c.width=320; c.height=110; const x=c.getContext('2d');
+    x.clearRect(0,0,320,110); x.strokeStyle='#1e293b'; x.lineWidth=3; x.lineCap='round'; x.lineJoin='round';
+    const s=seed||1; x.beginPath();
+    x.moveTo(26,68); x.bezierCurveTo(48,18+((s*7)%14),74,92-((s*5)%12),96,54); x.bezierCurveTo(118,18,136,86,160,52); x.bezierCurveTo(182,22,198,84,226,60); x.bezierCurveTo(246,42,262,60,292,34);
+    x.stroke();
+    x.beginPath(); x.moveTo(52,84); x.quadraticCurveTo(150,64+(s%9),258,78); x.stroke();
+    return c.toDataURL('image/png');
+  }catch(e){ return null; }
+}
+function generatePhoto(seed,label){
+  try{
+    const c=document.createElement('canvas'); c.width=480; c.height=320; const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,480,320); g.addColorStop(0,'#1e293b'); g.addColorStop(.5,'#334155'); g.addColorStop(1,'#0f172a'); x.fillStyle=g; x.fillRect(0,0,480,320);
+    x.fillStyle='rgba(255,255,255,.08)'; x.beginPath(); x.moveTo(0,60); x.lineTo(480,20); x.lineTo(480,80); x.lineTo(0,130); x.closePath(); x.fill();
+    x.fillStyle='rgba(56,189,248,.10)'; x.beginPath(); x.moveTo(0,230); x.lineTo(480,190); x.lineTo(480,260); x.lineTo(0,310); x.closePath(); x.fill();
+    const y=150+(seed*13)%80;
+    x.strokeStyle='rgba(255,255,255,.78)'; x.lineWidth=2.2; x.beginPath(); x.moveTo(120+(seed*17)%60,y); x.bezierCurveTo(200,y-14,260,y+20,340-(seed*7)%40,y-4); x.stroke();
+    x.strokeStyle='rgba(255,255,255,.42)'; x.lineWidth=1.2; x.beginPath(); x.moveTo(150,y+18); x.quadraticCurveTo(240,y+30+(seed%12),330,y+12); x.stroke();
+    x.fillStyle='rgba(255,255,255,.88)'; x.font='700 20px system-ui,sans-serif'; x.fillText(label||'BEFORE', 20, 36);
+    x.font='600 15px system-ui,sans-serif'; x.fillStyle='rgba(255,255,255,.6)'; x.fillText('pre-check photo', 20, 300);
+    return c.toDataURL('image/jpeg',0.7);
+  }catch(e){ return null; }
+}
+
+/* ---------- seed ---------- */
+function seedDatabase(){
+  const db=emptyDatabase();
+  const T=todayYmd();
+  const C=(id,name,phone,memo)=>({id, name, phone, memo, createdAt:isoAt(200,10,0)});
+  db.customers=[
+    C('c1','김도현','010-2451-7788','신차패키지 · 썬팅 30/15 선호, 유리막 6개월 점검'),
+    C('c2','이서준','010-8320-1147','BMW 5시리즈 · 손세차만'),
+    C('c3','박지훈','010-5510-9034','테슬라 Model Y · PPF 문의'),
+    C('c4','최민서','010-4127-6690','쏘렌토 · 아이 둘, 실내 크리닝 자주'),
+    C('c5','정유진','010-9081-3352','카이엔 · 예약 후 방문'),
+    C('c6','강현우','010-3302-8871','K5 · 손세차 10회권 보유'),
+    C('c7','조은별','010-7704-2219','팰리세이드 · 신차 패키지 문의'),
+    C('c8','한지민','010-6108-4452','A6 · 보증서 재발급 문의 이력')
+  ];
+  const V=(id,customerId,plate,model,brand,color,mileage)=>({id, customerId, plate, model, brand, color, mileage, memo:'', createdAt:isoAt(200,10,0)});
+  db.vehicles=[
+    V('v1','c1','31가 4521','GV70','제네시스','블랙',18400),
+    V('v2','c2','78나 9034','5시리즈','BMW','화이트',42100),
+    V('v3','c3','45다 1187','Model Y','테슬라','실버',9200),
+    V('v4','c4','62라 7730','쏘렌토','기아','그레이',35600),
+    V('v5','c5','19마 3345','카이엔','포르쉐','블루',51200),
+    V('v6','c6','83바 6012','K5','기아','화이트',68300),
+    V('v7','c7','27사 8890','팰리세이드','현대','진주색',12100),
+    V('v8','c8','56아 2301','A6','아우디','블랙',38900)
+  ];
+  const I=(key,opt)=>{ const c=CAT[key]; return Object.assign({key, ko:c.ko, en:c.en, qty:1, unit:c.price, brand:'', shade:'', lot:''}, opt||{}); };
+  const dmg=(m)=>{ const d=emptyDamage(); Object.keys(m||{}).forEach(k=>{ d[k].marks=(m[k].marks||[]).slice(); d[k].memo=m[k].memo||''; }); return d; };
+  const Q=(b,df,e)=>({bubble:!!b, defrost:!!df, electric:!!e});
+  const daySeq={}; const wSeq={};
+  const wmk=(issuedIso, months, notices)=>{ const k=ymd(new Date(issuedIso)).slice(2).replace(/-/g,''); const n=(wSeq[k]=(wSeq[k]||0)+1); const start=ymd(new Date(issuedIso)); return {no:'WC-'+k+'-'+pad3(n), issuedAt:issuedIso, startDate:start, months, expiresAt:addMonths(start,months), notices:notices||[]}; };
+  const mk=(o)=>{
+    const v=db.vehicles.find(x=>x.id===o.v); const c=db.customers.find(x=>x.id===v.customerId);
+    const created=o.createdAt; const k=ymd(new Date(created)).slice(2).replace(/-/g,''); const n=(daySeq[k]=(daySeq[k]||0)+1); const ticket='CC-'+k+'-'+pad3(n);
+    const items=o.items; const subtotal=items.reduce((a,x)=>a+x.qty*x.unit,0); const discount=o.discount||0; const total=subtotal-discount;
+    const hist=o.history||[{ts:created,status:o.status||'received'}];
+    return {
+      id:'o_'+ticket, ticket, customerId:c.id, customerName:c.name, customerPhone:c.phone,
+      vehicleId:v.id, plate:v.plate, model:v.model, brand:v.brand, mileage:(o.mileage!=null?o.mileage:v.mileage),
+      items, subtotal, discount, total, paid:o.paid||0, payMethod:o.payMethod||null, paidAt:o.paidAt||null,
+      cashReceipt:o.cashReceipt||null, cashReceiptDate:o.cashReceiptDate||null,
+      status:o.status||'received', createdAt:created, dueDate:o.dueDate||T, readyAt:o.readyAt||null, pickedUpAt:o.pickedUpAt||null,
+      damage:o.damage||emptyDamage(), memo:o.memo||'', photos:(o.photos||[]).filter(Boolean), signature:o.signature||null,
+      qc:o.qc||Q(false,false,false), tags:o.tags||[], claimNote:o.claimNote||'', lossAmount:o.lossAmount||0,
+      refund:o.refund||0, refundNote:o.refundNote||'', refundedAt:o.refundedAt||null,
+      warranty:o.warranty||null, history:hist
+    };
+  };
+  const H=(...pairs)=>pairs.map(([ts,st])=>({ts,status:st}));
+
+  // 1) today · GV70 신차패키지 (썬팅+유리막) — 시공 중
+  db.orders.push(mk({v:'v1', createdAt:isoAt(0,9,10), dueDate:T, status:'work', paid:0,
+    items:[I('tintFront',{shade:'30%',brand:'LLumar',lot:'LL-24A117'}), I('tintSide',{shade:'15%',brand:'LLumar',lot:'LL-24A118'}), I('coating',{brand:'Gyeon Q2',lot:'Q2-2611-044'})],
+    damage:dmg({front:{marks:['scratch'],memo:'앞범퍼 좌측 2cm 스크래치'}, left:{marks:['wheel'],memo:'좌측 뒷휠 커브래시'}, inside:{marks:['stain'],memo:'조수석 시트 커피 얼룩'}}),
+    memo:'앞범퍼 기존 스크래치 — 폴리싱 제외 구간 표시함', photos:[generatePhoto(3,'BEFORE · FRONT'),generatePhoto(7,'BEFORE · LEFT')].filter(Boolean),
+    signature:generateSignature(3), qc:Q(false,false,false), history:H([isoAt(0,9,10),'received'],[isoAt(0,9,30),'prep'],[isoAt(0,10,10),'work'])}));
+  // 2) today · Model Y 썬팅 — 세차·전처리
+  db.orders.push(mk({v:'v3', createdAt:isoAt(0,9,40), dueDate:T, status:'prep', paid:450000, payMethod:'card', paidAt:isoAt(0,9,40),
+    items:[I('tintFront',{shade:'50%',brand:'3M Crystalline',lot:'3M-2612-082'}), I('tintSide',{shade:'20%',brand:'3M Crystalline',lot:'3M-2612-083'})],
+    damage:dmg({rear:{marks:['film'],memo:'기존 후면 필름 가장자리 들뜸'}}), memo:'기존 필름 제거 후 재시공 · 열선 주의', signature:generateSignature(5),
+    history:H([isoAt(0,9,40),'received'],[isoAt(0,10,0),'prep'])}));
+  // 3) today · 5시리즈 유리막 — 검수 (전장 체크 전)
+  db.orders.push(mk({v:'v2', createdAt:isoAt(0,8,20), dueDate:T, status:'inspect', paid:600000, payMethod:'card', paidAt:isoAt(0,8,20),
+    items:[I('coating',{brand:'Carpro CQuartz',lot:'CQ-2612-011'})],
+    damage:dmg({top:{marks:['chip'],memo:'본넷 돌빵 3개 — 도포 전 확인'}}), memo:'유리막 2회 도포 · 48시간 실내 보관', signature:generateSignature(7),
+    qc:Q(true,true,false), history:H([isoAt(0,8,20),'received'],[isoAt(0,8,40),'prep'],[isoAt(0,9,10),'work'],[isoAt(0,11,0),'inspect'])}));
+  // 4) today · 쏘렌토 손세차+실내 — 출고 대기 (후불)
+  db.orders.push(mk({v:'v4', createdAt:isoAt(1,16,10), dueDate:T, status:'ready', readyAt:isoAt(0,9,30), paid:0,
+    items:[I('washFull')], damage:dmg({inside:{marks:['stain'],memo:'2열 유아 시트 오염'}}), memo:'실내 크리닝 포함', signature:generateSignature(9),
+    history:H([isoAt(1,16,10),'received'],[isoAt(0,8,30),'prep'],[isoAt(0,9,20),'inspect'],[isoAt(0,9,30),'ready'])}));
+  // 5) today · 팰리세이드 PPF 부분 + 광택 — 시공 중
+  db.orders.push(mk({v:'v7', createdAt:isoAt(0,10,5), dueDate:addDays(T,1), status:'work', paid:0,
+    items:[I('ppfPartial',{brand:'XPEL',lot:'XP-2612-305'}), I('polish')],
+    damage:dmg({front:{marks:['chip'],memo:'본넷 끝 도색 벗김 1곳'}, top:{marks:['peel'],memo:'본넷 좌측 끝 도색 벗김'}}),
+    memo:'도색 벗김 부위는 PPF 전 사전 고지 · 연마 최소화', photos:[generatePhoto(11,'BEFORE · HOOD')].filter(Boolean), signature:generateSignature(11),
+    history:H([isoAt(0,10,5),'received'],[isoAt(0,10,25),'prep'],[isoAt(0,11,0),'work'])}));
+  // 6) today · 카이엔 PPF 풀 — 입고
+  db.orders.push(mk({v:'v5', createdAt:isoAt(0,10,30), dueDate:addDays(T,3), status:'received', paid:0,
+    items:[I('ppfFull',{brand:'XPEL Ultimate Plus',lot:'XP-2612-310'})],
+    damage:dmg({left:{marks:['scratch'],memo:'운전석 도어 짧은 기스'}}), memo:'PPF 전면 풀 · 3일 예정', signature:generateSignature(12),
+    history:H([isoAt(0,10,30),'received'])}));
+  // 7) today · K5 손세차 — 출고 완료 (현금영수증 발급)
+  db.orders.push(mk({v:'v6', createdAt:isoAt(0,8,50), dueDate:T, status:'done', readyAt:isoAt(0,9,0), pickedUpAt:isoAt(0,9,5),
+    paid:30000, payMethod:'cash', paidAt:isoAt(0,9,5), cashReceipt:'issued', cashReceiptDate:T, items:[I('wash')], signature:generateSignature(4),
+    history:H([isoAt(0,8,50),'received'],[isoAt(0,8,55),'prep'],[isoAt(0,9,0),'ready'],[isoAt(0,9,5),'done'])}));
+  // 8) yesterday · A6 신차패키지 — 출고 완료 · 보증서 미발급
+  db.orders.push(mk({v:'v8', createdAt:isoAt(1,10,0), dueDate:addDays(T,-1), status:'done', readyAt:isoAt(1,15,0), pickedUpAt:isoAt(1,17,30),
+    paid:1050000, payMethod:'card', paidAt:isoAt(1,17,30),
+    items:[I('tintFront',{shade:'50%',brand:'LLumar',lot:'LL-24B021'}), I('tintSide',{shade:'20%',brand:'LLumar',lot:'LL-24B022'}), I('coating',{brand:'Gyeon Q2',lot:'Q2-2612-050'})],
+    damage:dmg({top:{marks:['scratch'],memo:'루프 미세 스월'}}), memo:'보증서 발급 대기', signature:generateSignature(13), qc:Q(true,true,true),
+    history:H([isoAt(1,10,0),'received'],[isoAt(1,10,20),'prep'],[isoAt(1,11,0),'work'],[isoAt(1,14,30),'inspect'],[isoAt(1,15,0),'ready'],[isoAt(1,17,30),'done'])}));
+  // 9) 190일 전 · GV70 유리막 — 6개월 점검 도래
+  db.orders.push(mk({v:'v1', createdAt:isoAt(190,11,0), dueDate:addDays(T,-188), status:'done', readyAt:isoAt(188,14,0), pickedUpAt:isoAt(188,15,0),
+    paid:600000, payMethod:'card', paidAt:isoAt(188,15,0), items:[I('coating',{brand:'Gyeon Q2',lot:'Q2-2606-018'})], signature:generateSignature(14), qc:Q(true,true,true),
+    warranty:wmk(isoAt(188,15,0),24,[]), history:H([isoAt(190,11,0),'received'],[isoAt(189,10,0),'work'],[isoAt(188,13,0),'ready'],[isoAt(188,15,0),'done'])}));
+  // 10) 405일 전 · 5시리즈 썬팅 — 1년 점검 도래 (6개월 안내 이력)
+  db.orders.push(mk({v:'v2', createdAt:isoAt(405,10,0), dueDate:addDays(T,-405), status:'done', readyAt:isoAt(405,16,0), pickedUpAt:isoAt(405,17,0),
+    paid:450000, payMethod:'card', paidAt:isoAt(405,17,0),
+    items:[I('tintFront',{shade:'50%',brand:'LLumar',lot:'LL-23H901'}), I('tintSide',{shade:'20%',brand:'LLumar',lot:'LL-23H902'})],
+    signature:generateSignature(15), qc:Q(true,true,true), warranty:wmk(isoAt(400,16,0),60,[{ts:isoAt(210,11,0),kind:'check6'}]),
+    history:H([isoAt(405,10,0),'received'],[isoAt(404,11,0),'work'],[isoAt(405,15,0),'ready'],[isoAt(405,17,0),'done'])}));
+  // 11) 200일 전 · 쏘렌토 PPF 부분 — 6개월 점검 도래
+  db.orders.push(mk({v:'v4', createdAt:isoAt(200,14,0), dueDate:addDays(T,-198), status:'done', readyAt:isoAt(196,10,0), pickedUpAt:isoAt(196,11,0),
+    paid:250000, payMethod:'app', paidAt:isoAt(196,11,0), items:[I('ppfPartial',{brand:'XPEL',lot:'XP-2605-221'})], signature:generateSignature(16), qc:Q(true,true,true),
+    warranty:wmk(isoAt(196,10,0),60,[]), history:H([isoAt(200,14,0),'received'],[isoAt(199,10,0),'work'],[isoAt(196,9,0),'ready'],[isoAt(196,11,0),'done'])}));
+  // 12) 100일 전 · K5 썬팅 — 보증 유효
+  db.orders.push(mk({v:'v6', createdAt:isoAt(100,10,0), dueDate:addDays(T,-100), status:'done', readyAt:isoAt(100,15,0), pickedUpAt:isoAt(100,16,0),
+    paid:450000, payMethod:'card', paidAt:isoAt(100,16,0),
+    items:[I('tintFront',{shade:'50%',brand:'LLumar',lot:'LL-24K301'}), I('tintSide',{shade:'20%',brand:'LLumar',lot:'LL-24K302'})],
+    signature:generateSignature(17), qc:Q(true,true,true), warranty:wmk(isoAt(100,12,0),60,[]),
+    history:H([isoAt(100,10,0),'received'],[isoAt(100,11,0),'work'],[isoAt(100,14,0),'ready'],[isoAt(100,16,0),'done'])}));
+  // 13) 25일 전 · Model Y 유리막 — 보증 유효
+  db.orders.push(mk({v:'v3', createdAt:isoAt(25,13,0), dueDate:addDays(T,-25), status:'done', readyAt:isoAt(25,15,0), pickedUpAt:isoAt(25,16,30),
+    paid:600000, payMethod:'card', paidAt:isoAt(25,16,30), items:[I('coating',{brand:'Gyeon Q2',lot:'Q2-2611-102'})], signature:generateSignature(18), qc:Q(true,true,true),
+    warranty:wmk(isoAt(25,15,0),24,[]), history:H([isoAt(25,13,0),'received'],[isoAt(25,13,30),'work'],[isoAt(25,14,30),'ready'],[isoAt(25,16,30),'done'])}));
+  // 14) 740일 전 · 카이엔 유리막 — 보증 만료
+  db.orders.push(mk({v:'v5', createdAt:isoAt(740,11,0), dueDate:addDays(T,-738), status:'done', readyAt:isoAt(738,10,0), pickedUpAt:isoAt(738,12,0),
+    paid:600000, payMethod:'card', paidAt:isoAt(738,12,0), items:[I('coating',{brand:'Gyeon Q2',lot:'Q2-2411-007'})], signature:generateSignature(19), qc:Q(true,true,true),
+    warranty:wmk(isoAt(735,10,0),24,[]), history:H([isoAt(740,11,0),'received'],[isoAt(739,10,0),'work'],[isoAt(738,9,0),'ready'],[isoAt(738,12,0),'done'])}));
+  // 15) 12일 전 · K5 측후면 재시공 (redo)
+  db.orders.push(mk({v:'v6', createdAt:isoAt(12,10,0), dueDate:addDays(T,-12), status:'done', readyAt:isoAt(12,15,0), pickedUpAt:isoAt(12,17,0),
+    paid:300000, payMethod:'card', paidAt:isoAt(12,17,0), items:[I('tintSide',{shade:'20%',brand:'LLumar',lot:'LL-24L015'})], signature:generateSignature(21), qc:Q(true,true,true),
+    tags:['redo'], claimNote:'측후면 먼지 유입 2곳 — 재시공 1회', lossAmount:120000, warranty:wmk(isoAt(12,16,0),60,[]),
+    history:H([isoAt(12,10,0),'received'],[isoAt(12,10,30),'work'],[isoAt(12,14,30),'ready'],[isoAt(12,17,0),'done'])}));
+  // 16) 8일 전 · 쏘렌토 광택 클레임 (claim, 보증서 미발급)
+  db.orders.push(mk({v:'v4', createdAt:isoAt(8,13,0), dueDate:addDays(T,-8), status:'done', readyAt:isoAt(8,18,0), pickedUpAt:isoAt(8,19,0),
+    paid:400000, payMethod:'app', paidAt:isoAt(8,19,0), items:[I('polish')], signature:generateSignature(22), qc:Q(true,true,true),
+    tags:['claim'], claimNote:'광택 후 본넷 물자국 클레임 — 부분 재작업', lossAmount:45000,
+    history:H([isoAt(8,13,0),'received'],[isoAt(8,14,0),'work'],[isoAt(8,17,0),'ready'],[isoAt(8,19,0),'done'])}));
+  // 17) 3일 전 · A6 손세차+실내 — 미수금 55,000
+  db.orders.push(mk({v:'v8', createdAt:isoAt(3,15,0), dueDate:addDays(T,-3), status:'done', readyAt:isoAt(3,17,0), pickedUpAt:isoAt(3,18,0),
+    paid:0, items:[I('washFull')], signature:generateSignature(23), qc:Q(true,true,true), memo:'현장 카드 결제 실패 — 추후 입금 약속',
+    history:H([isoAt(3,15,0),'received'],[isoAt(3,16,0),'prep'],[isoAt(3,17,0),'ready'],[isoAt(3,18,0),'done'])}));
+  // 18) 6일 전 · 5시리즈 세차 환불 20,000
+  db.orders.push(mk({v:'v2', createdAt:isoAt(6,11,0), dueDate:addDays(T,-6), status:'done', readyAt:isoAt(6,13,0), pickedUpAt:isoAt(6,14,0),
+    paid:55000, payMethod:'card', paidAt:isoAt(6,14,0), refund:20000, refundNote:'실내 먼지 재작업 — 부분 환불', refundedAt:isoAt(4,10,0),
+    items:[I('washFull')], signature:generateSignature(24), qc:Q(true,true,true),
+    history:H([isoAt(6,11,0),'received'],[isoAt(6,11,30),'prep'],[isoAt(6,12,30),'ready'],[isoAt(6,14,0),'done'])}));
+  // 19) 175일 전 · A6 유리막 — 점검 임박 (8일 후 6개월)
+  db.orders.push(mk({v:'v8', createdAt:isoAt(175,10,0), dueDate:addDays(T,-175), status:'done', readyAt:isoAt(175,14,0), pickedUpAt:isoAt(175,15,0),
+    paid:600000, payMethod:'bank', paidAt:isoAt(175,15,0), items:[I('coating',{brand:'Gyeon Q2',lot:'Q2-2607-031'})], signature:generateSignature(25), qc:Q(true,true,true),
+    warranty:wmk(isoAt(175,14,0),24,[]), history:H([isoAt(175,10,0),'received'],[isoAt(175,11,0),'work'],[isoAt(175,13,0),'ready'],[isoAt(175,15,0),'done'])}));
+
+  db.orders.sort((a,b)=>a.createdAt<b.createdAt?1:-1);
+
+  db.passes=[
+    {id:'p1', customerId:'c6', vehicleId:'v6', plate:'83바 6012', type:'count', name:'손세차 10회권', totalCount:10, remaining:7, price:270000, createdAt:isoAt(60,10,0),
+      history:[{ts:isoAt(60,10,0),delta:10,note:'정액권 발급'},{ts:isoAt(42,11,0),delta:-1,note:'손세차 1회'},{ts:isoAt(30,15,0),delta:-1,note:'손세차 1회'},{ts:isoAt(16,9,0),delta:-1,note:'손세차 1회'}]},
+    {id:'p2', customerId:'c8', vehicleId:'v8', plate:'56아 2301', type:'count', name:'손세차+실내 10회권', totalCount:10, remaining:4, price:495000, createdAt:isoAt(90,11,0),
+      history:[{ts:isoAt(90,11,0),delta:10,note:'정액권 발급'},{ts:isoAt(70,13,0),delta:-1,note:'손세차+실내 1회'},{ts:isoAt(45,14,0),delta:-1,note:'손세차+실내 1회'},{ts:isoAt(20,10,0),delta:-1,note:'손세차+실내 1회'},{ts:isoAt(3,15,0),delta:-1,note:'손세차+실내 1회'}]},
+    {id:'p3', customerId:'c2', vehicleId:'v2', plate:'78나 9034', type:'count', name:'유리막 유지관리 3회권', totalCount:3, remaining:2, price:300000, createdAt:isoAt(30,12,0),
+      history:[{ts:isoAt(30,12,0),delta:3,note:'정액권 발급'},{ts:isoAt(14,15,0),delta:-1,note:'유리막 유지관리 1회'}]},
+    {id:'p4', customerId:'c4', vehicleId:'v4', plate:'62라 7730', type:'amount', name:'세차 금액권', amount:200000, remainingAmount:145000, price:200000, createdAt:isoAt(40,16,0),
+      history:[{ts:isoAt(40,16,0),delta:200000,note:'금액권 충전'},{ts:isoAt(18,11,0),delta:-55000,note:'손세차+실내 1회'}]}
+  ];
+  return db;
+}
+
+/* ---------- intake ui state ---------- */
+function newIntake(){
+  return {plate:'',model:'',brand:'',mileage:'',name:'',phone:'',custId:null,vehicleId:null,items:[],discount:0,dueDate:todayYmd(),
+    damage:{activeSide:'front',sides:emptyDamage()}, memo:'', photos:[], signature:null, payNow:true, payMethod:'card', cashReceipt:'issued', consent:false};
+}
+function resetUI(){
+  state.ui={ intake:newIntake(), modal:null, warrantyFilter:'all', custSearch:'', reportMonth:todayYmd().slice(0,7) };
+}
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+const ICONS={
+ dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>',
+ intake:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l1.6-4.6A2 2 0 0 1 7.5 10h9a2 2 0 0 1 1.9 1.4L20 16"/><rect x="3" y="16" width="18" height="4" rx="1.6"/><circle cx="7.5" cy="18" r="1"/><circle cx="16.5" cy="18" r="1"/><path d="M12 3v5M9.5 5.5L12 8l2.5-2.5"/></svg>',
+ board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.6"/><rect x="9.5" y="4" width="5" height="11" rx="1.6"/><rect x="16" y="4" width="5" height="14" rx="1.6"/></svg>',
+ warranty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.2-2.8 7.6-7 9.3-4.2-1.7-7-5.1-7-9.3V5.8z"/><path d="M9 12.2l2 2 4-4.2"/></svg>',
+ customers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.3"/><path d="M2.8 19.5c.7-3.2 3.2-5 6.2-5s5.5 1.8 6.2 5"/><path d="M16 8.2h5M16 12h5M17 15.8h4"/></svg>',
+ report:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4M9 12h6M9 15.5h6M9 8.8h2.5"/></svg>',
+ settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>'
+};
+const TABS=[
+ {id:'dash',ko:'오늘 현황',en:'Today'},
+ {id:'intake',ko:'입고 접수',en:'Check-in'},
+ {id:'board',ko:'시공·출고 보드',en:'Board'},
+ {id:'warranty',ko:'전자 보증서',en:'Warranties'},
+ {id:'customers',ko:'고객·월정액',en:'Customers'},
+ {id:'report',ko:'정산 리포트',en:'Settlement'},
+ {id:'settings',ko:'설정',en:'Settings'}
+];
+
+function render(){
+  document.documentElement.lang=state.lang;
+  const app=document.getElementById('app');
+  app.innerHTML=shellHTML();
+  renderModal();
+  afterRender();
+}
+
+function shellHTML(){
+  const s=state.db.settings;
+  const storeName=L(s.name, s.nameEn||s.name);
+  const orders=state.db.orders;
+  const boardCnt=orders.filter(o=>['received','prep','work','inspect'].includes(o.status)).length;
+  const wDueCnt=warrantyDueList().length;
+  const tabs=TABS.map(t=>{
+    let badge='';
+    if(t.id==='board' && boardCnt) badge=`<span class="tbadge">${boardCnt}</span>`;
+    if(t.id==='warranty' && wDueCnt) badge=`<span class="tbadge warn">${wDueCnt}</span>`;
+    return `<button type="button" class="tab ${state.tab===t.id?'on':''}" data-act="tab" data-v="${t.id}" role="tab" aria-selected="${state.tab===t.id}">${ICONS[t.id]}<span>${L(t.ko,t.en)}</span>${badge}</button>`;
+  }).join('');
+  const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">K</span>`;
+  return `<div class="sticky-top">
+    <header class="top"><div class="top-in">
+      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${esc(storeName)}</span></span></a></div>
+      <div class="top-right">
+        <span class="date-chip">${fmtDate(todayYmd())}</span>
+        <div class="lang-seg" role="group" aria-label="Language">
+          <button type="button" class="${state.lang==='ko'?'on':''}" data-act="lang" data-v="ko">KO</button>
+          <button type="button" class="${state.lang==='en'?'on':''}" data-act="lang" data-v="en">EN</button>
+        </div>
+      </div>
+    </div></header>
+    <nav class="tabs" aria-label="${L('메뉴','Menu')}"><div class="tabs-in">${tabs}</div></nav>
+  </div>
+  <main class="wrap" id="view">${viewHTML()}</main>
+  <footer class="foot"><span>${L('데이터는 이 브라우저 기기에만 저장돼요 · 외부 전송 없음','Data stays in this browser only · nothing is sent outside')}</span><a href="../../studio/">← KKULTEM Studio</a></footer>`;
+}
+
+function viewHTML(){
+  switch(state.tab){
+    case 'dash': return dashHTML();
+    case 'intake': return intakeHTML();
+    case 'board': return boardHTML();
+    case 'warranty': return warrantyHTML();
+    case 'customers': return customersHTML();
+    case 'report': return reportHTML();
+    case 'settings': return settingsHTML();
+    default: return dashHTML();
+  }
+}
+function nextLabel(from){
+  const map={received:L('세차·전처리 시작 →','Start wash & prep →'), prep:L('시공 시작 →','Start application →'), work:L('검수로 →','To QC check →'), inspect:L('검수 통과 · 출고 대기 →','Pass QC · ready →'), ready:L('출고 완료 · 인계','Mark picked up')};
+  return map[from]||'';
+}
+
+/* ================= DASHBOARD ================= */
+function dashHTML(){
+  const d=state.db, orders=d.orders, today=todayYmd();
+  const active=orders.filter(o=>['received','prep','work','inspect'].includes(o.status));
+  const receivedToday=orders.filter(o=>ymd(new Date(o.createdAt))===today).length;
+  const overdue=active.filter(o=>o.dueDate<today);
+  const ready=orders.filter(o=>o.status==='ready');
+  const paidToday=orders.filter(o=>o.paidAt && ymd(new Date(o.paidAt))===today);
+  const refundToday=orders.filter(o=>o.refundedAt && ymd(new Date(o.refundedAt))===today).reduce((a,o)=>a+(o.refund||0),0);
+  const todaySales=paidToday.reduce((a,o)=>a+(o.paid||0),0)-refundToday;
+  const receivables=orders.reduce((a,o)=>a+balance(o),0);
+  const unpaidCount=orders.filter(o=>balance(o)>0).length;
+  const wDue=warrantyDueList();
+  const w6=wDue.filter(x=>x.info.bucket==='due6'||x.info.bucket==='upcoming').length;
+  const w12=wDue.filter(x=>x.info.bucket==='due12').length;
+  const month=today.slice(0,7);
+  const claims=orders.filter(o=>ymd(new Date(o.createdAt)).slice(0,7)===month && (o.tags||[]).some(t=>t==='redo'||t==='claim'));
+  const claimLoss=claims.reduce((a,o)=>a+(o.lossAmount||0),0);
+  const activeList=active.slice().sort((a,b)=>a.dueDate<b.dueDate?-1:(a.dueDate>b.dueDate?1:0)).slice(0,6);
+  const readyList=ready.slice().sort((a,b)=>(a.readyAt||'').localeCompare(b.readyAt||'')).slice(0,5);
+
+  let html=`<div class="page-head">
+    <div><h1>${L('오늘 현황','Today at a glance')}</h1><p>${L('입고·시공·출고 대기와 보증 재방문, 재시공 손실까지 한눈에 봐요.','Check-ins, jobs, pickups, warranty callbacks and rework loss at a glance.')}</p></div>
+    <div class="quick-row" style="margin-top:0">
+      <button type="button" class="btn btn-primary" data-act="tab" data-v="intake">+ ${L('새 입고 접수','New check-in')}</button>
+      <button type="button" class="btn btn-ghost" data-act="tab" data-v="board">${L('시공 보드','Work board')}</button>
+    </div>
+  </div>`;
+
+  if(overdue.length || claims.length){
+    const parts=[];
+    if(overdue.length) parts.push(L(`출고 예정일이 지난 작업 ${overdue.length}건`,''+overdue.length+' job(s) past the due date'));
+    if(claims.length) parts.push(L(`이번 달 재시공·클레임 ${claims.length}건 — 손실 ${money(claimLoss)}`,''+claims.length+' rework/claim(s) this month — '+money(claimLoss)+' lost'));
+    html+=`<div class="banner red"><span class="grow">${parts.join(' · ')}</span><button type="button" class="btn btn-sm btn-ghost" data-act="tab" data-v="board">${L('확인하기','Review')}</button></div>`;
+  }
+
+  html+=`<div class="kpi-grid">
+    <div class="kpi acc-brand"><div class="k-lbl">${L('입고·작업 중','In the shop')}</div><div class="k-val">${active.length}<small>${L('대','')}</small></div><div class="k-sub">${L(`오늘 입고 ${receivedToday}대`, receivedToday+' checked in today')}</div></div>
+    <div class="kpi acc-amber"><div class="k-lbl">${L('출고 대기','Ready for pickup')}</div><div class="k-val">${ready.length}<small>${L('대','')}</small></div><div class="k-sub">${L(`완료 알림 보낼 차 ${ready.length}대`, ready.length+' pickup message(s) to send')}</div></div>
+    <div class="kpi acc-green"><div class="k-lbl">${L('오늘 매출','Today\'s sales')}</div><div class="k-val">${money(todaySales)}</div><div class="k-sub">${L(`결제 ${paidToday.length}건`, paidToday.length+' payment(s)')}</div></div>
+    <div class="kpi acc-red"><div class="k-lbl">${L('미수금','Outstanding')}</div><div class="k-val">${money(receivables)}</div><div class="k-sub">${L(`${unpaidCount}건`, unpaidCount+' job(s)')}</div></div>
+    <div class="kpi acc-amber"><div class="k-lbl">${L('보증 리터치·재방문 도래','Warranty & revisit due')}</div><div class="k-val">${wDue.length}<small>${L('대','')}</small></div><div class="k-sub">${L(`6개월 ${w6} · 1년 ${w12}`, '6-month '+w6+' · 1-year '+w12)}</div></div>
+    <div class="kpi acc-red"><div class="k-lbl">${L('재시공·클레임','Rework & claims')}</div><div class="k-val">${claims.length}<small>${L('건','')}</small></div><div class="k-sub">${L(`손실 ${money(claimLoss)}`, 'Loss '+money(claimLoss))}</div></div>
+  </div>`;
+
+  html+=`<div class="dash-grid">
+    <div class="dash-col">
+      <section class="card pad">
+        <div class="list-head"><h3>${L('입고 · 시공 중','Checked in & in progress')}</h3><button type="button" class="more" data-act="tab" data-v="board">${L('보드 보기 →','Open board →')}</button></div>
+        ${activeList.length? activeList.map(o=>dashRowHTML(o,'active')).join('') : `<div class="empty"><b>${L('지금 작업 중인 차가 없어요','No cars in the shop')}</b>${L('새 입고를 접수해 보세요.','Take a new check-in to get started.')}</div>`}
+      </section>
+      <section class="card pad">
+        <div class="list-head"><h3>${L('출고 대기 — 완료 알림','Ready — pickup messages')}</h3><button type="button" class="more" data-act="tab" data-v="board">${L('보드 보기 →','Open board →')}</button></div>
+        ${readyList.length? readyList.map(o=>dashRowHTML(o,'ready')).join('') : `<div class="empty"><b>${L('출고 대기 중인 차가 없어요','No cars waiting for pickup')}</b></div>`}
+      </section>
+    </div>
+    <div class="dash-col">
+      <section class="card pad">
+        <div class="list-head"><h3>${L('보증 리터치 · 재방문 도래','Warranty callbacks due')}</h3><button type="button" class="more" data-act="tab" data-v="warranty">${L('보증서 관리 →','Warranties →')}</button></div>
+        ${wDue.length? wDue.slice(0,5).map(({o,info})=>`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${esc(o.plate)}</span><span class="pill ${warrantyBucketCls(info.bucket)}">${warrantyBucketLabel(info.bucket)}</span></div><div class="lrow-sub">${esc(o.customerName)} · ${esc(itemsSummary(o))} · ${L('만료','Expires')} ${fmtDate(info.expires)}</div></div><div class="lrow-right"><span class="lrow-amt">${info.bucket==='upcoming'? 'D-'+info.to6 : (info.bucket==='due12'? 'D+'+Math.abs(daysBetween(info.due12,today)) : 'D+'+Math.abs(info.to6))}</span><button type="button" class="btn btn-sm btn-soft" data-act="warranty-msg" data-id="${o.id}">${L('안내 문구','Message')}</button></div></div>`).join('') : `<div class="empty"><b>${L('점검 도래 보증이 없어요','No warranty callbacks due')}</b>${L('6개월·1년 점검 시기가 되면 여기에 모여요.','6-month and 1-year checks will show up here.')}</div>`}
+      </section>
+      <section class="card pad">
+        <div class="list-head"><h3>${L('재시공 · 클레임 경고','Rework & claim alerts')}</h3></div>
+        ${claims.length? claims.slice(0,5).map(o=>`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${o.ticket}</span>${(o.tags||[]).includes('redo')?`<span class="pill tag-reclean">${L('재시공','Rework')}</span>`:''}${(o.tags||[]).includes('claim')?`<span class="pill tag-claim">${L('클레임','Claim')}</span>`:''}<span class="lrow-name">${esc(o.plate)}</span></div><div class="lrow-sub">${esc(o.claimNote||o.memo||'-')}</div></div><div class="lrow-right"><span class="lrow-amt" style="color:#b91c1c">${money(o.lossAmount||0)}</span><span class="totline">${L('손실','loss')}</span></div></div>`).join('') : `<div class="empty"><b>${L('이번 달 재시공·클레임이 없어요','No rework or claims this month')}</b>${L('건별 사유와 손실액을 기록해 두면 정산에서 빠지는 돈이 보여요.','Log each reason and loss so the settlement shows what you lost.')}</div>`}
+      </section>
+    </div>
+  </div>`;
+  return html;
+}
+
+function dashRowHTML(o,mode){
+  let right='';
+  if(mode==='active'){
+    const dl=daysBetween(todayYmd(), o.dueDate);
+    const lbl=dl<0?L(`${-dl}일 지연`,'-'+(-dl)+'d late'):(dl===0?L('오늘','Today'):L(`${dl}일 남음`,'in '+dl+'d'));
+    right=`${statusPill(o.status)}<span class="lrow-amt" style="font-size:12px;color:${dl<0?'#b91c1c':'var(--muted)'}">${lbl}</span>`;
+  } else if(mode==='ready'){
+    const dd=Math.max(0,daysSince(o.readyAt));
+    right=`<span class="lrow-amt">${money(o.total)}</span><span class="pill ${balance(o)>0?'st-unpaid':'st-paid'}">${balance(o)>0?L('미수','Unpaid'):'D+'+dd}</span>`;
+  }
+  return `<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${esc(o.plate)}</span><span class="lrow-name">${esc(o.customerName)}</span>${(o.tags||[]).includes('redo')?`<span class="pill tag-reclean">${L('재시공','Rework')}</span>`:''}${(o.tags||[]).includes('claim')?`<span class="pill tag-claim">${L('클레임','Claim')}</span>`:''}</div><div class="lrow-sub">${esc(itemsSummary(o))} · ${fmtDate(ymd(new Date(o.createdAt)))}</div></div><div class="lrow-right">${right}${mode==='ready'?`<button type="button" class="btn btn-sm btn-soft" data-act="order-msg" data-id="${o.id}" data-stage="ready">${L('알림 문구','Message')}</button>`:''}</div></div>`;
+}
+
+/* ================= BOARD ================= */
+function boardHTML(){
+  const orders=state.db.orders;
+  const today=todayYmd();
+  const cols=FLOW.map(st=>{
+    let list=orders.filter(o=>o.status===st);
+    if(st==='done'){
+      list=list.slice().sort((a,b)=>(b.pickedUpAt||'').localeCompare(a.pickedUpAt||'')).filter(o=>o.pickedUpAt && daysSince(o.pickedUpAt)<=7);
+    } else {
+      list=list.slice().sort((a,b)=>a.dueDate<b.dueDate?-1:(a.dueDate>b.dueDate?1:0));
+    }
+    return {st,list};
+  });
+  let h=`<div class="page-head">
+    <div><h1>${L('시공 · 출고 보드','Work & pickup board')}</h1><p>${L('카드를 누르면 상세·검수·결제·보증서가 열리고, 버튼 한 번으로 다음 단계로 넘겨요.','Tap a card for details, QC, payment and warranty. One tap moves it to the next stage.')}</p></div>
+    <button type="button" class="btn btn-primary" data-act="tab" data-v="intake">+ ${L('새 입고','New check-in')}</button>
+  </div>`;
+  h+=`<div class="board">`;
+  cols.forEach(col=>{
+    h+=`<div class="col"><div class="col-head"><span>${statusLabel(col.st)}</span><span class="cnt">${col.list.length}</span></div>`;
+    if(!col.list.length) h+=`<div class="col-empty">${L('없음','Empty')}</div>`;
+    col.list.forEach(o=>{
+      const dl=daysBetween(today,o.dueDate);
+      const dd=o.status==='ready'? Math.max(0,daysSince(o.readyAt)) : 0;
+      const dueLbl=o.status==='done'? `${L('출고','Picked up')} ${o.pickedUpAt?fmtDate(ymd(new Date(o.pickedUpAt))):''}` : (dl<0? L(`${-dl}일 지연`,'-'+(-dl)+'d late') : dl===0? L('오늘 예정','Due today') : L(`${dl}일 남음`,'in '+dl+'d'));
+      const qcN=['bubble','defrost','electric'].filter(k=>o.qc&&o.qc[k]).length;
+      h+=`<article class="ocol ${o.status==='done'?'is-done':''}" data-act="board-open" data-id="${o.id}">
+        <div class="ocol-top"><span class="tno">${o.ticket}</span>${(o.tags||[]).includes('redo')?`<span class="pill tag-reclean">${L('재시공','Rework')}</span>`:''}${(o.tags||[]).includes('claim')?`<span class="pill tag-claim">${L('클레임','Claim')}</span>`:''}</div>
+        <div class="ocol-name">${esc(o.plate)}<small>${esc(o.customerName)}</small></div>
+        <div class="ocol-items">${esc(itemsSummary(o))}</div>
+        <div class="ocol-foot"><strong>${money(o.total)}</strong>${balance(o)>0?`<span class="pill st-unpaid">${L('미수','Unpaid')}</span>`:`<span class="pill st-paid">${L('결제완료','Paid')}</span>`}</div>
+        <div class="ocol-due ${o.status==='ready'? (dd>=3?'over':'') : (dl<0?'over':'')}">${dueLbl}${o.status==='inspect'?` · ${L('검수','QC')} ${qcN}/3`:''}</div>
+        ${o.status!=='done'?`<button type="button" class="btn btn-soft btn-sm btn-block" data-act="order-next" data-id="${o.id}">${nextLabel(o.status)}</button>`:''}
+      </article>`;
+    });
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  return h;
+}
+
+/* ================= WARRANTY TAB ================= */
+function warrantyBig(info){
+  const today=todayYmd();
+  if(info.bucket==='expired') return {big:L('만료','Expired'), small:L(`${-info.toExpire}일 경과`, Math.abs(info.toExpire)+'d ago')};
+  if(info.bucket==='due12') return {big:'D+'+Math.abs(daysBetween(info.due12,today)), small:L('1년 점검','1-year check')};
+  if(info.bucket==='due6') return {big:'D+'+Math.abs(info.to6), small:L('6개월 점검','6-month check')};
+  if(info.bucket==='upcoming') return {big:'D-'+info.to6, small:L('점검 임박','Due soon')};
+  return {big:'D-'+info.toExpire, small:L('보증 유효','Warranty valid')};
+}
+function warrantyHTML(){
+  const orders=state.db.orders;
+  const all=orders.filter(o=>o.warranty).map(o=>({o, info:warrantyInfo(o)}));
+  const cnt=b=>all.filter(x=>x.info.bucket===b).length;
+  const due6=cnt('due6'), due12=cnt('due12'), upcoming=cnt('upcoming'), expired=cnt('expired');
+  const pending=orders.filter(o=>o.status==='done' && !o.warranty && defaultWarrantyMonths(o)>0);
+  const f=state.ui.warrantyFilter||'all';
+  let list=all;
+  if(f==='due6') list=all.filter(x=>['due6','upcoming'].includes(x.info.bucket));
+  else if(f==='due12') list=all.filter(x=>x.info.bucket==='due12');
+  else if(f==='expired') list=all.filter(x=>x.info.bucket==='expired');
+  else if(f==='active') list=all.filter(x=>x.info.bucket==='active');
+  const rank={due12:0,due6:1,upcoming:2,expired:3,active:4};
+  list=list.slice().sort((a,b)=>rank[a.info.bucket]-rank[b.info.bucket] || (a.info.to6-b.info.to6));
+
+  let h=`<div class="page-head"><div><h1>${L('전자 보증서 · 리터치 관리','Digital warranties & re-touch care')}</h1><p>${L('출고 완료 건을 전자 보증서로 발급하고, 6개월·1년 점검 도래 차량을 자동으로 모아요.','Issue a digital warranty for every completed job and auto-sort 6-month and 1-year check-ups.')}</p></div></div>`;
+  h+=`<div class="u-sum">
+    <div class="kpi"><div class="k-lbl">${L('발급된 보증서','Warranties issued')}</div><div class="k-val">${all.length}<small>${L('건','')}</small></div><div class="k-sub">${L(`유효 ${cnt('active')} · 만료 ${expired}`, 'active '+cnt('active')+' · expired '+expired)}</div></div>
+    <div class="kpi acc-amber"><div class="k-lbl">${L('6개월 점검 도래','6-month checks due')}</div><div class="k-val">${due6+upcoming}<small>${L('대','')}</small></div><div class="k-sub">${L(`임박 ${upcoming} · 지남 ${due6}`, 'soon '+upcoming+' · passed '+due6)}</div></div>
+    <div class="kpi acc-amber"><div class="k-lbl">${L('1년 점검 도래','1-year checks due')}</div><div class="k-val">${due12}<small>${L('대','')}</small></div><div class="k-sub">${L('1년 차량 점검·리터치 안내','1-year inspection & re-touch')}</div></div>
+    <div class="kpi acc-red"><div class="k-lbl">${L('만료 · 발급 대기','Expired · pending')}</div><div class="k-val">${expired}<small>${L('건','')}</small></div><div class="k-sub">${L(`보증서 미발급 ${pending.length}건`, pending.length+' awaiting issue')}</div></div>
+  </div>`;
+  h+=`<div class="chips" style="margin-bottom:12px">${[['all',L('전체','All'),all.length],['due6',L('6개월 도래','6-month'),due6+upcoming],['due12',L('1년 도래','1-year'),due12],['expired',L('만료','Expired'),expired],['active',L('유효','Active'),cnt('active')]].map(([v,l,n])=>`<button type="button" class="chip ${f===v?'on':''}" data-act="warranty-filter" data-v="${v}">${l} <b style="font-size:11px;opacity:.7">${n}</b></button>`).join('')}</div>`;
+  h+=`<div class="banner info"><span class="grow">${L('유리막·PPF·썬팅 보증은 정기 점검을 받아야 유지돼요. 보증서에는 차량번호·시공 부위·브랜드·농도·로트·보증기간·사전 손상 기록이 자동으로 들어가 보험·A/S 증빙으로 쓸 수 있어요.','Coating, PPF and tint warranties stay valid with scheduled inspections. Each certificate carries plate, areas, brand, shade, lot, term and the pre-existing damage record for insurance and A/S proof.')}</span></div>`;
+
+  if(pending.length){
+    h+=`<section class="card pad" style="margin-bottom:14px"><div class="list-head"><h3>${L('보증서 발급 대기 — 출고 완료','Awaiting issue — completed jobs')}</h3><span class="totline">${pending.length}${L('건',' job(s)')}</span></div>`;
+    pending.forEach(o=>{ h+=`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${esc(o.plate)}</span><span class="lrow-name">${esc(o.customerName)}</span><span class="pill st-done">${L('기본 '+defaultWarrantyMonths(o)+'개월',''+defaultWarrantyMonths(o)+' mo default')}</span></div><div class="lrow-sub">${esc(itemsSummary(o))} · ${o.ticket} · ${L('출고','Picked up')} ${fmtDateISO(o.pickedUpAt)}</div></div><div class="lrow-right"><button type="button" class="btn btn-sm btn-primary" data-act="warranty-issue" data-id="${o.id}">${L('보증서 발급','Issue warranty')}</button></div></div>`; });
+    h+=`</section>`;
+  }
+
+  if(!list.length){
+    h+=`<div class="card pad"><div class="empty"><b>${L('해당하는 보증서가 없어요','No warranties in this view')}</b>${L('출고 완료 건에 전자 보증서를 발급하면 여기에 모여요.','Issue a digital warranty on a completed job and it will appear here.')}</div></div>`;
+  } else {
+    list.forEach(({o,info})=>{
+      const w=info.w; const big=warrantyBig(info);
+      const kind=info.dueKind; const notified=kind?warrantyNotified(w,kind):false;
+      h+=`<div class="wcard ${warrantyCardCls(info.bucket)}">
+        <div class="ucard-d" style="width:84px"><b style="font-size:${String(big.big).length>4?'19px':'23px'}">${big.big}</b>${big.small}</div>
+        <div class="wcard-main">
+          <div class="ucard-top"><span class="tno">${esc(o.plate)}</span><span class="lrow-name">${esc(o.model)}</span><span class="pill ${warrantyBucketCls(info.bucket)}">${warrantyBucketLabel(info.bucket)}</span>${kind?`<span class="pill ${notified?'st-ready':'st-unpaid'}">${notified?L('점검 안내 완료','Reminder sent'):L('안내 전','Not notified yet')}</span>`:''}</div>
+          <div class="ocol-name" style="font-size:13px;font-weight:700">${esc(o.customerName)} <small>· ${w.no}</small></div>
+          <div class="ocol-items" style="margin-bottom:2px">${esc(itemsSummary(o))}</div>
+          <div class="wcard-meta"><span>${L('시공','Applied')} ${fmtDate(w.startDate)}</span><span>${L('보증','Term')} ${w.months}${L('개월',' mo')}</span><span>${L('만료','Expires')} ${fmtDate(info.expires)}</span></div>
+        </div>
+        <div class="wcard-btns">
+          <button type="button" class="btn btn-soft btn-sm" data-act="warranty-view" data-id="${o.id}">${L('보증서 보기 · 인쇄','View · print')}</button>
+          ${kind?`<button type="button" class="btn btn-ghost btn-sm" data-act="warranty-msg" data-id="${o.id}">${L('점검 안내 문구','Check-up message')}</button>`:''}
+        </div>
+      </div>`;
+    });
+  }
+  return h;
+}
+
+/* ================= CUSTOMERS · VEHICLES · PASSES ================= */
+function matchVehicle(v,q){
+  if(!q) return true;
+  const ql=q.trim().toLowerCase(); const qp=normPlate(q); const qd=normPhone(q);
+  const c=findCustomer(v.customerId);
+  return normPlate(v.plate).includes(qp) || (v.model||'').toLowerCase().includes(ql) || (v.brand||'').toLowerCase().includes(ql)
+    || (c && ((c.name||'').toLowerCase().includes(ql) || (qd && normPhone(c.phone).includes(qd))));
+}
+function matchCustomer(c,q){
+  if(!q) return true;
+  const ql=q.trim().toLowerCase(); const qd=normPhone(q);
+  const vs=state.db.vehicles.filter(v=>v.customerId===c.id);
+  return (c.name||'').toLowerCase().includes(ql) || (qd && normPhone(c.phone).includes(qd)) || (c.memo||'').toLowerCase().includes(ql) || vs.some(v=>normPlate(v.plate).includes(normPlate(q)));
+}
+function vehicleStats(v){
+  const os=state.db.orders.filter(o=>o.vehicleId===v.id);
+  const spend=os.reduce((a,o)=>a+(o.paid||0)-(o.refund||0),0);
+  const warr=os.filter(o=>o.warranty).length;
+  const last=os.slice().sort((a,b)=>a.createdAt<b.createdAt?1:-1)[0];
+  return {n:os.length, spend, warr, last};
+}
+function customersHTML(){
+  const d=state.db; const q=state.ui.custSearch||'';
+  const vehs=d.vehicles.filter(v=>matchVehicle(v,q));
+  const custs=d.customers.filter(c=>matchCustomer(c,q));
+  const unpaid=d.orders.filter(o=>balance(o)>0).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
+  const unpaidSum=unpaid.reduce((a,o)=>a+balance(o),0);
+
+  let h=`<div class="page-head"><div><h1>${L('고객 · 차량 · 월정액','Customers · vehicles · passes')}</h1><p>${L('차량번호·고객명으로 찾고, 차량별 시공 이력·다회권 잔액·미수금을 한곳에서 정리해요.','Search by plate or name; see each vehicle\'s history, pass balance and outstanding payments in one place.')}</p></div>
+    <div class="quick-row" style="margin-top:0"><button type="button" class="btn btn-ghost" data-act="cust-new">+ ${L('고객 추가','Add customer')}</button><button type="button" class="btn btn-primary" data-act="pass-new">+ ${L('다회권 발급','New pass')}</button></div></div>`;
+
+  h+=`<div class="card pad" style="margin-bottom:14px"><div class="field"><span>${L('차량번호 · 고객명 · 연락처 검색','Search plate, customer name or phone')}</span><input id="custSearch" class="inp" value="${esc(q)}" placeholder="${L('예: 4521 · 김도현 · 7788','e.g. 4521, Kim or 7788')}" autocomplete="off"></div></div>`;
+  h+=`<div id="custList">${custListHTML(vehs,custs,d.vehicles.length,d.customers.length)}</div>`;
+
+  // unpaid
+  h+=`<section class="card pad" style="margin-top:18px"><div class="list-head"><h3>${L('미수금 · 수납','Outstanding · collect')}</h3><span class="totline">${unpaid.length}${L('건 · ',' job(s) · ')}${money(unpaidSum)}</span></div>`;
+  if(!unpaid.length) h+=`<div class="empty"><b>${L('미수금이 없어요','Nothing outstanding')}</b></div>`;
+  else unpaid.forEach(o=>{ h+=`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${esc(o.plate)}</span><span class="lrow-name">${esc(o.customerName)}</span>${statusPill(o.status)}</div><div class="lrow-sub">${o.ticket} · ${esc(itemsSummary(o))} · ${L('결제','Paid')} ${money(o.paid||0)} / ${money(o.total)}</div></div><div class="lrow-right"><span class="lrow-amt" style="color:#b91c1c">${money(balance(o))}</span><button type="button" class="btn btn-sm btn-soft" data-act="board-open" data-id="${o.id}">${L('수납 처리','Collect')}</button></div></div>`; });
+  h+=`</section>`;
+
+  // passes
+  const passes=d.passes.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  h+=`<div class="list-head" style="margin:20px 0 8px"><h3>${L('월정액 · 다회권 (세차 · 코팅 유지관리)','Passes & wash club')}</h3><button type="button" class="more" data-act="pass-new">+ ${L('다회권 발급','New pass')}</button></div>`;
+  if(!passes.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 다회권이 없어요','No passes yet')}</b>${L('세차·코팅 유지관리 다회권을 발급하면 여기서 1터치로 차감할 수 있어요.','Issue a wash or coating-care pass and deduct with one tap.')}</div></div>`;
+  else {
+    h+=`<div class="pgrid">`;
+    passes.forEach(p=>{
+      const c=findCustomer(p.customerId);
+      const isCount=p.type==='count';
+      const rem=isCount?p.remaining:p.remainingAmount;
+      const tot=isCount?p.totalCount:p.amount;
+      const pct=tot?Math.max(0,Math.min(100,Math.round(rem/tot*100))):0;
+      const low=rem<=0;
+      h+=`<div class="pass-card">
+        <div class="pass-top"><strong>${esc(p.name)}</strong><span class="pill ${low?'st-unpaid':'st-ready'}">${low?L('소진','Used up'):L('사용 가능','Active')}</span></div>
+        <div class="pass-cust">${esc(c?c.name:'-')}${p.plate?' · '+esc(p.plate):''}</div>
+        <div class="pass-big">${isCount? `${rem}<small> / ${tot}${L('회',' uses')}</small>` : `${money(rem)}<small> / ${money(tot)}</small>`}</div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="pass-actions">
+          ${isCount? `<button type="button" class="btn btn-soft btn-sm" data-act="pass-use-count" data-id="${p.id}" ${low?'disabled':''}>− ${L('1회 차감','Use 1')}</button>` : `<input id="passAmt-${p.id}" class="inp" type="number" inputmode="numeric" placeholder="${L('금액(원)','KRW')}" ${low?'disabled':''}><button type="button" class="btn btn-soft btn-sm" data-act="pass-use-amount" data-id="${p.id}" ${low?'disabled':''}>${L('차감','Deduct')}</button>`}
+          <button type="button" class="btn btn-ghost btn-sm" data-act="pass-open" data-id="${p.id}">${L('내역','History')}</button>
+        </div>
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+  return h;
+}
+
+function custListHTML(vehs,custs,totalV,totalC){
+  if(!vehs.length && !custs.length) return `<div class="card pad"><div class="empty"><b>${L('검색 결과가 없어요','Nothing found')}</b>${L('차량번호 4자리나 고객명으로 다시 찾아보세요.','Try the last 4 digits of the plate or the customer name.')}</div></div>`;
+  let h='';
+  if(vehs.length){
+    h+=`<div class="list-head" style="margin-bottom:8px"><h3>${L('차량','Vehicles')}</h3><span class="totline">${vehs.length} / ${totalV}</span></div><div class="cgrid">`;
+    vehs.forEach(v=>{
+      const c=findCustomer(v.customerId); const st=vehicleStats(v);
+      h+=`<button type="button" class="cust-card" data-act="veh-open" data-id="${v.id}">
+        <span class="avatar">${esc((v.brand||v.model||'?').slice(0,1))}</span>
+        <span class="cust-main"><strong class="vrow-plate">${esc(v.plate)}</strong><small>${esc(v.model)}${v.brand?' · '+esc(v.brand):''}</small><div class="cust-memo">${esc(c?c.name:'')}${c&&c.phone?' · '+esc(c.phone):''} · ${L('최근','last')} ${st.last?fmtDate(ymd(new Date(st.last.createdAt))):'-'}</div></span>
+        <span class="cust-stats"><strong>${money(st.spend)}</strong>${L(`${st.n}회 시공 · 보증 ${st.warr}`, ''+st.n+' jobs · '+st.warr+' warranties')}</span>
+      </button>`;
+    });
+    h+=`</div>`;
+  }
+  if(custs.length){
+    h+=`<div class="list-head" style="margin:18px 0 8px"><h3>${L('고객','Customers')}</h3><span class="totline">${custs.length} / ${totalC}</span></div><div class="cgrid">`;
+    custs.forEach(c=>{
+      const vs=state.db.vehicles.filter(v=>v.customerId===c.id);
+      const st=vehicleStats({id:vs.length?vs[0].id:'_'});
+      const spend=state.db.orders.filter(o=>o.customerId===c.id).reduce((a,o)=>a+(o.paid||0)-(o.refund||0),0);
+      const visits=state.db.orders.filter(o=>o.customerId===c.id).length;
+      const passCount=state.db.passes.filter(p=>p.customerId===c.id).length;
+      h+=`<button type="button" class="cust-card" data-act="cust-open" data-id="${c.id}">
+        <span class="avatar">${esc((c.name||'?').slice(0,1))}</span>
+        <span class="cust-main"><strong>${esc(c.name)}</strong><small>${esc(c.phone||'')}</small><div class="cust-memo">${vs.map(v=>esc(v.plate)).join(' · ')||L('등록 차량 없음','No vehicle yet')} · ${esc(c.memo||L('메모 없음','No note'))}</div></span>
+        <span class="cust-stats"><strong>${money(spend)}</strong>${L(`${visits}회 · 다회권 ${passCount}`, ''+visits+' jobs · '+passCount+' pass')}</span>
+      </button>`;
+    });
+    h+=`</div>`;
+  }
+  return h;
+}
+
+/* ================= REPORT ================= */
+function reportData(month){
+  const orders=state.db.orders;
+  const inM=iso=>iso && ymd(new Date(iso)).slice(0,7)===month;
+  const paidOrders=orders.filter(o=>inM(o.paidAt));
+  const refundOrders=orders.filter(o=>(o.refund||0)>0 && inM(o.refundedAt));
+  const gross=paidOrders.reduce((a,o)=>a+(o.paid||0),0);
+  const refundTotal=refundOrders.reduce((a,o)=>a+(o.refund||0),0);
+  const net=gross-refundTotal;
+  const methodRows=PAY_ORDER.map(m=>({m, count:paidOrders.filter(o=>o.payMethod===m).length, amount:paidOrders.filter(o=>o.payMethod===m).reduce((a,o)=>a+(o.paid||0),0)}));
+  const groupMap={};
+  paidOrders.forEach(o=>{ (o.items||[]).forEach(x=>{ const g=(x.key&&CAT[x.key])?CAT[x.key].group:'etc'; groupMap[g]=(groupMap[g]||0)+x.qty*x.unit; }); });
+  const groupTotal=Object.values(groupMap).reduce((a,b)=>a+b,0);
+  const groupRows=GROUP_ORDER.filter(g=>groupMap[g]).map(g=>({g, amount:groupMap[g], pct: groupTotal? Math.round(groupMap[g]/groupTotal*1000)/10:0}));
+  const created=orders.filter(o=>inM(o.createdAt));
+  const reclaim=orders.filter(o=>inM(o.createdAt) && (o.tags||[]).some(t=>t==='redo'||t==='claim'));
+  const lossTotal=reclaim.reduce((a,o)=>a+(o.lossAmount||0),0);
+  const receivables=orders.filter(o=>balance(o)>0 && ymd(new Date(o.createdAt)).slice(0,7)<=month).sort((a,b)=>a.createdAt<b.createdAt?1:-1);
+  const recvTotal=receivables.reduce((a,o)=>a+balance(o),0);
+  return {month, orders, paidOrders, refundOrders, gross, refundTotal, net, methodRows, groupRows, groupTotal, created, reclaim, lossTotal, receivables, recvTotal};
+}
+function reportHTML(){
+  const month=state.ui.reportMonth||todayYmd().slice(0,7);
+  const rd=reportData(month);
+  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1><p>${L('월별 매출·결제수단 비중·미수금·재시공 손실·환불을 A4 가로 한 장으로 인쇄하거나 PDF로 저장해요.','Monthly sales, payment mix, outstanding balances, rework loss and refunds — print on A4 landscape or save as PDF.')}</p></div></div>
+  <div class="rep-bar no-print">
+    <div class="month-nav"><button type="button" data-act="report-prev" aria-label="previous">‹</button><span class="month-lbl">${fmtMonth(month)}</span><button type="button" data-act="report-next" aria-label="next">›</button></div>
+    <span style="flex:1"></span>
+    <button type="button" class="btn btn-primary" data-act="report-print">${L('A4 인쇄 / PDF 저장','Print A4 / Save PDF')}</button>
+  </div>
+  <p class="hint mobile-only no-print" style="margin:-4px 0 10px">${L('A4 미리보기는 좌우로 밀어서 볼 수 있어요. 인쇄하면 한 장에 맞게 출력돼요.','Swipe sideways to preview the A4 sheet. Printing fits it to one page.')}</p>
+  <div class="sheet-wrap">${reportSheetHTML(rd,false)}</div>`;
+}
+function reportSheetHTML(rd,forPrint){
+  const s=state.db.settings;
+  const store=L(s.name,s.nameEn||s.name);
+  const addr=L(s.address,s.addressEn||s.address);
+  const pct=n=>rd.net? Math.round(n/rd.net*1000)/10 : 0;
+  let h=`<div class="sheet landscape" id="reportSheet">
+    <div class="sheet-head"><div><div class="sh-store">${esc(store)}</div><div class="sh-sub">${esc(s.phone)} · ${esc(addr)}</div></div><div class="sh-right"><div class="sh-title">${L('월 정산 리포트','Monthly Settlement Report')}</div><div class="sh-period">${fmtMonth(rd.month)}</div></div></div>
+    <div class="sh-kpis">
+      <div class="sh-kpi"><small>${L('총 수납액 (환불 차감)','Net collected (after refunds)')}</small><b>${money(rd.net)}</b><span>${L(`결제 ${rd.paidOrders.length}건 · 환불 ${rd.refundOrders.length}건`, rd.paidOrders.length+' payments · '+rd.refundOrders.length+' refunds')}</span></div>
+      <div class="sh-kpi"><small>${L('미수금 잔액','Outstanding balance')}</small><b>${money(rd.recvTotal)}</b><span>${L(`${rd.receivables.length}건`, rd.receivables.length+' job(s)')}</span></div>
+      <div class="sh-kpi"><small>${L('재시공·클레임 손실','Rework & claim loss')}</small><b>${money(rd.lossTotal)}</b><span>${L(`${rd.reclaim.length}건 · 재료·인건비 기준`, rd.reclaim.length+' case(s)')}</span></div>
+      <div class="sh-kpi"><small>${L('환불','Refunds')}</small><b>${money(rd.refundTotal)}</b><span>${L(`${rd.refundOrders.length}건`, rd.refundOrders.length+' case(s)')}</span></div>
+    </div>
+    <div class="sh-cols">
+      <div>
+        <h3>${L('결제수단별 정산','Settlement by payment method')}</h3>
+        <table><thead><tr><th>${L('결제수단','Method')}</th><th class="r">${L('건수','Count')}</th><th class="r">${L('금액','Amount')}</th><th class="r">${L('비중','Share')}</th></tr></thead><tbody>`;
+  rd.methodRows.forEach(r=>{ h+=`<tr><td>${L(PAY[r.m].ko,PAY[r.m].en)} <span class="muted">(${L(PAY[r.m].sKo,PAY[r.m].sEn)})</span></td><td class="r">${r.count}</td><td class="r">${money(r.amount)}</td><td class="r">${pct(r.amount)}%</td></tr>`; });
+  h+=`<tr class="total"><td>${L('합계','Total')}</td><td class="r">${rd.paidOrders.length}</td><td class="r">${money(rd.gross)}</td><td class="r">100%</td></tr></tbody></table>`;
+  h+=`<h3>${L('시공 유형별 매출','Revenue by service type')}</h3>`;
+  if(rd.groupRows.length){
+    h+=`<table><thead><tr><th>${L('유형','Type')}</th><th class="r">${L('금액','Amount')}</th><th class="r">${L('비중','Share')}</th></tr></thead><tbody>`;
+    rd.groupRows.forEach(r=>{ h+=`<tr><td>${L(GROUPS[r.g].ko,GROUPS[r.g].en)}</td><td class="r">${money(r.amount)}</td><td class="r">${r.pct}%</td></tr>`; });
+    h+=`<tr class="total"><td>${L('합계','Total')}</td><td class="r">${money(rd.groupTotal)}</td><td class="r">100%</td></tr></tbody></table>`;
+  } else h+=`<p class="muted" style="font-size:11.5px">${L('이번 달 수납된 시공이 없어요.','No paid jobs this month.')}</p>`;
+  h+=`</div><div>
+        <h3>${L('재시공 · 클레임 내역','Rework & claims')}</h3>`;
+  if(rd.reclaim.length){
+    h+=`<table><thead><tr><th>${L('접수번호','Ticket')}</th><th>${L('차량','Vehicle')}</th><th>${L('구분','Type')}</th><th>${L('사유','Reason')}</th><th class="r">${L('손실액','Loss')}</th></tr></thead><tbody>`;
+    rd.reclaim.forEach(o=>{ h+=`<tr><td>${o.ticket}</td><td>${esc(o.plate)}</td><td>${(o.tags||[]).includes('redo')?L('재시공','Rework'):''}${(o.tags||[]).includes('redo')&&(o.tags||[]).includes('claim')?' · ':''}${(o.tags||[]).includes('claim')?L('클레임','Claim'):''}</td><td>${esc(o.claimNote||o.memo||'-')}</td><td class="r">${money(o.lossAmount||0)}</td></tr>`; });
+    h+=`<tr class="total"><td colspan="4">${L('손실 합계','Total loss')}</td><td class="r">${money(rd.lossTotal)}</td></tr></tbody></table>`;
+  } else h+=`<p class="muted" style="font-size:11.5px">${L('이번 달 재시공·클레임 기록이 없어요.','No rework or claims this month.')}</p>`;
+  h+=`<h3>${L('미수금 내역','Outstanding balances')}</h3>`;
+  if(rd.receivables.length){
+    h+=`<table><thead><tr><th>${L('접수번호','Ticket')}</th><th>${L('차량 · 고객','Vehicle · customer')}</th><th>${L('시공','Job')}</th><th class="r">${L('합계','Total')}</th><th class="r">${L('미수','Balance')}</th><th class="r">${L('경과','Days')}</th></tr></thead><tbody>`;
+    rd.receivables.forEach(o=>{ h+=`<tr><td>${o.ticket}</td><td>${esc(o.plate)} · ${esc(o.customerName)}</td><td>${esc(itemsSummary(o))}</td><td class="r">${money(o.total)}</td><td class="r">${money(balance(o))}</td><td class="r">${Math.max(0,daysSince(o.createdAt))}${L('일','d')}</td></tr>`; });
+    h+=`<tr class="total"><td colspan="4">${L('미수금 합계','Total outstanding')}</td><td class="r">${money(rd.recvTotal)}</td><td></td></tr></tbody></table>`;
+  } else h+=`<p class="muted" style="font-size:11.5px">${L('미수금이 없어요.','No outstanding balances.')}</p>`;
+  h+=`</div></div>`;
+  if(rd.refundOrders.length){
+    h+=`<h3>${L('환불 내역','Refunds')}</h3><table><thead><tr><th>${L('접수번호','Ticket')}</th><th>${L('차량 · 고객','Vehicle · customer')}</th><th>${L('사유','Reason')}</th><th class="r">${L('환불액','Refund')}</th><th>${L('일자','Date')}</th></tr></thead><tbody>`;
+    rd.refundOrders.forEach(o=>{ h+=`<tr><td>${o.ticket}</td><td>${esc(o.plate)} · ${esc(o.customerName)}</td><td>${esc(o.refundNote||'-')}</td><td class="r">${money(o.refund)}</td><td>${fmtDateISO(o.refundedAt)}</td></tr>`; });
+    h+=`<tr class="total"><td colspan="3">${L('환불 합계','Total refunds')}</td><td class="r">${money(rd.refundTotal)}</td><td></td></tr></tbody></table>`;
+  }
+  h+=`<div class="sh-foot"><span>${L('KKULTEM Studio 카케어·썬팅·세차샵 OS · 이 기기에 저장된 기록 기준','KKULTEM Studio Car Care OS · based on records stored on this device')}</span><span>${L('출력일','Printed')} ${fmtDate(todayYmd())}</span></div>
+  </div>`;
+  return h;
+}
+
+/* ================= SETTINGS ================= */
+function settingsHTML(){
+  const s=state.db.settings;
+  return `<div class="page-head"><div><h1>${L('설정 · 연동 안내','Settings & integrations')}</h1><p>${L('매장 정보, 보증 기본값, 관리 주의사항, 백업, 알림 방식 안내까지.','Store info, warranty defaults, care notes, backups and messaging guidance.')}</p></div></div>
+  <div class="set-grid">
+    <div class="set-col">
+      <section class="card pad">
+        <div class="sec-title">${L('매장 정보','Store details')}</div>
+        <div class="logo-row"><span class="logo-prev">${s.logo?`<img src="${s.logo}" alt="">`:'K'}</span><div style="display:flex;gap:6px;flex-wrap:wrap"><label class="btn btn-ghost btn-sm file-btn">${L('로고 변경','Change logo')}<input id="logoInput" type="file" accept="image/*"></label>${s.logo?`<button type="button" class="btn btn-ghost btn-sm" data-act="settings-logo-del">${L('로고 삭제','Remove')}</button>`:''}</div></div>
+        <div class="field-2">
+          <label class="field"><span>${L('매장명 (한국어)','Store name (Korean)')}</span><input id="setName" class="inp" value="${esc(s.name)}"></label>
+          <label class="field"><span>${L('매장명 (영어)','Store name (English)')}</span><input id="setNameEn" class="inp" value="${esc(s.nameEn||'')}"></label>
+          <label class="field"><span>${L('전화번호','Phone')}</span><input id="setPhone" class="inp" value="${esc(s.phone)}"></label>
+          <label class="field"><span>${L('영업시간 (한국어)','Hours (Korean)')}</span><input id="setHours" class="inp" value="${esc(s.hours)}"></label>
+          <label class="field"><span>${L('영업시간 (영어)','Hours (English)')}</span><input id="setHoursEn" class="inp" value="${esc(s.hoursEn||'')}"></label>
+          <label class="field"><span>${L('주소 (한국어)','Address (Korean)')}</span><input id="setAddress" class="inp" value="${esc(s.address)}"></label>
+          <label class="field"><span>${L('주소 (영어)','Address (English)')}</span><input id="setAddressEn" class="inp" value="${esc(s.addressEn||'')}"></label>
+        </div>
+      </section>
+      <section class="card pad">
+        <div class="sec-title">${L('보증 · 운영 기본값','Warranty & operations defaults')}</div>
+        <div class="field-2">
+          <label class="field"><span>${L('썬팅 · PPF · 신차패키지 보증 (개월)','Tint · PPF · package warranty (months)')}</span><input id="setWarrantyLong" class="inp" type="number" min="1" value="${s.warrantyLong}"></label>
+          <label class="field"><span>${L('유리막코팅 보증 (개월)','Ceramic coating warranty (months)')}</span><input id="setWarrantyCoating" class="inp" type="number" min="1" value="${s.warrantyCoating}"></label>
+          <label class="field"><span>${L('광택 · 전장 보증 (개월)','Polish & electronics warranty (months)')}</span><input id="setWarrantyDetail" class="inp" type="number" min="1" value="${s.warrantyDetail}"></label>
+          <label class="field"><span>${L('환율 (₩ per $1, 영어 가격 표시용)','Exchange rate (KRW per $1, for English prices)')}</span><input id="setRate" class="inp" type="number" min="100" value="${s.rate}"></label>
+        </div>
+        <p class="hint">${L('도로교통법 시행령 기준: 앞면 창유리 가시광선 투과율 70% 이상, 운전석 좌우 옆면 40% 이상. 접수 화면에서 농도를 고를 수 있어요.','Road law (KR): windshield visible light transmission 70%+, front side windows 40%+. Pick the shade when checking a car in.')}</p>
+      </section>
+      <section class="card pad">
+        <div class="sec-title">${L('입고 확인서 약관 · 보증 관리 주의사항','Check-in terms & warranty care notes')}</div>
+        <div class="field-2">
+          <label class="field"><span>${L('약관 (한국어)','Terms (Korean)')}</span><textarea id="setTerms" class="inp" rows="5">${esc(s.terms)}</textarea></label>
+          <label class="field"><span>${L('약관 (영어)','Terms (English)')}</span><textarea id="setTermsEn" class="inp" rows="5">${esc(s.termsEn||'')}</textarea></label>
+          <label class="field"><span>${L('관리 주의사항 (한국어)','Care notes (Korean)')}</span><textarea id="setCareNote" class="inp" rows="4">${esc(s.careNote)}</textarea></label>
+          <label class="field"><span>${L('관리 주의사항 (영어)','Care notes (English)')}</span><textarea id="setCareNoteEn" class="inp" rows="4">${esc(s.careNoteEn||'')}</textarea></label>
+        </div>
+        <div class="set-actions"><button type="button" class="btn btn-primary" data-act="settings-save">${L('설정 저장','Save settings')}</button></div>
+      </section>
+    </div>
+    <div class="set-col">
+      <div class="info-card">
+        <h4>${L('1회 무료 맞춤 수정','One free customisation')}</h4>
+        <p>${L('매장에서 쓰다가 불편한 점을 알려 주시면 첫 맞춤 수정 1회는 무료예요. 공통 개선은 언제든 무료로 반영되고, 큰 전용 커스텀은 사전 안내 후 별도 비용으로 진행해요.','Tell us what feels off in daily use — your first customisation is free. Shared improvements are always free; larger bespoke work is quoted in advance.')}</p>
+        <p style="margin-top:6px"><a href="../../studio/#feedback" style="color:var(--brand-ink);font-weight:800">${L('스튜디오 건의함 남기기 →','Leave a request in the Studio inbox →')}</a></p>
+      </div>
+      <div class="info-card">
+        <h4>${L('알림 방식 안내','Messaging options')}</h4>
+        ${state.lang==='ko'?
+          `<ul><li><b>카카오 알림톡</b> — 건당 실비, 세팅 대행 가능</li><li><b>문자 API</b> — 발송 실비 별도</li><li><b>0원 문자</b> — 이 앱의 문구를 복사해 내 폰 문자로 바로 전송</li></ul><p style="margin-top:6px">접수 확인·출고 완료·보증 점검·재시공 안내 문구를 버튼 한 번으로 복사해 카카오톡·문자에 붙여넣으세요.</p>`:
+          `<ul><li><b>Email</b> — copy the message into your mail</li><li><b>WhatsApp</b> — paste into a chat</li><li><b>SMS</b> — text it from your phone</li></ul><p style="margin-top:6px">Copy check-in, pickup, warranty check-up and rework messages with one tap and paste them into your messaging app.</p>`}
+      </div>
+      <section class="card pad">
+        <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
+        <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+        <div class="backup-row" style="margin-top:10px">
+          <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>
+          <label class="btn btn-ghost file-btn">${L('JSON 불러오기','Import JSON')}<input id="backupInput" type="file" accept="application/json,.json"></label>
+        </div>
+        <div class="backup-row" style="margin-top:8px">
+          <button type="button" class="btn btn-ghost" data-act="seed-demo">${L('샘플 데이터 다시 채우기','Reload sample data')}</button>
+          <button type="button" class="btn btn-danger" data-act="reset-all">${L('전체 초기화','Reset everything')}</button>
+        </div>
+      </section>
+      <section class="card pad">
+        <div class="sec-title">${L('앱 정보','About')}</div>
+        <p class="hint" style="margin-top:0">${L('카케어·썬팅·세차샵 OS v1.0 · KKULTEM Studio','Car Care · Tint · Wash Shop OS v1.0 · KKULTEM Studio')}</p>
+        <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
+        <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← KKULTEM Studio</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
+      </section>
+    </div>
+  </div>`;
+}
+
+/* ================= INTAKE ================= */
+function intakeHTML(){
+  const it=state.ui.intake; const today=todayYmd();
+  const sub=it.items.reduce((a,x)=>a+x.qty*x.unit,0);
+  const total=Math.max(0,sub-(it.discount||0));
+  const dueChips=[{v:0,l:L('오늘','Today')},{v:1,l:L('내일','Tomorrow')},{v:2,l:L('모레','+2 days')},{v:3,l:L('3일 후','+3 days')}];
+  const active=it.damage.activeSide;
+  const side=SIDE[active];
+  const sd=it.damage.sides[active];
+  const totalMarks=SIDES.reduce((a,s)=>a+it.damage.sides[s.k].marks.length,0);
+  let h=`<div class="page-head"><div><h1>${L('새 입고 접수','New vehicle check-in')}</h1><p>${L('차량번호 4자리로 단골을 찾고, 6면 흠집 체크·사진·서명까지 — 카운터에서 10초면 끝나요.','Find a regular by the last 4 digits of the plate, tick the 6-side condition map, add photos and a signature — about 10 seconds.')}</p></div></div>
+  <div class="intake-grid"><div class="intake-col">`;
+
+  h+=`<section class="card pad"><div class="sec-title"><span class="step">1</span>${L('차량','Vehicle')}</div>
+    <div class="field-2">
+      <label class="field"><span>${L('차량번호','Plate number')}</span><input id="inPlate" class="inp" value="${esc(it.plate)}" placeholder="${L('예: 31가 4521','e.g. 31가 4521')}" autocomplete="off"></label>
+      <label class="field"><span>${L('주행거리 (km)','Mileage (km)')}</span><input id="inMileage" class="inp" inputmode="numeric" value="${esc(it.mileage)}" placeholder="18400"></label>
+      <label class="field"><span>${L('차종','Model')}</span><input id="inModel" class="inp" value="${esc(it.model)}" placeholder="${L('예: GV70','e.g. GV70')}" autocomplete="off"></label>
+      <label class="field"><span>${L('브랜드','Brand')}</span><input id="inBrand" class="inp" value="${esc(it.brand)}" placeholder="${L('예: 제네시스','e.g. Genesis')}"></label>
+    </div>
+    <div id="vehSuggest" class="suggest"></div>
+    <p class="hint">${L('차량번호 뒤 4자리만 쳐도 단골 차량이 뜨고, 누르면 고객 정보와 흠집 이력이 자동으로 불러와져요.','Type just the last 4 digits and matching vehicles appear; tap one to fill the customer and its history.')}</p>
+  </section>`;
+
+  h+=`<section class="card pad"><div class="sec-title"><span class="step">2</span>${L('고객','Customer')}</div>
+    <div class="field-2">
+      <label class="field"><span>${L('성함','Name')}</span><input id="inName" class="inp" value="${esc(it.name)}" placeholder="${L('예: 김도현','e.g. Jane Kim')}" autocomplete="off"></label>
+      <label class="field"><span>${L('연락처','Phone')}</span><input id="inPhone" class="inp" inputmode="tel" value="${esc(it.phone)}" placeholder="010-0000-0000" autocomplete="off"></label>
+    </div>
+    <div id="custSuggest" class="suggest"></div>
+  </section>`;
+
+  h+=`<section class="card pad"><div class="sec-title"><span class="step">3</span>${L('작업 항목 · 필름/코팅제','Work items · film & coating')}</div>
+    <div class="cat-grid">${CATALOG.map(c=>{ const n=it.items.filter(x=>x.key===c.key).reduce((a,x)=>a+x.qty,0); return `<button type="button" class="chip pchip ${n?'on':''}" data-act="intake-add" data-key="${c.key}"><span>${L(c.ko,c.en)}</span><b>${money(c.price)}</b>${n?`<i class="qbadge">${n}</i>`:''}</button>`; }).join('')}<button type="button" class="chip pchip ghost" data-act="intake-custom"><span>+ ${L('직접 입력','Custom')}</span><b>${L('품목명 작성','type name')}</b></button></div>
+    ${it.items.length? `<div class="lines">${it.items.map((x,i)=>lineHTML(x,i)).join('')}</div>` : `<div class="empty-line">${L('위 항목을 눌러 담아 주세요. 썬팅·PPF·유리막은 브랜드·농도·로트를 함께 적고, 신차패키지는 항목을 각각 나눠 담으면 누락이 없어요.','Tap the items above. For tint, PPF and coating add brand, shade and lot; split a new-car package into separate lines so nothing is missed.')}</div>`}
+  </section>`;
+
+  h+=`<section class="card pad"><div class="sec-title"><span class="step">4</span>${L('출고 예정일','Ready date')}</div>
+    <div class="chips">${dueChips.map(d=>`<button type="button" class="chip ${it.dueDate===addDays(today,d.v)?'on':''}" data-act="intake-due" data-v="${d.v}">${d.l}</button>`).join('')}<input id="inDue" type="date" class="inp date-inp" value="${it.dueDate}"></div>
+  </section>`;
+
+  h+=`</div><div class="intake-col">`;
+
+  h+=`<section class="card pad"><div class="sec-title"><span class="step">5</span>${L('기존 흠집 · 손상 체크맵 (6면)','Pre-existing damage map (6 sides)')}</div>
+    <p class="hint" style="margin-top:0;margin-bottom:10px">${L('고객과 함께 차를 돌며 확인한 흠집을 부위별로 체크해요. 접수 기록·사진·서명이 나중 분쟁 때 증거가 돼요.','Walk around the car with the customer and tick what you see. The record, photos and signature become your evidence later.')}</p>
+    <div class="dmg-grid">${SIDES.map(s=>{ const n=it.damage.sides[s.k].marks.length+(it.damage.sides[s.k].memo?1:0); return `<button type="button" class="dmg-side ${active===s.k?'on':''}" data-act="intake-side" data-v="${s.k}"><span>${L(s.ko,s.en)}</span><b class="${n?'':'zero'}">${n||0}</b></button>`; }).join('')}</div>
+    <div class="dmg-body">
+      <div class="dmg-side-lbl">${L(side.ko,side.en)} · ${L('흠집 체크','Tick marks')}</div>
+      <div class="chips">${side.marks.map(k=>`<button type="button" class="chip ${sd.marks.includes(k)?'on':''}" data-act="intake-mark" data-k="${k}">${markLabel(k)}</button>`).join('')}</div>
+      <label class="field mt"><span>${L(side.ko+' 메모 (위치·크기)','Note for '+side.en+' (where & size)')}</span><input id="inDamageMemo" class="inp" value="${esc(sd.memo)}" placeholder="${L('예: 앞범퍼 좌측 2cm 스크래치','e.g. 2cm scratch, front bumper left')}"></label>
+    </div>
+    ${totalMarks||it.memo?`<div class="dmg-sum"><span class="pill st-work">${L('기록된 흠집 '+totalMarks+'개',''+totalMarks+' mark(s) recorded')}</span>${SIDES.filter(s=>it.damage.sides[s.k].marks.length).map(s=>`<span class="pill st-paid">${L(s.ko,s.en)}: ${it.damage.sides[s.k].marks.map(markLabel).join('·')}</span>`).join('')}</div>`:''}
+    <label class="field mt"><span>${L('입고 메모 (고객 요청·주의사항)','Check-in note (requests & cautions)')}</span><textarea id="inMemo" class="inp" rows="2" placeholder="${L('예: 열선 주의, 기존 스크래치 폴리싱 제외','e.g. mind the defroster, do not polish the existing scratch')}">${esc(it.memo)}</textarea></label>
+  </section>`;
+
+  h+=`<section class="card pad"><div class="sec-title"><span class="step">6</span>${L('사진 첨부 (최대 8장)','Photos (up to 8)')}</div>
+    <div class="photo-row">${it.photos.map((p,i)=>`<div class="photo"><img src="${p}" alt=""><button type="button" data-act="intake-photo-del" data-i="${i}" aria-label="remove">×</button></div>`).join('')}${it.photos.length<8?`<label class="photo-add"><input id="photoInput" type="file" accept="image/*" capture="environment" multiple hidden><span class="plus">+</span><small>${L('촬영 / 첨부','Camera / file')}</small></label>`:''}</div>
+    <p class="hint">${L('사진은 자동으로 줄여서(최대 900px) 이 기기에만 저장해요.','Photos are resized (max 900px) and stored on this device only.')}</p>
+  </section>`;
+
+  h+=`<section class="card pad"><div class="sec-title"><span class="step">7</span>${L('결제','Payment')}</div>
+    <div class="seg">${[[1,L('선불 결제','Pay now')],[0,L('출고 시 후불','Pay at pickup')]].map(([v,l])=>`<button type="button" class="${(it.payNow?1:0)===v?'on':''}" data-act="intake-paynow" data-v="${v}">${l}</button>`).join('')}</div>
+    ${it.payNow?`<div class="pay-methods">${PAY_ORDER.map(m=>`<button type="button" class="pm ${it.payMethod===m?'on':''}" data-act="intake-paymethod" data-v="${m}"><b>${L(PAY[m].sKo,PAY[m].sEn)}</b><span>${L(PAY[m].ko,PAY[m].en)}</span></button>`).join('')}</div>`:''}
+    ${it.payNow&&it.payMethod==='cash'?`<div class="cashrc"><span class="lbl">${L('현금영수증','Cash receipt')}</span><div class="seg sm">${[['issued',L('발급 (오늘)','Issued (today)')],['none',L('미발급','Not issued')]].map(([v,l])=>`<button type="button" class="${it.cashReceipt===v?'on':''}" data-act="intake-cashreceipt" data-v="${v}">${l}</button>`).join('')}</div></div>`:''}
+  </section>`;
+
+  h+=`<section class="card pad"><div class="sec-title"><span class="step">8</span>${L('고객 입고 확인 · 서명','Customer check-in confirmation & signature')}</div>
+    <div class="sig-wrap"><canvas id="sigPad" width="640" height="200"></canvas>${it.signature?'':`<span class="sig-ph">${L('손가락이나 마우스로 서명해 주세요','Sign with your finger or mouse')}</span>`}<button type="button" class="sig-clear" data-act="intake-sig-clear">${L('지우기','Clear')}</button></div>
+    <label class="check"><input type="checkbox" id="inConsent" ${it.consent?'checked':''}><span>${L('입고 시 확인한 기존 흠집·손상과 시공 항목(브랜드·농도·금액), 보증·관리 주의사항을 고객에게 고지했고 고객이 확인·동의했습니다.','I explained the noted condition, the work items (brand, shade, price) and the warranty & care notes to the customer, who reviewed and agreed.')}</span></label>
+  </section>`;
+
+  h+=`<div class="save-bar card"><div class="save-line"><span>${L('합계','Total')}</span><strong id="sumTotal">${money(total)}</strong></div>
+    <div class="save-sub"><span>${L('항목 합계','Subtotal')} <b id="sumSub">${money(sub)}</b></span><label class="disc">${L('할인','Discount')} <input id="inDiscount" type="number" inputmode="numeric" value="${it.discount?it.discount:''}" placeholder="0"></label></div>
+    <div class="save-btns"><button type="button" class="btn btn-ghost" data-act="intake-reset">${L('비우기','Clear form')}</button><button type="button" class="btn btn-primary btn-lg" data-act="intake-save">${L('접수 저장 · 입고 확인서 발급','Save & issue check-in sheet')}</button></div>
+  </div>`;
+
+  h+=`</div></div>`;
+  return h;
+}
+
+function lineHTML(x,i){
+  const c=x.key?CAT[x.key]:null;
+  return `<div class="line-wrap"><div class="line">${x.key?`<span class="line-name">${esc(itemName(x))}</span>`:`<input class="inp item-name-input" data-idx="${i}" value="${esc(x.ko)}" placeholder="${L('품목명','Item name')}">`}<div class="qty"><button type="button" data-act="intake-qty" data-i="${i}" data-d="-1" aria-label="minus">−</button><span>${x.qty}</span><button type="button" data-act="intake-qty" data-i="${i}" data-d="1" aria-label="plus">+</button></div><label class="unit"><input class="inp unit-input" data-idx="${i}" type="number" inputmode="numeric" value="${x.unit}"><span>${L('원','KRW')}</span></label><b class="line-tot" id="lineTot-${i}">${money(x.qty*x.unit)}</b><button type="button" class="line-del" data-act="intake-remove" data-i="${i}" aria-label="remove">×</button></div>${c&&c.film?`<div class="line-film"><input class="inp brand-input" data-idx="${i}" value="${esc(x.brand||'')}" placeholder="${L('브랜드 (예: LLumar)','Brand (e.g. LLumar)')}">${c.shade?`<select class="inp shade-select" data-idx="${i}" aria-label="shade">${SHADES.map(s=>`<option value="${s}" ${x.shade===s?'selected':''}>${s?s:L('농도 선택','Shade')}</option>`).join('')}</select>`:`<input class="inp" value="${L('유리막·PPF','Coating / PPF')}" disabled>`}<input class="inp lot-input" data-idx="${i}" value="${esc(x.lot||'')}" placeholder="${L('로트 / 시리얼','Lot / serial')}"></div>`:''}</div>`;
+}
+
+/* ============================================================
+   MESSAGES · DOCUMENTS · MODALS
+   ============================================================ */
+function storeName(){ const s=state.db.settings; return L(s.name, s.nameEn||s.name); }
+function buildMessage(type,o){
+  const s=state.db.settings;
+  const sn=storeName(), ph=s.phone, hours=L(s.hours,s.hoursEn||s.hours), addr=L(s.address,s.addressEn||s.address);
+  const name=o.customerName, tk=o.ticket, bal=balance(o);
+  const plate=o.plate, summ=itemsSummary(o);
+  if(type==='intake'){
+    if(state.lang==='en'){
+      return `[${sn}] Hi ${name}, your ${plate} (${o.model||''}) is checked in — ticket ${tk}.\nWork: ${summ}\nTotal: ${money(o.total)} ${bal>0?'(due at pickup)':'(paid)'}\nReady date: ${fmtDate(o.dueDate,false)}\n${o.memo?'Note: '+o.memo+'\n':''}We'll message you when it's ready. ${ph}`;
+    }
+    return `[${sn}] ${name}님, ${plate}(${o.model||''}) 입고 접수번호 ${tk}로 접수 완료했어요.\n시공: ${summ}\n합계: ${money(o.total)} ${bal>0?'(출고 시 결제)':'(결제 완료)'}\n출고 예정일: ${fmtDate(o.dueDate)}\n${o.memo?'메모: '+o.memo+'\n':''}완료되면 문자로 알려드릴게요. 문의 ${ph}`;
+  }
+  if(type==='ready'){
+    if(state.lang==='en'){
+      return `[${sn}] Hi ${name}, your ${plate} is ready for pickup — ticket ${tk}.\nWork: ${summ}\n${bal>0?'Balance due at pickup: '+money(bal)+'\n':''}Please check for bubbles or defects within 24 hours of pickup.\nHours: ${hours}\nAddress: ${addr}\nQuestions? ${ph}`;
+    }
+    return `[${sn}] ${name}님, ${plate} 차량 시공이 완료되어 출고 준비됐어요. (접수번호 ${tk})\n시공: ${summ}\n${bal>0?'출고 시 결제 금액: '+money(bal)+'\n':''}출고 후 24시간 안에 기포·이물·작동 상태를 꼭 확인해 주세요.\n영업시간: ${hours}\n위치: ${addr}\n문의 ${ph}`;
+  }
+  if(type==='check6'||type==='check12'){
+    const months=type==='check6'?6:12;
+    const info=o.warranty?warrantyInfo(o):null;
+    const exp=info?fmtDate(info.expires,false):'-';
+    if(state.lang==='en'){
+      return `[${sn}] Hi ${name}, your ${plate} (${summ}) is due for its ${months}-month check-up.\nWe'll inspect the surface, film edges and coating condition free of charge — reply to book a time.\nWarranty expires ${exp}.\nHours: ${hours} · ${ph}`;
+    }
+    return `[${sn}] ${name}님, ${plate} 차량 ${summ} 시공 후 ${months}개월 점검이 도래했어요.\n무상 점검·리터치를 예약해 주세요. 표면·필름 가장자리·코팅 상태를 확인해 드려요.\n보증 만료일: ${exp}\n영업시간: ${hours} · 문의 ${ph}`;
+  }
+  return '';
+}
+
+/* ---------- order modal ---------- */
+function orderModalHTML(id){
+  const o=findOrder(id); if(!o) return '<div class="m-head"><h3>Not found</h3></div>';
+  const bal=balance(o);
+  const nextSt=FLOW[FLOW.indexOf(o.status)+1];
+  const payLabel=o.payMethod?L(PAY[o.payMethod].ko,PAY[o.payMethod].en):(bal>0?L('미결제','Unpaid'):'-');
+  const winfo=o.warranty?warrantyInfo(o):null;
+  const dl=damageList(o);
+  let h=`<div class="m-head"><div><h3>${o.ticket} ${statusPill(o.status)}</h3><div class="sub">${esc(o.plate)} · ${esc(o.brand||'')} ${esc(o.model||'')} · ${esc(o.customerName)} · ${esc(o.customerPhone||'')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>`;
+  h+=`<div class="kv">
+    <div><small>${L('차량 · 주행거리','Vehicle · mileage')}</small><b>${esc(o.plate)}${o.mileage?' · '+Number(o.mileage).toLocaleString()+' km':''}</b></div>
+    <div><small>${L('접수 · 출고 예정','Checked in · due')}</small><b>${fmtDateTime(o.createdAt)} → ${fmtDate(o.dueDate,false)}</b></div>
+    <div><small>${L('결제','Payment')}</small><b>${payLabel}${o.paidAt?' · '+fmtDateISO(o.paidAt):''}</b></div>
+    <div><small>${L('출고 완료일','Picked up')}</small><b>${o.pickedUpAt?fmtDateISO(o.pickedUpAt):'-'}</b></div>
+  </div>`;
+  if(o.cashReceipt) h+=`<p class="hint" style="margin-top:6px">${o.cashReceipt==='issued'? L('현금영수증 발급일: '+(o.cashReceiptDate||fmtDateISO(o.paidAt)), 'Cash receipt issued: '+(o.cashReceiptDate||fmtDateISO(o.paidAt))) : L('현금영수증 미발급','Cash receipt not issued')}</p>`;
+
+  h+=`<div class="m-sec"><h4>${L('시공 항목 · 제품','Work items · products')}</h4><table class="m-items">${o.items.map(x=>{ const ft=filmTag(x); return `<tr><td>${esc(itemName(x))} × ${x.qty}${ft?`<br><small style="color:var(--muted);font-size:11.5px">${esc(ft)}</small>`:''}</td><td>${money(x.qty*x.unit)}</td></tr>`; }).join('')}</table>
+    <div class="tot-box"><div class="tot-row"><span>${L('항목 합계','Subtotal')}</span><span>${money(o.subtotal)}</span></div>${o.discount?`<div class="tot-row"><span>${L('할인','Discount')}</span><span>−${money(o.discount)}</span></div>`:''}<div class="tot-row big"><span>${L('합계','Total')}</span><span>${money(o.total)}</span></div><div class="tot-row"><span>${L('수납액','Paid')}</span><span>${money(o.paid||0)}</span></div>${o.refund?`<div class="tot-row"><span>${L('환불','Refund')}</span><span>−${money(o.refund)}</span></div>`:''}${bal>0?`<div class="tot-row rem"><span>${L('미수금','Balance due')}</span><span>${money(bal)}</span></div>`:''}</div></div>`;
+
+  if(bal>0){
+    h+=`<div class="m-sec"><h4>${L('수납 (미수금 '+money(bal)+')','Collect ('+money(bal)+' due)')}</h4><div class="chips">${PAY_ORDER.map(m=>`<button type="button" class="chip" data-act="order-pay" data-id="${o.id}" data-m="${m}">${L(PAY[m].ko,PAY[m].en)}</button>`).join('')}</div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input id="orderPayAmt" class="inp" style="flex:1;min-width:110px" type="number" inputmode="numeric" value="${bal}" aria-label="partial amount"><button type="button" class="btn btn-ghost btn-sm" data-act="order-pay-partial" data-id="${o.id}">${L('입력한 금액만 수납 (카드)','Collect entered amount (card)')}</button></div></div>`;
+  }
+  if((o.paid||0)>0 && o.payMethod==='cash' && o.cashReceipt!=='issued'){
+    h+=`<div class="m-sec"><button type="button" class="btn btn-soft btn-sm" data-act="order-cashrc" data-id="${o.id}">${L('현금영수증 발급 처리','Mark cash receipt issued')}</button></div>`;
+  }
+
+  if(dl.length||o.memo||(o.photos&&o.photos.length)||o.signature){
+    h+=`<div class="m-sec"><h4>${L('입고 당시 상태 · 메모','Condition at check-in')}</h4>`;
+    if(dl.length) h+=`<div class="chips" style="margin-bottom:7px">${dl.map(x=>`<span class="pill st-work" style="white-space:normal">${esc(x.label)}: ${esc(x.marks.join('·')||'-')}${x.memo?' — '+esc(x.memo):''}</span>`).join('')}</div>`;
+    if(o.memo) h+=`<p style="font-size:13px;margin-bottom:5px"><b>${L('메모','Note')}:</b> ${esc(o.memo)}</p>`;
+    if(o.photos&&o.photos.length) h+=`<div class="photo-mini" style="margin-top:6px">${o.photos.map(p=>`<img src="${p}" alt="">`).join('')}</div>`;
+    if(o.signature) h+=`<div style="margin-top:7px"><img class="sig-img" src="${o.signature}" alt="signature"></div>`;
+    h+=`</div>`;
+  }
+
+  h+=`<div class="m-sec"><h4>${L('검수 체크 (기포 · 열선 · 전장)','QC check (bubbles · defroster · electrics)')}</h4><div class="chips">${QC.map(q=>`<button type="button" class="chip ${o.qc[q.k]?'on':''}" data-act="order-qc" data-id="${o.id}" data-k="${q.k}">${o.qc[q.k]?'✓ ':''}${L(q.ko,q.en)}</button>`).join('')}</div></div>`;
+
+  h+=`<div class="m-sec"><h4>${L('전자 보증서','Digital warranty')}</h4>`;
+  if(o.warranty){
+    h+=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap"><span><b>${o.warranty.no}</b> · ${o.warranty.months}${L('개월',' mo')} · ${L('만료','expires')} ${fmtDate(winfo.expires,false)}</span><span class="pill ${warrantyBucketCls(winfo.bucket)}">${warrantyBucketLabel(winfo.bucket)}</span></div>
+    <div class="m-actions" style="margin-top:8px"><button type="button" class="btn btn-soft btn-sm" data-act="warranty-view" data-id="${o.id}">${L('보증서 보기 · 인쇄','View · print')}</button>${winfo.dueKind?`<button type="button" class="btn btn-ghost btn-sm" data-act="warranty-msg" data-id="${o.id}">${L('점검 안내 문구','Check-up message')}</button>`:''}</div>`;
+  } else if(o.status==='done' && defaultWarrantyMonths(o)>0){
+    h+=`<p class="hint" style="margin-top:0">${L('출고 완료 건이에요. 전자 보증서를 발급하면 6개월·1년 점검 대상으로 자동 분류돼요.','This job is complete. Issue the digital warranty to add it to 6-month / 1-year check-ups.')}</p><div class="m-actions" style="margin-top:8px"><button type="button" class="btn btn-primary btn-sm" data-act="warranty-issue" data-id="${o.id}">${L('전자 보증서 발급','Issue warranty')}</button></div>`;
+  } else {
+    h+=`<p class="hint" style="margin-top:0">${defaultWarrantyMonths(o)>0? L('출고 완료 후 전자 보증서를 발급할 수 있어요. (기본 '+defaultWarrantyMonths(o)+'개월)','A digital warranty can be issued once the car is picked up ('+defaultWarrantyMonths(o)+' months default).') : L('이 시공은 보증 대상이 아니에요.','This service has no warranty coverage.')}</p>`;
+  }
+  h+=`</div>`;
+
+  h+=`<div class="m-sec"><h4>${L('재시공 · 클레임 기록','Rework / claim log')}</h4><div class="tag-btns"><button type="button" class="tag-btn reclean ${(o.tags||[]).includes('redo')?'on':''}" data-act="order-tag" data-id="${o.id}" data-tag="redo">${L('재시공','Rework')}</button><button type="button" class="tag-btn claim ${(o.tags||[]).includes('claim')?'on':''}" data-act="order-tag" data-id="${o.id}" data-tag="claim">${L('클레임','Claim')}</button></div>
+    <label class="field" style="margin-top:8px"><span>${L('사유','Reason')}</span><input id="orderClaimNote" class="inp" value="${esc(o.claimNote||'')}" placeholder="${L('예: 측후면 먼지 유입 2곳 — 재시공 1회','e.g. dust in rear film, 2 spots — redo once')}"></label>
+    <label class="field" style="margin-top:8px"><span>${L('손실액 (재료비 + 인건비)','Loss amount (materials + labour)')}</span><input id="orderLoss" class="inp" type="number" inputmode="numeric" value="${o.lossAmount||''}" placeholder="120000"></label></div>`;
+
+  if(o.history&&o.history.length){
+    h+=`<div class="m-sec"><h4>${L('진행 이력','Status history')}</h4><ul class="timeline">${o.history.slice().reverse().map(x=>`<li><span>${statusLabel(x.status)}</span><span>${fmtDateTime(x.ts)}</span></li>`).join('')}</ul></div>`;
+  }
+
+  h+=`<div class="m-actions">`;
+  if(nextSt) h+=`<button type="button" class="btn btn-primary" data-act="order-next" data-id="${o.id}">${nextLabel(o.status)}</button>`;
+  h+=`<button type="button" class="btn btn-soft" data-act="order-msg" data-id="${o.id}">${L('알림 문구','Message')}</button>`;
+  h+=`<button type="button" class="btn btn-ghost" data-act="order-receipt" data-id="${o.id}">${L('입고 확인서','Check-in sheet')}</button>`;
+  if((o.paid||0)>0 && !o.refund) h+=`<button type="button" class="btn btn-ghost" data-act="order-refund" data-id="${o.id}">${L('환불 처리','Refund')}</button>`;
+  h+=`<button type="button" class="btn btn-danger" data-act="order-delete" data-id="${o.id}">${L('삭제','Delete')}</button>`;
+  h+=`</div>`;
+  return h;
+}
+
+/* ---------- message modal ---------- */
+function msgModalHTML(m){
+  const o=findOrder(m.orderId); if(!o) return '';
+  const st=m.stage||'ready';
+  const text=buildMessage(st,o);
+  const stages=m.stages||['intake','ready'];
+  const titles={intake:L('접수 확인 문구','Check-in confirmation'), ready:L('출고 완료 안내 문구','Ready-for-pickup message'), check6:L('6개월 점검 안내 문구','6-month check-up message'), check12:L('1년 점검 안내 문구','1-year check-up message')};
+  let h=`<div class="m-head"><div><h3>${titles[st]||''}</h3><div class="sub">${o.ticket} · ${esc(o.plate)} · ${esc(o.customerName)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>`;
+  if(stages.length>1) h+=`<div class="stage-tabs">${stages.map(v=>`<button type="button" class="chip ${st===v?'on':''}" data-act="msg-stage" data-v="${v}">${titles[v]||v}</button>`).join('')}</div>`;
+  h+=`<textarea id="msgText" class="msg-box" readonly>${esc(text)}</textarea>`;
+  h+=`<p class="hint">${state.lang==='ko'? '복사해서 카카오톡·문자에 붙여넣으세요. (외부 유료 API 없이 0원 운영)' : 'Copy and paste into Email, WhatsApp or SMS. (No paid API needed.)'}</p>`;
+  h+=`<div class="m-actions"><button type="button" class="btn btn-primary" data-act="msg-copy">${L('문구 복사','Copy message')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+  return h;
+}
+
+/* ---------- check-in sheet (digital receipt) ---------- */
+function receiptPaperHTML(o){
+  const s=state.db.settings;
+  const sn=storeName();
+  const addr=L(s.address, s.addressEn||s.address);
+  const terms=L(s.terms, s.termsEn||s.terms);
+  const bal=balance(o);
+  const paidTxt=bal<=0&&(o.paid||0)>0? L('결제 완료','Paid') : (bal>0? L('미수금 '+money(bal)+' (출고 시 결제)','Balance '+money(bal)+' due at pickup') : '-');
+  const dl=damageList(o);
+  return `<div class="rpaper">
+    <div class="p-head"><div><strong>${esc(sn)}</strong><small>${esc(s.phone)} · ${esc(addr)}</small></div><div class="p-tno"><small>${L('입고번호','Check-in No.')}</small><b>${o.ticket}</b></div></div>
+    <div class="p-title">${L('차량 입고 확인서','Vehicle Check-in Confirmation')}</div>
+    <div class="p-grid">
+      <div><small>${L('차량번호 · 차종','Plate · model')}</small>${esc(o.plate)} · ${esc(o.brand||'')} ${esc(o.model||'')}</div>
+      <div><small>${L('고객 · 연락처','Customer · phone')}</small>${esc(o.customerName)} · ${esc(o.customerPhone||'-')}</div>
+      <div><small>${L('입고일','Checked in')}</small>${fmtDateTime(o.createdAt)}</div>
+      <div><small>${L('출고 예정일','Ready date')}</small>${fmtDate(o.dueDate)}</div>
+      <div><small>${L('주행거리','Mileage')}</small>${o.mileage?Number(o.mileage).toLocaleString()+' km':'-'}</div>
+      <div><small>${L('결제 상태','Payment')}</small>${paidTxt}</div>
+    </div>
+    <table>${o.items.map(x=>{ const ft=filmTag(x); return `<tr><td>${esc(itemName(x))} × ${x.qty}${ft?` <span style="color:#64748b">[${esc(ft)}]</span>`:''}</td><td>${money(x.qty*x.unit)}</td></tr>`; }).join('')}<tr><td><b>${L('합계','Total')}</b></td><td><b>${money(o.total)}</b></td></tr></table>
+    <div class="m-sec"><small style="font-size:10.5px;color:var(--muted);font-weight:700">${L('입고 당시 기존 흠집 · 손상','Pre-existing damage at check-in')}</small>
+      ${dl.length? dl.map(x=>`<div style="font-size:11.5px;margin-top:3px"><b>${esc(x.label)}</b> ${esc(x.marks.join(' · '))}${x.memo?' — '+esc(x.memo):''}</div>`).join('') : `<div style="font-size:11.5px;margin-top:3px">${L('기록된 흠집 없음','No marks recorded')}</div>`}
+    </div>
+    ${o.memo?`<div class="m-sec"><small style="font-size:10.5px;color:var(--muted);font-weight:700">${L('입고 메모','Check-in note')}</small><div style="font-size:11.5px;font-weight:700">${esc(o.memo)}</div></div>`:''}
+    <div class="p-sig"><div style="font-size:10px;color:var(--muted)">${L('사진 첨부 ','Photos ')}${(o.photos||[]).length}${L('장','')} · ${L('기록 흠집 '+damageCount(o)+'개',''+damageCount(o)+' mark(s)')}</div>${o.signature?`<div style="text-align:right"><small style="font-size:10px;color:var(--muted);display:block">${L('고객 확인 서명','Customer signature')}</small><img src="${o.signature}" alt="signature"></div>`:''}</div>
+    <div class="p-terms">${esc(terms)}</div>
+    <div class="p-terms" style="border-top:0;padding-top:2px">${L('※ 썬팅 농도 기준: 앞면 창유리 70% 이상, 운전석 좌우 옆면 40% 이상(도로교통법 시행령 제28조). 고객 요청 농도로 시공한 경우 단속·검사 책임은 고객에게 있습니다.','Ref. Tint limits: windshield 70%+, front side windows 40%+ (Road Traffic Act Enforcement Decree Art. 28). At the customer\'s requested shade, compliance is the customer\'s responsibility.')}</div>
+  </div>`;
+}
+function receiptModalHTML(id){
+  const o=findOrder(id); if(!o) return '';
+  return `<div class="m-head"><div><h3>${L('전자 입고 확인서','Digital check-in sheet')}</h3><div class="sub">${o.ticket} · ${esc(o.plate)} · ${esc(o.customerName)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="m-sec" style="margin-top:0">${receiptPaperHTML(o)}</div>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="receipt-print" data-id="${o.id}">${L('입고 확인서 인쇄 / PDF','Print / PDF')}</button><button type="button" class="btn btn-soft" data-act="receipt-copy" data-id="${o.id}">${L('접수 확인 문구 복사','Copy confirmation')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+
+/* ---------- warranty document ---------- */
+function warrantyPaperHTML(o){
+  const s=state.db.settings;
+  const sn=storeName();
+  const addr=L(s.address, s.addressEn||s.address);
+  const w=o.warranty; const info=warrantyInfo(o);
+  const care=L(s.careNote, s.careNoteEn||s.careNote);
+  const dl=damageList(o);
+  const wItems=o.items.filter(x=>x.key && itemWarrantyMonths(x.key)>0);
+  const rows=(wItems.length?wItems:o.items);
+  return `<div class="wpaper">
+    <div class="p-head"><div><strong>${esc(sn)}</strong><small>${esc(s.phone)} · ${esc(addr)}</small></div><div class="p-tno"><small>${L('보증서 번호','Certificate No.')}</small><b>${w.no}</b></div></div>
+    <div class="p-title">${L('전자 품질보증서 · 보증 기간·점검 안내','Electronic Warranty Certificate')}</div>
+    <div class="p-grid">
+      <div><small>${L('차량번호','Plate')}</small>${esc(o.plate)}</div>
+      <div><small>${L('차종 · 브랜드','Model · brand')}</small>${esc(o.brand||'')} ${esc(o.model||'')}</div>
+      <div><small>${L('고객','Customer')}</small>${esc(o.customerName)}</div>
+      <div><small>${L('연락처','Phone')}</small>${esc(o.customerPhone||'-')}</div>
+      <div><small>${L('시공일','Applied')}</small>${fmtDate(w.startDate)}</div>
+      <div><small>${L('보증 기간','Warranty term')}</small>${w.months}${L('개월',' months')}</div>
+      <div><small>${L('보증 만료일','Expires')}</small>${fmtDate(info.expires)}</div>
+      <div><small>${L('주행거리','Mileage at service')}</small>${o.mileage?Number(o.mileage).toLocaleString()+' km':'-'}</div>
+      <div><small>${L('입고번호','Check-in No.')}</small>${o.ticket}</div>
+    </div>
+    <table><thead><tr><th>${L('시공 부위 · 항목','Area · item')}</th><th>${L('브랜드','Brand')}</th><th>${L('농도','Shade')}</th><th>${L('로트 · 시리얼','Lot / serial')}</th><th class="r">${L('금액','Amount')}</th></tr></thead><tbody>
+      ${rows.map(x=>`<tr><td>${esc(itemName(x))}${x.qty>1?' ×'+x.qty:''}</td><td>${esc(x.brand||'-')}</td><td>${esc(x.shade||'-')}</td><td>${esc(x.lot||'-')}</td><td class="r">${money(x.qty*x.unit)}</td></tr>`).join('')}
+      <tr class="total"><td colspan="4"><b>${L('시공 금액 합계','Total')}</b></td><td class="r"><b>${money(o.total)}</b></td></tr>
+    </tbody></table>
+    <div class="w-sec"><h5>${L('보증 범위','Coverage')}</h5><p>${L('정상 사용 조건에서 발생하는 기포·박리·들뜸·변색 등 제품 및 시공 하자. 보증 기간 내 6개월·1년 정기 점검을 받은 경우 유효합니다. 사고·외부 충격·자동세차·연마제·강알칼리 세제 사용으로 생긴 손상은 제외됩니다.','Bubbling, peeling, lifting or discolouration from product or workmanship under normal use. Valid when the 6-month and 1-year inspections are completed within the term. Excludes accident, impact, automatic car wash, abrasives or harsh alkaline cleaners.')}</p></div>
+    <div class="w-sec"><h5>${L('관리 주의사항','Care notes')}</h5><p>${esc(care)}</p></div>
+    <div class="w-sec"><h5>${L('시공 전 기존 손상 기록','Pre-existing damage record')}</h5><p>${dl.length? esc(dl.map(x=>x.label+' '+x.marks.join('·')+(x.memo?' ('+x.memo+')':'')).join(' / ')) : L('기록 없음','None recorded')} · ${L('사진 '+(o.photos||[]).length+'장',''+((o.photos||[]).length)+' photo(s)')}</p></div>
+    <div class="p-sig"><div>${L('발급일','Issued')} ${fmtDate(w.startDate)}<br>${L('발급 매장','Issued by')} ${esc(sn)}</div><div style="text-align:right">${L('입고 확인 서명','Check-in signature')}<br>${o.signature?`<img src="${o.signature}" alt="signature">`:''}</div></div>
+  </div>`;
+}
+function warrantyViewModalHTML(id){
+  const o=findOrder(id); if(!o||!o.warranty) return '';
+  const info=warrantyInfo(o);
+  return `<div class="m-head"><div><h3>${L('전자 보증서','Digital warranty')}</h3><div class="sub">${o.warranty.no} · ${esc(o.plate)} · ${esc(o.customerName)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="m-sec" style="margin-top:0">${warrantyPaperHTML(o)}</div>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="warranty-print" data-id="${o.id}">${L('보증서 인쇄 / PDF (A4)','Print / PDF (A4)')}</button>${info.dueKind?`<button type="button" class="btn btn-soft" data-act="warranty-msg" data-id="${o.id}">${L('점검 안내 문구','Check-up message')}</button>`:''}<button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+function warrantyIssueModalHTML(id){
+  const o=findOrder(id); if(!o) return '';
+  const def=defaultWarrantyMonths(o)||12;
+  return `<div class="m-head"><div><h3>${L('전자 보증서 발급','Issue digital warranty')}</h3><div class="sub">${o.ticket} · ${esc(o.plate)} · ${esc(o.customerName)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <p class="hint" style="margin-top:0">${L('차량번호·시공 부위·브랜드·농도·로트·사전 손상 기록이 자동으로 들어가요. 보증 시작일은 오늘이에요.','Plate, areas, brand, shade, lot and the pre-existing damage record are filled in automatically. The warranty starts today.')}</p>
+  <label class="field" style="margin-top:10px"><span>${L('보증 기간 (개월)','Warranty term (months)')}</span><input id="wMonths" class="inp" type="number" min="1" max="240" value="${def}"></label>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="warranty-issue-save" data-id="${o.id}">${L('보증서 발급','Issue warranty')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
+}
+
+/* ---------- vehicle / customer / pass modals ---------- */
+function vehicleModalHTML(id){
+  const v=findVehicle(id); if(!v) return '';
+  const c=findCustomer(v.customerId);
+  const orders=state.db.orders.filter(o=>o.vehicleId===id).slice().sort((a,b)=>a.createdAt<b.createdAt?1:-1);
+  const passes=state.db.passes.filter(p=>p.vehicleId===id);
+  const st=vehicleStats(v);
+  return `<div class="m-head"><div><h3>${esc(v.plate)}</h3><div class="sub">${esc(v.brand||'')} ${esc(v.model||'')} · ${esc(c?c.name:'')} · ${esc(c?c.phone:'')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="kv"><div><small>${L('누적 시공','Total jobs')}</small><b>${L(st.n+'회 · '+money(st.spend), st.n+' jobs · '+money(st.spend))}</b></div><div><small>${L('주행거리','Mileage')}</small><b>${v.mileage?Number(v.mileage).toLocaleString()+' km':'-'}</b></div><div><small>${L('보증서','Warranties')}</small><b>${st.warr}${L('건','')}</b></div><div><small>${L('최근 방문','Last visit')}</small><b>${st.last?fmtDate(ymd(new Date(st.last.createdAt))):'-'}</b></div></div>
+  ${passes.length?`<div class="m-sec"><h4>${L('다회권','Passes')}</h4>${passes.map(p=>{ const isCount=p.type==='count'; return `<div class="tot-row" style="font-size:13px;display:flex;justify-content:space-between;padding:4px 0"><span>${esc(p.name)}</span><b>${isCount? p.remaining+' / '+p.totalCount+L('회',' uses') : money(p.remainingAmount)+' / '+money(p.amount)}</b></div>`; }).join('')}</div>`:''}
+  <div class="m-sec"><h4>${L('시공 이력','Service history')}</h4>${orders.length? orders.map(o=>`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${o.ticket}</span>${statusPill(o.status)}${o.warranty?`<span class="pill st-ready">${L('보증','Warranty')}</span>`:''}</div><div class="lrow-sub">${esc(itemsSummary(o))} · ${fmtDate(ymd(new Date(o.createdAt)))}</div></div><div class="lrow-right"><span class="lrow-amt">${money(o.total)}</span></div></div>`).join('') : `<div class="empty">${L('이력 없음','No jobs yet')}</div>`}</div>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="veh-intake" data-id="${v.id}">${L('이 차량으로 입고 접수','Check in this vehicle')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+function custModalHTML(id){
+  const c=findCustomer(id); if(!c) return '';
+  const orders=state.db.orders.filter(o=>o.customerId===id).slice().sort((a,b)=>a.createdAt<b.createdAt?1:-1);
+  const vs=state.db.vehicles.filter(v=>v.customerId===id);
+  const passes=state.db.passes.filter(p=>p.customerId===id);
+  const spend=orders.reduce((a,o)=>a+(o.paid||0)-(o.refund||0),0);
+  return `<div class="m-head"><div><h3>${esc(c.name)}</h3><div class="sub">${esc(c.phone||'')} · ${L('이용 '+orders.length+'회 · 누적 '+money(spend), ''+orders.length+' jobs · '+money(spend))}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="m-sec"><label class="field"><span>${L('단골 메모','Regular\'s note')}</span><textarea id="custMemo" class="inp" rows="2">${esc(c.memo||'')}</textarea></label><div style="margin-top:7px"><button type="button" class="btn btn-soft btn-sm" data-act="cust-memo-save" data-id="${c.id}">${L('메모 저장','Save note')}</button></div></div>
+  ${vs.length?`<div class="m-sec"><h4>${L('차량','Vehicles')}</h4>${vs.map(v=>`<div class="lrow" data-act="veh-open" data-id="${v.id}"><div class="lrow-main"><div class="lrow-t"><span class="vrow-plate">${esc(v.plate)}</span><span class="lrow-sub">${esc(v.model)}</span></div></div><div class="lrow-right"><span class="totline">${L('상세 →','Details →')}</span></div></div>`).join('')}</div>`:''}
+  ${passes.length?`<div class="m-sec"><h4>${L('다회권','Passes')}</h4>${passes.map(p=>{ const isCount=p.type==='count'; return `<div class="tot-row" style="font-size:13px;display:flex;justify-content:space-between;padding:4px 0"><span>${esc(p.name)}</span><b>${isCount? p.remaining+' / '+p.totalCount+L('회',' uses') : money(p.remainingAmount)+' / '+money(p.amount)}</b></div>`; }).join('')}</div>`:''}
+  <div class="m-sec"><h4>${L('시공 이력','Service history')}</h4>${orders.length? orders.map(o=>`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${o.ticket}</span><span class="vrow-plate">${esc(o.plate)}</span>${statusPill(o.status)}</div><div class="lrow-sub">${esc(itemsSummary(o))} · ${fmtDate(ymd(new Date(o.createdAt)))}</div></div><div class="lrow-right"><span class="lrow-amt">${money(o.total)}</span></div></div>`).join('') : `<div class="empty">${L('이력 없음','No jobs yet')}</div>`}</div>
+  <div class="m-actions"><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+function newCustModalHTML(){
+  return `<div class="m-head"><div><h3>${L('고객 추가','Add customer')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <label class="field"><span>${L('성함','Name')}</span><input id="ncName" class="inp" placeholder="${L('예: 김도현','e.g. Jane Kim')}"></label>
+  <label class="field" style="margin-top:10px"><span>${L('연락처','Phone')}</span><input id="ncPhone" class="inp" inputmode="tel" placeholder="010-0000-0000"></label>
+  <label class="field" style="margin-top:10px"><span>${L('메모','Note')}</span><textarea id="ncMemo" class="inp" rows="2" placeholder="${L('예: 손세차만, 썬팅 30/15 선호','e.g. hand wash only, tint 30/15')}"></textarea></label>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="cust-save">${L('저장','Save')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
+}
+function passModalHTML(){
+  const m=state.ui.modal; const pt=m.pType||'count';
+  const d=state.db;
+  return `<div class="m-head"><div><h3>${L('다회권 · 월정액 발급','Issue a pass')}</h3><div class="sub">${L('횟수권은 1회씩, 금액권은 금액으로 차감돼요.','Count passes deduct 1 use; credit passes deduct an amount.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="m-sec"><label class="field"><span>${L('고객','Customer')}</span><select id="passCust" class="inp">${d.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('')}</select></label></div>
+  <div class="m-sec"><label class="field"><span>${L('차량 (선택)','Vehicle (optional)')}</span><select id="passVeh" class="inp"><option value="">${L('선택 없음','None')}</option>${d.vehicles.map(v=>{ const c=findCustomer(v.customerId); return `<option value="${v.id}">${esc(v.plate)} · ${esc(v.model)}${c?' · '+esc(c.name):''}</option>`; }).join('')}</select></label></div>
+  <div class="m-sec"><div class="seg">${[['count',L('횟수권','Count pass')],['amount',L('금액권','Credit pass')]].map(([v,l])=>`<button type="button" class="${pt===v?'on':''}" data-act="pass-type" data-v="${v}">${l}</button>`).join('')}</div></div>
+  <div class="m-sec"><label class="field"><span>${L('다회권 이름','Pass name')}</span><input id="passName" class="inp" placeholder="${pt==='count'?L('예: 손세차 10회권','e.g. Hand wash 10-pack'):L('예: 세차 금액권','e.g. Wash credit')}"></label></div>
+  <div class="field-2" style="margin-top:10px"><label class="field"><span>${pt==='count'?L('총 횟수','Total uses'):L('총 금액 (원)','Total credit (KRW)')}</span><input id="passTotal" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'10':'200000'}"></label><label class="field"><span>${L('판매가 (원)','Sale price (KRW)')}</span><input id="passPrice" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'270000':'200000'}"></label></div>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="pass-save">${L('발급하기','Issue pass')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
+}
+function passHistModalHTML(id){
+  const p=findPass(id); if(!p) return '';
+  const c=findCustomer(p.customerId);
+  const isCount=p.type==='count';
+  return `<div class="m-head"><div><h3>${esc(p.name)}</h3><div class="sub">${esc(c?c.name:'')}${p.plate?' · '+esc(p.plate):''} · ${isCount?L('남은 '+p.remaining+'회 / '+p.totalCount+'회',''+p.remaining+' of '+p.totalCount+' left'):money(p.remainingAmount)+' / '+money(p.amount)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="m-sec"><h4>${L('사용 내역','Usage history')}</h4><ul class="timeline">${(p.history||[]).slice().reverse().map(x=>`<li><span>${x.delta>0?'+':''}${isCount?(x.delta+'회'):money(x.delta)} · ${esc(x.note||'')}</span><span>${fmtDateTime(x.ts)}</span></li>`).join('')}</ul></div>
+  <div class="m-actions"><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+function refundModalHTML(id){
+  const o=findOrder(id); if(!o) return '';
+  return `<div class="m-head"><div><h3>${L('환불 처리','Record refund')}</h3><div class="sub">${o.ticket} · ${esc(o.plate)} · ${L('수납액','Paid')} ${money(o.paid||0)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <label class="field"><span>${L('환불 금액 (원)','Refund amount (KRW)')}</span><input id="refundAmt" class="inp" type="number" inputmode="numeric" value="${o.paid||0}"></label>
+  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp" placeholder="${L('예: 유리막 얼룩 — 부분 환불','e.g. coating streaks — partial refund')}"></label>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="refund-save" data-id="${o.id}">${L('환불 저장','Save refund')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
+}
+
+function renderModal(){
+  const m=state.ui.modal; const root=document.getElementById('modalRoot');
+  if(!m){ root.innerHTML=''; document.body.classList.remove('modal-open'); return; }
+  let inner='';
+  if(m.type==='order') inner=orderModalHTML(m.id);
+  else if(m.type==='receipt') inner=receiptModalHTML(m.id);
+  else if(m.type==='msg') inner=msgModalHTML(m);
+  else if(m.type==='warrantyView') inner=warrantyViewModalHTML(m.id);
+  else if(m.type==='warrantyIssue') inner=warrantyIssueModalHTML(m.id);
+  else if(m.type==='vehicle') inner=vehicleModalHTML(m.id);
+  else if(m.type==='cust') inner=custModalHTML(m.id);
+  else if(m.type==='newcust') inner=newCustModalHTML();
+  else if(m.type==='pass') inner=passModalHTML();
+  else if(m.type==='passhist') inner=passHistModalHTML(m.id);
+  else if(m.type==='refund') inner=refundModalHTML(m.id);
+  if(!inner){ root.innerHTML=''; document.body.classList.remove('modal-open'); return; }
+  document.body.classList.add('modal-open');
+  root.innerHTML=`<div class="overlay" data-act="overlay-close"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`;
+}
+function closeModal(){ state.ui.modal=null; renderModal(); }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function toast(msg,kind){
+  const root=document.getElementById('toastRoot'); if(!root) return;
+  const el=document.createElement('div'); el.className='toast '+(kind||''); el.textContent=msg; root.appendChild(el);
+  while(root.children.length>2) root.firstElementChild.remove();
+  setTimeout(()=>{ el.style.transition='opacity .3s'; el.style.opacity='0'; setTimeout(()=>el.remove(),320); }, 2600);
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function saveIntake(){
+  const it=state.ui.intake; const errs=[];
+  if(!it.plate.trim()) errs.push(L('차량번호를 입력해 주세요.','Enter the plate number.'));
+  if(!it.items.length) errs.push(L('작업 항목을 1개 이상 선택해 주세요.','Add at least one work item.'));
+  if(!it.name.trim()) errs.push(L('고객 성함을 입력해 주세요.','Enter the customer name.'));
+  if(!it.consent) errs.push(L('입고 확인·동의 체크를 확인해 주세요.','Tick the confirmation box.'));
+  if(!it.signature) errs.push(L('고객 서명을 받아 주세요.','Collect the customer signature.'));
+  if(errs.length){ toast(errs[0],'err'); return; }
+  const db=state.db;
+  const plate=it.plate.trim(); const phone=it.phone.trim(); const name=it.name.trim();
+  let cust=it.custId?findCustomer(it.custId):null;
+  if(!cust && phone) cust=db.customers.find(c=>normPhone(c.phone)===normPhone(phone) && normPhone(phone));
+  if(!cust) cust=db.customers.find(c=>c.name===name && (!phone || !c.phone));
+  if(!cust){ cust={id:uid('c'), name, phone, memo:'', createdAt:nowISO()}; db.customers.push(cust); }
+  else if(phone && !cust.phone) cust.phone=phone;
+  let veh=it.vehicleId?findVehicle(it.vehicleId):null;
+  if(!veh) veh=db.vehicles.find(v=>normPlate(v.plate)===normPlate(plate));
+  const mileage=intOf(it.mileage, veh?veh.mileage:0)||0;
+  if(!veh){ veh={id:uid('v'), customerId:cust.id, plate, model:it.model.trim(), brand:it.brand.trim(), color:'', mileage, memo:'', createdAt:nowISO()}; db.vehicles.push(veh); }
+  else {
+    if(it.model.trim() && !veh.model) veh.model=it.model.trim();
+    if(it.brand.trim() && !veh.brand) veh.brand=it.brand.trim();
+    if(mileage) veh.mileage=mileage;
+  }
+  const now=new Date(); const k=ymd(now).slice(2).replace(/-/g,'');
+  const pre='CC-'+k+'-';
+  const maxSeq=db.orders.reduce((m,o)=>{ if(o.ticket && o.ticket.indexOf(pre)===0){ const n=parseInt(o.ticket.slice(pre.length),10)||0; if(n>m) m=n; } return m; },0);
+  const ticket=pre+pad3(maxSeq+1);
+  const items=it.items.map(x=>({key:x.key, ko:x.ko, en:x.en, qty:x.qty, unit:x.unit, brand:(x.brand||'').trim(), shade:x.shade||'', lot:(x.lot||'').trim()}));
+  const subtotal=items.reduce((a,x)=>a+x.qty*x.unit,0);
+  const discount=Math.min(subtotal, Math.max(0, it.discount||0));
+  const total=subtotal-discount;
+  const ts=nowISO();
+  const order={
+    id:'o_'+ticket, ticket, customerId:cust.id, customerName:cust.name, customerPhone:cust.phone||phone,
+    vehicleId:veh.id, plate:veh.plate, model:veh.model||it.model.trim(), brand:veh.brand||it.brand.trim(), mileage,
+    items, subtotal, discount, total,
+    paid: it.payNow? total : 0, payMethod: it.payNow? it.payMethod : null, paidAt: it.payNow? ts : null,
+    cashReceipt: (it.payNow && it.payMethod==='cash')? it.cashReceipt : null,
+    cashReceiptDate: (it.payNow && it.payMethod==='cash' && it.cashReceipt==='issued')? todayYmd() : null,
+    status:'received', createdAt:ts, dueDate:it.dueDate, readyAt:null, pickedUpAt:null,
+    damage: JSON.parse(JSON.stringify(it.damage.sides)), memo:it.memo.trim(), photos:it.photos.slice(), signature:it.signature,
+    qc:{bubble:false,defrost:false,electric:false}, tags:[], claimNote:'', lossAmount:0, refund:0, refundNote:'', refundedAt:null, warranty:null,
+    history:[{ts,status:'received'}]
+  };
+  db.orders.unshift(order);
+  if(!save()){ db.orders.shift(); return; }
+  state.ui.intake=newIntake();
+  state.tab='board';
+  state.ui.modal={type:'receipt', id:order.id};
+  render();
+  toast(L('입고 확인서 '+ticket+' 발급 완료','Check-in sheet '+ticket+' issued'),'ok');
+}
+
+function updateIntakeSummary(){
+  const it=state.ui.intake;
+  const sub=it.items.reduce((a,x)=>a+x.qty*x.unit,0);
+  const total=Math.max(0,sub-(it.discount||0));
+  const t=document.getElementById('sumTotal'); if(t) t.textContent=money(total);
+  const s=document.getElementById('sumSub'); if(s) s.textContent=money(sub);
+  it.items.forEach((x,i)=>{ const e=document.getElementById('lineTot-'+i); if(e) e.textContent=money(x.qty*x.unit); });
+}
+function renderVehSuggestion(){
+  const it=state.ui.intake; const box=document.getElementById('vehSuggest'); if(!box) return;
+  const q=normPlate(it.plate);
+  if(!q || q.length<2){ box.innerHTML=''; return; }
+  const matches=state.db.vehicles.filter(v=>{ if(it.vehicleId && v.id===it.vehicleId) return false; return normPlate(v.plate).includes(q); }).slice(0,4);
+  if(!matches.length){ box.innerHTML=''; return; }
+  box.innerHTML=matches.map(v=>{ const c=findCustomer(v.customerId); const st=vehicleStats(v); return `<button type="button" class="sg-item" data-act="intake-veh-pick" data-id="${v.id}"><b>${esc(v.plate)}</b><span>${esc(v.model)}</span><span class="sg-memo">${esc(c?c.name:'')} · ${L('시공 '+st.n+'회',st.n+' jobs')}${st.last?' · '+L('최근 흠집 '+damageCount(st.last)+'개','last marks '+damageCount(st.last)):''}</span></button>`; }).join('');
+}
+function renderCustSuggestion(){
+  const it=state.ui.intake; const box=document.getElementById('custSuggest'); if(!box) return;
+  const q=(it.name+' '+it.phone).trim().toLowerCase();
+  if(!q){ box.innerHTML=''; return; }
+  const qd=normPhone(it.phone);
+  const matches=state.db.customers.filter(c=>{
+    if(it.custId && c.id===it.custId) return false;
+    const byName=it.name && c.name.toLowerCase().includes(it.name.trim().toLowerCase());
+    const byPhone=qd.length>=2 && normPhone(c.phone).includes(qd);
+    return byName||byPhone;
+  }).slice(0,3);
+  if(!matches.length){ box.innerHTML=''; return; }
+  box.innerHTML=matches.map(c=>{ const vs=state.db.vehicles.filter(v=>v.customerId===c.id); return `<button type="button" class="sg-item" data-act="intake-cust-pick" data-id="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.phone||'')}</span><span class="sg-memo">${vs.map(v=>esc(v.plate)).join(' · ')} ${esc(c.memo||'')}</span></button>`; }).join('');
+}
+function updateCustList(){
+  const box=document.getElementById('custList'); if(!box) return;
+  const q=state.ui.custSearch||'';
+  const vehs=state.db.vehicles.filter(v=>matchVehicle(v,q));
+  const custs=state.db.customers.filter(c=>matchCustomer(c,q));
+  box.innerHTML=custListHTML(vehs,custs,state.db.vehicles.length,state.db.customers.length);
+}
+
+async function copyText(text, silent){
+  let ok=false;
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); ok=true; } }catch(e){}
+  if(!ok){
+    try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok=true; }catch(e){}
+  }
+  if(!silent) toast(ok? L('문구를 복사했어요. 카카오톡·문자에 붙여넣으세요.','Copied — paste it into your messaging app.') : L('복사가 안 돼요. 문구를 길게 눌러 직접 복사해 주세요.','Copy failed — press and hold the text to copy.'), ok?'ok':'err');
+  return ok;
+}
+
+/* ---------- printing ---------- */
+function printHTML(html, pageSize){
+  document.getElementById('printArea').innerHTML=html;
+  document.getElementById('pageStyle').textContent='@page{size:'+pageSize+';margin:10mm}';
+  window.print();
+}
+function printOrderReceipt(id){
+  const o=findOrder(id); if(!o) return;
+  printHTML(receiptPaperHTML(o), 'A4 portrait');
+}
+function printWarranty(id){
+  const o=findOrder(id); if(!o||!o.warranty) return;
+  printHTML(warrantyPaperHTML(o), 'A4 portrait');
+}
+function printReport(){
+  const month=state.ui.reportMonth||todayYmd().slice(0,7);
+  const rd=reportData(month);
+  printHTML(reportSheetHTML(rd,true), 'A4 landscape');
+}
+
+/* ---------- signature pad ---------- */
+function initSignaturePad(){
+  const cv=document.getElementById('sigPad'); if(!cv) return;
+  const ctx=cv.getContext('2d');
+  const it=state.ui.intake;
+  if(it.signature){ const img=new Image(); img.onload=()=>{ ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height); }; img.src=it.signature; }
+  let drawing=false,last=null;
+  const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height)}; };
+  cv.addEventListener('pointerdown',e=>{ e.preventDefault(); drawing=true; try{ cv.setPointerCapture(e.pointerId); }catch(_){} last=pos(e); ctx.lineWidth=3.4; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0f172a'; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(last.x+0.2,last.y); ctx.stroke(); });
+  cv.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
+  const end=()=>{ if(!drawing) return; drawing=false; it.signature=cv.toDataURL('image/png'); const ph=cv.parentElement.querySelector('.sig-ph'); if(ph) ph.remove(); };
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+}
+function afterRender(){
+  if(state.tab==='intake'){
+    initSignaturePad();
+    renderVehSuggestion();
+    renderCustSuggestion();
+  }
+}
+
+/* ---------- photo resize ---------- */
+function resizeImageFile(file,max){ return new Promise((res,rej)=>{
+  const fr=new FileReader();
+  fr.onload=()=>{ const img=new Image(); img.onload=()=>{ let w=img.width,h=img.height; const s=Math.min(1,max/Math.max(w,h)); w=Math.max(1,Math.round(w*s)); h=Math.max(1,Math.round(h*s)); const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h); res(c.toDataURL('image/jpeg',0.72)); }; img.onerror=rej; img.src=fr.result; };
+  fr.onerror=rej; fr.readAsDataURL(file);
+}); }
+
+/* ---------- backup ---------- */
+function exportBackup(){
+  try{
+    const blob=new Blob([JSON.stringify(state.db,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob); const a=document.createElement('a');
+    a.href=url; a.download='kkultem-carcare-backup-'+todayYmd().replace(/-/g,'')+'.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast(L('백업 파일(JSON)을 내려받았어요.','Backup file (JSON) downloaded.'),'ok');
+  }catch(e){ toast(L('백업에 실패했어요.','Backup failed.'),'err'); }
+}
+function importBackup(file){
+  const fr=new FileReader();
+  fr.onload=()=>{ try{ const db=JSON.parse(fr.result); if(!db||!Array.isArray(db.orders)) throw 0; normalizeDB(db); state.db=db; save(); const tm=(state.ui&&state.ui.reportMonth)||todayYmd().slice(0,7); resetUI(); state.ui.reportMonth=tm; state.tab='dash'; render(); toast(L('백업을 불러왔어요. ('+db.orders.length+'건)','Backup restored ('+db.orders.length+' jobs).'),'ok'); }catch(e){ toast(L('백업 파일을 읽을 수 없어요.','Could not read that backup file.'),'err'); } };
+  fr.readAsText(file);
+}
+
+/* ============================================================
+   EVENT HANDLERS
+   ============================================================ */
+document.addEventListener('click', async function(e){
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  const act=el.dataset.act;
+  if(act==='overlay-close'){ if(e.target.classList.contains('overlay')) closeModal(); return; }
+  if(el.disabled) return;
+
+  switch(act){
+    case 'lang': state.lang=el.dataset.v; localStorage.setItem(LANG_KEY,state.lang); render(); break;
+    case 'tab': state.tab=el.dataset.v; state.ui.modal=null; render(); window.scrollTo({top:0}); break;
+    case 'modal-close': closeModal(); break;
+    case 'board-open': state.ui.modal={type:'order', id:el.dataset.id}; renderModal(); break;
+
+    /* intake */
+    case 'intake-add': { const c=CAT[el.dataset.key]; const it=state.ui.intake; if(!c) break; const ex=it.items.find(x=>x.key===c.key); if(ex) ex.qty++; else it.items.push({key:c.key, ko:c.ko, en:c.en, qty:1, unit:c.price, brand:'', shade:'', lot:''}); render(); break; }
+    case 'intake-custom': { state.ui.intake.items.push({key:null, ko:'', en:'', qty:1, unit:50000, brand:'', shade:'', lot:''}); render(); const inputs=document.querySelectorAll('.item-name-input'); if(inputs.length) inputs[inputs.length-1].focus(); break; }
+    case 'intake-qty': { const it=state.ui.intake; const i=+el.dataset.i; const d=+el.dataset.d; if(!it.items[i]) break; it.items[i].qty+=d; if(it.items[i].qty<=0) it.items.splice(i,1); render(); break; }
+    case 'intake-remove': { state.ui.intake.items.splice(+el.dataset.i,1); render(); break; }
+    case 'intake-side': state.ui.intake.damage.activeSide=el.dataset.v; render(); break;
+    case 'intake-mark': { const it=state.ui.intake; const sd=it.damage.sides[it.damage.activeSide]; const k=el.dataset.k; const i=sd.marks.indexOf(k); if(i>=0) sd.marks.splice(i,1); else sd.marks.push(k); render(); break; }
+    case 'intake-photo-del': { state.ui.intake.photos.splice(+el.dataset.i,1); render(); break; }
+    case 'intake-paynow': state.ui.intake.payNow=el.dataset.v==='1'; render(); break;
+    case 'intake-paymethod': state.ui.intake.payMethod=el.dataset.v; render(); break;
+    case 'intake-cashreceipt': state.ui.intake.cashReceipt=el.dataset.v; render(); break;
+    case 'intake-due': state.ui.intake.dueDate=addDays(todayYmd(), +el.dataset.v); render(); break;
+    case 'intake-sig-clear': state.ui.intake.signature=null; render(); break;
+    case 'intake-reset': state.ui.intake=newIntake(); render(); break;
+    case 'intake-veh-pick': { const v=findVehicle(el.dataset.id); const c=v?findCustomer(v.customerId):null; const it=state.ui.intake; if(v){ it.plate=v.plate; it.model=v.model||''; it.brand=v.brand||''; it.mileage=v.mileage?String(v.mileage):''; it.vehicleId=v.id; if(c){ it.name=c.name; it.phone=c.phone||''; it.custId=c.id; } render(); const last=state.db.orders.filter(o=>o.vehicleId===v.id).sort((a,b)=>a.createdAt<b.createdAt?1:-1)[0]; const dm=last?damageCount(last):0; toast(L('단골 차량을 불러왔어요 · '+v.plate+(dm?' · 최근 흠집 '+dm+'개':''), 'Loaded '+v.plate+(dm?' · last marks '+dm:''))); } break; }
+    case 'intake-cust-pick': { const c=findCustomer(el.dataset.id); const it=state.ui.intake; if(c){ it.name=c.name; it.phone=c.phone||''; it.custId=c.id; const vs=state.db.vehicles.filter(v=>v.customerId===c.id); if(vs.length && !it.vehicleId && !it.plate){ it.plate=vs[0].plate; it.model=vs[0].model||''; it.brand=vs[0].brand||''; it.mileage=vs[0].mileage?String(vs[0].mileage):''; it.vehicleId=vs[0].id; } render(); toast(L('단골 고객 정보를 불러왔어요'+(c.memo?' · 메모: '+c.memo:''), 'Loaded customer'+(c.memo?' · note: '+c.memo:''))); } break; }
+    case 'intake-save': saveIntake(); break;
+
+    /* order */
+    case 'order-next': {
+      const o=findOrder(el.dataset.id); if(!o) break;
+      const idx=FLOW.indexOf(o.status); const nx=FLOW[idx+1]; if(!nx) break;
+      if(o.status==='inspect' && !qcAll(o)){ toast(L('검수 체크 3항목(기포·열선·전장)을 모두 확인해 주세요.','Tick all three QC items (bubbles, defroster, electrics).'),'err'); state.ui.modal={type:'order', id:o.id}; render(); break; }
+      o.status=nx; const ts=nowISO();
+      if(nx==='ready') o.readyAt=ts;
+      if(nx==='done') o.pickedUpAt=ts;
+      o.history.push({ts,status:nx}); save();
+      if(nx==='ready'){ state.ui.modal={type:'msg', orderId:o.id, stage:'ready', stages:['ready','intake']}; render(); }
+      else { state.ui.modal={type:'order', id:o.id}; render(); toast(L('상태를 ‘'+statusLabel(nx)+'’(으)로 옮겼어요.','Moved to “'+statusLabel(nx)+'”.'),'ok'); }
+      break;
+    }
+    case 'order-qc': { const o=findOrder(el.dataset.id); if(!o) break; const k=el.dataset.k; o.qc[k]=!o.qc[k]; save(); render(); break; }
+    case 'order-tag': { const o=findOrder(el.dataset.id); if(!o) break; const t=el.dataset.tag; o.tags=o.tags||[]; const i=o.tags.indexOf(t); if(i>=0) o.tags.splice(i,1); else o.tags.push(t); const note=document.getElementById('orderClaimNote'); if(note) o.claimNote=note.value.trim(); const loss=document.getElementById('orderLoss'); if(loss) o.lossAmount=Math.max(0,parseInt(loss.value,10)||0); save(); render(); break; }
+    case 'order-pay': { const o=findOrder(el.dataset.id); if(!o) break; const m=el.dataset.m; o.paid=(o.paid||0)+balance(o); o.payMethod=m; o.paidAt=nowISO(); if(m==='cash' && o.cashReceipt!=='issued') o.cashReceipt='none'; save(); render(); toast(L('수납 완료 처리했어요.','Payment recorded.'),'ok'); break; }
+    case 'order-pay-partial': { const o=findOrder(el.dataset.id); if(!o) break; const inp=document.getElementById('orderPayAmt'); const amt=Math.max(0, parseInt(inp&&inp.value,10)||0); const bal=balance(o); if(!amt){ toast(L('수납할 금액을 입력해 주세요.','Enter an amount.'),'err'); break; } if(amt>bal){ toast(L('미수금보다 큰 금액이에요. ('+money(bal)+')','Amount exceeds the balance ('+money(bal)+').'),'err'); break; } o.paid=(o.paid||0)+amt; if(!o.payMethod) o.payMethod='card'; if(!o.paidAt) o.paidAt=nowISO(); save(); render(); toast(L(money(amt)+' 수납했어요 · 남은 미수금 '+money(balance(o)), money(amt)+' collected — '+money(balance(o))+' left'),'ok'); break; }
+    case 'order-cashrc': { const o=findOrder(el.dataset.id); if(!o) break; o.cashReceipt='issued'; o.cashReceiptDate=todayYmd(); save(); render(); toast(L('현금영수증 발급일을 기록했어요.','Cash receipt issue date saved.'),'ok'); break; }
+    case 'order-msg': { const o=findOrder(el.dataset.id); if(!o) break; const stages=['intake','ready']; if(o.warranty){ stages.push('check6','check12'); } const stage=el.dataset.stage || ((o.status==='ready'||o.status==='done')?'ready':'intake'); state.ui.modal={type:'msg', orderId:o.id, stage, stages}; renderModal(); break; }
+    case 'order-receipt': state.ui.modal={type:'receipt', id:el.dataset.id}; renderModal(); break;
+    case 'order-refund': state.ui.modal={type:'refund', id:el.dataset.id}; renderModal(); break;
+    case 'order-delete': { const o=findOrder(el.dataset.id); if(!o) break; if(window.confirm(L('접수번호 '+o.ticket+' 건을 삭제할까요? 되돌릴 수 없어요.','Delete job '+o.ticket+'? This cannot be undone.'))){ state.db.orders=state.db.orders.filter(x=>x.id!==o.id); save(); state.ui.modal=null; render(); toast(L('삭제했어요.','Deleted.')); } break; }
+    case 'msg-stage': state.ui.modal.stage=el.dataset.v; renderModal(); break;
+    case 'msg-copy': {
+      const ta=document.getElementById('msgText');
+      const m=state.ui.modal; const o=m&&m.orderId?findOrder(m.orderId):null;
+      if(ta) await copyText(ta.value);
+      if(o && (m.stage==='check6'||m.stage==='check12') && o.warranty){
+        o.warranty.notices=o.warranty.notices||[];
+        if(!o.warranty.notices.some(n=>n.kind===m.stage)){ o.warranty.notices.push({ts:nowISO(), kind:m.stage}); save(); render(); }
+      }
+      break;
+    }
+    case 'receipt-print': printOrderReceipt(el.dataset.id); break;
+    case 'receipt-copy': { const o=findOrder(el.dataset.id); if(o) copyText(buildMessage('intake',o)); break; }
+    case 'refund-save': { const o=findOrder(el.dataset.id); if(!o) break; const amt=Math.max(0,Math.min(o.paid||0, parseInt(document.getElementById('refundAmt').value,10)||0)); if(!amt){ toast(L('환불 금액을 입력해 주세요.','Enter a refund amount.'),'err'); break; } o.refund=amt; o.refundNote=document.getElementById('refundNote').value.trim(); o.refundedAt=nowISO(); save(); state.ui.modal={type:'order', id:o.id}; render(); toast(L('환불을 기록했어요.','Refund recorded.'),'ok'); break; }
+
+    /* warranty */
+    case 'warranty-filter': state.ui.warrantyFilter=el.dataset.v; render(); break;
+    case 'warranty-view': state.ui.modal={type:'warrantyView', id:el.dataset.id}; renderModal(); break;
+    case 'warranty-print': printWarranty(el.dataset.id); break;
+    case 'warranty-issue': state.ui.modal={type:'warrantyIssue', id:el.dataset.id}; renderModal(); break;
+    case 'warranty-issue-save': {
+      const o=findOrder(el.dataset.id); if(!o) break;
+      const months=Math.max(1, Math.min(240, intOf((document.getElementById('wMonths')||{}).value, defaultWarrantyMonths(o)||12)));
+      const now=new Date(); const ts=now.toISOString(); const k=ymd(now).slice(2).replace(/-/g,''); const pre='WC-'+k+'-';
+      const maxSeq=state.db.orders.reduce((m,x)=>{ if(x.warranty && x.warranty.no && x.warranty.no.indexOf(pre)===0){ const n=parseInt(x.warranty.no.slice(pre.length),10)||0; if(n>m) m=n; } return m; },0);
+      const start=todayYmd();
+      o.warranty={no:pre+pad3(maxSeq+1), issuedAt:ts, startDate:start, months, expiresAt:addMonths(start,months), notices:[]};
+      save(); state.ui.modal={type:'warrantyView', id:o.id}; render(); toast(L('전자 보증서 '+o.warranty.no+' 발급 완료','Warranty '+o.warranty.no+' issued'),'ok');
+      break;
+    }
+    case 'warranty-msg': { const o=findOrder(el.dataset.id); if(!o||!o.warranty) break; const info=warrantyInfo(o); const stage=(info&&info.bucket==='due12')?'check12':'check6'; state.ui.modal={type:'msg', orderId:o.id, stage, stages:['check6','check12']}; renderModal(); break; }
+
+    /* vehicles & customers */
+    case 'veh-open': state.ui.modal={type:'vehicle', id:el.dataset.id}; renderModal(); break;
+    case 'veh-intake': { const v=findVehicle(el.dataset.id); if(!v) break; const c=findCustomer(v.customerId); const it=newIntake(); it.plate=v.plate; it.model=v.model||''; it.brand=v.brand||''; it.mileage=v.mileage?String(v.mileage):''; it.vehicleId=v.id; if(c){ it.name=c.name; it.phone=c.phone||''; it.custId=c.id; } state.ui.intake=it; state.ui.modal=null; state.tab='intake'; render(); window.scrollTo({top:0}); toast(L('입고 접수 화면으로 불러왔어요.','Loaded into check-in.')); break; }
+    case 'cust-open': state.ui.modal={type:'cust', id:el.dataset.id}; renderModal(); break;
+    case 'cust-new': state.ui.modal={type:'newcust'}; renderModal(); break;
+    case 'cust-save': { const name=document.getElementById('ncName').value.trim(); const phone=document.getElementById('ncPhone').value.trim(); const memo=document.getElementById('ncMemo').value.trim(); if(!name){ toast(L('성함을 입력해 주세요.','Enter a name.'),'err'); break; } const c={id:uid('c'), name, phone, memo, createdAt:nowISO()}; state.db.customers.push(c); save(); state.ui.modal={type:'cust', id:c.id}; render(); toast(L('고객을 추가했어요.','Customer added.'),'ok'); break; }
+    case 'cust-memo-save': { const c=findCustomer(el.dataset.id); if(!c) break; const ta=document.getElementById('custMemo'); if(ta) c.memo=ta.value.trim(); save(); toast(L('메모를 저장했어요.','Note saved.'),'ok'); break; }
+
+    /* passes */
+    case 'pass-new': state.ui.modal={type:'pass', pType:'count'}; renderModal(); break;
+    case 'pass-type': state.ui.modal.pType=el.dataset.v; renderModal(); break;
+    case 'pass-save': { const d=state.db; const custId=document.getElementById('passCust').value; const vehId=document.getElementById('passVeh').value; const name=document.getElementById('passName').value.trim(); const total=parseInt(document.getElementById('passTotal').value,10)||0; const price=parseInt(document.getElementById('passPrice').value,10)||0; if(!custId||!name||total<=0){ toast(L('고객·이름·수량(금액)을 확인해 주세요.','Check customer, name and amount.'),'err'); break; } const pt=state.ui.modal.pType||'count'; const veh=vehId?findVehicle(vehId):null; const p={id:uid('p'), customerId:custId, vehicleId:veh?veh.id:'', plate:veh?veh.plate:'', type:pt, name, price, createdAt:nowISO(), history:[{ts:nowISO(), delta:total, note:pt==='count'?'다회권 발급':'금액권 충전'}]}; if(pt==='count'){ p.totalCount=total; p.remaining=total; } else { p.amount=total; p.remainingAmount=total; } d.passes.push(p); save(); state.ui.modal=null; render(); toast(L('다회권을 발급했어요.','Pass issued.'),'ok'); break; }
+    case 'pass-use-count': { const p=findPass(el.dataset.id); if(!p||p.remaining<=0) break; p.remaining--; p.history.push({ts:nowISO(), delta:-1, note:'1회 사용'}); save(); render(); toast(L('1회 차감했어요 · 남은 '+p.remaining+'회','Used 1 — '+p.remaining+' left'),'ok'); break; }
+    case 'pass-use-amount': { const p=findPass(el.dataset.id); if(!p) break; const inp=document.getElementById('passAmt-'+p.id); const amt=parseInt(inp&&inp.value,10)||0; if(amt<=0){ toast(L('차감할 금액을 입력해 주세요.','Enter an amount to deduct.'),'err'); break; } if(amt>p.remainingAmount){ toast(L('잔액보다 큰 금액이에요. (잔액 '+money(p.remainingAmount)+')','Amount exceeds balance ('+money(p.remainingAmount)+').'),'err'); break; } p.remainingAmount-=amt; p.history.push({ts:nowISO(), delta:-amt, note:'금액 차감'}); save(); render(); toast(L(money(amt)+' 차감했어요 · 잔액 '+money(p.remainingAmount),money(amt)+' deducted — '+money(p.remainingAmount)+' left'),'ok'); break; }
+    case 'pass-open': state.ui.modal={type:'passhist', id:el.dataset.id}; renderModal(); break;
+
+    /* report */
+    case 'report-prev': state.ui.reportMonth=shiftMonth(state.ui.reportMonth,-1); render(); break;
+    case 'report-next': state.ui.reportMonth=shiftMonth(state.ui.reportMonth,1); render(); break;
+    case 'report-print': printReport(); break;
+
+    /* settings */
+    case 'settings-save': { const s=state.db.settings; const g=id=>{ const e=document.getElementById(id); return e? e.value : ''; }; s.name=g('setName').trim()||s.name; s.nameEn=g('setNameEn').trim(); s.phone=g('setPhone').trim(); s.hours=g('setHours').trim(); s.hoursEn=g('setHoursEn').trim(); s.address=g('setAddress').trim(); s.addressEn=g('setAddressEn').trim(); s.warrantyLong=Math.max(1,parseInt(g('setWarrantyLong'),10)||60); s.warrantyCoating=Math.max(1,parseInt(g('setWarrantyCoating'),10)||24); s.warrantyDetail=Math.max(1,parseInt(g('setWarrantyDetail'),10)||12); s.rate=Math.max(100, parseInt(g('setRate'),10)||1380); s.terms=g('setTerms'); s.termsEn=g('setTermsEn'); s.careNote=g('setCareNote'); s.careNoteEn=g('setCareNoteEn'); save(); render(); toast(L('설정을 저장했어요.','Settings saved.'),'ok'); break; }
+    case 'settings-logo-del': state.db.settings.logo=null; save(); render(); break;
+    case 'backup-export': exportBackup(); break;
+    case 'seed-demo': if(window.confirm(L('샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.','Reload sample data? Current data will be replaced.'))){ state.db=seedDatabase(); save(); const tm=todayYmd().slice(0,7); resetUI(); state.ui.reportMonth=tm; state.tab='dash'; render(); toast(L('샘플 데이터를 채웠어요.','Sample data loaded.'),'ok'); } break;
+    case 'reset-all': if(window.confirm(L('모든 데이터를 지우고 빈 매장으로 시작할까요? 되돌릴 수 없어요.','Erase everything and start with an empty shop? This cannot be undone.'))){ state.db=emptyDatabase(); save(); resetUI(); state.tab='dash'; render(); toast(L('초기화했어요.','All data cleared.')); } break;
+  }
+});
+
+document.addEventListener('input', function(e){
+  const el=e.target; const it=state.ui.intake;
+  if(el.id==='inPlate'){ it.plate=el.value; it.vehicleId=null; renderVehSuggestion(); return; }
+  if(el.id==='inModel'){ it.model=el.value; return; }
+  if(el.id==='inBrand'){ it.brand=el.value; return; }
+  if(el.id==='inMileage'){ it.mileage=el.value; return; }
+  if(el.id==='inName'){ it.name=el.value; it.custId=null; renderCustSuggestion(); return; }
+  if(el.id==='inPhone'){ it.phone=el.value; it.custId=null; renderCustSuggestion(); return; }
+  if(el.id==='inDamageMemo'){ it.damage.sides[it.damage.activeSide].memo=el.value; return; }
+  if(el.id==='inMemo'){ it.memo=el.value; return; }
+  if(el.id==='inDiscount'){ it.discount=Math.max(0, parseInt(el.value,10)||0); updateIntakeSummary(); return; }
+  if(el.id==='custSearch'){ state.ui.custSearch=el.value; updateCustList(); return; }
+  if(el.classList.contains('unit-input')){ const i=+el.dataset.idx; if(it.items[i]){ it.items[i].unit=Math.max(0, parseInt(el.value,10)||0); updateIntakeSummary(); } return; }
+  if(el.classList.contains('item-name-input')){ const i=+el.dataset.idx; if(it.items[i]){ it.items[i].ko=el.value; it.items[i].en=el.value; } return; }
+  if(el.classList.contains('brand-input')){ const i=+el.dataset.idx; if(it.items[i]) it.items[i].brand=el.value; return; }
+  if(el.classList.contains('lot-input')){ const i=+el.dataset.idx; if(it.items[i]) it.items[i].lot=el.value; return; }
+  if(el.id==='orderClaimNote'){ const o=state.ui.modal&&findOrder(state.ui.modal.id); if(o) o.claimNote=el.value; return; }
+  if(el.id==='orderLoss'){ const o=state.ui.modal&&findOrder(state.ui.modal.id); if(o) o.lossAmount=Math.max(0, parseInt(el.value,10)||0); return; }
+});
+
+document.addEventListener('change', async function(e){
+  const el=e.target; const it=state.ui.intake;
+  if(el.id==='inDue'){ it.dueDate=el.value||todayYmd(); render(); return; }
+  if(el.id==='inConsent'){ it.consent=el.checked; return; }
+  if(el.classList.contains('shade-select')){ const i=+el.dataset.idx; if(it.items[i]) it.items[i].shade=el.value; return; }
+  if(el.id==='orderClaimNote'){ const o=state.ui.modal&&findOrder(state.ui.modal.id); if(o){ o.claimNote=el.value.trim(); save(); } return; }
+  if(el.id==='orderLoss'){ const o=state.ui.modal&&findOrder(state.ui.modal.id); if(o){ o.lossAmount=Math.max(0, parseInt(el.value,10)||0); save(); } return; }
+  if(el.id==='photoInput'){
+    const files=Array.from(el.files||[]); if(!files.length) return;
+    for(const f of files){ if(!f.type.startsWith('image/')) continue; if(it.photos.length>=8){ toast(L('사진은 최대 8장까지 첨부할 수 있어요.','Up to 8 photos.'),'err'); break; } try{ const data=await resizeImageFile(f,900); it.photos.push(data); }catch(_){ toast(L('사진을 읽을 수 없어요.','Could not read that photo.'),'err'); } }
+    render(); return;
+  }
+  if(el.id==='logoInput'){
+    const f=(el.files||[])[0]; if(!f) return;
+    try{ const data=await resizeImageFile(f,160); state.db.settings.logo=data; save(); render(); toast(L('로고를 저장했어요.','Logo saved.'),'ok'); }catch(_){ toast(L('이미지를 읽을 수 없어요.','Could not read that image.'),'err'); }
+    return;
+  }
+  if(el.id==='backupInput'){ const f=(el.files||[])[0]; if(f) importBackup(f); el.value=''; return; }
+});
+
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && state.ui.modal){ closeModal(); } });
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function boot(){
+  let db=loadDB();
+  if(!db){ db=seedDatabase(); state.db=db; save(); }
+  else state.db=db;
+  resetUI();
+  render();
+}
+boot();
+
+})();
+
+</script>
+</body>
+</html>
