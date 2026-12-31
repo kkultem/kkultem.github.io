@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <title>KKULTEM Studio — 태블릿 하나로, 매장의 모든 것을 쉽게</title>
-  <meta name="description" content="태블릿 하나로, 매장의 모든 것을 쉽게. KKULTEM Studio는 현장 사장님을 위한 초간단 관리앱 스튜디오입니다. 접수·고객·결제·정산 PDF까지 한 화면에서, PC와 스마트폰에서도 같은 화면으로 실시간 동기화. 7일 무료 체험 · 월 ₩3,900(해외 $2.9) · 첫 맞춤 수정 1회 무료.">
+  <meta name="description" content="태블릿 하나로, 매장의 모든 것을 쉽게. KKULTEM Studio는 현장 사장님을 위한 초간단 관리앱 스튜디오입니다. 접수·고객·결제·정산 PDF까지 한 화면에서, PC와 스마트폰에서도 같은 화면으로 실시간 동기화. 7일 무료 체험 · 월 ₩3,900(해외 $2.9) · 고객 니즈에 맞게 꾸준히 맞춤 제작·개선.">
   <link rel="canonical" href="https://kkultem.github.io/studio/">
   <meta property="og:site_name" content="KKULTEM Studio">
   <meta property="og:title" content="KKULTEM Studio — 태블릿 하나로, 매장의 모든 것을 쉽게">
@@ -395,6 +395,8 @@
     .apps-empty-ico { width: 48px; height: 48px; border-radius: 14px; background: #fff; border: 1px solid var(--line); color: var(--ink-4); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
     .apps-empty-ico .ico { width: 21px; height: 21px; }
     .apps-empty p { margin: 0 0 14px; font-size: 14.5px; font-weight: 650; color: var(--ink-3); }
+    .apps-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 100%; }
+    .apps-empty-actions .btn { white-space: normal; text-align: center; max-width: 100%; height: auto; min-height: 40px; padding: 8px 14px; line-height: 1.35; }
 
     /* ===== PRICING ===== */
     .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
@@ -480,6 +482,86 @@
     .fb-track.is-used { background: var(--amber-bg); color: var(--amber) !important; }
     .fb-under { margin: 16px auto 0; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--ink-4); }
     .fb-under a { color: var(--indigo); font-weight: 700; text-decoration: none; }
+
+
+    /* ===== SUPPORT (고객센터) ===== */
+    .sup-bar { display: flex; flex-wrap: wrap; gap: 8px; max-width: 860px; margin: 0 auto 22px; }
+    .sup-chip {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      font-size: 13.5px; font-weight: 750; letter-spacing: -.01em; cursor: pointer; white-space: nowrap;
+      box-shadow: var(--shadow-sm); transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+    }
+    .sup-chip:hover { border-color: #CFD4DE; color: var(--ink); }
+    .sup-chip[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 1px 2px rgba(10,13,20,.2), 0 10px 20px -12px rgba(10,13,20,.45); }
+    .sup-panel:not([hidden]) { animation: panelIn .3s var(--ease) both; }
+    .sup-prepay {
+      display: flex; align-items: flex-start; gap: 10px; margin: 0 0 18px; padding: 12px 14px;
+      border-radius: 13px; background: var(--amber-bg); border: 1px solid #FDE3A7;
+      color: #7A3E00; font-size: 13.5px; font-weight: 750; line-height: 1.55; letter-spacing: -.01em;
+    }
+    .sup-prepay .ico { width: 18px; height: 18px; margin-top: 2px; flex: none; color: var(--amber); }
+    .fb-policy + .sup-prepay { margin-top: 0; }
+
+    /* FAQ 아코디언 */
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 9px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow-sm); transition: border-color .2s, box-shadow .2s; }
+    .faq-item[open] { border-color: #C7CCFF; box-shadow: 0 1px 2px rgba(10,13,20,.04), 0 14px 30px -18px rgba(67,56,202,.35); }
+    .faq-item summary { display: flex; align-items: flex-start; gap: 10px; padding: 14px 15px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 750; line-height: 1.5; letter-spacing: -.01em; color: var(--ink); }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-q { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; background: var(--indigo-50); color: var(--indigo); font-size: 12px; font-weight: 800; }
+    .faq-caret { margin-left: auto; width: 19px; height: 19px; color: var(--ink-4); transition: transform .2s var(--ease), color .2s; }
+    .faq-item[open] .faq-caret { transform: rotate(180deg); color: var(--indigo-600); }
+    .faq-a { padding: 0 15px 15px 49px; font-size: 13.5px; line-height: 1.65; color: var(--ink-3); font-weight: 600; }
+
+    /* 1:1 비공개 게시판 */
+    .pq-list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 8px; }
+    .pq-list-head h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+    .pq-list-status { margin: 0 0 8px; min-height: 16px; font-size: 12px; font-weight: 650; color: var(--ink-4); }
+    .pq-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .pq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); }
+    .pq-open { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 13px; border: 0; border-radius: 14px; background: transparent; text-align: left; cursor: pointer; color: var(--ink); font-family: inherit; }
+    .pq-open:hover { background: #FAFBFD; }
+    .pq-lock { flex: none; width: 30px; height: 30px; border-radius: 10px; background: #F1F3F8; color: var(--ink-3); display: inline-flex; align-items: center; justify-content: center; }
+    .pq-lock .ico { width: 15px; height: 15px; }
+    .pq-title { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pq-meta { flex: none; display: inline-flex; align-items: center; gap: 7px; }
+    .pq-state { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .pq-state.is-waiting { background: var(--amber-bg); color: var(--amber); }
+    .pq-state.is-answered { background: var(--green-bg); color: var(--green); }
+    .pq-date { font-size: 11.5px; font-weight: 650; color: var(--ink-4); white-space: nowrap; }
+    .pq-empty { margin: 0; padding: 24px 16px; text-align: center; font-size: 13px; font-weight: 650; color: var(--ink-4); border: 1px dashed #D5DAE4; border-radius: 14px; background: var(--bg); }
+
+    /* 비공개 문의 열람 모달 */
+    .pq-modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .pq-modal-back { position: absolute; inset: 0; background: rgba(10,13,20,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .pq-dialog { position: relative; width: 100%; max-width: 560px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--surface); border-radius: 20px; padding: 24px 22px 22px; box-shadow: 0 30px 80px -20px rgba(10,13,20,.5); animation: chatIn .22s var(--ease); }
+    .pq-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 10px; background: #F1F3F8; color: var(--ink-3); font-size: 22px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .pq-close:hover { background: #E5E9F1; color: var(--ink); }
+    .pq-dialog-eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--indigo); text-transform: uppercase; }
+    .pq-dialog h3 { margin: 0 30px 14px 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; word-break: break-word; }
+    .pq-read-form { display: flex; flex-direction: column; gap: 8px; }
+    .pq-read-form label { font-size: 13px; font-weight: 750; color: var(--ink-2); }
+    .pq-read-row { display: flex; gap: 8px; }
+    .pq-read-row .input { flex: 1; min-width: 0; }
+    .pq-read-row .btn { flex: none; min-height: 46px; padding: 0 18px; }
+    .pq-err { margin: 10px 0 0; font-size: 12.5px; font-weight: 750; color: var(--red); }
+    .pq-detail-meta { margin: 0 0 10px; font-size: 12px; font-weight: 650; color: var(--ink-4); }
+    .pq-msg { margin: 0 0 12px; padding: 13px 14px; border-radius: 13px; background: var(--bg); border: 1px solid var(--line-soft); font-size: 14px; line-height: 1.65; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pq-reply { padding: 13px 14px; border-radius: 13px; background: var(--indigo-50); border: 1px solid #DDE2FF; }
+    .pq-reply b { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 800; color: var(--indigo); }
+    .pq-reply p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #2B2A72; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pq-reply small { display: block; margin-top: 6px; font-size: 11px; font-weight: 650; color: var(--ink-4); }
+    .pq-wait { margin: 0; padding: 12px 14px; border-radius: 13px; background: var(--amber-bg); color: var(--amber); font-size: 13px; font-weight: 700; }
+
+    /* 24시간 AI 상담 카드 */
+    .sup-chat-card { max-width: 520px; margin: 0 auto; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 30px 24px 22px; box-shadow: var(--shadow-md); }
+    .sup-chat-ico { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: linear-gradient(140deg, #5B5BF6 0%, #3730A3 100%); color: #fff; box-shadow: 0 12px 26px -14px rgba(67,56,202,.8); }
+    .sup-chat-ico .ico { width: 27px; height: 27px; stroke-width: 2.1; }
+    .sup-chat-card h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
+    .sup-chat-card p { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: var(--ink-3); font-weight: 600; }
+    .sup-chat-card .fb-privacy { margin: 14px 0 0; }
+    .sup-chat-card .fb-privacy a { color: var(--indigo); font-weight: 700; text-decoration: none; }
 
     /* Footer */
     .site-footer { background: #0A0E1A; color: rgba(255, 255, 255, .68); padding: 34px 0 24px; }
@@ -623,6 +705,16 @@
       .app-search { max-width: none; margin-bottom: 18px; }
       .app-search-input { height: 48px; font-size: 15px; padding: 0 44px 0 42px; }
       .app-search-ico { left: 13px; }
+      .sup-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -16px 18px; padding: 2px 16px 6px; justify-content: flex-start; }
+      .sup-bar::-webkit-scrollbar { display: none; }
+      .sup-chip { flex: none; min-height: 40px; padding: 0 13px; font-size: 13px; }
+      .sup-prepay, .fb-policy { font-size: 12.5px; }
+      .faq-item summary { font-size: 13.5px; padding: 13px 13px; }
+      .faq-a { padding: 0 13px 13px 13px; font-size: 13px; }
+      .pq-open { gap: 8px; padding: 11px 11px; }
+      .pq-date { font-size: 10.5px; }
+      .pq-dialog { padding: 20px 16px 18px; border-radius: 18px; }
+      .sup-chat-card { padding: 26px 18px 20px; border-radius: 18px; }
     }
   </style>
 </head>
@@ -647,6 +739,8 @@
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></symbol>
     <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></symbol>
   </svg>
 
@@ -663,7 +757,7 @@
         <button type="button" class="tab-btn" id="tab-home" role="tab" data-tab="home" aria-controls="panel-home" aria-selected="true" data-i18n="nav.tabHome">홈</button>
         <button type="button" class="tab-btn" id="tab-apps" role="tab" data-tab="apps" aria-controls="panel-apps" aria-selected="false" data-i18n="nav.tabApps">앱 목록</button>
         <button type="button" class="tab-btn" id="tab-pricing" role="tab" data-tab="pricing" aria-controls="panel-pricing" aria-selected="false" data-i18n="nav.tabPricing">요금</button>
-        <button type="button" class="tab-btn" id="tab-feedback" role="tab" data-tab="feedback" aria-controls="panel-feedback" aria-selected="false" data-i18n="nav.tabFeedback">건의함</button>
+        <button type="button" class="tab-btn" id="tab-feedback" role="tab" data-tab="feedback" aria-controls="panel-feedback" aria-selected="false" data-i18n="nav.tabFeedback">고객센터</button>
       </nav>
       <div class="nav-right">
         <div class="lang-toggle" role="group" aria-label="Language / 언어">
@@ -688,7 +782,7 @@
               <p class="hero-lead" data-i18n="hero.lead">수첩·종이 접수증·엑셀 대신, 카운터 태블릿 한 대로 접수·고객·결제·정산 PDF까지. 설치 없이 링크 하나로 열려요.</p>
               <div class="hero-cta">
                 <a class="btn btn-primary" href="#apps" data-tab-link="apps" data-i18n="hero.cta1">앱 둘러보기</a>
-                <a class="btn btn-ghost" href="#feedback" data-tab-link="feedback" data-i18n="hero.cta2">건의하기</a>
+                <a class="btn btn-ghost" href="#feedback" data-tab-link="feedback" data-i18n="hero.cta2">고객센터</a>
               </div>
               <ul class="hero-badges">
                 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b1">카드 등록 없는 7일 무료</span></li>
@@ -697,7 +791,7 @@
               </ul>
               <div class="hero-early">
                 <span class="early-pill"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.earlyBadge">초기 도입 매장 모집 중</span></span>
-                <p class="hero-early-copy" data-i18n-html="hero.earlyCopy">현업 사장님들의 실제 분쟁·운영 고충을 반영해 설계했습니다. 스타트 단계인 만큼 <strong>저렴한 월 이용료(월 ₩3,900)</strong>와 <strong>첫 맞춤 수정 1회 무료</strong>로 함께 맞춰 갑니다.</p>
+                <p class="hero-early-copy" data-i18n-html="hero.earlyCopy">고객님의 상황에 맞게 바로 맞춰드립니다. <strong>(대규모 전용 개발은 사전 협의 후 진행)</strong></p>
               </div>
             </div>
 
@@ -773,7 +867,7 @@
           <ul class="cmp-list">
             <li><span class="co" data-i18n="st.o1">수첩·카톡·엑셀</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="cn" data-i18n="st.n1">링크 하나로 통합</span></li>
             <li><span class="co" data-i18n="st.o2">월 5~10만 원 SaaS</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="cn" data-i18n="st.n2">월 ₩3,900, 7일 무료</span></li>
-            <li><span class="co" data-i18n="st.o3">어디에 말할지 막막</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="cn" data-i18n="st.n3">건의함에 한 줄, 빠르게 반영</span></li>
+            <li><span class="co" data-i18n="st.o3">어디에 말할지 막막</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="cn" data-i18n="st.n3">고객센터에서 맞춤 제작·수정 요청</span></li>
           </ul>
         </div>
 
@@ -792,14 +886,14 @@
         <div class="info-card promise-card">
           <div class="info-head">
             <p class="eyebrow" data-i18n="pr.eyebrow">OUR PROMISE</p>
-            <h2 class="h2" data-i18n="pr.h2">한 분 한 분의 니즈에 맞게, 빠르게.</h2>
+            <h2 class="h2" data-i18n="pr.h2">한 분 한 분의 니즈에 맞게, 바로.</h2>
           </div>
           <ol class="pledge-list">
             <li><span class="pn">01</span><div><b data-i18n="pr.s1t">공통 개선</b><span class="pt" data-i18n="pr.s1d">누구에게나 좋은 개선은 무료 전체 업데이트</span></div></li>
             <li><span class="pn">02</span><div><b data-i18n="pr.s2t">가게별 규칙</b><span class="pt" data-i18n="pr.s2d">요금·시간·문구는 설정 옵션으로</span></div></li>
-            <li><span class="pn">03</span><div><b data-i18n="pr.s3t">큰 전용 커스텀</b><span class="pt" data-i18n="pr.s3d">사전 안내 후 별도 비용 · 첫 맞춤 수정 1회는 무료</span></div></li>
+            <li><span class="pn">03</span><div><b data-i18n="pr.s3t">큰 전용 커스텀</b><span class="pt" data-i18n="pr.s3d">사전 협의 후 별도 비용 · 지속 맞춤 개선</span></div></li>
           </ol>
-          <a class="btn btn-ghost btn-sm" href="#feedback" data-tab-link="feedback"><span data-i18n="pr.cta">건의하러 가기</span><svg class="ico" style="width:15px;height:15px" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost btn-sm" href="#feedback" data-tab-link="feedback"><span data-i18n="pr.cta">고객센터 가기</span><svg class="ico" style="width:15px;height:15px" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -845,7 +939,7 @@
           <article class="app-card">
             <div class="app-visual tone-tools" aria-hidden="true">
               <div class="mini-ui">
-                <div class="mu-head"><b data-i18n="apps.tools.mk">무료 생활 계산기 14종</b><span class="mu-pill gray">100% FREE</span></div>
+                <div class="mu-head"><b data-i18n="apps.tools.mk">무료 생활 계산기 15종</b><span class="mu-pill gray">100% FREE</span></div>
                 <div class="mu-calcs">
                   <span class="mu-calc"><i></i><span data-i18n="apps.tools.mc1">연봉 실수령</span></span>
                   <span class="mu-calc"><i></i><span data-i18n="apps.tools.mc2">연말정산</span></span>
@@ -858,9 +952,9 @@
             </div>
             <div class="app-body">
               <div class="app-meta"><span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.live">운영 중</span></span><span class="pill pill-soft" data-i18n="apps.free">무료</span></div>
-              <h4 data-i18n="apps.tools.t">꿀템 무료 웹도구 14종</h4>
-              <p data-i18n="apps.tools.d">연봉 실수령액·연말정산·자동차세까지, 일상 계산기 14종을 11개 언어로 무료.</p>
-              <ul class="chips"><li data-i18n="apps.tools.c1">무료 계산기 14종</li><li data-i18n="apps.tools.c2">11개 언어</li><li data-i18n="apps.tools.c3">100% 무료</li></ul>
+              <h4 data-i18n="apps.tools.t">꿀템 무료 웹도구 15종</h4>
+              <p data-i18n="apps.tools.d">연봉 실수령액·연말정산·자동차세까지, 일상 계산기 15종을 11개 언어로 무료.</p>
+              <ul class="chips"><li data-i18n="apps.tools.c1">무료 계산기 15종</li><li data-i18n="apps.tools.c2">11개 언어</li><li data-i18n="apps.tools.c3">100% 무료</li></ul>
               <a class="app-link" href="/" data-i18n-href="apps.tools.href"><span data-i18n="apps.tools.cta">무료 도구 보러 가기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </article>
@@ -882,7 +976,7 @@
               <ul class="chips"><li data-i18n="apps.laundry.c1">10초 접수증·서명</li><li data-i18n="apps.laundry.c2">작업·출고 보드</li><li data-i18n="apps.laundry.c3">미수령 독촉 문구</li><li data-i18n="apps.laundry.c4">A4 정산 리포트</li></ul>
               <div class="soon-actions">
                 <a class="btn btn-indigo" href="https://kkultem.github.io/apps/laundry/" target="_blank" rel="noopener" data-i18n="apps.laundry.open">무료 체험 바로 열기 →</a>
-                <button type="button" class="btn btn-ghost" data-cta-app="laundry" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 건의</button>
+                <button type="button" class="btn btn-ghost" data-cta-app="laundry" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 수정 요청</button>
               </div>
             </div>
           </article>
@@ -898,7 +992,7 @@
               <ul class="chips"><li data-i18n="apps.carcare.c1">6면 흠집 체크맵·서명</li><li data-i18n="apps.carcare.c2">시공·출고 보드</li><li data-i18n="apps.carcare.c3">전자 보증서·점검</li><li data-i18n="apps.carcare.c4">A4 정산 리포트</li></ul>
               <div class="soon-actions">
                 <a class="btn btn-indigo" href="https://kkultem.github.io/apps/carcare/" target="_blank" rel="noopener" data-i18n="apps.carcare.open">무료 체험 바로 열기 →</a>
-                <button type="button" class="btn btn-ghost" data-cta-app="carcare" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 건의</button>
+                <button type="button" class="btn btn-ghost" data-cta-app="carcare" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 수정 요청</button>
               </div>
             </div>
           </article>
@@ -914,7 +1008,7 @@
               <ul class="chips"><li data-i18n="apps.beauty.c1">예약금·노쇼 이력</li><li data-i18n="apps.beauty.c2">시술 차트·동의·서명</li><li data-i18n="apps.beauty.c3">회원권 차감·환불 계산</li><li data-i18n="apps.beauty.c4">A4 정산 리포트</li></ul>
               <div class="soon-actions">
                 <a class="btn btn-indigo" href="https://kkultem.github.io/apps/beauty/" target="_blank" rel="noopener" data-i18n="apps.beauty.open">무료 체험 바로 열기 →</a>
-                <button type="button" class="btn btn-ghost" data-cta-app="beauty" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 건의</button>
+                <button type="button" class="btn btn-ghost" data-cta-app="beauty" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 수정 요청</button>
               </div>
             </div>
           </article>
@@ -930,19 +1024,22 @@
               <ul class="chips"><li data-i18n="apps.martial.c1">출석 체크</li><li data-i18n="apps.martial.c2">관·주차 기록</li><li data-i18n="apps.martial.c3">수강료·정산</li></ul>
               <div class="soon-actions">
                 <button type="button" class="btn btn-indigo" data-cta-app="martial" data-cta-type="notify" data-i18n="apps.cardTrial">7일 무료 체험 · 사전 신청</button>
-                <button type="button" class="btn btn-ghost" data-cta-app="martial" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 건의</button>
+                <button type="button" class="btn btn-ghost" data-cta-app="martial" data-cta-type="idea" data-i18n="apps.cardSuggest">기능 수정 요청</button>
               </div>
             </div>
           </article>
         </div>
         <div class="apps-note" id="appsNote">
           <p data-i18n="apps.note">찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.</p>
-          <a href="#feedback" data-tab-link="feedback" data-i18n="apps.noteLink">건의 남기기 →</a>
+          <a href="#feedback" data-tab-link="feedback" data-i18n="apps.noteLink">맞춤 제작 의뢰 →</a>
         </div>
         <div class="apps-empty" id="appsEmpty" hidden>
           <span class="apps-empty-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
           <p data-i18n="apps.empty">검색 결과가 없어요.</p>
-          <button type="button" class="btn btn-ghost btn-sm" id="appsEmptyReset" data-i18n="apps.emptyReset">검색 초기화</button>
+          <div class="apps-empty-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="appsEmptyCustom">맞춤 제작 의뢰 →</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="appsEmptyReset" data-i18n="apps.emptyReset">검색 초기화</button>
+          </div>
         </div>
       </div>
     </section>
@@ -956,7 +1053,7 @@
           <p class="sec-lead" data-i18n="pricing.lead">저렴한 이용료 — 커피 한 잔 값이면 매일 쓰는 가게 앱 하나.</p>
           <div class="pricing-early">
             <span class="early-pill"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="pricing.earlyBadge">초기 도입 매장 모집 중</span></span>
-            <p data-i18n="pricing.earlyNote">현업 사장님들의 실제 분쟁·운영 고충을 반영해 설계 · 스타트 단계라 저렴한 월 이용료(월 ₩3,900) · 첫 맞춤 수정 1회 무료</p>
+            <p data-i18n="pricing.earlyNote">고객님의 상황에 맞게 바로 맞춰드립니다 · 월 ₩3,900</p>
           </div>
         </div>
         <div class="price-grid">
@@ -990,8 +1087,8 @@
           <div class="price-card">
             <div class="price-top"><span class="price-name" data-i18n="pricing.p3n">맞춤형 유료 커스텀</span><span class="price-tag" data-i18n="pricing.p3tag">사장님 전용</span></div>
             <div class="price-amount"><strong data-i18n="pricing.p3price">별도 견적</strong></div>
-            <p class="price-alt" data-i18n="pricing.p3alt">첫 맞춤 수정 1회 무료 · 이후 소정 추가금</p>
-            <p class="price-desc" data-i18n="pricing.p3d">우리 가게만의 규칙과 화면이 필요할 때. 범위를 먼저 정리해 안내해요.</p>
+            <p class="price-alt" data-i18n="pricing.p3alt">고객님의 상황에 맞게 바로 맞춰드립니다</p>
+            <p class="price-desc" data-i18n="pricing.p3d">우리 가게만의 규칙과 화면이 필요할 때. 맞춤 제작은 첫 달 이용료 선결제 확인 후 착수돼요.</p>
             <ul class="price-feats">
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pricing.p3f1">원하는 기능·화면 설계</span></li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pricing.p3f2">작업 범위 정리 후 견적 안내</span></li>
@@ -1018,84 +1115,268 @@
       </div>
     </section>
 
-    <!-- ============ TAB: FEEDBACK ============ -->
+    <!-- ============ TAB: SUPPORT (고객센터) ============ -->
     <section class="tab-panel" id="panel-feedback" data-panel="feedback" role="tabpanel" aria-labelledby="tab-feedback" hidden>
       <div class="container section-pt">
         <div class="page-head">
-          <p class="eyebrow" data-i18n="feedback.eyebrow">FEEDBACK</p>
-          <h2 class="h2" data-i18n="feedback.h2">사장님 목소리를 들려주세요.</h2>
-          <p class="sec-lead" data-i18n="feedback.lead">있으면 좋겠는 기능, 불편한 점, 고장 난 곳까지 편하게 적어 주세요.</p>
+          <p class="eyebrow" data-i18n="sup.eyebrow">SUPPORT</p>
+          <h2 class="h2" data-i18n="sup.h2">무엇을 도와드릴까요?</h2>
+          <p class="sec-lead" data-i18n="sup.lead">맞춤 제작 · 기능 수정 · FAQ · 1:1 비공개 문의 · 24시간 AI 상담</p>
         </div>
-        <div class="fb-wrap">
-          <div class="fb-card" id="fbCard">
-            <div class="fb-policy" role="note">
-              <svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>
-              <span data-i18n="feedback.freeNote">첫 맞춤 수정 1회 무료 · 추후 변경 시 소정의 추가금 발생 (공통 개선 반영은 상시 무료)</span>
+
+        <div class="sup-bar" id="supBar" role="tablist" aria-label="고객센터 메뉴" data-i18n-aria="sup.barAria">
+          <button type="button" class="sup-chip" role="tab" id="supTab-custom" data-sup="custom" aria-controls="supPanel-custom" aria-selected="true" data-i18n="sup.tabCustom">맞춤 제작 의뢰</button>
+          <button type="button" class="sup-chip" role="tab" id="supTab-edit" data-sup="edit" aria-controls="supPanel-edit" aria-selected="false" data-i18n="sup.tabEdit">기능 수정 요청</button>
+          <button type="button" class="sup-chip" role="tab" id="supTab-faq" data-sup="faq" aria-controls="supPanel-faq" aria-selected="false" data-i18n="sup.tabFaq">자주 묻는 질문</button>
+          <button type="button" class="sup-chip" role="tab" id="supTab-board" data-sup="board" aria-controls="supPanel-board" aria-selected="false" data-i18n="sup.tabBoard">1:1 비공개 게시판</button>
+          <button type="button" class="sup-chip" role="tab" id="supTab-chat" data-sup="chat" aria-controls="supPanel-chat" aria-selected="false" data-i18n="sup.tabChat">24시간 AI 상담</button>
+        </div>
+
+        <!-- 1) 맞춤 제작 의뢰 -->
+        <div class="sup-panel" id="supPanel-custom" data-sup-panel="custom" role="tabpanel" aria-labelledby="supTab-custom">
+          <div class="fb-wrap">
+            <div class="fb-card">
+              <div class="fb-policy" role="note">
+                <svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>
+                <span data-i18n="sup.customPolicy">고객님의 상황에 맞게 바로 맞춰드립니다. 고객 니즈에 맞게 꾸준히 맞춤 제작·개선해 드립니다. (대규모 전용 개발은 사전 협의 후 진행)</span>
+              </div>
+              <div class="sup-prepay" role="note">
+                <svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>
+                <span data-i18n="sup.prepayNote">맞춤 제작은 첫 달 이용료 선결제 확인 후 착수됩니다. (먼저 의뢰 내용을 남겨 주시면 제작 범위와 일정을 안내해 드립니다.)</span>
+              </div>
+              <form id="cbForm" novalidate>
+                <div class="field">
+                  <label for="cbIndustry" data-i18n="sup.cbIndustry">업종</label>
+                  <input class="input" type="text" id="cbIndustry" name="industry" maxlength="80" autocomplete="organization" placeholder="예) 꽃집 · 베이커리 · 필라테스" data-i18n-placeholder="sup.cbIndustryP">
+                </div>
+                <div class="field">
+                  <label for="cbFeature" data-i18n="sup.cbFeature">원하는 기능</label>
+                  <textarea class="textarea" id="cbFeature" name="feature" maxlength="2000" placeholder="어떤 업무를 어떻게 처리하고 싶은지 편하게 적어 주세요." data-i18n-placeholder="sup.cbFeatureP"></textarea>
+                </div>
+                <div class="fb-row">
+                  <div class="field">
+                    <label for="cbContact" data-i18n="sup.cbContact">연락처 <small>(선택)</small></label>
+                    <input class="input" type="text" id="cbContact" name="contact" maxlength="120" autocomplete="tel" placeholder="전화번호 · 카카오톡 ID 등">
+                  </div>
+                  <div class="field">
+                    <label for="cbEmail" data-i18n="sup.cbEmail">이메일 <small>(선택)</small></label>
+                    <input class="input" type="email" id="cbEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
+                  </div>
+                </div>
+                <div class="fb-row">
+                  <div class="field">
+                    <label for="cbName" data-i18n="sup.cbName">이름 · 상호 <small>(선택)</small></label>
+                    <input class="input" type="text" id="cbName" name="name" maxlength="60" autocomplete="name" placeholder="예) 홍길동 · ○○꽃집">
+                  </div>
+                  <div class="field">
+                    <label for="cbMemo" data-i18n="sup.cbMemo">메모 <small>(선택)</small></label>
+                    <input class="input" type="text" id="cbMemo" name="memo" maxlength="500" placeholder="일정 · 참고 사항">
+                  </div>
+                </div>
+                <div class="hp" aria-hidden="true">
+                  <label for="cbWebsite">website</label>
+                  <input type="text" id="cbWebsite" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="fb-submit-row">
+                  <button type="submit" class="btn btn-primary" id="cbSubmit" data-i18n="sup.cbSubmit">맞춤 제작 의뢰 보내기</button>
+                  <span class="fb-status" id="cbStatus" role="status" aria-live="polite"></span>
+                </div>
+                <p class="fb-privacy" data-i18n="sup.cbPrivacy">제작 상담·회신 목적으로만 사용합니다.</p>
+              </form>
+              <div class="fb-success" id="cbSuccess" hidden>
+                <div class="fb-success-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
+                <h3 data-i18n="sup.cbSuccessT">맞춤 제작 의뢰가 접수됐어요!</h3>
+                <p data-i18n="sup.cbSuccessD">확인 후 범위·일정을 안내드려요. 첫 달 선결제 확인 후 착수.</p>
+                <div class="fb-ticket"><span data-i18n="sup.ticket">접수번호</span> <code id="cbTicket">—</code></div>
+                <div><button type="button" class="btn btn-ghost btn-sm" id="cbAgain" data-i18n="sup.again">하나 더 남기기</button></div>
+              </div>
             </div>
-            <form id="feedbackForm" novalidate>
-              <div class="fb-row">
+            <p class="fb-under" data-i18n-html="sup.customUnder">공통 개선 무료 업데이트 · 큰 맞춤 개발은 사전 협의 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></p>
+          </div>
+        </div>
+
+        <!-- 2) 기능 수정 요청 -->
+        <div class="sup-panel" id="supPanel-edit" data-sup-panel="edit" role="tabpanel" aria-labelledby="supTab-edit" hidden>
+          <div class="fb-wrap">
+            <div class="fb-card">
+              <div class="fb-policy" role="note">
+                <svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>
+                <span data-i18n="sup.editPolicy">고객님의 상황에 맞게 바로 맞춰드립니다. 고객 니즈에 맞게 꾸준히 맞춤 제작·개선해 드립니다. (대규모 전용 개발은 사전 협의 후 진행)</span>
+              </div>
+              <div class="sup-prepay" role="note">
+                <svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>
+                <span data-i18n="sup.editPrepay">단순 체험은 카드 없는 7일 무료 그대로. 신규 맞춤 제작·전용 기능 추가는 첫 달 선결제(구독 시작) 후 진행.</span>
+              </div>
+              <form id="feForm" novalidate>
                 <div class="field">
-                  <label for="fbName" data-i18n="feedback.fName">이름 <small>(선택)</small></label>
-                  <input class="input" type="text" id="fbName" name="name" maxlength="60" autocomplete="name" placeholder="예) 홍길동">
+                  <label for="feApp" data-i18n="sup.feApp">어떤 앱에 대한 요청인가요?</label>
+                  <select class="select" id="feApp" name="app">
+                    <option value="general" data-i18n="sup.feOptGeneral">공통 · 잘 모르겠어요</option>
+                    <option value="academy" data-i18n="sup.feOptAcademy">학원 관리</option>
+                    <option value="laundry" data-i18n="sup.feOptLaundry">세탁소 · 수선샵 OS</option>
+                    <option value="carcare" data-i18n="sup.feOptCarcare">카케어 · 썬팅 · 세차샵 OS</option>
+                    <option value="beauty" data-i18n="sup.feOptBeauty">뷰티 · 네일 · 속눈썹샵 OS</option>
+                    <option value="martial" data-i18n="sup.feOptMartial">격투기 · PT 도장 OS</option>
+                    <option value="tools" data-i18n="sup.feOptTools">꿀템 무료 웹도구</option>
+                    <option value="custom" data-i18n="sup.feOptCustom">기타 · 직접 입력</option>
+                  </select>
                 </div>
                 <div class="field">
-                  <label for="fbEmail" data-i18n="feedback.fEmail">이메일 <small>(선택 · 회신 원할 때)</small></label>
-                  <input class="input" type="email" id="fbEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
+                  <div class="fb-msg-head">
+                    <label for="feMessage" data-i18n="sup.feMsg">요청 내용</label>
+                    <span class="fb-count" id="feCount">0 / 2000</span>
+                  </div>
+                  <textarea class="textarea" id="feMessage" name="message" maxlength="2000" placeholder="불편한 점·고쳤으면 하는 부분을 적어 주세요." data-i18n-placeholder="sup.feMsgP"></textarea>
                 </div>
-              </div>
-              <div class="field">
-                <label for="fbApp" data-i18n="feedback.fApp">어떤 앱에 대한 이야기인가요?</label>
-                <select class="select" id="fbApp" name="app">
-                  <option value="general" data-i18n="feedback.optGeneral">공통 · 잘 모르겠어요</option>
-                  <option value="academy" data-i18n="feedback.optAcademy">학원 관리</option>
-                  <option value="tools" data-i18n="feedback.optTools">꿀템 무료 웹도구</option>
-                  <option value="laundry" data-i18n="feedback.optLaundry">세탁소 · 수선샵 OS (출시 예정)</option>
-                  <option value="carcare" data-i18n="feedback.optCarcare">카케어 · 썬팅 · 세차샵 OS (무료 체험 라이브)</option>
-                  <option value="beauty" data-i18n="feedback.optBeauty">뷰티 · 네일 · 속눈썹샵 OS (무료 체험 라이브)</option>
-                  <option value="martial" data-i18n="feedback.optMartial">격투기 · PT 도장 OS (출시 예정)</option>
-                  <option value="custom" data-i18n="feedback.optCustom">기타 · 직접 입력</option>
-                </select>
-              </div>
-              <div class="field">
-                <span class="label" data-i18n="feedback.fType">어떤 이야기인가요?</span>
-                <div class="type-grid" role="radiogroup" aria-label="건의 구분">
-                  <label class="type-opt"><input type="radio" name="fbType" value="idea" checked><span data-i18n="feedback.typeIdea">전체 반영 건의</span></label>
-                  <label class="type-opt"><input type="radio" name="fbType" value="option"><span data-i18n="feedback.typeOption">옵션 추가 요청</span></label>
-                  <label class="type-opt"><input type="radio" name="fbType" value="bug"><span data-i18n="feedback.typeBug">버그 제보</span></label>
-                  <label class="type-opt"><input type="radio" name="fbType" value="notify"><span data-i18n="feedback.typeNotify">사전 알림</span></label>
-                  <label class="type-opt"><input type="radio" name="fbType" value="custom"><span data-i18n="feedback.typeCustom">커스텀 제작</span></label>
+                <div class="fb-row">
+                  <div class="field">
+                    <label for="feName" data-i18n="sup.feName">이름 <small>(선택)</small></label>
+                    <input class="input" type="text" id="feName" name="name" maxlength="60" autocomplete="name" placeholder="예) 홍길동">
+                  </div>
+                  <div class="field">
+                    <label for="feEmail" data-i18n="sup.feEmail">이메일 <small>(선택 · 회신 원할 때)</small></label>
+                    <input class="input" type="email" id="feEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
+                  </div>
                 </div>
-              </div>
-              <div class="field">
-                <div class="fb-msg-head">
-                  <label for="fbMessage" data-i18n="feedback.fMsg">내용</label>
-                  <span class="fb-count" id="fbCount">0 / 2000</span>
+                <div class="hp" aria-hidden="true">
+                  <label for="feWebsite">website</label>
+                  <input type="text" id="feWebsite" name="website" tabindex="-1" autocomplete="off">
                 </div>
-                <textarea class="textarea" id="fbMessage" name="message" maxlength="2000" placeholder="어떤 기능이 있으면 좋을지, 어디가 불편한지 편하게 적어 주세요." data-i18n-placeholder="feedback.fMsgP"></textarea>
+                <div class="fb-submit-row">
+                  <button type="submit" class="btn btn-primary" id="feSubmit" data-i18n="sup.feSubmit">수정 요청 보내기</button>
+                  <span class="fb-status" id="feStatus" role="status" aria-live="polite"></span>
+                </div>
+                <p class="fb-privacy" data-i18n="sup.fePrivacy">이름·이메일 선택 · 앱 개선과 회신 목적으로만 사용.</p>
+              </form>
+              <div class="fb-success" id="feSuccess" hidden>
+                <div class="fb-success-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
+                <h3 data-i18n="sup.feSuccessT">수정 요청이 접수됐어요!</h3>
+                <p data-i18n="sup.feSuccessD">읽고 꼭 반영해 볼게요.</p>
+                <div class="fb-ticket"><span data-i18n="sup.ticket">접수번호</span> <code id="feTicket">—</code></div>
+                <div><button type="button" class="btn btn-ghost btn-sm" id="feAgain" data-i18n="sup.again">하나 더 남기기</button></div>
               </div>
-              <div class="hp" aria-hidden="true">
-                <label for="fbWebsite">website</label>
-                <input type="text" id="fbWebsite" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <p class="fb-under" data-i18n-html="sup.editUnder">공통 개선 무료 업데이트 · 큰 맞춤 개발은 사전 협의 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></p>
+          </div>
+        </div>
+
+        <!-- 3) 자주 묻는 질문 -->
+        <div class="sup-panel" id="supPanel-faq" data-sup-panel="faq" role="tabpanel" aria-labelledby="supTab-faq" hidden>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq1q">7일 무료 체험은 정말 무료인가요? 자동 결제도 없나요?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="faq-a" data-i18n="sup.faq1a">카드 등록 없이 7일 무료 · 자동 결제·유료 전환 없음.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq2q">무료 체험 데이터와 구독 데이터는 어떻게 다른가요?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="faq-a" data-i18n="sup.faq2a">체험 데이터는 내 기기(localStorage)에만 · 구독 데이터는 매장별 클라우드에 분리 저장.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq3q">태블릿·스마트폰 홈 화면에 앱처럼 추가하려면?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="faq-a" data-i18n="sup.faq3a">Chrome ⋮ → 홈 화면에 추가 · iPhone Safari 공유 → 홈 화면에 추가.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq4q">사장님 본인 사업자 PG 결제로 매장 결제를 받을 수 있나요?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="faq-a" data-i18n="sup.faq4a">네. 사장님 본인 사업자 PG로 연결 — 결제금은 스튜디오가 보관하지 않아요.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq5q">문자·알림 발송은 어떻게 하나요?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="faq-a" data-i18n="sup.faq5a">안드로이드 0원 문자 중계 · 카카오 알림톡(건당 실비) · 문자 API · 해외 Email·WhatsApp·SMS.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq6q">맞춤 제작·개선은 어디까지 되나요?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="faq-a" data-i18n="sup.faq6a">고객님의 상황에 맞게 바로 맞춰드립니다 · 공통 개선은 무료 업데이트 · 큰 개발은 사전 협의·견적.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq7q">맞춤 제작은 언제 시작되나요?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="faq-a" data-i18n="sup.faq7a">맞춤 제작·전용 기능 추가는 첫 달 선결제 확인 후 착수 · 7일 무료 체험은 그대로 무료.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq8q">1:1 비공개 문의는 다른 사람이 볼 수 없나요?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="faq-a" data-i18n="sup.faq8a">목록엔 제목·작성일·답변 상태만 · 본문·답변은 비밀번호(4~6자리) 입력 시에만 공개.</div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 4) 1:1 비공개 게시판 -->
+        <div class="sup-panel" id="supPanel-board" data-sup-panel="board" role="tabpanel" aria-labelledby="supTab-board" hidden>
+          <div class="fb-wrap">
+            <div class="fb-card">
+              <div class="fb-policy" role="note">
+                <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span data-i18n="sup.boardPolicy">작성자·운영자만 본문 열람 · 목록엔 제목·작성일·답변 상태만.</span>
               </div>
-              <div class="fb-submit-row">
-                <button type="submit" class="btn btn-primary" id="fbSubmit" data-i18n="feedback.submit">건의 보내기</button>
-                <span class="fb-status" id="fbStatus" role="status" aria-live="polite"></span>
+              <form id="pqForm" novalidate>
+                <div class="field">
+                  <label for="pqTitle" data-i18n="sup.pqTitle">제목</label>
+                  <input class="input" type="text" id="pqTitle" name="title" maxlength="120" autocomplete="off" placeholder="예) 요금 결제 문의드립니다" data-i18n-placeholder="sup.pqTitleP">
+                </div>
+                <div class="fb-row">
+                  <div class="field">
+                    <label for="pqName" data-i18n="sup.pqName">이름 · 상호 <small>(선택)</small></label>
+                    <input class="input" type="text" id="pqName" name="name" maxlength="60" autocomplete="organization" placeholder="예) 홍길동 · ○○샵">
+                  </div>
+                  <div class="field">
+                    <label for="pqEmail" data-i18n="sup.pqEmail">이메일 <small>(선택)</small></label>
+                    <input class="input" type="email" id="pqEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pqPin" data-i18n="sup.pqPin">조회 비밀번호 <small>(숫자 4~6자리)</small></label>
+                  <input class="input" type="password" id="pqPin" name="pin" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="예) 1234">
+                </div>
+                <div class="field">
+                  <div class="fb-msg-head">
+                    <label for="pqMessage" data-i18n="sup.pqMessage">내용</label>
+                    <span class="fb-count" id="pqCount">0 / 2000</span>
+                  </div>
+                  <textarea class="textarea" id="pqMessage" name="message" maxlength="2000" placeholder="비공개로 문의할 내용을 적어 주세요." data-i18n-placeholder="sup.pqMessageP"></textarea>
+                </div>
+                <div class="hp" aria-hidden="true">
+                  <label for="pqWebsite">website</label>
+                  <input type="text" id="pqWebsite" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="fb-submit-row">
+                  <button type="submit" class="btn btn-primary" id="pqSubmit" data-i18n="sup.pqSubmit">비공개 문의 등록</button>
+                  <span class="fb-status" id="pqStatus" role="status" aria-live="polite"></span>
+                </div>
+                <p class="fb-privacy" data-i18n="sup.pqPrivacy">조회 비밀번호는 해시로만 저장돼요.</p>
+              </form>
+              <div class="fb-success" id="pqSuccess" hidden>
+                <div class="fb-success-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
+                <h3 data-i18n="sup.pqSuccessT">비공개 문의가 등록됐어요!</h3>
+                <p data-i18n="sup.pqSuccessD">목록에서 제목을 누르고 비밀번호를 입력하면 본문·답변을 볼 수 있어요.</p>
+                <div class="fb-ticket"><span data-i18n="sup.ticket">접수번호</span> <code id="pqTicket">—</code></div>
+                <div><button type="button" class="btn btn-ghost btn-sm" id="pqAgain" data-i18n="sup.again">하나 더 남기기</button></div>
               </div>
-              <p class="fb-privacy" data-i18n="feedback.privacy">이름과 이메일은 선택이에요. 남겨주신 내용은 앱 개선과 회신 목적으로만 사용합니다.</p>
-            </form>
-            <div class="fb-success" id="fbSuccess" hidden>
-              <div class="fb-success-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
-              <h3 data-i18n="feedback.successT">건의가 잘 접수됐어요!</h3>
-              <p data-i18n="feedback.successD">감사합니다. 하나하나 읽고 꼭 반영해 볼게요.</p>
-              <div class="fb-ticket"><span data-i18n="feedback.ticket">접수번호</span> <code id="fbTicket">—</code></div>
-              <p class="fb-track" id="fbTrack" hidden></p>
-              <div><button type="button" class="btn btn-ghost btn-sm" id="fbAgain" data-i18n="feedback.again">하나 더 남기기</button></div>
+            </div>
+
+            <div class="pq-list-head">
+              <h3 data-i18n="sup.boardListT">등록된 비공개 문의</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="pqRefresh" data-i18n="sup.refresh">새로고침</button>
+            </div>
+            <p class="pq-list-status" id="pqListStatus" role="status" aria-live="polite"></p>
+            <ul class="pq-list" id="pqList"></ul>
+            <p class="pq-empty" id="pqEmpty" hidden data-i18n="sup.boardEmpty">아직 등록된 비공개 문의가 없어요.</p>
+            <p class="fb-under" data-i18n-html="sup.boardUnder">운영자에게만 전달돼요 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></p>
+          </div>
+        </div>
+
+        <!-- 5) 24시간 AI 상담 -->
+        <div class="sup-panel" id="supPanel-chat" data-sup-panel="chat" role="tabpanel" aria-labelledby="supTab-chat" hidden>
+          <div class="fb-wrap">
+            <div class="sup-chat-card">
+              <span class="sup-chat-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+              <h3 data-i18n="sup.chatCardT">24시간 AI 상담</h3>
+              <p data-i18n="sup.chatCardD">고객님의 상황에 맞게 바로 맞춰드립니다. 무료 체험·요금·맞춤 제작·메시지, 바로 물어보세요.</p>
+              <button type="button" class="btn btn-indigo" id="supOpenChat" data-i18n="sup.chatCardBtn">AI 상담 시작하기</button>
+              <p class="fb-privacy" data-i18n-html="sup.chatCardNote">사람 답변은 1:1 비공개 게시판이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로.</p>
             </div>
           </div>
-          <p class="fb-under" data-i18n-html="feedback.under">공통 개선은 무료 업데이트로, 가게별 차이는 설정 옵션으로, 큰 맞춤 개발은 사전 안내 후 진행해요. · 이메일 문의 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></p>
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -1113,8 +1394,8 @@
       <nav class="footer-links" aria-label="바로가기">
         <a href="#apps" data-tab-link="apps" data-i18n="nav.tabApps">앱 목록</a>
         <a href="#pricing" data-tab-link="pricing" data-i18n="nav.tabPricing">요금</a>
-        <a href="#feedback" data-tab-link="feedback" data-i18n="nav.tabFeedback">건의함</a>
-        <a href="/" data-i18n="footer.tools">꿀템 무료 웹도구 14종</a>
+        <a href="#feedback" data-tab-link="feedback" data-i18n="nav.tabFeedback">고객센터</a>
+        <a href="/" data-i18n="footer.tools">꿀템 무료 웹도구 15종</a>
         <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>
       </nav>
     </div>
@@ -1161,6 +1442,35 @@
     </form>
   </section>
 
+
+  <!-- ============ 1:1 비공개 문의 열람 모달 ============ -->
+  <div class="pq-modal" id="pqModal" hidden>
+    <div class="pq-modal-back" data-pq-close></div>
+    <div class="pq-dialog" role="dialog" aria-modal="true" aria-labelledby="pqDialogTitle">
+      <button type="button" class="pq-close" id="pqClose" aria-label="닫기" data-i18n-aria="sup.pqCloseAria" data-pq-close>×</button>
+      <p class="pq-dialog-eyebrow" data-i18n="sup.pqDialogEyebrow">1:1 비공개 문의</p>
+      <h3 id="pqDialogTitle">—</h3>
+      <form class="pq-read-form" id="pqReadForm" novalidate>
+        <label for="pqReadPin" data-i18n="sup.pqReadLabel">조회 비밀번호 (4~6자리)</label>
+        <div class="pq-read-row">
+          <input class="input" type="password" id="pqReadPin" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••">
+          <button type="submit" class="btn btn-primary" id="pqReadSubmit" data-i18n="sup.pqReadBtn">열람</button>
+        </div>
+      </form>
+      <p class="pq-err" id="pqReadErr" role="alert" hidden></p>
+      <div id="pqReadBody" hidden>
+        <p class="pq-detail-meta" id="pqDetailMeta"></p>
+        <div class="pq-msg" id="pqDetailMsg"></div>
+        <div class="pq-reply" id="pqDetailReply" hidden>
+          <b data-i18n="sup.pqReplyLabel">운영자 답변</b>
+          <p id="pqDetailReplyText"></p>
+          <small id="pqDetailReplyAt"></small>
+        </div>
+        <p class="pq-wait" id="pqDetailWait" hidden data-i18n="sup.pqWaitingMsg">답변을 준비하고 있어요. 답변이 등록되면 여기에서 바로 볼 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1193,18 +1503,18 @@
       ko: {
         'skip': '본문 바로가기',
         'meta.title': 'KKULTEM Studio — 태블릿 하나로, 매장의 모든 것을 쉽게',
-        'meta.desc': '태블릿 하나로, 매장의 모든 것을 쉽게. KKULTEM Studio는 현장 사장님을 위한 초간단 관리앱 스튜디오입니다. 접수·고객·결제·정산 PDF까지 한 화면에서, PC와 스마트폰에서도 같은 화면으로 실시간 동기화. 7일 무료 체험 · 월 ₩3,900(해외 $2.9) · 첫 맞춤 수정 1회 무료.',
-        'nav.aria': '스튜디오 메뉴', 'nav.tabHome': '홈', 'nav.tabApps': '앱 목록', 'nav.tabPricing': '요금', 'nav.tabFeedback': '건의함', 'nav.cta': '7일 무료 체험',
+        'meta.desc': '태블릿 하나로, 매장의 모든 것을 쉽게. KKULTEM Studio는 현장 사장님을 위한 초간단 관리앱 스튜디오입니다. 접수·고객·결제·정산 PDF까지 한 화면에서, PC와 스마트폰에서도 같은 화면으로 실시간 동기화. 7일 무료 체험 · 월 ₩3,900(해외 $2.9) · 고객 니즈에 맞게 꾸준히 맞춤 제작·개선.',
+        'nav.aria': '스튜디오 메뉴', 'nav.tabHome': '홈', 'nav.tabApps': '앱 목록', 'nav.tabPricing': '요금', 'nav.tabFeedback': '고객센터', 'nav.cta': '7일 무료 체험',
         'hero.eyebrow': '현장 사장님을 위한 초간단 관리앱 스튜디오 · KKULTEM',
         'hero.h1': '태블릿 하나로,<br>매장의 모든 것을 <span class="grad">쉽게.</span>',
         'hero.sub': 'PC·스마트폰 실시간 동기화 · 7일 무료 체험 · 월 ₩3,900 ($2.9)',
         'hero.lead': '수첩·종이 접수증·엑셀 대신, 카운터 태블릿 한 대로 접수·고객·결제·정산 PDF까지. 설치 없이 링크 하나로 열려요.',
-        'hero.cta1': '앱 둘러보기', 'hero.cta2': '건의하기',
+        'hero.cta1': '앱 둘러보기', 'hero.cta2': '고객센터',
         'hero.b1': '카드 등록 없는 7일 무료', 'hero.b2': '월 ₩3,900 ($2.9) 저렴한 이용료', 'hero.b3': '말씀하신 개선 빠르게 반영',
         'hero.earlyBadge': '초기 도입 매장 모집 중',
-        'hero.earlyCopy': '현업 사장님들의 실제 분쟁·운영 고충을 반영해 설계했습니다. 스타트 단계인 만큼 <strong>저렴한 월 이용료(월 ₩3,900)</strong>와 <strong>첫 맞춤 수정 1회 무료</strong>로 함께 맞춰 갑니다.',
+        'hero.earlyCopy': '고객님의 상황에 맞게 바로 맞춰드립니다. <strong>(대규모 전용 개발은 사전 협의 후 진행)</strong>',
         'pricing.earlyBadge': '초기 도입 매장 모집 중',
-        'pricing.earlyNote': '현업 사장님들의 실제 분쟁·운영 고충을 반영해 설계 · 스타트 단계라 저렴한 월 이용료(월 ₩3,900) · 첫 맞춤 수정 1회 무료',
+        'pricing.earlyNote': '고객님의 상황에 맞게 바로 맞춰드립니다 · 월 ₩3,900',
         'mk.tab1': '홈', 'mk.tab2': '접수', 'mk.tab3': '정산', 'mk.user': '사장', 'mk.side1': '홈', 'mk.side2': '접수', 'mk.side3': '고객', 'mk.side4': '정산',
         'mk.title': '오늘의 매장', 'mk.sync': '태블릿 · PC · 폰 실시간 동기화', 'mk.kpi1': '오늘 매출', 'mk.kpi1s': '어제보다 +12.4%', 'mk.kpi2': '오늘 접수', 'mk.unit': '건', 'mk.kpi2s': '완료 15건', 'mk.kpi3': '정산 대기', 'mk.kpi3s': 'PDF 준비됨',
         'mk.chart': '이번 주 매출', 'mk.w1': '월', 'mk.w2': '화', 'mk.w3': '수', 'mk.w4': '목', 'mk.w5': '금', 'mk.w6': '토', 'mk.w7': '일', 'mk.list': '최근 접수', 'mk.live': '실시간',
@@ -1212,30 +1522,30 @@
         'mk.phone': '내 폰에서도 같은 화면', 'mk.float1': '/ 월 · 7일 무료 체험', 'mk.float2': 'PC · 스마트폰에도 즉시 반영',
         'st.eyebrow': "WHAT'S A WEB APP", 'st.h2': '웹앱은 링크 하나면 충분합니다',
         'st.p': '앱스토어 설치도, 프로그램 설치도 없이 링크만 누르면 폰·PC·태블릿에서 바로 열리는 앱이에요. 매일 밤 수첩·카톡·엑셀로 씨름하시는 현장 사장님들의 고통을 덜어드리고자, 책상이 아니라 현장에서 직접 부딪히며 만듭니다.',
-        'st.o1': '수첩·카톡·엑셀', 'st.n1': '링크 하나로 통합', 'st.o2': '월 5~10만 원 SaaS', 'st.n2': '월 ₩3,900, 7일 무료', 'st.o3': '어디에 말할지 막막', 'st.n3': '건의함에 한 줄, 빠르게 반영',
+        'st.o1': '수첩·카톡·엑셀', 'st.n1': '링크 하나로 통합', 'st.o2': '월 5~10만 원 SaaS', 'st.n2': '월 ₩3,900, 7일 무료', 'st.o3': '어디에 말할지 막막', 'st.n3': '고객센터에서 맞춤 제작·수정 요청',
         'pro.eyebrow': 'PRO FEATURES', 'pro.h2': '가벼운 사용성, 현업 전문가급 기능',
         'pro.f1t': '자동 문자·알림 발송', 'pro.f1d': '예약·접수 확인, 리마인더, 정산 안내를 자동으로.',
         'pro.f2t': '카카오 알림톡 · 문자', 'pro.f2d': '전자보증서·면책 접수증·알림장 발송. 실발송은 건당 실비.',
         'pro.f3t': 'A4 인쇄용 정산 PDF', 'pro.f3d': '정산서·수강생 대장·접수증을 A4 한 장으로.',
         'pro.f4t': '다기기 동기화 · 역할별 화면', 'pro.f4d': '태블릿·PC·폰 같은 화면. 사장님·직원·키오스크 분리.',
         'pro.note': '문자·알림톡 실발송 요금은 통신사 실비로 별도 안내해요. 쓰실 때만 선택하시면 됩니다.',
-        'pr.eyebrow': 'OUR PROMISE', 'pr.h2': '한 분 한 분의 니즈에 맞게, 빠르게.',
+        'pr.eyebrow': 'OUR PROMISE', 'pr.h2': '한 분 한 분의 니즈에 맞게, 바로.',
         'pr.s1t': '공통 개선', 'pr.s1d': '누구에게나 좋은 개선은 무료 전체 업데이트',
         'pr.s2t': '가게별 규칙', 'pr.s2d': '요금·시간·문구는 설정 옵션으로',
-        'pr.s3t': '큰 전용 커스텀', 'pr.s3d': '사전 안내 후 별도 비용 · 첫 맞춤 수정 1회는 무료',
-        'pr.cta': '건의하러 가기',
+        'pr.s3t': '큰 전용 커스텀', 'pr.s3d': '사전 협의 후 별도 비용 · 지속 맞춤 개선',
+        'pr.cta': '고객센터 가기',
         'apps.eyebrow': 'APPS', 'apps.h2': '현장에 꼭 필요한 것만 만듭니다.', 'apps.lead': '학원, 세탁·수선, 자동차 관리, 동네 가게까지 — 반복되는 귀찮은 일만 줄여요.',
         'apps.g1': '지금 운영 중', 'apps.g1b': '2개 서비스', 'apps.g2': '전문앱1 · 선발대', 'apps.g2b': '4개 업종 · 3호 라이브',
         'apps.live': '운영 중', 'apps.soonBadge': '출시 준비 중', 'apps.edu': '교육', 'apps.free': '무료', 'apps.open': '앱 보기',
-        'apps.cardTrial': '7일 무료 체험 · 사전 신청', 'apps.cardSuggest': '기능 건의',
-        'apps.note': '찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.', 'apps.noteLink': '건의 남기기 →',
-        'apps.searchPh': '업종·기능으로 앱 검색 (예: 세탁, 예약, PDF)', 'apps.searchAria': '앱 검색', 'apps.searchClear': '검색어 지우기', 'apps.empty': '검색 결과가 없어요.', 'apps.emptyReset': '검색 초기화',
+        'apps.cardTrial': '7일 무료 체험 · 사전 신청', 'apps.cardSuggest': '기능 수정 요청',
+        'apps.note': '찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.', 'apps.noteLink': '맞춤 제작 의뢰 →',
+        'apps.searchPh': '업종·기능으로 앱 검색 (예: 세탁, 예약, PDF)', 'apps.searchAria': '앱 검색', 'apps.searchClear': '검색어 지우기', 'apps.empty': '검색 결과가 없어요.', 'apps.emptyReset': '검색 초기화', 'apps.emptyCustom': '"{q}" 맞춤 제작 의뢰 →',
         'apps.academy.mk': '12월 수강료 정산', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': '초6 수학반 · 8명', 'apps.academy.mr2': '중1 과학반 · 6명', 'apps.academy.mr3': '고1 수학반 · 5명', 'apps.academy.mr3s': '2명 미납',
         'apps.academy.t': '학원 관리', 'apps.academy.d': '수강료·출결·교재비를 한 화면에서. 월별 정산서는 A4 PDF로 바로.',
         'apps.academy.c1': '수강료 관리', 'apps.academy.c2': '출결 체크', 'apps.academy.c3': 'A4 PDF 정산서', 'apps.academy.cta': '도입 문의하기',
-        'apps.tools.mk': '무료 생활 계산기 14종', 'apps.tools.mc1': '연봉 실수령', 'apps.tools.mc2': '연말정산', 'apps.tools.mc3': '자동차세', 'apps.tools.mc4': '알뜰폰', 'apps.tools.mc5': '전기요금', 'apps.tools.mc6': '직구 관세',
-        'apps.tools.t': '꿀템 무료 웹도구 14종', 'apps.tools.d': '연봉 실수령액·연말정산·자동차세까지, 일상 계산기 14종을 11개 언어로 무료.',
-        'apps.tools.c1': '무료 계산기 14종', 'apps.tools.c2': '11개 언어', 'apps.tools.c3': '100% 무료', 'apps.tools.cta': '무료 도구 보러 가기', 'apps.tools.href': '/',
+        'apps.tools.mk': '무료 생활 계산기 15종', 'apps.tools.mc1': '연봉 실수령', 'apps.tools.mc2': '연말정산', 'apps.tools.mc3': '자동차세', 'apps.tools.mc4': '알뜰폰', 'apps.tools.mc5': '전기요금', 'apps.tools.mc6': '직구 관세',
+        'apps.tools.t': '꿀템 무료 웹도구 15종', 'apps.tools.d': '연봉 실수령액·연말정산·자동차세까지, 일상 계산기 15종을 11개 언어로 무료.',
+        'apps.tools.c1': '무료 계산기 15종', 'apps.tools.c2': '11개 언어', 'apps.tools.c3': '100% 무료', 'apps.tools.cta': '무료 도구 보러 가기', 'apps.tools.href': '/',
         'apps.laundry.t': '세탁소 · 수선샵 OS', 'apps.laundry.live': '무료 체험 라이브', 'apps.laundry.open': '무료 체험 바로 열기 →', 'apps.laundry.d': '사전 손상 체크·서명 접수증, 작업 보드, 미수령 독촉 문구, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.laundry.c1': '10초 접수증·서명', 'apps.laundry.c2': '작업·출고 보드', 'apps.laundry.c3': '미수령 독촉 문구', 'apps.laundry.c4': 'A4 정산 리포트',
         'apps.carcare.t': '카케어 · 썬팅 · 세차샵 OS', 'apps.carcare.live': '무료 체험 라이브', 'apps.carcare.open': '무료 체험 바로 열기 →', 'apps.carcare.d': '6면 흠집 체크·서명 입고 확인서, 시공·출고 보드, 전자 보증서·6개월/1년 점검, 다회권, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.carcare.c1': '6면 흠집 체크맵·서명', 'apps.carcare.c2': '시공·출고 보드', 'apps.carcare.c3': '전자 보증서·점검', 'apps.carcare.c4': 'A4 정산 리포트',
         'apps.beauty.t': '뷰티 · 네일 · 속눈썹샵 OS', 'apps.beauty.live': '무료 체험 라이브', 'apps.beauty.open': '무료 체험 바로 열기 →', 'apps.beauty.d': '예약금·노쇼 관리, 시술 차트·패치테스트 동의·서명, 회원권 자동 차감·환불 계산, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.beauty.c1': '예약금·노쇼 이력', 'apps.beauty.c2': '시술 차트·동의·서명', 'apps.beauty.c3': '회원권 차감·환불 계산', 'apps.beauty.c4': 'A4 정산 리포트',
@@ -1246,60 +1556,86 @@
         'pricing.p2n': '월 구독 · 단일 앱 올인원', 'pricing.p2badge': '저렴한 이용료', 'pricing.p2per': '/ 월', 'pricing.p2alt': '해외 $2.9 / 월 · 연 $29',
         'pricing.p2d': '앱 하나의 모든 기능을 담은 올인원. 기존 업종 SaaS(월 4~10만 원대)와 같은 핵심을 훨씬 가볍게.',
         'pricing.p2f1': '기능 제한 없는 올인원', 'pricing.p2f2': '공통 개선 무료 업데이트', 'pricing.p2f3': '언제든 해지', 'pricing.p2annual': '연 결제 ₩39,000 (2개월 무료) · 해외 $29 / 년', 'pricing.p2c': '7일 무료로 써보기',
-        'pricing.p3n': '맞춤형 유료 커스텀', 'pricing.p3tag': '사장님 전용', 'pricing.p3price': '별도 견적', 'pricing.p3alt': '첫 맞춤 수정 1회 무료 · 이후 소정 추가금', 'pricing.p3d': '우리 가게만의 규칙과 화면이 필요할 때. 범위를 먼저 정리해 안내해요.',
+        'pricing.p3n': '맞춤형 유료 커스텀', 'pricing.p3tag': '사장님 전용', 'pricing.p3price': '별도 견적', 'pricing.p3alt': '고객님의 상황에 맞게 바로 맞춰드립니다', 'pricing.p3d': '우리 가게만의 규칙과 화면이 필요할 때. 맞춤 제작은 첫 달 이용료 선결제 확인 후 착수돼요.',
         'pricing.p3f1': '원하는 기능·화면 설계', 'pricing.p3f2': '작업 범위 정리 후 견적 안내', 'pricing.p3f3': '추가 비용은 사전 안내 후 진행', 'pricing.p3c': '커스텀 상담 남기기',
         'pricing.foot': '<strong>저렴한 이용료, 진심입니다.</strong> 기존 업종 SaaS는 보통 월 4만~10만 원대예요. KKULTEM은 꼭 필요한 기능을 월 ₩3,900에 담았어요. 해외는 $2.9/월, 연 $29예요.',
         'pricing.chanT': '문자·알림 발송 (선택)', 'pricing.chanD': '카카오 알림톡 (건당 실비·세팅 대행) · 문자 API · 안드로이드 0원 내 폰 문자 중계', 'pricing.chanNote': '실발송 요금은 통신사 실비로 별도 안내해요.',
         'pricing.inc1': 'A4 인쇄용 정산 PDF', 'pricing.inc2': '실시간 다기기 동기화', 'pricing.inc3': '역할별 화면 (사장님·직원·키오스크)', 'pricing.inc4': '자동 문자·알림 발송',
-        'feedback.eyebrow': 'FEEDBACK', 'feedback.h2': '사장님 목소리를 들려주세요.', 'feedback.lead': '있으면 좋겠는 기능, 불편한 점, 고장 난 곳까지 편하게 적어 주세요.',
-        'feedback.freeNote': '첫 맞춤 수정 1회 무료 · 추후 변경 시 소정의 추가금 발생 (공통 개선 반영은 상시 무료)',
-        'feedback.trackAvail': '첫 맞춤 수정 1회 무료 대상으로 기록해 두었어요. 공통 개선은 항상 무료로 반영돼요.',
-        'feedback.trackUsed': '이전에 무료 맞춤 수정을 사용하신 기록이 있어요. 추가 변경은 사전 안내 후 소정의 추가금이 발생할 수 있어요.',
-        'feedback.fName': '이름 <small>(선택)</small>', 'feedback.fEmail': '이메일 <small>(선택 · 회신 원할 때)</small>',
-        'feedback.fApp': '어떤 앱에 대한 이야기인가요?', 'feedback.fType': '어떤 이야기인가요?', 'feedback.fMsg': '내용',
-        'feedback.fMsgP': '어떤 기능이 있으면 좋을지, 어디가 불편한지 편하게 적어 주세요.',
-        'feedback.optGeneral': '공통 · 잘 모르겠어요', 'feedback.optAcademy': '학원 관리', 'feedback.optTools': '꿀템 무료 웹도구',
-        'feedback.optLaundry': '세탁소 · 수선샵 OS (무료 체험 라이브)', 'feedback.optCarcare': '카케어 · 썬팅 · 세차샵 OS (무료 체험 라이브)', 'feedback.optBeauty': '뷰티 · 네일 · 속눈썹샵 OS (무료 체험 라이브)', 'feedback.optMartial': '격투기 · PT 도장 OS (출시 예정)', 'feedback.optCustom': '기타 · 직접 입력',
-        'feedback.typeIdea': '전체 반영 건의', 'feedback.typeOption': '옵션 추가 요청', 'feedback.typeBug': '버그 제보', 'feedback.typeNotify': '사전 알림', 'feedback.typeCustom': '커스텀 제작',
-        'feedback.submit': '건의 보내기', 'feedback.sending': '보내는 중…', 'feedback.privacy': '이름과 이메일은 선택이에요. 남겨주신 내용은 앱 개선과 회신 목적으로만 사용합니다.',
-        'feedback.successT': '건의가 잘 접수됐어요!', 'feedback.successD': '감사합니다. 하나하나 읽고 꼭 반영해 볼게요.', 'feedback.ticket': '접수번호', 'feedback.again': '하나 더 남기기',
-        'feedback.errMsg': '내용을 두 글자 이상 적어 주세요.', 'feedback.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'feedback.errNet': '보내지 못했어요. 잠시 후 다시 시도해 주세요.', 'feedback.okMsg': '접수 완료!',
-        'feedback.under': '공통 개선은 무료 업데이트로, 가게별 차이는 설정 옵션으로, 큰 맞춤 개발은 사전 안내 후 진행해요. · 이메일 문의 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
-        'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구 14종', 'footer.note': '모든 기능은 계속 다듬어집니다.', 'footer.legalAria': '약관 및 정책', 'footer.terms': '이용약관', 'footer.privacy': '개인정보처리방침', 'footer.refund': '환불규정',
+        'sup.eyebrow': 'SUPPORT', 'sup.h2': '무엇을 도와드릴까요?', 'sup.lead': '맞춤 제작 · 기능 수정 · FAQ · 1:1 비공개 문의 · 24시간 AI 상담',
+        'sup.barAria': '고객센터 메뉴',
+        'sup.tabCustom': '맞춤 제작 의뢰', 'sup.tabEdit': '기능 수정 요청', 'sup.tabFaq': '자주 묻는 질문', 'sup.tabBoard': '1:1 비공개 게시판', 'sup.tabChat': '24시간 AI 상담',
+        'sup.customPolicy': '고객님의 상황에 맞게 바로 맞춰드립니다. 고객 니즈에 맞게 꾸준히 맞춤 제작·개선해 드립니다. (대규모 전용 개발은 사전 협의 후 진행)',
+        'sup.prepayNote': '맞춤 제작은 첫 달 이용료 선결제 확인 후 착수됩니다. (먼저 의뢰 내용을 남겨 주시면 제작 범위와 일정을 안내해 드립니다.)',
+        'sup.cbIndustry': '업종', 'sup.cbIndustryP': '예) 꽃집 · 베이커리 · 필라테스', 'sup.cbFeature': '원하는 기능', 'sup.cbFeatureP': '어떤 업무를 어떻게 처리하고 싶은지 편하게 적어 주세요.',
+        'sup.cbContact': '연락처 <small>(선택)</small>', 'sup.cbEmail': '이메일 <small>(선택)</small>', 'sup.cbName': '이름 · 상호 <small>(선택)</small>', 'sup.cbMemo': '메모 <small>(선택)</small>',
+        'sup.cbSubmit': '맞춤 제작 의뢰 보내기', 'sup.cbPrivacy': '제작 상담·회신 목적으로만 사용합니다.', 'sup.cbErrIndustry': '업종을 적어 주세요.', 'sup.cbErrFeature': '원하는 기능을 두 글자 이상 적어 주세요.',
+        'sup.cbSuccessT': '맞춤 제작 의뢰가 접수됐어요!', 'sup.cbSuccessD': '확인 후 범위·일정을 안내드려요. 첫 달 선결제 확인 후 착수.',
+        'sup.ticket': '접수번호', 'sup.again': '하나 더 남기기',
+        'sup.customUnder': '공통 개선 무료 업데이트 · 큰 맞춤 개발은 사전 협의 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
+        'sup.editPolicy': '고객님의 상황에 맞게 바로 맞춰드립니다. 고객 니즈에 맞게 꾸준히 맞춤 제작·개선해 드립니다. (대규모 전용 개발은 사전 협의 후 진행)',
+        'sup.editPrepay': '단순 체험은 카드 없는 7일 무료 그대로. 신규 맞춤 제작·전용 기능 추가는 첫 달 선결제(구독 시작) 후 진행.',
+        'sup.feApp': '어떤 앱에 대한 요청인가요?', 'sup.feOptGeneral': '공통 · 잘 모르겠어요', 'sup.feOptAcademy': '학원 관리', 'sup.feOptLaundry': '세탁소 · 수선샵 OS', 'sup.feOptCarcare': '카케어 · 썬팅 · 세차샵 OS', 'sup.feOptBeauty': '뷰티 · 네일 · 속눈썹샵 OS', 'sup.feOptMartial': '격투기 · PT 도장 OS', 'sup.feOptTools': '꿀템 무료 웹도구', 'sup.feOptCustom': '기타 · 직접 입력',
+        'sup.feMsg': '요청 내용', 'sup.feMsgP': '불편한 점·고쳤으면 하는 부분을 적어 주세요.', 'sup.feName': '이름 <small>(선택)</small>', 'sup.feEmail': '이메일 <small>(선택 · 회신 원할 때)</small>',
+        'sup.feSubmit': '수정 요청 보내기', 'sup.fePrivacy': '이름·이메일 선택 · 앱 개선과 회신 목적으로만 사용.', 'sup.feErrMsg': '요청 내용을 두 글자 이상 적어 주세요.', 'sup.feErrEmail': '이메일 주소를 다시 한번 확인해 주세요.',
+        'sup.feSuccessT': '수정 요청이 접수됐어요!', 'sup.feSuccessD': '읽고 꼭 반영해 볼게요.',
+        'sup.editUnder': '공통 개선 무료 업데이트 · 큰 맞춤 개발은 사전 협의 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
+        'sup.faq1q': '7일 무료 체험은 정말 무료인가요? 자동 결제도 없나요?', 'sup.faq1a': '카드 등록 없이 7일 무료 · 자동 결제·유료 전환 없음.',
+        'sup.faq2q': '무료 체험 데이터와 구독 데이터는 어떻게 다른가요?', 'sup.faq2a': '체험 데이터는 내 기기(localStorage)에만 · 구독 데이터는 매장별 클라우드에 분리 저장.',
+        'sup.faq3q': '태블릿·스마트폰 홈 화면에 앱처럼 추가하려면?', 'sup.faq3a': 'Chrome ⋮ → 홈 화면에 추가 · iPhone Safari 공유 → 홈 화면에 추가.',
+        'sup.faq4q': '사장님 본인 사업자 PG 결제로 매장 결제를 받을 수 있나요?', 'sup.faq4a': '네. 사장님 본인 사업자 PG로 연결 — 결제금은 스튜디오가 보관하지 않아요.',
+        'sup.faq5q': '문자·알림 발송은 어떻게 하나요?', 'sup.faq5a': '안드로이드 0원 문자 중계 · 카카오 알림톡(건당 실비) · 문자 API · 해외 Email·WhatsApp·SMS.',
+        'sup.faq6q': '맞춤 제작·개선은 어디까지 되나요?', 'sup.faq6a': '고객님의 상황에 맞게 바로 맞춰드립니다 · 공통 개선은 무료 업데이트 · 큰 개발은 사전 협의·견적.',
+        'sup.faq7q': '맞춤 제작은 언제 시작되나요?', 'sup.faq7a': '맞춤 제작·전용 기능 추가는 첫 달 선결제 확인 후 착수 · 7일 무료 체험은 그대로 무료.',
+        'sup.faq8q': '1:1 비공개 문의는 다른 사람이 볼 수 없나요?', 'sup.faq8a': '목록엔 제목·작성일·답변 상태만 · 본문·답변은 비밀번호(4~6자리) 입력 시에만 공개.',
+        'sup.boardPolicy': '작성자·운영자만 본문 열람 · 목록엔 제목·작성일·답변 상태만.',
+        'sup.pqTitle': '제목', 'sup.pqTitleP': '예) 요금 결제 문의드립니다', 'sup.pqName': '이름 · 상호 <small>(선택)</small>', 'sup.pqEmail': '이메일 <small>(선택)</small>',
+        'sup.pqPin': '조회 비밀번호 <small>(숫자 4~6자리)</small>', 'sup.pqMessage': '내용', 'sup.pqMessageP': '비공개로 문의할 내용을 적어 주세요.',
+        'sup.pqSubmit': '비공개 문의 등록', 'sup.pqPrivacy': '조회 비밀번호는 해시로만 저장돼요.',
+        'sup.pqSuccessT': '비공개 문의가 등록됐어요!', 'sup.pqSuccessD': '목록에서 제목을 누르고 비밀번호를 입력하면 본문·답변을 볼 수 있어요.',
+        'sup.boardListT': '등록된 비공개 문의', 'sup.refresh': '새로고침', 'sup.boardEmpty': '아직 등록된 비공개 문의가 없어요.', 'sup.boardUnder': '운영자에게만 전달돼요 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
+        'sup.pqWaiting': '답변 대기', 'sup.pqAnswered': '답변 완료', 'sup.pqLoadErr': '목록을 불러오지 못했어요.', 'sup.pqLoading': '불러오는 중…',
+        'sup.pqErrTitle': '제목을 적어 주세요.', 'sup.pqErrPin': '조회 비밀번호는 숫자 4~6자리로 정해 주세요.', 'sup.pqErrMsg': '내용을 두 글자 이상 적어 주세요.', 'sup.pqErrEmail': '이메일 주소를 다시 한번 확인해 주세요.',
+        'sup.pqDialogEyebrow': '1:1 비공개 문의', 'sup.pqCloseAria': '닫기', 'sup.pqReadLabel': '조회 비밀번호 (4~6자리)', 'sup.pqReadBtn': '열람',
+        'sup.pqReadErr': '비밀번호가 일치하지 않아요. 다시 확인해 주세요.', 'sup.pqReadNetErr': '열람하지 못했어요. 잠시 후 다시 시도해 주세요.', 'sup.pqReplyLabel': '운영자 답변', 'sup.pqWaitingMsg': '답변을 준비하고 있어요. 답변이 등록되면 여기에서 바로 볼 수 있어요.',
+        'sup.pqErrPinFormat': '숫자 4~6자리로 입력해 주세요.',
+        'sup.chatCardT': '24시간 AI 상담', 'sup.chatCardD': '고객님의 상황에 맞게 바로 맞춰드립니다. 무료 체험·요금·맞춤 제작·메시지, 바로 물어보세요.', 'sup.chatCardBtn': 'AI 상담 시작하기', 'sup.chatCardNote': '사람 답변은 1:1 비공개 게시판이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로.',
+        'sup.errNet': '보내지 못했어요. 잠시 후 다시 시도해 주세요.', 'sup.sending': '보내는 중…', 'sup.prefillTrial': '7일 무료 체험(도입)을 신청합니다.', 'sup.prefillMessages': '알림·문자 발송 설정 상담을 받고 싶어요.', 'sup.prefillOverseas': '해외 이용 방법을 상담받고 싶어요.',
+        'sup.prefillTrialMemo': '7일 무료 체험 신청 · 앱: {app}',
+        'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구 15종', 'footer.note': '모든 기능은 계속 다듬어집니다.', 'footer.legalAria': '약관 및 정책', 'footer.terms': '이용약관', 'footer.privacy': '개인정보처리방침', 'footer.refund': '환불규정',
         'chat.openAria': '24시간 상담원 열기', 'chat.closeAria': '상담 창 닫기', 'chat.sendAria': '보내기', 'chat.fab': '24시간 상담', 'chat.title': 'KKULTEM 도우미', 'chat.sub': '24시간 · 자동 응답',
         'chat.welcome': '안녕하세요, 사장님! KKULTEM Studio 도우미예요. 아래 버튼을 누르거나 편하게 물어보세요.',
         'chat.placeholder': '궁금한 점을 적어 주세요…',
-        'chat.chipTrial': '무료 체험이 궁금해요', 'chat.chipPrice': '요금이 얼마예요?', 'chat.chipFeedback': '기능 건의는 어떻게 해요?', 'chat.chipMessages': '메시지·알림은 어떻게 보내나요?', 'chat.chipOverseas': '해외에서도 쓸 수 있나요?', 'chat.chipCustom': '맞춤 제작도 되나요?', 'chat.chipEmail': '이메일 문의',
+        'chat.chipTrial': '무료 체험이 궁금해요', 'chat.chipPrice': '요금이 얼마예요?', 'chat.chipFeedback': '기능 수정은 어떻게 요청해요?', 'chat.chipMessages': '메시지·알림은 어떻게 보내나요?', 'chat.chipOverseas': '해외에서도 쓸 수 있나요?', 'chat.chipCustom': '맞춤 제작도 되나요?', 'chat.chipEmail': '이메일 문의',
         'chat.qa.trial': '7일 동안 카드 등록 없이 무료로 써보실 수 있어요. 카드 등록이나 자동 결제가 없어서, 마음에 드실 때만 구독하시면 돼요. 지금 무료 체험을 신청하시겠어요?',
-        'chat.qa.price': '이용료는 저렴해요! 단일 앱 올인원 플랜은 월 ₩3,900(해외 $2.9), 연 결제는 ₩39,000($29 · 2개월 무료)이에요. 7일 무료 체험은 카드 등록 없이 가능해요. 첫 맞춤 수정 1회는 무료이고, 이후 추가 변경은 소정의 추가금이 발생할 수 있어요.',
-        'chat.qa.feedback': '화면 위 \'건의함\' 탭에 한 줄만 남겨 주세요. 공통으로 도움이 되는 개선은 무료 업데이트로, 가게별 차이는 설정 옵션으로 빠르게 반영해 드려요. 첫 맞춤 수정 1회는 무료이고, 추후 변경 시에는 소정의 추가금이 발생할 수 있어요 (공통 개선 반영은 상시 무료).',
+        'chat.qa.price': '단일 앱 올인원 월 ₩3,900(해외 $2.9) · 연 ₩39,000($29, 2개월 무료). 7일 무료 체험은 카드 등록 없이 가능해요. 고객님의 상황에 맞게 바로 맞춰드립니다. (대규모 전용 개발은 사전 협의 후 진행)',
+        'chat.qa.feedback': "화면 위 '고객센터' 탭에서 맞춤 제작 의뢰·기능 수정 요청·1:1 비공개 게시판·24시간 AI 상담을 이용하실 수 있어요. 고객님의 상황에 맞게 바로 맞춰드립니다. (대규모 전용 개발은 사전 협의 후 진행)",
         'chat.qa.messages': '메시지·알림은 이렇게 보내요 — 카카오 알림톡(건당 실비·세팅 대행), 문자 API, 안드로이드 0원 내 폰 문자 중계까지 지원해요. 예약·접수 확인, 방문 리마인더, 정산 안내를 자동으로 나가게 만들 수 있어요. 실발송 요금은 통신사 실비로 별도 안내돼요.',
         'chat.qa.overseas': '네, 해외에서도 같은 링크로 쓰실 수 있어요. 해외 결제는 월 $2.9, 연 $29이고, 꿀템 무료 웹도구는 11개 언어를 지원해요. 해외 고객께는 Email·WhatsApp·SMS로 안내할 수 있어요.',
-        'chat.qa.custom': '가능해요. 첫 맞춤 수정 1회는 무료이고, 그 이후 변경은 소정의 추가금이 발생할 수 있어요. 작업 범위가 큰 개발은 내용을 정리해 예상 비용을 먼저 안내드리고, 동의하신 뒤에만 진행해요. 공통으로 좋은 개선은 상시 무료로 반영돼요.',
+        'chat.qa.custom': '가능해요. 고객님의 상황에 맞게 바로 맞춰드립니다. 맞춤 제작·전용 기능 추가는 첫 달 이용료 선결제 확인 후 착수돼요. 7일 무료 체험은 그대로 무료예요. (대규모 전용 개발은 사전 협의 후 진행)',
         'chat.qa.email': '편하게 메일 주셔도 돼요 — kkultem.studio@gmail.com. 확인하는 대로 답장드릴게요.',
         'chat.qa.install': '설치 필요 없어요! 링크만 누르면 태블릿·PC·스마트폰 브라우저에서 바로 열리고, 같은 화면·같은 데이터가 실시간으로 동기화돼요. 즐겨찾기에 넣어 두시면 앱처럼 쓰실 수 있어요.',
-        'chat.qa.apps': '지금은 학원 관리, 꿀템 무료 웹도구 14종이 운영 중이고, 세탁소·수선샵 OS, 카케어·썬팅·세차샵 OS, 뷰티·네일·속눈썹샵 OS가 무료 체험 라이브로 열렸어요. 격투기 PT 도장 OS는 출시 준비 중이에요. 앱 목록 탭에서 한눈에 보실 수 있어요.',
+        'chat.qa.apps': '지금은 학원 관리, 꿀템 무료 웹도구 15종이 운영 중이고, 세탁소·수선샵 OS, 카케어·썬팅·세차샵 OS, 뷰티·네일·속눈썹샵 OS가 무료 체험 라이브로 열렸어요. 격투기 PT 도장 OS는 출시 준비 중이에요. 앱 목록 탭에서 한눈에 보실 수 있어요.',
         'chat.qa.device': '네! 태블릿 하나로 가볍게 시작하시고, PC와 스마트폰에서도 같은 화면과 데이터를 실시간으로 함께 보실 수 있어요. 카운터 태블릿에서 접수하면 사장님 PC와 직원 폰에 바로 반영돼요.',
         'chat.qa.hello': '안녕하세요! 무엇을 도와드릴까요? \'무료 체험\', \'요금\', \'메시지 발송\'처럼 편하게 물어보세요.',
-        'chat.qa.fallback': '여쭤보신 내용을 제가 딱 정리하기 어렵네요, 죄송해요. 건의함 탭에 한 줄 남겨 주시면 사람이 직접 읽고 답장드릴게요. (또는 kkultem.studio@gmail.com)',
-        'chat.actTrial': '무료 체험 신청하기', 'chat.actPrice': '무료로 써보고 싶어요', 'chat.actFeedback': '건의함으로 가기', 'chat.actOverseas': '해외 문의 남기기', 'chat.actCustom': '커스텀 상담 남기기', 'chat.actApps': '앱 목록 보기', 'chat.actMessages': '알림 문의 남기기', 'chat.actFallback': '건의함에 남기기',
+        'chat.qa.fallback': "여쭤보신 내용은 제가 딱 정리하기 어렵네요. 고객센터의 1:1 비공개 게시판에 남겨 주시면 사람이 직접 답장드려요. (또는 kkultem.studio@gmail.com)",
+        'chat.actTrial': '맞춤 제작·도입 문의하기', 'chat.actPrice': '도입 문의 남기기', 'chat.actFeedback': '기능 수정 요청하기', 'chat.actOverseas': '수정 요청으로 남기기', 'chat.actCustom': '맞춤 제작 의뢰하기', 'chat.actApps': '앱 목록 보기', 'chat.actMessages': '기능 수정 요청으로 남기기', 'chat.actFallback': '고객센터로 가기',
         'chat.typing': '답변을 준비하고 있어요…'
       },
       en: {
         'skip': 'Skip to content',
         'meta.title': 'KKULTEM Studio — Run your entire shop from a single tablet',
-        'meta.desc': 'Run your entire shop from a single tablet. KKULTEM Studio builds dead-simple management apps for shop owners on the floor — intake, customers, payments and A4 settlement PDFs in one place, synced live across PC and phone. 7-day free trial · $2.9/mo (KRW 3,900) · first custom tweak free.',
-        'nav.aria': 'Studio menu', 'nav.tabHome': 'Home', 'nav.tabApps': 'Apps', 'nav.tabPricing': 'Pricing', 'nav.tabFeedback': 'Feedback', 'nav.cta': 'Start 7-day trial',
+        'meta.desc': "Run your entire shop from a single tablet. KKULTEM Studio builds dead-simple management apps for shop owners on the floor — intake, customers, payments and A4 settlement PDFs in one place, synced live across PC and phone. 7-day free trial · $2.9/mo (KRW 3,900) · continuously tailored and improved to your shop's needs.",
+        'nav.aria': 'Studio menu', 'nav.tabHome': 'Home', 'nav.tabApps': 'Apps', 'nav.tabPricing': 'Pricing', 'nav.tabFeedback': 'Support', 'nav.cta': 'Start 7-day trial',
         'hero.eyebrow': 'Simple shop-management apps for owners on the floor · KKULTEM',
         'hero.h1': 'Run your entire shop<br>from a <span class="grad">single tablet.</span>',
         'hero.sub': 'Synced live on PC & phone · 7-day free trial · $2.9/mo (₩3,900)',
         'hero.lead': 'No notebook, paper slips or spreadsheets. Take intake, customers, payments and settlement PDFs from one counter tablet — open with a single link, nothing to install.',
-        'hero.cta1': 'See the apps', 'hero.cta2': 'Send feedback',
+        'hero.cta1': 'See the apps', 'hero.cta2': 'Support',
         'hero.b1': '7-day free trial, no card needed', 'hero.b2': 'Affordable pricing — $2.9/mo (₩3,900)', 'hero.b3': 'Your feedback, reflected quickly',
         'hero.earlyBadge': 'Now onboarding early shops',
-        'hero.earlyCopy': 'Built around real shop-owner pain points and dispute cases. As an early-stage studio, we keep plans <strong>affordable ($2.9/mo)</strong> and include <strong>your first custom tweak free</strong>.',
+        'hero.earlyCopy': "<strong>Tailored to fit your shop, fast.</strong> (Major custom builds quoted separately in advance.)",
         'pricing.earlyBadge': 'Now onboarding early shops',
-        'pricing.earlyNote': 'Built around real shop-owner pain points and dispute cases · Early-stage pricing ($2.9/mo) · First custom tweak free',
+        'pricing.earlyNote': 'Tailored to fit your shop, fast · $2.9/mo',
         'mk.tab1': 'Home', 'mk.tab2': 'Intake', 'mk.tab3': 'Settle', 'mk.user': 'You', 'mk.side1': 'Home', 'mk.side2': 'Intake', 'mk.side3': 'Clients', 'mk.side4': 'Settle',
         'mk.title': "Today's shop", 'mk.sync': 'Tablet · PC · phone synced live', 'mk.kpi1': "Today's sales", 'mk.kpi1s': '+12.4% vs yesterday', 'mk.kpi2': 'Drop-offs today', 'mk.unit': '', 'mk.kpi2s': '15 done', 'mk.kpi3': 'Ready to settle', 'mk.kpi3s': 'PDF ready',
         'mk.chart': 'This week', 'mk.w1': 'M', 'mk.w2': 'T', 'mk.w3': 'W', 'mk.w4': 'T', 'mk.w5': 'F', 'mk.w6': 'S', 'mk.w7': 'S', 'mk.list': 'Recent intake', 'mk.live': 'Live',
@@ -1307,30 +1643,30 @@
         'mk.phone': 'Same screen on your phone', 'mk.float1': '/ mo · 7-day free trial', 'mk.float2': 'Instantly reflected on PC & phone',
         'st.eyebrow': "WHAT'S A WEB APP", 'st.h2': 'A web app takes just one link',
         'st.p': "Nothing to install, no app store — tap a link and it opens right on your phone, PC or tablet. We build on the shop floor, not at a desk, to ease the nightly struggle with notebooks, chats and spreadsheets.",
-        'st.o1': 'Notebook · chat · spreadsheets', 'st.n1': 'One link, all together', 'st.o2': '₩50,000–100,000/mo SaaS', 'st.n2': '₩3,900/mo, 7 days free', 'st.o3': 'No idea who to ask', 'st.n3': 'One line in Feedback, fixed quickly',
+        'st.o1': 'Notebook · chat · spreadsheets', 'st.n1': 'One link, all together', 'st.o2': '₩50,000–100,000/mo SaaS', 'st.n2': '₩3,900/mo, 7 days free', 'st.o3': 'No idea who to ask', 'st.n3': 'Request a custom build or edit in Support',
         'pro.eyebrow': 'PRO FEATURES', 'pro.h2': 'Light to use. Pro-grade underneath.',
         'pro.f1t': 'Automated texts & reminders', 'pro.f1d': 'Booking confirmations, reminders and settlement notices go out automatically.',
         'pro.f2t': 'Email · WhatsApp · SMS', 'pro.f2d': 'Receipts, waivers and notices on the channel your customers use. Send fees at cost.',
         'pro.f3t': 'A4-ready settlement PDFs', 'pro.f3d': 'Monthly statements, member ledgers and intake slips on one A4 page.',
         'pro.f4t': 'Live sync · role-based screens', 'pro.f4d': 'Same screen on tablet, PC and phone. Owner, staff and kiosk views separate.',
         'pro.note': 'Actual send fees for SMS/WhatsApp/KakaoTalk are billed at carrier cost and announced separately. Use them only if you choose to.',
-        'pr.eyebrow': 'OUR PROMISE', 'pr.h2': 'Every shop is different. We adjust, fast.',
+        'pr.eyebrow': 'OUR PROMISE', 'pr.h2': 'Tailored to fit your shop, fast.',
         'pr.s1t': 'Shared improvements', 'pr.s1d': 'Good for everyone? A free update for all',
         'pr.s2t': 'Shop-specific rules', 'pr.s2d': 'Rates, hours, wording — built as settings',
-        'pr.s3t': 'Large custom work', 'pr.s3d': 'Quoted up front · your first custom tweak is free',
-        'pr.cta': 'Leave feedback',
+        'pr.s3t': 'Large custom work', 'pr.s3d': 'Quoted in advance · continuously tailored to your shop',
+        'pr.cta': 'Go to Support',
         'apps.eyebrow': 'APPS', 'apps.h2': 'We only build what the floor actually needs.', 'apps.lead': 'Academies, laundry, car care, neighborhood shops — we just cut the busywork you repeat.',
         'apps.g1': 'Live now', 'apps.g1b': '2 services', 'apps.g2': 'Pro Apps · Squad 1', 'apps.g2b': '4 trades · #3 live',
         'apps.live': 'Live', 'apps.soonBadge': 'In preparation', 'apps.edu': 'Education', 'apps.free': 'Free', 'apps.open': 'Open app',
-        'apps.cardTrial': '7-day trial · Early access', 'apps.cardSuggest': 'Suggest a feature',
-        'apps.note': "Don't see your trade? Leave one line about the chore that bugs you most and we'll answer honestly.", 'apps.noteLink': 'Send feedback →',
-        'apps.searchPh': 'Search apps by shop or feature (e.g. laundry, PDF)', 'apps.searchAria': 'Search apps', 'apps.searchClear': 'Clear search', 'apps.empty': 'No apps match your search.', 'apps.emptyReset': 'Reset search',
+        'apps.cardTrial': '7-day trial · Early access', 'apps.cardSuggest': 'Request an edit',
+        'apps.note': "Don't see your trade? Leave one line about the chore that bugs you most and we'll answer honestly.", 'apps.noteLink': 'Request a custom build →',
+        'apps.searchPh': 'Search apps by shop or feature (e.g. laundry, PDF)', 'apps.searchAria': 'Search apps', 'apps.searchClear': 'Clear search', 'apps.empty': 'No apps match your search.', 'apps.emptyReset': 'Reset search', 'apps.emptyCustom': 'Request "{q}" custom app →',
         'apps.academy.mk': 'December tuition summary', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': 'Grade 6 Math · 8 students', 'apps.academy.mr2': 'Grade 7 Science · 6 students', 'apps.academy.mr3': 'Grade 10 Math · 5 students', 'apps.academy.mr3s': '2 unpaid',
         'apps.academy.t': 'Academy Manager', 'apps.academy.d': 'Tuition, attendance and book fees on one screen. Monthly statements as A4 PDF, right away.',
         'apps.academy.c1': 'Tuition tracking', 'apps.academy.c2': 'Attendance', 'apps.academy.c3': 'A4 PDF statements', 'apps.academy.cta': 'Ask about using it at your shop',
-        'apps.tools.mk': '14 free everyday calculators', 'apps.tools.mc1': 'Take-home pay', 'apps.tools.mc2': 'Tax refund', 'apps.tools.mc3': 'Car tax', 'apps.tools.mc4': 'Phone plans', 'apps.tools.mc5': 'Electricity', 'apps.tools.mc6': 'Import duty',
-        'apps.tools.t': '14 free Kkultem web tools', 'apps.tools.d': 'Take-home pay, tax refunds and car tax — 14 everyday calculators in 11 languages, free.',
-        'apps.tools.c1': '14 free calculators', 'apps.tools.c2': '11 languages', 'apps.tools.c3': '100% free', 'apps.tools.cta': 'Browse free tools', 'apps.tools.href': '/en/',
+        'apps.tools.mk': '15 free everyday calculators', 'apps.tools.mc1': 'Take-home pay', 'apps.tools.mc2': 'Tax refund', 'apps.tools.mc3': 'Car tax', 'apps.tools.mc4': 'Phone plans', 'apps.tools.mc5': 'Electricity', 'apps.tools.mc6': 'Import duty',
+        'apps.tools.t': '15 free Kkultem web tools', 'apps.tools.d': 'Take-home pay, tax refunds and car tax — 15 everyday calculators in 11 languages, free.',
+        'apps.tools.c1': '15 free calculators', 'apps.tools.c2': '11 languages', 'apps.tools.c3': '100% free', 'apps.tools.cta': 'Browse free tools', 'apps.tools.href': '/en/',
         'apps.laundry.t': 'Laundry & Alterations Shop OS', 'apps.laundry.live': 'Free trial live', 'apps.laundry.open': 'Open free trial →', 'apps.laundry.d': 'Condition check & signed intake receipt, work board, pickup reminders and A4 settlement — on one counter tablet.', 'apps.laundry.c1': '10-sec signed intake', 'apps.laundry.c2': 'Work & pickup board', 'apps.laundry.c3': 'Pickup reminders', 'apps.laundry.c4': 'A4 settlement report',
         'apps.carcare.t': 'Car Care · Tinting · Wash Shop OS', 'apps.carcare.live': 'Free trial live', 'apps.carcare.open': 'Open free trial →', 'apps.carcare.d': '6-side damage check & signed check-in sheet, work & pickup board, digital warranties with 6/12-month check-ups, wash passes and an A4 settlement report — from one counter tablet.', 'apps.carcare.c1': '6-side damage map & signature', 'apps.carcare.c2': 'Work & pickup board', 'apps.carcare.c3': 'Digital warranties & check-ups', 'apps.carcare.c4': 'A4 settlement report',
         'apps.beauty.t': 'Beauty · Nail · Lash Studio OS', 'apps.beauty.live': 'Free trial live', 'apps.beauty.open': 'Open free trial →', 'apps.beauty.d': 'Deposits and no-show history, treatment charts with patch-test consent and e-signature, pass deduction and refund calculations, and an A4 settlement report — from one counter tablet.', 'apps.beauty.c1': 'Deposits & no-show history', 'apps.beauty.c2': 'Chart · consent · signature', 'apps.beauty.c3': 'Pass deduction & refunds', 'apps.beauty.c4': 'A4 settlement report',
@@ -1341,43 +1677,69 @@
         'pricing.p2n': 'Monthly · Single-app All-in-One', 'pricing.p2badge': 'Affordable pricing', 'pricing.p2per': '/ mo', 'pricing.p2alt': '$2.9 / mo · $29 / yr outside Korea',
         'pricing.p2d': 'One all-in-one plan with every feature. The same essentials as ₩40,000–100,000/mo industry SaaS, far lighter.',
         'pricing.p2f1': 'All features, no tiers', 'pricing.p2f2': 'Free improvement updates', 'pricing.p2f3': 'Cancel anytime', 'pricing.p2annual': 'Yearly ₩39,000 (2 months free) · $29 / yr outside Korea', 'pricing.p2c': 'Try free for 7 days',
-        'pricing.p3n': 'Custom build', 'pricing.p3tag': 'Made for your shop', 'pricing.p3price': 'Quote on request', 'pricing.p3alt': '1st custom tweak free · small fee after', 'pricing.p3d': "When your shop needs its own rules and screens. We'll scope it first.",
+        'pricing.p3n': 'Custom build', 'pricing.p3tag': 'Made for your shop', 'pricing.p3price': 'Quote on request', 'pricing.p3alt': 'Tailored to fit your shop, fast.', 'pricing.p3d': "When your shop needs its own rules and screens. Custom builds begin after the first month's subscription is prepaid.",
         'pricing.p3f1': 'Feature & screen design', 'pricing.p3f2': 'Scoped quote before work starts', 'pricing.p3f3': 'Any extra cost explained up front', 'pricing.p3c': 'Ask about custom',
         'pricing.foot': "<strong>Affordable pricing, taken seriously.</strong> Typical industry SaaS runs ₩40,000–100,000 a month. KKULTEM packs the essentials into ₩3,900 — $2.9/mo or $29 a year outside Korea.",
         'pricing.chanT': 'Messages & notifications (optional)', 'pricing.chanD': 'Email (receipts/PDF) · WhatsApp (1-tap link / API) · SMS (API / Android relay)', 'pricing.chanNote': 'Actual send fees are billed at carrier cost and explained separately.',
         'pricing.inc1': 'A4-ready settlement PDFs', 'pricing.inc2': 'Live multi-device sync', 'pricing.inc3': 'Role-based screens (owner · staff · kiosk)', 'pricing.inc4': 'Automated texts & reminders',
-        'feedback.eyebrow': 'FEEDBACK', 'feedback.h2': 'Tell us what your shop needs.', 'feedback.lead': "A feature you wish existed, something annoying, or a bug — write it here.",
-        'feedback.freeNote': '1st custom tweak is free · Small fee applies for subsequent custom changes (shared improvements are always free)',
-        'feedback.trackAvail': "We've noted your free first custom tweak. Shared improvements are always free.",
-        'feedback.trackUsed': 'Our records show the free custom tweak was already used. Further changes may involve a small fee, always explained first.',
-        'feedback.fName': 'Name <small>(optional)</small>', 'feedback.fEmail': 'Email <small>(optional · if you want a reply)</small>',
-        'feedback.fApp': 'Which app is this about?', 'feedback.fType': 'What kind of note is it?', 'feedback.fMsg': 'Your message',
-        'feedback.fMsgP': "Tell us which feature would help or what's been frustrating — in your own words.",
-        'feedback.optGeneral': 'General · not sure yet', 'feedback.optAcademy': 'Academy Manager', 'feedback.optTools': 'Kkultem free web tools',
-        'feedback.optLaundry': 'Laundry & Alterations Shop OS (free trial live)', 'feedback.optCarcare': 'Car Care · Tinting · Wash Shop OS (free trial live)', 'feedback.optBeauty': 'Beauty · Nail · Lash Studio OS (free trial live)', 'feedback.optMartial': 'Martial Arts & PT Gym OS (coming soon)', 'feedback.optCustom': 'Other · describe it',
-        'feedback.typeIdea': 'General idea', 'feedback.typeOption': 'Option request', 'feedback.typeBug': 'Bug report', 'feedback.typeNotify': 'Launch alert', 'feedback.typeCustom': 'Custom build',
-        'feedback.submit': 'Send feedback', 'feedback.sending': 'Sending…', 'feedback.privacy': 'Name and email are optional. We only use what you share to improve the apps and reply to you.',
-        'feedback.successT': 'Got it — thank you!', 'feedback.successD': "We'll read every word and see what we can do.", 'feedback.ticket': 'Ticket no.', 'feedback.again': 'Send another',
-        'feedback.errMsg': 'Please write at least a couple of words.', 'feedback.errEmail': 'Please double-check your email address.', 'feedback.errNet': "Couldn't send it. Please try again in a moment.", 'feedback.okMsg': 'Received!',
-        'feedback.under': 'Shared improvements ship as free updates, shop-specific rules become settings, and larger custom work is scoped and quoted first. · Email <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
-        'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': '14 free Kkultem web tools', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
+        'sup.eyebrow': 'SUPPORT', 'sup.h2': 'How can we help?', 'sup.lead': 'Custom builds · Feature edits · FAQ · Private 1:1 board · 24/7 AI chat',
+        'sup.barAria': 'Support menu',
+        'sup.tabCustom': 'Custom Build', 'sup.tabEdit': 'App Update', 'sup.tabFaq': 'FAQ', 'sup.tabBoard': 'Private Board', 'sup.tabChat': '24/7 AI Chat',
+        'sup.customPolicy': "Tailored to fit your shop, fast. We continuously tailor and improve your app to match your shop's needs. (Major custom builds quoted separately in advance.)",
+        'sup.prepayNote': "Custom builds begin after the first month's subscription is prepaid. (Send your request first and we will confirm scope and timeline.)",
+        'sup.cbIndustry': 'Industry', 'sup.cbIndustryP': 'e.g. Florist · Bakery · Pilates', 'sup.cbFeature': 'What you need', 'sup.cbFeatureP': 'Tell us the job you want handled and how.',
+        'sup.cbContact': 'Phone / KakaoTalk <small>(optional)</small>', 'sup.cbEmail': 'Email <small>(optional)</small>', 'sup.cbName': 'Name / Shop <small>(optional)</small>', 'sup.cbMemo': 'Memo <small>(optional)</small>',
+        'sup.cbSubmit': 'Send custom build request', 'sup.cbPrivacy': 'Used only to reply about your build.', 'sup.cbErrIndustry': 'Please enter your industry.', 'sup.cbErrFeature': 'Please describe what you need (at least two characters).',
+        'sup.cbSuccessT': 'Request received!', 'sup.cbSuccessD': 'We will confirm scope and timeline. Work starts once the first month is prepaid.',
+        'sup.ticket': 'Ticket no.', 'sup.again': 'Send another',
+        'sup.customUnder': 'Shared improvements are free updates · Large builds quoted in advance · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
+        'sup.editPolicy': 'Tailored to fit your shop, fast. We continuously tailor and improve your app to match your needs. (Major custom builds quoted separately in advance.)',
+        'sup.editPrepay': 'Simple trials stay free for 7 days, no card. New custom builds and dedicated features start after the first month is prepaid.',
+        'sup.feApp': 'Which app is this about?', 'sup.feOptGeneral': 'General · not sure', 'sup.feOptAcademy': 'Academy Manager', 'sup.feOptLaundry': 'Laundry & Alterations Shop OS', 'sup.feOptCarcare': 'Car Care · Tinting · Wash Shop OS', 'sup.feOptBeauty': 'Beauty · Nail · Lash Studio OS', 'sup.feOptMartial': 'Martial Arts & PT Gym OS', 'sup.feOptTools': 'Kkultem free web tools', 'sup.feOptCustom': 'Other · describe it',
+        'sup.feMsg': 'Your request', 'sup.feMsgP': 'What bugs you, or what should we fix?', 'sup.feName': 'Name <small>(optional)</small>', 'sup.feEmail': 'Email <small>(optional · if you want a reply)</small>',
+        'sup.feSubmit': 'Send request', 'sup.fePrivacy': 'Name and email optional · used only to improve the app and reply.', 'sup.feErrMsg': 'Please write at least a couple of words.', 'sup.feErrEmail': 'Please double-check your email address.',
+        'sup.feSuccessT': 'Request received!', 'sup.feSuccessD': "We'll read it and get it in.",
+        'sup.editUnder': 'Shared improvements are free updates · Large builds quoted in advance · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
+        'sup.faq1q': 'Is the 7-day trial really free? Any auto-charge?', 'sup.faq1a': '7 days free, no card · no auto-charge or auto-upgrade.',
+        'sup.faq2q': 'Trial data vs. subscription data?', 'sup.faq2a': 'Trial data stays on your device (localStorage) · subscription data is stored in a separate cloud space per shop.',
+        'sup.faq3q': 'How do I add it to my tablet or phone home screen?', 'sup.faq3a': 'Chrome ⋮ → Add to Home screen · iPhone Safari Share → Add to Home Screen.',
+        'sup.faq4q': 'Can I take shop payments with my own business PG?', 'sup.faq4a': 'Yes. Connect your own business PG — the studio never holds your shop payments.',
+        'sup.faq5q': 'How do messages and notifications work?', 'sup.faq5a': 'Android free SMS relay · KakaoTalk Alimtalk (at cost) · SMS API · Email/WhatsApp/SMS abroad.',
+        'sup.faq6q': 'How far do custom builds and improvements go?', 'sup.faq6a': 'Tailored to fit your shop, fast · shared improvements are free updates · large builds quoted in advance.',
+        'sup.faq7q': 'When does a custom build start?', 'sup.faq7a': "Custom builds and dedicated features start after the first month is prepaid · 7-day trials stay free.",
+        'sup.faq8q': 'Can anyone else see my private 1:1 post?', 'sup.faq8a': 'The list shows only title, date and status · message and reply open only with your 4–6 digit password.',
+        'sup.boardPolicy': 'Only you and the operator can read the message · list shows title, date and status only.',
+        'sup.pqTitle': 'Title', 'sup.pqTitleP': 'e.g. Question about billing', 'sup.pqName': 'Name / Shop <small>(optional)</small>', 'sup.pqEmail': 'Email <small>(optional)</small>',
+        'sup.pqPin': 'Viewing password <small>(4–6 digits)</small>', 'sup.pqMessage': 'Message', 'sup.pqMessageP': 'Write your private message here.',
+        'sup.pqSubmit': 'Post private inquiry', 'sup.pqPrivacy': 'Your password is stored only as a hash.',
+        'sup.pqSuccessT': 'Posted!', 'sup.pqSuccessD': 'Tap the title in the list and enter your password to see your message and reply.',
+        'sup.boardListT': 'Private inquiries', 'sup.refresh': 'Refresh', 'sup.boardEmpty': 'No private inquiries yet.', 'sup.boardUnder': 'Delivered to the operator only · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
+        'sup.pqWaiting': 'Awaiting reply', 'sup.pqAnswered': 'Answered', 'sup.pqLoadErr': 'Could not load the list.', 'sup.pqLoading': 'Loading…',
+        'sup.pqErrTitle': 'Please add a title.', 'sup.pqErrPin': 'Set a viewing password of 4 to 6 digits.', 'sup.pqErrMsg': 'Please write at least a couple of words.', 'sup.pqErrEmail': 'Please double-check your email address.',
+        'sup.pqDialogEyebrow': 'Private inquiry', 'sup.pqCloseAria': 'Close', 'sup.pqReadLabel': 'Viewing password (4–6 digits)', 'sup.pqReadBtn': 'Open',
+        'sup.pqReadErr': 'That password does not match. Please check and try again.', 'sup.pqReadNetErr': 'Could not open the post. Please try again shortly.', 'sup.pqReplyLabel': 'Reply from KKULTEM', 'sup.pqWaitingMsg': 'Your reply is being prepared. It will appear here once posted.',
+        'sup.pqErrPinFormat': 'Enter 4 to 6 digits.',
+        'sup.chatCardT': '24/7 AI Chat', 'sup.chatCardD': 'Tailored to fit your shop, fast. Trial, pricing, custom builds, messaging — just ask.', 'sup.chatCardBtn': 'Start AI chat', 'sup.chatCardNote': 'Need a human? Use the Private Board or <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>.',
+        'sup.errNet': "Couldn't send it. Please try again in a moment.", 'sup.sending': 'Sending…', 'sup.prefillTrial': 'I would like to start the 7-day free trial.', 'sup.prefillMessages': 'I would like advice on messages and notifications.', 'sup.prefillOverseas': 'I would like advice on using it outside Korea.',
+        'sup.prefillTrialMemo': '7-day trial request · App: {app}',
+        'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': '15 free Kkultem web tools', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
+        'chat.qa.apps': 'Live now: Academy Manager and 15 free Kkultem web tools — and the Laundry & Alterations Shop OS, Car Care · Tinting · Wash Shop OS and Beauty · Nail · Lash Studio OS are open as free trials. Coming soon: Martial Arts/PT Gym OS. See them all in the Apps tab.',
         'chat.openAria': 'Open 24/7 assistant', 'chat.closeAria': 'Close chat', 'chat.sendAria': 'Send', 'chat.fab': '24/7 help', 'chat.title': 'KKULTEM Assistant', 'chat.sub': '24/7 · automated replies',
         'chat.welcome': "Hi there! I'm the KKULTEM Studio assistant. Tap a button below or just ask me anything.",
         'chat.placeholder': 'Ask us anything…',
-        'chat.chipTrial': 'How does the free trial work?', 'chat.chipPrice': 'How much does it cost?', 'chat.chipFeedback': 'How do I suggest a feature?', 'chat.chipMessages': 'How do I send messages or reminders?', 'chat.chipOverseas': 'Can I use it outside Korea?', 'chat.chipCustom': 'Do you build custom features?', 'chat.chipEmail': 'Email us',
+        'chat.chipTrial': 'How does the free trial work?', 'chat.chipPrice': 'How much does it cost?', 'chat.chipFeedback': 'How do I request an edit?', 'chat.chipMessages': 'How do I send messages or reminders?', 'chat.chipOverseas': 'Can I use it outside Korea?', 'chat.chipCustom': 'Do you build custom features?', 'chat.chipEmail': 'Email us',
         'chat.qa.trial': "Try any app free for 7 days — no card required. There's no card on file and no automatic charge, so you subscribe only if you like it. Want to start the free trial now?",
-        'chat.qa.price': "We keep pricing affordable! The single-app all-in-one plan is ₩3,900/mo ($2.9 outside Korea), or ₩39,000/yr ($29 — two months free). The 7-day trial needs no card. Your first custom tweak is free; later custom changes may involve a small fee.",
-        'chat.qa.feedback': "Leave a line in the 'Feedback' tab at the top. Improvements that help everyone go out as free updates, shop-specific rules become settings, and they're reflected quickly. Your first custom tweak is free; further custom changes may involve a small fee (shared improvements are always free).",
+        'chat.qa.price': "The single-app all-in-one plan is ₩3,900/mo ($2.9 outside Korea), or ₩39,000/yr ($29 — two months free). The 7-day trial needs no card. Tailored to fit your shop, fast; major custom builds are quoted in advance.",
+        'chat.qa.feedback': "Use the 'Support' tab: Custom Build, App Update, FAQ, Private Board and 24/7 AI Chat. Tailored to fit your shop, fast. (Major custom builds quoted separately in advance.)",
         'chat.qa.messages': 'You can send messages three ways: Email (receipts/PDF), WhatsApp (1-tap link or API) and SMS (API or an Android phone relay). Booking confirmations, visit reminders and settlement notices can go out automatically. Actual send fees are billed at carrier cost and explained separately.',
         'chat.qa.overseas': "Yes — the same link works anywhere. Outside Korea it's $2.9/mo or $29/yr, and the free Kkultem web tools come in 11 languages. You can reach customers by Email, WhatsApp or SMS.",
-        'chat.qa.custom': "Yes. Your first custom tweak is free — later changes may involve a small fee. For bigger builds like new screens or features, we scope what you need and share an expected quote first, and only start after you agree. Shared improvements are always free.",
+        'chat.qa.custom': "Yes. Tailored to fit your shop, fast. Custom builds and dedicated features start after the first month's subscription is prepaid. The 7-day trial stays free. (Major custom builds quoted separately in advance.)",
         'chat.qa.email': "Feel free to email us — kkultem.studio@gmail.com. We'll reply as soon as we see it.",
         'chat.qa.install': 'Nothing to install! Tap the link and it opens right in the browser on your tablet, PC or phone — same screen, same data, synced live. Save it to your favorites and it works just like an app.',
-        'chat.qa.apps': 'Live now: Academy Manager and 14 free Kkultem web tools — and the Laundry & Alterations Shop OS, Car Care · Tinting · Wash Shop OS and Beauty · Nail · Lash Studio OS are open as free trials. Coming soon: Martial Arts/PT Gym OS. See them all in the Apps tab.',
         'chat.qa.device': "Yes! Start light with one tablet, and view the same screen and data live on your PC and phone too. Take an intake on the counter tablet and it appears on the owner's PC and staff phone instantly.",
         'chat.qa.hello': "Hello! What can I help with? Try 'free trial', 'pricing' or 'sending messages'.",
-        'chat.qa.fallback': "I couldn't quite pin down your question — sorry about that. Leave a line in the Feedback tab and a human will read it and reply. (Or email kkultem.studio@gmail.com.)",
-        'chat.actTrial': 'Start free trial', 'chat.actPrice': 'I want to try it free', 'chat.actFeedback': 'Go to Feedback tab', 'chat.actOverseas': 'Ask about using it abroad', 'chat.actCustom': 'Ask about custom', 'chat.actApps': 'See the app lineup', 'chat.actMessages': 'Ask about messaging', 'chat.actFallback': 'Leave feedback',
+        'chat.qa.fallback': "I couldn't quite pin down your question. Post it on the Support tab's Private 1:1 Board and a human will reply. (Or email kkultem.studio@gmail.com.)",
+        'chat.actTrial': 'Ask about a custom build', 'chat.actPrice': 'Send a trial inquiry', 'chat.actFeedback': 'Request an edit', 'chat.actOverseas': 'Send as an edit request', 'chat.actCustom': 'Send a custom build request', 'chat.actApps': 'See the app lineup', 'chat.actMessages': 'Send as an edit request', 'chat.actFallback': 'Go to Support',
         'chat.typing': 'Typing…'
       }
     };
@@ -1414,6 +1776,7 @@
         try { history.replaceState(null, '', location.pathname + location.search + '#' + name); } catch (e) { /* ignore */ }
       }
       if (!opts.keepScroll) window.scrollTo(0, 0);
+      if (name === 'feedback' && supSub === 'board') loadBoard();
     }
 
     function tabFromHash() {
@@ -1499,167 +1862,446 @@
     }
 
     /* =====================================================================
-     * Feedback form
+     * 고객센터 (맞춤 제작 의뢰 · 기능 수정 요청 · FAQ · 1:1 비공개 게시판 · 24시간 AI 상담)
      * ===================================================================== */
-    var fbSubmitting = false;
-    var fbFlashTimer = null;
+    var SUP_TABS = ['custom', 'edit', 'faq', 'board', 'chat'];
+    var supSub = 'custom';
+    var supFlashTimer = null;
+    var cbSubmitting = false;
+    var feSubmitting = false;
+    var pqSubmitting = false;
+    var pqBoardItems = [];
+    var pqCurrent = null;
+    var pqReadBusy = false;
 
-    function setFbStatus(text, kind) {
-      var s = $('fbStatus');
-      if (!s) return;
-      s.textContent = text || '';
-      s.className = 'fb-status' + (kind ? ' ' + kind : '');
-    }
-
-    function updateFbCount() {
-      var msg = $('fbMessage');
-      var c = $('fbCount');
-      if (msg && c) c.textContent = msg.value.length + ' / 2000';
-    }
-
-    function showFeedbackForm() {
-      var form = $('feedbackForm');
-      var success = $('fbSuccess');
-      if (form) form.hidden = false;
-      if (success) success.hidden = true;
-      updateFbCount();
-    }
-
-    function flashFeedbackCard() {
-      var card = $('fbCard');
-      if (!card) return;
-      card.classList.add('flash');
-      if (fbFlashTimer) clearTimeout(fbFlashTimer);
-      fbFlashTimer = setTimeout(function () { card.classList.remove('flash'); }, 1600);
-    }
-
-    function prefillFeedback(opts) {
+    function setSupSub(name, opts) {
       opts = opts || {};
-      showFeedbackForm();
-      var appSel = $('fbApp');
-      if (opts.app && appSel) {
-        var found = false;
-        Array.prototype.forEach.call(appSel.options, function (o) { if (o.value === opts.app) found = true; });
-        appSel.value = found ? opts.app : 'custom';
-      }
-      if (opts.type) {
-        var radio = document.querySelector('input[name="fbType"][value="' + opts.type + '"]');
-        if (radio) radio.checked = true;
-      }
-      var msg = $('fbMessage');
-      if (msg && typeof opts.message === 'string') {
-        msg.value = opts.message.slice(0, 2000);
-        updateFbCount();
-      }
-      setFbStatus('', '');
+      if (SUP_TABS.indexOf(name) === -1) name = 'custom';
+      supSub = name;
+      SUP_TABS.forEach(function (n) {
+        var chip = $('supTab-' + n);
+        var panel = $('supPanel-' + n);
+        var on = n === name;
+        if (chip) chip.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (panel) panel.hidden = !on;
+      });
+      if (name === 'board' && !opts.skipBoardLoad) loadBoard();
+    }
+
+    function setStatus(id, text, kind) {
+      var el = $(id);
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = 'fb-status' + (kind ? ' ' + kind : '');
+    }
+
+    function validEmail(email) {
+      return !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    }
+
+    function postStudio(payload) {
+      var body = Object.assign({ lang: currentLang, source: 'studio-web', page: location.pathname + location.hash }, payload);
+      return fetch(STUDIO_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (data) {
+          return { ok: res.ok, status: res.status, data: data };
+        });
+      });
+    }
+
+    /* 고객센터 열기 — 서브탭 이동 + 필요하면 폼 미리 채우기 */
+    function openSupport(opts) {
+      opts = opts || {};
       showTab('feedback', { keepScroll: true });
+      setSupSub(opts.sub || 'custom', { skipBoardLoad: opts.sub !== 'board' });
+      if (opts.sub === 'custom') {
+        var okcb = $('cbSuccess'); if (okcb) okcb.hidden = true;
+        var fcb = $('cbForm'); if (fcb) fcb.hidden = false;
+        if (typeof opts.industry === 'string' && $('cbIndustry')) $('cbIndustry').value = opts.industry.slice(0, 80);
+        if (typeof opts.message === 'string' && $('cbFeature')) $('cbFeature').value = opts.message.slice(0, 2000);
+        if (typeof opts.memo === 'string' && $('cbMemo')) $('cbMemo').value = opts.memo.slice(0, 500);
+        setStatus('cbStatus', '', '');
+      } else if (opts.sub === 'edit') {
+        var okfe = $('feSuccess'); if (okfe) okfe.hidden = true;
+        var ffe = $('feForm'); if (ffe) ffe.hidden = false;
+        var appSel = $('feApp');
+        if (opts.app && appSel) {
+          var found = false;
+          Array.prototype.forEach.call(appSel.options, function (o) { if (o.value === opts.app) found = true; });
+          appSel.value = found ? opts.app : 'custom';
+        }
+        if (typeof opts.message === 'string' && $('feMessage')) $('feMessage').value = opts.message.slice(0, 2000);
+        updateFeCount();
+        setStatus('feStatus', '', '');
+      }
       window.scrollTo(0, 0);
       window.setTimeout(function () {
-        flashFeedbackCard();
-        var card = $('fbCard');
-        if (card && card.scrollIntoView) {
-          try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+        var panel = $('supPanel-' + supSub);
+        if (panel && panel.scrollIntoView) { try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+        if (opts.focus) {
+          var f = $(opts.focus);
+          if (f) {
+            try { f.focus({ preventScroll: true }); } catch (e) { try { f.focus(); } catch (e2) {} }
+            try { if (typeof f.setSelectionRange === 'function') f.setSelectionRange(f.value.length, f.value.length); } catch (e3) {}
+          }
         }
-        if (msg) { try { msg.focus({ preventScroll: true }); } catch (e) { msg.focus(); } }
-      }, 260);
+      }, 200);
     }
 
-    function initFeedbackForm() {
-      var form = $('feedbackForm');
+    /* ---------- 1) 맞춤 제작 의뢰 ---------- */
+    function initCustomForm() {
+      var form = $('cbForm');
       if (!form) return;
-      var msg = $('fbMessage');
-      if (msg) msg.addEventListener('input', updateFbCount);
-      updateFbCount();
-
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (fbSubmitting) return;
-
-        var name = ($('fbName') && $('fbName').value.trim()) || '';
-        var email = ($('fbEmail') && $('fbEmail').value.trim()) || '';
-        var app = ($('fbApp') && $('fbApp').value) || 'general';
-        var typeEl = document.querySelector('input[name="fbType"]:checked');
-        var type = typeEl ? typeEl.value : 'idea';
-        var message = msg ? msg.value.trim() : '';
-        var hp = ($('fbWebsite') && $('fbWebsite').value) || '';
-
-        if (message.length < 2) {
-          setFbStatus(t('feedback.errMsg'), 'err');
-          if (msg) msg.focus();
-          return;
-        }
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-          setFbStatus(t('feedback.errEmail'), 'err');
-          var em = $('fbEmail'); if (em) em.focus();
-          return;
-        }
-
-        fbSubmitting = true;
-        var btn = $('fbSubmit');
+        if (cbSubmitting) return;
+        var industry = ($('cbIndustry') && $('cbIndustry').value.trim()) || '';
+        var feature = ($('cbFeature') && $('cbFeature').value.trim()) || '';
+        var contact = ($('cbContact') && $('cbContact').value.trim()) || '';
+        var email = ($('cbEmail') && $('cbEmail').value.trim()) || '';
+        var name = ($('cbName') && $('cbName').value.trim()) || '';
+        var memo = ($('cbMemo') && $('cbMemo').value.trim()) || '';
+        var hp = ($('cbWebsite') && $('cbWebsite').value) || '';
+        if (!industry) { setStatus('cbStatus', t('sup.cbErrIndustry'), 'err'); try { $('cbIndustry').focus(); } catch (e2) {} return; }
+        if (feature.length < 2) { setStatus('cbStatus', t('sup.cbErrFeature'), 'err'); try { $('cbFeature').focus(); } catch (e2) {} return; }
+        if (!validEmail(email)) { setStatus('cbStatus', t('sup.feErrEmail'), 'err'); try { $('cbEmail').focus(); } catch (e2) {} return; }
+        cbSubmitting = true;
+        var btn = $('cbSubmit');
         var label = btn ? btn.textContent : '';
-        if (btn) { btn.disabled = true; btn.textContent = t('feedback.sending'); }
-        setFbStatus(t('feedback.sending'), '');
-
-        fetch(STUDIO_API, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            name: name, email: email, app: app, type: type, message: message,
-            lang: currentLang, source: 'studio-web', page: location.pathname + location.hash, website: hp
-          })
-        }).then(function (res) {
-          return res.json().catch(function () { return null; }).then(function (data) {
-            return { ok: res.ok, data: data };
-          });
-        }).then(function (r) {
-          fbSubmitting = false;
-          if (btn) { btn.disabled = false; btn.textContent = label; }
-          if (!r.ok || !r.data || r.data.ok !== true) {
-            var m = r.data && r.data.error && r.data.error.message ? r.data.error.message : t('feedback.errNet');
-            setFbStatus(m, 'err');
-            return;
-          }
-          setFbStatus(t('feedback.okMsg'), 'ok');
-          var ticketEl = $('fbTicket');
-          if (ticketEl) ticketEl.textContent = (r.data.saved && r.data.saved.id) || '';
-          var trackEl = $('fbTrack');
-          if (trackEl) {
-            var tr = r.data.tracking;
-            if (tr) {
-              trackEl.hidden = false;
-              trackEl.textContent = tr.freeEligible ? t('feedback.trackAvail') : t('feedback.trackUsed');
-              trackEl.className = 'fb-track ' + (tr.freeEligible ? 'is-avail' : 'is-used');
-            } else {
-              trackEl.hidden = true;
+        if (btn) { btn.disabled = true; btn.textContent = t('sup.sending'); }
+        setStatus('cbStatus', t('sup.sending'), '');
+        postStudio({ category: 'custom_build', app: 'custom', industry: industry, message: feature, contact: contact, email: email, name: name, memo: memo, website: hp })
+          .then(function (r) {
+            cbSubmitting = false;
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            if (!r.ok || !r.data || r.data.ok !== true) {
+              setStatus('cbStatus', (r.data && r.data.error && r.data.error.message) || t('sup.errNet'), 'err');
+              return;
             }
-          }
-          form.reset();
-          updateFbCount();
-          var ideaRadio = document.querySelector('input[name="fbType"][value="idea"]');
-          if (ideaRadio) ideaRadio.checked = true;
-          form.hidden = true;
-          var success = $('fbSuccess');
-          if (success) success.hidden = false;
-        }).catch(function () {
-          fbSubmitting = false;
-          if (btn) { btn.disabled = false; btn.textContent = label; }
-          setFbStatus(t('feedback.errNet'), 'err');
-        });
+            setStatus('cbStatus', '', '');
+            var tk = $('cbTicket'); if (tk) tk.textContent = (r.data.saved && r.data.saved.id) || '';
+            form.reset();
+            form.hidden = true;
+            var ok = $('cbSuccess'); if (ok) ok.hidden = false;
+          }).catch(function () {
+            cbSubmitting = false;
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            setStatus('cbStatus', t('sup.errNet'), 'err');
+          });
       });
-
-      var again = $('fbAgain');
+      var again = $('cbAgain');
       if (again) again.addEventListener('click', function () {
-        setFbStatus('', '');
-        showFeedbackForm();
-        var msgEl = $('fbMessage');
-        if (msgEl) msgEl.focus();
+        var ok = $('cbSuccess'); if (ok) ok.hidden = true;
+        form.hidden = false;
+        setStatus('cbStatus', '', '');
+        try { $('cbIndustry').focus(); } catch (e) {}
       });
+    }
 
+    /* ---------- 2) 기능 수정 요청 ---------- */
+    function updateFeCount() {
+      var m = $('feMessage'), c = $('feCount');
+      if (m && c) c.textContent = m.value.length + ' / 2000';
+    }
+
+    function initEditForm() {
+      var form = $('feForm');
+      if (!form) return;
+      var msg = $('feMessage');
+      if (msg) msg.addEventListener('input', updateFeCount);
+      updateFeCount();
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (feSubmitting) return;
+        var app = ($('feApp') && $('feApp').value) || 'general';
+        var message = msg ? msg.value.trim() : '';
+        var name = ($('feName') && $('feName').value.trim()) || '';
+        var email = ($('feEmail') && $('feEmail').value.trim()) || '';
+        var hp = ($('feWebsite') && $('feWebsite').value) || '';
+        if (message.length < 2) { setStatus('feStatus', t('sup.feErrMsg'), 'err'); if (msg) msg.focus(); return; }
+        if (!validEmail(email)) { setStatus('feStatus', t('sup.feErrEmail'), 'err'); try { $('feEmail').focus(); } catch (e2) {} return; }
+        feSubmitting = true;
+        var btn = $('feSubmit');
+        var label = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = t('sup.sending'); }
+        setStatus('feStatus', t('sup.sending'), '');
+        postStudio({ category: 'feature_edit', app: app, message: message, name: name, email: email, website: hp })
+          .then(function (r) {
+            feSubmitting = false;
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            if (!r.ok || !r.data || r.data.ok !== true) {
+              setStatus('feStatus', (r.data && r.data.error && r.data.error.message) || t('sup.errNet'), 'err');
+              return;
+            }
+            setStatus('feStatus', '', '');
+            var tk = $('feTicket'); if (tk) tk.textContent = (r.data.saved && r.data.saved.id) || '';
+            form.reset();
+            updateFeCount();
+            form.hidden = true;
+            var ok = $('feSuccess'); if (ok) ok.hidden = false;
+          }).catch(function () {
+            feSubmitting = false;
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            setStatus('feStatus', t('sup.errNet'), 'err');
+          });
+      });
+      var again = $('feAgain');
+      if (again) again.addEventListener('click', function () {
+        var ok = $('feSuccess'); if (ok) ok.hidden = true;
+        form.hidden = false;
+        setStatus('feStatus', '', '');
+        if (msg) msg.focus();
+      });
+    }
+
+    /* ---------- 4) 1:1 비공개 게시판 ---------- */
+    function updatePqCount() {
+      var m = $('pqMessage'), c = $('pqCount');
+      if (m && c) c.textContent = m.value.length + ' / 2000';
+    }
+
+    function pqDateLabel(kst) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(kst || ''));
+      if (!m) return '';
+      return m[1] + '.' + m[2] + '.' + m[3];
+    }
+
+    function renderBoard() {
+      var list = $('pqList');
+      var empty = $('pqEmpty');
+      if (!list) return;
+      var html = '';
+      pqBoardItems.forEach(function (it) {
+        var answered = it.status === 'answered';
+        var stateLabel = answered ? t('sup.pqAnswered') : t('sup.pqWaiting');
+        html += '<li class="pq-item"><button type="button" class="pq-open" data-pq-id="' + escHtml(it.id) + '">' +
+          '<span class="pq-lock" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>' +
+          '<span class="pq-title">' + escHtml(it.title || '') + '</span>' +
+          '<span class="pq-meta"><span class="pq-state ' + (answered ? 'is-answered' : 'is-waiting') + '">' + escHtml(stateLabel) + '</span>' +
+          '<span class="pq-date">' + escHtml(pqDateLabel(it.createdAtKst)) + '</span></span>' +
+          '</button></li>';
+      });
+      list.innerHTML = html;
+      if (empty) empty.hidden = pqBoardItems.length !== 0;
+    }
+
+    function loadBoard() {
+      var st = $('pqListStatus');
+      if (st) st.textContent = t('sup.pqLoading');
+      return fetch(STUDIO_API + '?action=board&limit=100', {
+        method: 'GET', cache: 'no-store', headers: { 'Accept': 'application/json' }
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (d) { return { ok: res.ok, data: d }; });
+      }).then(function (r) {
+        if (!r.ok || !r.data || r.data.ok !== true) { if (st) st.textContent = t('sup.pqLoadErr'); return; }
+        pqBoardItems = Array.isArray(r.data.items) ? r.data.items : [];
+        if (st) st.textContent = currentLang === 'en' ? (pqBoardItems.length + ' posts') : (pqBoardItems.length + '건');
+        renderBoard();
+      }).catch(function () { if (st) st.textContent = t('sup.pqLoadErr'); });
+    }
+
+    function initPrivateForm() {
+      var form = $('pqForm');
+      if (!form) return;
+      var msg = $('pqMessage');
+      if (msg) msg.addEventListener('input', updatePqCount);
+      updatePqCount();
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (pqSubmitting) return;
+        var title = ($('pqTitle') && $('pqTitle').value.trim()) || '';
+        var name = ($('pqName') && $('pqName').value.trim()) || '';
+        var email = ($('pqEmail') && $('pqEmail').value.trim()) || '';
+        var pin = ($('pqPin') && $('pqPin').value.trim()) || '';
+        var message = msg ? msg.value.trim() : '';
+        var hp = ($('pqWebsite') && $('pqWebsite').value) || '';
+        if (!title) { setStatus('pqStatus', t('sup.pqErrTitle'), 'err'); try { $('pqTitle').focus(); } catch (e2) {} return; }
+        if (!/^[0-9]{4,6}$/.test(pin)) { setStatus('pqStatus', t('sup.pqErrPin'), 'err'); try { $('pqPin').focus(); } catch (e2) {} return; }
+        if (!validEmail(email)) { setStatus('pqStatus', t('sup.pqErrEmail'), 'err'); try { $('pqEmail').focus(); } catch (e2) {} return; }
+        if (message.length < 2) { setStatus('pqStatus', t('sup.pqErrMsg'), 'err'); if (msg) msg.focus(); return; }
+        pqSubmitting = true;
+        var btn = $('pqSubmit');
+        var label = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = t('sup.sending'); }
+        setStatus('pqStatus', t('sup.sending'), '');
+        postStudio({ category: 'private_qna', title: title, name: name, email: email, pin: pin, message: message, website: hp })
+          .then(function (r) {
+            pqSubmitting = false;
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            if (!r.ok || !r.data || r.data.ok !== true) {
+              setStatus('pqStatus', (r.data && r.data.error && r.data.error.message) || t('sup.errNet'), 'err');
+              return;
+            }
+            setStatus('pqStatus', '', '');
+            var tk = $('pqTicket'); if (tk) tk.textContent = (r.data.saved && r.data.saved.id) || '';
+            form.reset();
+            updatePqCount();
+            form.hidden = true;
+            var ok = $('pqSuccess'); if (ok) ok.hidden = false;
+            loadBoard();
+          }).catch(function () {
+            pqSubmitting = false;
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            setStatus('pqStatus', t('sup.errNet'), 'err');
+          });
+      });
+      var again = $('pqAgain');
+      if (again) again.addEventListener('click', function () {
+        var ok = $('pqSuccess'); if (ok) ok.hidden = true;
+        form.hidden = false;
+        setStatus('pqStatus', '', '');
+        try { $('pqTitle').focus(); } catch (e) {}
+      });
+    }
+
+    function openPqModal(id, title) {
+      pqCurrent = { id: id, title: title || '' };
+      var modal = $('pqModal');
+      if (!modal) return;
+      var ttl = $('pqDialogTitle');
+      if (ttl) ttl.textContent = title || t('sup.pqDialogEyebrow');
+      var form = $('pqReadForm');
+      if (form) { form.hidden = false; form.reset(); }
+      var err = $('pqReadErr');
+      if (err) { err.hidden = true; err.textContent = ''; }
+      var body = $('pqReadBody');
+      if (body) body.hidden = true;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      window.setTimeout(function () {
+        var pinEl = $('pqReadPin');
+        if (pinEl) { try { pinEl.focus({ preventScroll: true }); } catch (e) { try { pinEl.focus(); } catch (e2) {} } }
+      }, 60);
+    }
+
+    function closePqModal() {
+      var modal = $('pqModal');
+      if (modal) modal.hidden = true;
+      document.body.style.overflow = '';
+      pqCurrent = null;
+    }
+
+    function showPqDetail(d) {
+      var form = $('pqReadForm');
+      if (form) form.hidden = true;
+      var err = $('pqReadErr');
+      if (err) err.hidden = true;
+      var body = $('pqReadBody');
+      if (body) body.hidden = false;
+      var meta = $('pqDetailMeta');
+      if (meta) {
+        var parts = [];
+        if (d.createdAtKst) parts.push(d.createdAtKst);
+        if (d.authorMasked) parts.push(d.authorMasked);
+        meta.textContent = parts.join(' · ');
+      }
+      var msg = $('pqDetailMsg');
+      if (msg) msg.textContent = d.message || '';
+      var replyBox = $('pqDetailReply');
+      var wait = $('pqDetailWait');
+      if (d.reply) {
+        if (replyBox) replyBox.hidden = false;
+        if (wait) wait.hidden = true;
+        var rt = $('pqDetailReplyText');
+        if (rt) rt.textContent = d.reply;
+        var ra = $('pqDetailReplyAt');
+        if (ra) ra.textContent = d.repliedAtKst || '';
+      } else {
+        if (replyBox) replyBox.hidden = true;
+        if (wait) wait.hidden = false;
+      }
+    }
+
+    function initPqModal() {
+      var modal = $('pqModal');
+      if (!modal) return;
+      modal.addEventListener('click', function (e) {
+        if (e.target.closest('[data-pq-close]')) closePqModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closePqModal();
+      });
+      var form = $('pqReadForm');
+      if (form) form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (pqReadBusy || !pqCurrent) return;
+        var pinEl = $('pqReadPin');
+        var pin = (pinEl && pinEl.value.trim()) || '';
+        var err = $('pqReadErr');
+        if (!/^[0-9]{4,6}$/.test(pin)) {
+          if (err) { err.hidden = false; err.textContent = t('sup.pqErrPinFormat'); }
+          if (pinEl) pinEl.focus();
+          return;
+        }
+        pqReadBusy = true;
+        var btn = $('pqReadSubmit');
+        var label = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = t('sup.pqLoading'); }
+        postStudio({ action: 'board-read', id: pqCurrent.id, pin: pin })
+          .then(function (r) {
+            pqReadBusy = false;
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            if (r.ok && r.data && r.data.ok === true) { showPqDetail(r.data); return; }
+            if (err) {
+              err.hidden = false;
+              err.textContent = r.status === 403 ? t('sup.pqReadErr') : ((r.data && r.data.error && r.data.error.message) || t('sup.pqReadNetErr'));
+            }
+          }).catch(function () {
+            pqReadBusy = false;
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            if (err) { err.hidden = false; err.textContent = t('sup.pqReadNetErr'); }
+          });
+      });
+    }
+
+    /* ---------- 공통 CTA(Trial · 기능 요청 · 맞춤 제작) 연결 ---------- */
+    var APP_LABEL_KEYS = {
+      academy: 'sup.feOptAcademy', laundry: 'sup.feOptLaundry', carcare: 'sup.feOptCarcare',
+      beauty: 'sup.feOptBeauty', martial: 'sup.feOptMartial', tools: 'sup.feOptTools',
+      general: 'sup.feOptGeneral', custom: 'sup.feOptCustom'
+    };
+
+    function handleCta(app, type) {
+      app = app || 'general';
+      if (type === 'custom') { openSupport({ sub: 'custom' }); return; }
+      if (type === 'notify') {
+        var memo = t('sup.prefillTrialMemo').replace('{app}', t(APP_LABEL_KEYS[app] || 'sup.feOptGeneral'));
+        openSupport({ sub: 'custom', message: t('sup.prefillTrial'), memo: memo });
+        return;
+      }
+      openSupport({ sub: 'edit', app: app, message: '' });
+    }
+
+    function initSupport() {
+      document.querySelectorAll('.sup-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () { setSupSub(chip.getAttribute('data-sup')); });
+      });
+      var openBtn = $('supOpenChat');
+      if (openBtn) openBtn.addEventListener('click', function () { openChat(); });
+      initCustomForm();
+      initEditForm();
+      initPrivateForm();
+      initPqModal();
+      var refresh = $('pqRefresh');
+      if (refresh) refresh.addEventListener('click', function () { loadBoard(); });
+      var list = $('pqList');
+      if (list) list.addEventListener('click', function (e) {
+        var btn = e.target.closest('.pq-open');
+        if (!btn) return;
+        var id = btn.getAttribute('data-pq-id');
+        var it = null;
+        for (var i = 0; i < pqBoardItems.length; i++) if (pqBoardItems[i].id === id) it = pqBoardItems[i];
+        if (it) openPqModal(it.id, it.title);
+      });
       document.querySelectorAll('[data-cta-app]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          prefillFeedback({ app: btn.getAttribute('data-cta-app'), type: btn.getAttribute('data-cta-type') || 'idea' });
+          handleCta(btn.getAttribute('data-cta-app'), btn.getAttribute('data-cta-type') || 'idea');
         });
       });
+      setSupSub('custom', { skipBoardLoad: true });
     }
 
     /* =====================================================================
@@ -1680,18 +2322,18 @@
     ];
 
     var TOPIC_META = {
-      trial: { action: 'actTrial', app: 'general', type: 'notify' },
-      price: { action: 'actPrice', app: 'general', type: 'notify' },
-      feedback: { action: 'actFeedback', app: 'general', type: 'idea' },
-      messages: { action: 'actMessages', app: 'general', type: 'idea' },
-      overseas: { action: 'actOverseas', app: 'general', type: 'idea' },
-      custom: { action: 'actCustom', app: 'custom', type: 'custom' },
-      email: { action: '', app: '', type: '' },
-      install: { action: '', app: '', type: '' },
-      apps: { action: 'actApps', app: '', type: '' },
-      device: { action: '', app: '', type: '' },
-      hello: { action: '', app: '', type: '' },
-      fallback: { action: 'actFallback', app: 'general', type: 'idea' }
+      trial: { action: 'actTrial', sup: 'custom', prefill: 'trial' },
+      price: { action: 'actPrice', sup: 'custom', prefill: 'trial' },
+      feedback: { action: 'actFeedback', sup: 'edit', app: 'general', prefill: 'user' },
+      messages: { action: 'actMessages', sup: 'edit', app: 'general', prefill: 'messages' },
+      overseas: { action: 'actOverseas', sup: 'edit', app: 'general', prefill: 'overseas' },
+      custom: { action: 'actCustom', sup: 'custom', prefill: 'user' },
+      email: { action: '', sup: '' },
+      install: { action: '', sup: '' },
+      apps: { action: 'actApps', sup: '' },
+      device: { action: '', sup: '' },
+      hello: { action: '', sup: '' },
+      fallback: { action: 'actFallback', sup: 'edit', app: 'general', prefill: 'user' }
     };
 
     function detectTopic(text) {
@@ -1845,7 +2487,17 @@
           var msg = '';
           if ((topic === 'feedback' || topic === 'fallback' || topic === 'custom') && lastUserText()) msg = lastUserText().ko;
           closeChat();
-          prefillFeedback({ app: meta.app || 'general', type: meta.type || 'idea', message: msg });
+          if (meta.sup === 'custom') {
+            if (meta.prefill === 'trial') {
+              openSupport({ sub: 'custom', message: msg || t('sup.prefillTrial'), memo: t('sup.prefillTrialMemo').replace('{app}', t('sup.feOptGeneral')) });
+            } else {
+              openSupport({ sub: 'custom', message: msg });
+            }
+          } else {
+            if (meta.prefill === 'messages') msg = t('sup.prefillMessages');
+            if (meta.prefill === 'overseas') msg = t('sup.prefillOverseas');
+            openSupport({ sub: 'edit', app: meta.app || 'general', message: msg });
+          }
         });
       }
 
@@ -1910,6 +2562,11 @@
       if (clearBtn) clearBtn.hidden = raw.length === 0;
       var empty = $('appsEmpty');
       if (empty) empty.hidden = total !== 0;
+      var customBtn = $('appsEmptyCustom');
+      if (customBtn) {
+        var q = raw.trim().replace(/\s+/g, ' ').slice(0, 40);
+        customBtn.textContent = q ? t('apps.emptyCustom').replace('{q}', q) : t('sup.tabCustom');
+      }
       var note = $('appsNote');
       if (note) note.hidden = total === 0;
     }
@@ -1933,13 +2590,18 @@
       if (clearBtn) clearBtn.addEventListener('click', resetAppSearch);
       var resetBtn = $('appsEmptyReset');
       if (resetBtn) resetBtn.addEventListener('click', resetAppSearch);
+      var customBtn = $('appsEmptyCustom');
+      if (customBtn) customBtn.addEventListener('click', function () {
+        var q = ($('appSearch') && $('appSearch').value.trim()) || '';
+        openSupport({ sub: 'custom', industry: q, message: q, focus: 'cbFeature' });
+      });
       applyAppSearch();
     }
 
     function init() {
       currentLang = detectLang();
       initTabs();
-      initFeedbackForm();
+      initSupport();
       initChat();
       initAppSearch();
       applyLang(currentLang);
