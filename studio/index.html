@@ -182,6 +182,13 @@
       background: #fff; border: 1px solid var(--line); font-size: 12.5px; font-weight: 650; color: var(--ink-2); box-shadow: var(--shadow-sm);
     }
     .hero-badges .ico { width: 14px; height: 14px; color: var(--indigo-600); stroke-width: 2.5; }
+    .hero-early { margin-top: 16px; max-width: 520px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(79,70,229,.16); background: linear-gradient(135deg, rgba(238,242,255,.85), rgba(255,255,255,.92)); box-shadow: var(--shadow-sm); }
+    .early-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 9px; border-radius: 999px; background: #fff; border: 1px solid rgba(79,70,229,.22); font-size: 12px; font-weight: 800; color: var(--indigo); letter-spacing: -.005em; box-shadow: 0 1px 2px rgba(10,13,20,.04); }
+    .early-pill .pulse-dot { width: 7px; height: 7px; box-shadow: 0 0 0 3px rgba(79,70,229,.16); }
+    .hero-early-copy { margin: 9px 0 0; font-size: 13.5px; line-height: 1.62; color: var(--ink-2); letter-spacing: -.01em; word-break: keep-all; }
+    .hero-early-copy strong { color: var(--ink); font-weight: 800; }
+    .pricing-early { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 16px auto 0; max-width: 640px; }
+    .pricing-early p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-3); text-align: center; word-break: keep-all; }
 
     /* Tablet mock */
     .hero-visual { position: relative; padding: 16px 4px 24px 12px; }
@@ -556,6 +563,10 @@
       .hero-lead { font-size: 14.5px; margin-bottom: 18px; }
       .hero-cta .btn { flex: 1 1 0; min-height: 48px; padding: 0 14px; }
       .hero-badges li { font-size: 11.5px; padding: 5px 9px; }
+      .hero-early { margin-top: 14px; padding: 12px 13px; border-radius: 14px; }
+      .hero-early-copy { font-size: 12.5px; line-height: 1.58; }
+      .early-pill { font-size: 11px; }
+      .pricing-early p { font-size: 12px; }
       .hero-visual { padding: 10px 0 20px 2px; }
       .tablet { margin-left: 12px; padding: 9px 9px 11px; border-radius: 24px; }
       .tablet-screen { border-radius: 16px; }
@@ -659,6 +670,10 @@
                 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b2">월 ₩3,900 ($2.9) 저렴한 이용료</span></li>
                 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b3">말씀하신 개선 빠르게 반영</span></li>
               </ul>
+              <div class="hero-early">
+                <span class="early-pill"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.earlyBadge">초기 도입 매장 모집 중</span></span>
+                <p class="hero-early-copy" data-i18n-html="hero.earlyCopy">현업 사장님들의 실제 분쟁·운영 고충을 반영해 설계했습니다. 스타트 단계인 만큼 <strong>저렴한 월 이용료(월 ₩3,900)</strong>와 <strong>첫 맞춤 수정 1회 무료</strong>로 함께 맞춰 갑니다.</p>
+              </div>
             </div>
 
             <div class="hero-visual" aria-hidden="true">
@@ -920,6 +935,10 @@
           <p class="eyebrow" data-i18n="pricing.eyebrow">PRICING</p>
           <h2 class="h2" data-i18n="pricing.h2">가격은 가볍게, 앱은 알차게.</h2>
           <p class="sec-lead" data-i18n="pricing.lead">저렴한 이용료 — 커피 한 잔 값이면 매일 쓰는 가게 앱 하나.</p>
+          <div class="pricing-early">
+            <span class="early-pill"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="pricing.earlyBadge">초기 도입 매장 모집 중</span></span>
+            <p data-i18n="pricing.earlyNote">현업 사장님들의 실제 분쟁·운영 고충을 반영해 설계 · 스타트 단계라 저렴한 월 이용료(월 ₩3,900) · 첫 맞춤 수정 1회 무료</p>
+          </div>
         </div>
         <div class="price-grid">
           <div class="price-card">
@@ -1156,6 +1175,10 @@
         'hero.lead': '수첩·종이 접수증·엑셀 대신, 카운터 태블릿 한 대로 접수·고객·결제·정산 PDF까지. 설치 없이 링크 하나로 열려요.',
         'hero.cta1': '앱 둘러보기', 'hero.cta2': '건의하기',
         'hero.b1': '카드 등록 없는 7일 무료', 'hero.b2': '월 ₩3,900 ($2.9) 저렴한 이용료', 'hero.b3': '말씀하신 개선 빠르게 반영',
+        'hero.earlyBadge': '초기 도입 매장 모집 중',
+        'hero.earlyCopy': '현업 사장님들의 실제 분쟁·운영 고충을 반영해 설계했습니다. 스타트 단계인 만큼 <strong>저렴한 월 이용료(월 ₩3,900)</strong>와 <strong>첫 맞춤 수정 1회 무료</strong>로 함께 맞춰 갑니다.',
+        'pricing.earlyBadge': '초기 도입 매장 모집 중',
+        'pricing.earlyNote': '현업 사장님들의 실제 분쟁·운영 고충을 반영해 설계 · 스타트 단계라 저렴한 월 이용료(월 ₩3,900) · 첫 맞춤 수정 1회 무료',
         'mk.tab1': '홈', 'mk.tab2': '접수', 'mk.tab3': '정산', 'mk.user': '사장', 'mk.side1': '홈', 'mk.side2': '접수', 'mk.side3': '고객', 'mk.side4': '정산',
         'mk.title': '오늘의 매장', 'mk.sync': '태블릿 · PC · 폰 실시간 동기화', 'mk.kpi1': '오늘 매출', 'mk.kpi1s': '어제보다 +12.4%', 'mk.kpi2': '오늘 접수', 'mk.unit': '건', 'mk.kpi2s': '완료 15건', 'mk.kpi3': '정산 대기', 'mk.kpi3s': 'PDF 준비됨',
         'mk.chart': '이번 주 매출', 'mk.w1': '월', 'mk.w2': '화', 'mk.w3': '수', 'mk.w4': '목', 'mk.w5': '금', 'mk.w6': '토', 'mk.w7': '일', 'mk.list': '최근 접수', 'mk.live': '실시간',
@@ -1249,6 +1272,10 @@
         'hero.lead': 'No notebook, paper slips or spreadsheets. Take intake, customers, payments and settlement PDFs from one counter tablet — open with a single link, nothing to install.',
         'hero.cta1': 'See the apps', 'hero.cta2': 'Send feedback',
         'hero.b1': '7-day free trial, no card needed', 'hero.b2': 'Affordable pricing — $2.9/mo (₩3,900)', 'hero.b3': 'Your feedback, reflected quickly',
+        'hero.earlyBadge': 'Now onboarding early shops',
+        'hero.earlyCopy': 'Built around real shop-owner pain points and dispute cases. As an early-stage studio, we keep plans <strong>affordable ($2.9/mo)</strong> and include <strong>your first custom tweak free</strong>.',
+        'pricing.earlyBadge': 'Now onboarding early shops',
+        'pricing.earlyNote': 'Built around real shop-owner pain points and dispute cases · Early-stage pricing ($2.9/mo) · First custom tweak free',
         'mk.tab1': 'Home', 'mk.tab2': 'Intake', 'mk.tab3': 'Settle', 'mk.user': 'You', 'mk.side1': 'Home', 'mk.side2': 'Intake', 'mk.side3': 'Clients', 'mk.side4': 'Settle',
         'mk.title': "Today's shop", 'mk.sync': 'Tablet · PC · phone synced live', 'mk.kpi1': "Today's sales", 'mk.kpi1s': '+12.4% vs yesterday', 'mk.kpi2': 'Drop-offs today', 'mk.unit': '', 'mk.kpi2s': '15 done', 'mk.kpi3': 'Ready to settle', 'mk.kpi3s': 'PDF ready',
         'mk.chart': 'This week', 'mk.w1': 'M', 'mk.w2': 'T', 'mk.w3': 'W', 'mk.w4': 'T', 'mk.w5': 'F', 'mk.w6': 'S', 'mk.w7': 'S', 'mk.list': 'Recent intake', 'mk.live': 'Live',
