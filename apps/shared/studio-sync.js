@@ -39,7 +39,10 @@
     carcare: { ko: '카케어·썬팅·세차샵 OS', en: 'Car Care OS' },
     beauty: { ko: '뷰티·네일·속눈썹샵 OS', en: 'Beauty Salon OS' },
     pet: { ko: '펫케어 OS', en: 'Pet Care OS' },
-    field: { ko: '출장설비 OS', en: 'Field Service OS' }
+    field: { ko: '출장설비 OS', en: 'Field Service OS' },
+    fitness: { ko: '필라테스·PT·요가 스튜디오 OS', en: 'Pilates · PT · Yoga Studio OS' },
+    flower: { ko: '꽃집·주문케이크·디저트 OS', en: 'Flower Shop · Custom Cake · Dessert OS' },
+    photo: { ko: '사진관·셀프스튜디오 OS', en: 'Photo Studio · Self Studio OS' }
   };
 
   var origSet = Storage.prototype.setItem;
