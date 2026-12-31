@@ -1,0 +1,26 @@
+{
+  "name": "영상·콘텐츠 제작 에이전시 OS — KKULTEM Studio",
+  "short_name": "영상 에이전시 OS",
+  "description": "소형 영상 제작사·유튜브·숏폼 편집 에이전시를 위한 프로젝트·납품 파이프라인 보드(상태 원탭, 유형 칩, 납기임박·수정초과·잔금미납·라이선스주의 배지, KPI 5종), 견적·수정 횟수·전자 서명 제작 계약서(편수·길이·비율, 기본 수정 N회, 추가 수정 단가, 원본 파일 조건, 2차 활용/저작권 범위, A4 견적서·계약서), 수정 라운드·추가 작업 승인 로그(초과 시 추가금 자동, 승인 대기금 미합산), 외주 스태프 원천징수(3.3%→2.2%)·장비/스톡/음원 라이선스 만료 D-day·월 리테이너 납품 건수 차감·이월, 카드/앱/계좌/현금·세금계산서 정산(A4 가로 월 정산 리포트), 알림 문구 6종 원클릭 복사.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f5fb",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "../../apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

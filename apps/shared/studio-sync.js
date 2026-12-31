@@ -54,7 +54,8 @@
     bike: { ko: '자전거·전기자전거·전동킥보드 수리·대여·정기점검 OS', en: 'Bike · E-bike · Kick Scooter Repair · Rental OS' },
     dojo: { ko: '태권도·무술·격투기 도장 OS', en: 'Taekwondo · Martial Arts Dojang OS' },
     property: { ko: '임대관리·부동산 관리 OS', en: 'Property Management OS' },
-    seller: { ko: '이커머스·스마트스토어·마켓 셀러 OS', en: 'E-commerce Seller OS' }
+    seller: { ko: '이커머스·스마트스토어·마켓 셀러 OS', en: 'E-commerce Seller OS' },
+    agency: { ko: '영상·콘텐츠 제작 에이전시 OS', en: 'Video & Content Agency OS' }
   };
 
   var origSet = Storage.prototype.setItem;
