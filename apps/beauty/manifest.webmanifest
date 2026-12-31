@@ -1,0 +1,16 @@
+{
+  "name": "뷰티·네일·속눈썹샵 OS — KKULTEM Studio",
+  "short_name": "뷰티 OS",
+  "description": "네일·속눈썹·피부관리·왁싱샵 사장님을 위한 예약금·노쇼 관리, 시술 차트·패치테스트 동의·서명, 회원권 자동 차감·환불 계산, A4 정산 리포트.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5fa",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "../../apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
