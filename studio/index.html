@@ -2307,8 +2307,10 @@
     function loadBoard() {
       var st = $('pqListStatus');
       if (st) st.textContent = t('sup.pqLoading');
+      var headers = { 'Accept': 'application/json' };
+      if (auth.token) headers['Authorization'] = 'Bearer ' + auth.token;
       return fetch(STUDIO_API + '?action=board&limit=100', {
-        method: 'GET', cache: 'no-store', headers: { 'Accept': 'application/json' }
+        method: 'GET', cache: 'no-store', headers: headers
       }).then(function (res) {
         return res.json().catch(function () { return null; }).then(function (d) { return { ok: res.ok, data: d }; });
       }).then(function (r) {
@@ -2738,6 +2740,7 @@
       applyMemberFormMode();
       prefillMemberFields();
       if (pqBoardItems.length) renderBoard();
+      if (currentTab === 'feedback' && supSub === 'board') loadBoard();
       if (auth.member) renderMypage();
     }
 
