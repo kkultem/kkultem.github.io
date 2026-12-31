@@ -319,32 +319,24 @@
     .group-head h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
     .group-count { font-size: 11.5px; font-weight: 750; color: var(--ink-3); background: #EEF0F5; padding: 3px 9px; border-radius: 999px; }
     .group-count.indigo { background: var(--indigo-50); color: var(--indigo); }
-    .apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .app-card {
       display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
       transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
     }
     .app-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #D6DAE4; }
     .app-visual { position: relative; height: 158px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding: 18px 18px 0; }
-    .app-visual.tone-mathon { background: linear-gradient(180deg, #F1F3FC 0%, #E5E9FA 100%); }
-    .app-visual.tone-watdaeri { background: linear-gradient(180deg, #161C30 0%, #0C1120 100%); }
+    .app-visual.tone-academy { background: linear-gradient(180deg, #F1F3FC 0%, #E5E9FA 100%); }
     .app-visual.tone-tools { background: linear-gradient(180deg, #F3F6FF 0%, #E6ECFC 100%); }
     .mini-ui { width: 94%; background: #fff; border-radius: 13px 13px 0 0; box-shadow: 0 16px 34px -16px rgba(20, 24, 60, .35); padding: 10px 12px 12px; }
-    .mini-ui.dark { background: #131A2E; color: #fff; }
     .mu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .mu-head b { font-size: 10.5px; font-weight: 750; }
     .mu-pill { padding: 2px 7px; border-radius: 999px; font-size: 8px; font-weight: 750; white-space: nowrap; }
     .mu-pill.green { background: var(--green-bg); color: var(--green); }
     .mu-pill.amber { background: var(--amber-bg); color: var(--amber); }
     .mu-pill.gray { background: #F1F3F8; color: var(--ink-3); }
-    .mu-pill.dark-green { background: rgba(52, 211, 153, .16); color: #6EE7B7; }
     .mu-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid #F0F2F6; font-size: 9.5px; font-weight: 600; color: var(--ink-2); }
     .mu-row b { font-weight: 750; }
-    .mini-ui.dark .mu-row { border-top-color: rgba(255,255,255,.08); color: rgba(255,255,255,.9); }
-    .mu-fare { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,.14); }
-    .mu-fare strong { font-size: 17px; font-weight: 800; letter-spacing: -.03em; color: #fff; }
-    .mu-fare span.mf { font-size: 8.5px; color: rgba(255,255,255,.55); font-weight: 600; display: block; }
-    .mu-btn { padding: 5px 12px; border-radius: 8px; background: #34D399; color: #052E1B; font-size: 9.5px; font-weight: 800; }
     .mu-calcs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .mu-calc { border-radius: 8px; background: #F5F7FE; border: 1px solid #E6EAF8; padding: 7px 5px; text-align: center; font-size: 8.5px; font-weight: 700; color: var(--ink-2); line-height: 1.25; }
     .mu-calc i { display: block; width: 14px; height: 14px; margin: 0 auto 3px; border-radius: 4px; background: linear-gradient(140deg, #818CF8, #4F46E5); opacity: .85; }
@@ -362,6 +354,7 @@
     .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 14px; padding: 0; list-style: none; }
     .chips li { padding: 4px 9px; border-radius: 8px; background: #F3F5F9; font-size: 11.5px; font-weight: 650; color: var(--ink-2); }
     .app-link { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 750; color: var(--indigo); text-decoration: none; }
+    button.app-link { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
     .app-link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .app-link .ico { width: 15px; height: 15px; stroke-width: 2.2; transition: transform .2s; }
     .app-link:hover .ico { transform: translateX(3px); }
@@ -378,6 +371,30 @@
     .apps-note { margin: 22px 0 0; padding: 14px 18px; border-radius: 15px; background: var(--bg); border: 1px dashed #D5DAE4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
     .apps-note p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
     .apps-note a { font-size: 13.5px; font-weight: 750; color: var(--indigo); text-decoration: none; white-space: nowrap; }
+    .app-search { position: relative; max-width: 560px; margin: 0 0 24px; }
+    .app-search-ico { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--ink-4); pointer-events: none; stroke-width: 2.1; }
+    .app-search-input {
+      display: block; width: 100%; height: 50px; margin: 0; padding: 0 46px 0 44px;
+      border: 1px solid #D9DEE7; border-radius: 15px; background: #F8F9FC;
+      font-family: inherit; font-size: 15px; font-weight: 600; color: var(--ink); outline: none;
+      -webkit-appearance: none; appearance: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .app-search-input::placeholder { color: #98A1B2; font-weight: 550; text-overflow: ellipsis; }
+    .app-search-input:focus { border-color: var(--indigo-500); background: #fff; box-shadow: 0 0 0 4px rgba(99, 102, 241, .14); }
+    .app-search-input::-webkit-search-cancel-button, .app-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+    .app-search-clear {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px;
+      border: 0; border-radius: 10px; background: #ECEFF5; color: var(--ink-3);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .app-search-clear:hover { background: #E1E5EE; color: var(--ink); }
+    .app-search-clear .ico { width: 15px; height: 15px; stroke-width: 2.4; }
+    .apps-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 20px 44px; border: 1px dashed #D5DAE4; border-radius: 18px; background: var(--bg); }
+    .apps-empty-ico { width: 48px; height: 48px; border-radius: 14px; background: #fff; border: 1px solid var(--line); color: var(--ink-4); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .apps-empty-ico .ico { width: 21px; height: 21px; }
+    .apps-empty p { margin: 0 0 14px; font-size: 14.5px; font-weight: 650; color: var(--ink-3); }
 
     /* ===== PRICING ===== */
     .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
@@ -603,6 +620,9 @@
       .chat-fab { right: 14px; bottom: 14px; height: 48px; padding: 0 15px 0 13px; font-size: 13px; }
       .chat-panel { right: 10px; left: 10px; width: auto; bottom: 68px; height: min(700px, calc(100dvh - 84px)); border-radius: 20px; }
       .chat-quick { max-height: 124px; }
+      .app-search { max-width: none; margin-bottom: 18px; }
+      .app-search-input { height: 48px; font-size: 15px; padding: 0 44px 0 42px; }
+      .app-search-ico { left: 13px; }
     }
   </style>
 </head>
@@ -615,6 +635,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
     <symbol id="i-tablet" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
@@ -789,46 +810,35 @@
         <div class="page-head">
           <p class="eyebrow" data-i18n="apps.eyebrow">APPS</p>
           <h2 class="h2" data-i18n="apps.h2">현장에 꼭 필요한 것만 만듭니다.</h2>
-          <p class="sec-lead" data-i18n="apps.lead">학원, 대리운전, 동네 가게까지 — 반복되는 귀찮은 일만 줄여요.</p>
+          <p class="sec-lead" data-i18n="apps.lead">학원, 세탁·수선, 자동차 관리, 동네 가게까지 — 반복되는 귀찮은 일만 줄여요.</p>
         </div>
 
-        <div class="group-head">
-          <h3 data-i18n="apps.g1">지금 운영 중</h3>
-          <span class="group-count" data-i18n="apps.g1b">3개 서비스</span>
+        <div class="app-search" role="search">
+          <svg class="ico app-search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="appSearch" class="app-search-input" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="업종·기능으로 앱 검색 (예: 세탁, 예약, PDF)" data-i18n-placeholder="apps.searchPh" aria-label="앱 검색" data-i18n-aria="apps.searchAria">
+          <button type="button" class="app-search-clear" id="appSearchClear" aria-label="검색어 지우기" data-i18n-aria="apps.searchClear" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
-        <div class="apps-grid">
+
+        <div class="group-head" data-app-group="live">
+          <h3 data-i18n="apps.g1">지금 운영 중</h3>
+          <span class="group-count" data-i18n="apps.g1b">2개 서비스</span>
+        </div>
+        <div class="apps-grid" data-app-grid="live">
           <article class="app-card">
-            <div class="app-visual tone-mathon" aria-hidden="true">
+            <div class="app-visual tone-academy" aria-hidden="true">
               <div class="mini-ui">
-                <div class="mu-head"><b data-i18n="apps.mathon.mk">12월 수강료 정산</b><span class="mu-pill green" data-i18n="apps.mathon.mkp">A4 PDF</span></div>
-                <div class="mu-row"><span data-i18n="apps.mathon.mr1">초6 수학반 · 8명</span><b>₩1,680,000</b></div>
-                <div class="mu-row"><span data-i18n="apps.mathon.mr2">중1 과학반 · 6명</span><b>₩1,260,000</b></div>
-                <div class="mu-row"><span data-i18n="apps.mathon.mr3">고1 수학반 · 5명</span><span class="mu-pill amber" data-i18n="apps.mathon.mr3s">2명 미납</span></div>
+                <div class="mu-head"><b data-i18n="apps.academy.mk">12월 수강료 정산</b><span class="mu-pill green" data-i18n="apps.academy.mkp">A4 PDF</span></div>
+                <div class="mu-row"><span data-i18n="apps.academy.mr1">초6 수학반 · 8명</span><b>₩1,680,000</b></div>
+                <div class="mu-row"><span data-i18n="apps.academy.mr2">중1 과학반 · 6명</span><b>₩1,260,000</b></div>
+                <div class="mu-row"><span data-i18n="apps.academy.mr3">고1 수학반 · 5명</span><span class="mu-pill amber" data-i18n="apps.academy.mr3s">2명 미납</span></div>
               </div>
             </div>
             <div class="app-body">
               <div class="app-meta"><span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.live">운영 중</span></span><span class="pill pill-soft" data-i18n="apps.edu">교육</span></div>
-              <h4 data-i18n="apps.mathon.t">매쓰온 학원 관리</h4>
-              <p data-i18n="apps.mathon.d">수강료·출결·교재비를 한 화면에서. 월별 정산서는 A4 PDF로 바로.</p>
-              <ul class="chips"><li data-i18n="apps.mathon.c1">수강료 관리</li><li data-i18n="apps.mathon.c2">출결 체크</li><li data-i18n="apps.mathon.c3">A4 PDF 정산서</li></ul>
-              <a class="app-link" href="https://mathon-web.vercel.app/" target="_blank" rel="noopener"><span data-i18n="apps.open">앱 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-
-          <article class="app-card">
-            <div class="app-visual tone-watdaeri" aria-hidden="true">
-              <div class="mini-ui dark">
-                <div class="mu-head"><b data-i18n="apps.watdaeri.mk">탕정면 → 배방읍 · 대리 호출</b><span class="mu-pill dark-green" data-i18n="apps.watdaeri.mkp">배차 중</span></div>
-                <div class="mu-row"><span data-i18n="apps.watdaeri.mr1">거리 4.2km · 현금</span><small data-i18n="apps.watdaeri.mr1s">기사 3명 대기</small></div>
-                <div class="mu-fare"><div><strong>₩15,000</strong><span class="mf" data-i18n="apps.watdaeri.mf">기본요금 · 실시간 계산</span></div><span class="mu-btn" data-i18n="apps.watdaeri.mb">수락</span></div>
-              </div>
-            </div>
-            <div class="app-body">
-              <div class="app-meta"><span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.live">운영 중</span></span><span class="pill pill-soft" data-i18n="apps.mobility">모빌리티</span></div>
-              <h4 data-i18n="apps.watdaeri.t">왔다대리</h4>
-              <p data-i18n="apps.watdaeri.d">전국 대리운전 플랫폼. 손님 호출·기사님 배차·매장 정산을 한 번에.</p>
-              <ul class="chips"><li data-i18n="apps.watdaeri.c1">손님·기사·사장님 앱</li><li data-i18n="apps.watdaeri.c2">요금 자동 계산</li><li data-i18n="apps.watdaeri.c3">실시간 배차</li></ul>
-              <a class="app-link" href="https://wjdeo8288-lang.github.io/kkultem-picks/watdaeri/?v=62" target="_blank" rel="noopener"><span data-i18n="apps.open">앱 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <h4 data-i18n="apps.academy.t">학원 관리</h4>
+              <p data-i18n="apps.academy.d">수강료·출결·교재비를 한 화면에서. 월별 정산서는 A4 PDF로 바로.</p>
+              <ul class="chips"><li data-i18n="apps.academy.c1">수강료 관리</li><li data-i18n="apps.academy.c2">출결 체크</li><li data-i18n="apps.academy.c3">A4 PDF 정산서</li></ul>
+              <button type="button" class="app-link" data-cta-app="academy" data-cta-type="notify"><span data-i18n="apps.academy.cta">도입 문의하기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
 
@@ -856,11 +866,11 @@
           </article>
         </div>
 
-        <div class="group-head mt">
+        <div class="group-head mt" data-app-group="squad">
           <h3 data-i18n="apps.g2">전문앱1 · 선발대</h3>
           <span class="group-count indigo" data-i18n="apps.g2b">4개 업종 · 2호 라이브</span>
         </div>
-        <div class="apps-grid soon">
+        <div class="apps-grid soon" data-app-grid="squad">
           <article class="app-card soon-card">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-shirt"/></svg></span>
@@ -925,9 +935,14 @@
             </div>
           </article>
         </div>
-        <div class="apps-note">
+        <div class="apps-note" id="appsNote">
           <p data-i18n="apps.note">찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.</p>
           <a href="#feedback" data-tab-link="feedback" data-i18n="apps.noteLink">건의 남기기 →</a>
+        </div>
+        <div class="apps-empty" id="appsEmpty" hidden>
+          <span class="apps-empty-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <p data-i18n="apps.empty">검색 결과가 없어요.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="appsEmptyReset" data-i18n="apps.emptyReset">검색 초기화</button>
         </div>
       </div>
     </section>
@@ -1032,8 +1047,7 @@
                 <label for="fbApp" data-i18n="feedback.fApp">어떤 앱에 대한 이야기인가요?</label>
                 <select class="select" id="fbApp" name="app">
                   <option value="general" data-i18n="feedback.optGeneral">공통 · 잘 모르겠어요</option>
-                  <option value="mathon" data-i18n="feedback.optMathon">매쓰온 학원 관리</option>
-                  <option value="watdaeri" data-i18n="feedback.optWatdaeri">왔다대리</option>
+                  <option value="academy" data-i18n="feedback.optAcademy">학원 관리</option>
                   <option value="tools" data-i18n="feedback.optTools">꿀템 무료 웹도구</option>
                   <option value="laundry" data-i18n="feedback.optLaundry">세탁소 · 수선샵 OS (출시 예정)</option>
                   <option value="carcare" data-i18n="feedback.optCarcare">카케어 · 썬팅 · 세차샵 OS (무료 체험 라이브)</option>
@@ -1210,17 +1224,15 @@
         'pr.s2t': '가게별 규칙', 'pr.s2d': '요금·시간·문구는 설정 옵션으로',
         'pr.s3t': '큰 전용 커스텀', 'pr.s3d': '사전 안내 후 별도 비용 · 첫 맞춤 수정 1회는 무료',
         'pr.cta': '건의하러 가기',
-        'apps.eyebrow': 'APPS', 'apps.h2': '현장에 꼭 필요한 것만 만듭니다.', 'apps.lead': '학원, 대리운전, 동네 가게까지 — 반복되는 귀찮은 일만 줄여요.',
-        'apps.g1': '지금 운영 중', 'apps.g1b': '3개 서비스', 'apps.g2': '전문앱1 · 선발대', 'apps.g2b': '4개 업종 · 2호 라이브',
-        'apps.live': '운영 중', 'apps.soonBadge': '출시 준비 중', 'apps.edu': '교육', 'apps.mobility': '모빌리티', 'apps.free': '무료', 'apps.open': '앱 보기',
+        'apps.eyebrow': 'APPS', 'apps.h2': '현장에 꼭 필요한 것만 만듭니다.', 'apps.lead': '학원, 세탁·수선, 자동차 관리, 동네 가게까지 — 반복되는 귀찮은 일만 줄여요.',
+        'apps.g1': '지금 운영 중', 'apps.g1b': '2개 서비스', 'apps.g2': '전문앱1 · 선발대', 'apps.g2b': '4개 업종 · 2호 라이브',
+        'apps.live': '운영 중', 'apps.soonBadge': '출시 준비 중', 'apps.edu': '교육', 'apps.free': '무료', 'apps.open': '앱 보기',
         'apps.cardTrial': '7일 무료 체험 · 사전 신청', 'apps.cardSuggest': '기능 건의',
         'apps.note': '찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.', 'apps.noteLink': '건의 남기기 →',
-        'apps.mathon.mk': '12월 수강료 정산', 'apps.mathon.mkp': 'A4 PDF', 'apps.mathon.mr1': '초6 수학반 · 8명', 'apps.mathon.mr2': '중1 과학반 · 6명', 'apps.mathon.mr3': '고1 수학반 · 5명', 'apps.mathon.mr3s': '2명 미납',
-        'apps.mathon.t': '매쓰온 학원 관리', 'apps.mathon.d': '수강료·출결·교재비를 한 화면에서. 월별 정산서는 A4 PDF로 바로.',
-        'apps.mathon.c1': '수강료 관리', 'apps.mathon.c2': '출결 체크', 'apps.mathon.c3': 'A4 PDF 정산서',
-        'apps.watdaeri.mk': '탕정면 → 배방읍 · 대리 호출', 'apps.watdaeri.mkp': '배차 중', 'apps.watdaeri.mr1': '거리 4.2km · 현금', 'apps.watdaeri.mr1s': '기사 3명 대기', 'apps.watdaeri.mf': '기본요금 · 실시간 계산', 'apps.watdaeri.mb': '수락',
-        'apps.watdaeri.t': '왔다대리', 'apps.watdaeri.d': '전국 대리운전 플랫폼. 손님 호출·기사님 배차·매장 정산을 한 번에.',
-        'apps.watdaeri.c1': '손님·기사·사장님 앱', 'apps.watdaeri.c2': '요금 자동 계산', 'apps.watdaeri.c3': '실시간 배차',
+        'apps.searchPh': '업종·기능으로 앱 검색 (예: 세탁, 예약, PDF)', 'apps.searchAria': '앱 검색', 'apps.searchClear': '검색어 지우기', 'apps.empty': '검색 결과가 없어요.', 'apps.emptyReset': '검색 초기화',
+        'apps.academy.mk': '12월 수강료 정산', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': '초6 수학반 · 8명', 'apps.academy.mr2': '중1 과학반 · 6명', 'apps.academy.mr3': '고1 수학반 · 5명', 'apps.academy.mr3s': '2명 미납',
+        'apps.academy.t': '학원 관리', 'apps.academy.d': '수강료·출결·교재비를 한 화면에서. 월별 정산서는 A4 PDF로 바로.',
+        'apps.academy.c1': '수강료 관리', 'apps.academy.c2': '출결 체크', 'apps.academy.c3': 'A4 PDF 정산서', 'apps.academy.cta': '도입 문의하기',
         'apps.tools.mk': '무료 생활 계산기 14종', 'apps.tools.mc1': '연봉 실수령', 'apps.tools.mc2': '연말정산', 'apps.tools.mc3': '자동차세', 'apps.tools.mc4': '알뜰폰', 'apps.tools.mc5': '전기요금', 'apps.tools.mc6': '직구 관세',
         'apps.tools.t': '꿀템 무료 웹도구 14종', 'apps.tools.d': '연봉 실수령액·연말정산·자동차세까지, 일상 계산기 14종을 11개 언어로 무료.',
         'apps.tools.c1': '무료 계산기 14종', 'apps.tools.c2': '11개 언어', 'apps.tools.c3': '100% 무료', 'apps.tools.cta': '무료 도구 보러 가기', 'apps.tools.href': '/',
@@ -1246,7 +1258,7 @@
         'feedback.fName': '이름 <small>(선택)</small>', 'feedback.fEmail': '이메일 <small>(선택 · 회신 원할 때)</small>',
         'feedback.fApp': '어떤 앱에 대한 이야기인가요?', 'feedback.fType': '어떤 이야기인가요?', 'feedback.fMsg': '내용',
         'feedback.fMsgP': '어떤 기능이 있으면 좋을지, 어디가 불편한지 편하게 적어 주세요.',
-        'feedback.optGeneral': '공통 · 잘 모르겠어요', 'feedback.optMathon': '매쓰온 학원 관리', 'feedback.optWatdaeri': '왔다대리', 'feedback.optTools': '꿀템 무료 웹도구',
+        'feedback.optGeneral': '공통 · 잘 모르겠어요', 'feedback.optAcademy': '학원 관리', 'feedback.optTools': '꿀템 무료 웹도구',
         'feedback.optLaundry': '세탁소 · 수선샵 OS (무료 체험 라이브)', 'feedback.optCarcare': '카케어 · 썬팅 · 세차샵 OS (무료 체험 라이브)', 'feedback.optBeauty': '뷰티 · 네일 · 속눈썹샵 OS (출시 예정)', 'feedback.optMartial': '격투기 · PT 도장 OS (출시 예정)', 'feedback.optCustom': '기타 · 직접 입력',
         'feedback.typeIdea': '전체 반영 건의', 'feedback.typeOption': '옵션 추가 요청', 'feedback.typeBug': '버그 제보', 'feedback.typeNotify': '사전 알림', 'feedback.typeCustom': '커스텀 제작',
         'feedback.submit': '건의 보내기', 'feedback.sending': '보내는 중…', 'feedback.privacy': '이름과 이메일은 선택이에요. 남겨주신 내용은 앱 개선과 회신 목적으로만 사용합니다.',
@@ -1266,7 +1278,7 @@
         'chat.qa.custom': '가능해요. 첫 맞춤 수정 1회는 무료이고, 그 이후 변경은 소정의 추가금이 발생할 수 있어요. 작업 범위가 큰 개발은 내용을 정리해 예상 비용을 먼저 안내드리고, 동의하신 뒤에만 진행해요. 공통으로 좋은 개선은 상시 무료로 반영돼요.',
         'chat.qa.email': '편하게 메일 주셔도 돼요 — kkultem.studio@gmail.com. 확인하는 대로 답장드릴게요.',
         'chat.qa.install': '설치 필요 없어요! 링크만 누르면 태블릿·PC·스마트폰 브라우저에서 바로 열리고, 같은 화면·같은 데이터가 실시간으로 동기화돼요. 즐겨찾기에 넣어 두시면 앱처럼 쓰실 수 있어요.',
-        'chat.qa.apps': '지금은 매쓰온 학원 관리, 왔다대리, 꿀템 무료 웹도구 14종이 운영 중이고, 세탁소·수선샵 OS와 카케어·썬팅·세차샵 OS가 무료 체험 라이브로 열렸어요. 뷰티·격투기 PT 도장 OS는 출시 준비 중이에요. 앱 목록 탭에서 한눈에 보실 수 있어요.',
+        'chat.qa.apps': '지금은 학원 관리, 꿀템 무료 웹도구 14종이 운영 중이고, 세탁소·수선샵 OS와 카케어·썬팅·세차샵 OS가 무료 체험 라이브로 열렸어요. 뷰티·격투기 PT 도장 OS는 출시 준비 중이에요. 앱 목록 탭에서 한눈에 보실 수 있어요.',
         'chat.qa.device': '네! 태블릿 하나로 가볍게 시작하시고, PC와 스마트폰에서도 같은 화면과 데이터를 실시간으로 함께 보실 수 있어요. 카운터 태블릿에서 접수하면 사장님 PC와 직원 폰에 바로 반영돼요.',
         'chat.qa.hello': '안녕하세요! 무엇을 도와드릴까요? \'무료 체험\', \'요금\', \'메시지 발송\'처럼 편하게 물어보세요.',
         'chat.qa.fallback': '여쭤보신 내용을 제가 딱 정리하기 어렵네요, 죄송해요. 건의함 탭에 한 줄 남겨 주시면 사람이 직접 읽고 답장드릴게요. (또는 kkultem.studio@gmail.com)',
@@ -1307,17 +1319,15 @@
         'pr.s2t': 'Shop-specific rules', 'pr.s2d': 'Rates, hours, wording — built as settings',
         'pr.s3t': 'Large custom work', 'pr.s3d': 'Quoted up front · your first custom tweak is free',
         'pr.cta': 'Leave feedback',
-        'apps.eyebrow': 'APPS', 'apps.h2': 'We only build what the floor actually needs.', 'apps.lead': 'Academies, designated drivers, neighborhood shops — we just cut the busywork you repeat.',
-        'apps.g1': 'Live now', 'apps.g1b': '3 services', 'apps.g2': 'Pro Apps · Squad 1', 'apps.g2b': '4 trades · #2 live',
-        'apps.live': 'Live', 'apps.soonBadge': 'In preparation', 'apps.edu': 'Education', 'apps.mobility': 'Mobility', 'apps.free': 'Free', 'apps.open': 'Open app',
+        'apps.eyebrow': 'APPS', 'apps.h2': 'We only build what the floor actually needs.', 'apps.lead': 'Academies, laundry, car care, neighborhood shops — we just cut the busywork you repeat.',
+        'apps.g1': 'Live now', 'apps.g1b': '2 services', 'apps.g2': 'Pro Apps · Squad 1', 'apps.g2b': '4 trades · #2 live',
+        'apps.live': 'Live', 'apps.soonBadge': 'In preparation', 'apps.edu': 'Education', 'apps.free': 'Free', 'apps.open': 'Open app',
         'apps.cardTrial': '7-day trial · Early access', 'apps.cardSuggest': 'Suggest a feature',
         'apps.note': "Don't see your trade? Leave one line about the chore that bugs you most and we'll answer honestly.", 'apps.noteLink': 'Send feedback →',
-        'apps.mathon.mk': 'December tuition summary', 'apps.mathon.mkp': 'A4 PDF', 'apps.mathon.mr1': 'Grade 6 Math · 8 students', 'apps.mathon.mr2': 'Grade 7 Science · 6 students', 'apps.mathon.mr3': 'Grade 10 Math · 5 students', 'apps.mathon.mr3s': '2 unpaid',
-        'apps.mathon.t': 'MathOn Academy Manager', 'apps.mathon.d': 'Tuition, attendance and book fees on one screen. Monthly statements as A4 PDF, right away.',
-        'apps.mathon.c1': 'Tuition tracking', 'apps.mathon.c2': 'Attendance', 'apps.mathon.c3': 'A4 PDF statements',
-        'apps.watdaeri.mk': 'Tapjeong → Baebang · Driver call', 'apps.watdaeri.mkp': 'Matching', 'apps.watdaeri.mr1': '4.2 km · cash', 'apps.watdaeri.mr1s': '3 drivers waiting', 'apps.watdaeri.mf': 'Base fare · live estimate', 'apps.watdaeri.mb': 'Accept',
-        'apps.watdaeri.t': 'WatDaeri', 'apps.watdaeri.d': 'A nationwide designated-driver platform. Customer calls, driver dispatch and shop settlements in one flow.',
-        'apps.watdaeri.c1': 'Customer · driver · shop apps', 'apps.watdaeri.c2': 'Automatic fares', 'apps.watdaeri.c3': 'Live dispatch',
+        'apps.searchPh': 'Search apps by shop or feature (e.g. laundry, PDF)', 'apps.searchAria': 'Search apps', 'apps.searchClear': 'Clear search', 'apps.empty': 'No apps match your search.', 'apps.emptyReset': 'Reset search',
+        'apps.academy.mk': 'December tuition summary', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': 'Grade 6 Math · 8 students', 'apps.academy.mr2': 'Grade 7 Science · 6 students', 'apps.academy.mr3': 'Grade 10 Math · 5 students', 'apps.academy.mr3s': '2 unpaid',
+        'apps.academy.t': 'Academy Manager', 'apps.academy.d': 'Tuition, attendance and book fees on one screen. Monthly statements as A4 PDF, right away.',
+        'apps.academy.c1': 'Tuition tracking', 'apps.academy.c2': 'Attendance', 'apps.academy.c3': 'A4 PDF statements', 'apps.academy.cta': 'Ask about using it at your shop',
         'apps.tools.mk': '14 free everyday calculators', 'apps.tools.mc1': 'Take-home pay', 'apps.tools.mc2': 'Tax refund', 'apps.tools.mc3': 'Car tax', 'apps.tools.mc4': 'Phone plans', 'apps.tools.mc5': 'Electricity', 'apps.tools.mc6': 'Import duty',
         'apps.tools.t': '14 free Kkultem web tools', 'apps.tools.d': 'Take-home pay, tax refunds and car tax — 14 everyday calculators in 11 languages, free.',
         'apps.tools.c1': '14 free calculators', 'apps.tools.c2': '11 languages', 'apps.tools.c3': '100% free', 'apps.tools.cta': 'Browse free tools', 'apps.tools.href': '/en/',
@@ -1343,7 +1353,7 @@
         'feedback.fName': 'Name <small>(optional)</small>', 'feedback.fEmail': 'Email <small>(optional · if you want a reply)</small>',
         'feedback.fApp': 'Which app is this about?', 'feedback.fType': 'What kind of note is it?', 'feedback.fMsg': 'Your message',
         'feedback.fMsgP': "Tell us which feature would help or what's been frustrating — in your own words.",
-        'feedback.optGeneral': 'General · not sure yet', 'feedback.optMathon': 'MathOn Academy Manager', 'feedback.optWatdaeri': 'WatDaeri', 'feedback.optTools': 'Kkultem free web tools',
+        'feedback.optGeneral': 'General · not sure yet', 'feedback.optAcademy': 'Academy Manager', 'feedback.optTools': 'Kkultem free web tools',
         'feedback.optLaundry': 'Laundry & Alterations Shop OS (free trial live)', 'feedback.optCarcare': 'Car Care · Tinting · Wash Shop OS (free trial live)', 'feedback.optBeauty': 'Beauty · Nail · Lash Studio OS (coming soon)', 'feedback.optMartial': 'Martial Arts & PT Gym OS (coming soon)', 'feedback.optCustom': 'Other · describe it',
         'feedback.typeIdea': 'General idea', 'feedback.typeOption': 'Option request', 'feedback.typeBug': 'Bug report', 'feedback.typeNotify': 'Launch alert', 'feedback.typeCustom': 'Custom build',
         'feedback.submit': 'Send feedback', 'feedback.sending': 'Sending…', 'feedback.privacy': 'Name and email are optional. We only use what you share to improve the apps and reply to you.',
@@ -1363,7 +1373,7 @@
         'chat.qa.custom': "Yes. Your first custom tweak is free — later changes may involve a small fee. For bigger builds like new screens or features, we scope what you need and share an expected quote first, and only start after you agree. Shared improvements are always free.",
         'chat.qa.email': "Feel free to email us — kkultem.studio@gmail.com. We'll reply as soon as we see it.",
         'chat.qa.install': 'Nothing to install! Tap the link and it opens right in the browser on your tablet, PC or phone — same screen, same data, synced live. Save it to your favorites and it works just like an app.',
-        'chat.qa.apps': 'Live now: MathOn Academy Manager, WatDaeri, 14 free Kkultem web tools — and both the Laundry & Alterations Shop OS and the Car Care · Tinting · Wash Shop OS are open as free trials. Coming soon: Beauty and Martial Arts/PT Gym OS. See them all in the Apps tab.',
+        'chat.qa.apps': 'Live now: Academy Manager and 14 free Kkultem web tools — and both the Laundry & Alterations Shop OS and the Car Care · Tinting · Wash Shop OS are open as free trials. Coming soon: Beauty and Martial Arts/PT Gym OS. See them all in the Apps tab.',
         'chat.qa.device': "Yes! Start light with one tablet, and view the same screen and data live on your PC and phone too. Take an intake on the counter tablet and it appears on the owner's PC and staff phone instantly.",
         'chat.qa.hello': "Hello! What can I help with? Try 'free trial', 'pricing' or 'sending messages'.",
         'chat.qa.fallback': "I couldn't quite pin down your question — sorry about that. Leave a line in the Feedback tab and a human will read it and reply. (Or email kkultem.studio@gmail.com.)",
@@ -1484,6 +1494,7 @@
 
       renderChatQuick();
       renderChatLog();
+      applyAppSearch();
       try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
     }
 
@@ -1849,11 +1860,88 @@
       }
     }
 
+    /* =====================================================================
+     * 앱 목록 검색 필터 (KO/EN 양쪽 텍스트 매칭)
+     * ===================================================================== */
+    var appSearchBound = false;
+
+    function appCardHaystack(card) {
+      if (card._haystack) return card._haystack;
+      var parts = [];
+      var nodes = card.querySelectorAll('[data-i18n]');
+      Array.prototype.forEach.call(nodes, function (node) {
+        var key = node.getAttribute('data-i18n');
+        if (I18N.ko && Object.prototype.hasOwnProperty.call(I18N.ko, key)) parts.push(I18N.ko[key]);
+        if (I18N.en && Object.prototype.hasOwnProperty.call(I18N.en, key)) parts.push(I18N.en[key]);
+      });
+      parts.push(card.textContent || '');
+      card._haystack = parts.join(' ').toLowerCase();
+      return card._haystack;
+    }
+
+    function applyAppSearch() {
+      var input = $('appSearch');
+      var panel = $('panel-apps');
+      if (!input || !panel) return;
+      var raw = input.value || '';
+      var tokens = raw.trim().toLowerCase().split(/\s+/).filter(function (t) { return !!t; });
+      var total = 0;
+      var groups = panel.querySelectorAll('[data-app-group]');
+      Array.prototype.forEach.call(groups, function (head) {
+        var name = head.getAttribute('data-app-group');
+        var grid = panel.querySelector('[data-app-grid="' + name + '"]');
+        if (!grid) return;
+        var shown = 0;
+        var cards = grid.querySelectorAll('.app-card');
+        Array.prototype.forEach.call(cards, function (card) {
+          var hay = appCardHaystack(card);
+          var ok = true;
+          for (var i = 0; i < tokens.length; i++) {
+            if (hay.indexOf(tokens[i]) === -1) { ok = false; break; }
+          }
+          card.hidden = !ok;
+          if (ok) shown++;
+        });
+        head.hidden = shown === 0;
+        grid.hidden = shown === 0;
+        total += shown;
+      });
+      var clearBtn = $('appSearchClear');
+      if (clearBtn) clearBtn.hidden = raw.length === 0;
+      var empty = $('appsEmpty');
+      if (empty) empty.hidden = total !== 0;
+      var note = $('appsNote');
+      if (note) note.hidden = total === 0;
+    }
+
+    function resetAppSearch() {
+      var input = $('appSearch');
+      if (!input) return;
+      input.value = '';
+      applyAppSearch();
+      try { input.focus(); } catch (e) {}
+    }
+
+    function initAppSearch() {
+      var input = $('appSearch');
+      var panel = $('panel-apps');
+      if (!input || !panel || appSearchBound) return;
+      appSearchBound = true;
+      input.addEventListener('input', applyAppSearch);
+      input.addEventListener('search', applyAppSearch);
+      var clearBtn = $('appSearchClear');
+      if (clearBtn) clearBtn.addEventListener('click', resetAppSearch);
+      var resetBtn = $('appsEmptyReset');
+      if (resetBtn) resetBtn.addEventListener('click', resetAppSearch);
+      applyAppSearch();
+    }
+
     function init() {
       currentLang = detectLang();
       initTabs();
       initFeedbackForm();
       initChat();
+      initAppSearch();
       applyLang(currentLang);
 
       document.querySelectorAll('.lang-btn').forEach(function (btn) {
