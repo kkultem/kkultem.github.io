@@ -44,7 +44,8 @@
     flower: { ko: '꽃집·주문케이크·디저트 OS', en: 'Flower Shop · Custom Cake · Dessert OS' },
     photo: { ko: '사진관·셀프스튜디오 OS', en: 'Photo Studio · Self Studio OS' },
     stay: { ko: '펜션·게스트하우스·독채 숙소 OS', en: 'Pension · Guesthouse · Stay OS' },
-    tutor: { ko: '교습소·공부방·개인레슨 OS', en: 'Tutoring · Study Room · Private Lesson OS' }
+    tutor: { ko: '교습소·공부방·개인레슨 OS', en: 'Tutoring · Study Room · Private Lesson OS' },
+    cafe: { ko: '카페·베이커리·소형식당 OS', en: 'Cafe · Bakery · Small Restaurant OS' }
   };
 
   var origSet = Storage.prototype.setItem;
