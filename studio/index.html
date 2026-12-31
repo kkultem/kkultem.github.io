@@ -1387,6 +1387,10 @@
                     <input class="input" type="email" id="pqEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
                   </div>
                 </div>
+                <div class="field">
+                  <label for="pqPhone" data-i18n="sup.pqPhone">휴대폰 번호 (- 없이 숫자만, 답변 완료 문자 알림)</label>
+                  <input class="input" type="tel" id="pqPhone" name="phone" maxlength="20" inputmode="numeric" autocomplete="tel" placeholder="01012345678">
+                </div>
                 <div class="field" id="pqPinField">
                   <label for="pqPin" data-i18n="sup.pqPin">조회 비밀번호 (숫자 4~6자리)</label>
                   <input class="input" type="password" id="pqPin" name="pin" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="예) 1234">
@@ -1407,7 +1411,7 @@
                   <button type="submit" class="btn btn-primary" id="pqSubmit" data-i18n="sup.pqSubmit">비공개 문의 등록</button>
                   <span class="fb-status" id="pqStatus" role="status" aria-live="polite"></span>
                 </div>
-                <p class="fb-privacy" data-i18n="sup.pqPrivacy">조회 비밀번호는 해시로만 저장돼요.</p>
+                <p class="fb-privacy" data-i18n="sup.pqPrivacyNew">조회 비밀번호는 해시로만 저장돼요 · 휴대폰 번호는 답변 완료 문자에만 사용해요.</p>
               </form>
               <div class="fb-success" id="pqSuccess" hidden>
                 <div class="fb-success-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
@@ -1786,6 +1790,8 @@
         'my.logout': '로그아웃', 'my.loading': '불러오는 중…', 'my.loadErr': '내 정보를 불러오지 못했어요.',
         'guide.title': '회원 전용 심화 세팅 동영상 가이드', 'guide.guest': '로그인 후 이용할 수 있어요 · 준비 중', 'guide.member': '준비 중', 'guide.login': '로그인',
         'sup.pqMine': '내 문의', 'sup.pqMemberNote': '회원 로그인 상태예요 · 비밀번호 없이 마이페이지에서 확인할 수 있어요.',
+        'sup.pqPhone': '휴대폰 번호 (- 없이 숫자만, 답변 완료 문자 알림)', 'sup.pqErrPhone': '휴대폰 번호는 숫자만 10~11자리로 입력해 주세요.',
+        'sup.pqPrivacyNew': '조회 비밀번호는 해시로만 저장돼요 · 휴대폰 번호는 답변 완료 문자에만 사용해요.',
         'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구 15종', 'footer.note': '모든 기능은 계속 다듬어집니다.', 'footer.legalAria': '약관 및 정책', 'footer.terms': '이용약관', 'footer.privacy': '개인정보처리방침', 'footer.refund': '환불규정',
         'chat.openAria': '24시간 상담원 열기', 'chat.closeAria': '상담 창 닫기', 'chat.sendAria': '보내기', 'chat.fab': '24시간 상담', 'chat.title': 'KKULTEM 도우미', 'chat.sub': '24시간 · 자동 응답',
         'chat.welcome': '안녕하세요, 사장님! KKULTEM Studio 도우미예요. 아래 버튼을 누르거나 편하게 물어보세요.',
@@ -1925,6 +1931,8 @@
         'my.logout': 'Log out', 'my.loading': 'Loading…', 'my.loadErr': 'Could not load your account.',
         'guide.title': 'Advanced setup video guide for members', 'guide.guest': 'Log in to use · Coming soon', 'guide.member': 'Coming soon', 'guide.login': 'Log in',
         'sup.pqMine': 'My post', 'sup.pqMemberNote': "You're logged in · Check it on My page without a password.",
+        'sup.pqPhone': 'Phone number (optional, digits only for reply SMS)', 'sup.pqErrPhone': 'Enter your phone number as digits only (10–11 digits).',
+        'sup.pqPrivacyNew': 'Your password is stored only as a hash · Your phone number is used only for the reply SMS.',
         'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': '15 free Kkultem web tools', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
         'chat.qa.apps': 'Live now: Academy Manager and 15 free Kkultem web tools — and the Laundry & Alterations Shop OS, Car Care · Tinting · Wash Shop OS and Beauty · Nail · Lash Studio OS are open as free trials. Coming soon: Martial Arts/PT Gym OS. See them all in the Apps tab.',
         'chat.openAria': 'Open 24/7 assistant', 'chat.closeAria': 'Close chat', 'chat.sendAria': 'Send', 'chat.fab': '24/7 help', 'chat.title': 'KKULTEM Assistant', 'chat.sub': '24/7 · automated replies',
@@ -2316,6 +2324,11 @@
       if (!form) return;
       var msg = $('pqMessage');
       if (msg) msg.addEventListener('input', updatePqCount);
+      var phoneEl = $('pqPhone');
+      if (phoneEl) phoneEl.addEventListener('input', function () {
+        var digits = String(phoneEl.value || '').replace(/\D/g, '').slice(0, 20);
+        if (phoneEl.value !== digits) phoneEl.value = digits;
+      });
       updatePqCount();
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -2324,9 +2337,11 @@
         var name = ($('pqName') && $('pqName').value.trim()) || '';
         var email = ($('pqEmail') && $('pqEmail').value.trim()) || '';
         var pin = ($('pqPin') && $('pqPin').value.trim()) || '';
+        var phone = String(($('pqPhone') && $('pqPhone').value) || '').replace(/\D/g, '');
         var message = msg ? msg.value.trim() : '';
         var hp = ($('pqWebsite') && $('pqWebsite').value) || '';
         if (!title) { setStatus('pqStatus', t('sup.pqErrTitle'), 'err'); try { $('pqTitle').focus(); } catch (e2) {} return; }
+        if (phone && (phone.length < 9 || phone.length > 15)) { setStatus('pqStatus', t('sup.pqErrPhone'), 'err'); try { $('pqPhone').focus(); } catch (e2) {} return; }
         if (!auth.member && !/^[0-9]{4,6}$/.test(pin)) { setStatus('pqStatus', t('sup.pqErrPin'), 'err'); try { $('pqPin').focus(); } catch (e2) {} return; }
         if (!validEmail(email)) { setStatus('pqStatus', t('sup.pqErrEmail'), 'err'); try { $('pqEmail').focus(); } catch (e2) {} return; }
         if (message.length < 2) { setStatus('pqStatus', t('sup.pqErrMsg'), 'err'); if (msg) msg.focus(); return; }
@@ -2335,7 +2350,7 @@
         var label = btn ? btn.textContent : '';
         if (btn) { btn.disabled = true; btn.textContent = t('sup.sending'); }
         setStatus('pqStatus', t('sup.sending'), '');
-        postStudio({ category: 'private_qna', title: title, name: name, email: email, pin: auth.member ? '' : pin, message: message, website: hp })
+        postStudio({ category: 'private_qna', title: title, name: name, email: email, pin: auth.member ? '' : pin, phone: phone, message: message, website: hp })
           .then(function (r) {
             pqSubmitting = false;
             if (btn) { btn.disabled = false; btn.textContent = label; }
