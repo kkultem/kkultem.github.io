@@ -1,0 +1,16 @@
+{
+  "name": "필라테스·PT·요가 스튜디오 OS — KKULTEM Studio",
+  "short_name": "필테·PT·요가 OS",
+  "description": "필라테스·PT·요가 스튜디오를 위한 오늘 수업·출석 보드, 회원권·중도해지 환불 계산기, 부상·체성분 차트와 전자 서명 동의서, 강사 수당·정산 A4 리포트, 대기자·만료 알림 문구.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f6f5",
+  "theme_color": "#0d9488",
+  "icons": [
+    { "src": "../../apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
