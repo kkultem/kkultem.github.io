@@ -879,6 +879,14 @@
       .reco-zone.wrap{ padding-top: 52px; }
     }
 </style>
+<style id="studio-banner-css">
+  .kk-studio-banner { background: linear-gradient(90deg, #EEF0FF 0%, #F5F3FF 55%, #EFF6FF 100%); border-bottom: 1px solid #DDE2FF; }
+  .kk-studio-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 9px 0; font-size: 13.5px; line-height: 1.5; color: #2B2A72; font-weight: 600; }
+  .kk-studio-banner-inner b { font-weight: 800; letter-spacing: -.01em; }
+  .kk-studio-banner-inner a { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px; background: #4338CA; color: #fff; font-size: 12.5px; font-weight: 750; text-decoration: none; }
+  .kk-studio-banner-inner a:hover { background: #3730A3; }
+  @media (max-width: 520px) { .kk-studio-banner-inner { font-size: 12.5px; padding: 8px 0; } .kk-studio-banner-sub { display: none; } }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -939,6 +947,13 @@
       </nav>
     </div>
   </header>
+
+  <div class="kk-studio-banner" role="region" aria-label="KKULTEM Studio">
+    <div class="wrap kk-studio-banner-inner">
+      <span><b>KKULTEM Studio</b><span class="kk-studio-banner-sub"> — simple shop-management apps for owners on the floor.</span></span>
+      <a href="/studio/?lang=en">Visit KKULTEM Studio →</a>
+    </div>
+  </div>
 
   <main id="main">
     <!-- ---------- Hero ---------- -->
