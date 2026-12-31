@@ -46,7 +46,8 @@
     stay: { ko: '펜션·게스트하우스·독채 숙소 OS', en: 'Pension · Guesthouse · Stay OS' },
     tutor: { ko: '교습소·공부방·개인레슨 OS', en: 'Tutoring · Study Room · Private Lesson OS' },
     cafe: { ko: '카페·베이커리·소형식당 OS', en: 'Cafe · Bakery · Small Restaurant OS' },
-    hair: { ko: '미용실·헤어·바버샵 OS', en: 'Hair Salon · Barber OS' }
+    hair: { ko: '미용실·헤어·바버샵 OS', en: 'Hair Salon · Barber OS' },
+    repair: { ko: '휴대폰·노트북·가전 수리점 OS', en: 'Phone · Laptop · Appliance Repair OS' }
   };
 
   var origSet = Storage.prototype.setItem;
