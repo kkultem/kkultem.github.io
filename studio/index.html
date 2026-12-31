@@ -1903,7 +1903,7 @@
         'auth.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'auth.errPwShort': '비밀번호는 6자 이상으로 정해 주세요.', 'auth.errPwEmpty': '비밀번호를 입력해 주세요.',
         'auth.errLogin': '이메일 또는 비밀번호가 맞지 않아요.', 'auth.errNet': '연결하지 못했어요. 잠시 후 다시 시도해 주세요.',
         'auth.loggingIn': '로그인 중…', 'auth.registering': '가입 중…', 'auth.regDone': '7일 무료 체험이 시작됐어요!',
-        'auth.forgot': '비밀번호를 잊으셨나요?', 'auth.resetHint': '가입한 이메일로 6자리 코드를 보내드려요 · 15분 안에 입력해 주세요.',
+        'auth.forgot': '비밀번호를 잊으셨나요?', 'auth.resetTitle': '비밀번호 재설정', 'auth.resetHint': '가입한 이메일로 6자리 코드를 보내드려요 · 15분 안에 입력해 주세요.',
         'auth.resetSend': '코드 받기', 'auth.resetSending': '보내는 중…',
         'auth.resetSent': '가입된 이메일이라면 6자리 코드를 보냈어요. 메일함을 확인해 주세요. (15분 유효)',
         'auth.resetCode': '6자리 코드', 'auth.resetNewPw': '새 비밀번호 (6자 이상)',
@@ -2059,7 +2059,7 @@
         'auth.errEmail': 'Please double-check your email address.', 'auth.errPwShort': 'Use a password of at least 6 characters.', 'auth.errPwEmpty': 'Please enter your password.',
         'auth.errLogin': 'Email or password is incorrect.', 'auth.errNet': "Couldn't connect. Please try again shortly.",
         'auth.loggingIn': 'Logging in…', 'auth.registering': 'Signing up…', 'auth.regDone': 'Your 7-day free trial has started!',
-        'auth.forgot': 'Forgot password?', 'auth.resetHint': 'We will send a 6-digit code to your email · enter it within 15 minutes.',
+        'auth.forgot': 'Forgot password?', 'auth.resetTitle': 'Reset password', 'auth.resetHint': 'We will send a 6-digit code to your email · enter it within 15 minutes.',
         'auth.resetSend': 'Send code', 'auth.resetSending': 'Sending…',
         'auth.resetSent': 'If this email is registered, we sent a 6-digit code. Please check your inbox. (Valid for 15 minutes)',
         'auth.resetCode': '6-digit code', 'auth.resetNewPw': 'New password (6+ characters)',
@@ -2220,6 +2220,8 @@
       renderChatLog();
       applyAppSearch();
       updateAuthUI();
+      var rxf = $('authResetForm');
+      if (rxf && !rxf.hidden) { var rttl = $('authTitle'); if (rttl) rttl.textContent = t('auth.resetTitle'); }
       try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
     }
 
@@ -2911,6 +2913,7 @@
       if (lf) lf.hidden = !login;
       if (rf) rf.hidden = login;
       if (xf) xf.hidden = true;
+      var ttl = $('authTitle'); if (ttl) ttl.textContent = t('auth.title');
       var s2 = $('authResetStep2'); if (s2) s2.hidden = true;
       var sr = $('authResetSendRow'); if (sr) sr.hidden = false;
       var re = $('authResetEmail'); if (re) re.readOnly = false;
@@ -2927,6 +2930,7 @@
       if (rf) rf.hidden = true;
       xf.hidden = false;
       xf.reset();
+      var ttl2 = $('authTitle'); if (ttl2) ttl2.textContent = t('auth.resetTitle');
       var s2 = $('authResetStep2'); if (s2) s2.hidden = true;
       var sr = $('authResetSendRow'); if (sr) sr.hidden = false;
       var re = $('authResetEmail');
