@@ -248,6 +248,8 @@
     S.blocked = false;
     S.blockedMsg = '';
     S.seeded = false;
+    S.conflict = null;
+    if (S.view === 'conflict') S.view = 'main';
     S.lastSyncAt = Date.now();
     S.updatedAt = updatedAt || S.updatedAt || '';
     saveMetaLocal();
@@ -351,6 +353,8 @@
       }
       S.email = servedEmail;
       S.lastSyncAt = Date.now();
+      S.conflict = null;
+      if (S.view === 'conflict') S.view = 'main';
       saveMetaLocal();
       setStatus('synced');
       if (S.modalOpen) renderModal();
@@ -413,6 +417,7 @@
         S.updatedAt = j.updatedAt || S.updatedAt;
         S.lastSyncAt = Date.now();
         S.conflict = null;
+        if (S.view === 'conflict') S.view = 'main';
         S.seeded = false;
         saveMetaLocal();
         setStatus('synced');
@@ -923,6 +928,7 @@
     S.modalOpen = true;
     S.note = '';
     if (S.status === 'conflict' && S.conflict) S.view = 'conflict';
+    else if (S.view !== 'restore') S.view = 'main';
     overlayEl.hidden = false;
     renderModal();
     if (S.token && S.status !== 'conflict') doPull(true);
