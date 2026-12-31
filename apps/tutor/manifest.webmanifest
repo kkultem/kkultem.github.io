@@ -1,0 +1,16 @@
+{
+  "name": "교습소·공부방·개인레슨 OS — KKULTEM Studio",
+  "short_name": "교습소·레슨 OS",
+  "description": "교습소·공부방·피아노/미술/영어/수학 개인레슨·과외 선생님을 위한 오늘 수업·출결 보드(출석·지각·당일결석·사전결석·보강완료·선생님휴강 원탭, 보강 대기 카운터), 수강생·수업일지·상담 카드, 교습비 청구·환불 계산기(학원법 시행령 별표4·A4 반환 확인서·현금영수증 10만 원 이상 발행 체크), 카/앱/입/현 정산·A4 가로 리포트, 알림 문구.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fc",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "../../apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
