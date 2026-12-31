@@ -1172,10 +1172,20 @@ function todayHTML(){
     </div>
   </div>`;
 
+  // backup reminder (always visible near the top)
+  const lb=state.db.settings.lastBackupAt;
+  const lbDays=lb? daysSince(lb):null;
+  const backupHtml = !lb
+    ? `<div class="banner info"><span class="grow">💾 ${L('아직 백업한 적이 없어요 — 기록은 이 기기에만 저장돼요. <b>JSON 백업</b>을 한 번 받아 두세요.','No backup yet — data lives on this device only. <b>Export a JSON backup</b> now.')}</span><button type="button" class="btn btn-sm btn-primary" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`
+    : (lbDays>=7
+      ? `<div class="banner info"><span class="grow">💾 ${L('마지막 백업 '+lbDays+'일 전 ('+fmtDateISO(lb)+') — 오늘 다시 백업해 두세요.','Last backup '+lbDays+' days ago ('+fmtDateISO(lb)+') — back up again today.')}</span><button type="button" class="btn btn-sm btn-soft" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`
+      : `<div class="banner info"><span class="grow">💾 ${L('마지막 백업: '+fmtDateISO(lb)+' ('+ (lbDays===0? '오늘': lbDays+'일 전') +') · 백업 파일은 새 기기에서 <b>⚙ 설정 → JSON 불러오기</b>로 복원해요.','Last backup: '+fmtDateISO(lb)+' ('+(lbDays===0?'today':lbDays+'d ago')+') · restore on a new device with <b>⚙ Settings → Import JSON</b>.')}</span><button type="button" class="btn btn-sm btn-soft" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`);
+
   const parts=[];
   if(depPending.length) parts.push(L(`예약금 미입금 ${depPending.length}건`, depPending.length+' deposit(s) pending'));
   if(patchList.length) parts.push(L(`패치테스트 확인 필요 ${patchList.length}건`, patchList.length+' patch test(s) to check'));
   if(alerts.length) parts.push(L(`만료 임박·만료 회원권 ${alerts.length}건`, alerts.length+' pass(es) expiring'));
+  h+=backupHtml;
   if(parts.length) h+=`<div class="banner amber"><span class="grow">${parts.join(' · ')}</span><button type="button" class="btn btn-sm btn-ghost" data-act="tab" data-v="bookings">${L('예약 확인','Review')}</button></div>`;
 
   h+=`<div class="kpi-grid">
@@ -1889,6 +1899,7 @@ function settingsModalHTML(){
       <section class="card pad">
         <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
         <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+        <p class="hint" style="margin-top:4px"><b>${L('마지막 백업: ', 'Last backup: ')}</b>${s.lastBackupAt? esc(fmtDateTime(s.lastBackupAt)) : L('아직 없음', 'none yet')}</p>
         <div class="backup-row" style="margin-top:10px">
           <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>
           <label class="btn btn-ghost file-btn">${L('JSON 불러오기','Import JSON')}<input id="backupInput" type="file" accept="application/json,.json"></label>
@@ -1952,7 +1963,11 @@ ko:[
 <div class="g-card"><b>무료 체험판 (지금)</b>모든 기록은 <b>사장님 기기 브라우저(localStorage)에만</b> 저장돼요. 외부로 전송하지 않아 유출 걱정이 없어요. 단, 브라우저 캐시 삭제·시크릿 모드·기기 변경 시 사라질 수 있으니 <b>⚙ 설정 → JSON 내보내기</b>로 백업해 두세요.</div>
 <div class="g-card paid"><b>정식 구독 (월 ₩3,900 / $2.9)</b>암호화된 클라우드 DB에 <b>가게별 완전 격리 저장</b>. 태블릿·PC·스마트폰 <b>실시간 동기화</b>, 사진 자동 압축 저장(1장 약 80KB), 다른 가게는 열람할 수 없어요.</div>
 </div>
-<div class="g-note">기기를 바꾸기 전에는 꼭 <b>⚙ 설정 → JSON 내보내기</b>로 백업 파일을 먼저 받아 두세요. 무료 체험 데이터와 정식 구독 데이터는 서로 섞이지 않아요.</div>`},
+<div class="g-note">기기를 바꾸기 전에는 꼭 <b>⚙ 설정 → JSON 내보내기</b>로 백업 파일을 먼저 받아 두세요. 무료 체험 데이터와 정식 구독 데이터는 서로 섞이지 않아요.</div>
+<div class="g-card" style="margin-top:8px"><b>백업 · 복원 3단계 (백업은 항상 필수!)</b>
+① <b>오늘</b> 화면 맨 위 <b>백업 배지</b>에서 <b>JSON 백업</b>을 누르거나 <b>⚙ 설정 → JSON 내보내기</b> → 내려받은 <code>kkultem-beauty-backup-날짜.json</code> 파일을 안전한 곳(드라이브·메신저 나에게 보내기)에 보관.<br>
+② 새 기기·새 브라우저에서 <b>⚙ 설정 → JSON 불러오기</b> → 그 파일 선택.<br>
+③ “백업을 불러왔어요 (건수)” 알림이 뜨면 복원 완료! 오늘 화면과 설정에 <b>마지막 백업 시각</b>이 표시되고, 일주일이 지나면 다시 백업하라고 배지로 알려 줘요.</div>`},
  {id:'gs5', short:'알림 설정', title:'알림 · 문자 발송 설정', html:`<ul>
 <li><b>카카오 알림톡</b> — 건당 실비 · 채널/템플릿 세팅 대행 지원 · 손님 신뢰도 최고</li>
 <li><b>문자 API</b> — 아이폰·대량 발송 OK · 건당 실비</li>
@@ -1991,7 +2006,11 @@ en:[
 <div class="g-card"><b>Free trial (now)</b>Every record is stored <b>only in this device's browser (localStorage)</b>. Nothing is sent out, so there is no leak risk. But clearing browser cache, private browsing or a new device can erase it — back up with <b>⚙ Settings → Export JSON</b>.</div>
 <div class="g-card paid"><b>Subscription (₩3,900/mo · $2.9/mo)</b>Stored in an encrypted cloud database, <b>fully isolated per shop</b>. <b>Real-time sync</b> across tablet, PC and phone; photos auto-compressed (about 80 KB each); no other shop can view your data.</div>
 </div>
-<div class="g-note">Before switching devices, always save a backup file with <b>⚙ Settings → Export JSON</b>. Free-trial data and subscription data never mix.</div>`},
+<div class="g-note">Before switching devices, always save a backup file with <b>⚙ Settings → Export JSON</b>. Free-trial data and subscription data never mix.</div>
+<div class="g-card" style="margin-top:8px"><b>Backup &amp; restore in 3 steps (always keep a backup!)</b>
+① On the <b>Today</b> screen tap <b>Export JSON</b> in the backup badge at the top, or <b>⚙ Settings → Export JSON</b> → keep the downloaded <code>kkultem-beauty-backup-YYYYMMDD.json</code> somewhere safe (Drive, message to yourself).<br>
+② On the new device or browser open <b>⚙ Settings → Import JSON</b> and pick that file.<br>
+③ When the “Backup restored (count)” toast appears you're done. The <b>last backup time</b> is shown on Today and in Settings, and after 7 days the badge reminds you to back up again.</div>`},
  {id:'gs5', short:'Messaging', title:'Message & notification setup', html:`<ul>
 <li><b>Email</b> — receipts and PDFs · near-zero cost</li>
 <li><b>WhatsApp</b> — 1-tap free link, or Business API billed per message</li>
@@ -2224,7 +2243,9 @@ function exportBackup(){
     const url=URL.createObjectURL(blob); const a=document.createElement('a');
     a.href=url; a.download='kkultem-beauty-backup-'+todayYmd().replace(/-/g,'')+'.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
-    toast(L('백업 파일(JSON)을 내려받았어요.','Backup file (JSON) downloaded.'),'ok');
+    state.db.settings.lastBackupAt=nowISO(); save();
+    if(state.ui.modal && state.ui.modal.type==='settings') renderModal(); else render();
+    toast(L('백업 파일(JSON)을 내려받았어요. 이 파일을 안전한 곳에 보관하세요.','Backup file (JSON) downloaded — keep it somewhere safe.'),'ok');
   }catch(e){ toast(L('백업에 실패했어요.','Backup failed.'),'err'); }
 }
 function importBackup(file){
