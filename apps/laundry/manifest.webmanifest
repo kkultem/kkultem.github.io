@@ -1,0 +1,16 @@
+{
+  "name": "세탁소·수선샵 OS — KKULTEM Studio",
+  "short_name": "세탁소 OS",
+  "description": "세탁소·운동화·명품 수선샵 사장님을 위한 접수·작업 보드·미수령 관리·정액권·A4 정산 리포트.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5fa",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "../../apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
