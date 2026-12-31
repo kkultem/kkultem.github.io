@@ -475,6 +475,10 @@
     .footer-links a { padding: 5px 0; font-size: 13.5px; font-weight: 600; color: rgba(255, 255, 255, .78); text-decoration: none; transition: color .2s; }
     .footer-links a:hover { color: #fff; }
     .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding-top: 18px; font-size: 12px; color: rgba(255, 255, 255, .4); }
+    .footer-legal { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 12.5px; }
+    .footer-legal a { color: rgba(255, 255, 255, .66); font-weight: 600; text-decoration: none; transition: color .2s; }
+    .footer-legal a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-legal .sep { color: rgba(255, 255, 255, .28); }
 
     /* Chat widget */
     .chat-fab {
@@ -1102,6 +1106,13 @@
     </div>
     <div class="container footer-bottom">
       <span>© 2026 KKULTEM Studio</span>
+      <nav class="footer-legal" aria-label="약관 및 정책" data-i18n-aria="footer.legalAria">
+        <a href="terms.html" data-i18n="footer.terms">이용약관</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="privacy.html" data-i18n="footer.privacy">개인정보처리방침</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="refund.html" data-i18n="footer.refund">환불규정</a>
+      </nav>
       <span data-i18n="footer.note">모든 기능은 계속 다듬어집니다.</span>
     </div>
   </footer>
@@ -1241,7 +1252,7 @@
         'feedback.successT': '건의가 잘 접수됐어요!', 'feedback.successD': '감사합니다. 하나하나 읽고 꼭 반영해 볼게요.', 'feedback.ticket': '접수번호', 'feedback.again': '하나 더 남기기',
         'feedback.errMsg': '내용을 두 글자 이상 적어 주세요.', 'feedback.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'feedback.errNet': '보내지 못했어요. 잠시 후 다시 시도해 주세요.', 'feedback.okMsg': '접수 완료!',
         'feedback.under': '공통 개선은 무료 업데이트로, 가게별 차이는 설정 옵션으로, 큰 맞춤 개발은 사전 안내 후 진행해요. · 이메일 문의 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
-        'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구 14종', 'footer.note': '모든 기능은 계속 다듬어집니다.',
+        'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구 14종', 'footer.note': '모든 기능은 계속 다듬어집니다.', 'footer.legalAria': '약관 및 정책', 'footer.terms': '이용약관', 'footer.privacy': '개인정보처리방침', 'footer.refund': '환불규정',
         'chat.openAria': '24시간 상담원 열기', 'chat.closeAria': '상담 창 닫기', 'chat.sendAria': '보내기', 'chat.fab': '24시간 상담', 'chat.title': 'KKULTEM 도우미', 'chat.sub': '24시간 · 자동 응답',
         'chat.welcome': '안녕하세요, 사장님! KKULTEM Studio 도우미예요. 아래 버튼을 누르거나 편하게 물어보세요.',
         'chat.placeholder': '궁금한 점을 적어 주세요…',
@@ -1338,7 +1349,7 @@
         'feedback.successT': 'Got it — thank you!', 'feedback.successD': "We'll read every word and see what we can do.", 'feedback.ticket': 'Ticket no.', 'feedback.again': 'Send another',
         'feedback.errMsg': 'Please write at least a couple of words.', 'feedback.errEmail': 'Please double-check your email address.', 'feedback.errNet': "Couldn't send it. Please try again in a moment.", 'feedback.okMsg': 'Received!',
         'feedback.under': 'Shared improvements ship as free updates, shop-specific rules become settings, and larger custom work is scoped and quoted first. · Email <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
-        'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': '14 free Kkultem web tools', 'footer.note': 'Every feature keeps getting better.',
+        'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': '14 free Kkultem web tools', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
         'chat.openAria': 'Open 24/7 assistant', 'chat.closeAria': 'Close chat', 'chat.sendAria': 'Send', 'chat.fab': '24/7 help', 'chat.title': 'KKULTEM Assistant', 'chat.sub': '24/7 · automated replies',
         'chat.welcome': "Hi there! I'm the KKULTEM Studio assistant. Tap a button below or just ask me anything.",
         'chat.placeholder': 'Ask us anything…',

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>개인정보처리방침 — KKULTEM Studio</title>
+  <meta name="description" content="KKULTEM Studio 개인정보처리방침 — 건의함·문의 양식(선택 이름·이메일) 수집 항목, 7일 무료 체험의 기기(localStorage) 저장과 유료 구독의 분리된 클라우드 저장, 처리 위탁(GitHub Pages·Dodo Payments·Toss Payments·PortOne), 보관 기간과 삭제 요청 방법, 이용자의 권리 안내.">
+  <link rel="canonical" href="https://kkultem.github.io/studio/privacy.html">
+  <meta property="og:site_name" content="KKULTEM Studio">
+  <meta property="og:title" content="개인정보처리방침 — KKULTEM Studio">
+  <meta property="og:description" content="KKULTEM Studio 개인정보처리방침 — 건의함·문의 양식(선택 이름·이메일) 수집 항목, 7일 무료 체험의 기기(localStorage) 저장과 유료 구독의 분리된 클라우드 저장, 처리 위탁(GitHub Pages·Dodo Payments·Toss Payments·PortOne), 보관 기간과 삭제 요청 방법, 이용자의 권리 안내.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkultem.github.io/studio/privacy.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+:root {
+  --maxw: 900px;
+  --bg: #F6F7FA;
+  --surface: #FFFFFF;
+  --ink: #0A0D14;
+  --ink-2: #252C3B;
+  --ink-3: #596273;
+  --ink-4: #8A93A3;
+  --line: #E3E6EC;
+  --line-soft: #EEF0F4;
+  --indigo: #4338CA;
+  --indigo-600: #4F46E5;
+  --indigo-50: #EEF0FF;
+  --indigo-100: #E0E4FF;
+  --amber: #B54708;
+  --amber-bg: #FFFAEB;
+  --shadow-sm: 0 1px 2px rgba(10, 13, 20, .05);
+  --shadow-md: 0 1px 2px rgba(10, 13, 20, .04), 0 12px 32px -14px rgba(10, 13, 20, .16);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 86px; }
+body {
+  margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--bg);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; word-break: keep-all; overflow-wrap: break-word;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+button { font-family: inherit; }
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 200; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.skip-link:focus { left: 12px; }
+.container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 80;
+  background: rgba(255, 255, 255, .88);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.header-row { display: flex; align-items: center; gap: 14px; height: 66px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 11px;
+  background: linear-gradient(140deg, #5B5BF6 0%, #3730A3 100%);
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 6px 14px -8px rgba(67,56,202,.7);
+}
+.brand-mark svg { width: 22px; height: 22px; }
+.brand-text { display: flex; align-items: baseline; gap: 6px; line-height: 1; }
+.brand-text strong { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.brand-text span { font-size: 12.5px; font-weight: 650; color: var(--ink-4); letter-spacing: .01em; }
+.nav-right { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 13px; border-radius: 11px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  font-size: 13.5px; font-weight: 700; color: var(--ink-2); text-decoration: none; white-space: nowrap;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.back-link:hover { border-color: #CFD4DE; background: #FAFBFD; color: var(--ink); }
+.lang-toggle { display: inline-flex; align-items: center; padding: 3px; gap: 2px; background: #EFF1F5; border: 1px solid var(--line); border-radius: 11px; }
+.lang-btn {
+  min-width: 38px; height: 32px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: var(--ink-3); cursor: pointer;
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: 0 2px 6px -2px rgba(10,13,20,.4); }
+
+/* Document head */
+.doc-head { padding: 40px 0 16px; }
+.doc-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: var(--indigo); text-transform: uppercase;
+}
+.doc-eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--indigo); }
+.doc-head h1 { margin: 0; font-size: clamp(28px, 5.6vw, 40px); font-weight: 900; letter-spacing: -.035em; line-height: 1.2; }
+.doc-lead { margin: 14px 0 0; font-size: 16px; line-height: 1.72; color: var(--ink-2); max-width: 720px; }
+.doc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.meta-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--ink-3);
+}
+.meta-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--indigo-600); display: inline-block; }
+.doc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 4px; }
+.doc-tab {
+  display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink-3);
+  text-decoration: none; transition: border-color .2s, color .2s, background .2s;
+}
+.doc-tab:hover { border-color: #CFD4DE; color: var(--ink); }
+.doc-tab[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* TOC */
+.toc { margin: 20px 0 4px; padding: 18px 20px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); }
+.toc-title { margin: 0 0 10px; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-4); }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+.toc a::before { content: counter(toc, decimal-leading-zero); font-size: 11.5px; font-weight: 800; color: var(--indigo); font-variant-numeric: tabular-nums; flex: none; }
+.toc a:hover { color: var(--indigo); }
+
+/* Body cards */
+.doc-body { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-md); padding: 4px 30px 22px; margin-top: 14px; }
+.doc-sec { padding: 26px 0 6px; border-top: 1px solid var(--line-soft); }
+.doc-sec:first-child { border-top: 0; }
+.doc-sec h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 19.5px; font-weight: 850; letter-spacing: -.02em; line-height: 1.35; }
+.sec-num {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 26px; padding: 0 7px;
+  border-radius: 8px; background: var(--indigo-50); color: var(--indigo); font-size: 11.5px; font-weight: 850;
+  letter-spacing: .02em; font-variant-numeric: tabular-nums; flex: none;
+}
+.doc-sec p { margin: 0 0 10px; font-size: 15px; line-height: 1.78; color: var(--ink-2); }
+.doc-sec p:last-child { margin-bottom: 0; }
+.doc-sec ul { margin: 0 0 12px; padding: 0; list-style: none; }
+.doc-sec ul li { position: relative; padding-left: 16px; margin: 6px 0; font-size: 14.7px; line-height: 1.72; color: var(--ink-2); }
+.doc-sec ul li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #6366F1; }
+.doc-sec ul li strong, .doc-sec p strong { color: var(--ink); font-weight: 750; }
+.doc-sec a { color: var(--indigo); font-weight: 600; text-underline-offset: 3px; }
+
+.scope { margin: 18px 0 0; padding: 13px 15px; border-radius: 13px; background: #F8F9FC; border: 1px solid var(--line); font-size: 13.2px; line-height: 1.68; color: var(--ink-2); }
+.scope strong { display: inline-block; margin-right: 6px; color: var(--ink); font-weight: 800; }
+.scope code, .doc-sec code, .callout code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: #EEF0F4; padding: 1px 5px; border-radius: 5px; color: var(--ink-2); word-break: break-all; }
+.callout { margin: 14px 0 16px; padding: 14px 16px; border-radius: 14px; background: var(--indigo-50); border: 1px solid var(--indigo-100); }
+.callout strong { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 800; color: var(--indigo); }
+.callout p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+.callout.warn { background: var(--amber-bg); border-color: #FEDF89; }
+.callout.warn strong { color: var(--amber); }
+
+.tbl-wrap { margin: 12px 0 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+.tbl th { background: #F8F9FC; text-align: left; font-weight: 800; color: var(--ink); padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); color: var(--ink-2); vertical-align: top; line-height: 1.65; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td:first-child { font-weight: 750; color: var(--ink); }
+
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 16px; }
+.plan { padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 16px; background: #FBFCFE; }
+.plan h3 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+.plan .amt { font-size: 22px; font-weight: 900; letter-spacing: -.03em; margin: 6px 0 8px; line-height: 1.2; }
+.plan .amt small { font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: 0; }
+.plan ul { margin: 0; }
+.plan ul li { font-size: 13px; margin: 4px 0; line-height: 1.55; }
+
+.store-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 16px; }
+.store-card { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #FBFCFE; }
+.store-card .tag { display: inline-block; margin-bottom: 8px; padding: 4px 9px; border-radius: 999px; background: var(--indigo-50); color: var(--indigo); font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+.store-card h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.store-card p { margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--ink-2); }
+
+.faq-list { margin: 8px 0 4px; }
+.faq-list dt { margin-top: 14px; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.faq-list dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.72; color: var(--ink-2); }
+
+/* Footer */
+.site-footer { background: #0A0E1A; color: rgba(255, 255, 255, .68); padding: 34px 0 24px; margin-top: 12px; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; padding-bottom: 22px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand .brand-text strong { color: #fff; }
+.footer-brand .brand-text span { color: rgba(255,255,255,.45); }
+.footer-tagline { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, .5); max-width: 340px; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.footer-links a { padding: 5px 0; font-size: 13.5px; font-weight: 600; color: rgba(255, 255, 255, .78); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: #fff; }
+.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding-top: 18px; font-size: 12px; color: rgba(255, 255, 255, .4); }
+.footer-note { font-size: 11px; line-height: 1.55; color: rgba(255, 255, 255, .34); }
+
+@media (max-width: 760px) {
+  .plan-grid { grid-template-columns: 1fr; }
+  .store-grid { grid-template-columns: 1fr; }
+  .toc ol { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .header-row { height: 60px; gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
+  .brand-mark svg { width: 19px; height: 19px; }
+  .brand-text strong { font-size: 15.5px; }
+  .brand-text span { font-size: 11.5px; }
+  .back-link { height: 34px; padding: 0 10px; font-size: 12.5px; }
+  .lang-btn { min-width: 36px; height: 30px; }
+  .doc-head { padding: 28px 0 12px; }
+  .doc-lead { font-size: 15px; }
+  .doc-body { padding: 2px 18px 16px; border-radius: 18px; }
+  .doc-sec { padding: 22px 0 4px; }
+  .doc-sec h2 { font-size: 17.5px; gap: 8px; }
+  .doc-sec p { font-size: 14.6px; line-height: 1.76; }
+  .doc-sec ul li { font-size: 14.3px; }
+  .toc { padding: 16px 16px 12px; }
+  .footer-links { gap: 4px 14px; }
+}
+  </style>
+</head>
+<body
+  data-title-ko="개인정보처리방침 — KKULTEM Studio"
+  data-title-en="Privacy Policy — KKULTEM Studio"
+  data-desc-ko="KKULTEM Studio 개인정보처리방침 — 건의함·문의 양식(선택 이름·이메일) 수집 항목, 7일 무료 체험의 기기(localStorage) 저장과 유료 구독의 분리된 클라우드 저장, 처리 위탁(GitHub Pages·Dodo Payments·Toss Payments·PortOne), 보관 기간과 삭제 요청 방법, 이용자의 권리 안내."
+  data-desc-en="KKULTEM Studio Privacy Policy — what the feedback/inquiry form collects (optional name and email), localStorage-only storage for the 7-day free trial vs. isolated cloud storage for paid subscriptions, processors (GitHub Pages, Dodo Payments, Toss Payments, PortOne), retention, deletion requests and your rights.">
+  <a class="skip-link" href="#main" data-ko="본문 바로가기" data-en="Skip to content">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/studio/" data-keep-lang aria-label="KKULTEM Studio">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v12"/><path d="M17 6l-7 6 7 6"/></svg></span>
+        <span class="brand-text"><strong>KKULTEM</strong><span>Studio</span></span>
+      </a>
+      <div class="nav-right">
+        <a class="back-link" href="/studio/" data-keep-lang data-ko="← 스튜디오" data-en="← Studio">← 스튜디오</a>
+        <div class="lang-toggle" role="group" aria-label="Language / 언어">
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true" lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+<div class="doc-head" data-lang-block="ko">
+  <p class="doc-eyebrow">KKULTEM Studio · Legal</p>
+  <h1>개인정보처리방침</h1>
+  <p class="doc-lead">KKULTEM Studio(이하 “스튜디오”)는 이용자의 개인정보를 최소한으로 수집하고 안전하게 관리합니다. 본 방침은 어떤 정보를 어떤 목적으로 수집하고, 얼마 동안 보관하며, 이용자가 어떤 권리를 행사할 수 있는지 안내합니다.</p>
+  <div class="doc-meta"><span class="meta-pill"><i></i>시행일 2026년 12월 31일</span><span class="meta-pill">버전 1.0</span></div>
+</div>
+<div class="doc-head" data-lang-block="en" hidden>
+  <p class="doc-eyebrow">KKULTEM Studio · Legal</p>
+  <h1>Privacy Policy</h1>
+  <p class="doc-lead">KKULTEM Studio (the “Studio”) collects as little personal information as possible and keeps it safe. This policy explains what we collect, why, how long we keep it, and what rights you have.</p>
+  <div class="doc-meta"><span class="meta-pill"><i></i>Effective December 31, 2026</span><span class="meta-pill">Version 1.0</span></div>
+</div>
+<nav class="doc-tabs" aria-label="정책 문서 / Policy documents" data-ko-aria="정책 문서" data-en-aria="Policy documents">
+    <a class="doc-tab" href="terms.html" data-keep-lang data-ko="이용약관" data-en="Terms of Service">이용약관</a>
+    <a class="doc-tab" href="privacy.html" data-keep-lang data-ko="개인정보처리방침" data-en="Privacy Policy" aria-current="page">개인정보처리방침</a>
+    <a class="doc-tab" href="refund.html" data-keep-lang data-ko="환불 및 취소 규정" data-en="Refund &amp; Cancellation">환불 및 취소 규정</a>
+</nav>
+<div data-lang-block="ko" lang="ko"><nav class="toc" aria-label="목차">
+  <p class="toc-title">목차</p>
+  <ol>
+  <li><a href="#ko-s1">수집하는 정보</a></li>
+  <li><a href="#ko-s2">수집·이용 목적</a></li>
+  <li><a href="#ko-s3">무료 체험과 유료 구독의 데이터 보관</a></li>
+  <li><a href="#ko-s4">처리 위탁 및 제3자 제공</a></li>
+  <li><a href="#ko-s5">보관 기간과 파기</a></li>
+  <li><a href="#ko-s6">이용자의 권리</a></li>
+  <li><a href="#ko-s7">쿠키·로컬 저장소</a></li>
+  <li><a href="#ko-s8">개인정보 보호 문의</a></li>
+  <li><a href="#ko-s9">방침의 변경</a></li>
+  </ol>
+</nav></div>
+<div data-lang-block="en" lang="en" hidden><nav class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol>
+  <li><a href="#en-s1">Information We Collect</a></li>
+  <li><a href="#en-s2">How We Use It</a></li>
+  <li><a href="#en-s3">How Data Is Stored: Trial vs. Paid</a></li>
+  <li><a href="#en-s4">Processors and Third Parties</a></li>
+  <li><a href="#en-s5">Retention and Deletion</a></li>
+  <li><a href="#en-s6">Your Rights</a></li>
+  <li><a href="#en-s7">Cookies and Local Storage</a></li>
+  <li><a href="#en-s8">Privacy Contact</a></li>
+  <li><a href="#en-s9">Changes to This Policy</a></li>
+  </ol>
+</nav></div>
+<article class="doc-body" data-lang-block="ko" lang="ko">
+<p class="scope"><strong>적용 범위</strong> 본 방침은 KKULTEM Studio의 SaaS 구독 서비스(<code>/studio/</code> 및 <code>/apps/*</code>의 매장 관리 앱)와 스튜디오 홈페이지에 적용됩니다. 루트 사이트(kkultem.github.io)에서 판매하는 1회 구매형 디지털 템플릿에는 별도의 개인정보처리방침이 적용됩니다.</p>
+<section class="doc-sec" id="ko-s1">
+  <h2><span class="sec-num">01</span>수집하는 정보</h2>
+<p>스튜디오는 서비스 제공에 필요한 최소한의 정보만 수집합니다.</p>
+<ul>
+  <li><strong>건의함·상담·문의 양식:</strong> 앱과 홈페이지의 건의함·상담 양식은 <code>https://mathon-web.vercel.app/api/studio-feedback</code>로 전송됩니다. 이 양식은 <strong>이름(선택)</strong>과 <strong>이메일(선택)</strong>, 앱 선택, 건의 유형, 문의 내용을 수집합니다. 이름과 이메일은 <strong>① 문의에 답변하기 위해, ② 첫 맞춤 수정 1회 무료 대상 여부(사용 여부)를 확인하기 위한 목적으로만</strong> 사용합니다. 두 항목은 선택 사항이며, 입력하지 않아도 건의·문의를 보낼 수 있습니다.</li>
+  <li><strong>유료 구독 시:</strong> 결제 확인에 필요한 정보(구독 플랜, 결제일, 결제 승인 번호, 영수증 이메일). 카드 번호 등 결제 수단 정보는 결제대행사가 직접 처리하며 스튜디오는 저장하지 않습니다.</li>
+  <li><strong>자동으로 생성되는 정보:</strong> 접속 일시, 브라우저 종류, 기기 정보, 오류 기록 등 서비스 운영과 보안에 필요한 최소한의 정보</li>
+  <li><strong>서비스 안에 입력하는 매장 데이터:</strong> 접수·고객·결제 기록, 정산 리포트 등 (아래 03 참고)</li>
+  <li>주민등록번호·여권번호 등 민감한 고유식별정보는 수집하지 않습니다.</li>
+</ul>
+</section>
+<section class="doc-sec" id="ko-s2">
+  <h2><span class="sec-num">02</span>수집·이용 목적</h2>
+<ul>
+  <li>건의함·상담·문의에 대한 답변 및 무료 체험·사전 신청 응대</li>
+  <li>첫 맞춤 수정 1회 무료 대상 여부(사용 여부) 기록 및 확인</li>
+  <li>유료 구독 결제 확인, 영수증 발급, 환불·해지 처리</li>
+  <li>서비스 제공·유지, 오류 복구 및 보안 유지</li>
+  <li>공통 개선 사항 등 서비스 운영에 필요한 안내</li>
+  <li>광고성 정보는 이용자가 별도로 동의한 경우에만 발송합니다.</li>
+</ul>
+<p>위 목적 외의 용도로 개인정보를 이용하지 않으며, 목적이 바뀌면 필요한 동의를 다시 받습니다.</p>
+</section>
+<section class="doc-sec" id="ko-s3">
+  <h2><span class="sec-num">03</span>무료 체험과 유료 구독의 데이터 보관</h2>
+<div class="store-grid">
+  <div class="store-card">
+    <span class="tag">7일 무료 체험 · 카드 등록 없음</span>
+    <h3>기기에만 저장 (localStorage)</h3>
+    <p>무료 체험은 <strong>카드 등록 없이</strong> 시작하며 7일 후 자동 결제가 없습니다. 체험 중 입력한 데이터는 서버로 전송되지 않고 이용자의 브라우저 <strong>localStorage에만</strong> 저장됩니다. 스튜디오는 이 데이터를 볼 수 없으며, 브라우저의 사이트 데이터를 지우거나 기기를 바꾸면 체험 데이터는 삭제되고 복구할 수 없습니다.</p>
+  </div>
+  <div class="store-card">
+    <span class="tag">유료 구독 · 매장별 분리</span>
+    <h3>분리된 클라우드 공간</h3>
+    <p>유료 구독이 시작되면 매장 데이터는 다른 매장과 분리된 전용 클라우드 공간에 저장되어 태블릿·PC·스마트폰에서 실시간으로 동기화됩니다. 스튜디오는 서비스 제공과 데이터 복구 목적 외에는 해당 데이터에 접근하지 않습니다.</p>
+  </div>
+</div>
+<p>건의함·문의 양식으로 보내는 내용(이름·이메일 선택 포함)은 체험 데이터와 별도로 위 접수 서버(<code>https://mathon-web.vercel.app/api/studio-feedback</code>)에 저장됩니다.</p>
+</section>
+<section class="doc-sec" id="ko-s4">
+  <h2><span class="sec-num">04</span>처리 위탁 및 제3자 제공</h2>
+<p>스튜디오는 이용자의 개인정보를 판매하지 않으며, 법령에 근거한 경우를 제외하고 제3자에게 제공하지 않습니다. 서비스 운영을 위해 아래 업체에 처리를 맡기며, 위탁 범위는 다음과 같습니다.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>업체 · 서비스</th><th>역할</th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>GitHub Pages<br>(GitHub, Inc.)</td><td>웹사이트 호스팅</td><td>스튜디오 홈페이지와 약관 페이지(정적 페이지)를 제공합니다. 별도의 회원 데이터베이스를 두지 않습니다.</td></tr>
+    <tr><td>Dodo Payments</td><td>해외 결제 · Merchant of Record</td><td>해외 유료 구독 결제가 열리면 Dodo Payments가 Merchant of Record(판매자)로서 결제·영수증·세금을 처리합니다. 결제 정보는 Dodo Payments의 개인정보처리방침에 따라 처리됩니다.</td></tr>
+    <tr><td>토스페이먼츠<br>(Toss Payments) / PortOne</td><td>국내 결제 처리</td><td>국내 유료 구독 결제가 열리면 결제 승인·취소를 처리합니다. 카드 정보는 스튜디오를 거치지 않습니다.</td></tr>
+    <tr><td>건의함 접수 서버<br>(mathon-web · Vercel)</td><td>건의·문의 접수</td><td><code>https://mathon-web.vercel.app/api/studio-feedback</code> — 건의·문의 내용과 선택 입력한 이름·이메일을 접수·보관합니다.</td></tr>
+    <tr><td>클라우드 데이터 저장</td><td>유료 매장 데이터 보관</td><td>유료 구독 데이터를 매장별로 분리해 보관합니다. 운영에 필요한 호스팅·데이터베이스 사업자가 바뀌면 본 페이지에 반영합니다.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout">
+  <strong>결제대행사는 유료 구독 결제가 시작되는 시점에 활성화됩니다</strong>
+  <p>해외 결제는 Dodo Payments(Merchant of Record), 국내 결제는 토스페이먼츠 / PortOne이 처리하며, 결제가 열리기 전까지는 결제 정보를 수집하지 않습니다.</p>
+</div>
+</section>
+<section class="doc-sec" id="ko-s5">
+  <h2><span class="sec-num">05</span>보관 기간과 파기</h2>
+<ul>
+  <li><strong>건의·상담 기록(선택 이름·이메일 포함):</strong> 답변 완료 후 1년간 보관한 뒤 삭제합니다. 이용자가 먼저 삭제를 요청하면 그때 삭제합니다.</li>
+  <li><strong>법령상 보존이 필요한 계약·결제 기록:</strong> 전자상거래 등에서의 소비자보호에 관한 법률에 따라 계약 또는 청약철회에 관한 기록 5년, 대금결제에 관한 기록 5년, 소비자 불만 또는 분쟁처리 기록 3년간 보관합니다.</li>
+  <li><strong>매장 데이터(서비스 데이터):</strong> 구독 기간 동안 보관하며, 해지 또는 삭제 요청 시 지체 없이 파기합니다. 다만 법령상 보존 의무가 있는 결제 기록은 해당 기간 동안 보관합니다.</li>
+  <li><strong>무료 체험 데이터:</strong> 기기(localStorage)에만 있으며, 이용자가 브라우저 사이트 데이터를 삭제하면 즉시 파기됩니다.</li>
+  <li><strong>파기 방법:</strong> 전자적 파일은 복구할 수 없는 방법으로 영구 삭제합니다.</li>
+</ul>
+</section>
+<section class="doc-sec" id="ko-s6">
+  <h2><span class="sec-num">06</span>이용자의 권리</h2>
+<ul>
+  <li>이용자는 언제든지 자신의 개인정보에 대해 <strong>열람, 정정, 삭제, 처리 정지(동의 철회)</strong>를 요청할 수 있습니다.</li>
+  <li>요청은 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로 접수하며, 본인 확인 후 지체 없이(접수일로부터 10일 이내) 처리 결과를 안내합니다.</li>
+  <li>무료 체험 데이터는 브라우저 설정에서 사이트 데이터를 지우는 것만으로 즉시 삭제할 수 있습니다.</li>
+  <li>구독 해지 및 삭제 요청 시 법령상 보존해야 하는 결제 기록을 제외하고는 복구할 수 없는 방법으로 삭제합니다.</li>
+  <li>동의를 철회하거나 삭제를 요청한 경우, 필요한 정보가 없으면 무료 체험·맞춤 수정 기록 확인 등 일부 응대가 제한될 수 있습니다.</li>
+</ul>
+</section>
+<section class="doc-sec" id="ko-s7">
+  <h2><span class="sec-num">07</span>쿠키·로컬 저장소</h2>
+<ul>
+  <li>본 웹사이트는 광고·추적 쿠키를 사용하지 않습니다.</li>
+  <li>언어 설정(KO/EN) 등 이용 편의를 위한 값은 브라우저 localStorage에만 저장됩니다. (예: <code>kkultem.studio.lang</code>)</li>
+  <li>무료 체험 중 입력한 데이터 역시 같은 브라우저의 localStorage에 저장되며 서버로 전송되지 않습니다.</li>
+  <li>서비스 품질 확인을 위한 최소한의 접속 기록 외에 이용자를 추적하는 도구는 사용하지 않습니다.</li>
+</ul>
+</section>
+<section class="doc-sec" id="ko-s8">
+  <h2><span class="sec-num">08</span>개인정보 보호 문의</h2>
+<ul>
+  <li><strong>개인정보 보호책임자:</strong> KKULTEM Studio — <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></li>
+  <li>문의 접수 후 영업일 기준 3일 이내에 답변드립니다.</li>
+  <li>국내 권익 침해 구제가 필요하면 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118), 대검찰청(1301), 경찰청(182)에 상담할 수 있습니다.</li>
+  <li>사업자 등록 정보(상호·사업자등록번호·대표자·주소·전화번호)는 국내 결제대행사(PG) 가맹 심사가 완료되는 시점에 본 페이지에 표시합니다.</li>
+</ul>
+</section>
+<section class="doc-sec" id="ko-s9">
+  <h2><span class="sec-num">09</span>방침의 변경</h2>
+<ul>
+  <li>이 방침이 변경되면 시행일 최소 7일 전에 본 페이지에 게시하며, 중요한 변경은 이메일 등으로 별도 안내합니다.</li>
+  <li>변경 전에 수집한 개인정보는 변경된 방침에 따라 처리하며, 이용자에게 불리한 변경은 필요한 동의를 다시 받습니다.</li>
+  <li>시행일: 2026년 12월 31일</li>
+</ul>
+</section>
+</article>
+<article class="doc-body" data-lang-block="en" lang="en" hidden>
+<p class="scope"><strong>Scope</strong> This policy applies to KKULTEM Studio’s SaaS subscriptions (the shop management apps at <code>/studio/</code> and <code>/apps/*</code>) and the Studio homepage. One-time digital templates sold on the root site (kkultem.github.io) are covered by a separate privacy policy.</p>
+<section class="doc-sec" id="en-s1">
+  <h2><span class="sec-num">01</span>Information We Collect</h2>
+<p>The Studio collects only the minimum information needed to provide the Service.</p>
+<ul>
+  <li><strong>Feedback, consultation and inquiry form:</strong> The feedback and inquiry forms in the app and on the homepage are sent to <code>https://mathon-web.vercel.app/api/studio-feedback</code>. The form collects <strong>name (optional)</strong>, <strong>email (optional)</strong>, the selected app, the inquiry type and your message. Name and email are used <strong>solely to reply to your inquiry and to check whether you are eligible for the one free custom tweak</strong>. Both fields are optional — you can send feedback or an inquiry without filling them in.</li>
+  <li><strong>Paid subscription:</strong> Information needed to confirm payment (plan, billing date, approval number, receipt email). Card numbers and other payment details are handled directly by the payment provider and are not stored by the Studio.</li>
+  <li><strong>Automatically generated information:</strong> Access time, browser type, device information and error logs needed to operate and secure the Service.</li>
+  <li><strong>Shop data you enter in the Service:</strong> Intake, customer and payment records, settlement reports and similar (see section 03).</li>
+  <li>We do not collect sensitive identifiers such as national ID or passport numbers.</li>
+</ul>
+</section>
+<section class="doc-sec" id="en-s2">
+  <h2><span class="sec-num">02</span>How We Use It</h2>
+<ul>
+  <li>Replying to feedback, consultations and inquiries, and responding to trial and early-access requests</li>
+  <li>Recording and checking eligibility for the one free custom tweak</li>
+  <li>Confirming subscription payments, issuing receipts, and handling refunds and cancellations</li>
+  <li>Providing and maintaining the Service, recovering from errors and keeping it secure</li>
+  <li>Service notices such as common improvements</li>
+  <li>Marketing messages are sent only with your separate consent.</li>
+</ul>
+<p>We do not use personal information for any other purpose, and if the purpose changes we obtain fresh consent where required.</p>
+</section>
+<section class="doc-sec" id="en-s3">
+  <h2><span class="sec-num">03</span>How Data Is Stored: Trial vs. Paid</h2>
+<div class="store-grid">
+  <div class="store-card">
+    <span class="tag">7-day free trial · no card required</span>
+    <h3>Stored on your device only (localStorage)</h3>
+    <p>The free trial starts with <strong>no card</strong> and has <strong>no automatic charge after 7 days</strong>. Everything you enter during the trial stays in your browser’s <strong>localStorage</strong> and is not sent to our servers. The Studio cannot see it. Clearing your browser’s site data or changing devices deletes the trial data permanently.</p>
+  </div>
+  <div class="store-card">
+    <span class="tag">Paid subscription · isolated per shop</span>
+    <h3>Isolated cloud storage</h3>
+    <p>Once a paid subscription starts, your shop data is stored in a dedicated cloud space isolated from other shops and synced in real time across tablet, PC and phone. The Studio accesses this data only to provide and restore the Service.</p>
+  </div>
+</div>
+<p>Content sent through the feedback/inquiry form (including the optional name and email) is stored separately from trial data on the intake server (<code>https://mathon-web.vercel.app/api/studio-feedback</code>).</p>
+</section>
+<section class="doc-sec" id="en-s4">
+  <h2><span class="sec-num">04</span>Processors and Third Parties</h2>
+<p>We do not sell your personal information and do not share it with third parties except as required by law. We engage the following providers to run the Service:</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Provider</th><th>Role</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>GitHub Pages<br>(GitHub, Inc.)</td><td>Website hosting</td><td>Serves the Studio homepage and policy pages as static pages. We keep no member database there.</td></tr>
+    <tr><td>Dodo Payments</td><td>International payments · Merchant of Record</td><td>Once international paid subscriptions open, Dodo Payments processes billing, receipts and tax as Merchant of Record. Payment details are handled under Dodo Payments’ own privacy policy.</td></tr>
+    <tr><td>Toss Payments / PortOne</td><td>Korean payments</td><td>Once Korean paid subscriptions open, handles payment approval and cancellation. Card details never pass through the Studio.</td></tr>
+    <tr><td>Feedback intake server<br>(mathon-web · Vercel)</td><td>Receiving feedback and inquiries</td><td><code>https://mathon-web.vercel.app/api/studio-feedback</code> — receives and stores your feedback or inquiry, including the optional name and email.</td></tr>
+    <tr><td>Cloud data storage</td><td>Holding paid shop data</td><td>Stores paid subscription data isolated per shop. If the hosting or database provider changes, this page is updated.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout">
+  <strong>Payment processors become active only when paid subscription billing launches</strong>
+  <p>International payments are processed by Dodo Payments (Merchant of Record) and Korean payments by Toss Payments / PortOne. No payment information is collected before paid billing opens.</p>
+</div>
+</section>
+<section class="doc-sec" id="en-s5">
+  <h2><span class="sec-num">05</span>Retention and Deletion</h2>
+<ul>
+  <li><strong>Feedback and inquiry records (including optional name and email):</strong> kept for 1 year after the reply is complete, then deleted; deleted sooner if you ask us to.</li>
+  <li><strong>Contract and payment records required by law:</strong> under Korea’s Act on Consumer Protection in Electronic Commerce, contract or withdrawal records are kept 5 years, payment records 5 years, and complaint or dispute records 3 years.</li>
+  <li><strong>Shop data (Service data):</strong> kept while your subscription is active; deleted without delay when you cancel or request deletion, except payment records we must retain by law.</li>
+  <li><strong>Free trial data:</strong> stored only on your device (localStorage) and deleted as soon as you clear site data in your browser.</li>
+  <li><strong>Deletion method:</strong> electronic files are permanently deleted in a way that cannot be recovered.</li>
+</ul>
+</section>
+<section class="doc-sec" id="en-s6">
+  <h2><span class="sec-num">06</span>Your Rights</h2>
+<ul>
+  <li>You may at any time request <strong>access to, correction of, deletion of, or suspension of processing</strong> of your personal information (withdrawal of consent).</li>
+  <li>Requests can be sent to <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>. After verifying your identity, we act without delay (within 10 days of your request) and tell you the result.</li>
+  <li>You can delete trial data yourself at any time by clearing site data in your browser settings.</li>
+  <li>When you cancel or request deletion, your data is permanently deleted except for payment records we must keep by law.</li>
+  <li>If you withdraw consent or request deletion, some responses — such as confirming your free custom tweak record — may not be possible without the necessary information.</li>
+</ul>
+</section>
+<section class="doc-sec" id="en-s7">
+  <h2><span class="sec-num">07</span>Cookies and Local Storage</h2>
+<ul>
+  <li>This website uses no advertising or tracking cookies.</li>
+  <li>Preferences such as your language choice (KO/EN) are stored only in your browser’s localStorage (for example, the key <code>kkultem.studio.lang</code>).</li>
+  <li>Data entered during the free trial is also stored in your browser’s localStorage and is not sent to any server.</li>
+  <li>We use no tools that track you, apart from the minimal access logs needed to check service quality.</li>
+</ul>
+</section>
+<section class="doc-sec" id="en-s8">
+  <h2><span class="sec-num">08</span>Privacy Contact</h2>
+<ul>
+  <li><strong>Privacy contact:</strong> KKULTEM Studio — <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></li>
+  <li>We reply within 3 business days of receiving your inquiry.</li>
+  <li>For privacy remedies in Korea you may contact the Privacy Infringement Report Center (privacy.kisa.or.kr, 118), the Supreme Prosecutors’ Office (1301) or the National Police Agency (182).</li>
+  <li>Business registration details (business name, registration number, representative, address, phone) will be shown on this page once Korean payment gateway (PG) merchant review is complete.</li>
+</ul>
+</section>
+<section class="doc-sec" id="en-s9">
+  <h2><span class="sec-num">09</span>Changes to This Policy</h2>
+<ul>
+  <li>If this policy changes, we post the updated policy on this page at least 7 days before it takes effect, and announce material changes by email where applicable.</li>
+  <li>Personal information collected before a change is processed under the updated policy; changes unfavorable to you require fresh consent where needed.</li>
+  <li>Effective date: December 31, 2026</li>
+</ul>
+</section>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v12"/><path d="M17 6l-7 6 7 6"/></svg></span>
+            <span class="brand-text"><strong>KKULTEM</strong><span>Studio</span></span>
+          </div>
+          <p class="footer-tagline" data-ko="현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다." data-en="A software studio making everyday work a little lighter for shop owners.">현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.</p>
+        </div>
+        <nav class="footer-links" data-ko-aria="바로가기" data-en-aria="Links">
+          <a href="/studio/" data-keep-lang data-ko="스튜디오 홈" data-en="Studio home">스튜디오 홈</a>
+          <a href="terms.html" data-keep-lang data-ko="이용약관" data-en="Terms">이용약관</a>
+          <a href="privacy.html" data-keep-lang data-ko="개인정보처리방침" data-en="Privacy">개인정보처리방침</a>
+          <a href="refund.html" data-keep-lang data-ko="환불 및 취소 규정" data-en="Refund">환불 및 취소 규정</a>
+          <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 KKULTEM Studio</span>
+        <span class="footer-note" data-ko="사업자 등록 정보는 국내 결제대행사(PG) 가맹 심사 완료 시 본 페이지에 반영됩니다." data-en="Business registration details will be added to this page once Korean payment gateway merchant review is complete.">사업자 등록 정보는 국내 결제대행사(PG) 가맹 심사 완료 시 본 페이지에 반영됩니다.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    var LANG_KEY = 'kkultem.studio.lang';
+    var root = document.documentElement;
+
+    function detectLang() {
+      try {
+        var qs = new URLSearchParams(location.search).get('lang');
+        if (qs === 'ko' || qs === 'en') return qs;
+        var saved = localStorage.getItem(LANG_KEY);
+        if (saved === 'ko' || saved === 'en') return saved;
+      } catch (e) {}
+      var nav = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
+      return nav.indexOf('ko') === 0 ? 'ko' : 'en';
+    }
+
+    function applyLang(lang, persist) {
+      lang = lang === 'en' ? 'en' : 'ko';
+      root.lang = lang;
+      document.querySelectorAll('[data-lang-block]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-lang-block') !== lang;
+      });
+      document.querySelectorAll('[data-ko]').forEach(function (el) {
+        var v = el.getAttribute('data-' + lang);
+        if (v !== null) el.textContent = v;
+      });
+      document.querySelectorAll('[data-ko-aria]').forEach(function (el) {
+        var v = el.getAttribute('data-' + lang + '-aria');
+        if (v !== null) el.setAttribute('aria-label', v);
+      });
+      var b = document.body;
+      var title = b.getAttribute('data-title-' + lang);
+      if (title) {
+        document.title = title;
+        var ogt = document.querySelector('meta[property="og:title"]');
+        if (ogt) ogt.setAttribute('content', title);
+      }
+      var desc = b.getAttribute('data-desc-' + lang);
+      if (desc) {
+        var md = document.querySelector('meta[name="description"]');
+        if (md) md.setAttribute('content', desc);
+        var ogd = document.querySelector('meta[property="og:description"]');
+        if (ogd) ogd.setAttribute('content', desc);
+      }
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
+      });
+      document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+        var base = a.getAttribute('data-base');
+        if (base === null) { base = a.getAttribute('href'); a.setAttribute('data-base', base); }
+        var href = base;
+        if (lang === 'en') href = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=en';
+        a.setAttribute('href', href);
+      });
+      if (persist) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        try {
+          var u = new URL(location.href);
+          if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
+      }
+    }
+
+    function init() {
+      applyLang(detectLang(), false);
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lang = btn.getAttribute('data-lang');
+          if (lang !== root.lang) applyLang(lang, true);
+        });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+</body>
+</html>
