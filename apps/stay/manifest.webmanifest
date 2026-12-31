@@ -1,0 +1,16 @@
+{
+  "name": "펜션·게스트하우스·독채 숙소 OS — KKULTEM Studio",
+  "short_name": "숙소 OS",
+  "description": "펜션·게스트하우스·독채·풀빌라·에어비앤비 호스트 사장님을 위한 객실·예약 보드(날짜×객실 오버부킹 경고·채널 배지), 체크인·옵션·점검 동의서(기준 인원 초과 자동 요금·바베큐·불멍·미온수풀·반려견·얼리/레이트·보증금·입실 전/퇴실 후 점검 사진·전자 서명·A4 입실 안내), 청소·시설 점검 보드, 취소·환불 계산기(성수기/비수기·주말/평일·천재지변), 카/앱/입/현 정산·플랫폼 수수료 A4 가로 리포트, 알림 문구.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f8f7",
+  "theme_color": "#0d9488",
+  "icons": [
+    { "src": "../../apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
