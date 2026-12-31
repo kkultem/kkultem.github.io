@@ -48,7 +48,8 @@
     cafe: { ko: '카페·베이커리·소형식당 OS', en: 'Cafe · Bakery · Small Restaurant OS' },
     hair: { ko: '미용실·헤어·바버샵 OS', en: 'Hair Salon · Barber OS' },
     repair: { ko: '휴대폰·노트북·가전 수리점 OS', en: 'Phone · Laptop · Appliance Repair OS' },
-    space: { ko: '스터디카페·공유오피스·연습실 공간대여 OS', en: 'Study Cafe · Coworking · Practice Room OS' }
+    space: { ko: '스터디카페·공유오피스·연습실 공간대여 OS', en: 'Study Cafe · Coworking · Practice Room OS' },
+    workshop: { ko: '공방·원데이클래스·체험 스튜디오 OS', en: 'Craft Workshop · One-day Class · Experience Studio OS' }
   };
 
   var origSet = Storage.prototype.setItem;
