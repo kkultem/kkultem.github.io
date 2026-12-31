@@ -195,12 +195,12 @@
     .tablet-cam { position: absolute; top: 6px; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: #2B3350; transform: translateX(-50%); }
     .tablet-screen { border-radius: 20px; overflow: hidden; background: #F7F8FC; border: 1px solid rgba(255,255,255,.06); }
     .mk-top { display: flex; align-items: center; gap: 10px; padding: 10px 13px; background: #fff; border-bottom: 1px solid var(--line-soft); }
-    .mk-brand { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 750; color: var(--ink-2); }
+    .mk-brand { display: flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; font-size: 10.5px; font-weight: 750; color: var(--ink-2); }
     .mk-logo { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(140deg, #5B5BF6, #3730A3); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; }
     .mk-tabs { display: flex; gap: 2px; margin-left: auto; background: #F1F3F8; border-radius: 8px; padding: 2px; }
     .mk-tabs span { padding: 3px 9px; border-radius: 6px; font-size: 9.5px; font-weight: 700; color: var(--ink-4); }
     .mk-tabs span.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(10,13,20,.1); }
-    .mk-user { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(140deg, #C7D2FE, #818CF8); color: #fff; font-size: 8.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .mk-user { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; background: linear-gradient(140deg, #C7D2FE, #818CF8); color: #fff; font-size: 8.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
     .mk-body { display: flex; min-height: 286px; }
     .mk-side { width: 56px; flex: none; background: #fff; border-right: 1px solid var(--line-soft); padding: 11px 6px; display: flex; flex-direction: column; gap: 4px; }
     .mk-side span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px; border-radius: 8px; color: var(--ink-4); }
@@ -586,8 +586,8 @@
       .fb-policy { font-size: 12.5px; }
       .footer-links { gap: 4px 14px; }
       .chat-fab { right: 14px; bottom: 14px; height: 48px; padding: 0 15px 0 13px; font-size: 13px; }
-      .chat-panel { right: 10px; left: 10px; width: auto; bottom: 70px; height: min(620px, calc(100dvh - 92px)); border-radius: 20px; }
-      .chat-quick { max-height: 84px; }
+      .chat-panel { right: 10px; left: 10px; width: auto; bottom: 68px; height: min(700px, calc(100dvh - 84px)); border-radius: 20px; }
+      .chat-quick { max-height: 124px; }
     }
   </style>
 </head>
@@ -1249,7 +1249,7 @@
         'hero.lead': 'No notebook, paper slips or spreadsheets. Take intake, customers, payments and settlement PDFs from one counter tablet — open with a single link, nothing to install.',
         'hero.cta1': 'See the apps', 'hero.cta2': 'Send feedback',
         'hero.b1': '7-day free trial, no card needed', 'hero.b2': 'Low-price $2.9/mo (₩3,900)', 'hero.b3': 'Your feedback, reflected quickly',
-        'mk.tab1': 'Home', 'mk.tab2': 'Intake', 'mk.tab3': 'Settle', 'mk.user': 'Owner', 'mk.side1': 'Home', 'mk.side2': 'Intake', 'mk.side3': 'Clients', 'mk.side4': 'Settle',
+        'mk.tab1': 'Home', 'mk.tab2': 'Intake', 'mk.tab3': 'Settle', 'mk.user': 'You', 'mk.side1': 'Home', 'mk.side2': 'Intake', 'mk.side3': 'Clients', 'mk.side4': 'Settle',
         'mk.title': "Today's shop", 'mk.sync': 'Tablet · PC · phone synced live', 'mk.kpi1': "Today's sales", 'mk.kpi1s': '+12.4% vs yesterday', 'mk.kpi2': 'Drop-offs today', 'mk.unit': '', 'mk.kpi2s': '15 done', 'mk.kpi3': 'Ready to settle', 'mk.kpi3s': 'PDF ready',
         'mk.chart': 'This week', 'mk.w1': 'M', 'mk.w2': 'T', 'mk.w3': 'W', 'mk.w4': 'T', 'mk.w5': 'F', 'mk.w6': 'S', 'mk.w7': 'S', 'mk.list': 'Recent intake', 'mk.live': 'Live',
         'mk.row1': '3 shirts · alterations', 'mk.row1s': 'J. Kim', 'mk.r1s': 'In progress', 'mk.row2': 'Down jacket dry clean', 'mk.row2s': 'H. Lee', 'mk.r2s': 'Done', 'mk.row3': '5 dress shirts', 'mk.row3s': 'M. Park', 'mk.r3s': 'Waiting',
