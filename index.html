@@ -921,6 +921,41 @@
   .kk-studio-banner-inner a:hover { background: #3730A3; }
   @media (max-width: 520px) { .kk-studio-banner-inner { font-size: 12.5px; padding: 8px 0; } .kk-studio-banner-sub { display: none; } }
 </style>
+<style id="mhdr-fix">
+    .kk-studio-banner-inner { padding-left: 18px; padding-right: 18px; }
+    /* mobile header fix: brand and nav never overlap (2-row layout at <=640px) */
+    @media (max-width: 640px) {
+      .header-inner {
+        height: auto;
+        min-height: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 0;
+        column-gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 6px;
+      }
+      .brand { flex: 0 0 auto; gap: 9px; min-width: 0; max-width: 100%; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark .ico { width: 19px; height: 19px; }
+      .brand-name { font-size: 16.5px; line-height: 1.2; }
+      .brand-tag { display: none; }
+      .top-nav {
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .top-nav::-webkit-scrollbar { display: none; }
+      .top-nav a { flex: 0 0 auto; padding: 6px 9px; font-size: 13.5px; line-height: 1.25; white-space: nowrap; }
+    }
+</style>
 </head>
 <body>
 <aside class="kk-hint" id="kkLangHint" role="region" aria-live="polite" hidden></aside>
@@ -1046,9 +1081,9 @@
             <span class="cat-badge">여행</span>
           </div>
           <h3>해외여행 예산 계산기</h3>
-          <p class="card-desc">인기 여행지 <strong>21곳</strong>의 항공·숙소·식비·투어·비상금까지 총예산과 1인당 경비를 한 번에 계산해요.</p>
+          <p class="card-desc">인기 여행지 <strong>38곳</strong>의 항공·숙소·식비·투어·비상금까지 총예산과 1인당 경비를 한 번에 계산해요.</p>
           <ul class="card-points">
-            <li>여행지 21곳 프리셋</li>
+            <li>여행지 38곳 프리셋</li>
             <li>가족·1인 경비 맞춤</li>
           </ul>
           <div class="card-foot">

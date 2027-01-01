@@ -887,6 +887,41 @@
   .kk-studio-banner-inner a:hover { background: #3730A3; }
   @media (max-width: 520px) { .kk-studio-banner-inner { font-size: 12.5px; padding: 8px 0; } .kk-studio-banner-sub { display: none; } }
 </style>
+<style id="mhdr-fix">
+    .kk-studio-banner-inner { padding-left: 18px; padding-right: 18px; }
+    /* mobile header fix: brand and nav never overlap (2-row layout at <=640px) */
+    @media (max-width: 640px) {
+      .header-inner {
+        height: auto;
+        min-height: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 0;
+        column-gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 6px;
+      }
+      .brand { flex: 0 0 auto; gap: 9px; min-width: 0; max-width: 100%; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark .ico { width: 19px; height: 19px; }
+      .brand-name { font-size: 16.5px; line-height: 1.2; }
+      .brand-tag { display: none; }
+      .top-nav {
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .top-nav::-webkit-scrollbar { display: none; }
+      .top-nav a { flex: 0 0 auto; padding: 6px 9px; font-size: 13.5px; line-height: 1.25; white-space: nowrap; }
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1003,8 +1038,8 @@
               <span class="cat-badge">Travel</span>
             </div>
             <h4>Travel Budget Calculator</h4>
-            <p class="card-desc">Flights, hotels, food, tours and a buffer for 21 popular destinations — total and per person.</p>
-            <ul class="card-points"><li>21 destination presets</li><li>Family or solo trip</li></ul>
+            <p class="card-desc">Flights, hotels, food, tours and a buffer for 38 popular destinations — total and per person.</p>
+            <ul class="card-points"><li>38 destination presets</li><li>Family or solo trip</li></ul>
             <div class="card-foot">
               <span class="cta-btn">Open calculator <span class="cta-arrow" aria-hidden="true">→</span></span>
               <span class="card-meta">Free · 30 sec</span>

@@ -874,6 +874,41 @@
       .reco-zone.wrap{ padding-top: 52px; }
     }
 </style>
+<style id="mhdr-fix">
+    .kk-studio-banner-inner { padding-left: 18px; padding-right: 18px; }
+    /* mobile header fix: brand and nav never overlap (2-row layout at <=640px) */
+    @media (max-width: 640px) {
+      .header-inner {
+        height: auto;
+        min-height: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 0;
+        column-gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 6px;
+      }
+      .brand { flex: 0 0 auto; gap: 9px; min-width: 0; max-width: 100%; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark .ico { width: 19px; height: 19px; }
+      .brand-name { font-size: 16.5px; line-height: 1.2; }
+      .brand-tag { display: none; }
+      .top-nav {
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .top-nav::-webkit-scrollbar { display: none; }
+      .top-nav a { flex: 0 0 auto; padding: 6px 9px; font-size: 13.5px; line-height: 1.25; white-space: nowrap; }
+    }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">コンテンツにスキップ</a>
@@ -978,8 +1013,8 @@
 <span class="cat-badge">旅行</span>
 </div>
 <h4>旅行予算計算ツール</h4>
-<p class="card-desc">人気21都市の航空券・ホテル・食事・ツアー・予備費をまとめて計算。合計と1人あたりが出ます。</p>
-<ul class="card-points"><li>21都市プリセット</li><li>家族でも一人旅でも</li></ul>
+<p class="card-desc">人気38都市の航空券・ホテル・食事・ツアー・予備費をまとめて計算。合計と1人あたりが出ます。</p>
+<ul class="card-points"><li>38都市プリセット</li><li>家族でも一人旅でも</li></ul>
 <div class="card-foot">
 <span class="cta-btn">計算ツールを開く <span aria-hidden="true" class="cta-arrow">→</span></span>
 <span class="card-meta">無料・30秒</span>

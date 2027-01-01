@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#eaf4ff" name="theme-color"/>
 <title>✈️ Reisebudgetrechner – Kosten für Familien- und Alleinreisen in 30 Sekunden | kkultem Picks</title>
-<meta content="Planen Sie Ihre nächste Reise in Sekundenschnelle. Wählen Sie aus 21 beliebten Reisezielen – Tokio, Osaka, Da Nang, Paris, Rom, London, New York und mehr – und erhalten Sie ein realistisches Gesamtbudget und die Kosten pro Person für Flüge, Hotels, Essen, Touren und einen Puffer." name="description"/>
+<meta content="Planen Sie Ihre nächste Reise in Sekundenschnelle. Wählen Sie aus 38 beliebten Reisezielen – Tokio, Osaka, Da Nang, Paris, Rom, London, New York und mehr – und erhalten Sie ein realistisches Gesamtbudget und die Kosten pro Person für Flüge, Hotels, Essen, Touren und einen Puffer." name="description"/>
 <meta content="✈️ Reisebudgetrechner für Familien und Alleinreisende" property="og:title"/>
 <meta content="Wählen Sie ein Ziel aus und realistische Zahlen werden automatisch eingetragen – Flüge, Hotels, Essen, Touren und Puffer auf einmal." property="og:description"/>
 <meta content="website" property="og:type"/>
@@ -479,7 +479,7 @@
       "@id": "https://kkultem.github.io/de/travel-calc/#webapp",
       "name": "✈️ Reisebudgetrechner für Familien und Alleinreisende",
       "url": "https://kkultem.github.io/de/travel-calc/",
-      "description": "Planen Sie Ihre nächste Reise in Sekundenschnelle. Wählen Sie aus 21 beliebten Reisezielen – Tokio, Osaka, Da Nang, Paris, Rom, London, New York und mehr – und erhalten Sie ein realistisches Gesamtbudget und die Kosten pro Person für Flüge, Hotels, Essen, Touren und einen Puffer.",
+      "description": "Planen Sie Ihre nächste Reise in Sekundenschnelle. Wählen Sie aus 38 beliebten Reisezielen – Tokio, Osaka, Da Nang, Paris, Rom, London, New York und mehr – und erhalten Sie ein realistisches Gesamtbudget und die Kosten pro Person für Flüge, Hotels, Essen, Touren und einen Puffer.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "de",
@@ -559,6 +559,62 @@
       .reco-zone.wrap{ padding-top: 52px; }
     }
 </style>
+<style id="topbar-fix">
+    @media (max-width: 640px) {
+      .topbar-inner { flex-wrap: wrap; row-gap: 8px; }
+      .home-pill { max-width: 100%; }
+      .topbar-badge { flex: none; white-space: nowrap; }
+      .cost-meta { min-width: 0; flex: 1 1 auto; }
+      .cost-hint { white-space: normal; overflow-wrap: anywhere; }
+    }
+    .home-banner small, .tours-sub, .preset-name, .preset-sub, .disclosure p { word-break: normal; overflow-wrap: anywhere; }
+    .home-banner .banner-text { min-width: 0; }
+</style>
+<style id="citylinks-css">
+    /* region filter + city partner links */
+    .region-chips { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding: 2px 2px 12px; margin: -2px -2px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .region-chips::-webkit-scrollbar { display: none; }
+    .region-chip { flex: 0 0 auto; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; transition: all .12s ease; }
+    .region-chip:hover { border-color: var(--sky-line); color: var(--sky-dark); }
+    .region-chip.is-active { background: var(--sky); border-color: var(--sky); color: #fff; box-shadow: 0 6px 14px rgba(49,130,246,.22); }
+    .preset-btn[hidden] { display: none !important; }
+    .preset-name { word-break: keep-all; text-align: center; line-height: 1.25; }
+    .citylinks-card { margin-top: 16px; }
+    .citylinks-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .citylinks-head .card-title { margin: 0; }
+    .citylinks-city { margin: 0 0 0 auto; padding: 5px 11px; border-radius: 999px; background: var(--sky-soft); border: 1px solid var(--sky-line); color: var(--sky-dark); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+    html[dir="rtl"] .citylinks-city { margin: 0 auto 0 0; }
+    .citylinks-sub { margin: 4px 0 12px; font-size: 12.5px; line-height: 1.55; font-weight: 600; color: var(--ink-3); word-break: normal; overflow-wrap: anywhere; }
+    .citylinks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 9px; }
+    .clink { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; text-decoration: none; transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease; min-width: 0; }
+    .clink:hover { border-color: var(--sky-line); box-shadow: var(--shadow-card); transform: translateY(-1px); }
+    .clink-ico { width: 36px; height: 36px; flex: none; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; background: #eef5ff; }
+    .clink-txt { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .clink-label { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); line-height: 1.3; word-break: normal; overflow-wrap: anywhere; }
+    .clink-prov { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+    .clink-hotel .clink-ico { background: #f0ecff; }
+    .clink-hotel { border-color: #ddd4ff; }
+    .clink-flight .clink-ico { background: #e8f2ff; }
+    .clink-kkday .clink-ico { background: #fff0e9; }
+    .clink-gyg .clink-ico { background: #ffe9f2; }
+    .clink-viator .clink-ico { background: #e3f8f4; }
+    .clink-saily .clink-ico { background: #eef2f6; }
+    .clink-yesim .clink-ico { background: #eef2f6; }
+    .clink-cars .clink-ico { background: #fff6e0; }
+    .citylinks-note { margin: 10px 2px 0; font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.5; word-break: normal; overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      .citylinks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .clink { padding: 10px 9px; gap: 8px; }
+      .clink-ico { width: 32px; height: 32px; font-size: 16px; }
+      .clink-label { font-size: 12.5px; }
+      .clink-prov { font-size: 10px; }
+      .preset-name { font-size: 11.5px; }
+      .preset-sub { font-size: 9.5px; }
+      .preset-btn { padding: 10px 3px 8px; }
+      .preset-rank { display: none; }
+      .region-chip { padding: 6px 11px; font-size: 12.5px; }
+    }
+</style>
 </head>
 <body>
 
@@ -597,142 +653,228 @@
 <main class="wrap">
 <!-- 1. 여행지 프리셋 -->
 <section aria-label="Voreinstellungen für Reiseziele" class="card preset-card">
-<h2 class="card-title"><span class="num">1</span> Wohin gehst du?</h2>
-<div aria-label="Voreingestelltes Reiseziel auswählen" class="preset-grid" role="group">
-<button aria-pressed="false" class="preset-btn" data-preset="tokyo" type="button">
-<span aria-hidden="true" class="preset-rank">1</span>
-<span aria-hidden="true" class="preset-emoji">🗼</span>
-<span class="preset-name">Tokio, Japan</span>
-<span class="preset-sub">3 Nächte · 4 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="fukuoka" type="button">
-<span aria-hidden="true" class="preset-rank">2</span>
-<span aria-hidden="true" class="preset-emoji">🍜</span>
-<span class="preset-name">Fukuoka</span>
-<span class="preset-sub">2 Nächte · 3 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="osaka" type="button">
-<span aria-hidden="true" class="preset-rank">3</span>
-<span aria-hidden="true" class="preset-emoji">🐙</span>
-<span class="preset-name">Osaka</span>
-<span class="preset-sub">3 Nächte · 4 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="nhatrang" type="button">
-<span aria-hidden="true" class="preset-rank">4</span>
-<span aria-hidden="true" class="preset-emoji">🌊</span>
-<span class="preset-name">Nha Trang</span>
-<span class="preset-sub">4 Nächte · 6 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="bali" type="button">
-<span aria-hidden="true" class="preset-rank">5</span>
-<span aria-hidden="true" class="preset-emoji">🌴</span>
-<span class="preset-name">Bali</span>
-<span class="preset-sub">4 Nächte · 6 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="danang" type="button">
-<span aria-hidden="true" class="preset-rank">6</span>
-<span aria-hidden="true" class="preset-emoji">🏖️</span>
-<span class="preset-name">Da Nang</span>
-<span class="preset-sub">4 Nächte · 6 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="bangkok" type="button">
-<span aria-hidden="true" class="preset-rank">7</span>
-<span aria-hidden="true" class="preset-emoji">🐘</span>
-<span class="preset-name">Bangkok</span>
-<span class="preset-sub">3 Nächte · 5 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="sapporo" type="button">
-<span aria-hidden="true" class="preset-rank">8</span>
-<span aria-hidden="true" class="preset-emoji">❄️</span>
-<span class="preset-name">Sapporo</span>
-<span class="preset-sub">3 Nächte · 4 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="taipei" type="button">
-<span aria-hidden="true" class="preset-rank">9</span>
-<span aria-hidden="true" class="preset-emoji">🏮</span>
-<span class="preset-name">Taipeh</span>
-<span class="preset-sub">3 Nächte · 4 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="phuquoc" type="button">
-<span aria-hidden="true" class="preset-rank">10</span>
-<span aria-hidden="true" class="preset-emoji">🏝️</span>
-<span class="preset-name">Phu Quoc</span>
-<span class="preset-sub">4 Nächte · 6 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="dubai" type="button">
-<span aria-hidden="true" class="preset-rank">11</span>
-<span aria-hidden="true" class="preset-emoji">🏜️</span>
-<span class="preset-name">Dubai</span>
-<span class="preset-sub">4 Nächte · 5 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="paris" type="button">
-<span aria-hidden="true" class="preset-rank">12</span>
-<span aria-hidden="true" class="preset-emoji">🗼</span>
-<span class="preset-name">Paris</span>
-<span class="preset-sub">5 Nächte · 7 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="rome" type="button">
-<span aria-hidden="true" class="preset-rank">13</span>
-<span aria-hidden="true" class="preset-emoji">🏛️</span>
-<span class="preset-name">Rom</span>
-<span class="preset-sub">4 Nächte · 6 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="london" type="button">
-<span aria-hidden="true" class="preset-rank">14</span>
-<span aria-hidden="true" class="preset-emoji">🎡</span>
-<span class="preset-name">London</span>
-<span class="preset-sub">5 Nächte · 7 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="barcelona" type="button">
-<span aria-hidden="true" class="preset-rank">15</span>
-<span aria-hidden="true" class="preset-emoji">⛪</span>
-<span class="preset-name">Barcelona</span>
-<span class="preset-sub">4 Nächte · 6 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="switzerland" type="button">
-<span aria-hidden="true" class="preset-rank">16</span>
-<span aria-hidden="true" class="preset-emoji">🏔️</span>
-<span class="preset-name">Schweiz</span>
-<span class="preset-sub">5 Nächte · 7 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="singapore" type="button">
-<span aria-hidden="true" class="preset-rank">17</span>
-<span aria-hidden="true" class="preset-emoji">🦁</span>
-<span class="preset-name">Singapur</span>
-<span class="preset-sub">3 Nächte · 5 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="guam" type="button">
-<span aria-hidden="true" class="preset-rank">18</span>
-<span aria-hidden="true" class="preset-emoji">🌺</span>
-<span class="preset-name">Guam</span>
-<span class="preset-sub">3 Nächte · 5 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="hawaii" type="button">
-<span aria-hidden="true" class="preset-rank">19</span>
-<span aria-hidden="true" class="preset-emoji">🏄</span>
-<span class="preset-name">Hawaii</span>
-<span class="preset-sub">5 Nächte · 7 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="sydney" type="button">
-<span aria-hidden="true" class="preset-rank">20</span>
-<span aria-hidden="true" class="preset-emoji">🦘</span>
-<span class="preset-name">Sydney</span>
-<span class="preset-sub">4 Nächte · 6 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="newyork" type="button">
-<span aria-hidden="true" class="preset-rank">21</span>
-<span aria-hidden="true" class="preset-emoji">🗽</span>
-<span class="preset-name">New York</span>
-<span class="preset-sub">5 Nächte · 7 Tage</span>
-</button>
-<button aria-pressed="false" class="preset-btn" data-preset="custom" type="button">
-<span aria-hidden="true" class="preset-emoji">✏️</span>
+    <h2 class="card-title"><span class="num">1</span> Wohin gehst du?</h2>
+    <div class="region-chips" role="group" aria-label="Nach Region filtern">
+      <button type="button" class="region-chip is-active" data-region="all" aria-pressed="true">Alle</button>
+      <button type="button" class="region-chip" data-region="japan" aria-pressed="false">Japan</button>
+      <button type="button" class="region-chip" data-region="vietnam" aria-pressed="false">Vietnam</button>
+      <button type="button" class="region-chip" data-region="thailand" aria-pressed="false">Thailand</button>
+      <button type="button" class="region-chip" data-region="china" aria-pressed="false">Großchina</button>
+      <button type="button" class="region-chip" data-region="sea" aria-pressed="false">Südostasien</button>
+      <button type="button" class="region-chip" data-region="west" aria-pressed="false">Ozeanien &amp; Amerika</button>
+      <button type="button" class="region-chip" data-region="europe" aria-pressed="false">Europa</button>
+      <button type="button" class="region-chip" data-region="mideast" aria-pressed="false">Naher Osten</button>
+    </div>
+    <div class="preset-grid" role="group" aria-label="Voreingestelltes Reiseziel auswählen">
+      <button type="button" class="preset-btn" data-preset="tokyo" data-region="japan" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🗼</span>
+        <span class="preset-name">Tokio, Japan</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="osaka" data-region="japan" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🐙</span>
+        <span class="preset-name">Osaka</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="fukuoka" data-region="japan" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🍜</span>
+        <span class="preset-name">Fukuoka</span>
+        <span class="preset-sub">2 Nächte · 3 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="sapporo" data-region="japan" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">❄️</span>
+        <span class="preset-name">Sapporo</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="okinawa" data-region="japan" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏝️</span>
+        <span class="preset-name">Okinawa</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="kyoto" data-region="japan" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">⛩️</span>
+        <span class="preset-name">Kyoto</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="nagoya" data-region="japan" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏯</span>
+        <span class="preset-name">Nagoya</span>
+        <span class="preset-sub">2 Nächte · 3 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="danang" data-region="vietnam" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏖️</span>
+        <span class="preset-name">Da Nang</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="nhatrang" data-region="vietnam" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🌊</span>
+        <span class="preset-name">Nha Trang</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="phuquoc" data-region="vietnam" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏝️</span>
+        <span class="preset-name">Phu Quoc</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="hanoi" data-region="vietnam" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏮</span>
+        <span class="preset-name">Hanoi</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="hochiminh" data-region="vietnam" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🛵</span>
+        <span class="preset-name">Ho-Chi-Minh-Stadt</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="bangkok" data-region="thailand" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🐘</span>
+        <span class="preset-name">Bangkok</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="chiangmai" data-region="thailand" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🐉</span>
+        <span class="preset-name">Chiang Mai</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="phuket" data-region="thailand" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏝️</span>
+        <span class="preset-name">Phuket</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="taipei" data-region="china" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏮</span>
+        <span class="preset-name">Taipeh</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="hongkong" data-region="china" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🚋</span>
+        <span class="preset-name">Hongkong</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="macau" data-region="china" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🎰</span>
+        <span class="preset-name">Macau</span>
+        <span class="preset-sub">2 Nächte · 3 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="shanghai" data-region="china" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🌃</span>
+        <span class="preset-name">Shanghai</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="qingdao" data-region="china" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🍺</span>
+        <span class="preset-name">Qingdao</span>
+        <span class="preset-sub">2 Nächte · 3 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="singapore" data-region="sea" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🦁</span>
+        <span class="preset-name">Singapur</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="cebu" data-region="sea" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🐋</span>
+        <span class="preset-name">Cebu</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="boracay" data-region="sea" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏝️</span>
+        <span class="preset-name">Boracay</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="bali" data-region="sea" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🌴</span>
+        <span class="preset-name">Bali</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="kualalumpur" data-region="sea" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏙️</span>
+        <span class="preset-name">Kuala Lumpur</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="guam" data-region="west" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🌺</span>
+        <span class="preset-name">Guam</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="saipan" data-region="west" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏖️</span>
+        <span class="preset-name">Saipan</span>
+        <span class="preset-sub">3 Nächte · 4 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="hawaii" data-region="west" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏄</span>
+        <span class="preset-name">Hawaii</span>
+        <span class="preset-sub">5 Nächte · 6 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="newyork" data-region="west" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🗽</span>
+        <span class="preset-name">New York</span>
+        <span class="preset-sub">5 Nächte · 6 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="la" data-region="west" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🌴</span>
+        <span class="preset-name">Los Angeles</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="sydney" data-region="west" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🦘</span>
+        <span class="preset-name">Sydney</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="paris" data-region="europe" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🗼</span>
+        <span class="preset-name">Paris</span>
+        <span class="preset-sub">5 Nächte · 6 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="london" data-region="europe" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🎡</span>
+        <span class="preset-name">London</span>
+        <span class="preset-sub">5 Nächte · 6 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="rome" data-region="europe" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏛️</span>
+        <span class="preset-name">Rom</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="barcelona" data-region="europe" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">⛪</span>
+        <span class="preset-name">Barcelona</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="prague" data-region="europe" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏰</span>
+        <span class="preset-name">Prag</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="switzerland" data-region="europe" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏔️</span>
+        <span class="preset-name">Schweiz</span>
+        <span class="preset-sub">5 Nächte · 6 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="dubai" data-region="mideast" aria-pressed="false">
+        <span class="preset-emoji" aria-hidden="true">🏜️</span>
+        <span class="preset-name">Dubai</span>
+        <span class="preset-sub">4 Nächte · 5 Tage</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="custom" data-region="custom" aria-pressed="false">
+        <span aria-hidden="true" class="preset-emoji">✏️</span>
 <span class="preset-name">Brauch</span>
 <span class="preset-sub">Ihre eigenen Daten</span>
-</button>
-</div>
-<p class="preset-note">Die ersten 10 Reiseziele stammen aus dem Agoda-Ranking 2025 der bei koreanischen Reisenden beliebten Reisen; 11–21 sind beliebte Langstrecken- und teurere Ziele. Bei den Beträgen handelt es sich um Durchschnittswerte für die Zwischensaison. Ändern Sie diese entsprechend Ihrem eigenen Plan.</p>
-</section>
+      </button>
+    </div>
+    <p class="preset-note">38 beliebte Reiseziele nach Region sortiert. Tippe auf einen Regions-Chip zum Filtern — Beträge sind Mittelwerte der Nebensaison und jederzeit änderbar.</p>
+  </section>
+  <!-- city partner links -->
+  <section class="card citylinks-card" id="cityLinks" aria-labelledby="cityLinksTitle">
+    <div class="citylinks-head">
+      <h2 class="card-title" id="cityLinksTitle"><span class="num" aria-hidden="true">🔗</span> Partnerlinks für dieses Reiseziel</h2>
+      <span class="citylinks-city" id="cityLinksCity"></span>
+    </div>
+    <p class="citylinks-sub" id="cityLinksSub"></p>
+    <div class="citylinks-grid" id="cityLinksGrid"></div>
+    <p class="citylinks-note">Alle angezeigten Links sind Partnerlinks. Bei Buchung oder Anmeldung darüber erhalten wir ggf. eine Provision, ohne Aufpreis für dich.</p>
+  </section>
+
 <div class="calc-layout">
 <div class="form-col">
 <!-- 2. 인원 · 일정 -->
@@ -915,7 +1057,7 @@
 </div>
 <aside aria-label="Affiliate-Marketing-Leitfaden" class="disclosure" role="note">
 <span aria-hidden="true" class="info-dot">i</span>
-<p id="disclosureText">Die Tourlinks auf dieser Seite sind Teil unserer Marketingpartnerschaften Viator und MyRealTrip: Wenn Sie über diese buchen, erhalten wir eine kleine Provision, ohne dass Ihnen zusätzliche Kosten entstehen.</p>
+<p id="disclosureText">Die Tour-, Flug-, Unterkunfts- und eSIM-Links auf dieser Seite sind Teil von Partnerprogrammen mit KKday, Viator, GetYourGuide, MyRealTrip, Aviasales (Travelpayouts), Saily eSIM, Yesim eSIM und DiscoverCars. Bei einer Buchung oder Anmeldung über diese Links erhalten wir ggf. eine Provision, ohne Aufpreis für dich.</p>
 </aside>
 <div class="tour-grid">
 <a class="tour-card" data-dest="dubai" href="https://www.viator.com/tours/Dubai/Dubai-Desert-Safari-with-BBQ-Dinner/d828-31687P1?pid=P00339633&amp;mcid=42383&amp;medium=link&amp;campaign=naver-blog-wjdeo82" rel="sponsored nofollow noopener noreferrer" target="_blank">
@@ -1041,6 +1183,42 @@
         <span class="reco-more">Details ansehen <span class="reco-go" aria-hidden="true">→</span></span>
       </a>
     </div>
+      <a class="reco-aff" data-reco="aff-kkday" href="https://www.kkday.com/ko/?cid=29198" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Partner-Tipp</span>
+          <span class="reco-ico" aria-hidden="true">🎫</span>
+        </div>
+        <h3 class="reco-name">KKday</h3>
+        <p class="reco-desc">Eintrittstickets, lokale Touren, Flughafentransfers und Unterkünfte an einem Ort — besonders stark in Asiens Städten.</p>
+        <span class="reco-more">Details ansehen <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-viator" href="https://www.viator.com/?pid=P00339633&amp;mcid=42383&amp;medium=link&amp;campaign=travel-calc" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Partner-Tipp</span>
+          <span class="reco-ico" aria-hidden="true">🧭</span>
+        </div>
+        <h3 class="reco-name">Viator</h3>
+        <p class="reco-desc">Lokale Touren und Aktivitäten weltweit buchen — mit Bewertungen zum Vergleichen.</p>
+        <span class="reco-more">Details ansehen <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-aviasales" href="https://www.aviasales.com/?marker=827425" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Partner-Tipp</span>
+          <span class="reco-ico" aria-hidden="true">✈️</span>
+        </div>
+        <h3 class="reco-name">Aviasales</h3>
+        <p class="reco-desc">Internationale Flüge ab koreanischen Flughäfen über Airlines und Agenturen vergleichen und den besten Preis finden.</p>
+        <span class="reco-more">Details ansehen <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
+      <a class="reco-aff" data-reco="aff-yesim" href="https://yesim.tpx.lt/I3q0hCtC" target="_blank" rel="sponsored nofollow noopener">
+        <div class="reco-prod-top">
+          <span class="reco-badge reco-badge-aff">Partner-Tipp</span>
+          <span class="reco-ico" aria-hidden="true">📱</span>
+        </div>
+        <h3 class="reco-name">Yesim eSIM</h3>
+        <p class="reco-desc">Reise-eSIM mit Daten ab Ankunft — per App installieren, ohne SIM-Tausch.</p>
+        <span class="reco-more">Details ansehen <span class="reco-go" aria-hidden="true">→</span></span>
+      </a>
     <p class="reco-note">Hinweis: „Partner-Tipp“-Karten sind Affiliate-Links – wir erhalten ggf. eine kleine Provision, ohne Mehrkosten für dich. Die Vorlagen sind eigene digitale Produkte.</p>
   </section>
   <!-- RECO-ZONE:end -->
@@ -1064,7 +1242,7 @@
 <footer class="site-footer">
 <div class="wrap footer-inner">
 <p class="footer-brand">✈️ Reisebudgetrechner · kkultem Picks</p>
-<p class="footer-disclosure" id="footerDisclosure">Die Tourlinks auf dieser Seite sind Teil unserer Marketingpartnerschaften Viator und MyRealTrip: Wenn Sie über diese buchen, erhalten wir eine kleine Provision, ohne dass Ihnen zusätzliche Kosten entstehen.</p>
+<p class="footer-disclosure" id="footerDisclosure">Die Tour-, Flug-, Unterkunfts- und eSIM-Links auf dieser Seite sind Teil von Partnerprogrammen mit KKday, Viator, GetYourGuide, MyRealTrip, Aviasales (Travelpayouts), Saily eSIM, Yesim eSIM und DiscoverCars. Bei einer Buchung oder Anmeldung über diese Links erhalten wir ggf. eine Provision, ohne Aufpreis für dich.</p>
 <nav aria-label="Informationen zur Website" class="footer-links">
 <a href="../../about.html">Um</a><span aria-hidden="true">·</span><a href="../../privacy.html">Datenschutzrichtlinie</a>
 </nav>
@@ -1079,28 +1257,45 @@
   /* ---------- 여행지 프리셋 (현실적인 기본값, 모두 수정 가능) ---------- */
   /* misc는 'Ganze Gruppe insgesamt' 기준이라, 조사표의 1인 총액(기타)에 기본 2인을 곱해 넣었어요 */
   var PRESETS = {
-    tokyo:   { label: 'Tokio, Japan', sub: '3 Nächte · 4 Tage', emoji: '🗼', dest: '',       adults: 2, children: 0, nights: 3, flight: 380000, lodging: 180000, food: 50000, tours: 80000,  misc: 120000, buffer: 10 },
-    fukuoka: { label: 'Fukuoka',   sub: '2 Nächte · 3 Tage', emoji: '🍜', dest: '',       adults: 2, children: 0, nights: 2, flight: 250000, lodging: 180000, food: 75000, tours: 55000,  misc: 110000, buffer: 10 },
-    osaka:   { label: 'Osaka',     sub: '3 Nächte · 4 Tage', emoji: '🐙', dest: '',       adults: 2, children: 0, nights: 3, flight: 300000, lodging: 210000, food: 85000, tours: 115000, misc: 140000, buffer: 10 },
-    nhatrang:{ label: 'Nha Trang',     sub: '4 Nächte · 6 Tage', emoji: '🌊', dest: '',       adults: 2, children: 0, nights: 4, flight: 375000, lodging: 150000, food: 40000, tours: 90000,  misc: 110000, buffer: 10 },
-    bali:    { label: 'Bali',       sub: '4 Nächte · 6 Tage', emoji: '🌴', dest: '',       adults: 2, children: 0, nights: 4, flight: 650000, lodging: 225000, food: 55000, tours: 150000, misc: 230000, buffer: 15 },
-    danang:  { label: 'Da Nang',       sub: '4 Nächte · 6 Tage', emoji: '🏖️', dest: 'danang', adults: 2, children: 0, nights: 4, flight: 450000, lodging: 150000, food: 30000, tours: 120000, misc: 100000, buffer: 10 },
-    bangkok: { label: 'Bangkok',       sub: '3 Nächte · 5 Tage', emoji: '🐘', dest: '',       adults: 2, children: 0, nights: 3, flight: 450000, lodging: 155000, food: 40000, tours: 75000,  misc: 110000, buffer: 10 },
-    sapporo: { label: 'Sapporo',     sub: '3 Nächte · 4 Tage', emoji: '❄️', dest: '',       adults: 2, children: 0, nights: 3, flight: 430000, lodging: 220000, food: 75000, tours: 85000,  misc: 160000, buffer: 12 },
-    taipei:  { label: 'Taipeh',   sub: '3 Nächte · 4 Tage', emoji: '🏮', dest: '',       adults: 2, children: 0, nights: 3, flight: 350000, lodging: 175000, food: 50000, tours: 65000,  misc: 110000, buffer: 10 },
-    phuquoc: { label: 'Phu Quoc',     sub: '4 Nächte · 6 Tage', emoji: '🏝️', dest: '',       adults: 2, children: 0, nights: 4, flight: 425000, lodging: 170000, food: 40000, tours: 115000, misc: 110000, buffer: 10 },
-    dubai:   { label: 'Dubai',     sub: '4 Nächte · 5 Tage', emoji: '🏜️', dest: 'dubai',  adults: 2, children: 0, nights: 4, flight: 850000, lodging: 250000, food: 60000, tours: 250000, misc: 150000, buffer: 15 },
-    paris:      { label: 'Paris',           sub: '5 Nächte · 7 Tage', emoji: '🗼', dest: '', adults: 2, children: 0, nights: 5, flight: 1300000, lodging: 400000, food: 135000, tours: 200000, misc: 325000, buffer: 12 },
-    rome:       { label: 'Rom',           sub: '4 Nächte · 6 Tage', emoji: '🏛️', dest: '', adults: 2, children: 0, nights: 4, flight: 1175000, lodging: 350000, food: 110000, tours: 180000, misc: 260000, buffer: 12 },
-    london:     { label: 'London',           sub: '5 Nächte · 7 Tage', emoji: '🎡', dest: '', adults: 2, children: 0, nights: 5, flight: 1250000, lodging: 465000, food: 155000, tours: 160000, misc: 450000, buffer: 12 },
-    barcelona:  { label: 'Barcelona',        sub: '4 Nächte · 6 Tage', emoji: '⛪', dest: '', adults: 2, children: 0, nights: 4, flight: 1125000, lodging: 375000, food: 100000, tours: 165000, misc: 240000, buffer: 10 },
-    switzerland:{ label: 'Schweiz',          sub: '5 Nächte · 7 Tage', emoji: '🏔️', dest: '', adults: 2, children: 0, nights: 5, flight: 1350000, lodging: 480000, food: 145000, tours: 400000, misc: 900000, buffer: 15 },
-    singapore:  { label: 'Singapur',         sub: '3 Nächte · 5 Tage', emoji: '🦁', dest: '', adults: 2, children: 0, nights: 3, flight: 525000, lodging: 375000, food: 90000, tours: 160000, misc: 160000, buffer: 10 },
-    guam:       { label: 'Guam',            sub: '3 Nächte · 5 Tage', emoji: '🌺', dest: '', adults: 2, children: 0, nights: 3, flight: 525000, lodging: 450000, food: 90000, tours: 140000, misc: 325000, buffer: 12 },
-    hawaii:     { label: 'Hawaii',          sub: '5 Nächte · 7 Tage', emoji: '🏄', dest: '', adults: 2, children: 0, nights: 5, flight: 1100000, lodging: 615000, food: 150000, tours: 275000, misc: 475000, buffer: 15 },
-    sydney:     { label: 'Sydney',          sub: '4 Nächte · 6 Tage', emoji: '🦘', dest: '', adults: 2, children: 0, nights: 4, flight: 950000, lodging: 350000, food: 110000, tours: 200000, misc: 275000, buffer: 12 },
-    newyork:    { label: 'New York',           sub: '5 Nächte · 7 Tage', emoji: '🗽', dest: '', adults: 2, children: 0, nights: 5, flight: 1300000, lodging: 610000, food: 170000, tours: 275000, misc: 400000, buffer: 15 },
-    custom:  { label: 'Meine Reise',  sub: 'Brauch', emoji: '✏️', dest: '' }
+    tokyo: { label: "Tokio, Japan", sub: "3 Nächte · 4 Tage", emoji: "🗼", region: "japan", q: "Tokyo", kw: "Tokyo", dest: "tokyo", adults: 2, children: 0, nights: 3, flight: 380000, lodging: 180000, food: 50000, tours: 80000, misc: 120000, buffer: 10 },
+    osaka: { label: "Osaka", sub: "3 Nächte · 4 Tage", emoji: "🐙", region: "japan", q: "Osaka", kw: "Osaka", dest: "osaka", adults: 2, children: 0, nights: 3, flight: 300000, lodging: 210000, food: 85000, tours: 115000, misc: 140000, buffer: 10 },
+    fukuoka: { label: "Fukuoka", sub: "2 Nächte · 3 Tage", emoji: "🍜", region: "japan", q: "Fukuoka", kw: "Fukuoka", dest: "fukuoka", adults: 2, children: 0, nights: 2, flight: 250000, lodging: 180000, food: 75000, tours: 55000, misc: 110000, buffer: 10 },
+    sapporo: { label: "Sapporo", sub: "3 Nächte · 4 Tage", emoji: "❄️", region: "japan", q: "Sapporo", kw: "Sapporo", dest: "sapporo", adults: 2, children: 0, nights: 3, flight: 430000, lodging: 220000, food: 75000, tours: 85000, misc: 160000, buffer: 12 },
+    okinawa: { label: "Okinawa", sub: "3 Nächte · 4 Tage", emoji: "🏝️", region: "japan", q: "Okinawa", kw: "Okinawa", dest: "okinawa", adults: 2, children: 0, nights: 3, flight: 420000, lodging: 230000, food: 70000, tours: 90000, misc: 130000, buffer: 12 },
+    kyoto: { label: "Kyoto", sub: "3 Nächte · 4 Tage", emoji: "⛩️", region: "japan", q: "Kyoto", kw: "Kyoto", dest: "kyoto", adults: 2, children: 0, nights: 3, flight: 330000, lodging: 200000, food: 80000, tours: 100000, misc: 130000, buffer: 10 },
+    nagoya: { label: "Nagoya", sub: "2 Nächte · 3 Tage", emoji: "🏯", region: "japan", q: "Nagoya", kw: "Nagoya", dest: "nagoya", adults: 2, children: 0, nights: 2, flight: 320000, lodging: 170000, food: 65000, tours: 70000, misc: 120000, buffer: 10 },
+    danang: { label: "Da Nang", sub: "4 Nächte · 5 Tage", emoji: "🏖️", region: "vietnam", q: "Da Nang", kw: "Da Nang", dest: "danang", adults: 2, children: 0, nights: 4, flight: 450000, lodging: 150000, food: 30000, tours: 120000, misc: 100000, buffer: 10 },
+    nhatrang: { label: "Nha Trang", sub: "4 Nächte · 5 Tage", emoji: "🌊", region: "vietnam", q: "Nha Trang", kw: "Nha Trang", dest: "nhatrang", adults: 2, children: 0, nights: 4, flight: 375000, lodging: 150000, food: 40000, tours: 90000, misc: 110000, buffer: 10 },
+    phuquoc: { label: "Phu Quoc", sub: "4 Nächte · 5 Tage", emoji: "🏝️", region: "vietnam", q: "Phu Quoc", kw: "Phu Quoc", dest: "phuquoc", adults: 2, children: 0, nights: 4, flight: 425000, lodging: 170000, food: 40000, tours: 115000, misc: 110000, buffer: 10 },
+    hanoi: { label: "Hanoi", sub: "3 Nächte · 4 Tage", emoji: "🏮", region: "vietnam", q: "Hanoi", kw: "Hanoi", dest: "hanoi", adults: 2, children: 0, nights: 3, flight: 420000, lodging: 130000, food: 45000, tours: 90000, misc: 110000, buffer: 10 },
+    hochiminh: { label: "Ho-Chi-Minh-Stadt", sub: "3 Nächte · 4 Tage", emoji: "🛵", region: "vietnam", q: "Ho Chi Minh City", kw: "Ho Chi Minh City", dest: "hochiminh", adults: 2, children: 0, nights: 3, flight: 430000, lodging: 140000, food: 45000, tours: 95000, misc: 110000, buffer: 10 },
+    bangkok: { label: "Bangkok", sub: "3 Nächte · 4 Tage", emoji: "🐘", region: "thailand", q: "Bangkok", kw: "Bangkok", dest: "bangkok", adults: 2, children: 0, nights: 3, flight: 450000, lodging: 155000, food: 40000, tours: 75000, misc: 110000, buffer: 10 },
+    chiangmai: { label: "Chiang Mai", sub: "3 Nächte · 4 Tage", emoji: "🐉", region: "thailand", q: "Chiang Mai", kw: "Chiang Mai", dest: "chiangmai", adults: 2, children: 0, nights: 3, flight: 480000, lodging: 110000, food: 35000, tours: 80000, misc: 100000, buffer: 10 },
+    phuket: { label: "Phuket", sub: "4 Nächte · 5 Tage", emoji: "🏝️", region: "thailand", q: "Phuket", kw: "Phuket", dest: "phuket", adults: 2, children: 0, nights: 4, flight: 520000, lodging: 200000, food: 40000, tours: 130000, misc: 120000, buffer: 12 },
+    taipei: { label: "Taipeh", sub: "3 Nächte · 4 Tage", emoji: "🏮", region: "china", q: "Taipei", kw: "Taipei", dest: "taipei", adults: 2, children: 0, nights: 3, flight: 350000, lodging: 175000, food: 50000, tours: 65000, misc: 110000, buffer: 10 },
+    hongkong: { label: "Hongkong", sub: "3 Nächte · 4 Tage", emoji: "🚋", region: "china", q: "Hong Kong", kw: "Hong Kong", dest: "hongkong", adults: 2, children: 0, nights: 3, flight: 420000, lodging: 300000, food: 75000, tours: 80000, misc: 130000, buffer: 10 },
+    macau: { label: "Macau", sub: "2 Nächte · 3 Tage", emoji: "🎰", region: "china", q: "Macau", kw: "Macau", dest: "macau", adults: 2, children: 0, nights: 2, flight: 430000, lodging: 260000, food: 75000, tours: 70000, misc: 120000, buffer: 10 },
+    shanghai: { label: "Shanghai", sub: "3 Nächte · 4 Tage", emoji: "🌃", region: "china", q: "Shanghai", kw: "Shanghai", dest: "shanghai", adults: 2, children: 0, nights: 3, flight: 380000, lodging: 200000, food: 55000, tours: 80000, misc: 120000, buffer: 10 },
+    qingdao: { label: "Qingdao", sub: "2 Nächte · 3 Tage", emoji: "🍺", region: "china", q: "Qingdao", kw: "Qingdao", dest: "qingdao", adults: 2, children: 0, nights: 2, flight: 260000, lodging: 130000, food: 45000, tours: 60000, misc: 100000, buffer: 10 },
+    singapore: { label: "Singapur", sub: "3 Nächte · 4 Tage", emoji: "🦁", region: "sea", q: "Singapore", kw: "Singapore", dest: "singapore", adults: 2, children: 0, nights: 3, flight: 525000, lodging: 375000, food: 90000, tours: 160000, misc: 160000, buffer: 10 },
+    cebu: { label: "Cebu", sub: "4 Nächte · 5 Tage", emoji: "🐋", region: "sea", q: "Cebu", kw: "Cebu", dest: "cebu", adults: 2, children: 0, nights: 4, flight: 480000, lodging: 150000, food: 35000, tours: 100000, misc: 110000, buffer: 10 },
+    boracay: { label: "Boracay", sub: "4 Nächte · 5 Tage", emoji: "🏝️", region: "sea", q: "Boracay", kw: "Boracay", dest: "boracay", adults: 2, children: 0, nights: 4, flight: 520000, lodging: 220000, food: 40000, tours: 100000, misc: 120000, buffer: 12 },
+    bali: { label: "Bali", sub: "4 Nächte · 5 Tage", emoji: "🌴", region: "sea", q: "Bali", kw: "Bali", dest: "bali", adults: 2, children: 0, nights: 4, flight: 650000, lodging: 225000, food: 55000, tours: 150000, misc: 230000, buffer: 15 },
+    kualalumpur: { label: "Kuala Lumpur", sub: "3 Nächte · 4 Tage", emoji: "🏙️", region: "sea", q: "Kuala Lumpur", kw: "Kuala Lumpur", dest: "kualalumpur", adults: 2, children: 0, nights: 3, flight: 550000, lodging: 160000, food: 40000, tours: 90000, misc: 120000, buffer: 10 },
+    guam: { label: "Guam", sub: "3 Nächte · 4 Tage", emoji: "🌺", region: "west", q: "Guam", kw: "Guam", dest: "guam", adults: 2, children: 0, nights: 3, flight: 525000, lodging: 450000, food: 90000, tours: 140000, misc: 325000, buffer: 12 },
+    saipan: { label: "Saipan", sub: "3 Nächte · 4 Tage", emoji: "🏖️", region: "west", q: "Saipan", kw: "Saipan", dest: "saipan", adults: 2, children: 0, nights: 3, flight: 550000, lodging: 480000, food: 90000, tours: 120000, misc: 300000, buffer: 12 },
+    hawaii: { label: "Hawaii", sub: "5 Nächte · 6 Tage", emoji: "🏄", region: "west", q: "Honolulu", kw: "Honolulu", dest: "hawaii", adults: 2, children: 0, nights: 5, flight: 1100000, lodging: 615000, food: 150000, tours: 275000, misc: 475000, buffer: 15 },
+    newyork: { label: "New York", sub: "5 Nächte · 6 Tage", emoji: "🗽", region: "west", q: "New York", kw: "New York", dest: "newyork", adults: 2, children: 0, nights: 5, flight: 1300000, lodging: 610000, food: 170000, tours: 275000, misc: 400000, buffer: 15 },
+    la: { label: "Los Angeles", sub: "4 Nächte · 5 Tage", emoji: "🌴", region: "west", q: "Los Angeles", kw: "Los Angeles", dest: "la", adults: 2, children: 0, nights: 4, flight: 1150000, lodging: 420000, food: 150000, tours: 230000, misc: 380000, buffer: 12 },
+    sydney: { label: "Sydney", sub: "4 Nächte · 5 Tage", emoji: "🦘", region: "west", q: "Sydney", kw: "Sydney", dest: "sydney", adults: 2, children: 0, nights: 4, flight: 950000, lodging: 350000, food: 110000, tours: 200000, misc: 275000, buffer: 12 },
+    paris: { label: "Paris", sub: "5 Nächte · 6 Tage", emoji: "🗼", region: "europe", q: "Paris", kw: "Paris", dest: "paris", adults: 2, children: 0, nights: 5, flight: 1300000, lodging: 400000, food: 135000, tours: 200000, misc: 325000, buffer: 12 },
+    london: { label: "London", sub: "5 Nächte · 6 Tage", emoji: "🎡", region: "europe", q: "London", kw: "London", dest: "london", adults: 2, children: 0, nights: 5, flight: 1250000, lodging: 465000, food: 155000, tours: 160000, misc: 450000, buffer: 12 },
+    rome: { label: "Rom", sub: "4 Nächte · 5 Tage", emoji: "🏛️", region: "europe", q: "Rome", kw: "Rome", dest: "rome", adults: 2, children: 0, nights: 4, flight: 1175000, lodging: 350000, food: 110000, tours: 180000, misc: 260000, buffer: 12 },
+    barcelona: { label: "Barcelona", sub: "4 Nächte · 5 Tage", emoji: "⛪", region: "europe", q: "Barcelona", kw: "Barcelona", dest: "barcelona", adults: 2, children: 0, nights: 4, flight: 1125000, lodging: 375000, food: 100000, tours: 165000, misc: 240000, buffer: 10 },
+    prague: { label: "Prag", sub: "4 Nächte · 5 Tage", emoji: "🏰", region: "europe", q: "Prague", kw: "Prague", dest: "prague", adults: 2, children: 0, nights: 4, flight: 1150000, lodging: 220000, food: 90000, tours: 120000, misc: 220000, buffer: 10 },
+    switzerland: { label: "Schweiz", sub: "5 Nächte · 6 Tage", emoji: "🏔️", region: "europe", q: "Interlaken", kw: "Interlaken", dest: "switzerland", adults: 2, children: 0, nights: 5, flight: 1350000, lodging: 480000, food: 145000, tours: 400000, misc: 900000, buffer: 15 },
+    dubai: { label: "Dubai", sub: "4 Nächte · 5 Tage", emoji: "🏜️", region: "mideast", q: "Dubai", kw: "Dubai", dest: "dubai", adults: 2, children: 0, nights: 4, flight: 850000, lodging: 250000, food: 60000, tours: 250000, misc: 150000, buffer: 15 },
+    custom: { label: "Brauch", sub: "Ihre eigenen Daten", emoji: '✏️', region: 'custom', q: '', kw: '', dest: '', adults: 2, children: 0, nights: 4, flight: 0, lodging: 0, food: 0, tours: 0, misc: 0, buffer: 10 }
   };
 
   var MONEY_KEYS = ['flight', 'lodging', 'food', 'tours', 'misc'];
@@ -1247,6 +1442,7 @@
     }
 
     highlightTours();
+    renderCityLinks(key);
     update();
   }
 
@@ -1356,6 +1552,83 @@
   });
 
   $('copyBtn').addEventListener('click', copySummary);
+
+
+  /* ---------- 도시 맞춤 제휴 링크 ---------- */
+  var CL_HOTELS = {"fukuoka": [{"name": "Miyako Hotel Hakata", "url": "https://myrealt.rip/1Lljdc4"}, {"name": "Grand Hyatt Fukuoka", "url": "https://myrealt.rip/1Llkg54"}], "danang": [{"name": "InterContinental Danang Sun Peninsula", "url": "https://myrealt.rip/1Llkt62"}, {"name": "Hyatt Regency Danang", "url": "https://myrealt.rip/1Lll3eb"}], "osaka": [{"name": "Swissôtel Nankai Osaka", "url": "https://myrealt.rip/1LllCaa"}, {"name": "Hotel New Hankyu Osaka Annex", "url": "https://myrealt.rip/1LllNd2"}]};
+  var CL_LABELS = {
+    flight: "Günstige Flüge",
+    kkday: "Tickets, Touren & Unterkünfte",
+    gyg: "Aktivitäten & Eintrittstickets",
+    viator: "Touren vor Ort",
+    saily: "eSIM & Daten",
+    yesim: "Reise-eSIM",
+    cars: "Mietwagen"
+  };
+  var CL_TEXT = { sub: "Flüge, Unterkünfte, Tickets, Touren und eSIM für {city} an einem Ort. Alle Links sind Partnerlinks — wir erhalten ggf. eine Provision, für dich ändert sich der Preis nicht.", custom: "Wähle ein Reiseziel, dann erscheinen hier die passenden Links. Sieh dir auch die Partnerkarten unten an." };
+
+  function clEsc(v) {
+    return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function buildCityLinks(key) {
+    var p = PRESETS[key] || PRESETS.custom;
+    var plain = key === 'custom' || !p.q;
+    var q = encodeURIComponent(p.q || '');
+    var kw = encodeURIComponent(p.kw || '');
+    var items = [];
+    if (plain) {
+      items.push({ cls: 'flight', ico: '✈️', label: CL_LABELS.flight, prov: 'Aviasales', href: 'https://www.aviasales.com/?marker=827425' });
+      items.push({ cls: 'kkday', ico: '🎫', label: CL_LABELS.kkday, prov: 'KKday', href: 'https://www.kkday.com/ko/?cid=29198' });
+      items.push({ cls: 'gyg', ico: '🎡', label: CL_LABELS.gyg, prov: 'GetYourGuide', href: 'https://gyg.me/Eh0uVlAM' });
+      items.push({ cls: 'viator', ico: '🧭', label: CL_LABELS.viator, prov: 'Viator', href: 'https://www.viator.com/?pid=P00339633&mcid=42383&medium=link&campaign=travel-calc' });
+      items.push({ cls: 'saily', ico: '📶', label: CL_LABELS.saily, prov: 'Saily eSIM', href: 'https://go.saily.site/aff_c?offer_id=101&aff_id=18791' });
+      items.push({ cls: 'yesim', ico: '📱', label: CL_LABELS.yesim, prov: 'Yesim', href: 'https://yesim.tpx.lt/I3q0hCtC' });
+      items.push({ cls: 'cars', ico: '🚗', label: CL_LABELS.cars, prov: 'DiscoverCars', href: 'https://www.discovercars.com/?a_aid=kkultem' });
+      return items;
+    }
+    items.push({ cls: 'flight', ico: '✈️', label: CL_LABELS.flight, prov: 'Aviasales', href: 'https://www.aviasales.com/?marker=827425' });
+    items.push({ cls: 'kkday', ico: '🎫', label: CL_LABELS.kkday, prov: 'KKday', href: 'https://www.kkday.com/ko/search?keyword=' + kw + '&cid=29198' });
+    items.push({ cls: 'gyg', ico: '🎡', label: CL_LABELS.gyg, prov: 'GetYourGuide', href: 'https://www.getyourguide.com/s/?q=' + q + '&partner_id=LM5IIFO' });
+    items.push({ cls: 'viator', ico: '🧭', label: CL_LABELS.viator, prov: 'Viator', href: 'https://www.viator.com/searchResults/all?text=' + q + '&pid=P00339633&mcid=42383&medium=link&campaign=travel-calc' });
+    items.push({ cls: 'saily', ico: '📶', label: CL_LABELS.saily, prov: 'Saily eSIM', href: 'https://go.saily.site/aff_c?offer_id=101&aff_id=18791' });
+    items.push({ cls: 'yesim', ico: '📱', label: CL_LABELS.yesim, prov: 'Yesim', href: 'https://yesim.tpx.lt/I3q0hCtC' });
+    items.push({ cls: 'cars', ico: '🚗', label: CL_LABELS.cars, prov: 'DiscoverCars', href: 'https://www.discovercars.com/?a_aid=kkultem' });
+    (CL_HOTELS[key] || []).forEach(function (h) {
+      items.push({ cls: 'hotel', ico: '🏨', label: h.name, prov: 'MyRealTrip', href: h.url });
+    });
+    return items;
+  }
+
+  function renderCityLinks(key) {
+    var grid = $('cityLinksGrid');
+    if (!grid) return;
+    var p = PRESETS[key] || PRESETS.custom;
+    var plain = key === 'custom' || !p.q;
+    $('cityLinksCity').textContent = p.emoji + ' ' + p.label;
+    $('cityLinksSub').textContent = plain ? CL_TEXT.custom : CL_TEXT.sub.replace('{city}', p.label);
+    grid.innerHTML = buildCityLinks(key).map(function (it) {
+      return '<a class="clink clink-' + it.cls + '" href="' + it.href + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' +
+        '<span class="clink-ico" aria-hidden="true">' + it.ico + '</span>' +
+        '<span class="clink-txt"><span class="clink-label">' + clEsc(it.label) + '</span><span class="clink-prov">' + clEsc(it.prov) + '</span></span>' +
+        '</a>';
+    }).join('');
+  }
+
+  document.querySelectorAll('.region-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var region = chip.getAttribute('data-region');
+      document.querySelectorAll('.region-chip').forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        var r = btn.getAttribute('data-region');
+        btn.hidden = !(region === 'all' || r === region || r === 'custom');
+      });
+    });
+  });
 
   /* ---------- 시작 ---------- */
   applyPreset('danang');

@@ -874,6 +874,41 @@
       .reco-zone.wrap{ padding-top: 52px; }
     }
 </style>
+<style id="mhdr-fix">
+    .kk-studio-banner-inner { padding-left: 18px; padding-right: 18px; }
+    /* mobile header fix: brand and nav never overlap (2-row layout at <=640px) */
+    @media (max-width: 640px) {
+      .header-inner {
+        height: auto;
+        min-height: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 0;
+        column-gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 6px;
+      }
+      .brand { flex: 0 0 auto; gap: 9px; min-width: 0; max-width: 100%; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark .ico { width: 19px; height: 19px; }
+      .brand-name { font-size: 16.5px; line-height: 1.2; }
+      .brand-tag { display: none; }
+      .top-nav {
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .top-nav::-webkit-scrollbar { display: none; }
+      .top-nav a { flex: 0 0 auto; padding: 6px 9px; font-size: 13.5px; line-height: 1.25; white-space: nowrap; }
+    }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">सामग्री पर जाएं</a>
@@ -978,8 +1013,8 @@
 <span class="cat-badge">यात्रा</span>
 </div>
 <h4>यात्रा बजट कैलकुलेटर</h4>
-<p class="card-desc">21 लोकप्रिय गंतव्यों के लिए उड़ान, होटल, भोजन, पर्यटन और बफ़र — कुल और प्रति व्यक्ति।</p>
-<ul class="card-points"><li>21 गंतव्य प्रीसेट</li><li>परिवार या अकेले</li></ul>
+<p class="card-desc">38 लोकप्रिय गंतव्यों के लिए उड़ान, होटल, भोजन, पर्यटन और बफ़र — कुल और प्रति व्यक्ति।</p>
+<ul class="card-points"><li>38 गंतव्य प्रीसेट</li><li>परिवार या अकेले</li></ul>
 <div class="card-foot">
 <span class="cta-btn">कैलकुलेटर खोलें <span aria-hidden="true" class="cta-arrow">→</span></span>
 <span class="card-meta">मुफ़्त · 30 सेकंड</span>
