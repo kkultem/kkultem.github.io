@@ -65,8 +65,8 @@
       view: 'supplier',
       sup: 'all',
       q: '',
-      sub: null,          /* { type:'item'|'sup'|'recv'|'msg', ... } */
-      confirmDel: '',
+      sub: null,          /* { type:'item'|'sup'|'recv'|'msg'|'confirm', ... } */
+      confirmBack: null,  /* 확인 모달을 취소했을 때 되돌아갈 입력 화면 */
       flash: null,        /* { kind:'warn'|'ok'|'blue', text:'' } */
       recv: null          /* { orderId, qty:{idx:val}, price:{idx:val} } */
     },
@@ -925,6 +925,11 @@
       + '.kso-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}'
       + '.kso-sec{margin-top:10px}'
       + '.kso-foot{display:flex;gap:6px;margin-top:12px;align-items:center;flex-wrap:wrap}'
+      + '.kso-confirm{max-width:440px}'
+      + '.kso-danger-solid{background:#B42318;border-color:#B42318;color:#fff}'
+      + '.kso-toast{display:inline-flex;align-items:center;gap:10px}'
+      + '.kso-toast[hidden]{display:none}'
+      + '.kso-toast-act{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}'
       + '.kso-grow{flex:1;min-width:0}'
       + '.kso-toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1800;background:#0B1020;color:#fff;border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:700;max-width:min(92vw,430px);box-shadow:0 12px 30px -10px rgba(0,0,0,.5);text-align:center}'
       + '.kso-toast[hidden]{display:none}'
@@ -1184,7 +1189,7 @@
       + '<pre class="kso-msg" id="ksoMsg-' + esc(sid) + '">' + esc(msg) + '</pre>'
       + '<div class="kso-bacts2">'
       + '<button type="button" class="kso-btn sm kso-soft" data-kso-act="bundle-copy" data-id="' + esc(sid) + '">📋 ' + esc(L('문구 복사', 'Copy message')) + '</button>'
-      + '<a class="kso-btn sm" href="' + esc(smsHref(sup ? sup.phone : '', msg)) + '" data-kso-act="bundle-sms" data-id="' + esc(sid) + '">💬 ' + esc(L('문자 보내기', 'Send SMS')) + '</a>'
+      + '<button type="button" class="kso-btn sm" data-kso-act="bundle-sms" data-id="' + esc(sid) + '">💬 ' + esc(L('문자 보내기', 'Send SMS')) + '</button>'
       + '<button type="button" class="kso-btn sm kso-primary" data-kso-act="bundle-confirm" data-id="' + esc(sid) + '">✅ ' + esc(L('발주 확정 → 입고 대기', 'Confirm → awaiting delivery')) + '</button>'
       + '</div>'
       + '<div class="kso-hs" style="margin-top:6px">' + esc(L('확정하면 오늘 발주로 기록되고 배송 예정일(' + fmtDate(addDays(todayYmd(), 1), false) + ')이 자동 계산돼요. 문자는 사장님이 직접 보내요.', 'Confirming records today’s order and sets the delivery date (' + fmtDate(addDays(todayYmd(), 1), false) + '). Messages are sent by you, never automatically.')) + '</div>'
@@ -1244,6 +1249,7 @@
       + '<button type="button" class="kso-btn sm kso-soft" data-kso-act="recv-partial" data-id="' + esc(o.id) + '">✏️ ' + esc(L('일부 입고 / 누락', 'Partial / short')) + '</button>'
       + '<button type="button" class="kso-btn sm ' + (late ? 'kso-danger' : '') + '" data-kso-act="recv-late" data-id="' + esc(o.id) + '">⏰ ' + esc(L('미도착(지연)', 'Not arrived (late)')) + '</button>'
       + (part ? '<button type="button" class="kso-btn sm kso-danger" data-kso-act="short-msg" data-id="' + esc(o.id) + '">📋 ' + esc(L('누락 재요청 문자', 'Short re-request')) + '</button>' : '')
+      + '<button type="button" class="kso-btn sm" data-kso-act="recv-cancel" data-id="' + esc(o.id) + '">↩️ ' + esc(L('입고 대기 취소', 'Cancel order')) + '</button>'
       + '</div></div>';
   }
   function receiveHTML() {
@@ -1275,7 +1281,26 @@
     if (s.type === 'sup') return supSubHTML(s);
     if (s.type === 'recv') return recvSubHTML(s);
     if (s.type === 'msg') return msgSubHTML(s);
+    if (s.type === 'confirm') return confirmSubHTML(s);
     return '';
+  }
+  function confirmSubHTML(s) {
+    return '<div class="kso-subwrap" data-kso-act="sub-backdrop"><div class="kso-subc kso-confirm" role="alertdialog" aria-modal="true" aria-label="' + esc(s.title || L('확인', 'Confirm')) + '">'
+      + '<h3>❓ ' + esc(s.title || L('확인', 'Confirm')) + '</h3>'
+      + (s.text ? '<div class="kso-subt" style="white-space:pre-line;font-size:12.5px;color:#252C3B;line-height:1.55">' + esc(s.text) + '</div>' : '')
+      + '<div class="kso-foot"><span class="kso-grow"></span>'
+      + '<button type="button" class="kso-btn" data-kso-act="confirm-cancel">' + esc(L('취소', 'Cancel')) + '</button>'
+      + '<button type="button" class="kso-btn ' + (s.danger ? 'kso-danger-solid' : 'kso-primary') + '" data-kso-act="confirm-ok">' + esc(s.okLabel || L('확인', 'Confirm')) + '</button>'
+      + '</div></div></div>';
+  }
+  /* 모든 추가·수정 저장·삭제는 이 확인 모달을 거친다 (취소하면 하던 입력은 그대로 남아요) */
+  function askConfirm(o) {
+    var prev = (st.ui.sub && st.ui.sub.type !== 'confirm') ? st.ui.sub : (st.ui.confirmBack || null);
+    setTimeout(function () {
+      st.ui.confirmBack = prev;
+      st.ui.sub = { type: 'confirm', title: o.title, text: o.text || '', okLabel: o.okLabel || '', danger: !!o.danger, run: o.run };
+      render();
+    }, 0);
   }
   function optSup(selected) {
     var h = '<option value="">' + esc(L('거래처 미지정', 'No supplier')) + '</option>';
@@ -1307,9 +1332,7 @@
       + '<label class="kso-field">' + esc(L('발주 기준 (이하면 자동)', 'Reorder point (at or below)')) + '<input class="kso-in" id="ksoFReorder" type="number" min="0" step="0.1" inputmode="decimal" data-kso-field="reorderAt" value="' + esc(d.reorderAt) + '"></label>'
       + '<label class="kso-field">' + esc(L('기본 발주 수량 (발주 단위)', 'Default order qty (order units)')) + '<input class="kso-in" id="ksoFOrderQty" type="number" min="1" step="1" inputmode="numeric" data-kso-field="orderQty" value="' + esc(d.orderQty) + '"></label></div>'
       + '<div class="kso-foot">'
-      + (isNew ? '' : (st.ui.confirmDel === 'item:' + s.id
-        ? '<button type="button" class="kso-btn kso-danger" data-kso-act="item-del" data-id="' + esc(s.id) + '">' + esc(L('정말 삭제? 한 번 더 누르세요', 'Really delete? Tap again')) + '</button>'
-        : '<button type="button" class="kso-btn kso-danger" data-kso-act="item-del-ask" data-id="' + esc(s.id) + '">' + esc(L('삭제', 'Delete')) + '</button>'))
+      + (isNew ? '' : '<button type="button" class="kso-btn kso-danger" data-kso-act="item-del" data-id="' + esc(s.id) + '">' + esc(L('삭제', 'Delete')) + '</button>')
       + '<span class="kso-grow"></span>'
       + '<button type="button" class="kso-btn" data-kso-act="sub-close">' + esc(L('취소', 'Cancel')) + '</button>'
       + '<button type="button" class="kso-btn kso-primary" data-kso-act="item-save">' + esc(L('저장', 'Save')) + '</button>'
@@ -1327,9 +1350,7 @@
       + '<label class="kso-field">' + esc(L('최소주문금액 (MOQ, 원)', 'Minimum order (MOQ, KRW)')) + '<input class="kso-in" id="ksoGMoq" type="number" min="0" step="1000" inputmode="numeric" data-kso-field="moq" value="' + esc(d.moq) + '"><span class="kso-hs">' + esc(L('0이면 제한 없음', '0 = no minimum')) + '</span></label></div>'
       + '<label class="kso-field kso-sec">' + esc(L('메모 (한글)', 'Note')) + '<input class="kso-in" id="ksoGMemo" data-kso-field="memo" value="' + esc(d.memo) + '" maxlength="120" placeholder="' + esc(L('예: 오후 3시 마감 · 다음 날 배송', 'e.g. cut-off 3 PM · next-day delivery')) + '"></label>'
       + '<div class="kso-foot">'
-      + (isNew ? '' : (st.ui.confirmDel === 'sup:' + s.id
-        ? '<button type="button" class="kso-btn kso-danger" data-kso-act="sup-del" data-id="' + esc(s.id) + '">' + esc(L('정말 삭제? 한 번 더 누르세요', 'Really delete? Tap again')) + '</button>'
-        : '<button type="button" class="kso-btn kso-danger" data-kso-act="sup-del-ask" data-id="' + esc(s.id) + '">' + esc(L('삭제', 'Delete')) + '</button>'))
+      + (isNew ? '' : '<button type="button" class="kso-btn kso-danger" data-kso-act="sup-del" data-id="' + esc(s.id) + '">' + esc(L('삭제', 'Delete')) + '</button>')
       + '<span class="kso-grow"></span>'
       + '<button type="button" class="kso-btn" data-kso-act="sub-close">' + esc(L('취소', 'Cancel')) + '</button>'
       + '<button type="button" class="kso-btn kso-primary" data-kso-act="sup-save">' + esc(L('저장', 'Save')) + '</button>'
@@ -1377,7 +1398,8 @@
   /* 토스트 · 클립보드                                                     */
   /* ------------------------------------------------------------------ */
   var toastTimer = null;
-  function toast(msg, kind) {
+  var toastAction = null;
+  function toast(msg, kind, action) {
     var el = document.getElementById('ksoToast');
     if (!el) {
       var host = document.getElementById('ksoRoot') || document.body;
@@ -1386,11 +1408,12 @@
       el.className = 'kso-toast';
       host.appendChild(el);
     }
-    el.textContent = msg;
+    el.innerHTML = '<span class="kso-toast-t">' + esc(msg) + '</span>' + (action ? '<button type="button" class="kso-toast-act" data-kso-act="toast-act">' + esc(action.label) + '</button>' : '');
     el.hidden = false;
     el.style.background = kind === 'err' ? '#B42318' : '#0B1020';
+    toastAction = action ? action.run : null;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+    toastTimer = setTimeout(function () { el.hidden = true; toastAction = null; }, action ? 5200 : 2600);
   }
   function copyText(text) {
     return new Promise(function (resolve) {
@@ -1441,16 +1464,16 @@
     st.lang = detectLang();
     st.open = true;
     st.ui.sub = null;
+    st.ui.confirmBack = null;
     st.ui.recv = null;
-    st.ui.confirmDel = '';
     lockScroll(true);
     render();
   }
   function close() {
     st.open = false;
     st.ui.sub = null;
+    st.ui.confirmBack = null;
     st.ui.recv = null;
-    st.ui.confirmDel = '';
     st.ui.flash = null;
     lockScroll(false);
     render();
@@ -1521,12 +1544,12 @@
     var v = el.getAttribute('data-v') || '';
 
     if (act === 'backdrop') { if (t === el) close(); return; }
-    if (act === 'sub-backdrop') { if (t === el) { st.ui.sub = null; st.ui.recv = null; st.ui.confirmDel = ''; render(); } return; }
+    if (act === 'sub-backdrop') { if (t === el) { st.ui.sub = null; st.ui.confirmBack = null; st.ui.recv = null; render(); } return; }
 
     switch (act) {
       case 'open': open(); break;
       case 'close': close(); break;
-      case 'tab': st.ui.tab = v; st.ui.flash = null; st.ui.confirmDel = ''; render(); break;
+      case 'tab': st.ui.tab = v; st.ui.flash = null;  render(); break;
       case 'view': st.ui.view = v; render(); break;
       case 'sup-pick': st.ui.sup = id; render(); break;
       case 'q-clear': st.ui.q = ''; render(); break;
@@ -1535,12 +1558,16 @@
         var it = findItem(id);
         if (!it) break;
         var d = Number(v) || 0;
-        var step = 1;
-        it.stock = Math.max(0, round2(Number(it.stock || 0) + d * step));
+        var prevStock = Number(it.stock || 0);
+        var nextStock = Math.max(0, round2(prevStock + d));
+        if (nextStock === prevStock) break;
+        it.stock = nextStock;
         save();
         render();
+        toast(L('재고 ' + qtyText(prevStock) + ' → ' + qtyText(nextStock) + itemUnit(it), 'Stock ' + qtyText(prevStock) + ' → ' + qtyText(nextStock) + ' ' + itemUnit(it)), '', { label: L('되돌리기', 'Undo'), run: function () { var x = findItem(id); if (!x) return; x.stock = prevStock; save(); render(); toast(L('재고를 되돌렸어요.', 'Stock restored.')); } });
         break;
       }
+      case 'toast-act': { var fnT = toastAction; toastAction = null; var tEl = document.getElementById('ksoToast'); if (tEl) tEl.hidden = true; if (typeof fnT === 'function') { try { fnT(); } catch (e) {} } break; }
       case 'manual-toggle': toggleManual(id); render(); break;
 
       case 'line-step': {
@@ -1561,13 +1588,38 @@
         break;
       }
       case 'bundle-sms': {
-        var ord = confirmOrder(id);
-        if (ord) { toast(L('발주 확정 → 입고 대기 (배송 예정 ' + fmtDate(ord.deliveryDue, false) + ') · 문자 앱에서 보내기를 눌러 주세요', 'Order confirmed → awaiting delivery ' + fmtDate(ord.deliveryDue, false) + ' · press send in your SMS app')); setTimeout(render, 400); }
+        var bSms = null;
+        buildBundles().forEach(function (x) { if ((x.supplierId || '') === (id || '')) bSms = x; });
+        if (!bSms || !bSms.lines.length) { toast(L('보낼 품목이 없어요.', 'Nothing to order.')); break; }
+        var hrefSms = smsHref(bSms.supplier ? bSms.supplier.phone : '', bundleMessage(bSms));
+        var supSms = bSms.supplier;
+        askConfirm({
+          title: L('발주 확정 + 문자 보내기', 'Confirm order + send SMS'),
+          text: supName(supSms) + '\n' + L('자동 ' + bSms.autoLines.length + ' · 수동 ' + bSms.manualLines.length + ' 품목 · 합계 ' + money(bSms.total), 'auto ' + bSms.autoLines.length + ' · manual ' + bSms.manualLines.length + ' · total ' + money(bSms.total)) + '\n' + L('발주를 확정하고 문자 앱을 열까요?', 'Confirm the order and open your SMS app?'),
+          okLabel: L('발주 확정 · 문자 열기', 'Confirm · open SMS'),
+          run: function () {
+            var ord = confirmOrder(id);
+            if (ord) {
+              toast(L('발주 확정 → 입고 대기 (배송 예정 ' + fmtDate(ord.deliveryDue, false) + ') · 문자 앱에서 보내기를 눌러 주세요', 'Order confirmed → awaiting delivery ' + fmtDate(ord.deliveryDue, false) + ' · press send in your SMS app'));
+              try { window.location.href = hrefSms; } catch (e) {}
+            }
+          }
+        });
         break;
       }
       case 'bundle-confirm': {
-        var ord2 = confirmOrder(id);
-        if (ord2) { toast(L('발주 확정 → 입고 대기로 옮겼어요 · 배송 예정 ' + fmtDate(ord2.deliveryDue, false), 'Order confirmed → awaiting delivery ' + fmtDate(ord2.deliveryDue, false))); render(); }
+        var bC = null;
+        buildBundles().forEach(function (x) { if ((x.supplierId || '') === (id || '')) bC = x; });
+        if (!bC || !bC.lines.length) { toast(L('보낼 품목이 없어요.', 'Nothing to order.')); break; }
+        askConfirm({
+          title: L('발주 확정 확인', 'Confirm order'),
+          text: supName(bC.supplier) + '\n' + L('자동 ' + bC.autoLines.length + ' · 수동 ' + bC.manualLines.length + ' 품목 · 합계 ' + money(bC.total), 'auto ' + bC.autoLines.length + ' · manual ' + bC.manualLines.length + ' · total ' + money(bC.total)) + '\n' + L('이 발주를 확정하고 입고 대기로 옮길까요?', 'Confirm this order and move it to awaiting delivery?'),
+          okLabel: L('발주 확정', 'Confirm order'),
+          run: function () {
+            var ord2 = confirmOrder(id);
+            if (ord2) toast(L('발주 확정 → 입고 대기로 옮겼어요 · 배송 예정 ' + fmtDate(ord2.deliveryDue, false), 'Order confirmed → awaiting delivery ' + fmtDate(ord2.deliveryDue, false)));
+          }
+        });
         break;
       }
 
@@ -1575,12 +1627,44 @@
         var o = findOrder(id);
         if (!o) break;
         if (!orderShortLines(o).length) { toast(L('이미 입고 완료됐어요.', 'Already received.')); break; }
-        var res = applyReceipt(o, null);
-        st.ui.flash = res.warnings.length
-          ? { kind: 'warn', text: '⚠️ ' + L('단가 인상 경고: ', 'Price alert: ') + res.warnings.join(', ') }
-          : { kind: 'ok', text: '✅ ' + L('입고 완료 — 재고에 반영했어요.', 'Received — stock updated.') };
-        render();
-        toast(res.warnings.length ? L('입고 완료 · ⚠️ 단가 인상 경고: ', 'Received · ⚠️ Price alert: ') + res.warnings.join(', ') : L('입고 완료 — 재고에 반영했어요.', 'Received — stock updated.'));
+        var linesAll = orderShortLines(o);
+        var sumAll = linesAll.reduce(function (a, l) { return a + round2(l.qty - (l.receivedQty || 0)); }, 0);
+        askConfirm({
+          title: L('전체 입고 확인', 'Confirm receive all'),
+          text: supName(findSup(o.supplierId)) + ' · ' + (o.no || '') + '\n' + L('남은 ' + linesAll.length + '품목 · ' + qtyText(sumAll) + ' 전체를 입고 처리하고 재고에 반영할까요?', 'Receive all remaining ' + linesAll.length + ' item(s) and add them to stock?'),
+          okLabel: L('전체 입고', 'Receive all'),
+          run: function () {
+            var res = applyReceipt(o, null);
+            st.ui.flash = res.warnings.length
+              ? { kind: 'warn', text: '⚠️ ' + L('단가 인상 경고: ', 'Price alert: ') + res.warnings.join(', ') }
+              : { kind: 'ok', text: '✅ ' + L('입고 완료 — 재고에 반영했어요.', 'Received — stock updated.') };
+            toast(res.warnings.length ? L('입고 완료 · ⚠️ 단가 인상 경고: ', 'Received · ⚠️ Price alert: ') + res.warnings.join(', ') : L('입고 완료 — 재고에 반영했어요.', 'Received — stock updated.'));
+          }
+        });
+        break;
+      }
+      case 'recv-cancel': {
+        var oc = findOrder(id);
+        if (!oc) break;
+        var remC = round2(orderRemaining(oc));
+        askConfirm({
+          title: L('입고 대기 취소', 'Cancel order'),
+          text: supName(findSup(oc.supplierId)) + ' · ' + (oc.no || '') + '\n' + L('이 발주를 취소할까요? 남은 ' + qtyText(remC) + ' 수량이 발주서(수동 묶음·발주 수량)로 되돌아가요.', 'Cancel this order? The remaining ' + qtyText(remC) + ' goes back to the order sheet.'),
+          okLabel: L('발주 취소', 'Cancel order'), danger: true,
+          run: function () {
+            (oc.lines || []).forEach(function (l) {
+              var itL = findItem(l.itemId); if (!itL) return;
+              var rem = round2(l.qty - (l.receivedQty || 0)); if (rem <= 0) return;
+              if (itL.orderMode === 'manual') { itL.manualQty = Math.round(intOf(itL.manualQty, 0) + rem); }
+              else { if (!st.db.draft) st.db.draft = {}; st.db.draft[itL.id] = Math.round(numOf(st.db.draft[itL.id], 0) + rem); }
+            });
+            st.db.orders = st.db.orders.filter(function (x) { return x.id !== oc.id; });
+            addLog('cancel ' + oc.no);
+            save();
+            st.ui.flash = { kind: 'blue', text: '↩️ ' + L('발주를 취소했어요 — 품목이 발주서로 돌아왔어요.', 'Order cancelled — items are back on the order sheet.') };
+            toast(L('발주를 취소했어요', 'Order cancelled'));
+          }
+        });
         break;
       }
       case 'recv-partial': {
@@ -1600,19 +1684,30 @@
         var s = st.ui.sub;
         if (!o3 || !s) break;
         var map = {};
+        var sumQ = 0, priceNotes = [];
         (o3.lines || []).forEach(function (l, idx) {
-          var q = (s.qty && s.qty[idx] != null) ? s.qty[idx] : Math.max(0, round2(l.qty - (l.receivedQty || 0)));
+          var rem = Math.max(0, round2(l.qty - (l.receivedQty || 0)));
+          var q = (s.qty && s.qty[idx] != null) ? s.qty[idx] : rem;
           var p = (s.price && s.price[idx] != null) ? s.price[idx] : l.price;
           map[idx] = { qty: q, price: p };
+          var itQ = findItem(l.itemId);
+          sumQ += Math.min(rem, Math.max(0, round2(numOf(q, 0))));
+          if (itQ && p !== l.price) priceNotes.push((st.lang === 'en' ? itQ.nameEn || itQ.name : itQ.name) + ' ' + money(l.price) + ' → ' + money(p));
         });
-        var res2 = applyReceipt(o3, map);
-        st.ui.sub = null;
-        st.ui.flash = res2.warnings.length
-          ? { kind: 'warn', text: '⚠️ ' + L('단가 인상 경고: ', 'Price alert: ') + res2.warnings.join(', ') }
-          : (res2.shortCount ? { kind: 'blue', text: '✏️ ' + L('일부 입고 — 받은 만큼만 재고에 올랐어요. 미입고 ' + res2.shortCount + '품목은 [누락 재요청 문자]로 확인하세요.', 'Partial delivery — received quantities added. ' + res2.shortCount + ' short item(s) — use [Short re-request].') }
-            : { kind: 'ok', text: '✅ ' + L('입고 완료 — 재고에 반영했어요.', 'Received — stock updated.') });
-        render();
-        toast(res2.shortCount ? L('일부 입고 — 미입고 ' + res2.shortCount + '품목', 'Partial delivery — ' + res2.shortCount + ' short') : L('입고 완료 — 재고에 반영했어요.', 'Received — stock updated.'));
+        askConfirm({
+          title: L('입고 반영 확인', 'Confirm receipt'),
+          text: supName(findSup(o3.supplierId)) + ' · ' + (o3.no || '') + '\n' + L('받은 수량 합계 ' + qtyText(sumQ) + ' 을 재고에 반영할까요?', 'Add received quantities (total ' + qtyText(sumQ) + ') to stock?') + (priceNotes.length ? '\n' + L('단가 변경: ', 'Price change: ') + priceNotes.join(', ') : ''),
+          okLabel: L('입고 반영', 'Apply receipt'),
+          run: function () {
+            var res2 = applyReceipt(o3, map);
+            st.ui.flash = res2.warnings.length
+              ? { kind: 'warn', text: '⚠️ ' + L('단가 인상 경고: ', 'Price alert: ') + res2.warnings.join(', ') }
+              : (res2.shortCount ? { kind: 'blue', text: '✏️ ' + L('일부 입고 — 받은 만큼만 재고에 올랐어요. 미입고 ' + res2.shortCount + '품목은 [누락 재요청 문자]로 확인하세요.', 'Partial delivery — received quantities added. ' + res2.shortCount + ' short item(s) — use [Short re-request].') }
+                : { kind: 'ok', text: '✅ ' + L('입고 완료 — 재고에 반영했어요.', 'Received — stock updated.') });
+            toast(res2.shortCount ? L('일부 입고 — 미입고 ' + res2.shortCount + '품목', 'Partial delivery — ' + res2.shortCount + ' short') : L('입고 완료 — 재고에 반영했어요.', 'Received — stock updated.'));
+            render();
+          }
+        });
         break;
       }
       case 'recv-late': {
@@ -1645,7 +1740,7 @@
         var defSup = el.getAttribute('data-sup') || '';
         if (!defSup) { var first = st.db.suppliers[0]; defSup = first ? first.id : ''; }
         st.ui.sub = { type: 'item', id: '', draft: { name: '', nameEn: '', supplierId: defSup, orderMode: 'auto', unit: L('개', 'ea'), orderUnit: L('개', 'ea'), packQty: 1, stock: 0, reorderAt: 0, orderQty: 1, price: 0 } };
-        st.ui.confirmDel = '';
+        
         render();
         break;
       }
@@ -1653,7 +1748,7 @@
         var it2 = findItem(id);
         if (!it2) break;
         st.ui.sub = { type: 'item', id: it2.id, draft: { name: it2.name, nameEn: it2.nameEn, supplierId: it2.supplierId, orderMode: it2.orderMode, unit: it2.unit, orderUnit: it2.orderUnit, packQty: it2.packQty, stock: it2.stock, reorderAt: it2.reorderAt, orderQty: it2.orderQty, price: it2.price } };
-        st.ui.confirmDel = '';
+        
         render();
         break;
       }
@@ -1683,35 +1778,48 @@
           if (old) { o6.manualQty = intOf(old.manualQty, 0); o6.prevPrice = old.prevPrice; }
         }
         var ni = normItem(o6);
-        if (s3.id) {
-          var idx = -1;
-          for (var k = 0; k < st.db.items.length; k++) if (st.db.items[k].id === s3.id) idx = k;
-          if (idx >= 0) st.db.items[idx] = ni; else st.db.items.push(ni);
-        } else {
-          st.db.items.push(ni);
-        }
-        save();
-        st.ui.sub = null;
-        st.ui.confirmDel = '';
-        render();
-        toast(L('품목을 저장했어요.', 'Item saved.'));
+        var isNewItem = !s3.id;
+        var supNm = supName(findSup(ni.supplierId));
+        var sumTxt = (st.lang === 'en' ? ni.nameEn : ni.name) + ' · ' + supNm + '\n'
+          + L('발주 방식 ' + (ni.orderMode === 'manual' ? '✋ 수동' : '⚡ 자동') + ' · 기준 ' + qtyText(ni.reorderAt) + (st.lang === 'en' ? ' ' + ni.unitEn : ni.unit) + ' 이하 → ' + ni.orderQty + (st.lang === 'en' ? ' ' + ni.orderUnitEn : ni.orderUnit) + ' · 단가 ' + money(ni.price) + (ni.packQty > 1 ? ' · 1' + (st.lang === 'en' ? ni.orderUnitEn : ni.orderUnit) + '=' + ni.packQty + (st.lang === 'en' ? ni.unitEn : ni.unit) : '') + ' · 현재고 ' + qtyText(ni.stock) + (st.lang === 'en' ? ' ' + ni.unitEn : ni.unit),
+              'Mode ' + (ni.orderMode === 'manual' ? '✋ Manual' : '⚡ Auto') + ' · at ≤ ' + qtyText(ni.reorderAt) + ' ' + ni.unitEn + ' → ' + ni.orderQty + ' ' + ni.orderUnitEn + ' · price ' + money(ni.price) + (ni.packQty > 1 ? ' · 1' + ni.orderUnitEn + '=' + ni.packQty + ' ' + ni.unitEn : '') + ' · stock ' + qtyText(ni.stock) + ' ' + ni.unitEn);
+        askConfirm({
+          title: isNewItem ? L('품목 추가 확인', 'Confirm new item') : L('품목 수정 저장 확인', 'Confirm item changes'),
+          text: sumTxt + '\n' + (isNewItem ? L('이 품목을 추가할까요?', 'Add this item?') : L('이 내용으로 수정 저장할까요?', 'Save these changes?')),
+          okLabel: isNewItem ? L('추가', 'Add') : L('저장', 'Save'),
+          run: function () {
+            if (s3.id) {
+              var idx = -1;
+              for (var k = 0; k < st.db.items.length; k++) if (st.db.items[k].id === s3.id) idx = k;
+              if (idx >= 0) st.db.items[idx] = ni; else st.db.items.push(ni);
+            } else {
+              st.db.items.push(ni);
+            }
+            save();
+            toast(isNewItem ? L('품목을 추가했어요.', 'Item added.') : L('품목 수정을 저장했어요.', 'Item saved.'));
+          }
+        });
         break;
       }
-      case 'item-del-ask': st.ui.confirmDel = 'item:' + id; render(); break;
       case 'item-del': {
-        var delId = id;
-        st.db.items = st.db.items.filter(function (x) { return x.id !== delId; });
-        if (st.db.draft) delete st.db.draft[delId];
-        save();
-        st.ui.sub = null;
-        st.ui.confirmDel = '';
-        render();
-        toast(L('품목을 삭제했어요.', 'Item deleted.'));
+        var delIt = findItem(id);
+        if (!delIt) break;
+        askConfirm({
+          title: L('품목 삭제 확인', 'Confirm delete item'),
+          text: '「' + (st.lang === 'en' ? delIt.nameEn : delIt.name) + '」\n' + L('이 품목을 삭제할까요? 재고·발주 기준·단가가 함께 사라져요.', 'Delete this item? Its stock, reorder point and price go with it.'),
+          okLabel: L('삭제', 'Delete'), danger: true,
+          run: function () {
+            st.db.items = st.db.items.filter(function (x) { return x.id !== id; });
+            if (st.db.draft) delete st.db.draft[id];
+            save();
+            toast(L('품목을 삭제했어요.', 'Item deleted.'));
+          }
+        });
         break;
       }
       case 'sup-new': {
         st.ui.sub = { type: 'sup', id: '', draft: { name: '', nameEn: '', phone: '', moq: 0, memo: '', memoEn: '' } };
-        st.ui.confirmDel = '';
+        
         render();
         break;
       }
@@ -1719,7 +1827,7 @@
         var sup6 = findSup(id);
         if (!sup6) break;
         st.ui.sub = { type: 'sup', id: sup6.id, draft: { name: sup6.name, nameEn: sup6.nameEn, phone: sup6.phone, moq: sup6.moq, memo: sup6.memo, memoEn: sup6.memoEn } };
-        st.ui.confirmDel = '';
+        
         render();
         break;
       }
@@ -1730,32 +1838,59 @@
         var snm = String(d4.name || '').trim() || String(d4.nameEn || '').trim();
         if (!snm) { toast(L('거래처명을 넣어 주세요.', 'Enter a supplier name.'), 'err'); break; }
         var ns = normSupplier({ id: s4.id || uid('sup'), name: snm, nameEn: String(d4.nameEn || '').trim() || snm, phone: String(d4.phone || '').trim(), moq: Math.max(0, intOf(d4.moq, 0)), memo: String(d4.memo || '').trim(), memoEn: String(d4.memoEn || '').trim() || String(d4.memo || '').trim() });
-        if (s4.id) {
-          var j2 = -1;
-          for (var k2 = 0; k2 < st.db.suppliers.length; k2++) if (st.db.suppliers[k2].id === s4.id) j2 = k2;
-          if (j2 >= 0) st.db.suppliers[j2] = ns; else st.db.suppliers.push(ns);
-        } else {
-          st.db.suppliers.push(ns);
-        }
-        save();
-        st.ui.sub = null;
-        st.ui.confirmDel = '';
-        render();
-        toast(L('거래처를 저장했어요.', 'Supplier saved.'));
+        var isNewSup = !s4.id;
+        var nsTxt = (st.lang === 'en' ? ns.nameEn : ns.name) + ' · ' + (ns.phone || L('연락처 없음', 'no phone')) + ' · ' + L('MOQ ' + (ns.moq ? money(ns.moq) : '없음'), 'MOQ ' + (ns.moq ? money(ns.moq) : 'none'));
+        askConfirm({
+          title: isNewSup ? L('거래처 추가 확인', 'Confirm new supplier') : L('거래처 수정 저장 확인', 'Confirm supplier changes'),
+          text: nsTxt + '\n' + (isNewSup ? L('이 거래처를 추가할까요?', 'Add this supplier?') : L('이 내용으로 수정 저장할까요?', 'Save these changes?')),
+          okLabel: isNewSup ? L('추가', 'Add') : L('저장', 'Save'),
+          run: function () {
+            if (s4.id) {
+              var j2 = -1;
+              for (var k2 = 0; k2 < st.db.suppliers.length; k2++) if (st.db.suppliers[k2].id === s4.id) j2 = k2;
+              if (j2 >= 0) st.db.suppliers[j2] = ns; else st.db.suppliers.push(ns);
+            } else {
+              st.db.suppliers.push(ns);
+            }
+            save();
+            toast(isNewSup ? L('거래처를 추가했어요.', 'Supplier added.') : L('거래처 수정을 저장했어요.', 'Supplier saved.'));
+          }
+        });
         break;
       }
-      case 'sup-del-ask': st.ui.confirmDel = 'sup:' + id; render(); break;
       case 'sup-del': {
-        st.db.suppliers = st.db.suppliers.filter(function (x) { return x.id !== id; });
-        st.db.items.forEach(function (x) { if (x.supplierId === id) x.supplierId = ''; });
-        save();
-        st.ui.sub = null;
-        st.ui.confirmDel = '';
-        render();
-        toast(L('거래처를 삭제했어요. (품목은 미지정으로 남아요)', 'Supplier deleted. (Items stay as Unassigned)'));
+        var delSup = findSup(id);
+        if (!delSup) break;
+        var supItems = st.db.items.filter(function (x) { return x.supplierId === id; }).length;
+        askConfirm({
+          title: L('거래처 삭제 확인', 'Confirm delete supplier'),
+          text: '「' + (st.lang === 'en' ? delSup.nameEn : delSup.name) + '」\n' + L('이 거래처를 삭제할까요?' + (supItems ? ' 품목 ' + supItems + '개는 “거래처 미지정”으로 남아요.' : ''), 'Delete this supplier?' + (supItems ? ' ' + supItems + ' item(s) stay as "No supplier".' : '')),
+          okLabel: L('삭제', 'Delete'), danger: true,
+          run: function () {
+            st.db.suppliers = st.db.suppliers.filter(function (x) { return x.id !== id; });
+            st.db.items.forEach(function (x) { if (x.supplierId === id) x.supplierId = ''; });
+            save();
+            toast(L('거래처를 삭제했어요. (품목은 미지정으로 남아요)', 'Supplier deleted. (Items stay as Unassigned)'));
+          }
+        });
         break;
       }
-      case 'sub-close': st.ui.sub = null; st.ui.recv = null; st.ui.confirmDel = ''; render(); break;
+      case 'confirm-cancel': {
+        var backCancel = st.ui.confirmBack || null;
+        st.ui.confirmBack = null;
+        st.ui.sub = backCancel;
+        render();
+        break;
+      }
+      case 'confirm-ok': {
+        var cs = st.ui.sub;
+        st.ui.sub = null;
+        st.ui.confirmBack = null;
+        if (cs && typeof cs.run === 'function') { try { cs.run(); } catch (e) {} }
+        render();
+        break;
+      }
+      case 'sub-close': st.ui.sub = null; st.ui.confirmBack = null; st.ui.recv = null; render(); break;
       default: break;
     }
   }
@@ -1776,16 +1911,28 @@
     if (kind === 'reorderAt' || kind === 'orderQty') {
       var it = findItem(id);
       if (!it) return;
-      if (kind === 'reorderAt') it.reorderAt = Math.max(0, round2(numOf(el.value, it.reorderAt)));
-      else it.orderQty = Math.max(1, intOf(el.value, it.orderQty));
-      save();
-      deferRender();
+      var oldV = (kind === 'reorderAt') ? it.reorderAt : it.orderQty;
+      var newV = (kind === 'reorderAt') ? Math.max(0, round2(numOf(el.value, oldV))) : Math.max(1, intOf(el.value, oldV));
+      if (newV === oldV) { deferRender(); return; }
+      var uTxt = (kind === 'reorderAt') ? itemUnit(it) : itemOrderUnit(it);
+      askConfirm({
+        title: (kind === 'reorderAt') ? L('발주 기준 수정 확인', 'Confirm reorder point') : L('기본 발주 수량 수정 확인', 'Confirm default order qty'),
+        text: itemName(it) + '\n' + ((kind === 'reorderAt') ? L('발주 기준을 ', 'Reorder point ') + qtyText(oldV) + uTxt + ' → ' + qtyText(newV) + uTxt + L(' 로 바꿀까요?', '?') : L('기본 발주 수량을 ', 'Default order qty ') + oldV + uTxt + ' → ' + newV + uTxt + L(' 로 바꿀까요?', '?')),
+        okLabel: L('수정', 'Save'),
+        run: function () { it[kind] = newV; save(); toast(L('수정했어요.', 'Saved.')); }
+      });
       return;
     }
     if (kind === 'shop') {
-      st.db.shop = String(el.value || '').trim().slice(0, 40);
-      save();
-      deferRender();
+      var oldShop = String(st.db.shop || '').trim();
+      var newShop = String(el.value || '').trim().slice(0, 40);
+      if (newShop === oldShop) { deferRender(); return; }
+      askConfirm({
+        title: L('상호명 수정 확인', 'Confirm shop name'),
+        text: L('상호명을 ', 'Shop name ') + '“' + (oldShop || L('우리 매장', 'Our shop')) + '” → “' + (newShop || L('우리 매장', 'Our shop')) + '”' + L(' 로 바꿀까요? 발주 문자 문구에 들어가요.', ' — save this? It is used in order messages.'),
+        okLabel: L('수정', 'Save'),
+        run: function () { st.db.shop = newShop; save(); toast(L('상호명을 바꿨어요.', 'Shop name saved.')); }
+      });
       return;
     }
     if (kind === 'line-qty') {
@@ -1858,7 +2005,7 @@
     document.addEventListener('keydown', function (e) {
       if (!st.open) return;
       if (e.key === 'Escape' || e.key === 'Esc') {
-        if (st.ui.sub) { st.ui.sub = null; st.ui.recv = null; st.ui.confirmDel = ''; render(); }
+        if (st.ui.sub) { st.ui.sub = null; st.ui.confirmBack = null; st.ui.recv = null; render(); }
         else close();
       }
     });
