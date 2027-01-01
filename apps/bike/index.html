@@ -7,9 +7,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="바이크샵 OS">
-<title>자전거·전기자전거·전동킥보드 수리·대여·정기점검 OS — KKULTEM Studio</title>
-<meta name="description" content="자전거·전기자전거·전동킥보드 수리·대여·정기점검샵 운영자를 위한 정비·대여 보드(8단계 상태 원탭, 수리/오버홀/대여/정기점검 필터, 배터리주의·추가승인대기·연체·보증재수리 배지), 접수·10항목 안전 점검·배터리 화재·임의개조 면책 및 대여 파손 전자 서명 동의서·사진 900px·A4 작업지시서, 견적·추가 작업 사전 승인(대기 금액 미합산)·부품 재고 안전재고 경고, 대여 보증금·연체료·미수령 보관료·차대번호별 정기점검/오버홀/AS 보증 D-day, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 8종 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="apple-mobile-web-app-title" content="자전거샵 OS">
+<title>자전거샵 OS — KKULTEM Studio</title>
+<meta name="description" content="자전거샵 OS(자전거·전동킥보드·대여) — 자전거·전기자전거·전동킥보드 수리·대여·정기점검샵 운영자를 위한 정비·대여 보드(8단계 상태 원탭, 수리/오버홀/대여/정기점검 필터, 배터리주의·추가승인대기·연체·보증재수리 배지), 접수·10항목 안전 점검·배터리 화재·임의개조 면책 및 대여 파손 전자 서명 동의서·사진 900px·A4 작업지시서, 견적·추가 작업 사전 승인(대기 금액 미합산)·부품 재고 안전재고 경고, 대여 보증금·연체료·미수령 보관료·차대번호별 정기점검/오버홀/AS 보증 D-day, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 8종 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="keywords" content="자전거샵 OS, 자전거·전동킥보드·대여, 자전거, 전기자전거, 킥보드, 전동킥보드, PM, 오버홀, 타이어, 배터리, 정비, 수리, 대여, 정기점검, 보증금, 연체, 정산, bike, bicycle, ebike, e-bike, scooter, kickscooter, repair, rental, tuneup, overhaul, Bike Shop OS, Bike · E-bike · Kick Scooter · Rental, bike, bicycle, ebike, e-bike, scooter, kickscooter, PM, repair, rental, tuneup, overhaul, tyre, tire, battery, chain, brake, deposit, overdue, settlement, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="자전거샵 OS — KKULTEM Studio">
+<meta property="og:description" content="자전거샵 OS(자전거·전동킥보드·대여) — 자전거·전기자전거·전동킥보드 수리·대여·정기점검샵 운영자를 위한 정비·대여 보드(8단계 상태 원탭, 수리/오버홀/대여/정기점검 필터, 배터리주의·추가승인대기·연체·보증재수리 배지), 접수·10항목 안전 점검·배터리 화재·임의개조 면책 및 대여 파손 전자 서명 동의서·사진 900px·A4 작업지시서, 견적·추가 작업 사전 승인(대기 금액 미합산)·부품 재고 안전재고 경고, 대여 보증금·연체료·미수령 보관료·차대번호별 정기점검/오버홀/AS 보증 D-day, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 8종 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkultem.github.io/apps/bike/">
+<meta property="og:site_name" content="KKULTEM Studio">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316a34a'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -44,6 +50,7 @@ img{max-width:100%;display:block}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-sup{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .brand-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.brand-sub{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .top-right{display:flex;align-items:center;gap:8px;flex:none}
 .date-chip{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--slate-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
 .lang-seg{display:flex;background:#e9edf4;border-radius:10px;padding:3px;gap:2px}
@@ -480,6 +487,7 @@ body.modal-open{overflow:hidden}
   .top-in{padding:9px 13px}
   .brand-name{max-width:128px;font-size:14px}
   .brand-sup{font-size:9.5px}
+  .brand-sub{max-width:128px;font-size:10px}
   .date-chip{display:none}
   .page-head h1{font-size:20px}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1272,7 +1280,7 @@ body.modal-open{overflow:hidden}
 
 
 /* ============================================================
-   자전거·전기자전거·전동킥보드 수리·대여·정기점검 OS — data, utils, seed
+   자전거샵 OS — data, utils, seed
    ============================================================ */
 (function(){
 'use strict';
@@ -1995,7 +2003,7 @@ function shellHTML(){
   const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">🚲</span>`;
   return `<div class="sticky-top">
     <header class="top"><div class="top-in">
-      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${esc(storeName)}</span></span></a></div>
+      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${L("자전거샵 OS","Bike Shop OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
       <div class="top-right">
         <span class="date-chip">${fmtDate(T)}</span>
         <div class="lang-seg" role="group" aria-label="Language">
@@ -2770,7 +2778,7 @@ ko:[
 <li><b>PC (Chrome · Edge)</b> — 주소창 우측 <b>설치 아이콘</b> → <b>앱으로 설치</b>, 또는 <b>즐겨찾기(★)</b>에 고정.</li>
 </ul>
 <div class="g-note blue">앱스토어 설치 없이 <b>10초</b>면 끝 — 홈 화면 아이콘을 누르면 <b>전체화면 앱</b>처럼 열려요. (앱 이름·아이콘은 브라우저가 자동으로 잡아요)</div>${guideHomeShot(false)}`},
- {id:'gs3', short:'실전 6단계', title:'바이크샵 실전 순서 6단계', html:`<ul>
+ {id:'gs3', short:'실전 6단계', title:'자전거샵 실전 순서 6단계', html:`<ul>
 <li><b>① 보드에서 현황·상태 확인</b> — 카드의 <b>상태 칩을 원탭</b>해 <b>접수 → 점검중 → 견적승인대기 → 부품대기 → 작업중 → 출고·대여중 → 완료 → 미수령·취소</b>로 넘기고, <b>🔥 배터리주의·추가승인대기·연체·보증재수리·미수령·서명 필요·미납</b> 배지로 주의할 건을 바로 찾아요. 구분(수리/오버홀/대여/정기점검) 필터와 검색으로 8개 열을 좁혀요.</li>
 <li><b>② 접수·10항목 안전 점검·서명</b> — <b>새 접수</b>에서 구분·차종(전기자전거·전동킥보드 포함)·브랜드·모델·<b>차대번호(프레임 시리얼)</b>를 넣고, <b>10항목 안전 점검</b>(브레이크·타이어·체인/구동계·기어/변속·휠/스포크·핸들/헤드셋·배터리/충전기·모터/컨트롤러·조명/벨·프레임 외관)을 정상/주의/교체 필요/해당없음으로 표시해요. <b>배터리 상태</b>(부풀음·과열·개조·침수·충전기 규격)를 체크하고, <b>입고·출고 사진(각 4장·900px)</b>, <b>동의 항목 + 전자 서명</b>을 받아 <b>A4 작업지시서</b>(대여 건은 <b>A4 대여 확인서</b>)를 인쇄해요.</li>
 <li><b>③ 견적·추가 승인·부품 재고</b> — 작업지시서에서 부품 줄(이름·수량·<b>원가·판매가</b>)과 <b>공임·진단비·할인</b>을 넣으면 <b>총액·부품 원가·순마진·마진율</b>이 자동 계산돼요. 작업 중 발견한 항목은 <b>견적·부품</b> 탭의 <b>추가 작업 사전 승인</b>에 <b>승인 대기</b>로 추가하고, <b>승인 대기 금액은 총액에 합산하지 않아요</b>. 손님이 승인하면 [승인]을 눌러 총액에 반영해요. <b>부품 재고</b>에서 <b>안전재고 이하</b> 품목은 <b>재고 부족 경고</b>와 권장 발주량을 보여줘요.</li>
@@ -2855,14 +2863,14 @@ function guideModalHTML(){
   const list=GUIDE[en?'en':'ko'];
   const nav=list.map((g,i)=>`<button type="button" data-act="guide-jump" data-v="${g.id}">${i+1} ${g.short}</button>`).join('');
   const secs=list.map((g,i)=>`<details class="g-sec" id="${g.id}" open><summary><span class="gnum">${i+1}</span><span class="gt">${g.title}</span><span class="gchev">▾</span></summary><div class="g-in">${g.html}</div></details>`).join('');
-  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Bike Shop OS':'3분이면 충분해요 · 자전거·전기자전거·킥보드샵 OS 핵심 7가지'}</div></div>
+  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Bike Shop OS (Bike · E-bike · Kick Scooter · Rental)':'자전거샵 OS (자전거·전동킥보드·대여) 핵심 7가지'}</div></div>
     <div class="g-tools"><div class="lang-seg" role="group" aria-label="Language">
       <button type="button" class="${state.lang==='ko'?'on':''}" data-act="guide-lang" data-v="ko">KO</button>
       <button type="button" class="${state.lang==='en'?'on':''}" data-act="guide-lang" data-v="en">EN</button>
     </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
   <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
   <div class="g-body">${secs}</div>
-  <div class="g-foot"><span>${en?'Bike Shop OS v1.0 · KKULTEM Studio':'자전거·전기자전거·전동킥보드샵 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
+  <div class="g-foot"><span>${en?'Bike Shop OS v1.0 · KKULTEM Studio':'자전거샵 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
   <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
 }
 
@@ -3078,7 +3086,7 @@ function monthSheetHTML(ym, kind, pay){
     <table><thead><tr><th>${L('결제수단','Method')}</th><th class="r">${L('건수','Jobs')}</th><th class="r">${L('정비매출','Repair')}</th><th class="r">${L('대여매출','Rental')}</th><th class="r">${L('부품원가','Parts cost')}</th><th class="r">${L('순이익','Net')}</th><th class="r">${L('보증금(별도)','Deposit')}</th><th class="r">${L('환불','Refund')}</th><th class="r">${L('미수금','Unpaid')}</th></tr></thead><tbody>${payRows}<tr class="total"><td>${L('합계','Total')}</td><td class="r">${t.n}</td><td class="r">${money(t.repair)}</td><td class="r">${money(t.rental)}</td><td class="r">${money(t.partsCost)}</td><td class="r">${money(t.net)}</td><td class="r">${money(t.deposit)}</td><td class="r">${money(t.refund)}</td><td class="r">${money(t.unpaid)}</td></tr></tbody></table>
     <h3>${L('정산 내역','Settlement detail')}</h3>
     <table><thead><tr><th>${L('완료일','Date')}</th><th>${L('번호','No.')}</th><th>${L('구분','Type')}</th><th>${L('차량','Bike')}</th><th>${L('고객','Customer')}</th><th>${L('상태','Status')}</th><th class="r">${L('총액','Total')}</th><th class="r">${L('부품원가','Parts cost')}</th><th class="r">${L('순이익','Net')}</th><th class="r">${L('결제','Paid')}</th><th class="r">${L('미수','Unpaid')}</th><th>${L('결제수단','Pay')}</th></tr></thead><tbody>${detailRows || `<tr><td colspan="12">${L('해당 없음','None')}</td></tr>`}<tr class="total"><td colspan="6">${L('합계','Total')} (${t.n})</td><td class="r">${money(t.revenue)}</td><td class="r">${money(t.partsCost)}</td><td class="r">${money(t.net)}</td><td class="r">${money(t.paid)}</td><td class="r">${money(t.unpaid)}</td><td></td></tr></tbody></table>
-    <div class="sh-foot"><span>${esc(shopName())} · ${L('자전거·전기자전거·전동킥보드샵 OS 월 정산 리포트','Bike Shop OS monthly report')}</span><span>${L('출력일','Printed')} ${esc(todayYmd())}</span></div>
+    <div class="sh-foot"><span>${esc(shopName())} · ${L('자전거샵 OS 월 정산 리포트','Bike Shop OS monthly report')}</span><span>${L('출력일','Printed')} ${esc(todayYmd())}</span></div>
   </div>`;
 }
 function printJob(id){

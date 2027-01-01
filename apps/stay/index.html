@@ -7,9 +7,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="펜션·숙소 OS">
-<title>펜션·게스트하우스·독채 숙소 OS — KKULTEM Studio</title>
-<meta name="description" content="펜션·게스트하우스·독채·풀빌라·에어비앤비 호스트 사장님을 위한 객실·예약 보드(날짜×객실 오버부킹 경고·채널 배지), 체크인·옵션·점검 동의서(기준 인원 초과 자동 요금·바베큐·불멍·미온수풀·반려견·얼리체크인/레이트체크아웃·보증금·입실 전/퇴실 후 점검 사진·전자 서명·A4 입실 안내), 청소·시설 점검 보드(침구·수건·어메니티·냉장고·바베큐 그릴·보일러·잠금), 취소·환불 계산기(성수기/비수기·주말/평일·천재지변·사업자 귀책), 카/앱/입/현 정산·플랫폼 수수료 A4 가로 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="apple-mobile-web-app-title" content="숙소 OS">
+<title>숙소 OS — KKULTEM Studio</title>
+<meta name="description" content="숙소 OS(펜션·게스트하우스·독채) — 펜션·게스트하우스·독채·풀빌라·에어비앤비 호스트 사장님을 위한 객실·예약 보드(날짜×객실 오버부킹 경고·채널 배지), 체크인·옵션·점검 동의서(기준 인원 초과 자동 요금·바베큐·불멍·미온수풀·반려견·얼리체크인/레이트체크아웃·보증금·입실 전/퇴실 후 점검 사진·전자 서명·A4 입실 안내), 청소·시설 점검 보드(침구·수건·어메니티·냉장고·바베큐 그릴·보일러·잠금), 취소·환불 계산기(성수기/비수기·주말/평일·천재지변·사업자 귀책), 카/앱/입/현 정산·플랫폼 수수료 A4 가로 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="keywords" content="숙소 OS, 펜션·게스트하우스·독채, 펜션·독채·풀빌라·게스트하우스·에어비앤비·민박·농어촌민박·바비큐펜션, Stay OS, Pension · Guesthouse · Whole House, pension, guesthouse, detached house, pool villa, Airbnb host, cabin, booking, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="숙소 OS — KKULTEM Studio">
+<meta property="og:description" content="숙소 OS(펜션·게스트하우스·독채) — 펜션·게스트하우스·독채·풀빌라·에어비앤비 호스트 사장님을 위한 객실·예약 보드(날짜×객실 오버부킹 경고·채널 배지), 체크인·옵션·점검 동의서(기준 인원 초과 자동 요금·바베큐·불멍·미온수풀·반려견·얼리체크인/레이트체크아웃·보증금·입실 전/퇴실 후 점검 사진·전자 서명·A4 입실 안내), 청소·시설 점검 보드(침구·수건·어메니티·냉장고·바베큐 그릴·보일러·잠금), 취소·환불 계산기(성수기/비수기·주말/평일·천재지변·사업자 귀책), 카/앱/입/현 정산·플랫폼 수수료 A4 가로 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkultem.github.io/apps/stay/">
+<meta property="og:site_name" content="KKULTEM Studio">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -44,6 +50,7 @@ img{max-width:100%;display:block}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-sup{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .brand-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.brand-sub{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .top-right{display:flex;align-items:center;gap:8px;flex:none}
 .date-chip{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--slate-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
 .lang-seg{display:flex;background:#e9edf4;border-radius:10px;padding:3px;gap:2px}
@@ -480,6 +487,7 @@ body.modal-open{overflow:hidden}
   .top-in{padding:9px 13px}
   .brand-name{max-width:128px;font-size:14px}
   .brand-sup{font-size:9.5px}
+  .brand-sub{max-width:128px;font-size:10px}
   .date-chip{display:none}
   .page-head h1{font-size:20px}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -943,7 +951,7 @@ body.modal-open{overflow:hidden}
 'use strict';
 
 /* ============================================================
-   KKULTEM Studio — 펜션·게스트하우스·독채 숙소 OS (9호)
+   KKULTEM Studio — 숙소 OS (9호)
    Local-first (localStorage) · no external API · KO/EN auto
    ============================================================ */
 const STORE_KEY='kkultem_stay_os_v1';
@@ -1544,7 +1552,7 @@ function shellHTML(){
   const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">K</span>`;
   return `<div class="sticky-top">
     <header class="top"><div class="top-in">
-      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${esc(storeName)}</span></span></a></div>
+      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${L("숙소 OS","Stay OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
       <div class="top-right">
         <span class="date-chip">${fmtDate(T)}</span>
         <div class="lang-seg" role="group" aria-label="Language">
@@ -2341,7 +2349,7 @@ function settleSheetHTML(S){
       <h3>${L('입금 내역','Payments')} (${S.payments.length}${L('건','')})</h3>
       <table><thead><tr><th>${L('일자','Date')}</th><th>${L('예약','Booking')}</th><th>${L('고객','Guest')}</th><th>${L('객실','Room')}</th><th>${L('구분','Type')}</th><th>${L('수단','Method')}</th><th class="r">${L('금액','Amount')}</th></tr></thead><tbody>${payList||`<tr><td colspan="7" class="muted">${L('입금 없음','No payments')}</td></tr>`}</tbody></table>
     </div></div>
-    <div class="sh-foot"><span>${L('KKULTEM Studio · 펜션·게스트하우스·독채 숙소 OS — 이 기기에서 생성된 정산 리포트','KKULTEM Studio · Stay OS — report generated on this device')}</span><span>${L('문의 1372 소비자상담센터 · 세금계산서는 기존 방식대로 발행','Consumer helpline 1372 · issue tax invoices as usual')}</span></div>
+    <div class="sh-foot"><span>${L('KKULTEM Studio · 숙소 OS — 이 기기에서 생성된 정산 리포트','KKULTEM Studio · Stay OS — report generated on this device')}</span><span>${L('문의 1372 소비자상담센터 · 세금계산서는 기존 방식대로 발행','Consumer helpline 1372 · issue tax invoices as usual')}</span></div>
   </div>`;
 }
 function refundSheetHTML(o, r, memo, atISO){
@@ -2504,14 +2512,14 @@ function guideModalHTML(){
   const list=GUIDE[en?'en':'ko'];
   const nav=list.map((g,i)=>`<button type="button" data-act="guide-jump" data-v="${g.id}">${i+1} ${g.short}</button>`).join('');
   const secs=list.map((g,i)=>`<details class="g-sec" id="${g.id}" open><summary><span class="gnum">${i+1}</span><span class="gt">${g.title}</span><span class="gchev">▾</span></summary><div class="g-in">${g.html}</div></details>`).join('');
-  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Pension · Guesthouse · Stay OS':'3분이면 충분해요 · 펜션·게스트하우스·독채 숙소 OS 핵심 7가지'}</div></div>
+  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Stay OS (Pension · Guesthouse · Whole House)':'숙소 OS (펜션·게스트하우스·독채) 핵심 7가지'}</div></div>
     <div class="g-tools"><div class="lang-seg" role="group" aria-label="Language">
       <button type="button" class="${state.lang==='ko'?'on':''}" data-act="guide-lang" data-v="ko">KO</button>
       <button type="button" class="${state.lang==='en'?'on':''}" data-act="guide-lang" data-v="en">EN</button>
     </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
   <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
   <div class="g-body">${secs}</div>
-  <div class="g-foot"><span>${en?'Pension · Guesthouse · Stay OS v1.0 · KKULTEM Studio':'펜션·게스트하우스·독채 숙소 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
+  <div class="g-foot"><span>${en?'Stay OS v1.0 · KKULTEM Studio':'숙소 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
   <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
 }
 
@@ -2581,7 +2589,7 @@ function settingsModalHTML(){
     </section>
     <section class="card pad">
       <div class="sec-title">${L('앱 정보','About')}</div>
-      <p class="hint" style="margin-top:0">${L('펜션·게스트하우스·독채 숙소 OS v1.0 · KKULTEM Studio','Pension · Guesthouse · Detached House Stay OS v1.0 · KKULTEM Studio')}</p>
+      <p class="hint" style="margin-top:0">${L('숙소 OS v1.0 · KKULTEM Studio','Stay OS v1.0 · KKULTEM Studio')}</p>
       <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
       <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← KKULTEM Studio</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
     </section>

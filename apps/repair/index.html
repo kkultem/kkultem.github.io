@@ -8,8 +8,14 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="수리점 OS">
-<title>휴대폰·노트북·가전 수리점 OS — KKULTEM Studio</title>
-<meta name="description" content="휴대폰·노트북·PC·가전 수리점 사장님·기사님을 위한 접수·수리 현황 보드(상태 원탭, 시리얼/IMEI 검색, 긴급·데이터주의·추가승인대기·보증재수리 배지), 수리 접수증·입고 전 기능·외관 12항목 체크·입고/출고 사진·데이터 손실 면책 전자 서명 동의서(A4 접수증·출고 확인서), 견적·추가 작업 사전 승인·부품 재고(정품/호환/리퍼)·RMA 불량 기록, AS 보증 30/90/180일 D-day·미수령 14/30/60/90일 경고, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 7종 원클릭 복사. KKULTEM Studio 무료 체험.">
+<title>수리점 OS — KKULTEM Studio</title>
+<meta name="description" content="수리점 OS(휴대폰·노트북·가전) — 휴대폰·노트북·PC·가전 수리점 사장님·기사님을 위한 접수·수리 현황 보드(상태 원탭, 시리얼/IMEI 검색, 긴급·데이터주의·추가승인대기·보증재수리 배지), 수리 접수증·입고 전 기능·외관 12항목 체크·입고/출고 사진·데이터 손실 면책 전자 서명 동의서(A4 접수증·출고 확인서), 견적·추가 작업 사전 승인·부품 재고(정품/호환/리퍼)·RMA 불량 기록, AS 보증 30/90/180일 D-day·미수령 14/30/60/90일 경고, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 7종 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="keywords" content="수리점 OS, 휴대폰·노트북·가전, 휴대폰, 아이폰, 갤럭시, 노트북, 컴퓨터, PC, 액정, 배터리, 충전, 침수, 가전, 수리점, AS, 보증, 견적, repair, phone, laptop, computer, screen, battery, electronics, Repair Shop OS, Phone · Laptop · Appliance, phone, iPhone, Galaxy, laptop, computer, PC, screen, battery, charging, liquid, appliance, repair shop, warranty, quote, RMA, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="수리점 OS — KKULTEM Studio">
+<meta property="og:description" content="수리점 OS(휴대폰·노트북·가전) — 휴대폰·노트북·PC·가전 수리점 사장님·기사님을 위한 접수·수리 현황 보드(상태 원탭, 시리얼/IMEI 검색, 긴급·데이터주의·추가승인대기·보증재수리 배지), 수리 접수증·입고 전 기능·외관 12항목 체크·입고/출고 사진·데이터 손실 면책 전자 서명 동의서(A4 접수증·출고 확인서), 견적·추가 작업 사전 승인·부품 재고(정품/호환/리퍼)·RMA 불량 기록, AS 보증 30/90/180일 D-day·미수령 14/30/60/90일 경고, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 7종 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkultem.github.io/apps/repair/">
+<meta property="og:site_name" content="KKULTEM Studio">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7490'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -44,6 +50,7 @@ img{max-width:100%;display:block}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-sup{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .brand-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.brand-sub{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .top-right{display:flex;align-items:center;gap:8px;flex:none}
 .date-chip{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--slate-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
 .lang-seg{display:flex;background:#e9edf4;border-radius:10px;padding:3px;gap:2px}
@@ -480,6 +487,7 @@ body.modal-open{overflow:hidden}
   .top-in{padding:9px 13px}
   .brand-name{max-width:128px;font-size:14px}
   .brand-sup{font-size:9.5px}
+  .brand-sub{max-width:128px;font-size:10px}
   .date-chip{display:none}
   .page-head h1{font-size:20px}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -823,7 +831,7 @@ body.modal-open{overflow:hidden}
 <script src="../shared/studio-sync.js"></script>
 <script>
 /* ============================================================
-   휴대폰·노트북·가전 수리점 OS — data, utils, seed
+   수리점 OS — data, utils, seed
    ============================================================ */
 (function(){
 'use strict';
@@ -1281,7 +1289,7 @@ function shellHTML(){
   const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">🔧</span>`;
   return `<div class="sticky-top">
     <header class="top"><div class="top-in">
-      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${esc(storeName)}</span></span></a></div>
+      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${L("수리점 OS","Repair Shop OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
       <div class="top-right">
         <span class="date-chip">${fmtDate(T)}</span>
         <div class="lang-seg" role="group" aria-label="Language">
@@ -1959,7 +1967,7 @@ function settingsModalHTML(){
     </section>
     <section class="card pad">
       <div class="sec-title">${L('앱 정보','About')}</div>
-      <p class="hint" style="margin-top:0">${L('휴대폰·노트북·가전 수리점 OS v1.0 · KKULTEM Studio','Phone · Laptop · Appliance Repair OS v1.0 · KKULTEM Studio')}</p>
+      <p class="hint" style="margin-top:0">${L('수리점 OS v1.0 · KKULTEM Studio','Repair Shop OS v1.0 · KKULTEM Studio')}</p>
       <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
       <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← KKULTEM Studio</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
     </section>
@@ -2112,7 +2120,7 @@ function monthSheetHTML(ym, dev, pay){
     </div>
     <h3>${L('수리 내역','Repair details')}</h3>
     <table><thead><tr><th>${L('출고일','Date')}</th><th>${L('번호','No.')}</th><th>${L('유형','Type')}</th><th>${L('기기','Device')}</th><th>${L('고객','Customer')}</th><th class="r">${L('총액','Total')}</th><th class="r">${L('원가','Cost')}</th><th class="r">${L('마진','Margin')}</th><th>${L('결제','Pay')}</th><th class="r">${L('미수','Unpaid')}</th></tr></thead><tbody>${listRows || `<tr><td colspan="10">${L('해당 없음','None')}</td></tr>`}<tr class="total"><td colspan="5">${L('합계','Total')} (${tt.n})</td><td class="r">${money(tt.total)}</td><td class="r">${money(tt.cost)}</td><td class="r">${money(tt.net)}</td><td></td><td class="r">${money(tt.unpaid)}</td></tr></tbody></table>
-    <div class="sh-foot"><span>${esc(shopName())} · ${L('수리점 OS 월 정산 리포트','Repair OS monthly report')}</span><span>${L('출력일','Printed')} ${esc(todayYmd())}</span></div>
+    <div class="sh-foot"><span>${esc(shopName())} · ${L('수리점 OS 월 정산 리포트','Repair Shop OS monthly report')}</span><span>${L('출력일','Printed')} ${esc(todayYmd())}</span></div>
   </div>`;
 }
 function printIntake(id){ const t=findTicket(id); if(t) printHTML(intakeSheetHTML(t), 'A4'); }
@@ -2235,14 +2243,14 @@ function guideModalHTML(){
   const list=GUIDE[en?'en':'ko'];
   const nav=list.map((g,i)=>`<button type="button" data-act="guide-jump" data-v="${g.id}">${i+1} ${g.short}</button>`).join('');
   const secs=list.map((g,i)=>`<details class="g-sec" id="${g.id}" open><summary><span class="gnum">${i+1}</span><span class="gt">${g.title}</span><span class="gchev">▾</span></summary><div class="g-in">${g.html}</div></details>`).join('');
-  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Repair Shop OS':'3분이면 충분해요 · 휴대폰·노트북·가전 수리점 OS 핵심 7가지'}</div></div>
+  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Repair Shop OS (Phone · Laptop · Appliance)':'수리점 OS (휴대폰·노트북·가전) 핵심 7가지'}</div></div>
     <div class="g-tools"><div class="lang-seg" role="group" aria-label="Language">
       <button type="button" class="${state.lang==='ko'?'on':''}" data-act="guide-lang" data-v="ko">KO</button>
       <button type="button" class="${state.lang==='en'?'on':''}" data-act="guide-lang" data-v="en">EN</button>
     </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
   <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
   <div class="g-body">${secs}</div>
-  <div class="g-foot"><span>${en?'Repair Shop OS v1.0 · KKULTEM Studio':'휴대폰·노트북·가전 수리점 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
+  <div class="g-foot"><span>${en?'Repair Shop OS v1.0 · KKULTEM Studio':'수리점 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
   <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
 }
 

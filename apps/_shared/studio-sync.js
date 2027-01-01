@@ -35,28 +35,28 @@
   var POLL_MS = 15000;
   var DEBOUNCE_MS = 1200;
   var APP_LABEL = {
-    laundry: { ko: '세탁소·수선샵 OS', en: 'Laundry & Alterations OS' },
-    carcare: { ko: '카케어·썬팅·세차샵 OS', en: 'Car Care OS' },
-    beauty: { ko: '뷰티·네일·속눈썹샵 OS', en: 'Beauty Salon OS' },
+    laundry: { ko: '세탁소 OS', en: 'Laundry OS' },
+    carcare: { ko: '카케어 OS', en: 'Car Care OS' },
+    beauty: { ko: '뷰티샵 OS', en: 'Beauty OS' },
     pet: { ko: '펫케어 OS', en: 'Pet Care OS' },
     field: { ko: '출장설비 OS', en: 'Field Service OS' },
-    fitness: { ko: '필라테스·PT·요가 스튜디오 OS', en: 'Pilates · PT · Yoga Studio OS' },
-    flower: { ko: '꽃집·주문케이크·디저트 OS', en: 'Flower Shop · Custom Cake · Dessert OS' },
-    photo: { ko: '사진관·셀프스튜디오 OS', en: 'Photo Studio · Self Studio OS' },
-    stay: { ko: '펜션·게스트하우스·독채 숙소 OS', en: 'Pension · Guesthouse · Stay OS' },
-    tutor: { ko: '교습소·공부방·개인레슨 OS', en: 'Tutoring · Study Room · Private Lesson OS' },
-    cafe: { ko: '카페·베이커리·소형식당 OS', en: 'Cafe · Bakery · Small Restaurant OS' },
-    hair: { ko: '미용실·헤어·바버샵 OS', en: 'Hair Salon · Barber OS' },
-    repair: { ko: '휴대폰·노트북·가전 수리점 OS', en: 'Phone · Laptop · Appliance Repair OS' },
-    space: { ko: '스터디카페·공유오피스·연습실 공간대여 OS', en: 'Study Cafe · Coworking · Practice Room OS' },
-    workshop: { ko: '공방·원데이클래스·체험 스튜디오 OS', en: 'Craft Workshop · One-day Class · Experience Studio OS' },
-    rental: { ko: '카메라·캠핑·행사·악기 렌탈샵 OS', en: 'Camera · Camping · Event AV · Instrument Rental Shop OS' },
-    bike: { ko: '자전거·전기자전거·전동킥보드 수리·대여·정기점검 OS', en: 'Bike · E-bike · Kick Scooter Repair · Rental OS' },
-    dojo: { ko: '태권도·무술·격투기 도장 OS', en: 'Taekwondo · Martial Arts Dojang OS' },
-    property: { ko: '임대관리·부동산 관리 OS', en: 'Property Management OS' },
-    seller: { ko: '이커머스·스마트스토어·마켓 셀러 OS', en: 'E-commerce Seller OS' },
-    agency: { ko: '영상·콘텐츠 제작 에이전시 OS', en: 'Video & Content Agency OS' },
-    optical: { ko: '안경원·치과기공·광학랩 OS', en: 'Optical · Dental Lab OS' }
+    fitness: { ko: '필라테스·PT OS', en: 'Fitness OS' },
+    flower: { ko: '꽃집·케이크 OS', en: 'Flower & Cake OS' },
+    photo: { ko: '사진관 OS', en: 'Photo Studio OS' },
+    stay: { ko: '숙소 OS', en: 'Stay OS' },
+    tutor: { ko: '교습소 OS', en: 'Tutor OS' },
+    cafe: { ko: '카페·식당 OS', en: 'Cafe & Bistro OS' },
+    hair: { ko: '미용실 OS', en: 'Hair Salon OS' },
+    repair: { ko: '수리점 OS', en: 'Repair Shop OS' },
+    space: { ko: '공간대여 OS', en: 'Space Rental OS' },
+    workshop: { ko: '공방 OS', en: 'Workshop OS' },
+    rental: { ko: '렌탈샵 OS', en: 'Rental Shop OS' },
+    bike: { ko: '자전거샵 OS', en: 'Bike Shop OS' },
+    dojo: { ko: '도장 OS', en: 'Dojo OS' },
+    property: { ko: '부동산 관리 OS', en: 'Property OS' },
+    seller: { ko: '셀러 OS', en: 'Seller OS' },
+    agency: { ko: '영상 에이전시 OS', en: 'Agency OS' },
+    optical: { ko: '안경원·기공랩 OS', en: 'Optical OS' }
   };
 
   var origSet = Storage.prototype.setItem;

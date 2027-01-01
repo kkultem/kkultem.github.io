@@ -8,8 +8,14 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="출장설비 OS">
-<title>출장설비 OS — 에어컨 청소·수리·집수리 — KKULTEM Studio</title>
-<meta name="description" content="에어컨 청소·수리·집수리 출장 사장님을 위한 출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수 다회권, 카·앱·입·현 수납, A4 정산 리포트. KKULTEM Studio 무료 체험.">
+<title>출장설비 OS — KKULTEM Studio</title>
+<meta name="description" content="출장설비 OS(에어컨·집수리) — 에어컨 청소·수리·집수리 출장 사장님을 위한 출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수 다회권, 카·앱·입·현 수납, A4 정산 리포트. KKULTEM Studio 무료 체험.">
+<meta name="keywords" content="출장설비 OS, 에어컨·집수리, 에어컨 청소·수리·집수리, Field Service OS, AC · Home Repair, AC Cleaning · Repair · Home repair, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="출장설비 OS — KKULTEM Studio">
+<meta property="og:description" content="출장설비 OS(에어컨·집수리) — 에어컨 청소·수리·집수리 출장 사장님을 위한 출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수 다회권, 카·앱·입·현 수납, A4 정산 리포트. KKULTEM Studio 무료 체험.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkultem.github.io/apps/field/">
+<meta property="og:site_name" content="KKULTEM Studio">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -44,6 +50,7 @@ img{max-width:100%;display:block}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-sup{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .brand-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.brand-sub{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .top-right{display:flex;align-items:center;gap:8px;flex:none}
 .date-chip{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--slate-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
 .lang-seg{display:flex;background:#e9edf4;border-radius:10px;padding:3px;gap:2px}
@@ -480,6 +487,7 @@ body.modal-open{overflow:hidden}
   .top-in{padding:9px 13px}
   .brand-name{max-width:128px;font-size:14px}
   .brand-sup{font-size:9.5px}
+  .brand-sub{max-width:128px;font-size:10px}
   .date-chip{display:none}
   .page-head h1{font-size:20px}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -566,7 +574,7 @@ body.modal-open{overflow:hidden}
 'use strict';
 
 /* ============================================================
-   KKULTEM Studio — 출장설비 OS (에어컨 청소 · 수리 · 집수리)
+   KKULTEM Studio — 출장설비 OS
    Local-first (localStorage) · no external API · KO/EN auto
    ============================================================ */
 const STORE_KEY='kkultem_field_os_v1';
@@ -1223,7 +1231,7 @@ function shellHTML(){
   const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">K</span>`;
   return `<div class="sticky-top">
     <header class="top"><div class="top-in">
-      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${esc(storeName)}</span></span></a></div>
+      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${L("출장설비 OS","Field Service OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
       <div class="top-right">
         <span class="date-chip">${fmtDate(T)}</span>
         <div class="lang-seg" role="group" aria-label="Language">
@@ -2231,7 +2239,7 @@ function settingsModalHTML(){
       </section>
       <section class="card pad">
         <div class="sec-title">${L('앱 정보','About')}</div>
-        <p class="hint" style="margin-top:0">${L('출장설비 OS — 에어컨 청소 · 수리 · 집수리 v1.0 · KKULTEM Studio','Field Service OS — AC Cleaning · Repair · Handyman v1.0 · KKULTEM Studio')}</p>
+        <p class="hint" style="margin-top:0">${L('출장설비 OS v1.0 · KKULTEM Studio','Field Service OS v1.0 · KKULTEM Studio')}</p>
         <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
         <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← KKULTEM Studio</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
       </section>
@@ -2355,7 +2363,7 @@ function guideModalHTML(){
   const list=GUIDE[en?'en':'ko'];
   const nav=list.map((g,i)=>`<button type="button" data-act="guide-jump" data-v="${g.id}">${i+1} ${g.short}</button>`).join('');
   const secs=list.map((g,i)=>`<details class="g-sec" id="${g.id}" open><summary><span class="gnum">${i+1}</span><span class="gt">${g.title}</span><span class="gchev">▾</span></summary><div class="g-in">${g.html}</div></details>`).join('');
-  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Field Service OS — AC Cleaning · Repair · Home Repair':'3분이면 충분해요 · 출장설비 OS (에어컨 청소·수리·집수리) 핵심 7가지'}</div></div>
+  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Field Service OS (AC · Home Repair)':'출장설비 OS (에어컨·집수리) 핵심 7가지'}</div></div>
     <div class="g-tools"><div class="lang-seg" role="group" aria-label="Language">
       <button type="button" class="${state.lang==='ko'?'on':''}" data-act="guide-lang" data-v="ko">KO</button>
       <button type="button" class="${state.lang==='en'?'on':''}" data-act="guide-lang" data-v="en">EN</button>

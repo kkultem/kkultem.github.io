@@ -1,6 +1,6 @@
 {
-  "name": "펫케어 OS — 반려견 미용·호텔·유치원 — KKULTEM Studio",
-  "short_name": "펫 OS",
+  "name": "펫케어 OS — KKULTEM Studio",
+  "short_name": "펫케어 OS",
   "description": "반려견 미용·호텔·유치원 사장님을 위한 예방접종 만료 경고, 입소 전 피부·상처·엉킴 체크·동의·서명, 호텔 일지·유치원 등원/하원, 이용권 차감·환불 계산, A4 정산 리포트.",
   "lang": "ko",
   "start_url": "./",

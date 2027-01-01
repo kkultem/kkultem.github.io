@@ -7,9 +7,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="필테·PT·요가 OS">
-<title>꽃집·주문케이크·디저트 OS — KKULTEM Studio</title>
-<meta name="description" content="꽃집·플라워샵·주문제작 케이크·디저트 공방 사장님을 위한 픽업·퀵·택배 타임보드, 맞춤 주문서(레터링 큰 글씨 미리보기·알레르기 체크·완성 검수 사진·전자 서명), 취소·환불 계산기와 예약금 관리, 기념일 고객 CRM, 원가·로스 계산기, A4 제작 지시서·정산 가로 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="apple-mobile-web-app-title" content="꽃집·케이크 OS">
+<title>꽃집·케이크 OS — KKULTEM Studio</title>
+<meta name="description" content="꽃집·케이크 OS(꽃집·주문케이크·디저트) — 꽃집·플라워샵·주문제작 케이크·디저트 공방 사장님을 위한 픽업·퀵·택배 타임보드, 맞춤 주문서(레터링 큰 글씨 미리보기·알레르기 체크·완성 검수 사진·전자 서명), 취소·환불 계산기와 예약금 관리, 기념일 고객 CRM, 원가·로스 계산기, A4 제작 지시서·정산 가로 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="keywords" content="꽃집·케이크 OS, 꽃집·주문케이크·디저트, 꽃집·플라워샵·주문제작 케이크·디저트 공방, Flower & Cake OS, Florist · Custom Cake · Dessert, florist, bouquet, bakery, cake studio, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="꽃집·케이크 OS — KKULTEM Studio">
+<meta property="og:description" content="꽃집·케이크 OS(꽃집·주문케이크·디저트) — 꽃집·플라워샵·주문제작 케이크·디저트 공방 사장님을 위한 픽업·퀵·택배 타임보드, 맞춤 주문서(레터링 큰 글씨 미리보기·알레르기 체크·완성 검수 사진·전자 서명), 취소·환불 계산기와 예약금 관리, 기념일 고객 CRM, 원가·로스 계산기, A4 제작 지시서·정산 가로 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkultem.github.io/apps/flower/">
+<meta property="og:site_name" content="KKULTEM Studio">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -44,6 +50,7 @@ img{max-width:100%;display:block}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-sup{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .brand-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.brand-sub{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .top-right{display:flex;align-items:center;gap:8px;flex:none}
 .date-chip{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--slate-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
 .lang-seg{display:flex;background:#e9edf4;border-radius:10px;padding:3px;gap:2px}
@@ -480,6 +487,7 @@ body.modal-open{overflow:hidden}
   .top-in{padding:9px 13px}
   .brand-name{max-width:128px;font-size:14px}
   .brand-sup{font-size:9.5px}
+  .brand-sub{max-width:128px;font-size:10px}
   .date-chip{display:none}
   .page-head h1{font-size:20px}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -752,7 +760,7 @@ body.modal-open{overflow:hidden}
 'use strict';
 
 /* ============================================================
-   KKULTEM Studio — 꽃집·주문케이크·디저트 OS (7호)
+   KKULTEM Studio — 꽃집·케이크 OS (7호)
    Local-first (localStorage) · no external API · KO/EN auto
    ============================================================ */
 const STORE_KEY='kkultem_flower_os_v1';
@@ -1229,7 +1237,7 @@ function shellHTML(){
   const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">K</span>`;
   return `<div class="sticky-top">
     <header class="top"><div class="top-in">
-      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${esc(storeName)}</span></span></a></div>
+      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${L("꽃집·케이크 OS","Flower & Cake OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
       <div class="top-right">
         <span class="date-chip">${fmtDate(T)}</span>
         <div class="lang-seg" role="group" aria-label="Language">
@@ -2021,7 +2029,7 @@ function settleSheetHTML(S){
       <h3>${L('주문 요약','Order summary')}</h3>
       <table><thead><tr><th>${L('품목','Item')}</th><th class="r">${L('건수','Orders')}</th></tr></thead><tbody>${KIND_ORDER.filter(k=>S.counts[k]).map(k=>`<tr><td>${kindLabel(k)}</td><td class="r">${S.counts[k]}</td></tr>`).join('')||`<tr><td colspan="2" class="muted">-</td></tr>`}<tr class="total"><td>${L('이 달 주문 총액','Order total this month')}</td><td class="r">${moneyPlain(S.orderTotal)}</td></tr></tbody></table>
     </div></div>
-    <div class="sh-foot"><span>${L('KKULTEM Studio · 꽃집·주문케이크·디저트 OS — 이 기기에서 생성된 정산 리포트','KKULTEM Studio · Flower & Cake OS — report generated on this device')}</span><span>${L('문의 1372 소비자상담센터 · 세금계산서는 기존 방식대로 발행','Consumer helpline 1372 · issue tax invoices as usual')}</span></div>
+    <div class="sh-foot"><span>${L('KKULTEM Studio · 꽃집·케이크 OS — 이 기기에서 생성된 정산 리포트','KKULTEM Studio · Flower & Cake OS — report generated on this device')}</span><span>${L('문의 1372 소비자상담센터 · 세금계산서는 기존 방식대로 발행','Consumer helpline 1372 · issue tax invoices as usual')}</span></div>
   </div>`;
 }
 function refundSheetHTML(o, c, memo, atISO){
@@ -2181,14 +2189,14 @@ function guideModalHTML(){
   const list=GUIDE[en?'en':'ko'];
   const nav=list.map((g,i)=>`<button type="button" data-act="guide-jump" data-v="${g.id}">${i+1} ${g.short}</button>`).join('');
   const secs=list.map((g,i)=>`<details class="g-sec" id="${g.id}" open><summary><span class="gnum">${i+1}</span><span class="gt">${g.title}</span><span class="gchev">▾</span></summary><div class="g-in">${g.html}</div></details>`).join('');
-  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Flower · Cake · Dessert Shop OS':'3분이면 충분해요 · 꽃집·주문케이크·디저트 OS 핵심 7가지'}</div></div>
+  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Flower & Cake OS (Florist · Custom Cake · Dessert)':'꽃집·케이크 OS (꽃집·주문케이크·디저트) 핵심 7가지'}</div></div>
     <div class="g-tools"><div class="lang-seg" role="group" aria-label="Language">
       <button type="button" class="${state.lang==='ko'?'on':''}" data-act="guide-lang" data-v="ko">KO</button>
       <button type="button" class="${state.lang==='en'?'on':''}" data-act="guide-lang" data-v="en">EN</button>
     </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
   <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
   <div class="g-body">${secs}</div>
-  <div class="g-foot"><span>${en?'Flower · Cake · Dessert Shop OS v1.0 · KKULTEM Studio':'꽃집·주문케이크·디저트 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
+  <div class="g-foot"><span>${en?'Flower & Cake OS v1.0 · KKULTEM Studio':'꽃집·케이크 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
   <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
 }
 
@@ -2235,7 +2243,7 @@ function settingsModalHTML(){
     </section>
     <section class="card pad">
       <div class="sec-title">${L('앱 정보','About')}</div>
-      <p class="hint" style="margin-top:0">${L('꽃집·주문케이크·디저트 OS v1.0 · KKULTEM Studio','Flower · Cake · Dessert Shop OS v1.0 · KKULTEM Studio')}</p>
+      <p class="hint" style="margin-top:0">${L('꽃집·케이크 OS v1.0 · KKULTEM Studio','Flower & Cake OS v1.0 · KKULTEM Studio')}</p>
       <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
       <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← KKULTEM Studio</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
     </section>

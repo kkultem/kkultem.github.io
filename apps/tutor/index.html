@@ -7,9 +7,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="교습소·레슨 OS">
-<title>교습소·공부방·개인레슨 OS — KKULTEM Studio</title>
-<meta name="description" content="교습소·공부방·피아노/미술/영어/수학 개인레슨·과외 선생님을 위한 오늘 수업·출결 보드(출석·지각·당일결석·사전결석·보강완료·선생님휴강 원탭, 보강 대기 카운터), 수강생·수업일지·상담 카드(진도·과제·다음 시간 준비물, A4 수업 리포트), 교습비 청구·환불 계산기(학원법 시행령 별표4 반환 기준 자동 계산·A4 반환 확인서·현금영수증 10만 원 이상 발행 체크), 카/앱/입/현 정산·A4 가로 월 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="apple-mobile-web-app-title" content="교습소 OS">
+<title>교습소 OS — KKULTEM Studio</title>
+<meta name="description" content="교습소 OS(교습소·공부방·개인레슨) — 교습소·공부방·피아노/미술/영어/수학 개인레슨·과외 선생님을 위한 오늘 수업·출결 보드(출석·지각·당일결석·사전결석·보강완료·선생님휴강 원탭, 보강 대기 카운터), 수강생·수업일지·상담 카드(진도·과제·다음 시간 준비물, A4 수업 리포트), 교습비 청구·환불 계산기(학원법 시행령 별표4 반환 기준 자동 계산·A4 반환 확인서·현금영수증 10만 원 이상 발행 체크), 카/앱/입/현 정산·A4 가로 월 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta name="keywords" content="교습소 OS, 교습소·공부방·개인레슨, 교습소, 공부방, 과외, 개인레슨, 피아노, 미술, 영어, 수학, 교습비, 보강, tutor, lesson, study, academy, music, coaching, Tutor OS, Tutoring · Study Room · Private Lesson, tutoring, study room, private lesson, academy, math, English, piano, art, tuition, make-up, lesson, coaching, music, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="교습소 OS — KKULTEM Studio">
+<meta property="og:description" content="교습소 OS(교습소·공부방·개인레슨) — 교습소·공부방·피아노/미술/영어/수학 개인레슨·과외 선생님을 위한 오늘 수업·출결 보드(출석·지각·당일결석·사전결석·보강완료·선생님휴강 원탭, 보강 대기 카운터), 수강생·수업일지·상담 카드(진도·과제·다음 시간 준비물, A4 수업 리포트), 교습비 청구·환불 계산기(학원법 시행령 별표4 반환 기준 자동 계산·A4 반환 확인서·현금영수증 10만 원 이상 발행 체크), 카/앱/입/현 정산·A4 가로 월 리포트, 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkultem.github.io/apps/tutor/">
+<meta property="og:site_name" content="KKULTEM Studio">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -44,6 +50,7 @@ img{max-width:100%;display:block}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-sup{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .brand-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.brand-sub{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .top-right{display:flex;align-items:center;gap:8px;flex:none}
 .date-chip{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--slate-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
 .lang-seg{display:flex;background:#e9edf4;border-radius:10px;padding:3px;gap:2px}
@@ -480,6 +487,7 @@ body.modal-open{overflow:hidden}
   .top-in{padding:9px 13px}
   .brand-name{max-width:128px;font-size:14px}
   .brand-sup{font-size:9.5px}
+  .brand-sub{max-width:128px;font-size:10px}
   .date-chip{display:none}
   .page-head h1{font-size:20px}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -757,7 +765,7 @@ body.modal-open{overflow:hidden}
 "use strict";
 
 /* ============================================================
-   KKULTEM Studio — 교습소·공부방·개인레슨 OS (전문앱1 10호)
+   KKULTEM Studio — 교습소 OS (전문앱1 10호)
    Local-first (localStorage) · no external API · KO/EN auto
    ============================================================ */
 const STORE_KEY='kkultem_tutor_os_v1';
@@ -1298,7 +1306,7 @@ function shellHTML(){
   const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">K</span>`;
   return `<div class="sticky-top">
     <header class="top"><div class="top-in">
-      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${esc(storeName)}</span></span></a></div>
+      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${L("교습소 OS","Tutor OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
       <div class="top-right">
         <span class="date-chip">${fmtDate(T)}</span>
         <div class="lang-seg" role="group" aria-label="Language">
@@ -2006,7 +2014,7 @@ function settleSheetHTML(S){
       <h3>${L('환불 내역','Refunds')}</h3>
       <table><thead><tr><th>${L('일자','Date')}</th><th>${L('수강생','Student')}</th><th>${L('적용 기준','Band')}</th><th class="r">${L('금액','Amount')}</th></tr></thead><tbody>${refList||`<tr><td colspan="4" class="muted">${L('환불 내역이 없어요.','No refunds.')}</td></tr>`}</tbody></table>
     </div></div>
-    <div class="sh-foot"><span>${L('KKULTEM Studio · 교습소·공부방·개인레슨 OS — 이 기기에서 생성된 정산 리포트','KKULTEM Studio · Tutoring OS — report generated on this device')}</span><span>${L('현금영수증 의무발행: 소득세법 제162조의3④ · 미발행 가산세 20%','Cash receipt duty: Income Tax Act Art. 162-3(4) · 20% penalty')}</span></div>
+    <div class="sh-foot"><span>${L('KKULTEM Studio · 교습소 OS — 이 기기에서 생성된 정산 리포트','KKULTEM Studio · Tutor OS — report generated on this device')}</span><span>${L('현금영수증 의무발행: 소득세법 제162조의3④ · 미발행 가산세 20%','Cash receipt duty: Income Tax Act Art. 162-3(4) · 20% penalty')}</span></div>
   </div>`;
 }
 function printReport(stId, ym){ const st=findStudent(stId); if(!st) return; printHTML(reportSheetHTML(st, ym||todayYmd().slice(0,7)),'A4 portrait'); }
@@ -2132,14 +2140,14 @@ function guideModalHTML(){
   const list=GUIDE[en?'en':'ko'];
   const nav=list.map((g,i)=>`<button type="button" data-act="guide-jump" data-v="${g.id}">${i+1} ${g.short}</button>`).join('');
   const secs=list.map((g,i)=>`<details class="g-sec" id="${g.id}" open><summary><span class="gnum">${i+1}</span><span class="gt">${g.title}</span><span class="gchev">▾</span></summary><div class="g-in">${g.html}</div></details>`).join('');
-  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Tutoring · Study Room · Private Lesson OS':'3분이면 충분해요 · 교습소·공부방·개인레슨 OS 핵심 7가지'}</div></div>
+  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Tutor OS (Tutoring · Study Room · Private Lesson)':'교습소 OS (교습소·공부방·개인레슨) 핵심 7가지'}</div></div>
     <div class="g-tools"><div class="lang-seg" role="group" aria-label="Language">
       <button type="button" class="${state.lang==='ko'?'on':''}" data-act="guide-lang" data-v="ko">KO</button>
       <button type="button" class="${state.lang==='en'?'on':''}" data-act="guide-lang" data-v="en">EN</button>
     </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
   <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
   <div class="g-body">${secs}</div>
-  <div class="g-foot"><span>${en?'Tutoring · Study Room · Private Lesson OS v1.0 · KKULTEM Studio':'교습소·공부방·개인레슨 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
+  <div class="g-foot"><span>${en?'Tutor OS v1.0 · KKULTEM Studio':'교습소 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
   <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
 }
 
@@ -2185,7 +2193,7 @@ function settingsModalHTML(){
     </section>
     <section class="card pad">
       <div class="sec-title">${L('앱 정보','About')}</div>
-      <p class="hint" style="margin-top:0">${L('교습소·공부방·개인레슨 OS v1.0 · KKULTEM Studio','Tutoring · Study Room · Private Lesson OS v1.0 · KKULTEM Studio')}</p>
+      <p class="hint" style="margin-top:0">${L('교습소 OS v1.0 · KKULTEM Studio','Tutor OS v1.0 · KKULTEM Studio')}</p>
       <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
       <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← KKULTEM Studio</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
     </section>
