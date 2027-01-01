@@ -1,0 +1,2187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9a3412">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="식당 발주·재고 OS">
+<title>식당 발주·재고 OS — KKULTEM Studio</title>
+<meta name="description" content="식당 발주·재고 OS(식당 발주·재고) — 개인 식당·고기집·이자카야·백반집 사장님을 위한 발주·재고 관리 태블릿 앱. 재고 탭 전체·주류·음료·식자재·소모품 세그먼트와 주류 하위 칩(소주·맥주·막걸리/전통주·양주/하이볼·기타), 큰 +/− 수동 실사(빈칸≠0), POS 매출 CSV·엑셀 붙여넣기로 주류·음료 자동 차감 제안(하루 1회 일괄 적용·되돌리기), 거래처별 발주서 자동 묶음·문자/카톡 원클릭 복사·sms 보내기, 거래처 CRUD(연락처·마감시간·배송일·휴무일·최소주문금액·단가표), 중복 발주 잠금·과다 발주 경고·MOQ 미달 경고·마감 타임라인, 입고 검수(전체 입고·일부 입고/누락·미도착 지연·누락 재요청 문자·독촉 문자), 단가 인상 경고, 소비기한 D-day·폐기 로스 기록, 공병 보증금 계산, A4 인쇄 리포트. KKULTEM Studio 무료 체험.">
+<meta name="keywords" content="식당 발주·재고 OS, 식당 발주, 식당 재고, 식당 발주·재고, 발주서, 거래처 발주, 재고 실사, 주류 재고, 소주, 맥주, 막걸리, 전통주, 양주, 하이볼, 음료 재고, 식자재, 소모품, POS 매출, CSV 업로드, 자동 차감, 레시피, 거래처 관리, 최소주문금액, MOQ, 발주 마감, 입고 검수, 단가 인상, 거래명세서, 소비기한, 유통기한, 폐기, 로스, 공병 보증금, 문자 발주, 카톡 발주, 고기집, 이자카야, 백반집, 포차, 식당 관리 앱, Restaurant Stock OS, restaurant inventory, stock order, food supplier order, purchase order, inventory count, liquor stock, beverage stock, POS sales CSV, auto deduction, receiving, delivery check, short delivery, price increase alert, expiry date, waste tracking, supplier management, minimum order, reorder, restaurant, bar, izakaya, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="식당 발주·재고 OS — KKULTEM Studio">
+<meta property="og:description" content="식당 발주·재고 OS(식당 발주·재고) — 개인 식당·고기집·이자카야·백반집 사장님을 위한 발주·재고 관리 태블릿 앱. 재고 세그먼트(전체·주류·음료·식자재·소모품), 주류 하위 칩, 큰 +/− 수동 실사, POS 매출 CSV 자동 차감 제안·되돌리기, 거래처별 발주서 자동 묶음·문자/카톡 복사, 입고 검수·누락 재요청·지연 독촉, 단가 인상 경고, 소비기한 D-day·폐기 로스, 공병 보증금, A4 리포트. KKULTEM Studio 무료 체험.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkultem.github.io/apps/restorder/">
+<meta property="og:site_name" content="KKULTEM Studio">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239a3412'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1c1917; --ink2:#44403c; --muted:#78716c;
+  --line:#e8e2d8; --line2:#f2eee6;
+  --brand:#9a3412; --brand-2:#7c2d12; --brand-soft:#fff1e7; --brand-ink:#7c2d12;
+  --green:#15803d; --green-soft:#ecfdf3; --amber:#b45309; --amber-soft:#fff7e6;
+  --red:#dc2626; --red-soft:#fef2f2; --slate-soft:#f5f5f4; --violet:#6d28d9; --violet-soft:#f3eeff;
+  --sky:#0369a1; --sky-soft:#e0f2fe; --food:#15803d; --food-soft:#eafaf0; --supply:#57534e; --supply-soft:#f5f5f4;
+  --radius:18px; --shadow:0 1px 2px rgba(28,25,23,.05), 0 10px 26px -18px rgba(28,25,23,.22);
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.modal-open{overflow:hidden}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand-ink)}
+.hide{display:none!important}
+
+/* ---------- sticky top ---------- */
+.sticky-top{position:sticky;top:0;z-index:40;background:rgba(246,244,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1200px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;min-width:0;flex:1}
+.brand-home{display:flex;align-items:center;gap:9px;min-width:0;text-decoration:none;color:inherit}
+.logo{width:38px;height:38px;flex:none;border-radius:11px;background:var(--brand-soft);display:grid;place-items:center;font-size:20px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-sup{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.brand-name{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.brand-sub{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.top-right{display:flex;align-items:center;gap:6px;flex:none}
+.date-chip{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.lang-seg{display:inline-flex;background:#ece7de;border-radius:10px;padding:2px;gap:2px}
+.lang-seg button{border:0;background:transparent;border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.lang-seg button.on{background:#fff;color:var(--brand-ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.guide-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 10px;border-radius:10px;border:1.2px solid #f3c9ae;background:var(--brand-soft);color:var(--brand-ink);font-size:12px;font-weight:800;white-space:nowrap}
+.gear-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:17px;line-height:1;display:grid;place-items:center}
+.tabs{border-top:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs-in{max-width:1200px;margin:0 auto;padding:0 12px;display:flex;gap:4px;min-width:max-content}
+.tab{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:9px 12px;font-size:13.5px;font-weight:800;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--brand-ink);border-bottom-color:var(--brand)}
+.tab .ico{font-size:15px}
+.tbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-size:10.5px;font-weight:800}
+.tbadge.warn{background:var(--red-soft);color:var(--red)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:14px 18px 40px;min-width:0}
+.foot{max-width:1200px;margin:0 auto;padding:0 18px 34px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.foot a{color:var(--brand-ink);font-weight:700;text-decoration:none}
+.more{border:0;background:none;color:var(--brand-ink);font-weight:700;font-size:12px;padding:0}
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px;margin:2px 0 12px}
+.page-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.page-head .sub{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.head-acts{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ---------- cards / kpi ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;min-width:0}
+.card + .card{margin-top:10px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.card-h h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.card-h .hs{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);min-width:0}
+.kpi .kl{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .kv{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .kd{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.warn .kv{color:var(--red)} .kpi.amber .kv{color:var(--amber)} .kpi.green .kv{color:var(--green)}
+.banner{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:10px;border:1px solid var(--line);background:var(--surface)}
+.banner .grow{flex:1;min-width:180px}
+.banner.info{background:#fffbeb;border-color:#fde68a;color:#78350f}
+.banner.warn{background:var(--red-soft);border-color:#fecaca;color:#991b1b}
+.banner.ok{background:var(--green-soft);border-color:#bbf7d0;color:#166534}
+.banner.blue{background:var(--sky-soft);border-color:#bae6fd;color:#075985}
+
+/* ---------- buttons / inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:8px 12px;font-size:12.5px;font-weight:800;min-height:36px;white-space:nowrap;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-soft{background:var(--brand-soft);border-color:#f3c9ae;color:var(--brand-ink)}
+.btn-ghost{background:transparent}
+.btn-danger{background:var(--red-soft);border-color:#fecaca;color:var(--red)}
+.btn-green{background:var(--green-soft);border-color:#bbf7d0;color:var(--green)}
+.btn-sm{padding:5px 9px;min-height:30px;font-size:11.5px;border-radius:9px}
+.btn-lg{padding:12px 16px;font-size:14.5px;min-height:46px;border-radius:13px}
+.btn-block{width:100%}
+.inp,select.inp,textarea.inp{width:100%;min-width:0;border:1.4px solid var(--line);border-radius:11px;background:#fff;padding:9px 11px;font-size:13.5px;font-weight:600;color:var(--ink);outline:none;min-height:40px}
+textarea.inp{resize:vertical;line-height:1.5}
+.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(154,52,18,.12)}
+.inp::placeholder{color:#b3aca2;font-weight:500}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:800;color:var(--ink2);min-width:0}
+.field .hint{font-size:10.5px;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.mt8{margin-top:8px}.mt10{margin-top:10px}.mt14{margin-top:14px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+
+/* ---------- segment chips / search ---------- */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.seg .sb{display:inline-flex;align-items:center;gap:5px;border:1.3px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.seg .sb.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.seg .sb .cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f1ede5;color:var(--ink2);font-size:10.5px;font-weight:800}
+.seg .sb.on .cnt{background:rgba(255,255,255,.25);color:#fff}
+.seg .sb .cnt.warn{background:var(--red-soft);color:var(--red)}
+.seg .sb.on .cnt.warn{background:#fff;color:var(--red)}
+.seg.sub{margin-top:-2px;padding:8px 10px;background:#fbf9f4;border:1px dashed var(--line);border-radius:14px}
+.seg.sub .sb{padding:5px 11px;font-size:12px;background:#fff}
+.seg.sub .sb.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.searchbar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.4px solid var(--line);border-radius:13px;padding:0 12px;margin-bottom:10px}
+.searchbar span{font-size:15px;color:var(--muted)}
+.searchbar input{flex:1;min-width:0;border:0;outline:none;background:transparent;padding:11px 0;font-size:14px;font-weight:600}
+.searchbar button{border:0;background:#f1ede5;border-radius:8px;width:26px;height:26px;font-size:13px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+
+/* ---------- item cards (stock) ---------- */
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:9px}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.icard.low{border-color:#fca5a5;background:#fffafa}
+.icard .itop{display:flex;flex-direction:row;align-items:flex-start;gap:8px;min-width:0}
+.icard .nm{flex:1;min-width:0}
+.icard .nm b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.icard .nm .meta{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.pill{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.pill.cat-liquor{background:var(--violet-soft);color:var(--violet)}
+.pill.cat-drink{background:var(--sky-soft);color:var(--sky)}
+.pill.cat-food{background:var(--food-soft);color:var(--food)}
+.pill.cat-supply{background:var(--supply-soft);color:var(--supply)}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.gray{background:#f1ede5;color:var(--ink2)}
+.pill.blue{background:var(--sky-soft);color:var(--sky)}
+.icard .stockrow{display:flex;align-items:center;gap:8px}
+.icard .qtybox{flex:1;min-width:0;display:flex;align-items:baseline;gap:4px}
+.icard .qty{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.icard .unit{font-size:12px;font-weight:700;color:var(--muted)}
+.icard .of{font-size:11px;color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap}
+.stp{width:42px;height:42px;flex:none;border-radius:12px;border:1.4px solid var(--line);background:#fff;font-size:21px;font-weight:800;line-height:1;color:var(--ink);display:grid;place-items:center}
+.stp.plus{background:var(--brand-soft);border-color:#f3c9ae;color:var(--brand-ink)}
+.stp:active{transform:scale(.96)}
+.icard .subline{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px;color:var(--muted);font-weight:600}
+.icard .acts{display:flex;gap:5px;flex-wrap:wrap}
+.icard .acts .btn{flex:1;min-width:0}
+.cntinp{width:84px;border:1.5px solid var(--brand);border-radius:11px;padding:6px 8px;font-size:20px;font-weight:800;text-align:center;outline:none;background:#fffdf9}
+.cntinp.blank{border-color:#f3c9ae;background:#fff7ee}
+.cntinp:focus{box-shadow:0 0 0 3px rgba(154,52,18,.14)}
+
+/* ---------- today ---------- */
+.tl{display:flex;flex-direction:column;gap:7px}
+.tlrow{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:13px;background:#fff;flex-wrap:wrap}
+.tlrow.soon{border-color:#fbbf24;background:#fffbeb}
+.tlrow.over{border-color:#fca5a5;background:#fffafa}
+.tlrow .tl-name{font-weight:800;font-size:13.5px;min-width:0}
+.tlrow .tl-time{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.tlrow .tl-left{font-size:11.5px;font-weight:800}
+.tlrow .sp{margin-left:auto;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.list{display:flex;flex-direction:column;gap:6px}
+.lrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line2);border-radius:11px;background:#fdfcf9;flex-wrap:wrap;font-size:12.5px}
+.lrow .grow b{font-weight:800}
+.lrow .sm{font-size:11px;color:var(--muted);font-weight:600}
+.empty{padding:18px 10px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;border:1px dashed var(--line);border-radius:13px;background:#fdfcf9}
+
+/* ---------- order bundles ---------- */
+.bundle{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px;margin-bottom:10px}
+.bundle.sent{border-color:#bbf7d0;background:#fbfffc}
+.bundle-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.bundle h3{margin:0;font-size:15.5px;font-weight:800}
+.bundle .phone{font-size:12.5px;font-weight:800;color:var(--brand-ink);text-decoration:none}
+.oline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line2)}
+.oline .on{flex:1;min-width:110px;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.oline .os{font-size:11px;color:var(--muted);font-weight:600}
+.oline .ot{font-size:12px;font-weight:800;min-width:74px;text-align:right;white-space:nowrap}
+.qtyctl{display:inline-flex;align-items:center;gap:4px}
+.qtyctl button{width:32px;height:32px;border-radius:9px;border:1.3px solid var(--line);background:#fff;font-size:17px;font-weight:800;line-height:1}
+.qtyctl button.plus{background:var(--brand-soft);border-color:#f3c9ae;color:var(--brand-ink)}
+.qtyctl input{width:56px;height:32px;text-align:center;border:1.4px solid var(--line);border-radius:9px;font-weight:800;font-size:14px;background:#fff}
+.qtyctl input.over{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.warnline{margin:5px 0 0;font-size:11.5px;font-weight:800;color:var(--red);background:var(--red-soft);border:1px solid #fecaca;border-radius:9px;padding:5px 8px}
+.okline{margin:5px 0 0;font-size:11.5px;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid #bbf7d0;border-radius:9px;padding:5px 8px}
+.amberline{margin:5px 0 0;font-size:11.5px;font-weight:800;color:var(--amber);background:var(--amber-soft);border:1px solid #fde68a;border-radius:9px;padding:5px 8px}
+.msgpre{white-space:pre-wrap;word-break:break-word;background:#fbf9f4;border:1px dashed var(--line);border-radius:11px;padding:10px;font-size:12.5px;font-weight:600;line-height:1.55;margin:8px 0;font-family:inherit}
+.bundle .bacts{display:flex;flex-wrap:wrap;gap:6px}
+.bundle .bacts .btn{flex:1 1 auto}
+
+/* ---------- pos ---------- */
+.mapgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.prevtbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.prevtbl th,.prevtbl td{border-bottom:1px solid var(--line2);padding:5px 6px;text-align:left;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.prevtbl th{color:var(--muted);font-size:10.5px;font-weight:800;background:#fbf9f4}
+.tblwrap{overflow-x:auto;border:1px solid var(--line2);border-radius:11px}
+.sugrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px dashed var(--line2);font-size:12.5px}
+.sugrow:first-child{border-top:0}
+.sugrow .sname{flex:1;min-width:130px;font-weight:700;overflow-wrap:anywhere}
+.sugrow .sname small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.sugrow .sqty{font-weight:800;font-size:14px;white-space:nowrap}
+.sugrow .safter{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sugrow .safter.neg{color:var(--red)}
+
+/* ---------- suppliers ---------- */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:9px}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;min-width:0}
+.scard h3{margin:0;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.scard .kv{font-size:12px;color:var(--ink2);font-weight:600;display:flex;gap:6px;flex-wrap:wrap}
+.scard .kv b{color:var(--muted);font-weight:700;min-width:62px}
+.scard .acts{display:flex;gap:5px;margin-top:2px}
+.scard .acts .btn{flex:1}
+.daychips{display:flex;flex-wrap:wrap;gap:4px}
+.daychk{display:inline-flex;align-items:center;gap:4px;border:1.2px solid var(--line);border-radius:9px;padding:4px 7px;font-size:11.5px;font-weight:800;background:#fff;cursor:pointer}
+.daychk input{margin:0;accent-color:var(--brand)}
+.daychk.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;z-index:120;background:rgba(28,25,23,.48);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--surface);border-radius:22px;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);padding:16px}
+.modal.modal-wide{max-width:820px}
+.modal.modal-guide{max-width:800px;padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+.m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.m-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.m-head .sub{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.m-close{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:19px;line-height:1;color:var(--ink2)}
+.m-foot{display:flex;justify-content:flex-end;gap:6px;margin-top:14px;flex-wrap:wrap}
+.m-sec{border:1px solid var(--line2);border-radius:13px;padding:10px 11px;margin-top:9px;background:#fdfcf9}
+.m-sec > b{display:block;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.chipset{display:flex;flex-wrap:wrap;gap:5px}
+.chipbtn{border:1.3px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.chipbtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- guide ---------- */
+.g-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 15px 8px;flex:none}
+.g-head h3{margin:0;font-size:17.5px;font-weight:800}
+.g-head .sub{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.g-tools{display:flex;gap:6px;align-items:center;flex:none}
+.g-nav{display:flex;gap:5px;overflow-x:auto;padding:0 14px 9px;flex:none;scrollbar-width:none}
+.g-nav::-webkit-scrollbar{display:none}
+.g-nav button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.g-body{overflow-y:auto;padding:4px 14px 10px;display:flex;flex-direction:column;gap:9px;flex:1;min-height:0}
+.g-sec{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;flex:none}
+.g-sec summary{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:800;font-size:13.5px;cursor:pointer;list-style:none}
+.g-sec summary::-webkit-details-marker{display:none}
+.gnum{width:21px;height:21px;flex:none;border-radius:7px;background:var(--brand-soft);color:var(--brand-ink);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.gt{flex:1;min-width:0}
+.gchev{color:var(--muted);font-size:11px}
+.g-in{padding:0 12px 12px;font-size:12.5px;line-height:1.62;color:var(--ink2)}
+.g-in ul{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:6px}
+.g-in li b{color:var(--ink)}
+.g-note{margin-top:8px;border-radius:11px;padding:8px 10px;font-size:12px;font-weight:600;background:#fbf9f4;border:1px solid var(--line);color:var(--ink2)}
+.g-note.blue{background:var(--sky-soft);border-color:#bae6fd;color:#075985}
+.g-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-card{border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:12px;font-weight:600;background:#fdfcf9;line-height:1.55}
+.g-card b{display:block;font-size:12.5px;margin-bottom:3px}
+.g-card.paid{background:var(--brand-soft);border-color:#f3c9ae}
+.g-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-step{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fdfcf9;display:flex;flex-direction:column;gap:6px;min-width:0}
+.g-step .st{font-size:12px;line-height:1.5}
+.g-shot{position:relative;display:block;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#eef2f7;padding:0;cursor:zoom-in;text-align:left}
+.g-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.g-shot span{position:absolute;right:6px;bottom:6px;background:rgba(28,25,23,.72);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
+.g-foot{display:flex;justify-content:space-between;gap:8px;padding:9px 14px;border-top:1px solid var(--line2);font-size:11px;color:var(--muted);font-weight:700;flex:none;flex-wrap:wrap}
+.g-lb{position:fixed;inset:0;z-index:200;background:rgba(28,25,23,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px;cursor:zoom-out}
+.g-lb img{max-width:100%;max-height:80vh;border-radius:10px;background:#fff}
+.g-lb-cap{color:#fff;font-size:12.5px;font-weight:700;text-align:center}
+
+/* ---------- toast ---------- */
+#toastRoot{position:fixed;left:0;right:0;bottom:18px;z-index:300;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 14px}
+.toast{background:#1c1917;color:#fff;padding:10px 15px;border-radius:12px;font-size:12.5px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.ok{background:#166534}
+.toast.err{background:#b91c1c}
+
+/* ---------- print report ---------- */
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  .sticky-top,.wrap,.foot,#modalRoot,#toastRoot,.ks-fab,.ks-badge{display:none!important}
+  #printArea{display:block;padding:0}
+  @page{size:A4;margin:12mm}
+}
+.pr h1{font-size:19px;margin:0 0 2px}
+.pr .pr-meta{font-size:11px;color:#555;margin-bottom:10px}
+.pr h2{font-size:13px;margin:14px 0 5px;border-left:4px solid #9a3412;padding-left:6px}
+.pr table{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:6px}
+.pr th,.pr td{border:1px solid #bbb;padding:4px 5px;text-align:left}
+.pr th{background:#f3f0ea}
+.pr td.r,.pr th.r{text-align:right}
+.pr .pr-tot{font-weight:800;background:#faf7f1}
+.pr .pr-note{font-size:10px;color:#666;margin-top:10px}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .two-col{grid-template-columns:1fr}
+  .mapgrid{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .top-in{padding:8px 12px;flex-wrap:wrap;row-gap:6px}
+  .brand{flex:1 1 auto}
+  .brand-name{max-width:none;font-size:14.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+  .brand-sub{max-width:none;white-space:normal}
+  .date-chip{display:none}
+  .top-right{gap:5px}
+  .guide-btn{padding:0 8px}
+  .wrap{padding:11px 12px 34px}
+  .foot{padding:0 12px 30px}
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi .kv{font-size:18px}
+  .igrid{grid-template-columns:1fr}
+  .g-duo{grid-template-columns:1fr}
+  .g-steps{grid-template-columns:1fr}
+  .modal{padding:13px;border-radius:18px}
+  .modal.modal-guide{border-radius:18px 18px 0 0;max-height:92vh;align-self:flex-end}
+  .overlay{align-items:flex-end;padding:0}
+  .modal.modal-wide,.modal{max-width:100%;border-radius:18px 18px 0 0}
+  .page-head h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<div id="printArea" aria-hidden="true"></div>
+<script src="../shared/studio-sync.js"></script>
+<script>
+/* ============================================================
+   🍻 식당 발주·재고 OS (restorder) — data, utils, seed, domain logic
+   ============================================================ */
+(function(){
+'use strict';
+const STORE_KEY='kkultem_restorder_os_v1';
+const LANG_KEY='kkultem_restorder_lang';
+const APP_VER='v1.0';
+const DAY_KO=['일','월','화','수','목','금','토'];
+const DAY_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const USD_RATE=1380;
+
+const CATS=[
+  {id:'liquor', ko:'주류', en:'Liquor', def:'주류', defEn:'Liquor'},
+  {id:'drink', ko:'음료', en:'Drinks', def:'음료', defEn:'Drinks'},
+  {id:'food', ko:'식자재', en:'Ingredients', def:'식자재', defEn:'Ingredients'},
+  {id:'supply', ko:'소모품', en:'Supplies', def:'소모품', defEn:'Supplies'}
+];
+const CAT_IDS=CATS.map(c=>c.id);
+const SUBS=[
+  {id:'soju', ko:'소주', en:'Soju'},
+  {id:'beer', ko:'맥주', en:'Beer'},
+  {id:'traditional', ko:'막걸리/전통주', en:'Traditional'},
+  {id:'spirits', ko:'양주/하이볼', en:'Spirits/Highball'},
+  {id:'other', ko:'기타', en:'Other'}
+];
+const SUB_IDS=SUBS.map(s=>s.id);
+const SUPPLIER_KINDS=[
+  {id:'liquor', ko:'주류도매', en:'Liquor wholesale'},
+  {id:'produce', ko:'청과·야채', en:'Produce'},
+  {id:'butcher', ko:'정육', en:'Butcher'},
+  {id:'mart', ko:'식자재마트', en:'Foodservice mart'},
+  {id:'other', ko:'기타', en:'Other'}
+];
+const S_KIND_IDS=SUPPLIER_KINDS.map(k=>k.id);
+const WASTE_REASONS=[
+  {id:'expiry', ko:'유통기한', en:'Expired'},
+  {id:'mistake', ko:'조리실수', en:'Kitchen mistake'},
+  {id:'damage', ko:'파손', en:'Damaged'}
+];
+const WASTE_IDS=WASTE_REASONS.map(w=>w.id);
+const TABS=[
+  {id:'today', ko:'오늘', en:'Today', ico:'🏠'},
+  {id:'stock', ko:'재고', en:'Stock', ico:'📦'},
+  {id:'order', ko:'발주', en:'Order', ico:'🧾'},
+  {id:'receive', ko:'입고·명세', en:'Receiving', ico:'🚚'},
+  {id:'pos', ko:'POS 매출', en:'POS sales', ico:'📊'},
+  {id:'suppliers', ko:'거래처·단가', en:'Suppliers', ico:'🏪'}
+];
+
+const pad2=n=>String(n).padStart(2,'0');
+function ymd(d){ d=(d instanceof Date)?d:new Date(d); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function todayYmd(){ return ymd(new Date()); }
+function nowHM(){ const d=new Date(); return pad2(d.getHours())+':'+pad2(d.getMinutes()); }
+function addDays(dateYmd,n){ const d=new Date(dateYmd+'T00:00:00'); d.setDate(d.getDate()+n); return ymd(d); }
+function daysBetween(aYmd,bYmd){ const a=new Date(aYmd+'T00:00:00'),b=new Date(bYmd+'T00:00:00'); return Math.round((b-a)/86400000); }
+function dowOf(dateYmd){ const p=String(dateYmd).split('-').map(Number); return new Date(p[0],p[1]-1,p[2]).getDay(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function uid(p){ return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function nowISO(){ return new Date().toISOString(); }
+function intOf(v,d){ const n=parseInt(String(v==null?'':v).replace(/[^0-9\-]/g,''),10); return isNaN(n)?d:n; }
+function numOf(v,d){ const n=Number(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isNaN(n)?d:n; }
+function detectLang(){
+  try{ const q=new URLSearchParams(location.search).get('lang'); if(q==='ko'||q==='en') return q; }catch(e){}
+  try{ const s=localStorage.getItem(LANG_KEY); if(s==='ko'||s==='en') return s; }catch(e){}
+  const n=(navigator.language||'ko').toLowerCase(); if(n.indexOf('ko')===0) return 'ko';
+  try{ if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Seoul') return 'ko'; }catch(e){}
+  return 'en';
+}
+function L(ko,en){ return state.lang==='en'? en: ko; }
+function money(krw){
+  const n=Math.round(Number(krw)||0);
+  if(state.lang==='en'){ const u=Math.abs(n)/USD_RATE; const s=u>=100? Math.round(u).toLocaleString('en-US') : u.toFixed(2); return (n<0?'-':'')+'$'+s; }
+  return (n<0?'-':'')+'₩'+Math.abs(n).toLocaleString('ko-KR');
+}
+function fmtDate(dateYmd,withWd){
+  if(!dateYmd) return '-';
+  const p=String(dateYmd).split('-').map(Number); if(p.length<3 || isNaN(p[0])) return String(dateYmd);
+  const wd=dowOf(dateYmd);
+  if(state.lang==='en') return (MON_EN[p[1]-1]||p[1])+' '+p[2]+(withWd? ' ('+DAY_EN[wd]+')':'');
+  return p[0]+'.'+p[1]+'.'+p[2]+(withWd? ' ('+DAY_KO[wd]+')':'');
+}
+function fmtDateShort(dateYmd){ const p=String(dateYmd||'').split('-').map(Number); if(p.length<3) return '-'; return state.lang==='en'? (MON_EN[p[1]-1]||p[1])+' '+p[2] : p[1]+'/'+p[2]; }
+function fmtDateISO(iso){ if(!iso) return '-'; const d=new Date(iso); return isNaN(d)? '-': fmtDate(ymd(d),true); }
+function fmtTimeHM(hhmm){ if(!hhmm) return '-'; const p=String(hhmm).split(':'); if(state.lang==='en'){ let h=Number(p[0]); const ap=h<12?'AM':'PM'; h=h%12||12; return h+':'+p[1]+' '+ap; } return p[0]+':'+p[1]; }
+function ddayText(n){ return n>=0? 'D-'+n : 'D+'+Math.abs(n); }
+function pctText(n){ const v=Math.round(Number(n||0)*10)/10; return (v>0?'+':'')+v.toFixed(1)+'%'; }
+function fmtLeft(ms){
+  const mins=Math.max(0,Math.round(ms/60000));
+  if(state.lang==='en'){
+    if(mins<60) return mins+'m left';
+    const h=Math.floor(mins/60), m=mins%60;
+    if(h<24) return h+'h '+(m? m+'m ':'')+'left';
+    const d=Math.floor(h/24); return d+'d '+(h%24)+'h left';
+  }
+  if(mins<60) return mins+'분 남음';
+  const h=Math.floor(mins/60), m=mins%60;
+  if(h<24) return h+'시간 '+(m? m+'분 ':'')+'남음';
+  const d=Math.floor(h/24); return d+'일 '+(h%24)+'시간 남음';
+}
+function daysLeftLabel(n){
+  if(n===0) return L('오늘','Today');
+  if(n===1) return L('내일','Tomorrow');
+  if(n===-1) return L('어제','Yesterday');
+  return n>0? L(n+'일 후', n+'d later') : L(Math.abs(n)+'일 전', Math.abs(n)+'d ago');
+}
+function catObj(id){ return CATS.find(c=>c.id===id)||CATS[0]; }
+function catLabel(id){ const c=catObj(id); return L(c.ko,c.en); }
+function subObj(id){ return SUBS.find(s=>s.id===id)||SUBS[0]; }
+function subLabel(id){ const s=SUBS.find(x=>x.id===id); return s? L(s.ko,s.en):''; }
+function supplierKindLabel(id){ const k=SUPPLIER_KINDS.find(x=>x.id===id)||SUPPLIER_KINDS[0]; return L(k.ko,k.en); }
+function wasteReasonLabel(id){ const w=WASTE_REASONS.find(x=>x.id===id)||WASTE_REASONS[0]; return L(w.ko,w.en); }
+
+/* ---------- defaults / normalize ---------- */
+function defaultSettings(){
+  return { name:'골목 이자카야', nameEn:'Golmok Izakaya', owner:'', phone:'02-555-0101',
+    address:'', addressEn:'', logo:'',
+    priceAlertPct:8, expiryWarnDays:3,
+    multSun:1.1, multMon:0.95, multTue:0.95, multWed:1.0, multThu:1.0, multFri:1.15, multSat:1.3,
+    lastBackupAt:'' };
+}
+function emptyDatabase(){ return { settings:defaultSettings(), suppliers:[], items:[], orders:[], waste:[], pos:{draft:null, applied:null, history:[]}, draft:{}, log:[] }; }
+function normalizeSettings(s){
+  const d=defaultSettings(); s=s||{};
+  const out=Object.assign({}, d, s);
+  out.priceAlertPct=Math.max(0,Math.min(100,numOf(s.priceAlertPct,d.priceAlertPct)));
+  out.expiryWarnDays=Math.max(0,Math.min(60,intOf(s.expiryWarnDays,d.expiryWarnDays)));
+  ['multSun','multMon','multTue','multWed','multThu','multFri','multSat'].forEach(k=>{ out[k]=Math.max(0,Math.min(3,numOf(s[k],d[k]))); });
+  return out;
+}
+function normalizeSupplier(s){
+  s=s||{};
+  const o=Object.assign({ id:uid('sup'), name:'', nameEn:'', kind:'other', phone:'', contact:'', cutoff:'22:00', deliveryOffset:1, deliveryDays:[1,2,3,4,5,6], closedDays:[0], moq:0, memo:'', memoEn:'' }, s);
+  o.kind=S_KIND_IDS.indexOf(o.kind)>=0? o.kind:'other';
+  o.cutoff=/^\d{2}:\d{2}$/.test(String(o.cutoff||''))? String(o.cutoff):'22:00';
+  o.deliveryOffset=(o.deliveryOffset===0||o.deliveryOffset==='0')?0:1;
+  o.deliveryDays=Array.isArray(o.deliveryDays)? o.deliveryDays.map(Number).filter(n=>n>=0&&n<=6) : [1,2,3,4,5,6];
+  o.closedDays=Array.isArray(o.closedDays)? o.closedDays.map(Number).filter(n=>n>=0&&n<=6) : [0];
+  o.moq=Math.max(0,intOf(o.moq,0));
+  if(!o.nameEn) o.nameEn=o.name;
+  return o;
+}
+function normalizeItem(it){
+  it=it||{};
+  const o=Object.assign({ id:uid('it'), name:'', nameEn:'', cat:'food', sub:'', supplierId:'', sellUnit:'개', sellUnitEn:'ea', packQty:1, orderUnit:'개', orderUnitEn:'ea', stock:0, par:0, safety:0, price:0, prevPrice:0, priceDate:'', deposit:0, expiry:'', alias:'', memo:'' }, it);
+  o.cat=CAT_IDS.indexOf(o.cat)>=0? o.cat:'food';
+  o.sub=o.cat==='liquor'? (SUB_IDS.indexOf(o.sub)>=0? o.sub:'other') : '';
+  o.packQty=Math.max(1,intOf(o.packQty,1));
+  o.stock=Math.max(0,numOf(o.stock,0));
+  o.par=Math.max(0,numOf(o.par,0));
+  o.safety=Math.max(0,numOf(o.safety,0));
+  o.price=Math.max(0,Math.round(numOf(o.price,0)));
+  o.prevPrice=Math.max(0,Math.round(numOf(o.prevPrice,0)));
+  o.deposit=Math.max(0,intOf(o.deposit,0));
+  if(!o.nameEn) o.nameEn=o.name;
+  if(!o.sellUnitEn) o.sellUnitEn=o.sellUnit;
+  if(!o.orderUnitEn) o.orderUnitEn=o.orderUnit;
+  return o;
+}
+function normalizeLine(l){
+  l=l||{};
+  return { itemId:String(l.itemId||''), name:String(l.name||''), nameEn:String(l.nameEn||l.name||''), qty:Math.max(0,numOf(l.qty,0)),
+    price:Math.max(0,Math.round(numOf(l.price,0))), receivedQty:Math.max(0,numOf(l.receivedQty,0)), receivedPrice:(l.receivedPrice==null||l.receivedPrice==='')? null : Math.max(0,Math.round(numOf(l.receivedPrice,0))) };
+}
+function normalizeOrder(o){
+  o=o||{};
+  const out=Object.assign({ id:uid('ord'), no:'', supplierId:'', date:todayYmd(), sentAt:'', deliveryDue:'', status:'sent', lines:[], total:0, memo:'', depotReturn:0, receivedAt:'' }, o);
+  out.status=['sent','partial','received'].indexOf(out.status)>=0? out.status:'sent';
+  out.lines=Array.isArray(out.lines)? out.lines.map(normalizeLine):[];
+  out.total=out.lines.reduce((a,l)=>a+l.qty*l.price,0);
+  out.depotReturn=Math.max(0,intOf(out.depotReturn,0));
+  return out;
+}
+function normalizeWaste(w){
+  w=w||{};
+  const o=Object.assign({ id:uid('wst'), date:todayYmd(), itemId:'', name:'', nameEn:'', qty:0, cost:0, reason:'expiry', memo:'' }, w);
+  o.reason=WASTE_IDS.indexOf(o.reason)>=0? o.reason:'expiry';
+  o.qty=Math.max(0,numOf(o.qty,0)); o.cost=Math.max(0,Math.round(numOf(o.cost,0)));
+  return o;
+}
+function normalizeDB(db){
+  db=db||{};
+  const out=emptyDatabase();
+  out.settings=normalizeSettings(db.settings);
+  out.suppliers=(Array.isArray(db.suppliers)? db.suppliers:[]).map(normalizeSupplier);
+  out.items=(Array.isArray(db.items)? db.items:[]).map(normalizeItem);
+  out.orders=(Array.isArray(db.orders)? db.orders:[]).map(normalizeOrder);
+  out.waste=(Array.isArray(db.waste)? db.waste:[]).map(normalizeWaste);
+  out.draft=(db.draft && typeof db.draft==='object' && !Array.isArray(db.draft))? db.draft : {};
+  const pos=db.pos||{};
+  out.pos={ draft: pos.draft||null, applied: pos.applied||null, history: Array.isArray(pos.history)? pos.history:[] };
+  out.log=Array.isArray(db.log)? db.log.slice(-100):[];
+  return out;
+}
+function loadDB(){ try{ const raw=localStorage.getItem(STORE_KEY); if(!raw) return null; return normalizeDB(JSON.parse(raw)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.db)); }catch(e){} }
+function addLog(text){ try{ state.db.log.push({ at:nowISO(), text:String(text) }); if(state.db.log.length>100) state.db.log=state.db.log.slice(-100); }catch(e){} }
+
+/* ---------- seed data ---------- */
+function seedDatabase(){
+  const today=todayYmd();
+  const db=emptyDatabase();
+  const s=db.settings;
+  s.lastBackupAt=new Date(Date.now()-5*86400000).toISOString();
+
+  db.suppliers=[
+    normalizeSupplier({ id:'sup_liquor', name:'우리주류도매', nameEn:'Woori Liquor Wholesale', kind:'liquor', phone:'010-2233-4455', contact:'김주류 실장', cutoff:'06:00', deliveryOffset:0, deliveryDays:[1,2,3,4,5], closedDays:[0,6], moq:100000, memo:'월~금 오전 6시 마감 · 당일 배송 · 공병 회수(소주 100원·맥주 130원)', memoEn:'Order by 6:00 AM Mon–Fri · same-day delivery · bottle pickup' }),
+    normalizeSupplier({ id:'sup_produce', name:'싱싱청과', nameEn:'Singsing Produce', kind:'produce', phone:'010-3344-5566', contact:'박청과 사장', cutoff:'22:00', deliveryOffset:1, deliveryDays:[1,2,3,4,5,6], closedDays:[0], moq:50000, memo:'밤 10시 마감 · 다음 날 새벽 배송 · 일요일 휴무', memoEn:'Cutoff 10 PM · next-morning delivery · closed Sundays' }),
+    normalizeSupplier({ id:'sup_butcher', name:'한우정육', nameEn:'Hanwoo Butcher', kind:'butcher', phone:'010-4455-6677', contact:'이정육 대표', cutoff:'18:00', deliveryOffset:1, deliveryDays:[1,2,3,4,5,6], closedDays:[0], moq:80000, memo:'오후 6시 마감 · 다음 날 오전 배송', memoEn:'Cutoff 6 PM · next-morning delivery' }),
+    normalizeSupplier({ id:'sup_mart', name:'마트식자재', nameEn:'Mart Foodservice', kind:'mart', phone:'010-5566-7788', contact:'최마트 담당', cutoff:'15:30', deliveryOffset:1, deliveryDays:[1,2,3,4,5,6], closedDays:[0], moq:30000, memo:'오후 3시 30분 마감 · 다음 날 오전 배송 · 3만 원 이상 무료배송', memoEn:'Cutoff 3:30 PM · next-morning delivery · free over min order' })
+  ];
+
+  const I=(o)=>normalizeItem(o);
+  const liquor='sup_liquor', produce='sup_produce', butcher='sup_butcher', mart='sup_mart';
+  db.items=[
+    /* ---- 주류 12 ---- */
+    I({ id:'it_chamisul', name:'참이슬 후레쉬', nameEn:'Chamisul Fresh', cat:'liquor', sub:'soju', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:30, orderUnit:'박스', orderUnitEn:'case', stock:14, par:60, safety:30, price:45000, prevPrice:45000, deposit:100, alias:'참이슬,참이슬후레쉬,chamisul' }),
+    I({ id:'it_jinro', name:'진로', nameEn:'Jinro', cat:'liquor', sub:'soju', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:30, orderUnit:'박스', orderUnitEn:'case', stock:72, par:60, safety:30, price:44000, prevPrice:44000, deposit:100, alias:'진로,jinro' }),
+    I({ id:'it_saero', name:'새로', nameEn:'Saero', cat:'liquor', sub:'soju', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:30, orderUnit:'박스', orderUnitEn:'case', stock:80, par:60, safety:30, price:46000, prevPrice:44000, deposit:100, alias:'새로,saero' }),
+    I({ id:'it_chumchurum', name:'처음처럼', nameEn:'Chum-Churum', cat:'liquor', sub:'soju', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:30, orderUnit:'박스', orderUnitEn:'case', stock:18, par:45, safety:20, price:43000, prevPrice:43000, deposit:100, alias:'처음처럼,chumchurum' }),
+    I({ id:'it_cass', name:'카스 500ml', nameEn:'Cass 500ml', cat:'liquor', sub:'beer', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:20, orderUnit:'박스', orderUnitEn:'case', stock:96, par:80, safety:40, price:38000, prevPrice:38000, deposit:130, alias:'카스,카스500,cass' }),
+    I({ id:'it_terra', name:'테라 500ml', nameEn:'Terra 500ml', cat:'liquor', sub:'beer', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:20, orderUnit:'박스', orderUnitEn:'case', stock:22, par:80, safety:40, price:39000, prevPrice:36000, deposit:130, alias:'테라,테라500,terra' }),
+    I({ id:'it_kelly', name:'켈리 500ml', nameEn:'Kelly 500ml', cat:'liquor', sub:'beer', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:20, orderUnit:'박스', orderUnitEn:'case', stock:84, par:60, safety:30, price:41000, prevPrice:41000, deposit:130, alias:'켈리,켈리500,kelly' }),
+    I({ id:'it_asahi', name:'아사히 생맥주 20L', nameEn:'Asahi Draft Keg 20L', cat:'liquor', sub:'beer', supplierId:liquor, sellUnit:'케그', sellUnitEn:'keg', packQty:1, orderUnit:'케그', orderUnitEn:'keg', stock:1, par:4, safety:2, price:135000, prevPrice:135000, deposit:0, alias:'아사히,아사히생맥주,asahi,생맥주' }),
+    I({ id:'it_jangsu', name:'장수막걸리', nameEn:'Jangsu Makgeolli', cat:'liquor', sub:'traditional', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:6, orderUnit:'박스', orderUnitEn:'case', stock:4, par:12, safety:6, price:9000, prevPrice:9000, deposit:100, alias:'장수막걸리,막걸리,장수' }),
+    I({ id:'it_ksoon', name:'국순당 생막걸리', nameEn:'Kooksoondang Makgeolli', cat:'liquor', sub:'traditional', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:6, orderUnit:'박스', orderUnitEn:'case', stock:12, par:12, safety:6, price:10200, prevPrice:10200, deposit:100, alias:'국순당,생막걸리,국순당막걸리' }),
+    I({ id:'it_jimbeam', name:'짐빔 하이볼', nameEn:'Jim Beam Highball', cat:'liquor', sub:'spirits', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:12, orderUnit:'박스', orderUnitEn:'case', stock:16, par:12, safety:5, price:360000, prevPrice:360000, deposit:0, alias:'짐빔,짐빔하이볼,하이볼,jimbeam' }),
+    I({ id:'it_maehwa', name:'매화수', nameEn:'Maehwasu Plum Wine', cat:'liquor', sub:'other', supplierId:liquor, sellUnit:'병', sellUnitEn:'bottle', packQty:12, orderUnit:'박스', orderUnitEn:'case', stock:20, par:12, safety:5, price:84000, prevPrice:84000, deposit:100, alias:'매화수,매화수370' }),
+    /* ---- 음료 5 ---- */
+    I({ id:'it_coke', name:'코카콜라 355ml', nameEn:'Coca-Cola 355ml', cat:'drink', supplierId:mart, sellUnit:'캔', sellUnitEn:'can', packQty:24, orderUnit:'박스', orderUnitEn:'case', stock:30, par:48, safety:24, price:26400, prevPrice:26400, alias:'콜라,코카콜라,코카콜라355,coke,coca-cola' }),
+    I({ id:'it_cider', name:'칠성사이다 355ml', nameEn:'Chilsung Cider 355ml', cat:'drink', supplierId:mart, sellUnit:'캔', sellUnitEn:'can', packQty:24, orderUnit:'박스', orderUnitEn:'case', stock:44, par:48, safety:24, price:25200, prevPrice:25200, alias:'사이다,칠성사이다,cider' }),
+    I({ id:'it_tonic', name:'진로토닉 300ml', nameEn:'Jinro Tonic 300ml', cat:'drink', supplierId:mart, sellUnit:'캔', sellUnitEn:'can', packQty:24, orderUnit:'박스', orderUnitEn:'case', stock:18, par:24, safety:20, price:28800, prevPrice:26400, alias:'토닉,진로토닉,토닉워터,tonic' }),
+    I({ id:'it_samdasoo', name:'삼다수 500ml', nameEn:'Samdasoo 500ml', cat:'drink', supplierId:mart, sellUnit:'병', sellUnitEn:'bottle', packQty:20, orderUnit:'박스', orderUnitEn:'case', stock:30, par:40, safety:20, price:8000, prevPrice:8000, alias:'삼다수,생수,제주삼다수,water' }),
+    I({ id:'it_pear', name:'갈아만든배', nameEn:'Pear Juice', cat:'drink', supplierId:mart, sellUnit:'병', sellUnitEn:'bottle', packQty:20, orderUnit:'박스', orderUnitEn:'case', stock:24, par:20, safety:10, price:10000, prevPrice:10000, alias:'배주스,갈아만든배,배음료' }),
+    /* ---- 식자재 9 ---- */
+    I({ id:'it_pork', name:'삼겹살', nameEn:'Pork Belly', cat:'food', supplierId:butcher, sellUnit:'kg', sellUnitEn:'kg', packQty:1, orderUnit:'kg', orderUnitEn:'kg', stock:12, par:25, safety:8, price:23000, prevPrice:21500, alias:'삼겹살,생삼겹살,pork belly' }),
+    I({ id:'it_moksal', name:'목살', nameEn:'Pork Shoulder', cat:'food', supplierId:butcher, sellUnit:'kg', sellUnitEn:'kg', packQty:1, orderUnit:'kg', orderUnitEn:'kg', stock:8, par:15, safety:5, price:21000, prevPrice:21000, alias:'목살,목살구이,pork shoulder' }),
+    I({ id:'it_leek', name:'대파', nameEn:'Green Onion', cat:'food', supplierId:produce, sellUnit:'단', sellUnitEn:'bunch', packQty:1, orderUnit:'단', orderUnitEn:'bunch', stock:2, par:10, safety:4, price:4500, prevPrice:3900, expiry:addDays(today,3), alias:'대파,파,쪽파' }),
+    I({ id:'it_onion', name:'양파', nameEn:'Onion', cat:'food', supplierId:produce, sellUnit:'망', sellUnitEn:'bag', packQty:1, orderUnit:'망', orderUnitEn:'bag', stock:1, par:6, safety:3, price:12000, prevPrice:12000, expiry:addDays(today,12), alias:'양파,onion' }),
+    I({ id:'it_lettuce', name:'양상추', nameEn:'Iceberg Lettuce', cat:'food', supplierId:produce, sellUnit:'통', sellUnitEn:'head', packQty:1, orderUnit:'통', orderUnitEn:'head', stock:4, par:12, safety:5, price:3500, prevPrice:3500, expiry:addDays(today,2), alias:'양상추,상추,lettuce' }),
+    I({ id:'it_egg', name:'계란 (30구)', nameEn:'Eggs (30)', cat:'food', supplierId:produce, sellUnit:'판', sellUnitEn:'tray', packQty:1, orderUnit:'판', orderUnitEn:'tray', stock:6, par:15, safety:6, price:7500, prevPrice:7000, expiry:addDays(today,5), alias:'계란,달걀,계란한판,egg' }),
+    I({ id:'it_rice', name:'쌀', nameEn:'Rice', cat:'food', supplierId:mart, sellUnit:'kg', sellUnitEn:'kg', packQty:20, orderUnit:'포', orderUnitEn:'sack', stock:25, par:60, safety:20, price:58000, prevPrice:58000, alias:'쌀,백미,rice' }),
+    I({ id:'it_gochujang', name:'고추장', nameEn:'Gochujang', cat:'food', supplierId:mart, sellUnit:'통', sellUnitEn:'tub', packQty:1, orderUnit:'통', orderUnitEn:'tub', stock:2, par:2, safety:1, price:32000, prevPrice:32000, expiry:addDays(today,60), alias:'고추장,태양초고추장' }),
+    I({ id:'it_mandu', name:'냉동만두', nameEn:'Frozen Dumplings', cat:'food', supplierId:mart, sellUnit:'봉', sellUnitEn:'pack', packQty:1, orderUnit:'봉', orderUnitEn:'pack', stock:3, par:8, safety:3, price:8500, prevPrice:8500, expiry:addDays(today,25), alias:'만두,냉동만두,군만두' }),
+    /* ---- 소모품 4 ---- */
+    I({ id:'it_napkin', name:'냅킨', nameEn:'Napkins', cat:'supply', supplierId:mart, sellUnit:'박스', sellUnitEn:'box', packQty:1, orderUnit:'박스', orderUnitEn:'box', stock:2, par:4, safety:2, price:22000, prevPrice:22000, alias:'냅킨,종이냅킨' }),
+    I({ id:'it_wipes', name:'물티슈', nameEn:'Wet Wipes', cat:'supply', supplierId:mart, sellUnit:'박스', sellUnitEn:'box', packQty:1, orderUnit:'박스', orderUnitEn:'box', stock:1, par:3, safety:2, price:18000, prevPrice:18000, alias:'물티슈,물티슈박스' }),
+    I({ id:'it_foil', name:'알루미늄 호일', nameEn:'Aluminum Foil', cat:'supply', supplierId:mart, sellUnit:'롤', sellUnitEn:'roll', packQty:6, orderUnit:'박스', orderUnitEn:'case', stock:4, par:12, safety:4, price:24000, prevPrice:24000, alias:'호일,알루미늄호일,foil' }),
+    I({ id:'it_bag', name:'비닐봉투', nameEn:'Plastic Bags', cat:'supply', supplierId:mart, sellUnit:'묶음', sellUnitEn:'bundle', packQty:1, orderUnit:'박스', orderUnitEn:'case', stock:3, par:5, safety:2, price:15000, prevPrice:15000, alias:'비닐봉투,봉투,비닐' })
+  ];
+
+  /* 오늘 입고 대기 1건 (마트식자재, 배송일 오늘) + 지연 1건 (싱싱청과, 배송일 어제) */
+  db.orders=[
+    normalizeOrder({ id:'ord_seed_mart', no:'ORD-'+addDays(today,-1).replace(/-/g,'')+'-01', supplierId:'sup_mart', date:addDays(today,-1), sentAt:addDays(today,-1)+'16:40:00', deliveryDue:today, status:'sent', memo:'오전 배송 요청',
+      lines:[
+        { itemId:'it_coke', name:'코카콜라 355ml', nameEn:'Coca-Cola 355ml', qty:2, price:26400, receivedQty:0, receivedPrice:null },
+        { itemId:'it_samdasoo', name:'삼다수 500ml', nameEn:'Samdasoo 500ml', qty:1, price:8000, receivedQty:0, receivedPrice:null },
+        { itemId:'it_napkin', name:'냅킨', nameEn:'Napkins', qty:1, price:22000, receivedQty:0, receivedPrice:null },
+        { itemId:'it_foil', name:'알루미늄 호일', nameEn:'Aluminum Foil', qty:2, price:26000, receivedQty:0, receivedPrice:null }
+      ] }),
+    normalizeOrder({ id:'ord_seed_produce', no:'ORD-'+addDays(today,-2).replace(/-/g,'')+'-01', supplierId:'sup_produce', date:addDays(today,-2), sentAt:addDays(today,-2)+'21:10:00', deliveryDue:addDays(today,-1), status:'sent', memo:'',
+      lines:[
+        { itemId:'it_leek', name:'대파', nameEn:'Green Onion', qty:5, price:4500, receivedQty:0, receivedPrice:null },
+        { itemId:'it_onion', name:'양파', nameEn:'Onion', qty:3, price:12000, receivedQty:0, receivedPrice:null },
+        { itemId:'it_lettuce', name:'양상추', nameEn:'Iceberg Lettuce', qty:5, price:3500, receivedQty:0, receivedPrice:null }
+      ] })
+  ];
+
+  db.waste=[
+    normalizeWaste({ id:'wst_seed1', date:today, itemId:'it_lettuce', name:'양상추', nameEn:'Iceberg Lettuce', qty:1, cost:3500, reason:'expiry', memo:'잎 끝이 물러 폐기' })
+  ];
+
+  return db;
+}
+
+/* ---------- lookups ---------- */
+function findItem(id){ return state.db.items.find(i=>i.id===id)||null; }
+function findSupplier(id){ return state.db.suppliers.find(s=>s.id===id)||null; }
+function findOrder(id){ return state.db.orders.find(o=>o.id===id)||null; }
+function itemName(it){ if(!it) return '-'; return L(it.name||'', it.nameEn||it.name||''); }
+function sellUnitLabel(it){ return L(it.sellUnit||'', it.sellUnitEn||it.sellUnit||''); }
+function orderUnitLabel(it){ return L(it.orderUnit||'', it.orderUnitEn||it.orderUnit||''); }
+function supplierName(s){ if(!s) return L('거래처 미지정','No supplier'); return L(s.name||'', s.nameEn||s.name||''); }
+function orderUnitShort(it){ return orderUnitLabel(it); }
+function unitCost(it){ return it.packQty>0? it.price/it.packQty : it.price; }
+
+/* ---------- stock state ---------- */
+function itemExpDays(it){ if(!it.expiry) return null; return daysBetween(todayYmd(), it.expiry); }
+function itemExpState(it){
+  const n=itemExpDays(it); if(n===null) return null;
+  if(n<0) return 'expired';
+  if(n<=state.db.settings.expiryWarnDays) return 'soon';
+  return 'ok';
+}
+function itemLow(it){ return Number(it.stock) < Number(it.safety); }
+function itemOut(it){ return Number(it.stock) <= 0; }
+function itemAttention(it){
+  const es=itemExpState(it);
+  return itemLow(it) || es==='expired' || es==='soon';
+}
+function catCounts(){
+  const out={};
+  ['all'].concat(CAT_IDS).forEach(c=>{ out[c]={total:0, low:0, exp:0, attn:0}; });
+  state.db.items.forEach(it=>{
+    const low=itemLow(it), es=itemExpState(it), exp=(es==='expired'||es==='soon');
+    [ 'all', it.cat ].forEach(k=>{ const c=out[k]; if(!c) return; c.total++; if(low) c.low++; if(exp) c.exp++; if(low||exp) c.attn++; });
+  });
+  return out;
+}
+function subCounts(){
+  const out={ all:{total:0, low:0, exp:0, attn:0} };
+  SUB_IDS.forEach(id=>{ out[id]={total:0, low:0, exp:0, attn:0}; });
+  state.db.items.filter(it=>it.cat==='liquor').forEach(it=>{
+    const low=itemLow(it), es=itemExpState(it), exp=(es==='expired'||es==='soon');
+    [ 'all', it.sub ].forEach(k=>{ const c=out[k]; if(!c) return; c.total++; if(low) c.low++; if(exp) c.exp++; if(low||exp) c.attn++; });
+  });
+  return out;
+}
+
+/* ---------- deadline / delivery ---------- */
+function nextCutoff(sup){
+  if(!sup || !/^\d{2}:\d{2}$/.test(sup.cutoff)) return null;
+  const now=new Date();
+  const p=sup.cutoff.split(':').map(Number);
+  for(let d=0; d<21; d++){
+    const dt=new Date(now.getFullYear(), now.getMonth(), now.getDate()+d, p[0], p[1], 0, 0);
+    if(dt.getTime() <= now.getTime()) continue;
+    const dow=dt.getDay();
+    if((sup.closedDays||[]).indexOf(dow)>=0) continue;
+    return dt;
+  }
+  return null;
+}
+function nextDeadlineInfo(sup){
+  const dt=nextCutoff(sup); if(!dt) return null;
+  const ms=dt.getTime()-Date.now();
+  const d=todayYmd(), dd=ymd(dt);
+  const dayLabel = dd===d? L('오늘','Today') : dd===addDays(d,1)? L('내일','Tomorrow') : fmtDate(dd,true);
+  return { dt:dt, ms:ms, ymd:dd, dayLabel:dayLabel, timeLabel:fmtTimeHM(sup.cutoff), soon:ms<=2*3600000 && ms>0, text:dayLabel+' '+fmtTimeHM(sup.cutoff) };
+}
+function calcDeliveryDue(sup, cutoffDateYmd){
+  const off=sup && sup.deliveryOffset===0? 0:1;
+  const start=addDays(cutoffDateYmd, off);
+  const days=(sup&&sup.deliveryDays&&sup.deliveryDays.length)? sup.deliveryDays : [1,2,3,4,5,6];
+  const closed=(sup&&sup.closedDays)||[];
+  for(let i=0;i<21;i++){
+    const cand=addDays(start,i), dow=dowOf(cand);
+    if(days.indexOf(dow)>=0 && closed.indexOf(dow)<0) return cand;
+  }
+  return start;
+}
+function deliveryDueFor(sup){
+  const nc=nextCutoff(sup);
+  const cutoffDate=nc? ymd(nc): todayYmd();
+  return calcDeliveryDue(sup, cutoffDate);
+}
+function daysLabelOfWeek(days){
+  const list=Array.isArray(days)? days: [];
+  if(!list.length) return '-';
+  const sorted=list.slice().sort((a,b)=>a-b);
+  return sorted.map(d=>(state.lang==='en'? DAY_EN[d]: DAY_KO[d])).join(state.lang==='en'? ', ':'·');
+}
+
+/* ---------- ordering suggestions ---------- */
+function multFor(dateYmd){
+  const s=state.db.settings; const wd=dowOf(dateYmd||todayYmd());
+  return [s.multSun,s.multMon,s.multTue,s.multWed,s.multThu,s.multFri,s.multSat][wd];
+}
+function suggestQty(it, dateYmd){
+  const target=Number(it.par||0)*multFor(dateYmd||todayYmd());
+  const need=target-Number(it.stock||0);
+  if(need<=0.0001) return 0;
+  return Math.max(1, Math.ceil(need / Math.max(1, it.packQty||1)));
+}
+function draftQty(it){ const v=state.db.draft[it.id]; return (v==null || isNaN(Number(v)))? null : Math.max(0, Math.floor(Number(v))); }
+function effQty(it){ const d=draftQty(it); return d===null? suggestQty(it): d; }
+function lastOrderedQty(it){
+  const list=state.db.orders.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  for(let i=0;i<list.length;i++){
+    const ln=(list[i].lines||[]).find(l=>l.itemId===it.id);
+    if(ln && ln.qty>0) return ln.qty;
+  }
+  return null;
+}
+function overBaseline(it){ const lq=lastOrderedQty(it); if(lq) return lq; const sq=suggestQty(it); return sq>0? sq: 1; }
+function isOverOrder(it, qty){
+  const base=overBaseline(it);
+  return qty > 0 && qty >= Math.max(base*3, base+3);
+}
+function sentOrdersToday(supId){
+  const t=todayYmd();
+  return state.db.orders.filter(o=>o.supplierId===supId && String(o.date)===t);
+}
+function orderHasItem(order, itemId){ return (order.lines||[]).some(l=>l.itemId===itemId && l.qty>0); }
+function suppliersSorted(){
+  return state.db.suppliers.slice().sort((a,b)=>{
+    const ca=nextCutoff(a), cb=nextCutoff(b);
+    return (ca? ca.getTime():9e15)-(cb? cb.getTime():9e15);
+  });
+}
+function buildBundles(){
+  const list=[];
+  const groups={};
+  state.db.items.forEach(it=>{
+    const qty=effQty(it); if(qty<=0) return;
+    const key=it.supplierId||'';
+    if(!groups[key]) groups[key]={ supplierId:key, lines:[] };
+    groups[key].lines.push({ item:it, qty:qty, price:it.price, subtotal:qty*it.price });
+  });
+  Object.keys(groups).forEach(key=>{
+    const g=groups[key];
+    const sup=findSupplier(key);
+    const total=g.lines.reduce((a,l)=>a+l.subtotal,0);
+    const moq=sup? sup.moq:0;
+    const todayOrders=sentOrdersToday(key);
+    const dupLines=g.lines.filter(l=>todayOrders.some(o=>orderHasItem(o, l.item.id)));
+    const overLines=g.lines.filter(l=>isOverOrder(l.item, l.qty));
+    const info=sup? nextDeadlineInfo(sup): null;
+    list.push({ supplierId:key, supplier:sup, lines:g.lines, total:total, moq:moq, moqShort:Math.max(0, moq-total), dupLines:dupLines, todayOrders:todayOrders, overLines:overLines, deadline:info, dueDate: sup? deliveryDueFor(sup): '' });
+  });
+  list.sort((a,b)=>{
+    if(!a.supplier) return 1; if(!b.supplier) return -1;
+    const ca=a.deadline? a.deadline.dt.getTime():9e15, cb=b.deadline? b.deadline.dt.getTime():9e15;
+    return ca-cb;
+  });
+  return list;
+}
+function orderDraftEmpty(){ return Object.keys(state.db.draft).length===0; }
+
+/* ---------- receiving ---------- */
+function orderRemaining(o){
+  return (o.lines||[]).reduce((a,l)=>a+Math.max(0, Number(l.qty)-Number(l.receivedQty||0)), 0);
+}
+function orderShortLines(o){
+  return (o.lines||[]).filter(l=>Math.max(0, Number(l.qty)-Number(l.receivedQty||0))>0);
+}
+function orderIsLate(o){ return o.status==='sent' && o.deliveryDue && o.deliveryDue < todayYmd(); }
+function orderIsPartial(o){ return o.status==='partial'; }
+function receivePending(){ return state.db.orders.filter(o=>o.status==='sent' || o.status==='partial'); }
+function todayDueOrders(){ const t=todayYmd(); return state.db.orders.filter(o=>o.status==='sent' && o.deliveryDue===t); }
+function lateOrders(){ return state.db.orders.filter(o=>orderIsLate(o) || o.status==='partial'); }
+function priceChangePct(it){ if(!it.prevPrice || it.prevPrice<=0) return 0; return (it.price-it.prevPrice)/it.prevPrice*100; }
+function priceAlertItems(){
+  const th=state.db.settings.priceAlertPct;
+  return state.db.items.filter(it=>it.prevPrice>0 && priceChangePct(it) >= th && priceChangePct(it)>0);
+}
+function priceChangedItems(){
+  return state.db.items.filter(it=>it.prevPrice>0 && Math.abs(priceChangePct(it))>=0.05);
+}
+function monthWasteTotal(ym){ const m=ym||todayYmd().slice(0,7); return state.db.waste.filter(w=>String(w.date).slice(0,7)===m).reduce((a,w)=>a+Number(w.cost||0),0); }
+
+/* ---------- dashboard stats ---------- */
+function todayStats(){
+  const counts=catCounts();
+  const bundles=buildBundles();
+  const supNeed=bundles.filter(b=>b.lines.length>0).length;
+  const due=todayDueOrders(), late=lateOrders();
+  const expSoon=state.db.items.filter(it=>{ const e=itemExpState(it); return e==='soon'||e==='expired'; });
+  return { low:counts.all.low, exp:expSoon.length, supNeed:supNeed, dueToday:due.length, late:late.length, wasteMonth:monthWasteTotal(), pendingOrders:receivePending().length };
+}
+
+/* ============================================================
+   RENDER — shell, today, stock, order
+   ============================================================ */
+const state={ lang:'ko', tab:'today', db:null, ui:{} };
+const ICONS={ today:'🏠', stock:'📦', order:'🧾', receive:'🚚', pos:'📊', suppliers:'🏪' };
+const ICON_LABEL={ ko:'식당 발주·재고 OS', en:'Restaurant Stock OS' };
+function storeName(){ const s=state.db.settings; return L(s.name||'내 가게', s.nameEn||s.name||'My Restaurant'); }
+function resetUI(){
+  state.ui={ modal:null, stockCat:'all', stockSub:'all', stockQ:'', countMode:false, countDraft:{},
+    orderSup:'', posMapEdit:false, posText:'', itemDraft:null, supDraft:null, wasteDraft:null, recvDraft:null, settingsDraft:null,
+    guideLang:null };
+}
+function render(){
+  state.lang=state.lang||'ko';
+  document.documentElement.lang=state.lang;
+  document.title=L('식당 발주·재고 OS — KKULTEM Studio','Restaurant Stock OS — KKULTEM Studio');
+  const app=document.getElementById('app');
+  app.innerHTML=shellHTML();
+  renderModal();
+  afterRender();
+}
+function shellHTML(){
+  const s=state.db.settings;
+  const T=todayYmd();
+  const st=todayStats();
+  const tabs=TABS.map(t=>{
+    let badge='';
+    if(t.id==='today' && (st.dueToday+st.late)) badge=`<span class="tbadge ${st.late?'warn':''}">${st.dueToday+st.late}</span>`;
+    if(t.id==='stock' && (st.low+st.exp)) badge=`<span class="tbadge warn">${st.low+st.exp}</span>`;
+    if(t.id==='order' && st.supNeed) badge=`<span class="tbadge">${st.supNeed}</span>`;
+    if(t.id==='receive' && st.pendingOrders) badge=`<span class="tbadge ${st.late?'warn':''}">${st.pendingOrders}</span>`;
+    return `<button type="button" class="tab ${state.tab===t.id?'on':''}" data-act="tab" data-v="${t.id}" role="tab" aria-selected="${state.tab===t.id}"><span class="ico">${ICONS[t.id]}</span><span>${L(t.ko,t.en)}</span>${badge}</button>`;
+  }).join('');
+  const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">🍻</span>`;
+  return `<div class="sticky-top">
+    <header class="top"><div class="top-in">
+      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${esc(ICON_LABEL[state.lang])}</span><span class="brand-sub">${esc(storeName())}</span></span></a></div>
+      <div class="top-right">
+        <span class="date-chip">${fmtDate(T,true)}</span>
+        <div class="lang-seg" role="group" aria-label="Language">
+          <button type="button" class="${state.lang==='ko'?'on':''}" data-act="lang" data-v="ko">KO</button>
+          <button type="button" class="${state.lang==='en'?'on':''}" data-act="lang" data-v="en">EN</button>
+        </div>
+        <button type="button" class="guide-btn" data-act="guide-open" aria-label="${L('사용 가이드 열기','Open user guide')}">${L('? 가이드','? Guide')}</button>
+        <button type="button" class="gear-btn" data-act="settings-open" aria-label="${L('설정','Settings')}" title="${L('설정','Settings')}">⚙</button>
+      </div>
+    </div></header>
+    <nav class="tabs" aria-label="${L('메뉴','Menu')}"><div class="tabs-in">${tabs}</div></nav>
+  </div>
+  <main class="wrap" id="view">${viewHTML()}</main>
+  <footer class="foot"><span>${L('데이터는 이 브라우저 기기에만 저장돼요 · 외부 전송 없음','Data stays in this browser only · nothing is sent outside')}</span><span><button type="button" class="more" data-act="settings-open">${L('설정 · 백업','Settings · backup')}</button> · <a href="../../studio/">← KKULTEM Studio</a></span></footer>`;
+}
+function viewHTML(){
+  switch(state.tab){
+    case 'today': return todayHTML();
+    case 'stock': return stockHTML();
+    case 'order': return orderHTML();
+    case 'receive': return receiveHTML();
+    case 'pos': return posHTML();
+    case 'suppliers': return suppliersHTML();
+    default: return todayHTML();
+  }
+}
+function afterRender(){
+  try{
+    if(state.tab==='stock' && state.ui.countMode){
+      const n=Object.keys(state.ui.countDraft).filter(k=>state.ui.countDraft[k]!=null).length;
+      const c=document.getElementById('cntInfo');
+      if(c) c.textContent=L(n+'개 품목 입력됨',' '+n+' items entered');
+    }
+  }catch(e){}
+}
+function backupBannerHTML(){
+  const lb=state.db.settings.lastBackupAt;
+  const lbDays=lb? Math.max(0,Math.round((Date.now()-new Date(lb).getTime())/86400000)):null;
+  if(lb===null) return `<div class="banner info"><span class="grow">💾 ${L('아직 백업한 적이 없어요 — 재고·발주·입고 기록은 이 기기에만 저장돼요. <b>JSON 백업</b>을 한 번 받아 두세요.','No backup yet — stock, orders and receiving records live on this device only. <b>Export a JSON backup</b> now.')}</span><button type="button" class="btn btn-sm btn-primary" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
+  if(lbDays>=7) return `<div class="banner info"><span class="grow">💾 ${L('마지막 백업 '+lbDays+'일 전 ('+fmtDateISO(lb)+') — 오늘 다시 백업해 두세요.','Last backup '+lbDays+' days ago ('+fmtDateISO(lb)+') — back up again today.')}</span><button type="button" class="btn btn-sm btn-soft" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
+  return `<div class="banner"><span class="grow">💾 ${L('마지막 백업: '+fmtDateISO(lb)+' ('+(lbDays===0?'오늘':lbDays+'일 전')+') · 새 기기에서는 <b>⚙ 설정 → JSON 불러오기</b>로 복원해요.','Last backup: '+fmtDateISO(lb)+' ('+(lbDays===0?'today':lbDays+'d ago')+') · restore on a new device with <b>⚙ Settings → Import JSON</b>.')}</span><button type="button" class="btn btn-sm btn-soft" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
+}
+
+/* ============================================================
+   TAB 1 — 오늘
+   ============================================================ */
+function todayHTML(){
+  const T=todayYmd();
+  const st=todayStats();
+  const bundles=buildBundles();
+  const due=todayDueOrders();
+  const late=lateOrders();
+  const pending=receivePending();
+  const expSoon=state.db.items.filter(it=>{ const e=itemExpState(it); return e==='soon'||e==='expired'; });
+  const sentToday=state.db.orders.filter(o=>String(o.date)===T);
+
+  const recvBanners = `${ due.length? `<button type="button" class="banner blue" data-act="go-receive" style="width:100%;text-align:left;cursor:pointer"><span class="grow">📦 ${L('오늘 입고 예정 <b>'+due.length+'건</b> (미확인) — 눌러서 입고 검수하기','<b>'+due.length+'</b> arrival'+(due.length!==1?'s':'')+' due today (unconfirmed) — tap to check in')}</span><span class="btn btn-sm btn-soft">${L('입고·명세 →','Receiving →')}</span></button>`:'' }
+    ${ late.length? `<button type="button" class="banner warn" data-act="go-receive" style="width:100%;text-align:left;cursor:pointer"><span class="grow">⚠️ ${L('지연/미입고 <b>'+late.length+'건</b> — 눌러서 확인하고 독촉·재요청 문자 보내기','<b>'+late.length+'</b> late / short delivery'+(late.length!==1?'s':'')+' — tap to chase or re-request')}</span><span class="btn btn-sm btn-danger">${L('입고·명세 →','Receiving →')}</span></button>`:'' }`;
+
+  const kpi=`<div class="kpis">
+    <div class="kpi ${st.low?'warn':''}"><div class="kl">${L('부족 품목','Low stock items')}</div><div class="kv">${st.low}${L('개','')}</div><div class="kd">${L('안전재고 미만','below safety stock')}</div></div>
+    <div class="kpi ${due.length?'amber':''}"><div class="kl">${L('오늘 입고 예정','Due today')}</div><div class="kv">${due.length}${L('건','')}</div><div class="kd">${L('미확인','unconfirmed')}</div></div>
+    <div class="kpi ${late.length?'warn':''}"><div class="kl">${L('지연·미입고','Late / short')}</div><div class="kv">${late.length}${L('건','')}</div><div class="kd">${L('배송일 지남·누락','overdue · missing')}</div></div>
+    <div class="kpi ${expSoon.length?'amber':''}"><div class="kl">${L('유통기한 임박','Expiring soon')}</div><div class="kv">${expSoon.length}${L('개','')}</div><div class="kd">${L('D-'+state.db.settings.expiryWarnDays+' 이내·지남','within D-'+state.db.settings.expiryWarnDays+' · expired')}</div></div>
+    <div class="kpi"><div class="kl">${L('이번 달 폐기 손실','Waste this month')}</div><div class="kv">${money(st.wasteMonth)}</div><div class="kd">${L('폐기 기록 합계','waste records')}</div></div>
+  </div>`;
+
+  const tl=suppliersSorted().map(sup=>{
+    const info=nextDeadlineInfo(sup);
+    const b=bundles.find(x=>x.supplierId===sup.id);
+    const need=b? b.lines.length:0;
+    const sentT=sentOrdersToday(sup.id);
+    const dueD=deliveryDueFor(sup);
+    let chip='';
+    if(sentT.length) chip=`<span class="pill green">✓ ${L('오늘 발주 완료','Ordered today')}</span>`;
+    else if(need>0) chip=`<span class="pill amber">${L('발주 필요 '+need+'품목',''+need+' items to order')}</span>`;
+    else chip=`<span class="pill gray">${L('발주 필요 없음','Nothing to order')}</span>`;
+    const soon=info && info.soon;
+    return `<div class="tlrow ${soon?'soon':''}">
+      <div><div class="tl-name">${esc(supplierName(sup))}</div><div class="tl-time">${L('다음 마감','Next cutoff')}: ${info? info.text : '-'} · ${L('배송 예정','Delivery')} ${fmtDateShort(dueD)}</div></div>
+      <div class="tl-left" style="color:${soon?'var(--red)':'var(--ink2)'}">${info? fmtLeft(info.ms):''}${soon?' 🔥':''}</div>
+      <div class="sp">${chip}<button type="button" class="btn btn-sm btn-soft" data-act="go-order" data-id="${sup.id}">${need>0? L('발주서 →','Order →') : L('보기','View')}</button>${sentT.length? `<button type="button" class="btn btn-sm" data-act="go-receive">${L('입고 →','Receive →')}</button>`:''}</div>
+    </div>`;
+  }).join('');
+
+  const needList=bundles.filter(b=>b.lines.length>0).map(b=>{
+    const over=b.overLines.length;
+    return `<div class="lrow"><div class="grow"><b>${esc(supplierName(b.supplier))}</b> <span class="sm">${L('품목 '+b.lines.length+' · 합계 ',''+b.lines.length+' items · ')}${money(b.total)} · ${L('배송','delivery')} ${fmtDateShort(b.dueDate)}</span>${b.moqShort>0? `<div class="warnline">⚠️ ${L('최소주문금액 '+money(b.moq)+' 미달 — '+money(b.moqShort)+' 부족','Below min order '+money(b.moq)+' — '+money(b.moqShort)+' short')}</div>`:''}${over? `<div class="warnline">⚠️ ${L('과다 발주 확인 필요 '+over+'건','Check over-order: '+over)}</div>`:''}</div><button type="button" class="btn btn-sm btn-primary" data-act="go-order" data-id="${b.supplierId}">${L('발주서 →','Order →')}</button></div>`;
+  }).join('') || `<div class="empty">${L('오늘 발주할 부족 품목이 없어요. 👍','Nothing to reorder today. 👍')}</div>`;
+
+  const expList=expSoon.slice().sort((a,b)=>itemExpDays(a)-itemExpDays(b)).map(it=>{
+    const n=itemExpDays(it), es=itemExpState(it);
+    return `<div class="lrow"><div class="grow"><b>${esc(itemName(it))}</b> <span class="sm">${it.stock}${esc(sellUnitLabel(it))} ${L('남음','left')}${it.expiry? ' · '+fmtDateShort(it.expiry):''}</span></div><span class="pill ${es==='expired'?'red':'amber'}">${es==='expired'? L('기한 지남 D+'+Math.abs(n), 'Expired D+'+Math.abs(n)) : 'D-'+n}</span><button type="button" class="btn btn-sm btn-danger" data-act="waste-new" data-id="${it.id}">${L('폐기','Waste')}</button></div>`;
+  }).join('') || `<div class="empty">${L('유통기한 임박 품목이 없어요.','No expiring items.')}</div>`;
+
+  const recvList=pending.slice().sort((a,b)=>String(a.deliveryDue).localeCompare(String(b.deliveryDue))).map(o=>{
+    const sup=findSupplier(o.supplierId);
+    const lateO=orderIsLate(o), part=orderIsPartial(o);
+    const dd=o.deliveryDue? daysBetween(T,o.deliveryDue):0;
+    const pill = part? `<span class="pill red">${L('미입고','Short')}</span>` : lateO? `<span class="pill red">${L('지연 D+'+Math.abs(dd),'Late D+'+Math.abs(dd))}</span>` : dd===0? `<span class="pill blue">${L('오늘 입고 예정','Due today')}</span>` : `<span class="pill amber">${L('D-'+dd,'in '+dd+'d')}</span>`;
+    return `<div class="lrow"><div class="grow"><b>${esc(supplierName(sup))}</b> <span class="sm">${esc(o.no||'')} · ${L('품목 '+o.lines.length+' · ',''+o.lines.length+' items · ')}${money(o.total)}</span></div>${pill}<button type="button" class="btn btn-sm btn-soft" data-act="go-receive">${L('입고 확인 →','Check in →')}</button></div>`;
+  }).join('') || `<div class="empty">${L('입고 대기 중인 발주가 없어요.','No orders waiting for delivery.')}</div>`;
+
+  const sentList=sentToday.map(o=>{
+    const sup=findSupplier(o.supplierId);
+    return `<div class="lrow"><div class="grow"><b>${esc(supplierName(sup))}</b> <span class="sm">${esc(o.no)} · ${money(o.total)} · ${L('배송 예정','due')} ${fmtDateShort(o.deliveryDue)}</span></div><span class="pill green">✓ ${L('발주 완료','Ordered')}</span></div>`;
+  }).join('') || `<div class="empty">${L('아직 오늘 보낸 발주가 없어요.','No orders sent yet today.')}</div>`;
+
+  return `${recvBanners}
+  ${backupBannerHTML()}
+  <div class="page-head"><div><h2>${L('오늘 현황','Today')} · ${fmtDate(T,true)}</h2><div class="sub">${esc(storeName())} · ${L('거래처 '+state.db.suppliers.length+'곳 · 품목 '+state.db.items.length+'개',''+state.db.suppliers.length+' suppliers · '+state.db.items.length+' items')}</div></div>
+    <div class="head-acts"><button type="button" class="btn btn-soft" data-act="print-report">🖨 ${L('A4 리포트','A4 report')}</button><button type="button" class="btn btn-primary" data-act="tab" data-v="order">🧾 ${L('발주서 보기','Open orders')}</button></div></div>
+  ${kpi}
+  <div class="card"><div class="card-h"><h3>⏰ ${L('거래처 발주 마감 타임라인','Supplier order cut-off timeline')}</h3><span class="hs">${L('오늘 발주 필요 '+bundles.filter(b=>b.lines.length>0).length+'곳 중 '+sentToday.length+'곳 완료',''+sentToday.length+' of '+bundles.filter(b=>b.lines.length>0).length+' needed suppliers ordered')}</span></div><div class="tl">${tl || `<div class="empty">${L('거래처를 먼저 추가해 주세요.','Add a supplier first.')}</div>`}</div></div>
+  <div class="two-col mt10">
+    <div class="card"><div class="card-h"><h3>🧾 ${L('발주 필요한 거래처','Suppliers to order')}</h3><span class="hs">${L('추천 수량 자동 계산','auto suggestion')}</span></div><div class="list">${needList}</div></div>
+    <div class="card"><div class="card-h"><h3>⏳ ${L('소비기한 임박','Expiring soon')}</h3><span class="hs">D-${state.db.settings.expiryWarnDays} ${L('이내','or less')}</span></div><div class="list">${expList}</div></div>
+  </div>
+  <div class="two-col mt10">
+    <div class="card"><div class="card-h"><h3>🚚 ${L('입고 검수 대기','Waiting for check-in')}</h3><span class="hs">${pending.length}${L('건','')}</span></div><div class="list">${recvList}</div></div>
+    <div class="card"><div class="card-h"><h3>✅ ${L('오늘 발주 완료','Ordered today')}</h3><span class="hs">${sentToday.length}${L('건','')}</span></div><div class="list">${sentList}</div></div>
+  </div>`;
+}
+
+/* ============================================================
+   TAB 2 — 재고 (세그먼트 + 주류 하위 칩 + 검색 + 실사)
+   ============================================================ */
+function stockFilteredItems(){
+  const cat=state.ui.stockCat||'all', sub=state.ui.stockSub||'all', q=String(state.ui.stockQ||'').trim().toLowerCase();
+  return state.db.items.filter(it=>{
+    if(cat!=='all' && it.cat!==cat) return false;
+    if(cat==='liquor' && sub!=='all' && it.sub!==sub) return false;
+    if(q){
+      const hay=(it.name+' '+(it.nameEn||'')+' '+(it.alias||'')+' '+(it.sellUnit||'')+' '+(it.orderUnit||'')+' '+supplierName(findSupplier(it.supplierId))).toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+}
+function itemCardHTML(it){
+  const cat=catObj(it.cat), cnt=state.ui.countMode;
+  const low=itemLow(it), es=itemExpState(it), ed=itemExpDays(it);
+  const sup=findSupplier(it.supplierId);
+  const sq=suggestQty(it);
+  const draft=state.ui.countDraft[it.id];
+  const conv = it.packQty>1? `1${orderUnitLabel(it)} = ${it.packQty}${sellUnitLabel(it)}` : '';
+  const stockVal = cnt? (draft!=null? String(draft) : '') : String(it.stock);
+  const dcls = cnt? ('cntinp'+(draft==null?' blank':'')) : '';
+  const pills=[
+    `<span class="pill cat-${it.cat}">${esc(catLabel(it.cat))}${it.cat==='liquor' && it.sub? ' · '+esc(subLabel(it.sub)):''}</span>`,
+    low? `<span class="pill red">${L('부족','Low')}</span>`:'',
+    es? `<span class="pill ${es==='expired'?'red':es==='soon'?'amber':'gray'}">${es==='expired'? L('기한 지남 D+'+Math.abs(ed),'Expired D+'+Math.abs(ed)) : 'D-'+ed}</span>`:''
+  ].join('');
+  const ctl = cnt
+    ? `<input class="${dcls}" data-cnt="${it.id}" inputmode="numeric" autocomplete="off" value="${esc(stockVal)}" placeholder="—" aria-label="${esc(itemName(it))} ${L('실사 수량','count')}">
+       <button type="button" class="stp" data-act="cnt-step" data-id="${it.id}" data-v="-1" aria-label="${L('빼기','minus')}">−</button>
+       <button type="button" class="stp plus" data-act="cnt-step" data-id="${it.id}" data-v="1" aria-label="${L('더하기','plus')}">＋</button>`
+    : `<button type="button" class="stp" data-act="stock-step" data-id="${it.id}" data-v="-1" aria-label="${L('빼기','minus')}">−</button>
+       <button type="button" class="stp plus" data-act="stock-step" data-id="${it.id}" data-v="1" aria-label="${L('더하기','plus')}">＋</button>`;
+  return `<div class="icard ${low?'low':''}" data-item="${it.id}">
+    <div class="itop">
+      <div class="nm"><b>${esc(itemName(it))}</b><div class="meta">${esc(supplierName(sup))}${conv? ' · '+esc(conv):''}${it.expiry? ' · '+L('소비기한 ','exp ')+fmtDateShort(it.expiry):''}</div></div>
+      <div class="row" style="gap:4px;justify-content:flex-end">${pills}</div>
+    </div>
+    <div class="stockrow">
+      <div class="qtybox">${cnt? '' : `<span class="qty">${it.stock}</span>`}<span class="unit">${esc(sellUnitLabel(it))}</span><span class="of">${L('목표','par')} ${it.par}${L('','')} · ${L('안전','safety')} ${it.safety}</span></div>
+      ${ctl}
+    </div>
+    <div class="subline"><span>${L('단가','Price')} ${money(it.price)}/${esc(orderUnitLabel(it))}${it.packQty>1? ' ('+money(unitCost(it))+'/'+esc(sellUnitLabel(it))+')':''}</span>${it.cat==='liquor' && it.deposit>0 && state.lang==='ko'? `<span class="pill gray">공병 ${it.deposit}원/${esc(sellUnitLabel(it))}</span>`:''}${sq>0? `<span class="pill amber">${L('발주 추천 '+sq+orderUnitLabel(it),'Reorder '+sq+' '+orderUnitLabel(it))}</span>`:''}</div>
+    <div class="acts"><button type="button" class="btn btn-sm btn-soft" data-act="item-open" data-id="${it.id}">${L('수정','Edit')}</button><button type="button" class="btn btn-sm" data-act="waste-new" data-id="${it.id}">${L('폐기 기록','Log waste')}</button></div>
+  </div>`;
+}
+function stockHTML(){
+  const cc=catCounts(), sc=subCounts();
+  const cat=state.ui.stockCat||'all';
+  const list=stockFilteredItems();
+  const cnt=state.ui.countMode;
+  const segs=[{id:'all',label:L('전체','All'),c:cc.all}].concat(CATS.map(c=>({id:c.id,label:L(c.ko,c.en),c:cc[c.id]}))).map(s=>{
+    const n=s.c.attn;
+    return `<button type="button" class="sb ${cat===s.id?'on':''}" data-act="stock-cat" data-v="${s.id}">${esc(s.label)}${n>0? `<span class="cnt ${(s.c.low||s.c.exp)?'warn':''}">${n}</span>`:''}</button>`;
+  }).join('');
+  const subs = cat==='liquor'? `<div class="seg sub">${[{id:'all',label:L('전체','All'),c:sc.all}].concat(SUBS.map(s=>({id:s.id,label:L(s.ko,s.en),c:sc[s.id]}))).map(s=>{
+      const n=s.c.attn;
+      return `<button type="button" class="sb ${(state.ui.stockSub||'all')===s.id?'on':''}" data-act="stock-sub" data-v="${s.id}">${esc(s.label)}${n>0? `<span class="cnt warn">${n}</span>`:''}</button>`;
+    }).join('')}</div>`:'';
+  const expSoon=state.db.items.filter(it=>{ const e=itemExpState(it); return e==='soon'||e==='expired'; }).length;
+  const warnTotal=state.db.waste.filter(w=>String(w.date).slice(0,7)===todayYmd().slice(0,7)).length;
+  const kpi=`<div class="kpis">
+    <div class="kpi"><div class="kl">${L('관리 품목','Items')}</div><div class="kv">${state.db.items.length}${L('개','')}</div><div class="kd">${L('주류 '+cc.liquor.total+' · 음료 '+cc.drink.total+' · 식자재 '+cc.food.total+' · 소모품 '+cc.supply.total,'Liquor '+cc.liquor.total+' · Drinks '+cc.drink.total+' · Food '+cc.food.total+' · Supplies '+cc.supply.total)}</div></div>
+    <div class="kpi ${cc.all.low?'warn':''}"><div class="kl">${L('부족 품목','Low stock')}</div><div class="kv">${cc.all.low}${L('개','')}</div><div class="kd">${L('안전재고 미만','below safety stock')}</div></div>
+    <div class="kpi ${expSoon?'amber':''}"><div class="kl">${L('유통기한 임박','Expiring soon')}</div><div class="kv">${expSoon}${L('개','')}</div><div class="kd">D-${state.db.settings.expiryWarnDays} ${L('이내·지남','or less · expired')}</div></div>
+    <div class="kpi"><div class="kl">${L('이번 달 폐기 손실','Waste this month')}</div><div class="kv">${money(monthWasteTotal())}</div><div class="kd">${L('폐기 '+warnTotal+'건',''+warnTotal+' records')}</div></div>
+  </div>`;
+  const cntBanner = cnt? `<div class="banner blue"><span class="grow">📋 <b>${L('실사 모드','Stock-count mode')}</b> — ${L('큰 −/＋로 남은 수량을 맞추고, 숫자를 직접 입력해도 돼요. <b>빈칸은 0이 아니라 그대로</b> 남아요.','Use the big −/＋ or type the counted quantity. <b>A blank field is NOT zero</b> — it stays unchanged.')} <span id="cntInfo" class="pill blue"></span></span>
+      <button type="button" class="btn btn-sm btn-primary" data-act="count-apply">✅ ${L('실사 반영','Apply count')}</button>
+      <button type="button" class="btn btn-sm" data-act="count-cancel">${L('취소','Cancel')}</button></div>`:'';
+  return `<div class="page-head"><div><h2>${L('재고','Stock')}</h2><div class="sub">${L('판매 단위(병·캔·개·kg·봉)로 표시 · 수량은 큰 −/＋로 바로 조정돼요','Shown in selling units (bottle · can · ea · kg · pack) · adjust with the big −/＋ buttons')}</div></div>
+    <div class="head-acts"><button type="button" class="btn ${cnt?'btn-primary':'btn-soft'}" data-act="count-toggle">📋 ${cnt? L('실사 모드 종료','Exit count mode'):L('실사 모드','Count mode')}</button><button type="button" class="btn btn-primary" data-act="item-new">＋ ${L('품목 추가','Add item')}</button><button type="button" class="btn" data-act="waste-log">🗑 ${L('폐기 기록','Waste log')}</button></div></div>
+  ${kpi}${cntBanner}
+  <div class="seg" role="tablist" aria-label="${L('재고 카테고리','Stock categories')}">${segs}</div>
+  ${subs}
+  <div class="searchbar"><span>🔍</span><input id="stockQ" type="search" value="${esc(state.ui.stockQ||'')}" placeholder="${L('품목명 검색... (예: 참이슬, 대파, 소주)','Search items... (e.g. soju, beer, onion)')}" autocomplete="off">${state.ui.stockQ? `<button type="button" data-act="stock-q-clear" aria-label="${L('검색 지우기','Clear search')}">×</button>`:''}</div>
+  ${list.length? `<div class="igrid">${list.map(itemCardHTML).join('')}</div>` : `<div class="empty">${L('조건에 맞는 품목이 없어요. 검색어를 지우거나 [+ 품목 추가]로 등록해 주세요.','No items match. Clear the search or add an item.')}</div>`}
+  <div class="card mt10"><div class="card-h"><h3>📌 ${L('이번 달 폐기 기록','Waste this month')}</h3><span class="hs">${money(monthWasteTotal())}</span></div>${wasteListHTML(5)}</div>`;
+}
+function wasteListHTML(limit){
+  const list=state.db.waste.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const rows=list.slice(0, limit||50).map(w=>{
+    return `<div class="lrow"><div class="grow"><b>${esc(L(w.name, w.nameEn||w.name))}</b> <span class="sm">${w.qty} · ${money(w.cost)} · ${fmtDateShort(w.date)}${w.memo? ' · '+esc(w.memo):''}</span></div><span class="pill ${w.reason==='expiry'?'amber':w.reason==='damage'?'red':'gray'}">${esc(wasteReasonLabel(w.reason))}</span></div>`;
+  }).join('');
+  return rows? `<div class="list">${rows}</div>` : `<div class="empty">${L('폐기 기록이 없어요.','No waste records.')}</div>`;
+}
+
+/* ============================================================
+   TAB 3 — 발주
+   ============================================================ */
+function bundleMessage(b){
+  const sup=b.supplier;
+  const lines=b.lines.map(l=>`- ${itemName(l.item)} ${l.qty}${orderUnitLabel(l.item)}`).join('\n');
+  if(state.lang==='en'){
+    return `[${storeName()}] Order (${fmtDate(todayYmd(),true)})\n${lines}\nTotal: ${money(b.total)}\nPlease confirm. Thank you.`;
+  }
+  return `[${storeName()}] 발주서 (${fmtDate(todayYmd(),false)})\n${lines}\n합계: ${money(b.total)}\n확인 부탁드립니다. 감사합니다.`;
+}
+function smsHref(sup, body){
+  const phone=String((sup&&sup.phone)||'').replace(/[^0-9+]/g,'');
+  return 'sms:'+phone+'?body='+encodeURIComponent(body);
+}
+function nextOrderNo(){
+  const t=todayYmd();
+  const n=state.db.orders.filter(o=>String(o.date)===t).length+1;
+  return 'ORD-'+t.replace(/-/g,'')+'-'+pad2(n);
+}
+function sendBundle(supId, opts){
+  opts=opts||{};
+  const sup=findSupplier(supId);
+  if(!sup){ toast(L('거래처를 찾을 수 없어요.','Supplier not found.'),'err'); return null; }
+  const b=buildBundles().find(x=>x.supplierId===supId);
+  if(!b || !b.lines.length){ toast(L('보낼 품목이 없어요.','Nothing to order.'),'err'); return null; }
+  if(b.overLines.length && !opts.skipOverConfirm){
+    const names=b.overLines.map(l=>itemName(l.item)+' '+l.qty+orderUnitLabel(l.item)).join(', ');
+    if(window.confirm(L('과다 발주 확인 — '+names+'\n평소 발주량보다 3배 이상 많아요. 이 수량으로 발주할까요?','Over-order check — '+names+'\nThat is 3× the usual quantity. Order anyway?'))!==true) return null;
+    opts.skipOverConfirm=true;
+  }
+  const existing=sentOrdersToday(supId);
+  let memo='';
+  if(existing.length){
+    const reason=window.prompt(L('중복 발주 잠금 — 오늘 '+supplierName(sup)+'에 이미 발주한 기록이 있어요.\n추가 발주 사유를 적으면 진행돼요:','Duplicate order lock — you already ordered from '+supplierName(sup)+' today.\nType a reason to add another order:'),'');
+    if(reason===null || String(reason).trim()===''){ toast(L('중복 발주를 취소했어요.','Duplicate order cancelled.')); return null; }
+    memo='추가 발주: '+String(reason).trim();
+  }
+  const order=normalizeOrder({
+    id:uid('ord'), no:nextOrderNo(), supplierId:supId, date:todayYmd(), sentAt:nowISO(),
+    deliveryDue:b.dueDate || deliveryDueFor(sup), status:'sent',
+    lines:b.lines.map(l=>({ itemId:l.item.id, name:l.item.name, nameEn:l.item.nameEn, qty:l.qty, price:l.price, receivedQty:0, receivedPrice:null })),
+    total:b.total, memo: memo|| (opts.via||''), depotReturn:0
+  });
+  state.db.orders.push(order);
+  b.lines.forEach(l=>{ delete state.db.draft[l.item.id]; });
+  addLog(L('발주 확정 '+order.no+' ('+supplierName(sup)+', '+money(order.total)+') → 입고 대기, 배송예정 '+fmtDate(order.deliveryDue,false),'Order confirmed '+order.no+' → awaiting delivery '+order.deliveryDue));
+  save();
+  return order;
+}
+function orderBundleFilterChips(bundles){
+  const cur=state.ui.orderSup||'';
+  const counts={};
+  bundles.forEach(b=>{ counts[b.supplierId]=(counts[b.supplierId]||0)+b.lines.length; });
+  return `<div class="seg">${`<button type="button" class="sb ${cur===''?'on':''}" data-act="order-sup" data-v="">${L('전체 거래처','All suppliers')}</button>`}${state.db.suppliers.map(s=>`<button type="button" class="sb ${cur===s.id?'on':''}" data-act="order-sup" data-v="${s.id}">${esc(supplierName(s))}${counts[s.id]? `<span class="cnt">${counts[s.id]}</span>`:''}</button>`).join('')}</div>`;
+}
+function bundleHTML(b){
+  const sup=b.supplier; const sid=b.supplierId;
+  const info=b.deadline;
+  const sentT=b.todayOrders||[];
+  const linesHTML=b.lines.map(l=>{
+    const it=l.item, qty=l.qty, over=isOverOrder(it,qty);
+    const dn=draftQty(it);
+    return `<div class="oline">
+      <div class="on">${esc(itemName(it))}<div class="os">${L('추천 ','suggested ')}${suggestQty(it)}${esc(orderUnitLabel(it))}${dn!==null? ' · '+L('직접 입력','manual'):''}${l.item.packQty>1? ' · 1'+esc(orderUnitLabel(it))+'='+it.packQty+esc(sellUnitLabel(it)):''} · ${money(l.price)}/${esc(orderUnitLabel(it))}</div></div>
+      <div class="qtyctl">
+        <button type="button" data-act="dq" data-id="${it.id}" data-v="-1" aria-label="${L('빼기','minus')}">−</button>
+        <input type="number" min="0" step="1" inputmode="numeric" class="${over?'over':''}" data-dq="${it.id}" value="${qty}" aria-label="${esc(itemName(it))} ${L('발주 수량','order qty')}">
+        <button type="button" class="plus" data-act="dq" data-id="${it.id}" data-v="1" aria-label="${L('더하기','plus')}">＋</button>
+      </div>
+      <span class="os" style="min-width:28px">${esc(orderUnitLabel(it))}</span>
+      <span class="ot">${money(l.subtotal)}</span>
+      ${over? `<div class="warnline" style="width:100%">⚠️ ${L('과다 발주 경고 — 평소 '+overBaseline(it)+'인데 '+qty+esc(orderUnitLabel(it))+'예요. 정말 이 수량인가요?','Over-order warning — usually '+overBaseline(it)+', now '+qty+'. Is that right?')}</div>`:''}
+    </div>`;
+  }).join('');
+  const msg=bundleMessage(b);
+  const dupBlock = sentT.length? `<div class="amberline">🔒 ${L('중복 발주 잠금 — 오늘 이 거래처에 이미 발주했어요 ('+sentT.length+'건). 다시 보내려면 사유를 적어야 해요.','Duplicate lock — already ordered from this supplier today ('+sentT.length+'). A reason is required to send again.')}</div>`:'';
+  const dupItems = b.dupLines.length? `<div class="amberline">⚠️ ${L('오늘 이미 발주한 품목: '+b.dupLines.map(l=>itemName(l.item)).join(', '),'Already ordered today: '+b.dupLines.map(l=>itemName(l.item)).join(', '))}</div>`:'';
+  const overBlock = b.overLines.length? `<div class="warnline">⚠️ ${L('과다 발주 '+b.overLines.length+'건 — 평소 발주량의 3배가 넘어요. 발주 확정 시 한 번 더 확인해요.',''+b.overLines.length+' over-order line(s) — more than 3× the usual. You will confirm again.')}</div>`:'';
+  const moqBlock = b.moq>0
+    ? (b.moqShort>0? `<div class="warnline">⚠️ ${L('최소주문금액 '+money(b.moq)+' 미달 — 지금 '+money(b.total)+', '+money(b.moqShort)+' 더 담아야 해요.','Below minimum order '+money(b.moq)+' — now '+money(b.total)+', add '+money(b.moqShort)+' more.')}</div>` : `<div class="okline">✓ ${L('최소주문금액 '+money(b.moq)+' 충족','Minimum order '+money(b.moq)+' met')}</div>`)
+    : '';
+  const msgEsc = esc(msg);
+  const dueStr=b.dueDate? fmtDate(b.dueDate,true):'-';
+  return `<div class="bundle ${sentT.length?'sent':''}" data-bundle="${sid}">
+    <div class="bundle-meta"><h3>${esc(supplierName(sup))}</h3><span class="pill gray">${esc(supplierKindLabel(sup.kind))}</span>${sup.phone? `<a class="phone" href="tel:${esc(String(sup.phone).replace(/[^0-9+]/g,''))}">📞 ${esc(sup.phone)}</a>`:''}${sentT.length? `<span class="pill green">✓ ${L('오늘 발주 완료','Ordered today')}</span>`:''}</div>
+    <div class="row" style="gap:5px;margin-bottom:4px"><span class="pill ${info&&info.soon?'red':'amber'}">⏰ ${L('마감','Cutoff')} ${info? esc(info.text):'-'}${info? ' · '+esc(fmtLeft(info.ms)):''}</span><span class="pill blue">🚚 ${L('배송 예정','Delivery')} ${esc(dueStr)}</span><span class="pill gray">${L('품목 '+b.lines.length+' · 합계 ',''+b.lines.length+' items · ')}<b>${money(b.total)}</b></span></div>
+    ${moqBlock}${dupBlock}${dupItems}${overBlock}
+    <div>${linesHTML}</div>
+    <div class="msgpre" id="msg-${sid}">${msgEsc}</div>
+    <div class="bacts">
+      <button type="button" class="btn btn-sm btn-soft" data-act="bundle-copy" data-id="${sid}">📋 ${L(sentT.length? '문구 복사 · 추가 발주':'문구 복사 · 발주 확정','Copy · confirm order')}</button>
+      <a class="btn btn-sm" data-act="bundle-sms" data-id="${sid}" href="${esc(smsHref(sup,msg))}">💬 ${L('문자 보내기','Send SMS')}</a>
+      <button type="button" class="btn btn-sm btn-primary" data-act="bundle-confirm" data-id="${sid}">✅ ${L('발주 확정 → 입고 대기','Confirm → awaiting delivery')}</button>
+    </div>
+    <div class="hs mt8">${L('누르면 오늘 발주로 기록되고 배송 예정일('+fmtDateShort(b.dueDate)+')이 자동 계산돼요. 문자는 사장님이 직접 보내요.','Confirming records today’s order and sets the delivery date ('+fmtDateShort(b.dueDate)+'). Messages are sent by you, never automatically.')}</div>
+  </div>`;
+}
+function orderHTML(){
+  const bundles=buildBundles();
+  const filter=state.ui.orderSup||'';
+  const shown=filter? bundles.filter(b=>b.supplierId===filter) : bundles;
+  const mult=multFor(todayYmd());
+  const overCount=bundles.reduce((a,b)=>a+b.overLines.length,0);
+  const history=state.db.orders.slice().sort((a,b)=>String(b.date+b.sentAt).localeCompare(String(a.date+a.sentAt)));
+  const histHTML=history.slice(0,30).map(o=>{
+    const sup=findSupplier(o.supplierId);
+    const stc=o.status==='received'? `<span class="pill green">${L('입고 완료','Received')}</span>` : o.status==='partial'? `<span class="pill red">${L('일부 입고 · 미입고','Partial · short')}</span>` : orderIsLate(o)? `<span class="pill red">${L('지연','Late')}</span>` : `<span class="pill blue">${L('입고 대기','Awaiting')}</span>`;
+    return `<div class="lrow"><div class="grow"><b>${esc(supplierName(sup))}</b> <span class="sm">${esc(o.no||'')} · ${fmtDateShort(o.date)} → ${L('배송','due')} ${fmtDateShort(o.deliveryDue)} · ${money(o.total)}</span></div>${stc}${o.status!=='received'? `<button type="button" class="btn btn-sm btn-soft" data-act="go-receive">${L('입고 확인','Check in')}</button>`:''}</div>`;
+  }).join('') || `<div class="empty">${L('발주 이력이 없어요.','No order history yet.')}</div>`;
+  return `<div class="page-head"><div><h2>${L('발주서','Orders')}</h2><div class="sub">${L('오늘(요일 배수 '+mult.toFixed(2)+'×) 기준 — 목표재고 × 배수 − 현재고, 발주 단위 올림','Today’s multiplier '+mult.toFixed(2)+'× — par × multiplier − stock, rounded up to an order unit')}</div></div>
+    <div class="head-acts"><button type="button" class="btn" data-act="draft-reset">↩️ ${L('추천대로 되돌리기','Reset to suggestions')}</button></div></div>
+  <div class="banner blue"><span class="grow">🔒 ${L('자동 발송은 하지 않아요 — 문구를 복사하거나 문자 앱을 열고, <b>보내기</b>는 사장님이 직접 눌러요. 발주 확정 시 배송 예정일이 자동으로 계산돼 <b>입고·명세</b> 탭에 들어가요.','Never auto-sent — copy the message or open your SMS app; <b>you</b> press send. Confirming adds the order to the <b>Receiving</b> tab with a delivery date.')}</span></div>
+  ${overCount? `<div class="banner warn"><span class="grow">⚠️ ${L('과다 발주 의심 '+overCount+'건 — 빨간 칸을 확인해 주세요.',''+overCount+' over-order line(s) flagged in red.')}</span></div>`:''}
+  ${orderBundleFilterChips(bundles)}
+  ${shown.length? shown.map(bundleHTML).join('') : `<div class="empty">${L('발주할 부족 품목이 없어요. 재고 탭에서 목표재고·안전재고를 조정하거나 [+ 품목 추가]로 등록해 보세요.','Nothing to reorder. Adjust par/safety in Stock or add an item.')}</div>`}
+  <div class="card mt10"><div class="card-h"><h3>📜 ${L('발주 이력','Order history')}</h3><span class="hs">${history.length}${L('건','')}</span></div><div class="list">${histHTML}</div></div>`;
+}
+
+/* ============================================================
+   TAB 4 — 입고·명세 (전체 입고 / 일부 입고·누락 / 미도착·지연)
+   ============================================================ */
+function orderStatusPill(o){
+  const T=todayYmd();
+  if(o.status==='received') return `<span class="pill green">✓ ${L('입고 완료','Received')}</span>`;
+  const shortCount=orderShortLines(o).length;
+  if(o.status==='partial') return `<span class="pill red">${L('일부 입고 · 미입고 '+shortCount+'품목','Partial · '+shortCount+' short')}</span>`;
+  if(orderIsLate(o)){ const dd=daysBetween(T,o.deliveryDue); return `<span class="pill red">${L('미도착 지연 D+'+Math.abs(dd),'Late D+'+Math.abs(dd))}</span>`; }
+  if(o.deliveryDue===T) return `<span class="pill blue">${L('오늘 입고 예정','Due today')}</span>`;
+  if(o.deliveryDue && o.deliveryDue>T){ const dd=daysBetween(T,o.deliveryDue); return `<span class="pill amber">${L('배송 예정 D-'+dd,'Due in '+dd+'d')}</span>`; }
+  return `<span class="pill gray">${L('입고 대기','Awaiting')}</span>`;
+}
+function receiptLinesHTML(o){
+  return (o.lines||[]).map(l=>{
+    const it=findItem(l.itemId);
+    const short=Math.max(0, Number(l.qty)-Number(l.receivedQty||0));
+    const pct = it && l.price && it.price? (l.price-it.price)/it.price*100 : 0;
+    return `<div class="oline"><div class="on">${esc(it? itemName(it): L(l.name, l.nameEn||l.name))}
+      <div class="os">${L('발주 ','ordered ')}${l.qty}${esc(it? orderUnitLabel(it):'')} · ${money(l.price)}/${esc(it? orderUnitLabel(it):L('단위','unit'))}${l.receivedQty? ' · '+L('입고 ','received ')+l.receivedQty:''}${l.receivedPrice!=null && l.receivedPrice!==l.price? ' · '+L('입고 단가 ','received @ ')+money(l.receivedPrice):''}</div></div>
+      ${short>0? `<span class="pill red">${L('미입고 '+short+ (it? orderUnitLabel(it):''),'Short '+short)}</span>`: (it&&l.receivedQty>0? `<span class="pill green">${L('입고 완료','Received')}</span>`:'')}
+      ${Math.abs(pct)>=0.05 && short>0 && pct>0? `<span class="pill ${pct>=state.db.settings.priceAlertPct?'red':'amber'}">${L('단가 ', 'Price ')}${pctText(pct)}</span>`:''}
+      <span class="ot">${money(l.qty*l.price)}</span></div>`;
+  }).join('');
+}
+function chaseMessage(o){
+  const sup=findSupplier(o.supplierId);
+  const names=o.lines.map(l=>{ const it=findItem(l.itemId); return `${it? itemName(it):L(l.name,l.nameEn)} ${l.qty}${it? orderUnitLabel(it):''}`; }).join(', ');
+  const d=fmtDate(o.date,false);
+  if(state.lang==='en') return `[${storeName()}] The order from ${d} (${names}) has not arrived yet (expected ${fmtDate(o.deliveryDue,false)}). Please check if it can be delivered today.`;
+  return `[${storeName()}] ${d} 발주한 [${names}] 아직 입고되지 않았습니다. (배송 예정 ${fmtDate(o.deliveryDue,false)}) 오늘 배송 가능하신지 확인 부탁드립니다.`;
+}
+function shortMessage(o){
+  const sup=findSupplier(o.supplierId);
+  const yest=addDays(todayYmd(),-1);
+  const when = o.date===yest? L('어제','yesterday') : fmtDate(o.date,false);
+  const rows=orderShortLines(o).map(l=>{
+    const it=findItem(l.itemId);
+    const nm=it? itemName(it): L(l.name,l.nameEn);
+    const u=it? orderUnitLabel(it):'';
+    const short=Math.max(0, Number(l.qty)-Number(l.receivedQty||0));
+    if(state.lang==='en') return `- ${nm}: ${short} ${u} short (ordered ${l.qty}, received ${l.receivedQty||0})`;
+    return `- ${nm} ${l.qty}${u} 중 ${l.receivedQty||0}${u}만 입고됐습니다. 미입고 ${short}${u} 확인 부탁드립니다.`;
+  }).join('\n');
+  const firstShort=orderShortLines(o)[0];
+  const it=firstShort? findItem(firstShort.itemId):null;
+  if(state.lang==='en'){
+    const o2=orderShortLines(o).map(l=>{ const i2=findItem(l.itemId); const nm=i2?itemName(i2):L(l.name,l.nameEn); const u=i2?orderUnitLabel(i2):''; const sh=Math.max(0,l.qty-(l.receivedQty||0)); return `${nm} ${l.qty}${u} ordered, only ${l.receivedQty||0}${u} arrived — ${sh}${u} missing`; }).join('; ');
+    return `[${storeName()}] Of the order sent ${when}: ${o2}. Please check the missing items.`;
+  }
+  if(orderShortLines(o).length===1 && it){
+    const u=orderUnitLabel(it);
+    const short=Math.max(0, firstShort.qty-(firstShort.receivedQty||0));
+    return `[${storeName()}] ${when} 발주한 ${itemName(it)} ${firstShort.qty}${u} 중 ${firstShort.receivedQty||0}${u}만 입고됐습니다. 미입고 ${short}${u} 확인 부탁드립니다.`;
+  }
+  return `[${storeName()}] ${when} 발주한 품목 중 일부만 입고됐습니다.\n${rows}\n확인 부탁드립니다.`;
+}
+function receiveCardHTML(o){
+  const sup=findSupplier(o.supplierId);
+  const T=todayYmd();
+  const lateO=orderIsLate(o), part=orderIsPartial(o);
+  const cls=part||lateO? '': (o.deliveryDue===T? '': '');
+  const dueTxt=o.deliveryDue? fmtDate(o.deliveryDue,true)+' ('+daysLeftLabel(daysBetween(T,o.deliveryDue))+')':'-';
+  const dueCanLate = o.deliveryDue && o.deliveryDue<=T;
+  const shortLines=orderShortLines(o);
+  return `<div class="bundle" data-order="${o.id}">
+    <div class="bundle-meta"><h3>${esc(supplierName(sup))}</h3>${orderStatusPill(o)}<span class="pill gray">${esc(o.no||'')}</span>${sup&&sup.phone? `<a class="phone" href="tel:${esc(String(sup.phone).replace(/[^0-9+]/g,''))}">📞 ${esc(sup.phone)}</a>`:''}</div>
+    <div class="row" style="gap:5px;margin-bottom:4px"><span class="pill blue">🚚 ${L('배송 예정','Delivery due')} ${esc(dueTxt)}</span><span class="pill gray">${L('발주일 ','ordered ')}${fmtDateShort(o.date)} · ${L('합계 ','total ')}${money(o.total)}</span>${o.memo? `<span class="pill gray">${esc(o.memo)}</span>`:''}${o.chasedAt? `<span class="pill amber">${L('독촉 확인 ','Chased ')}${fmtTimeHM(new Date(o.chasedAt).getHours()+':'+pad2(new Date(o.chasedAt).getMinutes()))}</span>`:''}</div>
+    <div>${receiptLinesHTML(o)}</div>
+    ${part? `<div class="warnline">⚠️ ${L('미입고 '+shortLines.length+'품목 — 받은 만큼만 재고에 올렸어요. 아래 [누락 재요청 문자]로 거래처에 확인을 요청하세요.',''+shortLines.length+' short item(s) — only received quantities were added to stock. Use [Short re-request] below.')}</div>`:''}
+    ${lateO? `<div class="warnline">🚨 ${L('배송 예정일이 지났는데 입고 확인이 안 됐어요 — [미도착(지연)]으로 거래처에 독촉 문자를 보내세요.','Delivery date has passed with no check-in — use [Not arrived] to chase the supplier.')}</div>`:''}
+    <div class="bacts mt8">
+      <button type="button" class="btn btn-sm btn-green" data-act="recv-all" data-id="${o.id}">✅ ${L('전체 입고','Receive all')}</button>
+      <button type="button" class="btn btn-sm btn-soft" data-act="recv-partial" data-id="${o.id}">✏️ ${L('일부 입고 / 누락','Partial / short')}</button>
+      <button type="button" class="btn btn-sm ${lateO||dueCanLate?'btn-danger':''}" data-act="recv-late" data-id="${o.id}">⏰ ${L('미도착(지연)','Not arrived (late)')}</button>
+      ${part? `<button type="button" class="btn btn-sm btn-danger" data-act="short-msg" data-id="${o.id}">📋 ${L('누락 재요청 문자','Short re-request')}</button>`:''}
+    </div>
+  </div>`;
+}
+function receiveHTML(){
+  const T=todayYmd();
+  const pending=receivePending().slice().sort((a,b)=>String(a.deliveryDue).localeCompare(String(b.deliveryDue)));
+  const due=todayDueOrders(), late=lateOrders();
+  const alerts=priceAlertItems();
+  const changed=priceChangedItems().sort((a,b)=>Math.abs(priceChangePct(b))-Math.abs(priceChangePct(a)));
+  const monthReqs=state.db.orders.filter(o=>String(o.receivedAt||'').slice(0,7)===T.slice(0,7));
+  const monthReceived=monthReqs.reduce((a,o)=>a+o.lines.reduce((x,l)=>x+Number(l.receivedQty||0)*(l.receivedPrice!=null? l.receivedPrice:l.price),0),0);
+  const done=state.db.orders.filter(o=>o.status==='received').sort((a,b)=>String(b.receivedAt||b.deliveryDue).localeCompare(String(a.receivedAt||a.deliveryDue)));
+  const kpi=`<div class="kpis">
+    <div class="kpi ${due.length?'amber':''}"><div class="kl">${L('오늘 입고 예정','Due today')}</div><div class="kv">${due.length}${L('건','')}</div><div class="kd">${L('미확인','unconfirmed')}</div></div>
+    <div class="kpi ${late.length?'warn':''}"><div class="kl">${L('지연·미입고','Late / short')}</div><div class="kv">${late.length}${L('건','')}</div><div class="kd">${L('배송일 지남·누락','overdue · short')}</div></div>
+    <div class="kpi"><div class="kl">${L('입고 대기','Awaiting delivery')}</div><div class="kv">${pending.length}${L('건','')}</div><div class="kd">${L('발주 확정 후','after confirming an order')}</div></div>
+    <div class="kpi ${alerts.length?'warn':''}"><div class="kl">${L('단가 인상 주의','Price alerts')}</div><div class="kv">${alerts.length}${L('개','')}</div><div class="kd">+${state.db.settings.priceAlertPct}% ${L('이상','or more')}</div></div>
+    <div class="kpi"><div class="kl">${L('이번 달 입고 금액','Received this month')}</div><div class="kv">${money(monthReceived)}</div><div class="kd">${L('입고 완료 '+monthReqs.length+'건',''+monthReqs.length+' batches')}</div></div>
+  </div>`;
+  const alertBanner = alerts.length? `<div class="banner warn"><span class="grow">⚠️ ${L('단가 인상 경고: ','Price increase alert: ')}${alerts.map(it=>esc(itemName(it))+' '+pctText(priceChangePct(it))).join(' · ')} — ${L('입고 검수 때 직전 단가와 비교해 경고해 드려요.','the app compares against the last price when you receive goods.')}</span></div>`:'';
+  const priceList=changed.map(it=>{
+    const p=priceChangePct(it); const up=p>0;
+    return `<div class="lrow"><div class="grow"><b>${esc(itemName(it))}</b> <span class="sm">${L('이전 ','was ')}${money(it.prevPrice)} → ${L('현재 ','now ')}${money(it.price)} /${esc(orderUnitLabel(it))}${it.priceDate? ' · '+fmtDateShort(it.priceDate):''}</span></div><span class="pill ${up? (p>=state.db.settings.priceAlertPct?'red':'amber') : 'green'}">${pctText(p)} ${up? L('인상','up') : L('인하','down')}</span></div>`;
+  }).join('') || `<div class="empty">${L('최근 단가 변동이 없어요.','No recent price changes.')}</div>`;
+  const doneList=done.slice(0,20).map(o=>{
+    const sup=findSupplier(o.supplierId);
+    return `<div class="lrow"><div class="grow"><b>${esc(supplierName(sup))}</b> <span class="sm">${esc(o.no||'')} · ${L('입고 ','received ')}${fmtDateShort(String(o.receivedAt||'').slice(0,10)||o.deliveryDue)} · ${money(o.lines.reduce((a,l)=>a+Number(l.receivedQty||l.qty)*(l.receivedPrice!=null? l.receivedPrice:l.price),0))}</span></div><span class="pill green">✓ ${L('입고 완료','Received')}</span></div>`;
+  }).join('') || `<div class="empty">${L('아직 입고 완료된 발주가 없어요. 위의 [전체 입고]를 눌러 보세요.','No received orders yet. Try [Receive all] above.')}</div>`;
+  const depot=state.ui.depot||{soju:'',beer:''};
+  const depotOut=100*(intOf(depot.soju,0))+130*(intOf(depot.beer,0));
+  return `<div class="page-head"><div><h2>${L('입고·명세','Receiving')}</h2><div class="sub">${L('발주 확정 → 배송 예정일 자동 계산 · 도착하면 전체 입고 / 일부 입고(누락) / 미도착(지연) 3버튼으로 검수','Confirming an order sets the delivery date automatically · check in with 3 buttons: receive all / partial (short) / not arrived (late)')}</div></div>
+    <div class="head-acts"><button type="button" class="btn btn-soft" data-act="print-report">🖨 ${L('A4 리포트','A4 report')}</button><button type="button" class="btn" data-act="tab" data-v="order">🧾 ${L('발주서 보기','Orders')}</button></div></div>
+  ${kpi}${alertBanner}
+  <div class="card"><div class="card-h"><h3>🚚 ${L('입고 검수 대기','Waiting for check-in')}</h3><span class="hs">${L('오늘 입고 예정 '+due.length+' · 지연/미입고 '+late.length,'due today '+due.length+' · late/short '+late.length)}</span></div>
+    ${pending.length? pending.map(receiveCardHTML).join('') : `<div class="empty">${L('입고 대기 중인 발주가 없어요. 발주 탭에서 [발주 확정]을 누르면 여기에 바로 들어와요.','No orders waiting for delivery. Confirm an order in the Order tab and it appears here.')}</div>`}
+  </div>
+  <div class="two-col mt10">
+    <div class="card"><div class="card-h"><h3>💹 ${L('단가 변동','Price changes')}</h3><span class="hs">${L('직전 단가 대비','vs last price')}</span></div><div class="list">${priceList}</div></div>
+    <div class="card"><div class="card-h"><h3>🍾 ${L('공병 회수 계산','Bottle deposit return')}</h3><span class="hs">${state.lang==='ko'? '소주 100원 · 맥주 130원':'soju 100 · beer 130 (KRW)'}</span></div>
+      <div class="grid2"><label class="field">${L('소주 빈병 (병)','Soju bottles')}<input class="inp" id="depotSoju" type="number" min="0" inputmode="numeric" value="${esc(depot.soju)}" placeholder="0"></label><label class="field">${L('맥주 빈병 (병)','Beer bottles')}<input class="inp" id="depotBeer" type="number" min="0" inputmode="numeric" value="${esc(depot.beer)}" placeholder="0"></label></div>
+      <div class="okline" style="margin-top:9px;font-size:14px">💰 ${L('공병 회수 차감액','Deposit credit')}: <b id="depotOut">${money(depotOut)}</b></div>
+      <div class="hs mt8">${L('거래명세서의 공병 차감과 맞는지 비교해 보세요. 깨진 병·분실 병은 정산에서 빠져요.','Compare with the bottle credit on the supplier invoice. Broken or lost bottles are excluded.')}</div>
+    </div>
+  </div>
+  <div class="card mt10"><div class="card-h"><h3>📦 ${L('입고 완료 이력','Received history')}</h3><span class="hs">${done.length}${L('건','')}</span></div><div class="list">${doneList}</div></div>`;
+}
+
+/* ============================================================
+   TAB 5 — POS 매출 → 재고 차감
+   ============================================================ */
+const POS_ALIASES={
+  name:['상품명','메뉴명','품명','상품','메뉴','product name','item name','product','item','name'],
+  qty:['판매수량','판매개수','수량','수량합계','qty','quantity','count','units'],
+  amount:['실판매금액','실매출','판매금액','결제금액','금액','매출','sales','amount','revenue'],
+  date:['주문기준일자','결제기준일자','주문일자','결제일자','일자','날짜','date','order date'],
+  status:['결제상태','주문상태','상태','status']
+};
+const POS_SAMPLE=[
+'주문기준일자,결제상태,상품명,카테고리,수량,실판매금액',
+'2027-01-01,결제완료,참이슬 후레쉬,주류,8,36000',
+'2027-01-01,결제완료,진로,주류,5,22500',
+'2027-01-01,결제완료,테라 500ml,주류,12,54000',
+'2027-01-01,결제완료,카스 500ml,주류,4,18000',
+'2027-01-01,결제완료,짐빔 하이볼,주류,2,22000',
+'2027-01-01,결제완료,장수막걸리,주류,6,24000',
+'2027-01-01,결제완료,코카콜라 355ml,음료,9,27000',
+'2027-01-01,결제완료,칠성사이다 355ml,음료,7,21000',
+'2027-01-01,결제완료,진로토닉 300ml,음료,3,12000',
+'2027-01-01,결제완료,삼다수 500ml,음료,10,20000',
+'2027-01-01,결제취소,테라 500ml,주류,2,9000',
+'2027-01-01,결제완료,삼겹살(200g),식사,14,196000',
+'2027-01-01,결제완료,제육볶음,식사,6,78000',
+'2027-01-01,결제완료,김치찌개,식사,9,81000',
+'2027-01-01,결제완료,공기밥,식사,18,18000'
+].join('\n');
+function parseCsvLine(line, delim){
+  const out=[]; let cur=''; let q=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(q){ if(ch==='"'){ if(line[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=ch; }
+    else { if(ch==='"') q=true; else if(ch===delim){ out.push(cur); cur=''; } else cur+=ch; }
+  }
+  out.push(cur); return out.map(s=>String(s).trim());
+}
+function parseDelimited(text){
+  const lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/);
+  const first=lines.find(l=>l.trim()!=='')||'';
+  const delim = first.indexOf('\t')>=0? '\t' : (first.indexOf(';')>=0 && first.indexOf(',')<0)? ';' : ',';
+  return lines.map(l=>parseCsvLine(l,delim)).filter(r=>r.some(c=>String(c).trim()!==''));
+}
+function detectPosMap(headers){
+  headers=(headers||[]).map(h=>String(h||'').toLowerCase().replace(/\s+/g,''));
+  const res={ name:null, qty:null, amount:null, date:null, status:null, score:0 };
+  Object.keys(POS_ALIASES).forEach(field=>{
+    let best=null, bestRank=999;
+    POS_ALIASES[field].forEach((alias,ai)=>{
+      const a=alias.toLowerCase().replace(/\s+/g,'');
+      headers.forEach((h,hi)=>{
+        if(!h) return;
+        if(h===a || h.indexOf(a)>=0){ if(ai<bestRank || (ai===bestRank && (best===null || hi<best))){ bestRank=ai; best=hi; } }
+      });
+    });
+    res[field]=best;
+  });
+  res.score=[res.name,res.qty,res.amount,res.date,res.status].filter(x=>x!==null).length;
+  return res;
+}
+function parsePosText(text, fileName){
+  const rows=parseDelimited(text);
+  if(rows.length<2) return null;
+  let headerIdx=0, map=null;
+  for(let i=0;i<Math.min(5,rows.length);i++){
+    const m=detectPosMap(rows[i]);
+    if(m.name!==null && m.qty!==null){ headerIdx=i; map=m; break; }
+  }
+  if(!map) map=detectPosMap(rows[0]);
+  const headers=rows[headerIdx].map((h,i)=>String(h).trim()|| ('열 '+(i+1)));
+  return { headers:headers, rows:rows.slice(headerIdx+1), map:map, headerIdx:headerIdx, fileName:fileName||'', parsedAt:nowISO() };
+}
+function posStatusCol(draft){
+  if(draft.map && draft.map.status!=null) return draft.map.status;
+  const m=detectPosMap(draft.headers||[]); return m.status;
+}
+function posAggregate(draft){
+  const empty={ items:[], excluded:0, validRows:0, totalAmount:0, totalRows:0 };
+  if(!draft || draft.map.name==null || draft.map.qty==null) return empty;
+  const sc=posStatusCol(draft);
+  const groups={}; let excluded=0, totalAmount=0, validRows=0;
+  (draft.rows||[]).forEach(r=>{
+    const nm=String(r[draft.map.name]||'').trim();
+    if(!nm) return;
+    if(/^(합계|총계|총합계|total|grand\s*total)/i.test(nm)){ excluded++; return; }
+    if(sc!=null && /(취소|환불|반품|cancel|refund|void)/i.test(String(r[sc]||''))){ excluded++; return; }
+    const q=numOf(r[draft.map.qty], NaN); if(isNaN(q)||q<=0) { excluded++; return; }
+    const amt=draft.map.amount!=null? numOf(r[draft.map.amount],0):0;
+    if(!groups[nm]) groups[nm]={ name:nm, qty:0, amount:0, rows:0 };
+    groups[nm].qty+=q; groups[nm].amount+=amt; groups[nm].rows++; validRows++; totalAmount+=amt;
+  });
+  const items=Object.keys(groups).map(k=>groups[k]).sort((a,b)=>b.qty-a.qty);
+  return { items:items, excluded:excluded, validRows:validRows, totalAmount:totalAmount, totalRows:(draft.rows||[]).length };
+}
+function normPos(s){ return String(s||'').toLowerCase().replace(/[\s\(\)\[\]\-_.\/·,]/g,''); }
+function matchItemForProduct(pname){
+  const p=normPos(pname); if(!p) return null;
+  let best=null, bestScore=0;
+  state.db.items.filter(it=>it.cat==='liquor'||it.cat==='drink').forEach(it=>{
+    const names=[it.name, it.nameEn].concat(String(it.alias||'').split(',')).map(normPos).filter(Boolean);
+    names.forEach(n=>{
+      let sc=0;
+      if(n===p) sc=100;
+      else if(p.indexOf(n)>=0 || n.indexOf(p)>=0) sc=60+Math.min(n.length,p.length);
+      if(sc>bestScore){ bestScore=sc; best=it; }
+    });
+  });
+  return best? { item:best, score:bestScore } : null;
+}
+function posSuggestions(){
+  const draft=state.db.pos.draft; if(!draft) return null;
+  const agg=posAggregate(draft);
+  const matched=[], unmatched=[];
+  agg.items.forEach(g=>{
+    const m=matchItemForProduct(g.name);
+    if(m) matched.push({ name:g.name, qty:g.qty, amount:g.amount, item:m.item, score:m.score });
+    else unmatched.push(g);
+  });
+  return { agg:agg, matched:matched, unmatched:unmatched };
+}
+function round2(n){ return Math.round(Number(n||0)*100)/100; }
+function posAppliedToday(){ const a=state.db.pos.applied; return !!(a && a.date===todayYmd()); }
+function posApply(){
+  const sug=posSuggestions();
+  if(!sug || !sug.matched.length){ toast(L('차감할 주류·음료 품목이 없어요. CSV를 먼저 분석해 주세요.','No matched liquor/drink items. Analyze a CSV first.'),'err'); return; }
+  if(state.db.pos.applied){ toast(L('먼저 되돌리기(Undo)를 눌러 주세요 — 하루 1회 반영 원칙이에요.','Press Undo first — one application per day.'),'err'); return; }
+  const lines=sug.matched.map(m=>({ itemId:m.item.id, name:m.item.name, nameEn:m.item.nameEn, qty:m.qty, before:m.item.stock }));
+  lines.forEach(l=>{ const it=findItem(l.itemId); if(it) it.stock=Math.max(0, round2(it.stock-l.qty)); });
+  const applied={ date:todayYmd(), at:nowISO(), source: state.db.pos.draft.fileName||'pasted', lines:lines.map(l=>({itemId:l.itemId, name:l.name, nameEn:l.nameEn, qty:l.qty, before:l.before})) };
+  state.db.pos.applied=applied;
+  state.db.pos.history.push({ date:applied.date, at:applied.at, source:applied.source, count:lines.length, totalQty:lines.reduce((a,l)=>a+l.qty,0), undone:false });
+  addLog(L('POS 매출 차감 적용 ('+lines.length+'품목)','POS sales deduction applied ('+lines.length+' items)'));
+  save(); render();
+  toast(L('오늘 판매량으로 '+lines.length+'개 품목 재고를 차감했어요. 되돌리기(Undo) 가능!','Deducted stock for '+lines.length+' items. Undo is available!'),'ok');
+}
+function posUndo(){
+  const a=state.db.pos.applied; if(!a){ toast(L('되돌릴 차감 기록이 없어요.','Nothing to undo.'),'err'); return; }
+  a.lines.forEach(l=>{ const it=findItem(l.itemId); if(it) it.stock=l.before; });
+  const h=state.db.pos.history[state.db.pos.history.length-1]; if(h) h.undone=true;
+  state.db.pos.applied=null;
+  addLog(L('POS 매출 차감 되돌리기','POS deduction undone'));
+  save(); render();
+  toast(L('되돌렸어요 — 차감 전 재고로 복구했어요.','Undone — stock restored.'),'ok');
+}
+function posHTML(){
+  const draft=state.db.pos.draft;
+  const sug=draft? posSuggestions(): null;
+  const applied=state.db.pos.applied;
+  const appliedToday=posAppliedToday();
+  const mapEdit=!!state.ui.posMapEdit;
+  let mappingHTML='', previewHTML='', sugHTML='';
+  if(draft && sug){
+    const m=draft.map;
+    const opt=(idx)=>`<option value="">${L('(없음)','(none)')}</option>`+draft.headers.map((h,i)=>`<option value="${i}" ${Number(idx)===i?'selected':''}>${esc(h)}</option>`).join('');
+    mappingHTML=`<div class="m-sec"><b>② ${L('열 맞추기 — 헤더 자동 감지 결과 (틀리면 바꿔 주세요)','Map columns — auto-detected headers (change if wrong)')}</b>
+      <div class="mapgrid">
+        <label class="field">${L('상품명 *','Product *')}<select class="inp" data-pmap="name">${opt(m.name)}</select></label>
+        <label class="field">${L('수량 *','Qty *')}<select class="inp" data-pmap="qty">${opt(m.qty)}</select></label>
+        <label class="field">${L('금액','Amount')}<select class="inp" data-pmap="amount">${opt(m.amount)}</select></label>
+        <label class="field">${L('일자','Date')}<select class="inp" data-pmap="date">${opt(m.date)}</select></label>
+      </div>
+      <div class="hs mt8">${L('파일: '+(draft.fileName||'붙여넣기')+' · 원본 '+sug.agg.totalRows+'행 중 유효 '+sug.agg.validRows+'행 · 취소·환불·합계 등 제외 '+sug.agg.excluded+'행 · 상품 '+sug.agg.items.length+'종 · 합계 '+money(sug.agg.totalAmount),'File: '+(draft.fileName||'pasted')+' · '+sug.agg.validRows+' valid of '+sug.agg.totalRows+' rows · '+sug.agg.excluded+' excluded (cancelled/refund/total) · '+sug.agg.items.length+' products · '+money(sug.agg.totalAmount))}</div>
+      <div class="tblwrap mt8"><table class="prevtbl"><thead><tr>${draft.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${draft.rows.slice(0,5).map(r=>`<tr>${draft.headers.map((h,i)=>`<td>${esc(r[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    </div>`;
+    const matchedRows=applied? applied.lines.map(l=>{
+      const it=findItem(l.itemId); const now=it? it.stock : '?';
+      return `<div class="sugrow"><div class="sname"><b>${esc(itemName(it)||L(l.name,l.nameEn||l.name))}</b><small>${L('반영 전 ','before ')}${l.before} → ${L('차감 후 ','after ')}${now}${it? esc(sellUnitLabel(it)):''}</small></div><div class="sqty">−${l.qty}${it? esc(sellUnitLabel(it)):''}</div><div class="safter">${L('반영됨','applied')}</div></div>`;
+    }).join('') : sug.matched.map(x=>{
+      const it=x.item, after=Math.max(0, round2(it.stock-x.qty));
+      const neg=it.stock-x.qty<0;
+      return `<div class="sugrow"><div class="sname">${esc(x.name)} → <b>${esc(itemName(it))}</b><small>${esc(supplierName(findSupplier(it.supplierId)))} · ${L('현재고 ','stock ')}${it.stock}${esc(sellUnitLabel(it))} · ${x.qty}${esc(sellUnitLabel(it))} ${L('판매','sold')}</small></div><div class="sqty">−${x.qty}${esc(sellUnitLabel(it))}</div><div class="safter ${neg?'neg':''}">${L('차감 후 ','after ')}${after}${esc(sellUnitLabel(it))}${neg? ' ⚠️':''}</div></div>`;
+    }).join('');
+    const unmatchedRows=sug.unmatched.map(u=>`<div class="sugrow"><div class="sname">${esc(u.name)}<small>${L('미연결 — 주류·음료 품목과 매칭되지 않아 차감에서 제외','Unmatched — not a liquor/drink item, excluded')}</small></div><div class="sqty">${u.qty}</div><div class="safter">–</div></div>`).join('');
+    sugHTML=`<div class="m-sec"><b>③ ${L('재고 차감 제안 (주류·음료) — 오늘 판매량 × 판매 단위','Stock deduction suggestion (liquor · drinks)')}</b>
+      ${(applied? applied.lines.length : sug.matched.length)? matchedRows : `<div class="empty">${L('매칭된 주류·음료가 없어요. 품목 수정의 “POS 매칭 검색어”에 상품명을 넣어 주세요.','No matched liquor/drink products. Add the POS name to the item’s “POS search words”.')}</div>`}
+      ${!applied && sug.unmatched.length? `<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--muted)">${L('미연결 상품 '+sug.unmatched.length+'건 보기 (재고 차감 제외)','Show '+sug.unmatched.length+' unmatched products (excluded)')}</summary><div style="margin-top:6px">${unmatchedRows}</div></details>`:''}
+      <div class="row mt10">
+        ${applied? `<span class="okline grow">✓ ${L((appliedToday? '오늘 ':'')+'반영됨 ('+fmtDateShort(applied.date)+' '+fmtTimeHM(p2time(applied.at))+') — '+applied.lines.length+'품목 차감, 되돌리기 가능',(appliedToday? 'Applied today ':'Applied ')+fmtDateShort(applied.date)+' '+fmtTimeHM(p2time(applied.at))+' — '+applied.lines.length+' items, undo available')}</span><button type="button" class="btn btn-danger" data-act="pos-undo">↩️ ${L('되돌리기(Undo)','Undo')}</button>`
+          : `<button type="button" class="btn btn-primary btn-lg grow" data-act="pos-apply" ${!sug.matched.length?'disabled':''}>✅ ${L('오늘 재고에 일괄 적용','Apply to stock today')}</button>`}
+      </div>
+      ${applied && !appliedToday? `<div class="amberline">ℹ️ ${L('이전 반영분('+fmtDateShort(applied.date)+')이 아직 남아 있어요. 되돌리기 후 오늘 것을 적용할 수 있어요.','A previous application ('+fmtDateShort(applied.date)+') is still active. Undo it before applying today.')}</div>`:''}
+      <div class="hs mt8">${L('• 적용은 하루 1회만 — 두 번 눌러도 두 번 빠지지 않아요. • 판매 0(빈칸) 상품은 차감하지 않아요. • 취소·환불 행은 자동 제외.','• Once per day — double-clicking never deducts twice. • Zero-sales products are skipped. • Cancelled/refunded rows are excluded automatically.')}</div>
+    </div>`;
+  }
+  const hist=state.db.pos.history.slice().reverse().slice(0,10).map(h=>{
+    return `<div class="lrow"><div class="grow"><b>${fmtDateShort(h.date)} ${fmtTimeHM(p2time(h.at))}</b> <span class="sm">${esc(h.source||'')} · ${L('품목 '+h.count+' · 총 '+h.totalQty+'개',''+h.count+' items · '+h.totalQty+' units')}</span></div><span class="pill ${h.undone?'gray':'green'}">${h.undone? L('되돌림','Undone') : L('적용됨','Applied')}</span></div>`;
+  }).join('') || `<div class="empty">${L('아직 POS 매출을 반영한 적이 없어요.','No POS sales applied yet.')}</div>`;
+  return `<div class="page-head"><div><h2>${L('POS 매출 → 재고 차감','POS sales → stock')}</h2><div class="sub">${L('토스플레이스 · 페이히어 · OKPOS 매출 CSV/엑셀 붙여넣기·업로드 → 헤더 자동 감지 → 주류·음료 자동 차감 제안 → 하루 1회 일괄 적용 · 되돌리기','Paste or upload a POS sales CSV/Excel export (Toss Place · Payhere · OKPOS) → auto header detection → liquor/drink deduction suggestion → apply once a day · undo')}</div></div></div>
+  <div class="card"><div class="card-h"><h3>① ${L('POS 매출 올리기 (파일 업로드 또는 붙여넣기)','Import POS sales (file or paste)')}</h3><span class="hs">CSV · TSV · 엑셀 복사</span></div>
+    <div class="row"><input type="file" id="posFile" accept=".csv,.tsv,.txt,text/csv,text/plain" class="inp" style="padding:6px"><button type="button" class="btn btn-soft" data-act="pos-sample">🧪 ${L('예시 CSV 채우기','Fill sample CSV')}</button></div>
+    <textarea class="inp mt8" id="posText" rows="6" placeholder="${L('POS에서 내려받은 매출 파일 내용을 여기에 붙여넣으세요. (예: 주문기준일자,결제상태,상품명,카테고리,수량,실판매금액)','Paste your POS sales export here. (e.g. date,status,product,category,qty,net sales)')}">${esc(state.ui.posText||'')}</textarea>
+    <div class="row mt8"><button type="button" class="btn btn-primary" data-act="pos-analyze">📊 ${L('분석하기 (헤더 자동 감지)','Analyze (auto-detect headers)')}</button>${draft? `<button type="button" class="btn btn-danger" data-act="pos-clear">${L('올린 자료 지우기','Clear import')}</button>`:''}<span class="hs">${L('엑셀(.xlsx)은 파일을 열어 셀을 복사 → 붙여넣기 하면 돼요.','For .xlsx, open the file, copy the cells and paste here.')}</span></div>
+    ${mappingHTML}
+    ${sugHTML}
+  </div>
+  <div class="card"><div class="card-h"><h3>📜 ${L('차감 이력','Deduction history')}</h3><span class="hs">${state.db.pos.history.length}${L('건','')}</span></div><div class="list">${hist}</div></div>`;
+}
+function p2time(iso){ try{ const d=new Date(iso); return pad2(d.getHours())+':'+pad2(d.getMinutes()); }catch(e){ return ''; } }
+
+/* ============================================================
+   TAB 6 — 거래처·단가
+   ============================================================ */
+function suppliersHTML(){
+  const supList=suppliersSorted();
+  const cards=supList.map(s=>{
+    const info=nextDeadlineInfo(s);
+    const items=state.db.items.filter(it=>it.supplierId===s.id);
+    const low=items.filter(itemLow).length;
+    const m=String(todayYmd()).slice(0,7);
+    const monthBuy=state.db.orders.filter(o=>o.supplierId===s.id && o.status==='received' && String(o.receivedAt||'').slice(0,7)===m).reduce((a,o)=>a+o.lines.reduce((x,l)=>x+Number(l.receivedQty||0)*(l.receivedPrice!=null? l.receivedPrice:l.price),0),0);
+    return `<div class="scard">
+      <div class="row between"><h3>${esc(supplierName(s))}</h3><span class="pill gray">${esc(supplierKindLabel(s.kind))}</span></div>
+      <div class="kv"><b>${L('연락처','Phone')}</b><span>${s.phone? `<a href="tel:${esc(String(s.phone).replace(/[^0-9+]/g,''))}">${esc(s.phone)}</a>`:'-'}${s.contact? ' · '+esc(s.contact):''}</span></div>
+      <div class="kv"><b>${L('발주 마감','Cut-off')}</b><span>${fmtTimeHM(s.cutoff)} (${s.deliveryOffset===0? L('당일 배송','same-day delivery'):L('다음 날 배송','next-day delivery')})${info? ' · '+L('다음 마감 ','next ')+esc(info.text)+' ('+esc(fmtLeft(info.ms))+')':''}</span></div>
+      <div class="kv"><b>${L('배송일','Delivery days')}</b><span>${esc(daysLabelOfWeek(s.deliveryDays))}</span></div>
+      <div class="kv"><b>${L('휴무일','Closed')}</b><span>${esc(daysLabelOfWeek(s.closedDays))}</span></div>
+      <div class="kv"><b>${L('최소주문','Min order')}</b><span>${s.moq>0? money(s.moq): L('없음','none')}</span></div>
+      <div class="row" style="gap:5px"><span class="pill blue">${L('품목 '+items.length,'items '+items.length)}</span>${low? `<span class="pill red">${L('부족 '+low, 'low '+low)}</span>`:''}<span class="pill gray">${L('이번 달 입고 ','received ')}${money(monthBuy)}</span></div>
+      ${L(s.memo||'', s.memoEn||s.memo||'')? `<div class="hs">${esc(L(s.memo||'', s.memoEn||s.memo||''))}</div>`:''}
+      <div class="acts"><button type="button" class="btn btn-sm btn-soft" data-act="sup-open" data-id="${s.id}">✏️ ${L('수정','Edit')}</button><button type="button" class="btn btn-sm" data-act="sup-items" data-id="${s.id}">📦 ${L('품목 보기','Items')}</button><button type="button" class="btn btn-sm btn-danger" data-act="sup-del" data-id="${s.id}">${L('삭제','Delete')}</button></div>
+    </div>`;
+  }).join('') || `<div class="empty">${L('거래처가 없어요. [+ 거래처 추가]로 첫 거래처를 등록하세요.','No suppliers yet. Add your first supplier.')}</div>`;
+  const changed=priceChangedItems().sort((a,b)=>Math.abs(priceChangePct(b))-Math.abs(priceChangePct(a)));
+  const priceRows=changed.map(it=>{
+    const p=priceChangePct(it), up=p>0, al=p>=state.db.settings.priceAlertPct && up;
+    const sup=findSupplier(it.supplierId);
+    return `<div class="lrow"><div class="grow"><b>${esc(itemName(it))}</b> <span class="sm">${esc(supplierName(sup))} · ${L('이전 ','was ')}${money(it.prevPrice)} → ${money(it.price)} /${esc(orderUnitLabel(it))}${it.priceDate? ' · '+fmtDateShort(it.priceDate):''}</span></div><span class="pill ${al?'red':up?'amber':'green'}">${al?'⚠️ ':''}${pctText(p)}</span></div>`;
+  }).join('') || `<div class="empty">${L('단가 변동 기록이 없어요. 입고 검수에서 단가를 바꾸면 자동 기록돼요.','No price changes yet. Editing a price at check-in records it here.')}</div>`;
+  const totalItems=state.db.items.length;
+  return `<div class="page-head"><div><h2>${L('거래처 · 단가표','Suppliers & prices')}</h2><div class="sub">${L('거래처 '+state.db.suppliers.length+'곳 · 품목 '+totalItems+'개 — 연락처·마감시간·배송일·휴무일·최소주문금액·단가표를 직접 추가·수정·삭제',''+state.db.suppliers.length+' suppliers · '+totalItems+' items — add, edit and delete contacts, cut-off times, delivery days, closed days, minimum orders and prices')}</div></div>
+    <div class="head-acts"><button type="button" class="btn btn-primary" data-act="sup-new">＋ ${L('거래처 추가','Add supplier')}</button></div></div>
+  <div class="sgrid">${cards}</div>
+  <div class="card mt10"><div class="card-h"><h3>💹 ${L('최근 단가 변동','Recent price changes')}</h3><span class="hs">+${state.db.settings.priceAlertPct}% ${L('이상 빨간 경고','or more = red alert')}</span></div><div class="list">${priceRows}</div></div>`;
+}
+
+/* ============================================================
+   MODALS, GUIDE, UTILITIES
+   ============================================================ */
+function renderModal(){
+  const m=state.ui.modal; const root=document.getElementById('modalRoot');
+  if(!m){ root.innerHTML=''; document.body.classList.remove('modal-open'); return; }
+  let inner='', wide=false;
+  switch(m.type){
+    case 'item': inner=itemModalHTML(state.ui.itemDraft); wide=true; break;
+    case 'supplier': inner=supplierModalHTML(state.ui.supDraft); wide=true; break;
+    case 'waste': inner=wasteModalHTML(state.ui.wasteDraft); break;
+    case 'wastelog': inner=wasteLogModalHTML(); wide=true; break;
+    case 'recv': inner=recvModalHTML(state.ui.recvDraft); wide=true; break;
+    case 'msg': inner=msgModalHTML(m); break;
+    case 'settings': inner=settingsModalHTML(); wide=true; break;
+    case 'guide': inner=guideModalHTML(); break;
+  }
+  if(!inner){ root.innerHTML=''; document.body.classList.remove('modal-open'); return; }
+  document.body.classList.add('modal-open');
+  root.innerHTML=`<div class="overlay" data-act="overlay-close"><div class="modal${m.type==='guide'?' modal-guide':(wide?' modal-wide':'')}" role="dialog" aria-modal="true">${inner}</div></div>`;
+}
+function closeModal(){ state.ui.modal=null; renderModal(); }
+function toast(msg,kind){
+  const root=document.getElementById('toastRoot'); if(!root) return;
+  const el=document.createElement('div'); el.className='toast'+(kind? ' '+kind:''); el.textContent=msg;
+  root.appendChild(el); setTimeout(()=>{ try{ el.remove(); }catch(e){} }, 3000);
+}
+async function copyText(text){
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
+  try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); return true; }catch(e){ return false; }
+}
+function resizeImageFile(file,max,q){
+  return new Promise((resolve,reject)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{ const img=new Image(); img.onload=()=>{ try{ const sc=Math.min(1, max/Math.max(img.width||1,img.height||1)); const w=Math.max(1,Math.round((img.width||1)*sc)), h=Math.max(1,Math.round((img.height||1)*sc)); const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const cx=cv.getContext('2d'); cx.drawImage(img,0,0,w,h); resolve(cv.toDataURL('image/jpeg', q||0.76)); }catch(e){ reject(e); } }; img.onerror=reject; img.src=fr.result; };
+    fr.onerror=reject; fr.readAsDataURL(file);
+  });
+}
+function exportBackup(){
+  state.db.settings.lastBackupAt=nowISO(); save();
+  try{
+    const blob=new Blob([JSON.stringify(state.db,null,1)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='kkultem-restorder-backup-'+todayYmd().replace(/-/g,'')+'.json'; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} }, 500);
+  }catch(e){}
+  render(); toast(L('JSON 백업을 내려받았어요.','JSON backup downloaded.'),'ok');
+}
+function importBackup(file){
+  const fr=new FileReader();
+  fr.onload=()=>{ try{ const db=JSON.parse(fr.result); if(!db||!Array.isArray(db.items)) throw 0; state.db=normalizeDB(db); save(); resetUI(); state.tab='today'; render(); toast(L('백업을 불러왔어요. (품목 '+state.db.items.length+' · 거래처 '+state.db.suppliers.length+' · 발주 '+state.db.orders.length+')','Backup restored ('+state.db.items.length+' items · '+state.db.suppliers.length+' suppliers · '+state.db.orders.length+' orders).'),'ok'); }catch(e){ toast(L('백업 파일을 읽을 수 없어요.','Could not read that backup file.'),'err'); } };
+  fr.readAsText(file);
+}
+
+/* ---------- item modal ---------- */
+function blankItemDraft(){
+  return normalizeItem({ id:uid('it'), name:'', nameEn:'', cat:state.ui.stockCat==='all'? 'food':state.ui.stockCat, sub:state.ui.stockSub!=='all'? state.ui.stockSub: (state.ui.stockCat==='liquor'?'soju':'other'), supplierId:(state.db.suppliers[0]||{}).id||'', sellUnit:'개', sellUnitEn:'ea', packQty:1, orderUnit:'개', orderUnitEn:'ea', stock:0, par:0, safety:0, price:0, prevPrice:0, deposit:0, expiry:'', alias:'' });
+}
+function itemModalHTML(d){
+  if(!d) return '';
+  const supOpts=state.db.suppliers.map(s=>`<option value="${s.id}" ${d.supplierId===s.id?'selected':''}>${esc(supplierName(s))}</option>`).join('');
+  const catOpts=CATS.map(c=>`<option value="${c.id}" ${d.cat===c.id?'selected':''}>${esc(L(c.ko,c.en))}</option>`).join('');
+  const subOpts=SUBS.map(s=>`<option value="${s.id}" ${d.sub===s.id?'selected':''}>${esc(L(s.ko,s.en))}</option>`).join('');
+  return `<div class="m-head"><div><h3>${d._new? L('품목 추가','Add item') : L('품목 수정','Edit item')}</h3><div class="sub">${L('단가는 발주 단위(박스·포·단) 기준으로 적어 주세요','Enter prices per order unit (case · sack · bunch)')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="grid2"><label class="field">${L('품목명 (한글) *','Name *')}<input class="inp" id="itName" value="${esc(d.name)}" placeholder="${L('예: 참이슬 후레쉬','e.g. House Soju')}"></label><label class="field">${L('품목명 (영문)','Name (EN)')}<input class="inp" id="itNameEn" value="${esc(d.nameEn)}" placeholder="${L('예: Chamisul Fresh','e.g. Chamisul Fresh')}"></label></div>
+    <div class="grid3 mt8"><label class="field">${L('카테고리','Category')}<select class="inp" id="itCat">${catOpts}</select></label><label class="field">${L('주류 하위 분류','Liquor sub-type')}<select class="inp" id="itSub">${subOpts}</select><span class="hint">${L('주류일 때만 적용','Only for liquor')}</span></label><label class="field">${L('거래처','Supplier')}<select class="inp" id="itSup">${supOpts}</select></label></div>
+    <div class="grid3 mt8"><label class="field">${L('판매 단위','Selling unit')}<input class="inp" id="itSellUnit" value="${esc(d.sellUnit)}" placeholder="${L('병·캔·개·kg·봉','bottle · can · ea · kg')}"></label><label class="field">${L('판매 단위 (영문)','Selling unit (EN)')}<input class="inp" id="itSellUnitEn" value="${esc(d.sellUnitEn)}" placeholder="bottle"></label><label class="field">${L('1발주단위 = 몇 판매단위?','Selling units per order unit')}<input class="inp" id="itPack" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.packQty)}"><span class="hint">${L('소주 1박스=30병 → 30','Soju 1 case = 30 bottles → 30')}</span></label></div>
+    <div class="grid3 mt8"><label class="field">${L('발주 단위','Order unit')}<input class="inp" id="itOrderUnit" value="${esc(d.orderUnit)}" placeholder="${L('박스·포·단','case · sack')}"></label><label class="field">${L('발주 단위 (영문)','Order unit (EN)')}<input class="inp" id="itOrderUnitEn" value="${esc(d.orderUnitEn)}" placeholder="case"></label><label class="field">${L('공병 보증금 (원/병)','Bottle deposit (KRW/bottle)')}<input class="inp" id="itDeposit" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.deposit)}"><span class="hint">${L('소주 100 · 맥주 130','soju 100 · beer 130')}</span></label></div>
+    <div class="grid3 mt8"><label class="field">${L('현재고 (판매 단위)','Stock (selling units)')}<input class="inp" id="itStock" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.stock)}"></label><label class="field">${L('목표 재고 (판매 단위)','Par stock (selling units)')}<input class="inp" id="itPar" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.par)}"><span class="hint">${L('요일 배수 × 목표 − 현재고 = 발주량','par × weekday multiplier − stock = order')}</span></label><label class="field">${L('안전재고 (부족 경고 기준)','Safety stock (low alert)')}<input class="inp" id="itSafety" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.safety)}"></label></div>
+    <div class="grid3 mt8"><label class="field">${L('단가 (발주 단위)','Price per order unit')}<input class="inp" id="itPrice" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.price)}"></label><label class="field">${L('이전 단가','Previous price')}<input class="inp" id="itPrevPrice" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.prevPrice)}"><span class="hint">${L('인상률 경고 비교용','for increase alert')}</span></label><label class="field">${L('소비기한 (선택)','Expiry date (optional)')}<input class="inp" id="itExpiry" type="date" value="${esc(d.expiry||'')}"></label></div>
+    <label class="field mt8">${L('POS 매칭 검색어 (쉼표로 구분, 선택)','POS matching words (comma-separated, optional)')}<input class="inp" id="itAlias" value="${esc(d.alias||'')}" placeholder="${L('예: 콜라,코카콜라,코카콜라355','e.g. cola, coca-cola')}"><span class="hint">${L('POS 매출 CSV의 상품명과 자동 매칭할 때 써요','Used to match product names in POS sales CSV')}</span></label>
+    <div class="m-foot">${d._new? '': `<button type="button" class="btn btn-danger" data-act="item-del" data-id="${d.id}">${L('삭제','Delete')}</button>`}<span class="grow"></span><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="item-save">${L('저장','Save')}</button></div>`;
+}
+
+/* ---------- supplier modal ---------- */
+function blankSupplierDraft(){
+  return normalizeSupplier({ id:uid('sup'), name:'', nameEn:'', kind:'other', phone:'', contact:'', cutoff:'22:00', deliveryOffset:1, deliveryDays:[1,2,3,4,5,6], closedDays:[0], moq:0, memo:'', memoEn:'' });
+}
+function dayChecksHTML(prefix, selected){
+  return [1,2,3,4,5,6,0].map(d=>{
+    const on=(selected||[]).indexOf(d)>=0;
+    return `<label class="daychk ${on?'on':''}" data-daylab="${prefix}${d}"><input type="checkbox" id="${prefix}${d}" ${on?'checked':''}>${state.lang==='en'? DAY_EN[d]:DAY_KO[d]}</label>`;
+  }).join('');
+}
+function supplierModalHTML(d){
+  if(!d) return '';
+  const kindOpts=SUPPLIER_KINDS.map(k=>`<option value="${k.id}" ${d.kind===k.id?'selected':''}>${esc(L(k.ko,k.en))}</option>`).join('');
+  return `<div class="m-head"><div><h3>${d._new? L('거래처 추가','Add supplier') : L('거래처 수정','Edit supplier')}</h3><div class="sub">${L('마감 시간·배송일·휴무일·최소주문금액을 넣으면 발주 타임라인과 경고가 자동으로 계산돼요','Cut-off, delivery days, closed days and minimum order power the timeline and warnings')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="grid2"><label class="field">${L('거래처명 (한글) *','Supplier name *')}<input class="inp" id="supName" value="${esc(d.name)}" placeholder="${L('예: 우리주류도매','e.g. Woori Liquor Wholesale')}"></label><label class="field">${L('거래처명 (영문)','Supplier name (EN)')}<input class="inp" id="supNameEn" value="${esc(d.nameEn)}"></label></div>
+    <div class="grid3 mt8"><label class="field">${L('거래처 유형','Type')}<select class="inp" id="supKind">${kindOpts}</select></label><label class="field">${L('연락처 (문자·전화)','Phone (SMS · call)')}<input class="inp" id="supPhone" value="${esc(d.phone)}" placeholder="010-0000-0000"></label><label class="field">${L('담당자 (선택)','Contact (optional)')}<input class="inp" id="supContact" value="${esc(d.contact)}"></label></div>
+    <div class="grid3 mt8"><label class="field">${L('발주 마감 시간','Order cut-off time')}<input class="inp" id="supCutoff" type="time" value="${esc(d.cutoff)}"></label><label class="field">${L('배송 시점','Delivery timing')}<select class="inp" id="supOffset"><option value="1" ${d.deliveryOffset!==0?'selected':''}>${L('마감 다음 날 배송','Next-day delivery')}</option><option value="0" ${d.deliveryOffset===0?'selected':''}>${L('마감 당일 배송 (새벽 마감)','Same-day delivery (early cut-off)')}</option></select></label><label class="field">${L('최소주문금액 (MOQ, 원)','Minimum order (MOQ, KRW)')}<input class="inp" id="supMoq" type="number" min="0" step="1000" inputmode="numeric" value="${esc(d.moq)}"><span class="hint">${L('0이면 제한 없음','0 = no minimum')}</span></label></div>
+    <div class="m-sec"><b>${L('배송일','Delivery days')}</b><div class="daychips">${dayChecksHTML('supDay', d.deliveryDays)}</div></div>
+    <div class="m-sec"><b>${L('휴무일 (발주 마감이 휴무일이면 다음 영업일로 넘겨요)','Closed days (cut-off rolls to the next open day)')}</b><div class="daychips">${dayChecksHTML('supOff', d.closedDays)}</div></div>
+    <div class="grid2 mt8"><label class="field">${L('메모 (한글)','Note')}<input class="inp" id="supMemo" value="${esc(d.memo)}" placeholder="${L('예: 월~금 오전 6시 마감 · 공병 회수','e.g. order by 6 AM · bottle pickup')}"></label><label class="field">${L('메모 (영문)','Note (EN)')}<input class="inp" id="supMemoEn" value="${esc(d.memoEn)}"></label></div>
+    <div class="m-foot">${d._new? '': `<button type="button" class="btn btn-danger" data-act="sup-del-modal" data-id="${d.id}">${L('삭제','Delete')}</button>`}<span class="grow"></span><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="sup-save">${L('저장','Save')}</button></div>`;
+}
+
+/* ---------- waste modal ---------- */
+function wasteCostOf(d){
+  const it=d? findItem(d.itemId):null; if(!it) return 0;
+  return Math.round(Number(d.qty||0)*unitCost(it));
+}
+function wasteModalHTML(d){
+  if(!d) return '';
+  const items=state.db.items.slice().sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+  const opts=items.map(it=>`<option value="${it.id}" ${d.itemId===it.id?'selected':''}>${esc(itemName(it))} (${it.stock}${esc(sellUnitLabel(it))})</option>`).join('');
+  const reasons=WASTE_REASONS.map(r=>`<button type="button" class="chipbtn ${d.reason===r.id?'on':''}" data-act="waste-reason" data-v="${r.id}">${esc(L(r.ko,r.en))}</button>`).join('');
+  return `<div class="m-head"><div><h3>${L('폐기 기록','Log waste')}</h3><div class="sub">${L('버린 수량만큼 재고에서 빼고, 이번 달 폐기 손실에 쌓여요','Deduct from stock and add to this month’s waste loss')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <label class="field">${L('품목','Item')}<select class="inp" id="wasteItem">${opts}</select></label>
+    <div class="grid2 mt8"><label class="field">${L('폐기 수량 (판매 단위)','Quantity (selling units)')}<input class="inp" id="wasteQty" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.qty||'')}" placeholder="0"></label><label class="field">${L('폐기 원가 (자동 계산)','Waste cost (auto)')}<div class="inp" id="wasteCost" style="display:flex;align-items:center;background:#fbf9f4">${money(wasteCostOf(d))}</div></label></div>
+    <div class="m-sec"><b>${L('폐기 사유 (3가지)','Reason (3)')}</b><div class="chipset">${reasons}</div></div>
+    <label class="field mt8">${L('메모 (선택)','Note (optional)')}<input class="inp" id="wasteMemo" value="${esc(d.memo||'')}" placeholder="${L('예: 잎 끝이 물러 폐기','e.g. wilted leaves')}"></label>
+    <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="waste-save">${L('폐기 기록 저장','Save waste record')}</button></div>`;
+}
+function syncWasteDraft(){
+  const d=state.ui.wasteDraft; if(!d) return;
+  const it=document.getElementById('wasteItem'); if(it) d.itemId=it.value;
+  const q=document.getElementById('wasteQty'); if(q) d.qty=Math.max(0,numOf(q.value,0));
+  const m=document.getElementById('wasteMemo'); if(m) d.memo=m.value;
+  const c=document.getElementById('wasteCost'); if(c) c.textContent=money(wasteCostOf(d));
+}
+function wasteLogModalHTML(){
+  const list=state.db.waste.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const rows=list.map(w=>`<div class="lrow"><div class="grow"><b>${esc(L(w.name,w.nameEn||w.name))}</b> <span class="sm">${w.qty} · ${money(w.cost)} · ${fmtDateShort(w.date)}${w.memo? ' · '+esc(w.memo):''}</span></div><span class="pill ${w.reason==='expiry'?'amber':w.reason==='damage'?'red':'gray'}">${esc(wasteReasonLabel(w.reason))}</span><button type="button" class="btn btn-sm btn-danger" data-act="waste-del" data-id="${w.id}">${L('삭제','Delete')}</button></div>`).join('');
+  return `<div class="m-head"><div><h3>${L('폐기 기록','Waste log')}</h3><div class="sub">${L('이번 달 합계 ','This month ')}${money(monthWasteTotal())} · ${L('전체 '+list.length+'건',''+list.length+' records')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="list">${rows || `<div class="empty">${L('폐기 기록이 없어요.','No waste records.')}</div>`}</div>
+    <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+
+/* ---------- receiving modal (partial) ---------- */
+function recvModalHTML(d){
+  if(!d) return '';
+  const o=findOrder(d.orderId); if(!o) return '';
+  const sup=findSupplier(o.supplierId);
+  const rows=o.lines.map((l,idx)=>{
+    const it=findItem(l.itemId); const u=it? orderUnitLabel(it):'';
+    const rem=Math.max(0, Number(l.qty)-Number(l.receivedQty||0));
+    return `<div class="m-sec"><b>${esc(it? itemName(it): L(l.name,l.nameEn||l.name))} — ${L('발주 '+l.qty+u+' · 남은 수량 '+rem+u,'ordered '+l.qty+u+' · remaining '+rem+u)}</b>
+      <div class="grid2"><label class="field">${L('실제 받은 수량 ('+u+')','Actually received ('+u+')')}<input class="inp" data-recvin="${idx}" type="number" min="0" max="${l.qty}" step="0.1" inputmode="decimal" value="${rem}"></label><label class="field">${L('입고 단가 (원/'+u+', 다르면 수정)','Received price (per '+u+', edit if different)')}<input class="inp" data-recvprice="${idx}" type="number" min="0" step="1" inputmode="numeric" value="${l.price}"></label></div>
+      ${rem>0? `<div class="hs mt8">${L('적게 받으면 차액만큼 재고에 올라가고, 부족 수량은 “미입고” 빨간 배지로 남아요.','Only what you received goes into stock; the rest stays flagged as short (red).')}</div>`:''}
+    </div>`;
+  }).join('');
+  return `<div class="m-head"><div><h3>${L('일부 입고 / 누락 검수','Partial delivery / short check')}</h3><div class="sub">${esc(supplierName(sup))} · ${esc(o.no||'')} · ${L('배송 예정 ','due ')}${fmtDate(o.deliveryDue,true)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    ${rows}
+    <div class="banner info mt10" style="margin-bottom:0"><span class="grow">💡 ${L('받은 수량만 재고에 올라가요. 부족분이 있으면 저장 후 [누락 재요청 문자]를 바로 보낼 수 있어요.','Only received quantities go to stock. After saving, use [Short re-request] to message the supplier.')}</span></div>
+    <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="recv-save">${L('입고 반영','Apply receipt')}</button></div>`;
+}
+function applyReceipt(order, recvMap){
+  const warnings=[]; let receivedValue=0;
+  (order.lines||[]).forEach((l,idx)=>{
+    const rem=Math.max(0, Number(l.qty)-Number(l.receivedQty||0));
+    let qty = (recvMap && recvMap[idx] && recvMap[idx].qty!=null)? recvMap[idx].qty : rem;
+    qty=Math.max(0, Math.min(rem, Math.round(numOf(qty,0)*100)/100));
+    if(qty<=0) return;
+    const price = (recvMap && recvMap[idx] && recvMap[idx].price!=null)? Math.round(numOf(recvMap[idx].price, l.price)) : l.price;
+    const it=findItem(l.itemId);
+    if(it){
+      const oldPrice=it.price;
+      if(price>0 && price!==oldPrice){
+        const pct=(price-oldPrice)/oldPrice*100;
+        it.prevPrice=oldPrice; it.price=price; it.priceDate=todayYmd();
+        l.receivedPrice=price;
+        if(pct>=state.db.settings.priceAlertPct) warnings.push(itemName(it)+' '+pctText(pct));
+      }
+      it.stock=Math.max(0, round2(Number(it.stock)+qty*it.packQty));
+      l.receivedQty=Math.min(l.qty, round2(Number(l.receivedQty||0)+qty));
+      receivedValue+=qty*price;
+    } else {
+      l.receivedQty=Math.min(l.qty, round2(Number(l.receivedQty||0)+qty));
+      receivedValue+=qty*price;
+    }
+  });
+  const short=orderShortLines(order);
+  if(short.length){ order.status='partial'; order.partialAt=nowISO(); }
+  else { order.status='received'; order.receivedAt=nowISO(); }
+  addLog(L('입고 검수 '+order.no+' — '+(short.length? '일부 입고(미입고 '+short.length+'품목)':'입고 완료')+' · '+money(receivedValue),'Receipt '+order.no+' — '+(short.length? 'partial ('+short.length+' short)':'received')+' · '+money(receivedValue)));
+  save();
+  return { warnings: warnings, shortCount: short.length, value: receivedValue };
+}
+
+/* ---------- message modal ---------- */
+function msgModalHTML(m){
+  return `<div class="m-head"><div><h3>${esc(m.title||'')}</h3><div class="sub">${esc(m.sub||'')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="banner amber" style="background:var(--amber-soft);border-color:#fde68a;color:var(--amber)"><span class="grow">🔒 ${L('자동 발송이 아니에요 — 복사해서 카톡·문자에 붙여넣거나, [문자 보내기]로 문자 앱을 연 뒤 사장님이 직접 보내요.','Not sent automatically — copy it into KakaoTalk/SMS, or open your SMS app and press send yourself.')}</span></div>
+    <div class="msgpre" id="msgOut">${esc(m.text||'')}</div>
+    <div class="m-foot"><button type="button" class="btn btn-soft" data-act="msg-copy">📋 ${L('복사','Copy')}</button>${m.phone? `<a class="btn btn-primary" href="${esc('sms:'+String(m.phone).replace(/[^0-9+]/g,'')+'?body='+encodeURIComponent(m.text||''))}">💬 ${L('문자 보내기','Send SMS')}</a>`:''}<button type="button" class="btn" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+
+/* ---------- settings modal ---------- */
+function settingsModalHTML(){
+  const s=state.db.settings;
+  const mOpt=(label,id,val)=>`<label class="field">${label}<input class="inp" id="${id}" type="number" min="0" max="3" step="0.05" inputmode="decimal" value="${esc(val)}"></label>`;
+  return `<div class="m-head"><div><h3>⚙ ${L('설정 · 백업','Settings · backup')}</h3><div class="sub">${L('매장 정보, 발주 배수, 단가·소비기한 경고 기준, 백업·복원','Store info, order multipliers, price/expiry alerts, backup & restore')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="m-sec"><b>${L('매장 정보','Store information')}</b>
+      <div class="grid2"><label class="field">${L('매장명 (한글)','Store name')}<input class="inp" id="setName" value="${esc(s.name)}"></label><label class="field">${L('매장명 (영문)','Store name (EN)')}<input class="inp" id="setNameEn" value="${esc(s.nameEn)}"></label></div>
+      <div class="grid3 mt8"><label class="field">${L('대표자','Owner')}<input class="inp" id="setOwner" value="${esc(s.owner)}"></label><label class="field">${L('전화','Phone')}<input class="inp" id="setPhone" value="${esc(s.phone)}"></label><label class="field">${L('주소','Address')}<input class="inp" id="setAddress" value="${esc(s.address)}"></label></div>
+      <div class="grid2 mt8"><label class="field">${L('주소 (영문)','Address (EN)')}<input class="inp" id="setAddressEn" value="${esc(s.addressEn)}"></label><label class="field">${L('로고 이미지 (선택)','Logo image (optional)')}<input class="inp" id="setLogo" type="file" accept="image/*" style="padding:6px"></label></div>
+      ${s.logo? `<button type="button" class="btn btn-sm mt8" data-act="set-logo-clear">${L('로고 지우기','Remove logo')}</button>`:''}
+    </div>
+    <div class="m-sec"><b>${L('발주 추천 요일 배수 (평일 기준 1.0)','Reorder weekday multipliers (weekday = 1.0)')}</b>
+      <div class="grid4">${mOpt(L('일','Sun'),'setMultSun',s.multSun)}${mOpt(L('월','Mon'),'setMultMon',s.multMon)}${mOpt(L('화','Tue'),'setMultTue',s.multTue)}${mOpt(L('수','Wed'),'setMultWed',s.multWed)}${mOpt(L('목','Thu'),'setMultThu',s.multThu)}${mOpt(L('금','Fri'),'setMultFri',s.multFri)}${mOpt(L('토','Sat'),'setMultSat',s.multSat)}</div>
+      <div class="hs mt8">${L('발주 추천 = 목표재고 × 오늘 배수 − 현재고 → 발주 단위 올림. 금·토·일은 기본값이 더 높아요.','Suggestion = par × today’s multiplier − stock, rounded up to an order unit. Fri/Sat/Sun default higher.')}</div>
+    </div>
+    <div class="m-sec"><b>${L('경고 기준','Alert thresholds')}</b>
+      <div class="grid2"><label class="field">${L('단가 인상 경고 (%)','Price increase alert (%)')}<input class="inp" id="setPriceAlert" type="number" min="0" max="100" step="1" inputmode="numeric" value="${esc(s.priceAlertPct)}"></label><label class="field">${L('소비기한 임박 (일 전)','Expiry warning (days before)')}<input class="inp" id="setExpWarn" type="number" min="0" max="60" step="1" inputmode="numeric" value="${esc(s.expiryWarnDays)}"></label></div>
+    </div>
+    <div class="m-sec"><b>${L('백업 · 복원 (중요)','Backup & restore (important)')}</b>
+      <div class="row"><button type="button" class="btn btn-soft" data-act="backup-export">💾 ${L('JSON 내보내기','Export JSON')}</button><label class="btn" style="margin:0">📂 ${L('JSON 불러오기','Import JSON')}<input id="setImport" type="file" accept="application/json,.json" style="display:none"></label><span class="hs">${L('마지막 백업: ','Last backup: ')}${s.lastBackupAt? fmtDateISO(s.lastBackupAt):L('없음','never')}</span></div>
+      <div class="hs mt8">${L('기기 자동 백업(IndexedDB 7일 스냅샷)과 주 1회 .json 백업 알림은 공통 모듈(studio-sync.js)이 자동으로 챙겨요.','Automatic device backups (IndexedDB 7-day snapshots) and the weekly .json reminder are handled by the shared studio-sync.js module.')}</div>
+      <div class="row mt8"><button type="button" class="btn btn-sm" data-act="reset-sample">${L('샘플 데이터 다시 채우기','Reload sample data')}</button><button type="button" class="btn btn-sm btn-danger" data-act="reset-all">${L('전체 초기화 (빈 가게로 시작)','Reset everything (start empty)')}</button></div>
+    </div>
+    <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('닫기','Close')}</button><button type="button" class="btn btn-primary" data-act="settings-save">${L('설정 저장','Save settings')}</button></div>`;
+}
+
+/* ---------- guide (7 sections, KO/EN) ---------- */
+function gShot(src, alt, cap){ return `<button type="button" class="g-shot" data-act="guide-shot" data-src="guide/${src}" data-cap="${esc(alt)}" aria-label="${esc(cap)}"><img src="guide/${src}" alt="${esc(alt)}" loading="lazy"><span>${esc(cap)}</span></button>`; }
+function guideStepsHTML(en){
+  const cap=en?'Tap to enlarge':'탭해서 크게 보기';
+  const steps=GUIDE_STEPS.map(s=>{ const d=en?s.en:s.ko; const src=en?s.imgEn:s.img; return `<div class="g-step">${gShot(src, d.t+(en?' — screen example':' — 화면 예시'), cap)}<div class="st"><b>${d.t}</b> — ${d.b}</div></div>`; }).join('');
+  return `<div class="g-steps">${steps}</div>`;
+}
+function guideHomeShot(en){ return gShot(en?'step2-en.jpg':'step2.jpg', en?'Add to home screen — Android, iPhone / iPad, PC':'홈 화면에 앱으로 추가하기 — 안드로이드 · 아이폰 · PC', en?'Tap to enlarge':'탭해서 크게 보기'); }
+const GUIDE_STEPS=[
+  { img:'step1.jpg', imgEn:'step1.jpg', ko:{t:'① 오늘 화면', b:'입고 예정·지연 배너, 거래처 마감 타임라인, 발주 필요·소비기한 임박·입고 검수 대기를 한 화면에서 봐요. 샘플 데이터가 미리 들어 있어요.'}, en:{t:'1. Today screen', b:'Arrival / late banners, supplier cut-off timeline, what to order, expiring items and check-in queue at a glance. Sample data is preloaded.'} },
+  { img:'step2.jpg', imgEn:'step2-en.jpg', ko:{t:'② 홈 화면에 추가', b:'브라우저 메뉴에서 <b>홈 화면에 추가</b>(아래 2번 섹션 참고). 홈 화면 아이콘을 누르면 <b>전체화면 앱</b>처럼 열려요.'}, en:{t:'2. Add to home screen', b:'In your browser menu tap <b>Add to Home screen</b> (see section 2). The icon opens like a <b>full-screen app</b>.'} },
+  { img:'step3.jpg', imgEn:'step3.jpg', ko:{t:'③ 설정 → 매장 정보', b:'매장명·연락처·요일 배수·단가 인상 경고 %·소비기한 경고 일수를 정하고 <b>설정 저장</b>. 실사용 전 <b>전체 초기화</b>, 샘플은 <b>샘플 데이터 다시 채우기</b>로 복원해요.'}, en:{t:'3. Settings → store info', b:'Set store name, phone, weekday multipliers, price-alert % and expiry warning days, then <b>Save settings</b>. Reset everything for live use, or reload the sample data.'} },
+  { img:'step4.jpg', imgEn:'step4.jpg', ko:{t:'④ 재고 실사 & 발주', b:'재고 탭에서 <b>전체·주류·음료·식자재·소모품</b>과 주류 하위 칩(소주·맥주·막걸리/전통주·양주/하이볼·기타)으로 찾고, 큰 −/＋로 남은 수량을 입력해요. 발주 탭에서 거래처별 발주서가 자동으로 묶여요.'}, en:{t:'4. Stock count & ordering', b:'In Stock use the <b>All · Liquor · Drinks · Ingredients · Supplies</b> tabs and liquor sub-chips (Soju · Beer · Traditional · Spirits · Other), then count with the big −/＋ buttons. Orders bundle by supplier in the Order tab.'} }
+];
+const GUIDE={
+ko:[
+ {id:'gs1', short:'4단계 세팅', title:'처음 받았을 때 4단계 세팅', html:`${guideStepsHTML(false)}
+<div class="g-note blue">첫 구독·첫 설정 시 이 <b>사용 가이드</b>와 환영 매뉴얼이 <b>자동으로 함께 발송</b>돼요. 링크만 열면 바로 쓸 수 있어요.</div>`},
+ {id:'gs2', short:'홈 화면 추가', title:'홈 화면에 앱으로 추가하기', html:`<ul>
+<li><b>안드로이드 (Chrome · 삼성 인터넷)</b> — 우측 상단 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → <b>추가</b> 완료!</li>
+<li><b>아이패드 · 아이폰 (Safari)</b> — 하단(또는 상단) <b>공유 □↑</b> → <b>홈 화면에 추가</b> → <b>추가</b> 완료!</li>
+<li><b>PC (Chrome · Edge)</b> — 주소창 우측 <b>설치 아이콘</b> → <b>앱으로 설치</b>, 또는 <b>즐겨찾기(★)</b>에 고정.</li>
+</ul>
+<div class="g-note blue">앱스토어 설치 없이 <b>10초</b>면 끝 — 홈 화면 아이콘을 누르면 <b>전체화면 앱</b>처럼 열려요. (앱 이름·아이콘은 브라우저가 자동으로 잡아요)</div>${guideHomeShot(false)}`},
+ {id:'gs3', short:'실전 6단계', title:'식당 발주·재고 OS 실전 순서 6단계', html:`<ul>
+<li><b>① 오늘</b> — 맨 위 <b>오늘 입고 예정 N건(미확인)</b>·<b>지연/미입고 N건</b> 배너를 누르면 입고·명세로 바로 가요. <b>거래처 발주 마감 타임라인</b>(다음 마감·남은 시간), <b>발주 필요한 거래처</b>, <b>소비기한 임박</b>, <b>입고 검수 대기</b>를 한 화면에서 봐요.</li>
+<li><b>② 재고</b> — 상단 세그먼트 <b>전체 · 주류 · 음료 · 식자재 · 소모품</b>과 배지 카운트, 주류는 <b>소주 · 맥주 · 막걸리/전통주 · 양주/하이볼 · 기타</b> 하위 칩과 <b>품목명 검색창</b>으로 찾아요. 큰 <b>−/＋</b>로 바로 조정하고, <b>실사 모드</b>에서는 숫자만 입력한 뒤 <b>[실사 반영]</b> — <b>빈칸은 0이 아니라 그대로</b> 남아요. 소비기한 D-day, 폐기 기록(유통기한·조리실수·파손), 이번 달 폐기 손실을 봐요.</li>
+<li><b>③ 발주</b> — <b>목표재고 × 요일 배수 − 현재고</b>를 발주 단위로 올림해 <b>거래처별 주문서가 자동으로 묶여요</b>. 최소주문금액(MOQ) 미달, 중복 발주 잠금, <b>과다 발주 경고</b>(평소 3배 이상 빨간 표시), 마감 임박을 알려줘요. <b>[문구 복사 · 발주 확정]</b>·<b>[문자 보내기]</b>를 누르면 <b>발주 완료 → 입고 대기</b>로 넘어가고 <b>배송 예정일이 자동 계산</b>돼요. 자동 발송은 없고 보내기는 사장님이 직접 눌러요.</li>
+<li><b>④ 입고·명세</b> — 각 발주 건에 <b>[전체 입고]</b>(발주 수량 그대로 재고 증가), <b>[일부 입고 / 누락]</b>(받은 만큼만 재고 증가 + 미입고 빨간 배지 + <b>[누락 재요청 문자]</b>), <b>[미도착(지연)]</b>(배송일 지났는데 미확인 → <b>[거래처 독촉 문자]</b>) 3버튼. 입고 때 직전 단가와 비교해 <b>단가 인상 경고</b>(+8% 이상)를 띄우고, <b>공병 회수 계산기</b>(소주 100원·맥주 130원)도 있어요.</li>
+<li><b>⑤ POS 매출</b> — 토스플레이스·페이히어·OKPOS 매출 CSV를 붙여넣거나 업로드하면 <b>헤더 자동 감지</b> + 상품명·수량·금액·일자 4칸 매핑을 거쳐 <b>주류·음료 재고 차감을 제안</b>해요. <b>[오늘 재고에 일괄 적용]</b>은 <b>하루 1회</b>만, <b>[되돌리기(Undo)]</b>로 차감 전으로 되돌려요. 취소·환불 행은 자동 제외.</li>
+<li><b>⑥ 거래처·단가</b> — 거래처 <b>추가·수정·삭제</b>(연락처·발주 마감 시각·배송일·휴무일·최소주문금액·메모)와 <b>최근 단가 변동</b>을 봐요. 오늘 탭의 <b>[A4 리포트]</b>로 발주 제안·소비기한·폐기·단가 변동을 인쇄·PDF 저장해요.</li>
+</ul>`},
+ {id:'gs4', short:'데이터 보관', title:'데이터 보관 안내 (중요)', html:`<div class="g-duo">
+<div class="g-card"><b>무료 체험판 (지금)</b>모든 기록은 <b>이 기기 브라우저(localStorage)에만</b> 저장돼요. 외부로 전송하지 않아 유출 걱정이 없어요. 단, 브라우저 캐시 삭제·시크릿 모드·기기 변경 시 사라질 수 있으니 <b>⚙ 설정 → JSON 내보내기</b>로 백업해 두세요.</div>
+<div class="g-card paid"><b>정식 구독 (월 ₩3,900 / $2.9)</b>암호화된 클라우드 DB에 <b>가게별 완전 격리 저장</b>. 태블릿·PC·스마트폰 <b>실시간 동기화</b>, 다른 가게는 열람할 수 없어요.</div>
+</div>
+<div class="g-note">기기를 바꾸기 전에는 꼭 <b>⚙ 설정 → JSON 내보내기</b>로 백업 파일을 먼저 받아 두세요. 무료 체험 데이터와 정식 구독 데이터는 서로 섞이지 않아요.</div>
+<div class="g-card" style="margin-top:8px"><b>백업 · 복원 3단계 (백업은 항상 필수!)</b>
+① <b>오늘</b> 맨 위 <b>백업 배지</b>에서 <b>JSON 백업</b>을 누르거나 <b>⚙ 설정 → JSON 내보내기</b> → 내려받은 <code>kkultem-restorder-backup-날짜.json</code> 파일을 안전한 곳(드라이브·메신저 나에게 보내기)에 보관.<br>
+② 새 기기·새 브라우저에서 <b>⚙ 설정 → JSON 불러오기</b> → 그 파일 선택.<br>
+③ “백업을 불러왔어요” 알림이 뜨면 복원 완료! 일주일이 지나면 다시 백업하라고 배지로 알려 줘요.</div>
+<div class="g-card" style="margin-top:8px"><b>기기 자동 백업 (이중 안전장치)</b>
+공통 모듈이 <b>IndexedDB에 7일 자동 스냅샷</b>을 남기고, 일주일이 지나면 <b>.json 파일 백업</b>을 알려 줘요. 오른쪽 아래 ☁️ 배지를 누르면 동기화 상태와 최근 스냅샷을 볼 수 있어요.</div>`},
+ {id:'gs5', short:'분쟁·법률·세무', title:'발주·입고 분쟁과 세무 — 꼭 알아 둘 기준 5가지', html:`<ul>
+<li><b>발주는 기록이 힘이에요</b> — 전화 발주는 누락·중복이 잦아요. 이 앱은 <b>자동 발송 없이</b> 거래처별 발주서 문구를 만들어 카톡·문자로 보내게 하고, <b>발주번호·시각·품목·수량·단가</b>를 남겨요. 보낸 문자와 발주 이력을 같이 보관하면 “안 시켰다/시켰다” 분쟁에서 근거가 돼요.</li>
+<li><b>거래명세서 대조 순서</b> — <b>수량 → 규격(단위) → 단가 → 금액·합계</b> 순으로 확인하세요. 발주 수량과 실제 입고 수량이 다르면 <b>[일부 입고 / 누락]</b>으로 기록하고 <b>[누락 재요청 문자]</b>를 남기세요. 파손·반품·공병 차감이 빠지지 않았는지도 확인해요.</li>
+<li><b>단가 인상은 미리 받아 두기</b> — 도매사가 통보 없이 거래명세서 단가만 올리는 경우가 있어요. 월 1일 <b>확정 단가표</b>를 문자·서면으로 받아 두고, 입고 때 직전 단가보다 많이 오른 품목(+8% 이상)에 경고가 뜨면 그 자리에서 확인하세요. 구두 계약은 분쟁 시 입증이 어려워요.</li>
+<li><b>세금계산서가 기준</b> — 거래명세서는 적격증빙이 아니라서 <b>세금계산서</b>의 공급가액·세액과 대조해야 해요. 부가세 신고·매입세액 공제·면세(면세 농산물 등) 구분은 세무사에게 확인하고, 이 앱의 금액은 <b>참고용 기록</b>이에요.</li>
+<li><b>공병 보증금과 주류 반품</b> — 소주 100원·맥주 130원은 업계 관행 보증금이에요. 회수 병 수와 깨진 병·분실 병 제외 여부를 명세서에서 확인하세요. 맥주 등 유통기한이 짧은 상품은 반품 규정이 거래처마다 다르니 미리 확인하고, 소비기한 D-day·폐기 기록을 남겨 두면 로스 원인을 찾기 쉬워요.</li>
+</ul>
+<div class="g-note blue">이 앱의 계산·안내는 일반적인 기준이며 법률·세무 자문이 아니에요. 분쟁이 커지면 한국소비자원(1372)·세무사 등 전문가에게 확인하세요.</div>`},
+ {id:'gs6', short:'결제·연동', title:'결제·정산·연동 안내', html:`<ul>
+<li><b>이 앱이 하지 않는 일</b> — 발주 문자·카톡을 대신 보내거나, 거래처 대금을 결제·수금하지 않아요. 문자 앱을 열고 <b>보내기</b>는 사장님이 직접 눌러요.</li>
+<li><b>기본값 맞추기</b> — ⚙ 설정에서 <b>요일 배수</b>(일~토), <b>단가 인상 경고 %</b>(기본 8%), <b>소비기한 경고 일수</b>(기본 3일)를 정하면 발주 추천과 경고가 그 기준으로 계산돼요.</li>
+<li><b>POS 매출 차감</b> — POS 매출 CSV/엑셀 붙여넣기만으로 <b>주류·음료</b> 재고를 제안·차감해요. 매칭은 품목의 <b>POS 매칭 검색어</b>로 조정하고, 차감은 <b>하루 1회·되돌리기</b> 가능해요.</li>
+<li><b>정식 구독</b> — 클라우드 동기화로 태블릿·PC·스마트폰이 같은 데이터를 실시간으로 보고, 가게별로 완전히 격리돼요.</li>
+</ul>
+<div class="g-note">이 앱은 대금을 대신 결제·정산하지 않아요. 거래처 대금은 기존 계좌이체·세금계산서 그대로 두고, 앱에는 <b>재고·발주·입고·폐기 기록</b>만 남기세요.</div>`},
+ {id:'gs7', short:'맞춤·문의', title:'맞춤 수정 & 문의', html:`<ul>
+<li><b>구독자 맞춤 개선</b> — 구독 중이면 가게에 맞춘 수정·개선 요청을 상시 접수해요. 모든 가게에 좋은 <b>공통 개선은 항상 무료</b>, 큰 전용 커스텀은 사전 안내 후 별도 비용이에요.</li>
+<li><b>이메일</b> — <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></li>
+<li><b>건의함</b> — <a href="https://kkultem.github.io/studio/#feedback" target="_blank" rel="noopener">https://kkultem.github.io/studio/</a> (⚙ 설정 화면에도 링크)</li>
+</ul>`}
+],
+en:[
+ {id:'gs1', short:'4-step setup', title:'First-time setup in 4 steps', html:`${guideStepsHTML(true)}
+<div class="g-note blue">On your first subscription or setup, this <b>User Guide</b> and welcome manual are <b>sent automatically</b>. Just open the link and start.</div>`},
+ {id:'gs2', short:'Home screen', title:'Add the app to your home screen', html:`<ul>
+<li><b>Android (Chrome · Samsung Internet)</b> — top-right <b>⋮</b> → <b>Add to Home screen</b> (or <b>Install app</b>) → <b>Add</b>. Done!</li>
+<li><b>iPad · iPhone (Safari)</b> — <b>Share □↑</b> at the bottom (or top) → <b>Add to Home Screen</b> → <b>Add</b>. Done!</li>
+<li><b>PC (Chrome · Edge)</b> — <b>install icon</b> at the right of the address bar → <b>Install app</b>, or pin it to <b>Favourites (★)</b>.</li>
+</ul>
+<div class="g-note blue">No app store needed — it takes <b>10 seconds</b>. Tap the home-screen icon and it opens like a <b>full-screen app</b>. (Name and icon are picked up automatically.)</div>${guideHomeShot(true)}`},
+ {id:'gs3', short:'Daily flow', title:'Restaurant Stock OS flow in 6 steps', html:`<ul>
+<li><b>1. Today</b> — Tap the <b>arrivals due today (unconfirmed)</b> or <b>late / short</b> banner at the top to jump to Receiving. See the <b>supplier cut-off timeline</b>, who needs ordering, what is expiring and what is waiting to be checked in.</li>
+<li><b>2. Stock</b> — Use the top segments <b>All · Liquor · Drinks · Ingredients · Supplies</b> with counts, liquor sub-chips (<b>Soju · Beer · Traditional · Spirits/Highball · Other</b>) and the <b>search box</b>. Adjust with the big <b>−/＋</b>, or use <b>Count mode</b> and tap <b>Apply count</b> — <b>a blank field is NOT zero</b>, it stays unchanged. Track expiry D-days, waste (expired · kitchen mistake · damaged) and this month’s waste loss.</li>
+<li><b>3. Order</b> — <b>Par × weekday multiplier − stock</b> rounded up to an order unit, <b>bundled per supplier</b>. Minimum order shortfall, duplicate-order lock, <b>over-order warning</b> (3× the usual in red) and cut-off urgency are flagged. <b>[Copy · confirm order]</b> or <b>[Send SMS]</b> records <b>ordered → awaiting delivery</b> and calculates the <b>delivery date</b> automatically. Nothing is sent automatically — you press send.</li>
+<li><b>4. Receiving</b> — Three buttons per order: <b>[Receive all]</b> (adds the ordered quantity to stock), <b>[Partial / short]</b> (adds only what arrived + red short badge + <b>[Short re-request]</b> message) and <b>[Not arrived (late)]</b> (after the delivery date → <b>[Chase message]</b>). A <b>price-increase alert</b> (+8% or more vs last price) fires at check-in, plus a bottle-deposit return calculator.</li>
+<li><b>5. POS sales</b> — Paste or upload a POS sales CSV (Toss Place · Payhere · OKPOS); <b>headers are auto-detected</b> and you confirm the 4 columns (product, qty, amount, date). The app <b>suggests liquor/drink stock deductions</b>. <b>[Apply to stock today]</b> works <b>once a day</b>, with <b>[Undo]</b>. Cancelled/refunded rows are excluded.</li>
+<li><b>6. Suppliers & prices</b> — Add, edit and delete suppliers (phone, cut-off time, delivery days, closed days, minimum order, notes) and review <b>recent price changes</b>. Print or save an <b>A4 report</b> from Today.</li>
+</ul>`},
+ {id:'gs4', short:'Data & storage', title:'Where your data lives (important)', html:`<div class="g-duo">
+<div class="g-card"><b>Free trial (now)</b>Every record is stored <b>only in this device's browser (localStorage)</b>. Nothing is sent out, so there is no leak risk. But clearing browser cache, private browsing or a new device can erase it — back up with <b>⚙ Settings → Export JSON</b>.</div>
+<div class="g-card paid"><b>Subscription (₩3,900/mo · $2.9/mo)</b>Stored in an encrypted cloud database, <b>fully isolated per shop</b>. <b>Real-time sync</b> across tablet, PC and phone; no other shop can view your data.</div>
+</div>
+<div class="g-note">Before switching devices, always save a backup file with <b>⚙ Settings → Export JSON</b>. Free-trial data and subscription data never mix.</div>
+<div class="g-card" style="margin-top:8px"><b>Backup &amp; restore in 3 steps (always keep a backup!)</b>
+① On the <b>Today</b> screen tap <b>Export JSON</b> in the backup banner, or <b>⚙ Settings → Export JSON</b> → keep the downloaded <code>kkultem-restorder-backup-YYYYMMDD.json</code> somewhere safe<br>
+② On the new device or browser open <b>⚙ Settings → Import JSON</b> and pick that file.<br>
+③ When the “Backup restored” toast appears you are done. After 7 days the banner reminds you to back up again.</div>
+<div class="g-card" style="margin-top:8px"><b>Automatic device backup (second safety net)</b>
+The shared module keeps <b>7-day snapshots in IndexedDB</b> and reminds you about a weekly <b>.json file backup</b>. Tap the ☁️ badge at the bottom right to see sync status and recent snapshots.</div>`},
+ {id:'gs5', short:'Disputes · tax', title:'Order disputes and tax — five rules to know', html:`<ul>
+<li><b>An order record is your evidence</b> — Phone orders get missed or duplicated. The app never sends automatically; it builds a per-supplier order message for you to send by SMS or chat, and keeps the <b>order number, time, items, quantities and prices</b>. Keep the sent message alongside the order history if a dispute arises.</li>
+<li><b>Check the delivery note in order</b> — <b>quantity → pack/unit → unit price → amount and total</b>. If what arrived differs, use <b>[Partial / short]</b> and send the <b>[Short re-request]</b> message; check that damaged goods, returns and bottle credits are not missing.</li>
+<li><b>Get prices in writing</b> — Suppliers sometimes raise the unit price on the invoice without notice. Keep the agreed price list and confirm any item flagged <b>+8% or more</b> against the last price at check-in.</li>
+<li><b>Keep your tax records</b> — This app records quantities and prices for your own operations; it is not a tax filing tool. Ask your accountant about tax invoices, input tax and any local rules.</li>
+<li><b>Deposits and returns</b> — Record returned bottles and check the supplier’s invoice for bottle credits, broken or lost bottles, and short-shelf-life return rules. Expiry D-days and waste logs help you find where losses come from.</li>
+</ul>
+<div class="g-note blue">Calculations and guidance here are general information, not legal or tax advice. For larger disputes or tax questions, consult a professional.</div>`},
+ {id:'gs6', short:'Payments & links', title:'Payments, links and what this app does not do', html:`<ul>
+<li><b>What this app does not do</b> — It does not send order messages or pay suppliers for you. Open your SMS/chat app, and <b>you</b> press send.</li>
+<li><b>Match your defaults</b> — Set <b>weekday multipliers</b> (Sun–Sat), the <b>price-alert %</b> (default 8%) and <b>expiry warning days</b> (default 3) in ⚙ Settings; suggestions and alerts use them.</li>
+<li><b>POS deduction</b> — Paste a POS sales CSV to deduct <b>liquor and drink</b> stock. Tune matching with each item’s <b>POS search words</b>; applying is <b>once a day and undoable</b>.</li>
+<li><b>Subscription</b> — Cloud sync shares the same data across tablet, PC and phone in real time, fully isolated per shop.</li>
+</ul>
+<div class="g-note">This app does not take payments or settle supplier accounts. Keep paying suppliers the way you already do and use the app for <b>stock, orders, receiving and waste records</b>.</div>`},
+ {id:'gs7', short:'Custom & help', title:'Customisation & help', html:`<ul>
+<li><b>Subscriber custom improvements</b> — subscribers can request shop-specific tweaks any time. <b>Shared improvements are always free</b> for everyone; larger bespoke work is quoted in advance.</li>
+<li><b>Email</b> — <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></li>
+<li><b>Request box</b> — <a href="https://kkultem.github.io/studio/#feedback" target="_blank" rel="noopener">https://kkultem.github.io/studio/</a> (also linked in ⚙ Settings)</li>
+</ul>`}
+]
+};
+function guideModalHTML(){
+  const en=state.lang==='en';
+  const list=GUIDE[en?'en':'ko'];
+  const nav=list.map((g,i)=>`<button type="button" data-act="guide-jump" data-v="${g.id}">${i+1} ${g.short}</button>`).join('');
+  const secs=list.map((g,i)=>`<details class="g-sec" id="${g.id}" open><summary><span class="gnum">${i+1}</span><span class="gt">${g.title}</span><span class="gchev">▾</span></summary><div class="g-in">${g.html}</div></details>`).join('');
+  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Restaurant Stock OS':'3분이면 충분해요 · 식당 발주·재고 OS 핵심 7가지'}</div></div>
+    <div class="g-tools"><div class="lang-seg" role="group" aria-label="Language">
+      <button type="button" class="${state.lang==='ko'?'on':''}" data-act="guide-lang" data-v="ko">KO</button>
+      <button type="button" class="${state.lang==='en'?'on':''}" data-act="guide-lang" data-v="en">EN</button>
+    </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
+  <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
+  <div class="g-body">${secs}</div>
+  <div class="g-foot"><span>${en?'Restaurant Stock OS v1.0 · KKULTEM Studio':'식당 발주·재고 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
+  <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
+}
+
+/* ---------- print report ---------- */
+function reportHTML(){
+  const T=todayYmd();
+  const bundles=buildBundles();
+  const pending=receivePending();
+  const expSoon=state.db.items.filter(it=>{ const e=itemExpState(it); return e==='soon'||e==='expired'; });
+  const wasteM=state.db.waste.filter(w=>String(w.date).slice(0,7)===T.slice(0,7));
+  const changed=priceChangedItems();
+  const orderRows=bundles.flatMap(b=>b.lines.map(l=>`<tr><td>${esc(supplierName(b.supplier))}</td><td>${esc(itemName(l.item))}</td><td class="r">${l.item.stock}${esc(sellUnitLabel(l.item))}</td><td class="r">${l.qty}${esc(orderUnitLabel(l.item))}</td><td class="r">${money(l.price)}</td><td class="r">${money(l.subtotal)}</td></tr>`)).join('');
+  const supRows=bundles.filter(b=>b.lines.length).map(b=>`<tr><td>${esc(supplierName(b.supplier))}</td><td class="r">${b.lines.length}</td><td class="r">${money(b.total)}</td><td>${b.moq? (b.moqShort>0? L('MOQ 미달 '+money(b.moqShort),'Below MOQ '+money(b.moqShort)):L('MOQ 충족','MOQ met')):'-'}</td><td>${esc(fmtDate(b.dueDate,false))}</td></tr>`).join('');
+  const pendRows=pending.map(o=>`<tr><td>${esc(supplierName(findSupplier(o.supplierId)))}</td><td>${esc(o.no||'')}</td><td>${esc(fmtDate(o.deliveryDue,false))}</td><td>${o.status==='partial'?L('일부 입고·미입고','Partial short'):(orderIsLate(o)?L('지연','Late'):L('입고 대기','Awaiting'))}</td><td class="r">${money(o.total)}</td></tr>`).join('');
+  const expRows=expSoon.map(it=>`<tr><td>${esc(itemName(it))}</td><td class="r">${it.stock}${esc(sellUnitLabel(it))}</td><td>${esc(fmtDate(it.expiry,false))}</td><td>${itemExpDays(it)<0?L('기한 지남','Expired'):'D-'+itemExpDays(it)}</td></tr>`).join('');
+  const wasteRows=wasteM.map(w=>`<tr><td>${esc(fmtDate(w.date,false))}</td><td>${esc(L(w.name,w.nameEn||w.name))}</td><td class="r">${w.qty}</td><td>${esc(wasteReasonLabel(w.reason))}</td><td class="r">${money(w.cost)}</td></tr>`).join('');
+  const chgRows=changed.map(it=>`<tr><td>${esc(itemName(it))}</td><td class="r">${money(it.prevPrice)}</td><td class="r">${money(it.price)}</td><td class="r">${pctText(priceChangePct(it))}</td></tr>`).join('');
+  const wasteTotal=wasteM.reduce((a,w)=>a+Number(w.cost||0),0);
+  const cell=(n,body)=>body? body : `<tr><td colspan="${n}" style="text-align:center;color:#777">${L('없음','None')}</td></tr>`;
+  return `<div class="pr">
+    <h1>${esc(storeName())} — ${L('발주·재고 리포트','Order & stock report')}</h1>
+    <div class="pr-meta">${L('기준일 ','Date ')}${fmtDate(T,true)} · ${L('거래처 '+state.db.suppliers.length+'곳 · 품목 '+state.db.items.length+'개',state.db.suppliers.length+' suppliers · '+state.db.items.length+' items')} · KKULTEM Studio</div>
+    <h2>1. ${L('오늘 발주 제안 (거래처별 자동 묶음)','Today’s order suggestions (bundled by supplier)')}</h2>
+    <table><thead><tr><th>${L('거래처','Supplier')}</th><th>${L('품목','Item')}</th><th class="r">${L('현재고','Stock')}</th><th class="r">${L('발주수량','Order qty')}</th><th class="r">${L('단가','Price')}</th><th class="r">${L('금액','Amount')}</th></tr></thead><tbody>${cell(6,orderRows)}</tbody>
+      ${supRows? `<tfoot><tr class="pr-tot"><td colspan="6">${L('거래처별 합계','Per supplier')}</td></tr></tfoot>`:''}</table>
+    <table><thead><tr><th>${L('거래처','Supplier')}</th><th class="r">${L('품목수','Items')}</th><th class="r">${L('합계','Total')}</th><th>${L('최소주문','MOQ')}</th><th>${L('배송예정','Delivery')}</th></tr></thead><tbody>${cell(5,supRows)}</tbody></table>
+    <h2>2. ${L('입고 검수 대기','Waiting for check-in')}</h2>
+    <table><thead><tr><th>${L('거래처','Supplier')}</th><th>${L('발주번호','Order no.')}</th><th>${L('배송예정','Due')}</th><th>${L('상태','Status')}</th><th class="r">${L('금액','Amount')}</th></tr></thead><tbody>${cell(5,pendRows)}</tbody></table>
+    <h2>3. ${L('소비기한 임박','Expiring soon')}</h2>
+    <table><thead><tr><th>${L('품목','Item')}</th><th class="r">${L('재고','Stock')}</th><th>${L('소비기한','Expiry')}</th><th>D-day</th></tr></thead><tbody>${cell(4,expRows)}</tbody></table>
+    <h2>4. ${L('이번 달 폐기 기록','Waste this month')} — ${money(wasteTotal)}</h2>
+    <table><thead><tr><th>${L('일자','Date')}</th><th>${L('품목','Item')}</th><th class="r">${L('수량','Qty')}</th><th>${L('사유','Reason')}</th><th class="r">${L('원가','Cost')}</th></tr></thead><tbody>${cell(5,wasteRows)}</tbody></table>
+    <h2>5. ${L('단가 변동','Price changes')}</h2>
+    <table><thead><tr><th>${L('품목','Item')}</th><th class="r">${L('이전 단가','Previous')}</th><th class="r">${L('현재 단가','Current')}</th><th class="r">${L('변동률','Change')}</th></tr></thead><tbody>${cell(4,chgRows)}</tbody></table>
+    <div class="pr-note">${L('이 리포트는 가게 기록용이며 세무 신고 서류가 아닙니다. 금액은 참고용으로 확인해 주세요.','This report is an internal store record, not a tax filing document. Verify amounts before use.')}</div>
+  </div>`;
+}
+function printReport(){
+  const el=document.getElementById('printArea');
+  el.innerHTML=reportHTML();
+  try{ window.print(); }catch(e){}
+}
+
+/* ============================================================
+   EVENTS · SAVE HANDLERS · BOOT
+   ============================================================ */
+function saveItemFromDom(){
+  const d=state.ui.itemDraft; if(!d) return;
+  const g=id=>{ const x=document.getElementById(id); return x? x.value:''; };
+  const name=(g('itName')||'').trim();
+  if(!name){ toast(L('품목명을 넣어 주세요.','Enter an item name.'),'err'); const el=document.getElementById('itName'); if(el) el.focus(); return; }
+  const sellU=(g('itSellUnit')||'').trim()||'개', ordU=(g('itOrderUnit')||'').trim()||'개';
+  const it=normalizeItem({
+    id:d.id, name:name, nameEn:(g('itNameEn')||'').trim()||name, cat:g('itCat'), sub:g('itSub'), supplierId:g('itSup')||'',
+    sellUnit:sellU, sellUnitEn:(g('itSellUnitEn')||'').trim()||sellU, packQty:Math.max(1,intOf(g('itPack'),1)),
+    orderUnit:ordU, orderUnitEn:(g('itOrderUnitEn')||'').trim()||ordU,
+    stock:Math.max(0,numOf(g('itStock'),0)), par:Math.max(0,numOf(g('itPar'),0)), safety:Math.max(0,numOf(g('itSafety'),0)),
+    price:Math.max(0,Math.round(numOf(g('itPrice'),0))), prevPrice:Math.max(0,Math.round(numOf(g('itPrevPrice'),0))),
+    deposit:Math.max(0,intOf(g('itDeposit'),0)), expiry:g('itExpiry')||'', alias:g('itAlias')||''
+  });
+  const idx=state.db.items.findIndex(x=>x.id===d.id);
+  if(idx>=0) state.db.items[idx]=it; else state.db.items.push(it);
+  save(); state.ui.modal=null; render(); toast(L('품목을 저장했어요.','Item saved.'),'ok');
+}
+function saveSupplierFromDom(){
+  const d=state.ui.supDraft; if(!d) return;
+  const g=id=>{ const x=document.getElementById(id); return x? x.value:''; };
+  const name=(g('supName')||'').trim();
+  if(!name){ toast(L('거래처명을 넣어 주세요.','Enter a supplier name.'),'err'); const el=document.getElementById('supName'); if(el) el.focus(); return; }
+  const days=[], closed=[];
+  [0,1,2,3,4,5,6].forEach(i=>{ const el=document.getElementById('supDay'+i); if(el && el.checked) days.push(i); });
+  [0,1,2,3,4,5,6].forEach(i=>{ const el=document.getElementById('supOff'+i); if(el && el.checked) closed.push(i); });
+  const sup=normalizeSupplier({ id:d.id, name:name, nameEn:(g('supNameEn')||'').trim()||name, kind:g('supKind'),
+    phone:(g('supPhone')||'').trim(), contact:(g('supContact')||'').trim(), cutoff:g('supCutoff')||'22:00',
+    deliveryOffset:g('supOffset')==='0'?0:1, deliveryDays:days.length? days:[1,2,3,4,5,6], closedDays:closed,
+    moq:Math.max(0,intOf(g('supMoq'),0)), memo:(g('supMemo')||'').trim(), memoEn:(g('supMemoEn')||'').trim() });
+  const idx=state.db.suppliers.findIndex(x=>x.id===d.id);
+  if(idx>=0) state.db.suppliers[idx]=sup; else state.db.suppliers.push(sup);
+  save(); state.ui.modal=null; render(); toast(L('거래처를 저장했어요.','Supplier saved.'),'ok');
+}
+function deleteSupplier(id){
+  const s=findSupplier(id); if(!s) return false;
+  if(!window.confirm(L('거래처 “'+supplierName(s)+'”를 삭제할까요? 이 거래처의 품목은 “거래처 미지정”으로 남아요.','Delete supplier “'+supplierName(s)+'”? Its items stay with no supplier.'))) return false;
+  state.db.suppliers=state.db.suppliers.filter(x=>x.id!==id);
+  state.db.items.forEach(it=>{ if(it.supplierId===id) it.supplierId=''; });
+  save(); return true;
+}
+function saveWasteFromDom(){
+  syncWasteDraft();
+  const d=state.ui.wasteDraft; if(!d) return;
+  const it=findItem(d.itemId);
+  if(!it){ toast(L('품목을 골라 주세요.','Pick an item.'),'err'); return; }
+  if(!(d.qty>0)){ toast(L('폐기 수량을 0보다 크게 넣어 주세요.','Enter a quantity greater than 0.'),'err'); return; }
+  const cost=wasteCostOf(d);
+  it.stock=Math.max(0, round2(Number(it.stock)-Number(d.qty)));
+  state.db.waste.push(normalizeWaste({ id:uid('wst'), date:todayYmd(), itemId:it.id, name:it.name, nameEn:it.nameEn, qty:d.qty, cost:cost, reason:d.reason, memo:d.memo||'' }));
+  addLog(L('폐기 기록: '+itemName(it)+' '+d.qty+sellUnitLabel(it)+' ('+wasteReasonLabel(d.reason)+', '+money(cost)+')','Waste logged: '+itemName(it)+' '+d.qty+' ('+wasteReasonLabel(d.reason)+', '+money(cost)+')'));
+  save(); state.ui.modal=null; render();
+  toast(L('폐기 기록을 저장했어요 ('+money(cost)+').','Waste recorded ('+money(cost)+').'),'ok');
+}
+function saveSettingsFromDom(){
+  const g=id=>{ const x=document.getElementById(id); return x? x.value:''; };
+  const s=state.db.settings;
+  s.name=(g('setName')||'').trim()||s.name;
+  s.nameEn=(g('setNameEn')||'').trim()||s.name;
+  s.owner=(g('setOwner')||'').trim(); s.phone=(g('setPhone')||'').trim();
+  s.address=(g('setAddress')||'').trim(); s.addressEn=(g('setAddressEn')||'').trim();
+  s.priceAlertPct=Math.max(0,Math.min(100,numOf(g('setPriceAlert'),s.priceAlertPct)));
+  s.expiryWarnDays=Math.max(0,Math.min(60,intOf(g('setExpWarn'),s.expiryWarnDays)));
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(k=>{ s['mult'+k]=Math.max(0,Math.min(3,numOf(g('setMult'+k),s['mult'+k]))); });
+  save(); state.ui.modal=null; render(); toast(L('설정을 저장했어요.','Settings saved.'),'ok');
+}
+
+document.addEventListener('click', async function(e){
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  const act=el.dataset.act;
+  const lb=document.getElementById('gLightbox');
+  if(act==='overlay-close'){ if(e.target===el) closeModal(); return; }
+  if(act==='guide-lb-close'){ if(lb) lb.classList.add('hide'); return; }
+  if(act==='guide-shot'){ const img=document.getElementById('gLbImg'), cap=document.getElementById('gLbCap'); if(img){ img.src=el.dataset.src||''; img.alt=el.dataset.cap||''; } if(cap) cap.textContent=el.dataset.cap||''; if(lb) lb.classList.remove('hide'); return; }
+  switch(act){
+    case 'tab': state.tab=el.dataset.v; state.ui.modal=null; render(); break;
+    case 'lang': state.lang=el.dataset.v; try{ localStorage.setItem(LANG_KEY,state.lang); }catch(_){} render(); break;
+    case 'guide-open': state.ui.modal={type:'guide'}; renderModal(); break;
+    case 'guide-lang': state.lang=el.dataset.v; try{ localStorage.setItem(LANG_KEY,state.lang); }catch(_){} render(); break;
+    case 'guide-jump': { const sec=document.getElementById(el.dataset.v); if(sec){ sec.open=true; try{ sec.scrollIntoView({block:'start',behavior:'smooth'}); }catch(_){ sec.scrollIntoView(); } } break; }
+    case 'settings-open': state.ui.modal={type:'settings'}; renderModal(); break;
+    case 'modal-close': closeModal(); break;
+
+    /* today */
+    case 'go-receive': state.tab='receive'; state.ui.modal=null; render(); break;
+    case 'go-order': state.tab='order'; state.ui.orderSup=el.dataset.id||''; state.ui.modal=null; render(); break;
+    case 'print-report': printReport(); break;
+
+    /* stock */
+    case 'stock-cat': state.ui.stockCat=el.dataset.v; state.ui.stockSub='all'; render(); break;
+    case 'stock-sub': state.ui.stockSub=el.dataset.v; render(); break;
+    case 'stock-q-clear': state.ui.stockQ=''; render(); { const q=document.getElementById('stockQ'); if(q) q.focus(); } break;
+    case 'stock-step': { const it=findItem(el.dataset.id); if(!it) break; it.stock=Math.max(0, round2(Number(it.stock)+intOf(el.dataset.v,0))); save(); render(); break; }
+    case 'cnt-step': { const id=el.dataset.id, it=findItem(id); if(!it) break; const base=state.ui.countDraft[id]!=null? state.ui.countDraft[id] : it.stock; state.ui.countDraft[id]=Math.max(0, round2(Number(base)+intOf(el.dataset.v,0))); render(); break; }
+    case 'count-toggle': if(state.ui.countMode){ state.ui.countMode=false; state.ui.countDraft={}; } else { state.ui.countMode=true; state.ui.countDraft={}; } render(); break;
+    case 'count-cancel': state.ui.countMode=false; state.ui.countDraft={}; render(); break;
+    case 'count-apply': {
+      let n=0;
+      state.db.items.forEach(it=>{ const v=state.ui.countDraft[it.id]; if(v!=null){ it.stock=Math.max(0, round2(v)); n++; } });
+      if(!n){ toast(L('입력한 품목이 없어요 — 빈칸은 0이 아니라 그대로 남아요.','No items entered — blanks stay unchanged, not zero.'),'err'); break; }
+      save(); state.ui.countMode=false; state.ui.countDraft={}; render();
+      toast(L(n+'개 품목 실사 반영 완료 — 빈칸은 그대로 뒀어요.','Applied count for '+n+' items — blanks stayed unchanged.'),'ok'); break; }
+    case 'item-new': state.ui.itemDraft=Object.assign(blankItemDraft(),{_new:true}); state.ui.modal={type:'item'}; renderModal(); break;
+    case 'item-open': { const it=findItem(el.dataset.id); if(!it) break; state.ui.itemDraft=JSON.parse(JSON.stringify(it)); state.ui.modal={type:'item'}; renderModal(); break; }
+    case 'item-save': saveItemFromDom(); break;
+    case 'item-del': { const it=findItem(el.dataset.id); if(!it) break; if(window.confirm(L('품목 “'+itemName(it)+'”을 삭제할까요?','Delete item “'+itemName(it)+'”?'))){ state.db.items=state.db.items.filter(x=>x.id!==it.id); delete state.db.draft[it.id]; save(); state.ui.modal=null; render(); toast(L('품목을 삭제했어요.','Item deleted.')); } break; }
+    case 'waste-new': { const id=el.dataset.id||''; state.ui.wasteDraft={ itemId:id || ((state.db.items[0]||{}).id||''), qty:0, reason:'expiry', memo:'' }; state.ui.modal={type:'waste'}; renderModal(); break; }
+    case 'waste-reason': syncWasteDraft(); state.ui.wasteDraft.reason=el.dataset.v; renderModal(); break;
+    case 'waste-save': saveWasteFromDom(); break;
+    case 'waste-log': state.ui.modal={type:'wastelog'}; renderModal(); break;
+    case 'waste-del': { const w=state.db.waste.find(x=>x.id===el.dataset.id); if(!w) break; if(window.confirm(L('이 폐기 기록을 삭제할까요? (재고는 되돌리지 않아요)','Delete this waste record? (stock is not restored)'))){ state.db.waste=state.db.waste.filter(x=>x.id!==w.id); save(); renderModal(); render(); toast(L('폐기 기록을 삭제했어요.','Waste record deleted.')); } break; }
+
+    /* order */
+    case 'order-sup': state.ui.orderSup=el.dataset.v||''; render(); break;
+    case 'dq': { const it=findItem(el.dataset.id); if(!it) break; state.db.draft[it.id]=Math.max(0, effQty(it)+intOf(el.dataset.v,0)); save(); render(); break; }
+    case 'draft-reset': state.db.draft={}; save(); render(); toast(L('추천 수량으로 되돌렸어요.','Reset to suggested quantities.')); break;
+    case 'bundle-copy': {
+      const sid=el.dataset.id; const b=buildBundles().find(x=>x.supplierId===sid); if(!b) break;
+      const msg=bundleMessage(b); const ok=await copyText(msg);
+      const order=sendBundle(sid,{via:'문구 복사 · 발주 확정'});
+      render();
+      if(order) toast((ok?L('문구를 복사했어요! ','Copied! '):'')+L('발주 완료 → 입고 대기 (배송 예정 '+fmtDate(order.deliveryDue,false)+')','Order confirmed → awaiting delivery '+fmtDate(order.deliveryDue,false)), ok?'ok':'');
+      else toast(ok? L('문구는 복사했지만 발주 확정은 취소했어요.','Copied, but confirming the order was cancelled.') : L('복사에 실패했어요.','Copy failed.'),'err');
+      break; }
+    case 'bundle-confirm': { const order=sendBundle(el.dataset.id,{via:'발주 확정'}); if(order){ render(); toast(L('발주 확정 → 입고 대기로 옮겼어요 · 배송 예정 '+fmtDate(order.deliveryDue,false),'Order confirmed → awaiting delivery '+fmtDate(order.deliveryDue,false)+'.'),'ok'); } break; }
+    case 'bundle-sms': { const order=sendBundle(el.dataset.id,{via:'문자 보내기'}); if(order){ toast(L('발주 완료 → 입고 대기 (배송 예정 '+fmtDate(order.deliveryDue,false)+') · 문자 앱에서 보내기를 눌러 주세요','Order confirmed → awaiting delivery '+fmtDate(order.deliveryDue,false)+' · press send in your SMS app'),'ok'); setTimeout(render, 500); } break; }
+
+    /* receive */
+    case 'recv-all': { const o=findOrder(el.dataset.id); if(!o) break; if(!orderShortLines(o).length){ toast(L('이미 입고 완료됐어요.','Already received.')); break; } const res=applyReceipt(o,null); render(); let msg=L('입고 완료 — 재고에 반영했어요.','Received — stock updated.'); if(res.warnings.length) msg+=L(' ⚠️ 단가 인상 경고: ',' ⚠️ Price alert: ')+res.warnings.join(', '); toast(msg, res.warnings.length?'':'ok'); break; }
+    case 'recv-partial': { const o=findOrder(el.dataset.id); if(!o) break; state.ui.recvDraft={orderId:o.id}; state.ui.modal={type:'recv'}; renderModal(); break; }
+    case 'recv-save': {
+      const d=state.ui.recvDraft; const o=d? findOrder(d.orderId):null; if(!o) break;
+      const map={};
+      o.lines.forEach((l,idx)=>{ const q=document.querySelector('[data-recvin="'+idx+'"]'); const p=document.querySelector('[data-recvprice="'+idx+'"]'); map[idx]={ qty:q? numOf(q.value,0):0, price:p? numOf(p.value,l.price):l.price }; });
+      const res=applyReceipt(o,map); state.ui.modal=null; render();
+      let msg=res.shortCount? L('일부 입고 — 받은 만큼만 재고에 올랐어요. 미입고 '+res.shortCount+'품목은 빨간 배지로 남았어요.','Partial delivery — received quantities added. '+res.shortCount+' short item(s) flagged red.') : L('입고 완료 — 재고에 반영했어요.','Received — stock updated.');
+      if(res.warnings.length) msg+=L(' ⚠️ 단가 인상 경고: ',' ⚠️ Price alert: ')+res.warnings.join(', ');
+      toast(msg, res.shortCount?'':'ok'); break; }
+    case 'recv-late': { const o=findOrder(el.dataset.id); if(!o) break; o.chasedAt=nowISO(); save(); const sup=findSupplier(o.supplierId); state.ui.modal={type:'msg', title:L('미도착(지연) — 거래처 독촉 문자','Not arrived (late) — chase message'), sub:supplierName(sup)+(sup&&sup.phone? ' · '+sup.phone:'')+' · '+L('배송 예정 ','due ')+fmtDate(o.deliveryDue,true)+(o.deliveryDue>todayYmd()? ' ('+L('아직 배송 예정일 전이에요','not due yet')+')':''), text:chaseMessage(o), phone:sup? sup.phone:'' }; render(); break; }
+    case 'short-msg': { const o=findOrder(el.dataset.id); if(!o) break; const sup=findSupplier(o.supplierId); state.ui.modal={type:'msg', title:L('누락 재요청 문자','Short delivery re-request'), sub:supplierName(sup)+(sup&&sup.phone? ' · '+sup.phone:'')+' · '+L('미입고 '+orderShortLines(o).length+'품목',''+orderShortLines(o).length+' short item(s)'), text:shortMessage(o), phone:sup? sup.phone:'' }; renderModal(); break; }
+    case 'msg-copy': { const m=state.ui.modal; if(m&&m.text){ const ok=await copyText(m.text); toast(ok? L('복사했어요!','Copied!') : L('복사에 실패했어요.','Copy failed.'), ok?'ok':'err'); } break; }
+
+    /* pos */
+    case 'pos-sample': state.ui.posText=POS_SAMPLE; render(); toast(L('예시 CSV를 채웠어요 — [분석하기]를 눌러 보세요.','Sample CSV filled — press [Analyze].')); break;
+    case 'pos-analyze': {
+      const ta=document.getElementById('posText'); const text=ta? ta.value : (state.ui.posText||'');
+      state.ui.posText=text;
+      if(!String(text).trim()){ toast(L('CSV 내용을 붙여넣거나 파일을 올려 주세요.','Paste CSV content or upload a file.'),'err'); break; }
+      const draft=parsePosText(text, state.db.pos.draft&&state.db.pos.draft.fileName||'');
+      if(!draft){ toast(L('표를 읽지 못했어요 — 한 줄에 한 상품씩 있는 CSV인지 확인해 주세요.','Could not read a table — check the CSV has one row per product.'),'err'); break; }
+      state.db.pos.draft=draft; save(); render();
+      const s=posSuggestions();
+      toast(L('분석 완료 — 상품 '+s.agg.items.length+'종 중 매칭 '+s.matched.length+'종','Analyzed — '+s.matched.length+' matched of '+s.agg.items.length+' products.'),'ok'); break; }
+    case 'pos-clear': state.db.pos.draft=null; save(); render(); toast(L('올린 POS 자료를 지웠어요.','Cleared the POS import.')); break;
+    case 'pos-apply': posApply(); break;
+    case 'pos-undo': posUndo(); break;
+
+    /* suppliers */
+    case 'sup-new': state.ui.supDraft=Object.assign(blankSupplierDraft(),{_new:true}); state.ui.modal={type:'supplier'}; renderModal(); break;
+    case 'sup-open': { const s=findSupplier(el.dataset.id); if(!s) break; state.ui.supDraft=JSON.parse(JSON.stringify(s)); state.ui.modal={type:'supplier'}; renderModal(); break; }
+    case 'sup-save': saveSupplierFromDom(); break;
+    case 'sup-del': { if(deleteSupplier(el.dataset.id)){ render(); toast(L('거래처를 삭제했어요.','Supplier deleted.')); } break; }
+    case 'sup-del-modal': { if(deleteSupplier(el.dataset.id)){ state.ui.modal=null; render(); toast(L('거래처를 삭제했어요.','Supplier deleted.')); } break; }
+    case 'sup-items': { const s=findSupplier(el.dataset.id); if(!s) break; state.tab='stock'; state.ui.stockCat='all'; state.ui.stockSub='all'; state.ui.stockQ=supplierName(s); render(); break; }
+
+    /* settings */
+    case 'backup-export': exportBackup(); break;
+    case 'set-logo-clear': delete state.db.settings.logo; save(); renderModal(); render(); break;
+    case 'settings-save': saveSettingsFromDom(); break;
+    case 'reset-sample': {
+      if(!window.confirm(L('샘플 데이터를 다시 채울까요? 지금 기록은 사라져요.','Reload sample data? Current records will be replaced.'))) break;
+      state.db=seedDatabase(); save(); resetUI(); state.tab='today'; render(); toast(L('샘플 데이터를 다시 채웠어요.','Sample data reloaded.'),'ok'); break; }
+    case 'reset-all': {
+      if(!window.confirm(L('전체 초기화 — 재고·발주·입고·거래처 기록이 모두 지워져요. 계속할까요?','Reset everything — all stock, order, receiving and supplier records will be erased. Continue?'))) break;
+      const keep=state.db.settings;
+      state.db=emptyDatabase();
+      state.db.settings=normalizeSettings({ name:keep.name, nameEn:keep.nameEn, owner:keep.owner, phone:keep.phone, address:keep.address, addressEn:keep.addressEn });
+      save(); resetUI(); state.tab='today'; render(); toast(L('전체 초기화 완료 — 빈 가게로 시작해요.','Reset complete — starting with an empty shop.'),'ok'); break; }
+  }
+});
+
+document.addEventListener('input', function(e){
+  const el=e.target; if(!el) return;
+  if(el.id==='stockQ'){
+    state.ui.stockQ=el.value||'';
+    const pos=el.selectionStart;
+    render();
+    const n=document.getElementById('stockQ');
+    if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(_){} }
+    return;
+  }
+  if(el.dataset && el.dataset.cnt){
+    const id=el.dataset.cnt, v=String(el.value||'').trim();
+    if(v===''){ state.ui.countDraft[id]=null; el.classList.add('blank'); }
+    else { state.ui.countDraft[id]=Math.max(0,intOf(v,0)); el.classList.remove('blank'); }
+    const info=document.getElementById('cntInfo');
+    if(info){ const n=Object.keys(state.ui.countDraft).filter(k=>state.ui.countDraft[k]!=null).length; info.textContent=L(n+'개 품목 입력됨',' '+n+' items entered'); }
+    return;
+  }
+  if(el.id==='posText'){ state.ui.posText=el.value; return; }
+  if(el.id==='wasteQty' || el.id==='wasteItem'){ syncWasteDraft(); return; }
+  if(el.id==='depotSoju' || el.id==='depotBeer'){
+    state.ui.depot={ soju:(document.getElementById('depotSoju')||{}).value||'', beer:(document.getElementById('depotBeer')||{}).value||'' };
+    const out=document.getElementById('depotOut');
+    if(out) out.textContent=money(100*intOf(state.ui.depot.soju,0)+130*intOf(state.ui.depot.beer,0));
+    return;
+  }
+});
+
+document.addEventListener('change', function(e){
+  const el=e.target; if(!el) return; const soon=fn=>setTimeout(fn,0);
+  if(el.dataset && el.dataset.dq!=null && el.dataset.dq){
+    const it=findItem(el.dataset.dq); if(!it) return;
+    state.db.draft[it.id]=Math.max(0,intOf(el.value,0)); save(); soon(render); return;
+  }
+  if(el.dataset && el.dataset.pmap){
+    const f=el.dataset.pmap, d=state.db.pos.draft; if(!d) return;
+    d.map[f]= el.value===''? null : intOf(el.value,null); save(); soon(render); return;
+  }
+  if(el.id==='posFile'){
+    const f=(el.files||[])[0]; if(!f) return;
+    const fr=new FileReader();
+    fr.onload=()=>{ state.ui.posText=String(fr.result||''); const draft=parsePosText(state.ui.posText, f.name);
+      if(draft){ state.db.pos.draft=draft; save(); render(); const s=posSuggestions(); toast(L(f.name+' 분석 완료 — 상품 '+s.agg.items.length+'종 중 매칭 '+s.matched.length+'종', f.name+' analyzed — '+s.matched.length+' matched of '+s.agg.items.length+' products.'),'ok'); }
+      else { render(); toast(L('파일에서 표를 읽지 못했어요. CSV인지 확인해 주세요.','Could not read a table from that file. Check it is a CSV.'),'err'); } };
+    fr.readAsText(f); el.value=''; return;
+  }
+  if(el.id==='setImport'){ const f=(el.files||[])[0]; if(f) importBackup(f); el.value=''; return; }
+  if(el.id==='setLogo'){ const f=(el.files||[])[0]; if(!f) return; resizeImageFile(f,160,0.78).then(data=>{ state.db.settings.logo=data; save(); renderModal(); render(); toast(L('로고를 저장했어요.','Logo saved.'),'ok'); }).catch(()=>toast(L('이미지를 읽을 수 없어요.','Could not read that image.'),'err')); return; }
+  if(el.id==='wasteItem'){ syncWasteDraft(); return; }
+  if(el.dataset && el.dataset.daylab){ const lab=el.closest('.daychk'); if(lab) lab.classList.toggle('on', !!el.checked); return; }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key!=='Escape') return;
+  const lb=document.getElementById('gLightbox');
+  if(lb && !lb.classList.contains('hide')){ lb.classList.add('hide'); return; }
+  if(state.ui.modal){ closeModal(); }
+});
+
+/* ---------- boot ---------- */
+function boot(){
+  state.lang=detectLang();
+  let db=loadDB(); let seeded=false;
+  if(!db){ db=seedDatabase(); state.db=normalizeDB(db); save(); seeded=true; } else state.db=db;
+  resetUI();
+  render();
+  if(window.KKULTEM_SYNC){
+    window.KKULTEM_SYNC.init({
+      app:'restorder',
+      storeKey:STORE_KEY,
+      langKey:LANG_KEY,
+      seeded:seeded,
+      applyRemote:function(data){ state.db=normalizeDB(data); try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.db)); }catch(e){} resetUI(); render(); }
+    });
+  }
+}
+boot();
+})();
+
+</script>
+</body>
+</html>

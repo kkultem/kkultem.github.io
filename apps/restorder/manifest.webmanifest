@@ -1,0 +1,16 @@
+{
+  "name": "식당 발주·재고 OS — KKULTEM Studio",
+  "short_name": "식당 발주·재고 OS",
+  "description": "개인 식당·고기집·이자카야·백반집 사장님을 위한 발주·재고 관리 태블릿 앱 — 재고 세그먼트(전체·주류·음료·식자재·소모품), 주류 하위 칩, 큰 +/− 수동 실사, POS 매출 CSV 자동 차감 제안·되돌리기, 거래처별 발주서 자동 묶음·문자/카톡 복사·sms 보내기, 입고 검수(전체 입고·일부 입고/누락·미도착 지연·재요청/독촉 문자), 단가 인상 경고, 소비기한 D-day·폐기 로스, 공병 보증금, A4 리포트.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f4ef",
+  "theme_color": "#9a3412",
+  "icons": [
+    { "src": "../../apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
