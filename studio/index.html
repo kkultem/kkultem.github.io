@@ -381,6 +381,19 @@
     .app-dialog-kw b { font-weight: 800; color: var(--ink-3); margin-right: 4px; }
     .app-dialog-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 2px; }
     .app-dialog-actions .btn { min-height: 42px; padding: 0 14px; font-size: 13.5px; border-radius: 10px; }
+    /* 앱 상세 모달 — academy 전용 50명 학원 월 총비용 비교표 */
+    .app-cmp { margin: 2px 0 12px; padding: 11px 11px 10px; border-radius: 14px; background: #fff; border: 1px solid #DDE3F4; }
+    .app-cmp h4 { margin: 0 0 7px; font-size: 13.5px; font-weight: 850; letter-spacing: -.01em; color: var(--ink); }
+    .app-cmp-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11.5px; line-height: 1.4; }
+    .app-cmp-table col.c1 { width: 29%; } .app-cmp-table col.c2 { width: 42%; } .app-cmp-table col.c3 { width: 29%; }
+    .app-cmp-table th, .app-cmp-table td { padding: 6px 4px; text-align: left; vertical-align: middle; word-break: keep-all; overflow-wrap: anywhere; border-top: 1px solid #EDF0F8; }
+    .app-cmp-table thead th { padding-top: 0; border-top: 0; font-size: 10px; font-weight: 750; color: var(--ink-4); }
+    .app-cmp-table tbody th { font-weight: 800; color: var(--ink-2); }
+    .app-cmp-table tbody td { color: var(--ink-3); }
+    .app-cmp-table tr.is-us { background: var(--indigo-50); }
+    .app-cmp-table tr.is-us th, .app-cmp-table tr.is-us td { color: var(--indigo-600); font-weight: 850; border-top-color: var(--indigo-100); }
+    .app-cmp-table tr.is-us td:last-child { color: var(--indigo); }
+    .app-cmp-note { margin: 7px 0 0; padding-top: 7px; border-top: 1px dashed #D5DCF0; font-size: 11px; line-height: 1.5; color: var(--ink-4); word-break: keep-all; }
     /* 앱 상세 모달 — '이 앱의 장점' 번호 목록 + 맞춤 기능 요청 */
     .app-pros { margin: 2px 0 14px; padding: 12px 13px; border-radius: 14px; background: #F7F8FD; border: 1px solid #E1E6F5; }
     .app-pros h4 { display: flex; align-items: center; gap: 7px; margin: 0 0 9px; font-size: 14px; font-weight: 850; letter-spacing: -.01em; color: var(--ink); }
@@ -3903,8 +3916,20 @@
         en: ["By-supplier view by default — pick a supplier chip and manage ⚡ auto and ✋ manual order items in two groups", "⚡ Auto ordering — set a reorder point per item (e.g. soju at 6 bottles or less) and the default order quantity is added automatically when stock drops to it", "Inline threshold and quantity edits — change the reorder point and auto order quantity right on the stock screen", "✋ Manual ordering — add rare spirits or occasional supplies to the bundle with one tap on [+ Add to order], undo with [Added ✓]", "Big +/− stock counting — adjust stock with buttons or by typing, with low-stock and awaiting-delivery badges", "Items and suppliers — units, case quantities (1 case = 30 bottles), prices, minimum order (MOQ), supplier phone and notes", "Automatic order bundles — auto and manual items are summed per supplier, with a warning when below the minimum order (MOQ)", "Copy or text the order sheet — copy the supplier order message as-is, or open your SMS app to the supplier number (sms:)", "Confirm → awaiting delivery — confirming records today’s order and sets the delivery date, and stops the same item being added again until it arrives", "Cancel an awaiting order — cancelling puts the items back on the order sheet so quantities can be adjusted again", "Three receiving checks — receive all / receive partially (only received quantities go to stock) / not arrived (late) chase message", "Short-delivery re-request — gather only the missing items and copy or send a re-request message to the supplier", "Price-rise alert — when a received unit price goes up, a +N% warning is shown and the old price kept as history", "Optional extras — bottle deposit settlement, group-booking demand boost and a 4-digit owner PIN lock for staff input", "Optional POS sales CSV — upload sales data to deduct stock automatically"]
       },
       academy: {
-        ko: ["광고·만료 0 평생 무료 전용 0원 문자 중계 — 학원 안드로이드폰에 한 번 깔면 청구·출결·미등원·교재발주 문자를 무제한 자동 발송", "초심플 4×2 메뉴판 · 진짜 뒤로가기 — 설명 문구 없는 큰 버튼 8개라 원장님도 새 선생님도 당일 바로 적응", "10초 교재 발주 — 거래처 → 교재 → 초·중·고 장바구니에 톡톡 담아 학원폰으로 자동 발송 + 입고 대기 체크(🎤 말로 담기 지원)", "오늘 현황·출결 체크 — 등원·하원을 원탭으로 기록하고 수업 시작 10분 후 미등원 자동 알림 문자 발송", "수강료·교재비 관리 — 원생별 수강료·교재비·납부·미납을 한 표에서, 카드·앱결제·입금·현금영수증 표시 및 미납자 일괄 문자", "계좌이체·현금영수증 발급일 메모 — 입금일과 현금영수증 발급일을 함께 적어 정산 착오를 줄임", "학부모 결제 페이지 — 학생별 맞춤 청구서와 결제 링크로 온라인 카드 결제 안내", "수강생 대장·수강료 납부현황 — 기간·월별·학년별 납부·미납·환불 표를 A4 가로 PDF로 저장·엑셀 정리", "입구 공용 키오스크 모드 · 교사용 출결 모드 — 등원 체크는 입구 화면에서, 선생님 화면과 관리자 화면은 분리해서 운영", "일정표 — 월별 학사 일정표를 한 장으로 정리하고 학부모 공개 달력으로 안내", "예약자 관리·원생 관리 — 체험·상담 예약자 D-4·D-3 자동 알림과 원생 전환, 이름·학교·학년·모/부 연락처로 찾기", "실제 현역 학원이 매일 쓰는 실전 검증판 — 복잡한 대형 ERP 대신 소형학원·교습소가 딱 쓰는 것만 담아 가볍고 탄탄함"],
-        en: ["Free-forever ad-free SMS relay app — install once on an academy Android phone to send unlimited billing, attendance, absent and book-order texts", "Ultra-simple 4×2 menu & real back button — 8 big buttons with zero clutter so owners and new staff adapt on day one", "10-second textbook ordering — tap vendor → series → level into a slim cart, auto-send via academy phone SMS, and track awaiting deliveries (🎤 voice add supported)", "Today & attendance — one-tap check-in/out with automatic absent alert SMS 10 minutes after class starts", "Tuition & book fees — fees, payments and unpaid balances in one table, marked by card, app payment, bank transfer and cash receipt, plus bulk unpaid reminders", "Bank transfer & cash receipt dates — note both dates together to avoid settlement mistakes", "Parent payment page — a personal invoice and payment link for each student for online card payment", "Student ledger & tuition report — pick a period, month or grade and save the paid, unpaid and refund table as an A4 landscape PDF or Excel report", "Front-desk kiosk mode · teacher attendance mode — check-in at the entrance screen, with separate teacher and admin screens", "Monthly calendar — a one-page school schedule, also shared as a parent-facing calendar", "Reservations & student records — trial/consultation D-4 and D-3 reminders, convert sign-ups into students, and find them by name, school, grade or parent contacts", "Battle-tested daily in a real academy — built lean for small academies and study rooms instead of bloated enterprise ERP"]
+        ko: [
+          "압도적 가성비 · 월 3,900원 끝 — 결x선생처럼 무료인 척 건당 11P·55P 떼 가는 숨은 비용 0원, 연 15~36만 원 절약",
+          "진짜 평생 0원 문자 중계 — 동네x원(SMS 15원·LMS 42.7원 별도)과 달리 광고·체험 만료 없는 전용 앱으로 SMS·LMS 모두 추가금 0원",
+          "수업+10분 미등원 자동 알림 — 똑x(월 19,900원·자동 결석 문자 없음)에도 없는 자동 결석 체크 문자",
+          "4×2 초심플 화면 · 진짜 뒤로가기 — 소형학원·교습소·공부방 원장님 맞춤형, 복잡한 메뉴 50개 삭제",
+          "10초 교재발주 + 예약자 D-4/D-3 + 월 마감 엑셀/PDF — 말로 담아 학원폰 원탭 발송까지 한 번에"
+        ],
+        en: [
+          "Flat $2.9/mo — no hidden per-item points or per-message fees; the price you see is the price you pay",
+          "0-cost SMS relay (Android) — install the ad-free app once on an academy phone and send billing, attendance and supply-order SMS and LMS at no extra charge, with no trial expiry",
+          "10-min auto absence alert — automatic absence SMS 10 minutes after class starts, which the flat-fee SMS phone app lacks",
+          "Simple 4×2 menu · real back button — tailored to small academies, tutoring centres and study rooms, with 50 cluttered menus removed",
+          "10-sec supply ordering + reports — voice-add books and send from the academy phone in one tap, D-4/D-3 booking reminders and monthly closing in Excel/PDF"
+        ]
       },
       laundry: {
         ko: ["사전 손상·얼룩 체크리스트 — 변색·탈색 위험, 보풀, 단추/지퍼, 케어라벨 훼손을 접수 때 함께 기록", "실제 사진 + 고객 전자 서명 — 접수 당시 상태와 동의를 접수증에 함께 남겨 분쟁 예방", "자동 접수번호(YYMMDD-###) — 품목·수량·단가·사진이 한 티켓에 묶여 분실·착오 없음", "작업·출고 보드 — 접수→작업 중→검수→픽업 대기→출고 완료를 원탭 전환, 변경 이력 자동 저장", "수선 치수·요구 메모 — \"기장 3cm 줄임, 테이퍼 재부착\"처럼 크게 적어 접수증에 그대로 인쇄", "미수령 자동 분류 — 픽업 대기 7일 / 30일 / 90일+ 경과와 건수·미수금을 한눈에", "보관료 자동 계산 — 7일 무료, 이후 1일 세탁요금의 3% 한도(세탁업 표준약관 기준)", "미수령 독촉 문구 3단계 — 1차 안내 → 보관료 안내 → 90일+ 최종 안내, 상호·접수번호 자동 삽입", "배상 기준 참고 계산기 — 구입가·사용일수·내용연수로 예상 배상액(구입 증빙 없으면 세탁요금 20배 안내)", "재세탁·클레임 손실 대장 — 재세탁·클레임 건수와 금액을 정산 리포트에 자동 집계", "정액권(횟수권·금액권) 관리 — 1회씩·금액으로 자동 차감, 잔여 횟수·금액 추적"],
@@ -4017,8 +4042,56 @@
       var lang = currentLang === 'en' ? 'en' : 'ko';
       var entry = APP_PROS[slug] || {};
       var own = entry[lang] || [];
+      /* academy 는 비교표 + 핵심 5대 강점만 보여 준다 (공통 4줄 제외) */
+      if (slug === 'academy') return own;
       var common = APP_PROS_COMMON[lang] || APP_PROS_COMMON.ko || [];
       return own.concat(common);
+    }
+
+    /* 2027-01-01 — academy 상세 모달 전용 「50명 학원 월 총비용 비교」 미니 비교표 (KO/EN)
+       타사 실명 표기 금지: 동네x원 · 결x선생 · 똑x 마스킹 유지, EN 은 한국어·₩ 0건 */
+    var ACADEMY_CMP = {
+      ko: {
+        title: "50명 학원 월 총비용 비교",
+        cols: ["서비스", "요금 구조", "월 총비용"],
+        rows: [
+          ["동네x원", "월 5,500원 + 문자 별도", "약 2~3.5만 원/월"],
+          ["결x선생 + 출결", "0원 + 청구서 55P·출결 11P", "약 1.6~2.7만 원/월"],
+          ["똑x (0원 문자폰형)", "월 19,900원 (자동결석 없음)", "19,900원/월"],
+          ["KKULTEM Studio", "월 3,900원 · 문자 0원", "3,900원 끝"]
+        ],
+        note: "결x선생은 카드사 직접 정산(0.4%~)이 강점이라 기존 가맹점은 결제만 그대로 쓰고 출결·수납·교재발주만 옮겨도 매달 돈이 남아요."
+      },
+      en: {
+        title: "Monthly cost for a 50-student academy",
+        cols: ["Service", "Pricing", "Monthly total"],
+        rows: [
+          ["DongneXwon", "$4.2/mo + SMS billed separately", "about $15–26/mo"],
+          ["GyeolXseonsaeng + attendance", "$0 + 55P per invoice · 11P per attendance", "about $12–20/mo"],
+          ["TtokX (flat SMS-phone app)", "$14.6/mo (no auto absence text)", "$14.6/mo"],
+          ["KKULTEM Studio", "$2.9/mo · SMS $0", "$2.9 flat"]
+        ],
+        note: "GyeolXseonsaeng is strong on direct card settlement (from 0.4%). If you already take cards with it, keep payments as they are and move only attendance, tuition and supply ordering to Studio — you still save every month."
+      }
+    };
+
+    function academyCmpHTML() {
+      var lang = currentLang === 'en' ? 'en' : 'ko';
+      var c = ACADEMY_CMP[lang];
+      var rows = '';
+      c.rows.forEach(function (r, i) {
+        var us = i === c.rows.length - 1 ? ' class="is-us"' : '';
+        rows += '<tr' + us + '><th scope="row">' + escHtml(r[0]) + '</th><td>' + escHtml(r[1]) + '</td><td>' + escHtml(r[2]) + '</td></tr>';
+      });
+      return '<section class="app-cmp" aria-labelledby="appCmpTitle">' +
+        '<h4 id="appCmpTitle">' + escHtml(c.title) + '</h4>' +
+        '<table class="app-cmp-table">' +
+          '<colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>' +
+          '<thead><tr><th scope="col">' + escHtml(c.cols[0]) + '</th><th scope="col">' + escHtml(c.cols[1]) + '</th><th scope="col">' + escHtml(c.cols[2]) + '</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>' +
+        '<p class="app-cmp-note">' + escHtml(c.note) + '</p>' +
+      '</section>';
     }
 
     var appDetailSlug = null;
@@ -4065,6 +4138,7 @@
         appCommonBadges(slug) +
         '<p class="app-dialog-desc">' + escHtml(t('apps.' + slug + '.d')) + '</p>' +
         (chips ? '<ul class="chips app-dialog-chips">' + chips + '</ul>' : '') +
+        (isAcademy ? academyCmpHTML() : '') +
         prosHtml +
         (kw ? '<p class="app-dialog-kw"><b>' + escHtml(t('apps.modalKw')) + '</b>' + escHtml(kw) + '</p>' : '') +
         '<div class="app-dialog-actions">' + actions + '</div>';
