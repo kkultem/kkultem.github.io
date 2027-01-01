@@ -104,7 +104,8 @@
   function normLabel(el) {
     var s = '';
     try { s = String(el.textContent || '').replace(/\s+/g, ' ').trim(); } catch (e) {}
-    if (!s) { try { s = String(el.getAttribute('aria-label') || '').trim(); } catch (e) {} }
+    /* 「×」 같은 기호 한 글자 버튼은 문구에서 뺀다 */
+    if (s.length <= 1) return '';
     if (s.length > 26) s = s.slice(0, 25) + '…';
     return s;
   }
