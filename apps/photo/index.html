@@ -783,6 +783,16 @@ body.modal-open{overflow:hidden}
 .rpaper .p-consent{border:1px solid #0f172a;border-radius:8px;padding:8px 10px;font-size:10.5px;line-height:1.55;color:#334155}
 .rpaper .p-consent b{color:#0f172a}
 </style>
+<style>
+/* 모바일 헤더: 짧은 앱 제목이 잘리지 않도록 브랜드 줄과 버튼 줄을 나눈다 */
+@media(max-width:600px){
+  .top-in{flex-wrap:wrap;row-gap:7px}
+  .brand{flex:1 1 100%}
+  .top-right{flex:1 1 100%;justify-content:flex-end}
+  .brand-name{max-width:none;font-size:15.5px}
+  .brand-sub{max-width:none;font-size:10.5px}
+}
+</style>
 </head>
 
 <body>
