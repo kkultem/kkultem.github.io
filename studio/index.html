@@ -769,6 +769,8 @@
     .chat-fab:hover { transform: translateY(-2px); background: #1A2030; }
     .chat-fab .ico { width: 21px; height: 21px; }
     .chat-fab .fab-dot { position: absolute; top: 9px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 2.5px var(--ink); }
+    .chat-fab .fab-badge { position: absolute; top: -6px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #EF4444; color: #fff; font-size: 11px; font-weight: 800; line-height: 20px; text-align: center; box-shadow: 0 0 0 2.5px #fff, 0 4px 10px rgba(239, 68, 68, .45); }
+    .chat-fab.has-unread .fab-dot { display: none; }
     .chat-panel {
       position: fixed; z-index: 120; right: 22px; bottom: 86px; width: 400px; max-width: calc(100vw - 24px);
       height: min(760px, calc(100vh - 100px)); height: min(760px, calc(100dvh - 100px));
@@ -884,6 +886,7 @@
     .lc-ut-btn[aria-pressed="true"] { background: #fff; color: var(--indigo); box-shadow: 0 1px 3px rgba(10,13,20,.14); }
     .lc-ut-chip { flex: none; display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; background: var(--indigo-50); color: var(--indigo); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
     .lc-ut-chip.is-visitor { background: #F1F3F7; color: var(--ink-3); }
+    .lc-root.lc-connected .lc-ut-chip { display: none; } /* 담당자 연결됨 배지가 온전히 보이도록 구분 칩은 접는다 */
     /* 회원 이전 상담 목록 (로그인 회원 전용 · 본인 방만) */
     .lc-hist-strip { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 13px; border: 0; border-bottom: 1px solid var(--line-soft); background: #F6F7FF; color: #2B2A72; font-family: inherit; font-size: 12.5px; font-weight: 800; text-align: left; cursor: pointer; flex: none; }
     .lc-hist-strip:hover { background: #EEF0FF; }
@@ -907,6 +910,13 @@
     .lc-hist-msg { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; font-weight: 650; line-height: 1.5; color: var(--ink-2); word-break: break-word; }
     .lc-hist-meta { display: block; margin-top: 5px; font-size: 10.5px; font-weight: 650; color: #8A93A3; }
     .lc-hist-empty { margin: 0; padding: 22px 8px; text-align: center; font-size: 12.5px; font-weight: 650; color: var(--ink-3); }
+    /* 첫 메시지 접수 안내 말풍선 + 답변 알림 켜기 버튼 */
+    .lc-ack .msg-bubble { background: #F2F4FF; border-color: #DDE2FF; color: #2B2A72; }
+    .lc-ack-t { font-weight: 800; font-size: 13px; }
+    .lc-ack-p { margin-top: 4px; font-size: 12.5px; line-height: 1.6; font-weight: 550; color: #43467A; }
+    .lc-notify-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--indigo-600); background: #fff; color: var(--indigo); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .lc-notify-btn:hover { background: var(--indigo-50); }
+    .lc-notify-btn.is-on { border-color: #BBF7D0; background: #F0FDF4; color: #15803D; cursor: default; }
     @media (max-width: 440px) {
       .lc-top { gap: 6px; }
       .lc-top .lc-back span { display: none; }
@@ -2103,6 +2113,7 @@
     <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>
     <span data-i18n="chat.fab">운영팀 상담</span>
     <i class="fab-dot" aria-hidden="true"></i>
+    <span class="fab-badge" id="chatFabBadge" hidden>1</span>
   </button>
   <section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
     <div class="chat-head">
@@ -2820,7 +2831,16 @@
         'lc.utBadgePrefix': '회원', 'lc.utTrial': '체험 회원', 'lc.utSubscriber': '이용 중 회원', 'lc.utGenericMember': '회원',
         'lc.histStrip': '이전 상담 {n}건 보기', 'lc.histTitle': '이전 상담', 'lc.histClose': '닫기',
         'lc.histOpen': '진행 중', 'lc.histClosed': '종료', 'lc.histMsgCount': '메시지 {n}개',
-        'lc.histCurrent': '지금 보는 상담', 'lc.histNewReply': '새 답변', 'lc.histEmpty': '아직 이전 상담이 없어요.', 'lc.histLoading': '불러오는 중…'
+        'lc.histCurrent': '지금 보는 상담', 'lc.histNewReply': '새 답변', 'lc.histEmpty': '아직 이전 상담이 없어요.', 'lc.histLoading': '불러오는 중…',
+        'lc.ackL1': '문의가 정상 접수되었습니다 😊',
+        'lc.ackL2': '첫 답변까지 최대 5분 정도 걸릴 수 있으며, 연결 이후에는 대화가 쭉 이어집니다.',
+        'lc.ackL3': '잠시 다른 일을 보시거나 화면을 내리셔도 답변이 오면 알림으로 알려 드려요!',
+        'lc.ackNotifyBtn': '답변 알림 켜기', 'lc.ackNotifyOn': '알림 켜짐 ✓',
+        'lc.statusConnected': '담당자 연결됨 · 실시간 대화 중',
+        'lc.notifyTitle': 'KKULTEM Studio · 새 답변', 'lc.notifyPhoto': '사진을 보냈어요.',
+        'lc.titleBlink': '({n}) 새 답변이 도착했습니다',
+        'lc.notifyDenied': '브라우저 설정에서 알림을 허용해 주세요.', 'lc.notifyOnToast': '답변이 오면 알림으로 알려 드려요.',
+        'lc.notifyUnsupported': '이 브라우저는 화면 알림을 지원하지 않아요. 창을 열어 두시면 답변을 바로 볼 수 있어요.'
       },
       en: {
         'skip': 'Skip to content',
@@ -3080,7 +3100,16 @@
         'lc.utBadgePrefix': 'Member', 'lc.utTrial': 'Trial member', 'lc.utSubscriber': 'Member', 'lc.utGenericMember': 'Member',
         'lc.histStrip': 'Past chats ({n})', 'lc.histTitle': 'Past chats', 'lc.histClose': 'Close',
         'lc.histOpen': 'Open', 'lc.histClosed': 'Closed', 'lc.histMsgCount': '{n} messages',
-        'lc.histCurrent': 'Viewing now', 'lc.histNewReply': 'New reply', 'lc.histEmpty': 'No past chats yet.', 'lc.histLoading': 'Loading…'
+        'lc.histCurrent': 'Viewing now', 'lc.histNewReply': 'New reply', 'lc.histEmpty': 'No past chats yet.', 'lc.histLoading': 'Loading…',
+        'lc.ackL1': 'Your message has been received! 😊',
+        'lc.ackL2': 'The first reply takes up to 5 minutes. Once connected, our conversation continues live.',
+        'lc.ackL3': "Feel free to switch apps — we'll notify you as soon as we reply.",
+        'lc.ackNotifyBtn': 'Turn on reply alerts', 'lc.ackNotifyOn': 'Alerts on ✓',
+        'lc.statusConnected': 'Agent connected · live chat',
+        'lc.notifyTitle': 'KKULTEM Studio · New reply', 'lc.notifyPhoto': 'Sent a photo.',
+        'lc.titleBlink': '({n}) New reply has arrived',
+        'lc.notifyDenied': 'Please allow notifications in your browser settings.', 'lc.notifyOnToast': "We'll alert you when we reply.",
+        'lc.notifyUnsupported': 'This browser does not support notifications. Keep this tab open to see our reply right away.'
       }
     };
 
@@ -3119,6 +3148,7 @@
       if (name === 'feedback' && supSub === 'board') loadBoard();
       try { document.body.classList.toggle('sup-live-on', name === 'feedback' && supSub === 'chat'); } catch (e) {}
       if (name === 'feedback' && supSub === 'chat' && lcMounts.length) {
+        lcMarkRead();
         lcRenderAll();
         if (lcConv) lcRefresh(true);
       }
@@ -3271,6 +3301,7 @@
       if (name === 'board' && !opts.skipBoardLoad) loadBoard();
       try { document.body.classList.toggle('sup-live-on', name === 'chat' && currentTab === 'feedback'); } catch (e) {}
       if (name === 'chat' && lcMounts.length) {
+        lcMarkRead();
         lcRenderAll();
         if (lcConv) lcRefresh(true);
         lcFocusInput();
@@ -5516,6 +5547,7 @@
       panel.hidden = false;
       chatOpen = true;
       fab.setAttribute('aria-expanded', 'true');
+      lcMarkRead();
       lcPushChatHistory(); /* Android 뒤로가기 1번 = 채팅창만 닫기 (페이지 이탈·새로고침 없음) */
       chatMode = 'live'; /* 우하단 '운영팀 실시간 상담' → 방이 있든 없든 언제나 곧바로 1:1 실시간 상담 */
       lcApplyModeDom();
@@ -5624,6 +5656,13 @@
     var lcHistPushed = false; /* 채팅창을 열 때 history.pushState 로 쌓은 1칸 */
     var lcHistPopEvent = null;
     var lcDraft = { name: '', contact: '', first: '', input: '' };
+    var lcStartPending = null; /* 상담 시작 요청 중 — 응답 전에도 내 메시지 + 접수 안내 말풍선을 즉시 그린다 */
+    var lcPrimed = false;
+    var lcKnownTeam = {};
+    var lcUnread = 0;
+    var lcTitleTimer = null;
+    var lcTitleFlip = false;
+    var lcAudioCtx = null;
     var lcHistory = { list: [], loaded: false, loading: false, at: 0, open: false };
     var LC_DRAFT_SEL = { name: '[data-lc-name]', contact: '[data-lc-contact]', first: '[data-lc-first]', input: '[data-lc-input]' };
 
@@ -5942,6 +5981,7 @@
       lcRoomStatus = it.status === 'closed' ? 'closed' : 'open';
       lcRoomUserType = it.userType ? String(it.userType) : 'visitor';
       lcRoomGone = false;
+      lcResetNotifyState();
       lcAttCache = {};
       lcPick = null;
       lcSaveConv();
@@ -5972,7 +6012,7 @@
       var back = opts.back ? '<button type="button" class="lc-faq-btn" data-lc-back data-i18n-aria="lc.backAria" aria-label="자주 묻는 질문 보기"><i aria-hidden="true">?</i><span data-i18n="lc.backGuide">자주 묻는 질문</span></button>' : '';
       return '' +
         '<div class="lc-top">' + back +
-          '<span class="lc-status"><i aria-hidden="true"></i><span data-i18n="lc.online">KKULTEM Studio 운영팀 · 온라인</span></span>' +
+          '<span class="lc-status"><i aria-hidden="true"></i><span data-lc-status-text data-i18n="lc.online">KKULTEM Studio 운영팀 · 온라인</span></span>' +
           '<span class="lc-ut-chip is-visitor" data-lc-ut-chip hidden></span>' +
           '<button type="button" class="lc-new" data-lc-new><span data-i18n="lc.newBtn">＋ 새 상담</span></button>' +
         '</div>' +
@@ -6026,6 +6066,230 @@
       return m ? m[1] : '';
     }
 
+    /* ---------- 첫 메시지 접수 안내 말풍선 + 답변 알림 (Notification · 제목 깜빡임 · 알림음 · FAB 배지) ---------- */
+    function lcHasUserMsg() {
+      for (var i = 0; i < lcMessages.length; i++) {
+        if (lcMessages[i] && lcMessages[i].from === 'user') return true;
+      }
+      return false;
+    }
+
+    function lcHasTeamReply() {
+      for (var i = 0; i < lcMessages.length; i++) {
+        var m = lcMessages[i];
+        if (m && m.from === 'team' && m.via !== 'ack') return true;
+      }
+      return false;
+    }
+
+    /* 실제 담당자(사람)의 답변이 한 번이라도 도착했는지 — 20분 무응답 안내(폴백)는 '담당자 연결됨'으로 치지 않는다 */
+    function lcHasRealTeamReply() {
+      for (var i = 0; i < lcMessages.length; i++) {
+        var m = lcMessages[i];
+        if (m && m.from === 'team' && m.via !== 'ack' && m.via !== 'fallback') return true;
+      }
+      return false;
+    }
+
+    function lcShouldShowAck() {
+      if (lcHasTeamReply()) return false;
+      return Boolean(lcStartPending) || (Boolean(lcConv) && lcHasUserMsg());
+    }
+
+    function lcNotifyPerm() {
+      try {
+        if (typeof Notification === 'undefined') return 'unsupported';
+        return Notification.permission || 'default';
+      } catch (e) { return 'unsupported'; }
+    }
+
+    function lcAckHtml() {
+      var perm = lcNotifyPerm();
+      var btn = perm === 'granted'
+        ? '<span class="lc-notify-btn is-on" data-lc-notify-on="1"><span aria-hidden="true">🔔</span> ' + escHtml(t('lc.ackNotifyOn')) + '</span>'
+        : '<button type="button" class="lc-notify-btn" data-lc-notify><span aria-hidden="true">🔔</span> ' + escHtml(t('lc.ackNotifyBtn')) + '</button>';
+      return '<div class="msg bot lc-ack" data-lc-ack="1">' +
+        '<span class="who" aria-hidden="true">K</span>' +
+        '<div class="lc-body">' +
+          '<div class="lc-name">' + escHtml(t('lc.teamName')) + '</div>' +
+          '<div class="msg-bubble lc-ack-bubble">' +
+            '<div class="lc-ack-t">' + escHtml(t('lc.ackL1')) + '</div>' +
+            '<div class="lc-ack-p">' + escHtml(t('lc.ackL2')) + '</div>' +
+            '<div class="lc-ack-p">' + escHtml(t('lc.ackL3')) + '</div>' +
+          '</div>' +
+          btn +
+        '</div>' +
+      '</div>';
+    }
+
+    function lcEnableAlerts() {
+      var perm = lcNotifyPerm();
+      if (perm === 'granted') { lcRenderAll(); return; }
+      if (perm === 'unsupported') { showToast(t('lc.notifyUnsupported')); return; }
+      if (perm === 'denied') { showToast(t('lc.notifyDenied')); return; }
+      var fired = false;
+      var done = function (res) {
+        if (fired) return;
+        fired = true;
+        lcRenderAll();
+        if (res === 'granted') { showToast(t('lc.notifyOnToast')); lcPlayDing(); }
+        else if (res === 'denied') showToast(t('lc.notifyDenied'));
+      };
+      try {
+        var ret = Notification.requestPermission(done);
+        if (ret && typeof ret.then === 'function') ret.then(done, function () { done('denied'); });
+      } catch (e) { /* 권한 요청 실패는 조용히 무시 */ }
+    }
+
+    /* 짧은 딩동 1회 — 소리·오디오가 막혀 있으면 조용히 넘어간다 */
+    function lcPlayDing() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!lcAudioCtx) lcAudioCtx = new AC();
+        var ctx = lcAudioCtx;
+        if (ctx.state === 'suspended') { try { var pr = ctx.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (e1) {} }
+        var now = ctx.currentTime;
+        [[987.77, 0], [783.99, 0.15]].forEach(function (n) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = n[0];
+          gain.gain.setValueAtTime(0.0001, now + n[1]);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + n[1] + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n[1] + 0.38);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + n[1]);
+          osc.stop(now + n[1] + 0.4);
+        });
+      } catch (e) { /* 음소거·오디오 차단은 무시 */ }
+    }
+
+    function lcShowSystemNotification(latest) {
+      if (lcNotifyPerm() !== 'granted') return;
+      var title = t('lc.notifyTitle');
+      var body = latest && latest.text ? String(latest.text).slice(0, 120) : t('lc.notifyPhoto');
+      var opts = { body: body, tag: 'kkultem-studio-chat-reply', renotify: true, icon: '/icon-512.png', badge: '/apple-touch-icon.png' };
+      function viaCtor() {
+        try {
+          var n = new Notification(title, opts);
+          n.onclick = function () {
+            try { window.focus(); } catch (e) {}
+            openChat();
+            lcMarkRead();
+            try { n.close(); } catch (e) {}
+          };
+        } catch (e) { /* 생성 불가 환경은 무시 */ }
+      }
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+          navigator.serviceWorker.getRegistration('/studio/').then(function (reg) {
+            if (!reg || typeof reg.showNotification !== 'function') { viaCtor(); return; }
+            try { reg.showNotification(title, opts).catch(function () { viaCtor(); }); } catch (e) { viaCtor(); }
+          }).catch(function () { viaCtor(); });
+          return;
+        }
+      } catch (e) {}
+      viaCtor();
+    }
+
+    function lcTitleBlinkText() {
+      return t('lc.titleBlink').replace('{n}', String(lcUnread > 0 ? lcUnread : 1));
+    }
+
+    function lcStartTitleBlink() {
+      if (lcTitleTimer) { lcTitleFlip = false; document.title = lcTitleBlinkText(); return; }
+      lcTitleFlip = false;
+      document.title = lcTitleBlinkText();
+      lcTitleTimer = window.setInterval(function () {
+        lcTitleFlip = !lcTitleFlip;
+        document.title = lcTitleFlip ? t('meta.title') : lcTitleBlinkText();
+      }, 1000);
+    }
+
+    function lcStopTitleBlink() {
+      if (lcTitleTimer) { window.clearInterval(lcTitleTimer); lcTitleTimer = null; }
+      document.title = t('meta.title');
+    }
+
+    function lcUpdateFabBadge() {
+      var fab = $('chatFab');
+      var b = $('chatFabBadge');
+      if (!fab || !b) return;
+      if (lcUnread > 0) {
+        b.textContent = lcUnread > 9 ? '9+' : String(lcUnread);
+        b.hidden = false;
+        fab.classList.add('has-unread');
+      } else {
+        b.hidden = true;
+        fab.classList.remove('has-unread');
+      }
+    }
+
+    function lcMarkRead() {
+      lcUnread = 0;
+      if (lcTitleTimer) lcStopTitleBlink();
+      lcUpdateFabBadge();
+    }
+
+    function lcViewing() {
+      return !document.hidden && lcVisible();
+    }
+
+    /* 첫 로드·방 전환 직후 — 이미 있던 답변은 '새 답변'으로 치지 않는다 */
+    function lcPrimeKnownTeam() {
+      lcKnownTeam = {};
+      lcMessages.forEach(function (m) {
+        if (m && m.from === 'team' && m.id) lcKnownTeam[String(m.id)] = true;
+      });
+      lcPrimed = true;
+    }
+
+    function lcResetNotifyState() {
+      lcKnownTeam = {};
+      lcPrimed = false;
+      lcStartPending = null;
+      lcMarkRead();
+    }
+
+    function lcNotifyReply(fresh) {
+      if (!fresh || !fresh.length) return;
+      lcUnread += fresh.length;
+      lcUpdateFabBadge();
+      lcStartTitleBlink();
+      lcPlayDing();
+      lcShowSystemNotification(fresh[fresh.length - 1]);
+    }
+
+    /* 새로 도착한 운영팀 답변 감지 — 보고 있으면 조용히 읽음, 아니면 알림 4종(시스템 알림·제목 깜빡임·알림음·FAB 배지) */
+    function lcDetectTeamReplies() {
+      var fresh = [];
+      lcMessages.forEach(function (m) {
+        if (!m || m.from !== 'team') return;
+        var id = String(m.id || '');
+        if (!id || lcKnownTeam[id]) return;
+        lcKnownTeam[id] = true;
+        if (!lcPrimed || m.via === 'ack') return;
+        fresh.push(m);
+      });
+      lcPrimed = true;
+      if (!fresh.length) return;
+      if (lcViewing()) { lcMarkRead(); return; }
+      lcNotifyReply(fresh);
+    }
+
+    function lcUpdateStatusLabel(m) {
+      var el = m.root.querySelector('[data-lc-status-text]');
+      if (!el) return;
+      var connected = lcHasRealTeamReply();
+      var key = connected ? 'lc.statusConnected' : 'lc.online';
+      el.setAttribute('data-i18n', key);
+      el.textContent = t(key);
+      var box = el.parentNode;
+      if (box && box.classList) box.classList.toggle('is-connected', connected);
+      if (m.root && m.root.classList) m.root.classList.toggle('lc-connected', connected);
+    }
+
     function lcMsgHtml(m) {
       var mine = m && m.from === 'user';
       var atts = m && Array.isArray(m.attachments) ? m.attachments : [];
@@ -6077,9 +6341,11 @@
       if (!intro || !thread) return;
       lcRenderUserType(m);
       lcRenderHistoryUI(m);
+      lcUpdateStatusLabel(m);
       if (confirm) confirm.hidden = true;
       if (lcHistory.open) { intro.hidden = true; thread.hidden = true; return; }
-      if (!lcConv) {
+      var pendingStart = !lcConv && Boolean(lcStartPending);
+      if (!lcConv && !pendingStart) {
         intro.hidden = false;
         thread.hidden = true;
         return;
@@ -6087,15 +6353,20 @@
       intro.hidden = true;
       thread.hidden = false;
       var html = '';
+      /* 상담 시작 요청 중에도 내 메시지와 접수 안내 말풍선을 즉시 그린다 */
+      if (pendingStart) {
+        html += lcMsgHtml({ id: '', from: 'user', text: lcStartPending.text, attachments: [], createdAtKst: '' });
+      }
       lcMessages.forEach(function (msg) { html += lcMsgHtml(msg); });
+      if (lcShouldShowAck()) html += lcAckHtml();
       if (msgsBox && msgsBox._html !== html) {
         msgsBox.innerHTML = html;
         msgsBox._html = html;
         msgsBox.scrollTop = msgsBox.scrollHeight;
       }
       var isClosed = lcRoomStatus === 'closed';
-      if (closed) closed.hidden = !isClosed;
-      if (sendForm) sendForm.hidden = false; /* 종료된 방도 메시지를 보내면 이어서 대화(서버가 방을 다시 연다) */
+      if (closed) closed.hidden = !isClosed || pendingStart;
+      if (sendForm) sendForm.hidden = pendingStart; /* 종료된 방도 메시지를 보내면 이어서 대화(서버가 방을 다시 연다) */
       lcHydrateImages(m.root);
     }
 
@@ -6140,6 +6411,7 @@
       lcRoomGone = false;
       lcSaveMsgs();
       lcHistoryTouch();
+      lcDetectTeamReplies();
     }
 
     /* 이전 상담 목록의 해당 방 요약을 지금 대화 상태로 가볍게 동기화(서버 재조회 없이) */
@@ -6197,8 +6469,8 @@
     }
 
     function lcPollTick() {
-      if (lcPollBusy || document.hidden) return;
-      if (!lcVisible() || !lcConv || lcSending || lcRoomGone) return;
+      if (lcPollBusy || !lcConv || lcSending || lcRoomGone) return;
+      /* 탭이 백그라운드거나 상담 창을 닫아 둔 상태에서도 새 답변을 받아 알림(제목 깜빡임·소리·FAB 배지)을 띄운다 */
       lcPollBusy = true;
       var done = function () { lcPollBusy = false; };
       lcRefresh(true).then(done, done);
@@ -6263,6 +6535,9 @@
       lcSetStatus(m, t('lc.starting'));
       var btn = m.root.querySelector('[data-lc-start-btn]');
       if (btn) btn.disabled = true;
+      /* 0.3초 안에 보이도록 — 서버 응답을 기다리지 않고 내 메시지 + 접수 안내 말풍선을 먼저 그린다 */
+      lcStartPending = { text: text, at: Date.now() };
+      lcMounts.forEach(function (mm) { lcSetStatus(mm, ''); lcRenderMount(mm); });
       lcApi('', {
         action: 'chat-start',
         name: nameEl ? nameEl.value.trim() : '',
@@ -6285,6 +6560,8 @@
           lcMessages = r.data.room && Array.isArray(r.data.room.messages) ? r.data.room.messages : [];
           lcRoomStatus = r.data.room && r.data.room.status === 'closed' ? 'closed' : 'open';
           lcRoomUserType = r.data.room && r.data.room.userType ? String(r.data.room.userType) : lcResolvedUserType();
+          lcResetNotifyState();
+          lcPrimeKnownTeam();
           lcSaveMsgs();
           /* 전송 성공 시에만 상담 시작 초안을 비운다 */
           lcClearDraft(['name', 'contact', 'first']);
@@ -6295,11 +6572,15 @@
           if (auth && auth.member) lcHistoryLoad(true);
           lcFocusInput();
         } else {
+          lcStartPending = null;
+          lcMounts.forEach(function (mm) { lcRenderMount(mm); });
           lcSetStatus(m, r.status === 429 ? t('lc.errBusy') : t('lc.errNet'));
         }
       }).catch(function () {
         lcBusy = false;
         if (btn) btn.disabled = false;
+        lcStartPending = null;
+        lcMounts.forEach(function (mm) { lcRenderMount(mm); });
         lcSetStatus(m, t('lc.errNet'));
       });
     }
@@ -6361,6 +6642,7 @@
       lcAttCache = {};
       lcRoomGone = false;
       lcHistory.open = false;
+      lcResetNotifyState();
       lcSaveConv();
       lcDropMsgsCache();
       lcDraft.name = '';
@@ -6420,8 +6702,9 @@
       var fileInput = root.querySelector('[data-lc-file]');
       if (fileInput) fileInput.addEventListener('change', function () { lcHandleFiles(m, fileInput); });
       root.addEventListener('click', function (e) {
-        var btn = e.target.closest ? e.target.closest('[data-lc-new], [data-lc-new-ok], [data-lc-new-cancel], [data-lc-back], [data-lc-pend-remove], [data-lc-ut-pick], [data-lc-history], [data-lc-hist-close], [data-lc-hist-open]') : null;
+        var btn = e.target.closest ? e.target.closest('[data-lc-new], [data-lc-new-ok], [data-lc-new-cancel], [data-lc-back], [data-lc-pend-remove], [data-lc-ut-pick], [data-lc-history], [data-lc-hist-close], [data-lc-hist-open], [data-lc-notify]') : null;
         if (!btn) return;
+        if (btn.hasAttribute('data-lc-notify')) { lcEnableAlerts(); return; }
         if (btn.hasAttribute('data-lc-ut-pick')) {
           lcPick = btn.getAttribute('data-lc-ut-pick') === 'member' ? 'member' : 'visitor';
           lcSyncAuth();
@@ -6461,6 +6744,7 @@
           lcMessages = cached.msgs;
           lcRoomStatus = cached.status === 'closed' ? 'closed' : 'open';
           lcRoomUserType = cached.userType ? String(cached.userType) : 'visitor';
+          lcPrimeKnownTeam();
         }
       }
       chatMode = 'live'; /* 기본 진입은 언제나 실시간 1:1 상담 — FAQ는 헤더의 보조 버튼으로만 */
@@ -6473,7 +6757,19 @@
       lcRenderAll();
       if (lcConv) lcRefresh(true);
       window.setInterval(lcPollTick, LC_POLL_MS);
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) lcPollTick(); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) return;
+        lcPollTick();
+        if (lcVisible()) lcMarkRead();
+      });
+      /* 서비스 워커 알림 클릭 → 상담 창 열기 */
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
+          navigator.serviceWorker.addEventListener('message', function (e) {
+            if (e.data && e.data.type === 'kkultem-chat-open') { try { window.focus(); } catch (e2) {} openChat(); lcMarkRead(); }
+          });
+        }
+      } catch (e) {}
     }
 
     /* =====================================================================

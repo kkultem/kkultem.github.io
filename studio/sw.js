@@ -6,7 +6,7 @@
  *  - 설치 즉시 활성화(skipWaiting) · 이전 캐시는 activate 에서 정리
  *  - 페이지 동작이나 로그인 토큰·폼 제출에는 관여하지 않는다
  */
-var CACHE_NAME = 'kkultem-studio-v1';
+var CACHE_NAME = 'kkultem-studio-v2';
 var CORE_ASSETS = ['/studio/', '/studio/index.html', '/favicon.ico', '/apple-touch-icon.png', '/icon-512.png'];
 
 self.addEventListener('install', function (event) {
@@ -63,5 +63,23 @@ self.addEventListener('fetch', function (event) {
           return new Response('', { status: 503, statusText: 'Offline' });
         });
       })
+  );
+});
+
+/* 답변 알림 클릭 → 열려 있는 스튜디오 탭을 포커스하고 상담 창을 연다 (탭이 없으면 스튜디오를 연다) */
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (c.url && c.url.indexOf('/studio/') !== -1) {
+          if (c.postMessage) c.postMessage({ type: 'kkultem-chat-open' });
+          if (c.focus) return c.focus();
+          return;
+        }
+      }
+      return self.clients.openWindow('/studio/#feedback');
+    })
   );
 });
