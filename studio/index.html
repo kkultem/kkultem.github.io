@@ -3790,6 +3790,9 @@
      * ===================================================================== */
     var STATS_API = 'https://mathon-web.vercel.app/api/studio-stats';
     var VISITOR_KEY = 'kkultem.studio.visitor';
+    /* 주소에 ?internal=1 을 붙여 열면(= 우리 테스트·점검) 이 화면의 방문은 진짜 통계에 안 섞이고 봇·내부 카운터로만 간다 */
+    var statsInternal = false;
+    try { statsInternal = /[?&]internal=(?:1|true|yes)(?:&|$)/i.test(String(location.search || '')); } catch (e0) {}
     var statsTabSent = {};
     var statsAppSent = {};
     var statsSearchTimer = null;
@@ -3816,6 +3819,7 @@
     function sendHit(page, extra) {
       try {
         var payload = Object.assign({ action: 'hit', page: page, visitorId: getVisitorId(), lang: currentLang }, extra || {});
+        if (statsInternal) payload.internal = true;
         fetch(STATS_API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
