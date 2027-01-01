@@ -271,6 +271,8 @@
     S.updatedAt = updatedAt || S.updatedAt || '';
     saveMetaLocal();
     setStatus('synced');
+    try { if (D.bannerMode === 'restore') devHideBanner(); } catch (e) {}
+    try { devScheduleSnapshot(); } catch (e) {}
     if (S.modalOpen) renderModal();
   }
 
@@ -669,6 +671,480 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* 기기 자동 백업 (IndexedDB 7일 스냅샷 + 주 1회 파일 저장 알림)          */
+  /* ------------------------------------------------------------------ */
+
+  var IDB_NAME = 'kkultem_local_backup_v1';
+  var IDB_STORE = 'snapshots';
+  var SNAP_KEEP = 7;
+  var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  var SNOOZE_MS = 24 * 60 * 60 * 1000;
+  var BK_DEBOUNCE_MS = 1500;
+  var BK_INTERVAL_MS = 60000;
+
+  var D = {
+    dbPromise: null,
+    snapTimer: null,
+    intervalTimer: null,
+    lastRaw: null,
+    lastRawKey: '',
+    snapshots: [],
+    lastFileBackup: 0,
+    firstUseAt: 0,
+    snoozeUntil: 0,
+    bannerMode: '',
+    bannerEl: null,
+    restoreCandidate: null,
+    toastTimer: null,
+    ready: false
+  };
+
+  function devDateStr(d) {
+    var p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  function devDateLabel(dateStr) {
+    return String(dateStr || '').replace(/-/g, '.');
+  }
+
+  function devLastFileKey() { return 'kkultem_last_file_backup_' + S.app; }
+  function devFirstUseKey() { return 'kkultem_backup_start_' + S.app; }
+  function devSnoozeKey() { return 'kkultem_backup_snooze_' + S.app; }
+
+  function devOpenDB() {
+    if (D.dbPromise) return D.dbPromise;
+    D.dbPromise = new Promise(function (resolve) {
+      if (!window.indexedDB) { resolve(null); return; }
+      var req;
+      try { req = window.indexedDB.open(IDB_NAME, 1); } catch (e) { resolve(null); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        try {
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            var os = db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+            try { os.createIndex('app', 'app', { unique: false }); } catch (e) {}
+          }
+        } catch (e) {}
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { resolve(null); };
+      req.onblocked = function () { resolve(null); };
+    });
+    return D.dbPromise;
+  }
+
+  function devPut(rec) {
+    return devOpenDB().then(function (db) {
+      if (!db) return false;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(rec);
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
+          tx.onabort = function () { resolve(false); };
+        } catch (e) { resolve(false); }
+      });
+    }).catch(function () { return false; });
+  }
+
+  function devDelete(id) {
+    return devOpenDB().then(function (db) {
+      if (!db) return false;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(id);
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
+          tx.onabort = function () { resolve(false); };
+        } catch (e) { resolve(false); }
+      });
+    }).catch(function () { return false; });
+  }
+
+  function devGet(id) {
+    return devOpenDB().then(function (db) {
+      if (!db) return null;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction(IDB_STORE, 'readonly');
+          var req = tx.objectStore(IDB_STORE).get(id);
+          req.onsuccess = function () { resolve(req.result || null); };
+          tx.onerror = function () { resolve(null); };
+          tx.onabort = function () { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+    }).catch(function () { return null; });
+  }
+
+  function devList() {
+    return devOpenDB().then(function (db) {
+      if (!db) return [];
+      return new Promise(function (resolve) {
+        var rows = [];
+        try {
+          var tx = db.transaction(IDB_STORE, 'readonly');
+          var os = tx.objectStore(IDB_STORE);
+          var range = null;
+          try { range = window.IDBKeyRange.bound(S.app + '|', S.app + '|~'); } catch (e) { range = null; }
+          var req = range ? os.openCursor(range) : os.getAll();
+          req.onsuccess = function () {
+            if (range) {
+              var c = req.result;
+              if (c) { if (c.value && c.value.app === S.app) rows.push(c.value); c.continue(); }
+            } else {
+              var all = req.result || [];
+              for (var i = 0; i < all.length; i++) { if (all[i] && all[i].app === S.app) rows.push(all[i]); }
+            }
+          };
+          tx.oncomplete = function () { resolve(rows); };
+          tx.onerror = function () { resolve(rows); };
+          tx.onabort = function () { resolve(rows); };
+        } catch (e) { resolve(rows); }
+      });
+    }).catch(function () { return []; });
+  }
+
+  function devSort(rows) {
+    rows.sort(function (a, b) {
+      var c = String(b.date || '').localeCompare(String(a.date || ''));
+      return c !== 0 ? c : (Number(b.savedAt) || 0) - (Number(a.savedAt) || 0);
+    });
+    return rows;
+  }
+
+  function devRefreshSnapshots() {
+    return devList().then(function (rows) {
+      rows = devSort(rows);
+      var seen = {};
+      D.snapshots = [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (seen[r.date]) continue;
+        seen[r.date] = 1;
+        D.snapshots.push({ id: r.id, date: r.date, savedAt: r.savedAt, bytes: r.bytes || 0 });
+      }
+      if (D.snapshots.length > SNAP_KEEP) D.snapshots = D.snapshots.slice(0, SNAP_KEEP);
+      return rows;
+    });
+  }
+
+  function devPrune(rows) {
+    rows = devSort(rows || []);
+    var seen = {};
+    var keep = [];
+    for (var i = 0; i < rows.length; i++) {
+      if (seen[rows[i].date]) continue;
+      seen[rows[i].date] = 1;
+      keep.push(rows[i]);
+    }
+    var remove = keep.slice(SNAP_KEEP);
+    if (!remove.length) return Promise.resolve();
+    return Promise.all(remove.map(function (r) { return devDelete(r.id); })).then(function () {
+      return devRefreshSnapshots();
+    });
+  }
+
+  function devScheduleSnapshot() {
+    if (!config || !S.app) return;
+    if (D.snapTimer) clearTimeout(D.snapTimer);
+    D.snapTimer = setTimeout(function () {
+      D.snapTimer = null;
+      devTakeSnapshot('auto');
+    }, BK_DEBOUNCE_MS);
+  }
+
+  function devTakeSnapshot(reason) {
+    if (!config || !S.app) return Promise.resolve(false);
+    if (S.seeded) return Promise.resolve(false);
+    var raw = lsGet(config.storeKey);
+    if (!raw) return Promise.resolve(false);
+    var now = new Date();
+    var date = devDateStr(now);
+    var id = S.app + '|' + date;
+    if (reason === 'auto' && D.lastRaw === raw && D.lastRawKey === id) return Promise.resolve(true);
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return Promise.resolve(false); }
+    var rec = { id: id, app: S.app, date: date, savedAt: now.getTime(), storeKey: config.storeKey, bytes: raw.length, data: data };
+    D.lastRaw = raw;
+    D.lastRawKey = id;
+    return devPut(rec).then(function (ok) {
+      if (!ok) return false;
+      return devRefreshSnapshots();
+    }).then(function () {
+      return devList();
+    }).then(function (rows) {
+      return devPrune(rows || []);
+    }).then(function () {
+      if (S.modalOpen) renderModal();
+      return true;
+    }).catch(function () { return false; });
+  }
+
+  /* ---- 배너 UI ---- */
+
+  function devEnsureBanner() {
+    if (D.bannerEl) return D.bannerEl;
+    var el = document.createElement('div');
+    el.id = 'ksDevBanner';
+    el.className = 'ks-banner';
+    el.hidden = true;
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-kdb]') : null;
+      if (!t) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var act = t.getAttribute('data-kdb');
+      if (act === 'restore-yes') devRestoreCandidate();
+      else if (act === 'banner-close') devHideBanner();
+      else if (act === 'save-now') devDownloadFile();
+      else if (act === 'save-later') devSnoozeWeekly();
+    });
+    document.body.appendChild(el);
+    D.bannerEl = el;
+    return el;
+  }
+
+  function devHideBanner() {
+    D.bannerMode = '';
+    if (D.toastTimer) { clearTimeout(D.toastTimer); D.toastTimer = null; }
+    if (D.bannerEl) { D.bannerEl.hidden = true; D.bannerEl.innerHTML = ''; }
+  }
+
+  function devShowBanner(mode, extra) {
+    if (mode === 'weekly' && D.bannerMode) return;
+    var el = devEnsureBanner();
+    D.bannerMode = mode;
+    var closeBtn = '<button type="button" class="ks-banner-x" data-kdb="banner-close" aria-label="' + esc(L('닫기', 'Close')) + '">×</button>';
+    var h = '';
+    if (mode === 'restore') {
+      var d = devDateLabel(extra && extra.date);
+      h += closeBtn
+        + '<div class="ks-banner-txt">💾 ' + esc(L('이전 기기 백업(' + d + ')이 있어요. 복원할까요?', 'A previous device backup (' + d + ') is available. Restore it?')) + '</div>'
+        + '<div class="ks-banner-btns">'
+        + '<button type="button" class="ks-btn ks-sm" data-kdb="banner-close">' + esc(L('괜찮아요', 'No thanks')) + '</button>'
+        + '<button type="button" class="ks-btn ks-sm ks-primary" data-kdb="restore-yes">' + esc(L('복원', 'Restore')) + '</button>'
+        + '</div>';
+    } else if (mode === 'weekly') {
+      h += closeBtn
+        + '<div class="ks-banner-txt">💾 ' + esc(L('7일이 지났어요. 안전한 기기 백업 파일을 저장할까요?', '7 days have passed. Save a safe device backup file?')) + '</div>'
+        + '<div class="ks-banner-btns">'
+        + '<button type="button" class="ks-btn ks-sm" data-kdb="save-later">' + esc(L('다음에', 'Later')) + '</button>'
+        + '<button type="button" class="ks-btn ks-sm ks-primary" data-kdb="save-now">' + esc(L('지금 저장', 'Save now')) + '</button>'
+        + '</div>';
+    } else {
+      h += '<div class="ks-banner-txt">' + esc(extra || '') + '</div>';
+    }
+    el.innerHTML = h;
+    el.hidden = false;
+    if (mode === 'toast') {
+      if (D.toastTimer) clearTimeout(D.toastTimer);
+      D.toastTimer = setTimeout(function () {
+        D.toastTimer = null;
+        if (D.bannerMode === 'toast') devHideBanner();
+      }, 3200);
+    }
+  }
+
+  /* ---- 복원 ---- */
+
+  function devApplyData(data) {
+    if (data === null || data === undefined) return;
+    S.applying = true;
+    try {
+      lsSetRaw(config.storeKey, JSON.stringify(data));
+      if (typeof config.applyRemote === 'function') config.applyRemote(data);
+    } catch (e) {
+      /* ignore */
+    } finally {
+      S.applying = false;
+    }
+    S.seeded = false;
+    D.lastRaw = null;
+    D.lastRawKey = '';
+    try { markDirty(); } catch (e) {}
+    devScheduleSnapshot();
+  }
+
+  function devCheckRestore() {
+    if (!config) return;
+    return devRefreshSnapshots().then(function (rows) {
+      if (!rows || !rows.length) return;
+      if (lsGet(config.storeKey) && !S.seeded) return;
+      var latest = rows[0];
+      D.restoreCandidate = { id: latest.id, date: latest.date, savedAt: latest.savedAt };
+      devShowBanner('restore', D.restoreCandidate);
+    }).catch(function () {});
+  }
+
+  function devRestoreCandidate() {
+    var c = D.restoreCandidate;
+    D.restoreCandidate = null;
+    devHideBanner();
+    if (!c) return;
+    devGet(c.id).then(function (rec) {
+      if (!rec || !rec.data) {
+        devShowBanner('toast', L('복원할 백업을 찾지 못했어요.', 'Could not find the backup to restore.'));
+        return;
+      }
+      devApplyData(rec.data);
+      S.note = L('기기 백업(' + devDateLabel(rec.date) + ')에서 복원했어요.', 'Restored from the device backup (' + devDateLabel(rec.date) + ').');
+      devShowBanner('toast', '✅ ' + S.note);
+      if (S.modalOpen) renderModal();
+    });
+  }
+
+  function devRestoreById(id) {
+    if (!id) return;
+    devTakeSnapshot('pre-restore').then(function () {
+      return devGet(id);
+    }).then(function (rec) {
+      S.view = 'main';
+      if (!rec || !rec.data) {
+        S.note = L('스냅샷을 찾지 못했어요.', 'Could not find that snapshot.');
+        if (S.modalOpen) renderModal();
+        return;
+      }
+      devApplyData(rec.data);
+      S.note = L('기기 백업(' + devDateLabel(rec.date) + ')에서 복원했어요.', 'Restored from the device backup (' + devDateLabel(rec.date) + ').');
+      if (S.modalOpen) renderModal();
+    });
+  }
+
+  /* ---- 파일 저장(주 1회 알림) ---- */
+
+  function devDownloadFile() {
+    var raw = lsGet(config.storeKey);
+    var data = null;
+    if (raw) { try { data = JSON.parse(raw); } catch (e) { data = null; } }
+    if (data === null) {
+      devShowBanner('toast', L('저장할 데이터가 없어요.', 'There is no data to save.'));
+      return false;
+    }
+    var now = new Date();
+    var date = devDateStr(now);
+    var label = APP_LABEL[S.app] ? (S.lang === 'en' ? APP_LABEL[S.app].en : APP_LABEL[S.app].ko) : S.app;
+    var payload = { app: S.app, appName: label, kind: 'device-file', exportedAt: now.toISOString(), date: date, data: data };
+    try {
+      var blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = S.app + '-backup-' + date + '.json';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 600);
+    } catch (e) {
+      devShowBanner('toast', L('파일 저장에 실패했어요.', 'Could not save the file.'));
+      return false;
+    }
+    D.lastFileBackup = now.getTime();
+    lsSetRaw(devLastFileKey(), String(D.lastFileBackup));
+    D.snoozeUntil = 0;
+    lsRemoveRaw(devSnoozeKey());
+    devHideBanner();
+    devShowBanner('toast', '✅ ' + L('백업 파일을 저장했어요.', 'Backup file saved.'));
+    if (S.modalOpen) renderModal();
+    return true;
+  }
+
+  function devSnoozeWeekly() {
+    D.snoozeUntil = Date.now() + SNOOZE_MS;
+    lsSetRaw(devSnoozeKey(), String(D.snoozeUntil));
+    devHideBanner();
+  }
+
+  function devMaybeWeekly() {
+    if (!config || !S.app) return;
+    if (D.bannerMode) return;
+    if (S.seeded) return;
+    var raw = lsGet(config.storeKey);
+    if (!raw) return;
+    var now = Date.now();
+    var snooze = Number(lsGet(devSnoozeKey())) || 0;
+    if (snooze > now) return;
+    var last = Number(lsGet(devLastFileKey())) || 0;
+    if (!last) last = D.firstUseAt || 0;
+    if (!last) return;
+    if (now - last < WEEK_MS) return;
+    devShowBanner('weekly');
+  }
+
+  function devIntervalTick() {
+    if (!config || !S.app) return;
+    if (document.visibilityState && document.visibilityState !== 'visible') return;
+    var raw = lsGet(config.storeKey);
+    if (raw && !S.seeded) {
+      var id = S.app + '|' + devDateStr(new Date());
+      if (raw !== D.lastRaw || D.lastRawKey !== id) devTakeSnapshot('interval');
+    }
+    devMaybeWeekly();
+  }
+
+  /* ---- 모달용 UI ---- */
+
+  function devSummaryHTML() {
+    var n = D.snapshots.length || 0;
+    var latest = D.snapshots[0] || null;
+    var lastFile = D.lastFileBackup ? fmtTime(new Date(D.lastFileBackup).toISOString()) : L('아직 없음', 'None yet');
+    var h = '';
+    h += '<div class="ks-sec-title"><span>💾 ' + L('기기 자동 백업', 'Device auto backup') + '</span><small>' + L('최근 7일 보관', '7 days kept') + '</small></div>';
+    h += '<div class="ks-card">'
+      + '<dl class="ks-grid">'
+      + '<div><dt>' + L('기기 백업', 'Device backups') + '</dt><dd>' + esc(L(n + '일치 보관됨', n + ' day' + (n === 1 ? '' : 's') + ' kept')) + '</dd></div>'
+      + '<div><dt>' + L('최근 파일 저장', 'Last file save') + '</dt><dd>' + esc(lastFile) + '</dd></div>'
+      + '<div><dt>' + L('최근 스냅샷', 'Latest snapshot') + '</dt><dd>' + esc(latest ? fmtTime(new Date(latest.savedAt).toISOString()) : '-') + '</dd></div>'
+      + '</dl>'
+      + '<div class="ks-actions" style="margin:8px 0 0">'
+      + '<button type="button" class="ks-btn ks-soft ks-sm" data-ks="dev-export">' + L('백업 파일 저장', 'Save backup file') + '</button>'
+      + '<button type="button" class="ks-btn ks-sm" data-ks="dev-restore-ask"' + (n ? '' : ' disabled') + '>' + L('스냅샷 복원', 'Restore snapshot') + '</button>'
+      + '</div>'
+      + '</div>';
+    return h;
+  }
+
+  function devRestoreListHTML() {
+    var h = '';
+    if (S.note) h += '<p class="ks-note">' + esc(S.note) + '</p>';
+    h += '<p class="ks-lead">' + L('어떤 기기 백업으로 되돌릴까요? 지금 데이터도 오늘 스냅샷에 남아요.', 'Which device backup should be restored? Today\'s snapshot keeps your current data too.') + '</p>';
+    if (!D.snapshots.length) {
+      h += '<p class="ks-empty">' + L('보관된 기기 백업이 없어요.', 'No device backups kept yet.') + '</p>';
+    } else {
+      h += '<ul class="ks-bk-list">';
+      D.snapshots.forEach(function (s) {
+        h += '<li class="ks-bk">'
+          + '<span class="ks-kind ks-kind-auto">' + esc(devDateLabel(s.date)) + '</span>'
+          + '<span class="ks-bk-meta"><b>' + esc(fmtTime(new Date(s.savedAt).toISOString())) + '</b>' + esc(fmtKb(s.bytes)) + '</span>'
+          + '<span class="ks-bk-btns"><button type="button" class="ks-btn ks-sm ks-soft" data-ks="dev-restore-do" data-id="' + esc(s.id) + '">' + L('복원', 'Restore') + '</button></span>'
+          + '</li>';
+      });
+      h += '</ul>';
+    }
+    h += '<div class="ks-actions"><button type="button" class="ks-btn" data-ks="dev-restore-cancel">' + L('취소', 'Cancel') + '</button></div>';
+    return h;
+  }
+
+  function devInit() {
+    if (D.ready) return;
+    D.ready = true;
+    D.firstUseAt = Number(lsGet(devFirstUseKey())) || 0;
+    if (!D.firstUseAt) {
+      D.firstUseAt = Date.now();
+      lsSetRaw(devFirstUseKey(), String(D.firstUseAt));
+    }
+    D.lastFileBackup = Number(lsGet(devLastFileKey())) || 0;
+    if (!S.seeded && lsGet(config.storeKey)) devScheduleSnapshot();
+    setTimeout(function () { try { devCheckRestore(); } catch (e) {} }, 500);
+    setTimeout(function () { try { devMaybeWeekly(); } catch (e) {} }, 1400);
+    if (D.intervalTimer) clearInterval(D.intervalTimer);
+    D.intervalTimer = setInterval(devIntervalTick, BK_INTERVAL_MS);
+  }
+
+  /* ------------------------------------------------------------------ */
   /* UI — 스타일                                                          */
   /* ------------------------------------------------------------------ */
 
@@ -729,7 +1205,15 @@
       + '.ks-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}'
       + '.ks-conflict-box{border:1px solid #e3e8f0;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#f8fafc}'
       + '.ks-conflict-box b{display:block;font-size:13px;margin-bottom:2px}'
-      + '.ks-conflict-box span{font-size:12px;color:#475569;font-weight:600}';
+      + '.ks-conflict-box span{font-size:12px;color:#475569;font-weight:600}'
+      + '.ks-banner{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9998;width:calc(100% - 24px);max-width:430px;background:#0f172a;color:#f8fafc;border-radius:16px;box-shadow:0 16px 40px -12px rgba(15,23,42,.55);padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;line-height:1.4;text-align:left;box-sizing:border-box}'
+      + '.ks-banner[hidden]{display:none}'
+      + '.ks-banner *{box-sizing:border-box}'
+      + '.ks-banner-txt{font-weight:700;padding-right:20px;overflow-wrap:anywhere}'
+      + '.ks-banner-x{position:absolute;top:6px;right:8px;width:26px;height:26px;border-radius:8px;border:0;background:rgba(255,255,255,.12);color:#e2e8f0;font-size:15px;font-weight:700;cursor:pointer;line-height:1}'
+      + '.ks-banner-btns{display:flex;gap:6px;justify-content:flex-end}'
+      + '.ks-banner .ks-btn{background:#1e293b;border-color:#475569;color:#e2e8f0}'
+      + '.ks-banner .ks-btn.ks-primary{background:#4f46e5;border-color:#4f46e5;color:#fff}';
     var st = document.createElement('style');
     st.id = 'ks-style';
     st.textContent = css;
@@ -863,6 +1347,7 @@
   }
 
   function modalBodyHTML() {
+    if (S.view === 'devrestore') return devRestoreListHTML();
     var h = '';
     if (S.note) h += '<p class="ks-note">' + esc(S.note) + '</p>';
     if (!S.token) {
@@ -879,6 +1364,7 @@
         + '</form>'
         + '<div class="ks-row"><a class="ks-link" href="../../studio/" target="_blank" rel="noopener">' + L('계정이 없어요? KKULTEM Studio에서 무료로 시작 →', 'No account yet? Start free on KKULTEM Studio →') + '</a></div>'
         + '<p class="ks-fine">' + L('무료 체험·베타 구간은 공용 클라우드 저장 용량 한도 내에서 텍스트·예약·정산 데이터 위주로 동기화됩니다. 큰 원본 사진이 많은 경우 기기 저장/JSON 백업을 함께 이용해 주세요.', 'During the free trial and beta, text, booking and settlement data sync within the shared cloud storage limit. If you store many large photos, use local storage and JSON backups as well.') + '</p>';
+      h += devSummaryHTML();
       return h;
     }
     if (S.view === 'conflict' && S.conflict) {
@@ -928,6 +1414,7 @@
     h += '<div class="ks-sec-title"><span>' + L('최근 백업', 'Recent backups') + '</span><small>' + L('최대 5개 자동 유지', 'Latest 5 kept') + '</small></div>';
     h += backupsHTML();
     h += '<p class="ks-fine">' + L('무료 체험·베타 구간은 공용 클라우드 저장 용량 한도 내에서 텍스트·예약·정산 데이터 위주로 동기화됩니다. 큰 원본 사진이 많은 경우 기기 저장/JSON 백업을 함께 이용해 주세요.', 'During the free trial and beta, text, booking and settlement data sync within the shared cloud storage limit. If you store many large photos, use local storage and JSON backups as well.') + '</p>';
+    h += devSummaryHTML();
     return h;
   }
 
@@ -949,6 +1436,9 @@
     overlayEl.hidden = false;
     renderModal();
     if (S.token && S.status !== 'conflict') doPull(true);
+    try {
+      devRefreshSnapshots().then(function () { if (S.modalOpen) renderModal(); });
+    } catch (e) {}
   }
 
   function closeModal() {
@@ -984,6 +1474,10 @@
     if (action === 'delete') { doDeleteBackup(id); return; }
     if (action === 'use-server') { resolveUseServer(); return; }
     if (action === 'use-local') { resolveUseLocal(); return; }
+    if (action === 'dev-export') { devDownloadFile(); return; }
+    if (action === 'dev-restore-ask') { S.view = 'devrestore'; S.note = ''; renderModal(); return; }
+    if (action === 'dev-restore-cancel') { S.view = 'main'; renderModal(); return; }
+    if (action === 'dev-restore-do') { devRestoreById(id); return; }
   }
 
   /* ------------------------------------------------------------------ */
@@ -993,6 +1487,7 @@
   function onStorageWrite(key) {
     if (!config) return;
     if (key === config.storeKey) {
+      try { devScheduleSnapshot(); } catch (e) {}
       if (S.applying) return;
       markDirty();
       return;
@@ -1038,8 +1533,10 @@
 
   function bindEvents() {
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) checkNow();
+      if (!document.hidden) { checkNow(); try { devMaybeWeekly(); } catch (e) {} }
+      else { try { devTakeSnapshot('hidden'); } catch (e) {} }
     });
+    window.addEventListener('pagehide', function () { try { devTakeSnapshot('pagehide'); } catch (e) {} });
     window.addEventListener('focus', function () { checkNow(); });
     window.addEventListener('online', function () {
       if (S.status === 'offline') setStatus(S.token ? 'syncing' : 'local');
@@ -1051,8 +1548,9 @@
     window.addEventListener('storage', function (e) {
       if (!e) return;
       if (e.key === TOKEN_KEY) onStorageWrite(TOKEN_KEY);
-      else if (e.key === config.storeKey && e.newValue && e.newValue !== e.oldValue && S.token && !S.applying) {
-        markDirty();
+      else if (e.key === config.storeKey && e.newValue && e.newValue !== e.oldValue) {
+        try { devScheduleSnapshot(); } catch (err) {}
+        if (S.token && !S.applying) markDirty();
       } else if (e.key === config.langKey) {
         S.lang = readLang();
         renderBadge();
@@ -1106,6 +1604,8 @@
     if (S.pollTimer) clearInterval(S.pollTimer);
     S.pollTimer = setInterval(pollTick, POLL_MS);
 
+    try { devInit(); } catch (e) {}
+
     window.KKULTEM_SYNC.__ready = true;
     window.KKULTEM_SYNC.__state = function () {
       return {
@@ -1113,11 +1613,17 @@
         seeded: S.seeded, status: S.status, clientId: S.clientId, lastSyncAt: S.lastSyncAt,
         backups: S.backups.map(function (b) { return { id: b.id, kind: b.kind, rev: b.rev, createdAt: b.createdAt, sizeBytes: b.sizeBytes }; }),
         conflict: S.conflict ? { serverRev: S.conflict.serverRev, serverUpdatedAt: S.conflict.serverUpdatedAt } : null,
-        modalOpen: S.modalOpen, view: S.view, lang: S.lang
+        modalOpen: S.modalOpen, view: S.view, lang: S.lang,
+        deviceBackup: {
+          snapshots: D.snapshots.map(function (s) { return { id: s.id, date: s.date, savedAt: s.savedAt, bytes: s.bytes }; }),
+          lastFileBackup: D.lastFileBackup, firstUseAt: D.firstUseAt,
+          banner: D.bannerMode
+        }
       };
     };
     window.KKULTEM_SYNC.__pull = function () { return doPull(false); };
     window.KKULTEM_SYNC.__push = function () { return doPush(S.rev, false); };
+    window.KKULTEM_SYNC.__snap = function (reason) { return devTakeSnapshot(reason || 'manual'); };
   }
 
   window.KKULTEM_SYNC = window.KKULTEM_SYNC || {};
