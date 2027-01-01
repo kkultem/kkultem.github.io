@@ -1,0 +1,70 @@
+# KKULTEM
+
+> KKULTEM is an independent software studio. It publishes kkultem Picks — 16 free browser-based calculators and practical web tools in 11 languages — and KKULTEM Studio — 23 industry-specific shop management web apps for small business owners, with a 7-day free trial (US$2.9/month or KRW 3,900/month).
+
+Everything listed here is public at https://kkultem.github.io/. The calculators are free, need no account, and run entirely in the browser: values you type are never sent to a server. The KKULTEM Studio apps open from a single link with nothing to install, sync live across tablet, PC and phone, and produce A4-ready settlement PDFs.
+
+Site language: the root pages are Korean (https://kkultem.github.io/) and the English site is https://kkultem.github.io/en/. The Studio site has an English mode at https://kkultem.github.io/studio/?lang=en.
+
+## kkultem Picks — Free Calculators & Web Tools
+
+> 16 free calculators for salary, tax, housing, savings, travel, imports, electricity, cars and family benefits in Korea. Korean hub: https://kkultem.github.io/ · English hub: https://kkultem.github.io/en/ · Every calculator is also localized under /es/, /fr/, /de/, /pt/, /ja/, /zh/, /hi/, /id/ and /ar/ (11 languages in total), for example https://kkultem.github.io/ja/parental-leave-calc/. The Korean version of each calculator sits at the same path without /en/.
+
+- [2026 Salary Take-Home Pay Calculator](https://kkultem.github.io/en/salary-calc/): Monthly take-home pay from the 2026 four-insurance rates and the National Tax Service withholding table.
+- [MVNO Real Total Cost Calculator](https://kkultem.github.io/en/mvno-calc/): Compares a short-term promo plan, a lifetime-discount plan and your current carrier by real cost over 1 and 2 years.
+- [Travel Budget Calculator](https://kkultem.github.io/en/travel-calc/): Flights, hotels, food, tours and a buffer for 38 popular destinations — total and per person.
+- [Korea Customs & VAT Calculator](https://kkultem.github.io/en/customs-calc/): Korea's duty-free limits (US$200 US, $150 other, $800 trip entry), duty by item and 10% VAT.
+- [2026 Severance & Unemployment Benefit Calculator](https://kkultem.github.io/en/severance-calc/): Statutory severance pay after retirement income tax, plus an estimate of 2026 unemployment benefit on one screen.
+- [Loan Repayment & Interest Calculator](https://kkultem.github.io/en/loan-calc/): Monthly payment and total interest for equal-payment, equal-principal and interest-only loans, a yearly schedule, and early-repayment savings.
+- [Hourly Wage Calculator 2027](https://kkultem.github.io/en/hourly-calc/): Weekly, monthly and yearly pay from an hourly rate — 2027 minimum wage, weekly holiday pay, overtime at 1.5×, four-insurance deductions, and a reverse mode from a target monthly pay.
+- [Savings & Compound Interest Calculator 2027](https://kkultem.github.io/en/savings-calc/): Monthly deposits or a lump sum, simple or monthly compound interest, 15.4% interest income tax, after-tax maturity value, and a goal-to-monthly-deposit reverse calculation.
+- [Rent vs Deposit & Lease Conversion Calculator 2027](https://kkultem.github.io/en/jeonse-calc/): Deposit ↔ monthly rent conversion with the legal 5.25% cap, and a comparison of jeonse loan interest against monthly rent.
+- [Freelance Take-Home, Quote & Annual Tax Calculator 2027](https://kkultem.github.io/en/freelance-tax-calc/): Take-home after 3.3% withholding, the quote needed for a target take-home (10% VAT separate), and a rough annual income tax estimate.
+- [Margin, VAT & Platform Fee Calculator 2027](https://kkultem.github.io/en/margin-vat-calc/): Net profit, margin rate, markup and break-even ROAS after VAT, platform fees, cost, shipping and ads — and the price needed for a target margin.
+- [Electricity Bill & Appliance Cost Calculator 2027](https://kkultem.github.io/en/electricity-calc/): Korea residential progressive tariff (low and high voltage), climate and fuel adjustment charges, VAT and fund levy, welfare discounts, and the added cost of an appliance by wattage.
+- [Car Cost, Ownership Tax & Fuel vs EV Calculator 2027](https://kkultem.github.io/en/car-cost-calc/): Annual car tax by engine displacement, local education tax, EV flat tax, age reduction, January prepayment discount, fuel vs charging cost, and the petrol-vs-EV break-even year.
+- [Income Tax Refund & Deduction Calculator 2027](https://kkultem.github.io/en/tax-refund-calc/): Expected year-end tax refund from earned-income and dependant deductions, four insurances, card spending over 25%, pension and IRP, rent, medical, education and donations, plus 10% local income tax.
+- [Property Acquisition Tax & Brokerage Fee Calculator 2027](https://kkultem.github.io/en/property-tax-calc/): Acquisition tax (1–3%, or 8%/12% for multiple homes and corporations), local education tax, rural special tax, the legal cap on broker fees, and stamp tax, scrivener and registration costs.
+- [Parental Leave Pay & Birth Leave Calculator 2027](https://kkultem.github.io/en/parental-leave-calc/): Month-by-month parental leave pay (₩2.5M / ₩2.0M / ₩1.6M caps, ₩700,000 floor), 6+6 couple leave, single-parent rules, 90-day maternity leave and 20-day spouse leave.
+
+## KKULTEM Studio — Shop Management Web Apps (23 industries)
+
+> Simple browser-based management apps for small shop owners, one app per industry. Each opens from a link (nothing to install), works on a counter tablet, PC or phone with live sync, and covers the daily work: booking and intake, customer and job records, work boards, payments, and A4-ready settlement PDFs. Inventory management with supplier auto-ordering and receiving checks is built in. Every app starts with a 7-day free trial that needs no card; after that US$2.9/month (US$29/year) outside Korea, or KRW 3,900/month (KRW 39,000/year) in Korea. An optional first-time setup add-on is US$25.
+
+- [KKULTEM Studio](https://kkultem.github.io/studio/?lang=en): Product home — overview, all 23 apps, pricing, support and live chat (English available with the EN switch or ?lang=en).
+- [Restaurant Stock OS](https://kkultem.github.io/apps/restorder/): Restaurant and bar stock and ordering — auto or manual orders grouped by supplier, copy or text order sheets, receiving checks with short-delivery re-requests, price-rise alerts.
+- [Laundry OS](https://kkultem.github.io/apps/laundry/): Laundry and alterations — condition check with signed intake receipt, work and pickup board, pickup reminders, A4 settlement report, stock and supplier ordering.
+- [Car Care OS](https://kkultem.github.io/apps/carcare/): Tinting, wash and detailing — 6-side damage map with signature, work and pickup board, digital warranties with check-ups, wash passes, A4 settlement report.
+- [Beauty OS](https://kkultem.github.io/apps/beauty/): Nail, lash and skin studios — deposits and no-show history, treatment charts with patch-test consent and e-signature, pass deduction and refund calculation, A4 settlement report.
+- [Pet Care OS](https://kkultem.github.io/apps/pet/): Grooming, pet hotel and daycare — vaccine expiry warnings, skin and matting check with consent, hotel log and daycare check-in/out, pass refunds, A4 settlement report.
+- [Field Service OS](https://kkultem.github.io/apps/field/): AC cleaning, repair and home service — visit schedule and site status board, quote with signed approval, extra-work pre-approval, warranty D-day and contracts, A4 settlement report.
+- [Fitness OS](https://kkultem.github.io/apps/fitness/): Pilates, PT and yoga studios — class and attendance board with waitlist, passes with auto-deduction and early-termination refund calculator, injury charts with e-signed consent, instructor pay report.
+- [Flower & Cake OS](https://kkultem.github.io/apps/flower/): Florists, custom cakes and dessert studios — pickup and delivery time board, custom order sheets with lettering preview and allergy checks, cancellation and refund calculator, anniversary CRM, A4 production and settlement sheets.
+- [Photo Studio OS](https://kkultem.github.io/apps/photo/): Photo studios and self studios — shoot and room booking board, contract with portrait consent and e-signature, select · retouch · print pipeline, refund calculator, A4 settlement report.
+- [Stay OS](https://kkultem.github.io/apps/stay/): Pensions, guesthouses and rental homes — room and booking board with double-booking alerts, check-in with options and e-sign, cleaning and facility checklist, refund calculator, platform fee settlement.
+- [Tutor OS](https://kkultem.github.io/apps/tutor/): Tutoring centres, study rooms and private lessons — today's lessons and attendance board with make-ups, student and lesson logs, tuition billing, refund calculator, A4 settlement report.
+- [Cafe & Bistro OS](https://kkultem.github.io/apps/cafe/): Cafes, bakeries and small restaurants — daily opening and closing checks with temperature warnings, menu cost and delivery margin, staff shifts and weekly allowance payslips, use-by stock and cash settlement.
+- [Hair Salon OS](https://kkultem.github.io/apps/hair/): Hair salons and barbers — designer booking time board, treatment charts and formulas with e-signed consent, prepaid passes and mid-term refunds, designer incentive and withholding settlement.
+- [Repair Shop OS](https://kkultem.github.io/apps/repair/): Phone, laptop and appliance repair — repair status board, 12-point check with photos and signed intake, quote and extra-work approval, parts stock, warranty and unclaimed-item alerts, A4 settlement report.
+- [Space Rental OS](https://kkultem.github.io/apps/space/): Study cafes, coworking spaces and practice rooms — space and seat status board, 8-point in/out check with signed use sheet, pass expiry and mid-term refunds, deposit and lost-item tracking, A4 settlement report.
+- [Workshop OS](https://kkultem.github.io/apps/workshop/): One-day classes and experience studios — class board with seats and one-tap stages, signed safety consent and work photos, cancellation and mid-term refund calculator, channel margin and stock, A4 settlement report.
+- [Rental Shop OS](https://kkultem.github.io/apps/rental/): Camera, camping, event AV and instrument rental — 7-stage rental board with overdue badges, accessory checklist with photos and e-signature, deposit deduction and late-fee calculator, gear service tracking, A4 settlement report.
+- [Bike Shop OS](https://kkultem.github.io/apps/bike/): Bike, e-bike and kick scooter repair and rental — 8-stage service and rental board, 10-point safety check with e-signed consent, quote and extra approval, deposit and late fees, A4 settlement report.
+- [Dojo OS](https://kkultem.github.io/apps/dojo/): Taekwondo, martial arts and PT gyms — attendance, shuttle and group board, guardian consents with e-signature, belt and promotion exam records, tuition and three-option refund calculator, gear stock, A4 settlement report.
+- [Property OS](https://kkultem.github.io/apps/property/): Rental and building management — unit board with one-tap status, lease-end notice window and 5% increase cap calculator, rent collection and late fees, utility allocation and A4 invoices, deposit deduction settlement and repair tickets.
+- [Seller OS](https://kkultem.github.io/apps/seller/): Online sellers on Smart Store, marketplaces, own stores, Shopify and Etsy — orders, shipping and CS board, margin · ROAS · break-even calculator, return and exchange decisions, SKU stock and supplier purchase orders, A4 settlement report.
+- [Agency OS](https://kkultem.github.io/apps/agency/): Video production and content agencies — project and delivery pipeline board, quote and revision limit with e-signed contract, extra-revision approval log, crew withholding and licence expiry D-day, retainer tracking, A4 settlement report.
+- [Optical OS](https://kkultem.github.io/apps/optical/): Optical shops, dental labs and optical labs — job board with one-tap stages, prescription and lab order card (SPH · CYL · AXIS · ADD · PD) compared with the previous prescription, contact lens lot expiry and supplier orders, deposit and refund calculator, A4 settlement report.
+
+## Contact
+
+- Email: kkultem.studio@gmail.com
+- Customer support: https://kkultem.github.io/studio/ (support and live chat)
+
+## Pages
+
+- [About kkultem Picks](https://kkultem.github.io/about.html)
+- [KKULTEM Studio terms](https://kkultem.github.io/studio/terms.html)
+- [KKULTEM Studio privacy policy](https://kkultem.github.io/studio/privacy.html)
+- [KKULTEM Studio refund policy](https://kkultem.github.io/studio/refund.html)
+- [Sitemap](https://kkultem.github.io/sitemap.xml)
