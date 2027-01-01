@@ -833,6 +833,14 @@
     .lc-chip img { width: 30px; height: 30px; object-fit: cover; border-radius: 6px; display: block; }
     .lc-chip-n { max-width: 110px; font-size: 11px; font-weight: 650; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lc-chip-x { width: 22px; height: 22px; border: 0; border-radius: 6px; background: #F1F3F7; color: var(--ink-3); font-size: 13px; line-height: 1; cursor: pointer; flex: none; }
+    .lc-ut { margin: 0 0 12px; }
+    .lc-ut-badge { display: flex; align-items: center; width: fit-content; max-width: 100%; margin: 0 0 7px; padding: 4px 10px; border-radius: 999px; background: var(--indigo-50); border: 1px solid #DDE2FF; color: #2B2A72; font-size: 11.5px; font-weight: 750; line-height: 1.35; }
+    .lc-ut-badge span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lc-ut-toggle { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #EEF1F7; }
+    .lc-ut-btn { flex: 1; min-width: 0; height: 36px; border: 0; border-radius: 9px; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 750; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+    .lc-ut-btn[aria-pressed="true"] { background: #fff; color: var(--indigo); box-shadow: 0 1px 3px rgba(10,13,20,.14); }
+    .lc-ut-chip { flex: none; display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; background: var(--indigo-50); color: var(--indigo); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .lc-ut-chip.is-visitor { background: #F1F3F7; color: var(--ink-3); }
 
     /* ===== 회원 (로그인 · 마이페이지 · 세팅 가이드) ===== */
     .auth-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 750; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; flex: none; box-shadow: var(--shadow-sm); transition: border-color .2s, background .2s, color .2s; }
@@ -2670,7 +2678,9 @@
         'lc.inputPh': '메시지를 입력해 주세요…', 'lc.inputAria': '메시지 입력',
         'lc.attAria': '사진 첨부', 'lc.attPhotoOnly': '사진(JPG·PNG·WEBP·GIF)만 첨부할 수 있어요.', 'lc.attMax': '사진은 최대 3장까지 첨부할 수 있어요.',
         'lc.closedNote': '상담이 종료됐어요. 새 상담으로 다시 시작할 수 있어요.',
-        'lc.errNet': '연결하지 못했어요. 잠시 후 다시 시도해 주세요.', 'lc.errBusy': '잠시 후 다시 시도해 주세요.', 'lc.errRoomGone': '상담방이 만료됐어요. 새 상담을 시작해 주세요.'
+        'lc.errNet': '연결하지 못했어요. 잠시 후 다시 시도해 주세요.', 'lc.errBusy': '잠시 후 다시 시도해 주세요.', 'lc.errRoomGone': '상담방이 만료됐어요. 새 상담을 시작해 주세요.',
+        'lc.utGroupAria': '상담 유형 선택', 'lc.utVisitor': '방문 문의', 'lc.utMember': '이용 중 회원',
+        'lc.utBadgePrefix': '회원', 'lc.utTrial': '체험 회원', 'lc.utSubscriber': '이용 중 회원', 'lc.utGenericMember': '회원'
       },
       en: {
         'skip': 'Skip to content',
@@ -2908,7 +2918,9 @@
         'lc.inputPh': 'Type a message…', 'lc.inputAria': 'Message',
         'lc.attAria': 'Attach photo', 'lc.attPhotoOnly': 'Only photos (JPG, PNG, WEBP, GIF) can be attached.', 'lc.attMax': 'You can attach up to 3 photos.',
         'lc.closedNote': 'This chat has ended. Start a new chat anytime.',
-        'lc.errNet': "Couldn't connect. Please try again in a moment.", 'lc.errBusy': 'Please try again in a moment.', 'lc.errRoomGone': 'This chat expired. Please start a new chat.'
+        'lc.errNet': "Couldn't connect. Please try again in a moment.", 'lc.errBusy': 'Please try again in a moment.', 'lc.errRoomGone': 'This chat expired. Please start a new chat.',
+        'lc.utGroupAria': 'Choose who you are', 'lc.utVisitor': 'Visitor', 'lc.utMember': 'Member',
+        'lc.utBadgePrefix': 'Member', 'lc.utTrial': 'Trial member', 'lc.utSubscriber': 'Member', 'lc.utGenericMember': 'Member'
       }
     };
 
@@ -4272,6 +4284,7 @@
       if (!auth.member) closeVideoGuide();
       applyMemberFormMode();
       prefillMemberFields();
+      lcSyncAuth();
       if (pqBoardItems.length) renderBoard();
       if (currentTab === 'feedback' && supSub === 'board') loadBoard();
       if (auth.member) renderMypage();
@@ -5289,6 +5302,8 @@
     var lcSending = false;
     var lcPollBusy = false;
     var lcAttCache = {};
+    var lcRoomUserType = 'visitor';
+    var lcPick = null; /* null = 자동(로그인 회원이면 이용 중 회원, 아니면 방문 문의) · 'visitor' | 'member' */
     var chatMode = 'guide';
 
     function lcLoadConv() {
@@ -5309,11 +5324,76 @@
       } catch (e) {}
     }
 
+    /* ---------- 상담 유형 토글 ([방문 문의] / [이용 중 회원]) · 로그인 회원 자동 배지 ---------- */
+    function lcMemberUserType() {
+      var m = auth && auth.member;
+      if (!m) return 'member'; /* 로그인 없이 [이용 중 회원]을 고른 경우 — 확인할 수 없으므로 '회원'으로 정직하게 */
+      if (m.plan === 'active') return 'subscriber';
+      if (m.plan === 'trial') return 'trial';
+      /* expired · canceled · plan 없음 — 구독 중이라고 말할 수 없으므로 '회원'으로 정직하게 */
+      return 'member';
+    }
+
+    function lcCurrentPick() {
+      if (lcPick === 'visitor' || lcPick === 'member') return lcPick;
+      return auth && auth.member ? 'member' : 'visitor';
+    }
+
+    function lcResolvedUserType() {
+      if (lcCurrentPick() === 'visitor') return 'visitor';
+      return lcMemberUserType();
+    }
+
+    function lcUserTypeLabel(ut) {
+      if (ut === 'subscriber') return t('lc.utSubscriber');
+      if (ut === 'trial') return t('lc.utTrial');
+      if (ut === 'member') return t('lc.utGenericMember');
+      return t('lc.utVisitor');
+    }
+
+    function lcRenderUserType(m) {
+      if (!m || !m.root) return;
+      var pick = lcCurrentPick();
+      Array.prototype.forEach.call(m.root.querySelectorAll('[data-lc-ut-pick]'), function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-lc-ut-pick') === pick ? 'true' : 'false');
+      });
+      var badge = m.root.querySelector('[data-lc-ut-badge]');
+      if (badge) {
+        var mem = auth && auth.member;
+        if (mem) {
+          var detail = mem.email || (mem.industry ? industryLabel(mem.industry) : '') || mem.shopName || mem.name || '';
+          badge.textContent = t('lc.utBadgePrefix') + (detail ? ' · ' + detail : '');
+          badge.hidden = false;
+        } else {
+          badge.textContent = '';
+          badge.hidden = true;
+        }
+      }
+      var chip = m.root.querySelector('[data-lc-ut-chip]');
+      if (chip) {
+        if (lcConv) {
+          var ut = lcRoomUserType || 'visitor';
+          chip.textContent = lcUserTypeLabel(ut);
+          chip.className = 'lc-ut-chip' + (ut === 'visitor' ? ' is-visitor' : '');
+          chip.hidden = false;
+        } else {
+          chip.hidden = true;
+        }
+      }
+    }
+
+    function lcSyncAuth() {
+      if (!lcMounts || !lcMounts.length) return;
+      lcMounts.forEach(function (m) { lcRenderUserType(m); });
+    }
+
     function lcApi(query, payload) {
       var url = STUDIO_API + (query || '');
+      var headers = { 'Accept': 'application/json' };
+      if (auth && auth.token) headers['Authorization'] = 'Bearer ' + auth.token;
       var opts = payload
-        ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }
-        : { method: 'GET', headers: { 'Accept': 'application/json' } };
+        ? { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(payload) }
+        : { method: 'GET', headers: headers };
       return fetch(url, opts).then(function (res) {
         return res.json().catch(function () { return null; }).then(function (data) {
           return { ok: res.ok, status: res.status, data: data };
@@ -5327,6 +5407,7 @@
       return '' +
         '<div class="lc-top">' + back +
           '<span class="lc-status"><i aria-hidden="true"></i><span data-i18n="lc.online">KKULTEM Studio 운영팀 · 온라인</span></span>' +
+          '<span class="lc-ut-chip is-visitor" data-lc-ut-chip hidden></span>' +
           '<button type="button" class="lc-new" data-lc-new><span data-i18n="lc.newBtn">＋ 새 상담</span></button>' +
         '</div>' +
         '<div class="lc-confirm" data-lc-confirm hidden>' +
@@ -5336,6 +5417,13 @@
         '<div class="lc-intro" data-lc-intro>' +
           '<p class="lc-intro-lead" data-i18n="lc.introLead">궁금한 내용을 남겨 주시면 KKULTEM Studio 운영팀이 이 대화창에서 바로 답변드려요.</p>' +
           '<form class="lc-start-form" data-lc-start-form novalidate>' +
+            '<div class="lc-ut" data-lc-ut>' +
+              '<div class="lc-ut-badge" data-lc-ut-badge hidden></div>' +
+              '<div class="lc-ut-toggle" role="group" data-i18n-aria="lc.utGroupAria" aria-label="상담 유형 선택">' +
+                '<button type="button" class="lc-ut-btn" data-lc-ut-pick="visitor" aria-pressed="true" data-i18n="lc.utVisitor">방문 문의</button>' +
+                '<button type="button" class="lc-ut-btn" data-lc-ut-pick="member" aria-pressed="false" data-i18n="lc.utMember">이용 중 회원</button>' +
+              '</div>' +
+            '</div>' +
             '<div class="lc-field"><label><span data-i18n="lc.nameLabel">이름 (선택)</span><input class="input" type="text" data-lc-name maxlength="60" autocomplete="name" placeholder="예) 홍길동 · ○○샵" data-i18n-placeholder="lc.namePh"></label></div>' +
             '<div class="lc-field"><label><span data-i18n="lc.contactLabel">연락처 · 이메일 (선택)</span><input class="input" type="text" data-lc-contact maxlength="120" autocomplete="tel" placeholder="전화번호 또는 이메일" data-i18n-placeholder="lc.contactPh"></label></div>' +
             '<div class="lc-field"><label><span data-i18n="lc.msgLabel">궁금한 내용</span><textarea class="textarea" data-lc-first maxlength="2000" rows="3" placeholder="궁금한 점을 편하게 적어 주세요." data-i18n-placeholder="lc.firstPh"></textarea></label></div>' +
@@ -5412,6 +5500,7 @@
       var sendForm = m.root.querySelector('[data-lc-send-form]');
       var confirm = m.root.querySelector('[data-lc-confirm]');
       if (!intro || !thread) return;
+      lcRenderUserType(m);
       if (confirm) confirm.hidden = true;
       if (!lcConv) {
         intro.hidden = false;
@@ -5470,12 +5559,15 @@
       if (!room) return;
       if (Array.isArray(room.messages)) lcMessages = room.messages;
       lcRoomStatus = room.status === 'closed' ? 'closed' : 'open';
+      if (room.userType) lcRoomUserType = String(room.userType);
     }
 
     function lcDropConv() {
       lcConv = null;
       lcMessages = [];
       lcRoomStatus = 'open';
+      lcRoomUserType = 'visitor';
+      lcPick = null;
       lcAttCache = {};
       lcSaveConv();
       lcMounts.forEach(function (m) { m.pending = []; if (attState[m.kind]) attState[m.kind] = []; lcRenderPending(m); });
@@ -5579,7 +5671,9 @@
         message: text,
         lang: currentLang,
         source: 'studio-livechat',
-        page: location.pathname + location.hash
+        page: location.pathname + location.hash,
+        userType: lcResolvedUserType(),
+        memberEmail: auth && auth.member && auth.member.email ? String(auth.member.email).toLowerCase() : ''
       }).then(function (r) {
         lcBusy = false;
         if (btn) btn.disabled = false;
@@ -5589,6 +5683,7 @@
           lcSaveConv();
           lcMessages = r.data.room && Array.isArray(r.data.room.messages) ? r.data.room.messages : [];
           lcRoomStatus = r.data.room && r.data.room.status === 'closed' ? 'closed' : 'open';
+          lcRoomUserType = r.data.room && r.data.room.userType ? String(r.data.room.userType) : lcResolvedUserType();
           lcMounts.forEach(function (mm) {
             var f = mm.root.querySelector('[data-lc-first]');
             if (f) f.value = '';
@@ -5658,6 +5753,8 @@
       lcConv = null;
       lcMessages = [];
       lcRoomStatus = 'open';
+      lcRoomUserType = 'visitor';
+      lcPick = null;
       lcAttCache = {};
       lcSaveConv();
       lcMounts.forEach(function (m) {
@@ -5704,8 +5801,13 @@
       var fileInput = root.querySelector('[data-lc-file]');
       if (fileInput) fileInput.addEventListener('change', function () { lcHandleFiles(m, fileInput); });
       root.addEventListener('click', function (e) {
-        var btn = e.target.closest ? e.target.closest('[data-lc-new], [data-lc-new-ok], [data-lc-new-cancel], [data-lc-back], [data-lc-pend-remove]') : null;
+        var btn = e.target.closest ? e.target.closest('[data-lc-new], [data-lc-new-ok], [data-lc-new-cancel], [data-lc-back], [data-lc-pend-remove], [data-lc-ut-pick]') : null;
         if (!btn) return;
+        if (btn.hasAttribute('data-lc-ut-pick')) {
+          lcPick = btn.getAttribute('data-lc-ut-pick') === 'member' ? 'member' : 'visitor';
+          lcSyncAuth();
+          return;
+        }
         if (btn.hasAttribute('data-lc-new-cancel')) { lcCancelNew(); return; }
         if (btn.hasAttribute('data-lc-new-ok')) { lcDoNew(); return; }
         if (btn.hasAttribute('data-lc-new')) { lcConfirmNew(); return; }
