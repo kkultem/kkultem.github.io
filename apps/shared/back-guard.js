@@ -296,9 +296,17 @@
 
   /* ------------------------------------------------------------
      popstate 처리
+     · 페이지가 window.__kbgPopHook(e) 를 등록했으면 먼저 물어본다.
+       - 'handled' : 페이지가 직접 처리(예: 스튜디오 채팅창만 닫기) → 센티넬만 다시 쌓고 끝
+       - 그 외('' · undefined) : 기존 가드 로직 그대로
    ------------------------------------------------------------ */
-  function onPop() {
+  function onPop(e) {
     if (exiting) return;
+    if (typeof window.__kbgPopHook === 'function') {
+      var hookRes = '';
+      try { hookRes = window.__kbgPopHook(e) || ''; } catch (e2) { hookRes = ''; }
+      if (hookRes === 'handled') { pushSentinel(); return; }
+    }
     try {
       if (exitIsOpen()) hideExit();                 /* 종료 확인 중 뒤로가기 = 취소 */
       else if (closeTopLayer()) { /* 모달 하나 닫음 */ }
