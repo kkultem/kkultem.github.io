@@ -1,0 +1,247 @@
+/* ============================================================
+   KKULTEM Studio — 입력·수정·삭제 인앱 확인 가드 (confirm-guard.js)
+   · 앱 화면의 저장/추가/적용/삭제 버튼([data-act])을 캡처 단계에서 먼저 받아
+     [취소] / [확인] 인앱 확인 모달을 띄운다. (웹뷰·PWA 100% 동작)
+   · [확인]을 누르면 원래 버튼을 그대로 한 번 더 click() 하므로
+     앱의 저장/삭제 로직·데이터는 한 줄도 건드리지 않는다. (비침습)
+   · 이미 window.confirm() 이 붙어 있는 앱 액션은 건드리지 않는다.
+   · 수량 스테퍼(−/＋)·탭 전환·검색·필터·상태 변경은 대상이 아니다.
+   · 재고·발주 공통 모듈(stock-order.js, data-kso-act)과는 속성이 달라 겹치지 않는다.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__kcgInstalled) return;
+  window.__kcgInstalled = true;
+
+  var SLUG = '';
+  try {
+    var mm = String(location.pathname || '').match(/\/apps\/([a-z0-9_-]+)(?:\/|\.html?|$)/i);
+    if (mm) SLUG = mm[1].toLowerCase();
+  } catch (e) {}
+  if (!SLUG) return;
+
+  var CFG = {
+    agency: { save: ['pj-save', 'rev-save', 'crew-save', 'lic-save', 'ret-save', 'settle-save', 'settings-save', 'settle-pull'], del: ['set-logo-clear', 'ct-sig-clear'] },
+    beauty: { save: ['draft-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], del: ['booking-photo-del', 'settings-logo-del'] },
+    bike: { save: ['job-save', 'job-save-print', 'part-save', 'dep-save', 'settings-save', 'appr-add'], del: ['appr-del', 'set-logo-clear'] },
+    cafe: { save: ['menu-save', 'staff-save', 'shift-save', 'stock-save', 'waste-save', 'settle-save', 'order-save', 'settings-save'], del: ['shift-del', 'waste-del'], wipe: ['sample-load'] },
+    carcare: { save: ['intake-save', 'refund-save', 'warranty-issue-save', 'cust-save', 'cust-memo-save', 'pass-save', 'settings-save'], del: ['settings-logo-del'] },
+    dojo: { save: ['member-save', 'member-save-print', 'promo-save', 'exam-save', 'goods-save', 'settings-save'], add: ['bill-add', 'hold-add'], del: ['set-logo-clear'] },
+    field: { save: ['draft-save', 'approval-save', 'extra-save', 'refund-save', 'contract-save', 'cust-save', 'cust-save-new', 'machine-save', 'machine-save-new', 'settings-save'], del: ['job-photo-del', 'settings-logo-del'] },
+    fitness: { save: ['cls-save', 'member-save', 'pass-save', 'ref-save', 'hold-save', 'transfer-save', 'bodycomp-save', 'consent-save', 'settings-save'], add: ['cls-add-booking', 'cls-add-wait'] },
+    flower: { save: ['ord-save', 'ref-save', 'cust-save', 'cost-save', 'settings-save'], add: ['loss-add'], del: ['loss-del'] },
+    hair: { save: ['appt-save', 'designer-save', 'cust-save', 'chart-save', 'chart-save-consent', 'chart-save-receipt', 'pass-save', 'passuse-save', 'settle-save', 'settings-save'], wipe: ['sample-load'] },
+    laundry: { save: ['intake-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], del: ['settings-logo-del'] },
+    optical: { save: ['jb-save', 'lot-save', 'sup-save', 'settle-save', 'settings-save', 'settle-pull'], del: ['set-logo-clear', 'rx-sig-clear'] },
+    pet: { save: ['draft-save', 'refund-save', 'pass-save', 'cust-save', 'cust-save-new', 'settings-save'], add: ['booking-log-note'], del: ['booking-photo-del', 'settings-logo-del'] },
+    photo: { save: ['ord-save', 'ref-save', 'settings-save'] },
+    property: { save: ['unit-save', 'unit-save-contract', 'partial-save', 'util-save', 'ticket-save', 'settings-save'], apply: ['alloc-apply'], del: ['chk-photo-del', 'set-logo-clear'] },
+    rental: { save: ['booking-save', 'booking-save-print', 'dep-save', 'gear-save', 'maint-save', 'settings-save'], apply: ['cancel-apply'], del: ['set-logo-clear'] },
+    repair: { save: ['ticket-save', 'ticket-save-print', 'quote-save', 'part-save', 'rma-save', 'settle-save', 'settings-save'], add: ['appr-add', 'q-part-add', 'q-part-from-inv'], del: ['q-part-del', 'passcode-clear'], wipe: ['sample-load'] },
+    restorder: { save: ['event-save', 'item-save', 'waste-save', 'recv-save', 'sup-save', 'settings-save'], apply: ['count-apply', 'pos-apply'], del: ['pos-clear', 'set-logo-clear'], wipe: ['draft-reset'] },
+    seller: { save: ['order-save', 'sku-save', 'settle-save', 'settings-save', 'settle-pull'], del: ['cs-photo-del', 'set-logo-clear'] },
+    space: { save: ['booking-save', 'booking-save-print', 'pass-save', 'deposit-save', 'lost-save', 'settle-save', 'settings-save', 'deposit-return', 'deposit-return-full'], apply: ['refund-apply'], wipe: ['sample-load'] },
+    stay: { save: ['ord-save', 'ref-save', 'settings-save', 'dep-return'] },
+    tutor: { save: ['student-save', 'journal-save', 'consult-save', 'invoice-save', 'pay-save', 'ref-save', 'settings-save'], apply: ['inv-generate', 'consult-enroll'], del: ['student-del', 'consult-del', 'pay-del'], wipe: ['sample-load'] },
+    workshop: { save: ['booking-save', 'booking-save-print', 'pass-save', 'class-save', 'stock-save', 'settle-save', 'settings-save'], apply: ['refund-apply', 'cancel-apply'], del: ['set-logo-clear'] }
+  };
+
+  var conf = CFG[SLUG];
+  if (!conf) return;
+
+  var KIND = {};
+  ['save', 'add', 'apply', 'del', 'wipe'].forEach(function (k) {
+    (conf[k] || []).forEach(function (a) { KIND[a] = k; });
+  });
+
+  /* 기본 문구 — 앱의 L(ko,en)을 그대로 써서 앱 언어(KO/EN)를 따라간다 */
+  var BASE = {
+    save:  { t: ['저장 확인', 'Confirm save'],    m: ['저장할까요?', 'Save this?'], danger: false },
+    add:   { t: ['추가 확인', 'Confirm add'],     m: ['추가할까요?', 'Add this?'], danger: false },
+    apply: { t: ['적용 확인', 'Confirm apply'],   m: ['적용할까요?', 'Apply this?'], danger: false },
+    del:   { t: ['삭제 확인', 'Confirm delete'],  m: ['삭제할까요? 되돌릴 수 없어요.', 'Delete this? This cannot be undone.'], danger: true },
+    wipe:  { t: ['초기화 확인', 'Confirm reset'], m: ['지금 데이터가 모두 사라져요. 되돌릴 수 없어요.', 'This replaces all current data. You cannot undo it.'], danger: true }
+  };
+
+  /* 액션별 맞춤 문구 (없으면 기본 문구) */
+  var CUSTOM = {
+    'settle-pull': { t: ['불러오기 확인', 'Confirm import'], m: ['이번 달 매출을 정산에 불러올까요? 기존 정산 행은 덮어써요.', "Pull this month's sales into the settlement? Existing rows will be updated."] },
+    'alloc-apply': { m: ['계산한 공과금을 이 달 청구에 반영할까요?', "Apply the calculated utilities to this month's charges?"] },
+    'count-apply': { m: ['실사 수량을 재고에 반영할까요?', 'Apply the counted quantities to stock?'] },
+    'pos-apply': { m: ['POS 매출을 재고에 반영할까요?', 'Apply the POS sales to stock?'] },
+    'pos-clear': { t: ['삭제 확인', 'Confirm delete'], m: ['올린 POS 자료를 지울까요?', 'Clear the uploaded POS data?'] },
+    'draft-reset': { t: ['되돌리기 확인', 'Confirm reset'], m: ['수정한 수량을 모두 되돌릴까요?', 'Reset all edited quantities?'] },
+    'refund-apply': { m: ['환불을 적용할까요? 되돌릴 수 없어요.', 'Apply this refund? This cannot be undone.'] },
+    'cancel-apply': { m: ['취소를 적용할까요? 되돌릴 수 없어요.', 'Apply this cancellation? This cannot be undone.'] },
+    'deposit-return': { m: ['보증금 반환을 기록할까요?', 'Record the deposit return?'] },
+    'deposit-return-full': { m: ['보증금 전액 반환을 기록할까요?', 'Record the full deposit return?'] },
+    'dep-return': { m: ['보증금 반환을 기록할까요?', 'Record the deposit return?'] },
+    'inv-generate': { t: ['생성 확인', 'Confirm generate'], m: ['이 달 청구서를 일괄 생성할까요?', "Generate this month's invoices?"] },
+    'consult-enroll': { t: ['등록 확인', 'Confirm enroll'], m: ['이 상담을 수강생으로 등록할까요?', 'Enroll this enquiry as a student?'] },
+    'ct-sig-clear': { t: ['지우기 확인', 'Confirm clear'], m: ['서명을 지울까요? 되돌릴 수 없어요.', 'Clear the signature? This cannot be undone.'] },
+    'rx-sig-clear': { t: ['지우기 확인', 'Confirm clear'], m: ['픽업 서명을 지울까요? 되돌릴 수 없어요.', 'Clear the pickup signature? This cannot be undone.'] },
+    'passcode-clear': { t: ['지우기 확인', 'Confirm clear'], m: ['비밀번호를 지울까요? 되돌릴 수 없어요.', 'Clear the passcode? This cannot be undone.'] },
+    'sample-load': { t: ['샘플 데이터', 'Reload sample data'], m: ['샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.', 'Reload sample data? Current data will be replaced.'] }
+  };
+
+  function tr(pair) {
+    try {
+      if (typeof L === 'function') {
+        var v = L(pair[0], pair[1]);
+        if (v != null) return String(v);
+      }
+    } catch (e) {}
+    return String(pair[0]);
+  }
+
+  function normLabel(el) {
+    var s = '';
+    try { s = String(el.textContent || '').replace(/\s+/g, ' ').trim(); } catch (e) {}
+    if (!s) { try { s = String(el.getAttribute('aria-label') || '').trim(); } catch (e) {} }
+    if (s.length > 26) s = s.slice(0, 25) + '…';
+    return s;
+  }
+
+  var STYLE = ''
+    + '.kcg-overlay{position:fixed;inset:0;z-index:1900;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);font-family:inherit}'
+    + '.kcg-card{width:100%;max-width:400px;background:var(--surface,#fff);color:var(--ink,#0f172a);border-radius:20px;padding:20px 18px 16px;box-shadow:0 24px 60px -18px rgba(15,23,42,.55);animation:kcg-pop .16s ease-out;box-sizing:border-box;text-align:left}'
+    + '@keyframes kcg-pop{from{opacity:.5;transform:scale(.96)}to{opacity:1;transform:none}}'
+    + '.kcg-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:10px;background:var(--brand-soft,#eef2ff);color:var(--brand,#4f46e5)}'
+    + '.kcg-ico.kcg-danger{background:var(--red-soft,#fef2f2);color:var(--red,#dc2626)}'
+    + '.kcg-title{margin:0 0 4px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}'
+    + '.kcg-text{margin:0;font-size:13.5px;font-weight:600;line-height:1.55;color:var(--ink2,#334155);white-space:pre-line;word-break:keep-all}'
+    + '.kcg-quote{display:block;margin-top:9px;font-size:12px;font-weight:700;color:var(--muted,#64748b);background:var(--slate-soft,#f1f5f9);border-radius:9px;padding:6px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + '.kcg-acts{display:flex;gap:8px;margin-top:16px}'
+    + '.kcg-btn{flex:1;min-width:0;min-height:46px;padding:0 12px;border-radius:12px;border:1.2px solid transparent;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;white-space:nowrap;background:#fff;color:var(--ink2,#334155)}'
+    + '.kcg-btn:active{transform:scale(.98)}'
+    + '.kcg-btn.kcg-cancel{background:#fff;border-color:#d7dde8;color:var(--ink2,#334155)}'
+    + '.kcg-btn.kcg-ok{background:var(--brand,#4f46e5);color:#fff}'
+    + '.kcg-btn.kcg-ok.kcg-danger{background:var(--red,#dc2626);color:#fff}'
+    + '@media(max-width:360px){.kcg-card{padding:16px 14px 12px}.kcg-btn{font-size:13.5px;min-height:44px}}';
+
+  function ensureStyle() {
+    if (document.getElementById('kcgStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'kcgStyle';
+    st.textContent = STYLE;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  var overlay = null, pendingEl = null, bypass = false, lastFocus = null;
+
+  function build(kind, act, el) {
+    ensureStyle();
+    var base = BASE[kind] || BASE.save;
+    var c = CUSTOM[act] || {};
+    var danger = base.danger;
+
+    lastFocus = document.activeElement;
+    overlay = document.createElement('div');
+    overlay.className = 'kcg-overlay';
+    overlay.id = 'kcgOverlay';
+
+    var card = document.createElement('div');
+    card.className = 'kcg-card';
+    card.setAttribute('role', 'alertdialog');
+    card.setAttribute('aria-modal', 'true');
+
+    var ico = document.createElement('div');
+    ico.className = 'kcg-ico' + (danger ? ' kcg-danger' : '');
+    ico.textContent = danger ? '🗑️' : '❓';
+    card.appendChild(ico);
+
+    var title = document.createElement('h3');
+    title.className = 'kcg-title';
+    title.textContent = tr(c.t || base.t);
+    card.appendChild(title);
+
+    var text = document.createElement('p');
+    text.className = 'kcg-text';
+    text.textContent = tr(c.m || base.m);
+    card.appendChild(text);
+
+    var label = normLabel(el);
+    if (label) {
+      var q = document.createElement('span');
+      q.className = 'kcg-quote';
+      q.textContent = '「' + label + '」';
+      card.appendChild(q);
+    }
+
+    var acts = document.createElement('div');
+    acts.className = 'kcg-acts';
+
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'kcg-btn kcg-cancel';
+    cancel.id = 'kcgCancel';
+    cancel.textContent = tr(['취소', 'Cancel']);
+    cancel.addEventListener('click', function () { close(true); });
+
+    var ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'kcg-btn kcg-ok' + (danger ? ' kcg-danger' : '');
+    ok.id = 'kcgOk';
+    ok.textContent = tr(['확인', 'Confirm']);
+    ok.addEventListener('click', function () {
+      var target = pendingEl;
+      close(false);
+      if (!target) return;
+      /* 앱이 다시 그려서 버튼이 DOM에서 빠졌으면 실행하지 않는다 */
+      if (!document.contains(target)) return;
+      bypass = true;
+      try { target.click(); } catch (e) {} finally { bypass = false; }
+    });
+
+    acts.appendChild(cancel);
+    acts.appendChild(ok);
+    card.appendChild(acts);
+
+    overlay.appendChild(card);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) close(true);
+    });
+
+    document.body.appendChild(overlay);
+    try { cancel.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function close(restoreFocus) {
+    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    overlay = null;
+    pendingEl = null;
+    if (restoreFocus && lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+
+  /* 캡처 단계에서 먼저 받는다 — 앱의 document 클릭 핸들러(버블)는 아직 실행 전 */
+  document.addEventListener('click', function (e) {
+    if (bypass) return;
+    if (overlay) return;
+    var t = e.target;
+    var el = (t && t.closest) ? t.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    var kind = KIND[act];
+    if (!kind) return;
+    if (el.disabled) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    e.stopPropagation();
+    pendingEl = el;
+    try { build(kind, act, el); } catch (err) { close(false); }
+  }, true);
+
+  /* 확인 모달이 열려 있을 때 ESC는 모달만 닫는다 (앱의 모달 닫기 방지) */
+  document.addEventListener('keydown', function (e) {
+    if (!overlay) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      e.stopPropagation();
+      close(true);
+    }
+  }, true);
+})();
