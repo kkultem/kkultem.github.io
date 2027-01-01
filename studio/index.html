@@ -463,6 +463,13 @@
     }
     .fb-policy .ico { width: 18px; height: 18px; margin-top: 2px; flex: none; color: var(--indigo-600); }
     .fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    /* 업종 선택 + 기타 직접 입력 (기타를 고르면 바로 옆에 입력칸이 나타난다) */
+    .ind-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .ind-row > * { min-width: 0; }
+    .ind-row.is-other { grid-template-columns: 112px minmax(0, 1fr); }
+    .ind-other-input { animation: indIn .22s var(--ease); }
+    .ind-other-input::placeholder { font-size: 12.5px; }
+    @keyframes indIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field label, .field .label { font-size: 13px; font-weight: 750; color: var(--ink-2); }
     .field label small { font-weight: 550; color: var(--ink-4); margin-left: 4px; }
@@ -862,6 +869,8 @@
       .setup-foot .btn { width: 100%; }
       .fb-card { padding: 18px 16px 18px; border-radius: 18px; }
       .fb-row { grid-template-columns: 1fr; gap: 0; }
+      .ind-row.is-other { grid-template-columns: 1fr; gap: 8px; }
+      .ind-other-input::placeholder { font-size: 13.5px; }
       .fb-policy { font-size: 12.5px; }
       .footer-links { gap: 4px 14px; }
       .chat-fab { right: 14px; bottom: 14px; height: 48px; padding: 0 15px 0 13px; font-size: 13px; }
@@ -1987,16 +1996,35 @@
         </div>
         <div class="field">
           <label for="authRegIndustry" data-i18n="auth.industry">업종</label>
-          <select class="select" id="authRegIndustry">
-            <option value="laundry" data-i18n="auth.indLaundry">세탁소 · 수선샵</option>
-            <option value="carcare" data-i18n="auth.indCarcare">카케어 · 썬팅 · 세차샵</option>
-            <option value="beauty" data-i18n="auth.indBeauty">뷰티 · 네일 · 속눈썹샵</option>
-            <option value="pet" data-i18n="auth.indPet">반려견 미용·호텔·유치원</option>
-            <option value="field" data-i18n="auth.indField">에어컨 청소·수리·집수리</option>
-            <option value="academy" data-i18n="auth.indAcademy">학원 · 교습소</option>
-            <option value="martial" data-i18n="auth.indMartial">격투기 · PT 도장</option>
-            <option value="other" data-i18n="auth.indOther">기타 업종</option>
-          </select>
+          <div class="ind-row" id="authRegIndRow">
+            <select class="select" id="authRegIndustry">
+              <option value="laundry" data-i18n="apps.laundry.t">세탁소 OS</option>
+              <option value="carcare" data-i18n="apps.carcare.t">카케어 OS</option>
+              <option value="beauty" data-i18n="apps.beauty.t">뷰티샵 OS</option>
+              <option value="pet" data-i18n="apps.pet.t">펫케어 OS</option>
+              <option value="field" data-i18n="apps.field.t">출장설비 OS</option>
+              <option value="fitness" data-i18n="apps.fitness.t">필라테스·PT OS</option>
+              <option value="flower" data-i18n="apps.flower.t">꽃집·케이크 OS</option>
+              <option value="photo" data-i18n="apps.photo.t">사진관 OS</option>
+              <option value="stay" data-i18n="apps.stay.t">숙소 OS</option>
+              <option value="tutor" data-i18n="apps.tutor.t">교습소 OS</option>
+              <option value="cafe" data-i18n="apps.cafe.t">카페·식당 OS</option>
+              <option value="hair" data-i18n="apps.hair.t">미용실 OS</option>
+              <option value="repair" data-i18n="apps.repair.t">수리점 OS</option>
+              <option value="space" data-i18n="apps.space.t">공간대여 OS</option>
+              <option value="workshop" data-i18n="apps.workshop.t">공방 OS</option>
+              <option value="rental" data-i18n="apps.rental.t">렌탈샵 OS</option>
+              <option value="bike" data-i18n="apps.bike.t">자전거샵 OS</option>
+              <option value="dojo" data-i18n="apps.dojo.t">도장 OS</option>
+              <option value="property" data-i18n="apps.property.t">부동산 관리 OS</option>
+              <option value="seller" data-i18n="apps.seller.t">셀러 OS</option>
+              <option value="agency" data-i18n="apps.agency.t">영상 에이전시 OS</option>
+              <option value="optical" data-i18n="apps.optical.t">안경원·기공랩 OS</option>
+              <option value="academy" data-i18n="apps.academy.t">학원 관리</option>
+              <option value="other" data-i18n="auth.indOther">기타</option>
+            </select>
+            <input class="input ind-other-input" type="text" id="authRegIndustryOther" maxlength="40" autocomplete="off" enterkeyhint="done" hidden placeholder="업종 직접 입력 (예: 철물점, 정육점, 키즈카페)" data-i18n-placeholder="auth.indOtherPh" aria-label="업종 직접 입력" data-i18n-aria="auth.indOtherAria">
+          </div>
         </div>
         <div class="fb-submit-row">
           <button type="submit" class="btn btn-primary" id="authRegSubmit" data-i18n="auth.registerBtn">무료 가입 · 7일 체험 시작</button>
@@ -2255,7 +2283,8 @@
         'auth.eyebrow': 'KKULTEM STUDIO 회원', 'auth.title': '10초 간편 가입 · 카드 등록 없음', 'auth.closeAria': '닫기',
         'auth.tabLogin': '로그인', 'auth.tabRegister': '무료 가입',
         'auth.email': '이메일', 'auth.password': '비밀번호', 'auth.passwordNew': '비밀번호 (6자 이상)', 'auth.name': '이름', 'auth.shopName': '상호 (가게 이름)', 'auth.industry': '업종',
-        'auth.indLaundry': '세탁소 · 수선샵', 'auth.indCarcare': '카케어 · 썬팅 · 세차샵', 'auth.indBeauty': '뷰티 · 네일 · 속눈썹샵', 'auth.indPet': '반려견 미용·호텔·유치원', 'auth.indField': '에어컨 청소·수리·집수리', 'auth.indAcademy': '학원 · 교습소', 'auth.indMartial': '격투기 · PT 도장', 'auth.indOther': '기타 업종',
+        'auth.indLaundry': '세탁소 · 수선샵', 'auth.indCarcare': '카케어 · 썬팅 · 세차샵', 'auth.indBeauty': '뷰티 · 네일 · 속눈썹샵', 'auth.indPet': '반려견 미용·호텔·유치원', 'auth.indField': '에어컨 청소·수리·집수리', 'auth.indAcademy': '학원 · 교습소', 'auth.indMartial': '격투기 · PT 도장', 'auth.indOther': '기타',
+        'auth.indOtherPh': '업종 직접 입력 (예: 철물점, 정육점, 키즈카페)', 'auth.indOtherAria': '업종 직접 입력', 'auth.errIndOther': '기타 업종은 직접 입력해 주세요. (예: 철물점)',
         'auth.loginBtn': '로그인', 'auth.registerBtn': '무료 가입 · 7일 체험 시작',
         'auth.loginNote': '가입한 이메일과 비밀번호로 로그인하세요.', 'auth.regNote': '가입 즉시 7일 무료 체험이 시작돼요 · 카드 등록 없음.',
         'auth.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'auth.errPwShort': '비밀번호는 6자 이상으로 정해 주세요.', 'auth.errPwEmpty': '비밀번호를 입력해 주세요.',
@@ -2447,6 +2476,7 @@
         'auth.tabLogin': 'Log in', 'auth.tabRegister': 'Free sign-up',
         'auth.email': 'Email', 'auth.password': 'Password', 'auth.passwordNew': 'Password (6+ characters)', 'auth.name': 'Name', 'auth.shopName': 'Shop name', 'auth.industry': 'Industry',
         'auth.indLaundry': 'Laundry & alterations', 'auth.indCarcare': 'Car care · tinting · wash', 'auth.indBeauty': 'Beauty · nail · lash', 'auth.indPet': 'Pet grooming · hotel · daycare', 'auth.indField': 'AC cleaning · repair · home repair', 'auth.indAcademy': 'Academy · tutoring', 'auth.indMartial': 'Martial arts · PT gym', 'auth.indOther': 'Other',
+        'auth.indOtherPh': 'Enter your business type', 'auth.indOtherAria': 'Enter your business type', 'auth.errIndOther': 'Please type in your business type. (e.g. Hardware store)',
         'auth.loginBtn': 'Log in', 'auth.registerBtn': 'Sign up free · Start 7-day trial',
         'auth.loginNote': 'Log in with your email and password.', 'auth.regNote': 'Your 7-day free trial starts right away · No card needed.',
         'auth.errEmail': 'Please double-check your email address.', 'auth.errPwShort': 'Use a password of at least 6 characters.', 'auth.errPwEmpty': 'Please enter your password.',
@@ -3557,11 +3587,38 @@
       });
     }
 
-    var INDUSTRY_KEYS = { laundry: 'auth.indLaundry', carcare: 'auth.indCarcare', beauty: 'auth.indBeauty', pet: 'auth.indPet', field: 'auth.indField', academy: 'auth.indAcademy', martial: 'auth.indMartial', other: 'auth.indOther' };
+    /* 업종 선택값 = 라이브 22개 앱 slug · 학원 관리(academy) · 기타(other). 라벨은 앱 카드와 같은 i18n 키를 쓴다. */
+    var INDUSTRY_APPS = ['laundry', 'carcare', 'beauty', 'pet', 'field', 'fitness', 'flower', 'photo', 'stay', 'tutor', 'cafe', 'hair', 'repair', 'space', 'workshop', 'rental', 'bike', 'dojo', 'property', 'seller', 'agency', 'optical'];
+    var INDUSTRY_KEYS = {};
+    INDUSTRY_APPS.forEach(function (slug) { INDUSTRY_KEYS[slug] = 'apps.' + slug + '.t'; });
+    INDUSTRY_KEYS.academy = 'apps.academy.t';
+    INDUSTRY_KEYS.martial = 'apps.martial.t';
+    INDUSTRY_KEYS.other = 'auth.indOther';
+    var INDUSTRY_OTHER_MAX = 40;
     function industryLabel(key) {
-      var k = INDUSTRY_KEYS[key];
+      var s = key === undefined || key === null ? '' : String(key);
+      var om = /^other\s*[:：]\s*(.+)$/.exec(s);
+      if (om) return t('auth.indOther') + ': ' + om[1];
+      var k = INDUSTRY_KEYS[s];
       if (k) return t(k);
-      return key ? String(key) : t('my.none');
+      return s ? s : t('my.none');
+    }
+    /* 기타를 고르면 바로 옆(모바일은 아래) 입력칸을 보이고, 다른 업종이면 숨긴다. */
+    function syncRegIndustryOther(focusInput) {
+      var sel = $('authRegIndustry'), row = $('authRegIndRow'), inp = $('authRegIndustryOther');
+      if (!sel || !row || !inp) return;
+      var on = sel.value === 'other';
+      row.classList.toggle('is-other', on);
+      inp.hidden = !on;
+      inp.required = on;
+      if (!on) { inp.value = ''; return; }
+      if (focusInput) window.setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} } }, 40);
+    }
+    /* 저장값: 기타면 'other: 철물점', 아니면 업종 slug */
+    function composeIndustry(sel, otherText) {
+      if (sel !== 'other') return sel || 'other';
+      var txt = String(otherText || '').replace(/\s+/g, ' ').trim().slice(0, INDUSTRY_OTHER_MAX);
+      return txt ? ('other: ' + txt) : '';
     }
 
     function authInitial(member) {
@@ -3768,6 +3825,7 @@
       var s2 = $('authResetStep2'); if (s2) s2.hidden = true;
       var sr = $('authResetSendRow'); if (sr) sr.hidden = false;
       var re = $('authResetEmail'); if (re) re.readOnly = false;
+      syncRegIndustryOther(false);
     }
 
     /* ---------- 비밀번호 찾기 · 재설정 ---------- */
@@ -3915,6 +3973,13 @@
       document.querySelectorAll('[data-auth-tab]').forEach(function (btn) {
         btn.addEventListener('click', function () { switchAuthTab(btn.getAttribute('data-auth-tab')); });
       });
+      var regIndSel = $('authRegIndustry');
+      if (regIndSel) regIndSel.addEventListener('change', function () {
+        syncRegIndustryOther(regIndSel.value === 'other');
+        setStatus('authRegStatus', '', '');
+      });
+      var regIndOther = $('authRegIndustryOther');
+      if (regIndOther) regIndOther.addEventListener('input', function () { setStatus('authRegStatus', '', ''); });
       var forgotBtn = $('authForgotBtn');
       if (forgotBtn) forgotBtn.addEventListener('click', openAuthReset);
       var resetBack = $('authResetBack');
@@ -3968,8 +4033,11 @@
         var name = ($('authRegName') && $('authRegName').value.trim()) || '';
         var shopName = ($('authRegShop') && $('authRegShop').value.trim()) || '';
         var industry = ($('authRegIndustry') && $('authRegIndustry').value) || 'other';
+        var industryOther = ($('authRegIndustryOther') && $('authRegIndustryOther').value) || '';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus('authRegStatus', t('auth.errEmail'), 'err'); try { $('authRegEmail').focus(); } catch (e2) {} return; }
         if (pw.length < 6) { setStatus('authRegStatus', t('auth.errPwShort'), 'err'); try { $('authRegPw').focus(); } catch (e2) {} return; }
+        industry = composeIndustry(industry, industryOther);
+        if (!industry) { setStatus('authRegStatus', t('auth.errIndOther'), 'err'); try { $('authRegIndustryOther').focus(); } catch (e2) {} return; }
         auth.busy = true;
         var rbtn = $('authRegSubmit');
         var rlabel = rbtn ? rbtn.textContent : '';
@@ -3984,6 +4052,7 @@
           }
           setStatus('authRegStatus', '', '');
           regForm.reset();
+          syncRegIndustryOther(false);
           applyAuthSuccess(r.data, true);
         }).catch(function () {
           auth.busy = false;
