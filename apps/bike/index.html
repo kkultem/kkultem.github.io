@@ -2144,7 +2144,7 @@ function boardHTML(){
   const rentN=state.db.jobs.filter(j=>isRental(j) && j.status==='out' && !isCancelled(j)).length;
   const overdueN=state.db.jobs.filter(overdueInfo).length;
   const unclaimedN=state.db.jobs.filter(j=>unclaimedInfo(j)).length;
-  return `<div class="page-head"><div><h1>${L('정비·대여 현황 보드 — 8단계 상태 원탭','Service & rental board — 8 one-tap stages')}</h1><p>${L('접수 → 점검중 → 견적승인대기 → 부품대기 → 작업중 → 출고·대여중 → 완료 → 미수령·취소로 카드의 상태 칩을 눌러 바로 넘기고, 배터리주의·추가승인대기·연체·보증재수리 배지를 한눈에 봐요','Tap a status chip to move Received → Inspecting → Quote waiting → Parts wait → Working → Out · Rented → Done → Unclaimed · Cancelled, with battery watch, approval pending, overdue and warranty rework badges at a glance')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('정비·대여 현황 보드 — 8단계 상태 원탭','Service & rental board — 8 one-tap stages')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('진행 중','In progress')}</div><div class="k-val">${activeN}</div><div class="k-sub">${L('접수~출고·대여중','received to out')}</div></div>
@@ -2208,8 +2208,8 @@ function intakeHTML(){
   const bat=state.db.jobs.filter(j=>!isCancelled(j) && batteryWatch(j)).length;
   const notChecked=state.db.jobs.filter(j=>!isRental(j) && !isCancelled(j) && ACTIVE_STATUSES.indexOf(j.status)>=0 && checkStats(j).done<CHECK_ITEMS.length).length;
   const monthN=state.db.jobs.filter(j=>String(j.receivedDate||'').slice(0,7)===todayYmd().slice(0,7)).length;
-  const cards=list.length? list.map(jobListCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('접수건이 없어요','No intake yet')}</b>${L('+ 새 접수로 첫 접수건을 등록해 보세요.','Tap + New intake to add the first one.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('접수·10항목 안전 점검·배터리/대여 동의 서명·A4 작업지시서','Intake · 10-point safety check · battery & rental consent signature · A4 work order')}</h1><p>${L('차종·브랜드·차대번호와 10항목 안전 점검(브레이크·타이어·체인/구동계·기어/변속·휠/스포크·핸들/헤드셋·배터리/충전기·모터/컨트롤러·조명/벨·프레임 외관), 입고·출고 사진(900px), 배터리 화재·임의개조 면책과 대여 파손 동의를 전자 서명으로 받아 A4 작업지시서·대여 확인서로 인쇄해요','Record type, brand, frame serial and the 10-point safety check (brakes · tyres · chain · gears · wheels · handlebar · battery · motor · lights · frame), intake/pickup photos (900px) and e-signed battery-fire, modification and rental damage consents — then print the A4 work order or rental sheet')}</p></div></div>
+  const cards=list.length? list.map(jobListCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('접수건이 없어요','No intake yet')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('접수·10항목 안전 점검·배터리/대여 동의 서명·A4 작업지시서','Intake · 10-point safety check · battery & rental consent signature · A4 work order')}</h1></div></div>
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('전체 접수','All jobs')}</div><div class="k-val">${state.db.jobs.length}</div><div class="k-sub">${L('이 달 ','this month ')}${monthN}${L('건','')}</div></div>
     <div class="kpi acc-amber"><div class="k-lbl">${L('서명 필요','Signature needed')}</div><div class="k-val">${nosig}</div><div class="k-sub">${L('동의 항목 + 전자 서명','consents + e-signature')}</div></div>
@@ -2284,7 +2284,7 @@ function quoteHTML(){
   const parts=state.db.parts.filter(p=> !pq || [p.name,p.sku,p.supplier,p.memo].join(' ').toLowerCase().indexOf(pq)>=0);
   const lowN=state.db.parts.filter(p=>p.stock<=p.safety).length;
   const stockValue=state.db.parts.reduce((s,p)=>s+p.cost*p.stock,0);
-  return `<div class="page-head"><div><h1>${L('견적·추가 작업 사전 승인·부품 재고','Quote · extra-work pre-approval · parts stock')}</h1><p>${L('부품 원가·판매가·공임을 넣으면 총액과 순마진이 자동 계산되고, 작업 중 발견한 추가 작업은 승인 대기로 등록해 승인 전까지 총액에 합산하지 않아요. 안전재고 이하 품목은 재고 부족 경고로 알려줘요','Part cost, price and labour auto-calculate the total and net margin; extra work found mid-job stays pending and is never added to the total before approval; items at or below safety stock raise a low-stock warning')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('견적·추가 작업 사전 승인·부품 재고','Quote · extra-work pre-approval · parts stock')}</h1></div></div>
   <div class="dep-grid">
     <div class="dep-card">
       <h3>${L('견적 계산기 · 추가 작업 승인','Quote calculator · extra-work approval')}</h3>
@@ -2302,10 +2302,10 @@ function quoteHTML(){
       <div class="sub">${j? esc(j.no+' · '+personName(j)+' · '+bikeTitle(j)) : '-'}</div>
       ${j? approvalsHTML(j) : ''}
       ${j? `<div class="dep-in mt8">
-        <label style="grid-column:1/3">${L('추가 작업 내용','Extra work')}<input class="inp" id="apTitle" placeholder="${L('예: 모터 컨트롤러 케이블 교체','e.g. motor controller cable')}"></label>
+        <label style="grid-column:1/3">${L('추가 작업 내용','Extra work')}<input class="inp" id="apTitle"></label>
         <label>${L('금액','Amount')}<input class="inp" id="apAmount" type="number" min="0" step="1000" value="0"></label>
         <label>${L('승인 채널','Channel')}<select class="inp" id="apChannel">${chOpts}</select></label>
-        <label>${L('메모','Memo')}<input class="inp" id="apMemo" placeholder="${L('예: 문자 발송 10:40','e.g. SMS sent 10:40')}"></label>
+        <label>${L('메모','Memo')}<input class="inp" id="apMemo"></label>
       </div>
       <div class="dep-acts"><button type="button" class="btn btn-primary" data-act="appr-add" data-id="${j.id}">+ ${L('승인 대기 항목 추가','Add pending approval')}</button></div>` : ''}
     </div>
@@ -2394,7 +2394,7 @@ function rentalHTML(){
         <label>${L('누락 부품 대체비','Missing parts')}<input class="inp" id="depMissing" type="number" min="0" step="1000" value="${Number(state.ui.depMissing)||0}"></label>
         <label>${L('오염·세척비','Cleaning')}<input class="inp" id="depClean" type="number" min="0" step="1000" value="${Number(state.ui.depClean)||0}"></label>
         <label>${L('분실·감가 대체가','Loss / depreciated value')}<input class="inp" id="depLost" type="number" min="0" step="1000" value="${Number(state.ui.depLost)||0}"></label>
-        <label style="grid-column:1/-1">${L('메모 (산출 근거)','Memo (basis)')}<input class="inp" id="depMemo" value="${esc(state.ui.depMemo||'')}" placeholder="${L('예: 연체 1일 30,000 · 전조등 스크래치 15,000 · 세척 5,000','e.g. late 1 day 30,000 · lamp scratch 15,000 · cleaning 5,000')}"></label>
+        <label style="grid-column:1/-1">${L('메모 (산출 근거)','Memo (basis)')}<input class="inp" id="depMemo" value="${esc(state.ui.depMemo||'')}"></label>
       </div>
       <div class="dep-sum" id="depSummary">${j? depSummaryHTML(j):''}</div>
       <div class="dep-acts">
@@ -2423,7 +2423,7 @@ function rentalHTML(){
       </span>
     </div>`;
   };
-  return `<div class="page-head"><div><h1>${L('대여·보증금·연체·정기점검 D-day','Rental · deposit · overdue · service D-day')}</h1><p>${L('보증금 예치·반환·차감(매출 분리)과 연체료를 계산하고, 차대번호(프레임 시리얼)별 정기점검·오버홀·AS 보증 D-day와 미수령 방치 경고를 한 화면에서 봐요','Calculate deposit hold/return/deduction (split from revenue) and late fees, and see periodic check · overhaul · warranty D-day per frame serial plus unclaimed storage warnings in one place')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('대여·보증금·연체·정기점검 D-day','Rental · deposit · overdue · service D-day')}</h1></div></div>
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('대여중','Rented out')}</div><div class="k-val">${outRentals.length}</div><div class="k-sub">${L('지금 나간 대여 건','rentals out now')}</div></div>
     <div class="kpi acc-red"><div class="k-lbl">${L('연체','Overdue')}</div><div class="k-val">${state.db.jobs.filter(overdueInfo).length}</div><div class="k-sub">${L('반납 기한 지남','past the due date')}</div></div>
@@ -2463,7 +2463,7 @@ function settleHTML(){
     return `<tr><td>${esc(L(p.ko,p.en))}</td><td class="r">${s.n}</td><td class="r">${money(s.repair)}</td><td class="r">${money(s.rental)}</td><td class="r">${money(s.partsCost)}</td><td class="r">${money(s.net)}</td><td class="r">${money(s.deposit)}</td><td class="r">${money(s.refund)}</td><td class="r">${money(s.unpaid)}</td></tr>`;
   }).join('');
   const detailRows=list.slice().sort((a,b)=>String(jobRevenueDate(a)).localeCompare(String(jobRevenueDate(b)))).map(j=>`<tr><td>${esc(fmtDate(jobRevenueDate(j),false))}</td><td>${esc(j.no)}</td><td>${esc(kindLabel(j.kind))}</td><td>${esc(bikeTitle(j))}</td><td>${esc(personName(j))}</td><td>${esc(statusLabel(j.status))}</td><td class="r">${money(jobTotal(j))}</td><td class="r">${money(jobCost(j))}</td><td class="r">${money(jobNet(j))}</td><td class="r">${money(j.amountPaid)}</td><td class="r">${money(jobUnpaid(j))}</td><td>${esc(j.payMethod? payLabel(j.payMethod):'-')}</td></tr>`).join('');
-  return `<div class="page-head"><div><h1>${L('월 정산 — 카/앱/입/현 · 보증금 별도 · A4 가로 리포트','Monthly settlement — card/app/bank/cash · deposit separate · A4 landscape')}</h1><p>${L('정비매출·대여매출·부품원가·순이익·보증금(별도)·환불·미수금을 월·구분·결제수단별로 집계하고 A4 가로 월 정산 리포트로 인쇄해요','Aggregate repair revenue, rental revenue, parts cost, net profit, deposits (separate), refunds and unpaid balances by month, type and payment method, and print the A4 landscape report')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('월 정산 — 카/앱/입/현 · 보증금 별도 · A4 가로 리포트','Monthly settlement — card/app/bank/cash · deposit separate · A4 landscape')}</h1></div></div>
   <div class="rep-bar">
     <div class="month-nav"><button type="button" data-act="settle-month-shift" data-v="-1" aria-label="prev">‹</button><span class="month-lbl">${esc(fmtMonth(ym))}</span><button type="button" data-act="settle-month-shift" data-v="1" aria-label="next">›</button></div>
     <button type="button" class="btn btn-ghost btn-sm" data-act="settle-month-this">${L('이번 달','This month')}</button>
@@ -2501,11 +2501,11 @@ function msgsHTML(){
   const tplBtns=TPL_LIST.map(t=>`<button type="button" class="tpl-btn ${kind===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${esc(L(t.ko,t.en))}</b><small>${esc(L(t.hko,t.hen))}</small></button>`).join('');
   const opts=state.db.jobs.map(x=>`<option value="${x.id}" ${j&&j.id===x.id?'selected':''}>${esc(x.no)} · ${esc(personName(x))} · ${esc(bikeTitle(x))} (${esc(kindLabel(x.kind))} · ${esc(statusLabel(x.status))})</option>`).join('');
   const text=j? templateText(kind, j):'';
-  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1><p>${L('접수·견적 승인 요청·추가 승인 요청·부품 지연·수리 완료·미수령 안내·정기점검/배터리 안전 리마인드·대여 반납/연체 안내를 접수 정보로 자동 완성해 카톡·문자·WhatsApp·Email에 바로 붙여넣어요','Auto-fill intake, quote approval, extra approval, parts delay, ready for pickup, unclaimed, check-up/battery safety and rental return/overdue notices from the job — paste straight into KakaoTalk, SMS, WhatsApp or Email')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1></div></div>
   <div class="toolbar"><select class="inp" id="msgJob" style="max-width:460px">${opts}</select></div>
   <div class="tpl-grid">${tplBtns}</div>
   <div class="mt12"><textarea class="msg-area" id="msgText" rows="10">${esc(text)}</textarea></div>
-  <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="tpl-copy">📋 ${L('문구 복사','Copy message')}</button><span class="hint">${L('복사 후 카카오톡·문자·WhatsApp·Email에 붙여넣어 보내세요. EN 모드에서는 영문 문구가 만들어져요.','Paste into KakaoTalk, SMS, WhatsApp or Email. In EN mode the message is generated in English.')}</span></div>`;
+  <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="tpl-copy">📋 ${L('문구 복사','Copy message')}</button></div>`;
 }
 
 
@@ -2641,15 +2641,15 @@ function jobModalHTML(){
   return `<div class="m-head"><div><h3>${d.id? (L('접수·점검·서명 ','Intake · check · sign ')+esc(d.no)) : L('새 접수','New intake')}</h3><div class="sub">${esc(bikeTitle(d))} · ${esc(personName(d))} · ${esc(L(d.bike.type? bikeTypeLabel(d.bike.type):'', d.bike.type? bikeTypeLabel(d.bike.type):''))}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><h4>${L('구분 · 상태 · 차량 (차대번호 포함)','Type · stage · bike (incl. frame serial)')}</h4>
     <div class="field-3"><label class="field">${L('구분','Type')}<select class="inp" id="bkKind">${kindOpts}</select></label><label class="field">${L('진행 상태','Stage')}<select class="inp" id="bkStatus">${statusOpts}</select></label><label class="field">${L('차종','Bike type')}<select class="inp" id="bkType">${typeOpts}</select></label></div>
-    <div class="field-3 mt8"><label class="field">${L('브랜드','Brand')}<input class="inp" id="bkBrand" value="${esc(d.bike.brand||'')}" placeholder="${L('예: 삼천리, Trek, Ninebot','e.g. Trek, Giant, Xiaomi')}"></label><label class="field">${L('모델','Model')}<input class="inp" id="bkModel" value="${esc(d.bike.model||'')}" placeholder="${L('예: 팬텀 Q, Domane SL5','e.g. Domane SL5')}"></label><label class="field">${L('차대번호 (프레임 시리얼)','Frame serial')}<input class="inp" id="bkSerial" value="${esc(d.bike.serial||'')}" placeholder="S/N"></label></div>
-    <div class="field-3 mt8"><label class="field">${L('색상','Colour')}<input class="inp" id="bkColor" value="${esc(d.bike.color||'')}"></label><label class="field">${L('고객 이름','Customer name')}<input class="inp" id="bkName" value="${esc((d.customer&&d.customer.name)||'')}" placeholder="${L('예: 홍길동','e.g. Alex Kim')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="bkPhone" type="tel" value="${esc((d.customer&&d.customer.phone)||'')}" placeholder="010-0000-0000"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('브랜드','Brand')}<input class="inp" id="bkBrand" value="${esc(d.bike.brand||'')}"></label><label class="field">${L('모델','Model')}<input class="inp" id="bkModel" value="${esc(d.bike.model||'')}"></label><label class="field">${L('차대번호 (프레임 시리얼)','Frame serial')}<input class="inp" id="bkSerial" value="${esc(d.bike.serial||'')}" placeholder="S/N"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('색상','Colour')}<input class="inp" id="bkColor" value="${esc(d.bike.color||'')}"></label><label class="field">${L('고객 이름','Customer name')}<input class="inp" id="bkName" value="${esc((d.customer&&d.customer.name)||'')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="bkPhone" type="tel" value="${esc((d.customer&&d.customer.phone)||'')}" placeholder="010-0000-0000"></label></div>
     <div class="field-3 mt8"><label class="field">${L('접수일','Received')}<input class="inp" id="bkReceived" type="date" value="${esc(d.receivedDate||todayYmd())}"></label><label class="field">${L('약속·완료 예정일','Due date')}<input class="inp" id="bkDue" type="date" value="${esc(d.dueDate||'')}"></label><label class="field">${L('출고·완료일','Out · done date')}<input class="inp" id="bkDoneDate" type="date" value="${esc(d.doneDate||'')}"></label></div>
     <label class="field mt8">${L('증상·요청 사항','Symptom · request')}<textarea class="inp" id="bkSymptom" rows="2">${esc(d.symptom||'')}</textarea></label>
   </div>
   ${isRent? '' : `<div class="m-sec"><h4>${L('10항목 안전 점검','10-point safety check')} — ${L('점검','checked')} ${st.done}/${st.total}${st.issues? ' · '+L('특이 '+st.issues+'건','findings '+st.issues):''}</h4>
     <div class="hint" style="margin-bottom:6px">${L('정상 / 주의 / 교체 필요 / 해당없음 — [교체 필요]·[주의] 항목이 견적 근거와 배지로 이어져요. 같은 버튼을 다시 누르면 해제돼요.','OK / Watch / Replace / N/A — Watch and Replace feed the quote and badges. Tap the same button again to clear.')}</div>
     ${checkGridHTML(d)}
-    <label class="field mt8">${L('점검 메모 (마모 수치·전압·특이사항)','Check memo (wear %, voltage, notes)')}<input class="inp" id="bkCheckMemo" value="${esc(d.checkMemo||'')}" placeholder="${L('예: 체인 0.75% 마모 · 패드 1.2mm · 배터리 41.2V','e.g. chain 0.75% wear · pads 1.2mm · battery 41.2V')}"></label>
+    <label class="field mt8">${L('점검 메모 (마모 수치·전압·특이사항)','Check memo (wear %, voltage, notes)')}<input class="inp" id="bkCheckMemo" value="${esc(d.checkMemo||'')}"></label>
   </div>`}
   <div class="m-sec"><h4>${L('배터리 상태 — 부풀음·과열·개조·충전기','Battery condition — swelling, heat, mods, charger')}</h4>
     <div class="flexwrap">
@@ -2676,11 +2676,11 @@ function jobModalHTML(){
     <div class="flexwrap mt8"><select class="inp" id="bkPartPick" style="flex:1;min-width:180px">${partOpts}</select><button type="button" class="btn btn-soft" data-act="quote-part-add">+ ${L('견적에 부품 추가','Add part to quote')}</button></div>
     <div class="field-3 mt8"><label class="field">${L('공임','Labour')}<input class="inp" id="bkLabor" type="number" min="0" step="1000" value="${Number(d.est.labor)||0}"></label><label class="field">${L('진단비','Diagnosis')}<input class="inp" id="bkDiag" type="number" min="0" step="1000" value="${Number(d.est.diagnostic)||0}"></label><label class="field">${L('할인','Discount')}<input class="inp" id="bkDiscount" type="number" min="0" step="1000" value="${Number(d.est.discount)||0}"></label></div>
     <div class="qkpi" id="bkQuoteKpi">${quoteKpiHTML(d)}</div>
-    <div class="hint mt8">${L('추가 작업은 [견적·부품] 탭에서 승인 대기로 등록해요 — 승인 전까지 총액에 합산하지 않아요.','Register extra work as pending in the Quote · Parts tab — it is not added to the total until approved.')}</div>
+    
   </div>`}
   ${isRent? `<div class="m-sec"><h4>${L('대여 기간·요금·보증금·구성품','Rental period · fee · deposit · accessories')}</h4>
     <div class="field-3"><label class="field">${L('대여 시작일','Start date')}<input class="inp" id="bkRStart" type="date" value="${esc(d.rental.startDate||todayYmd())}"></label><label class="field">${L('반납 예정일','Due date')}<input class="inp" id="bkREnd" type="date" value="${esc(d.rental.endDate||addDays(todayYmd(),2))}"></label><label class="field">${L('대여 일수 (자동)','Days (auto)')}<input class="inp" id="bkRDays" type="number" min="1" step="1" value="${dRentalDays(d)}"></label></div>
-    <div class="field-3 mt8"><label class="field">${L('일 대여료','Daily rate')}<input class="inp" id="bkRRate" type="number" min="0" step="1000" value="${Number(d.rental.ratePerDay)||0}"></label><label class="field">${L('옵션 (헬멧·자물쇠 등)','Option (helmet, lock…)')}<input class="inp" id="bkROption" value="${esc(d.rental.option||'')}" placeholder="${L('예: 헬멧 2개 · 자물쇠','e.g. 2 helmets · lock')}"></label><label class="field">${L('옵션 추가금','Option fee')}<input class="inp" id="bkROptionFee" type="number" min="0" step="1000" value="${Number(d.rental.optionFee)||0}"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('일 대여료','Daily rate')}<input class="inp" id="bkRRate" type="number" min="0" step="1000" value="${Number(d.rental.ratePerDay)||0}"></label><label class="field">${L('옵션 (헬멧·자물쇠 등)','Option (helmet, lock…)')}<input class="inp" id="bkROption" value="${esc(d.rental.option||'')}"></label><label class="field">${L('옵션 추가금','Option fee')}<input class="inp" id="bkROptionFee" type="number" min="0" step="1000" value="${Number(d.rental.optionFee)||0}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('보증금 (별도)','Deposit (separate)')}<input class="inp" id="bkRDeposit" type="number" min="0" step="10000" value="${Number(d.rental.deposit)||0}"></label><label class="field">${L('보증금 결제수단','Deposit method')}<select class="inp" id="bkRDepMethod">${depPayOpts}</select></label><div class="field" style="justify-content:flex-end"><label class="chk-inline" style="border:0;padding:6px 2px"><input type="checkbox" id="bkRDepPaid" ${d.rental.depositPaid?'checked':''}><span>${L('보증금 예치 확인','Deposit held')}</span></label></div></div>
     <div class="tot-box mt8">${L('대여료 합계 (단가×일수+옵션−할인, 승인 추가 별도)','Rental fee total (rate×days+option−discount, approved extras separate)')}: <b id="bkRentTotalView">${money(dBase(d))}${dApproved(d)? ' (+'+money(dApproved(d))+')':''}</b></div>
     <div class="small muted" style="font-weight:800;margin:10px 0 4px">${L('대여 구성품 체크리스트 (수량 + 출고/반납 상태)','Rental accessory checklist (qty + out/return state)')} <button type="button" class="btn btn-ghost btn-sm" data-act="kit-reset">${L('차종 기본 구성품으로 초기화','Reset to bike-type template')}</button></div>
@@ -2725,7 +2725,7 @@ function partModalHTML(){
   const d=state.ui.partDraft||blankPartDraft();
   return `<div class="m-head"><div><h3>${d.isNew? L('부품 추가','Add part') : L('부품 수정 ','Edit part ')+esc(d.sku||'')}</h3><div class="sub">${L('부품 원가·판매가·재고·안전재고를 관리해요. 재고가 안전재고 이하가 되면 견적·부품 탭에서 재고 부족 경고가 떠요.','Manage cost, price, stock and safety stock. At or below safety stock, the Quote · Parts tab raises a low-stock alert.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><h4>${L('부품 정보','Part')}</h4>
-    <div class="field-3"><label class="field">${L('SKU (품번)','SKU')}<input class="inp" id="ptSku" value="${esc(d.sku||'')}" placeholder="예: CH-11S"></label><label class="field" style="grid-column:span 2">${L('부품 이름','Part name')}<input class="inp" id="ptName" value="${esc(d.name||'')}" placeholder="${L('예: 체인 11단 (마모 0.5% 교체)','e.g. 11-speed chain')}"></label></div>
+    <div class="field-3"><label class="field">${L('SKU (품번)','SKU')}<input class="inp" id="ptSku" value="${esc(d.sku||'')}"></label><label class="field" style="grid-column:span 2">${L('부품 이름','Part name')}<input class="inp" id="ptName" value="${esc(d.name||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('원가','Cost')}<input class="inp" id="ptCost" type="number" min="0" step="500" value="${Number(d.cost)||0}"></label><label class="field">${L('판매가','Price')}<input class="inp" id="ptPrice" type="number" min="0" step="500" value="${Number(d.price)||0}"></label><label class="field">${L('거래처','Supplier')}<input class="inp" id="ptSupplier" value="${esc(d.supplier||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('재고 수량','Stock')}<input class="inp" id="ptStock" type="number" min="0" step="1" value="${Number(d.stock)||0}"></label><label class="field">${L('안전재고','Safety stock')}<input class="inp" id="ptSafety" type="number" min="0" step="1" value="${Number(d.safety)||0}"></label><label class="field">${L('메모','Memo')}<input class="inp" id="ptMemo" value="${esc(d.memo||'')}"></label></div>
   </div>

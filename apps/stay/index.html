@@ -1673,7 +1673,7 @@ function boardHTML(){
   cids.forEach(id=>{ const o=findOrder(id); if(!o) return; (cf[id]||[]).forEach(x=>{ if(String(o.id)<String(x.id)) conflictTxt.push(roomLabel(o.room)+' · '+o.name+'('+orderCode(o)+') ↔ '+x.name+'('+orderCode(x)+')'); }); });
   return `${backupBannerHTML()}
   <div class="page-head">
-    <div><h1>${L('객실 · 예약 보드 (오버부킹 방지)','Room & booking board (no double bookings)')}</h1><p>${L('날짜 × 객실(독채A·독채B·스위트·도미토리)로 예약을 한곳에 모으고, 같은 객실 숙박 기간이 겹치면 즉시 경고해요. 상태는 원탭으로 바꿔요.','All bookings in one place by date × room (House A · House B · Suite · Dorm); stays that overlap in the same room are flagged at once. Switch status in one tap.')}</p></div>
+    <div><h1>${L('객실 · 예약 보드 (오버부킹 방지)','Room & booking board (no double bookings)')}</h1></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <button type="button" class="btn btn-sm btn-ghost" data-act="day-shift" data-v="-1">← ${L('이전','Prev')}</button>
       <input class="inp date-inp" type="date" id="boardDate" value="${D}" aria-label="${L('날짜','Date')}">
@@ -1739,15 +1739,15 @@ function ordersHTML(){
   const filters=[['upcoming',L('다가오는 예약','Upcoming')],['today',L('오늘 숙박','Staying today')],['checkedin',L('입실완료','Checked in')],['unpaid',L('잔금 미수','Unpaid')],['issue',L('취소·노쇼','Cancelled · no-show')],['all',L('전체','All')]];
   const rchips=[['all',L('전체 객실','All rooms')]].concat(ROOM_ORDER.map(k=>[k,ROOMS[k].ic+' '+roomLabel(k)]));
   return `<div class="page-head">
-    <div><h1>${L('체크인 · 옵션 · 점검 동의서','Check-in · options · inspection consent')}</h1><p>${L('기준 인원 초과·옵션 자동 요금, 보증금, 입실 전/퇴실 후 점검 사진, 금연·소음·기물 파손 동의 서명을 예약 하나에 기록하고 A4 입실 안내·동의서로 인쇄해요.','Base & extra occupancy and option fees auto-calculated, security deposit, pre-check-in and post-check-out inspection photos and a signed no-smoking · noise · damage consent in one booking, printed as an A4 check-in guide.')}</p></div>
+    <div><h1>${L('체크인 · 옵션 · 점검 동의서','Check-in · options · inspection consent')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="order-new" data-date="${state.ui.date||todayYmd()}" data-room="a">＋ ${L('새 예약','New booking')}</button>
   </div>
   <div class="card pad" style="padding:12px 13px;margin-bottom:12px">
     <div class="chips" style="margin-bottom:8px">${filters.map(f=>`<button type="button" class="chip sm ${state.ui.orderFilter===f[0]?'on':''}" data-act="order-filter" data-v="${f[0]}">${f[1]}</button>`).join('')}</div>
     <div class="chips" style="margin-bottom:8px">${rchips.map(c=>`<button type="button" class="chip sm ${state.ui.roomFilter===c[0]?'on':''}" data-act="room-filter" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>
-    <input class="inp" id="orderSearchInput" placeholder="${L('예약번호·고객명·전화·채널·메모로 검색','Search by code, guest, phone, channel or note')}" value="${esc(state.ui.orderSearch||'')}">
+    <input class="inp" id="orderSearchInput" value="${esc(state.ui.orderSearch||'')}">
   </div>
-  ${list.length? list.map(orderCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('조건에 맞는 예약이 없어요','No bookings match')}</b>${L('필터를 바꾸거나 새 예약을 만들어 보세요.','Change the filter or create a new booking.')}</div></div>`}`;
+  ${list.length? list.map(orderCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('조건에 맞는 예약이 없어요','No bookings match')}</b></div></div>`}`;
 }
 
 /* ============================================================
@@ -1874,9 +1874,9 @@ function orderModalHTML(){
   <section class="m-sec"><h4>${L('1 · 예약 기본','1 · Booking basics')}</h4>
     <div class="field-2"><label class="field">${L('고객 선택','Pick guest')}<select class="inp" id="ordCustomer">${custOpts}</select></label>
       <label class="field">${L('예약 채널','Booking channel')}<div class="chips" style="gap:5px">${chChips}</div></label></div>
-    <div class="field-2" style="margin-top:8px"><label class="field">${L('고객 이름','Guest name')}<input class="inp" id="ordName" value="${esc(d.name||'')}" placeholder="${L('예: 김서준','e.g. Seojun Kim')}"></label>
+    <div class="field-2" style="margin-top:8px"><label class="field">${L('고객 이름','Guest name')}<input class="inp" id="ordName" value="${esc(d.name||'')}"></label>
       <label class="field">${L('연락처','Phone')}<input class="inp" id="ordPhone" value="${esc(d.phone||'')}" inputmode="tel"></label></div>
-    <label class="field" style="margin-top:8px">${L('숙박 상품명','Stay name')}<input class="inp" id="ordTitle" value="${esc(d.title||'')}" placeholder="${L('예: 겨울 집콕 독채 2박','e.g. Winter cabin 2 nights')}"></label>
+    <label class="field" style="margin-top:8px">${L('숙박 상품명','Stay name')}<input class="inp" id="ordTitle" value="${esc(d.title||'')}"></label>
     <div class="field-3" style="margin-top:8px">
       <label class="field">${L('체크인','Check-in')}<input class="inp" type="date" id="ordCheckin" value="${esc(d.checkin||'')}"></label>
       <label class="field">${L('체크아웃','Check-out')}<input class="inp" type="date" id="ordCheckout" value="${esc(d.checkout||'')}"></label>
@@ -1917,7 +1917,7 @@ function orderModalHTML(){
       <label class="checkline"><input type="checkbox" id="ordSecDepReturned" ${d.secDepReturned?'checked':''}> ${L('보증금 반환함','Deposit returned')}</label>
       ${d.secDepReturned && d.secDepReturnedAt? `<span class="totline">${L('반환','Returned')} ${fmtDateTime(d.secDepReturnedAt)}</span>`:''}
     </div>
-    <label class="field" style="margin-top:6px">${L('보증금 메모 (차감 사유 등)','Deposit memo (deduction reason etc.)')}<input class="inp" id="ordSecDepMemo" value="${esc(d.secDepMemo||'')}" placeholder="${L('예: 수건 오염 세탁비 2만 원 공제','e.g. towel stain laundry fee deducted')}"></label>
+    <label class="field" style="margin-top:6px">${L('보증금 메모 (차감 사유 등)','Deposit memo (deduction reason etc.)')}<input class="inp" id="ordSecDepMemo" value="${esc(d.secDepMemo||'')}"></label>
     <div class="tot-box" id="ordPayBox">${payBoxHTML(d)}</div>
   </section>
 
@@ -1968,7 +1968,7 @@ function cleanCardHTML(o){
       </div>
       <div class="clean-box">
         <div class="clean-lbl"><span>👤 ${L('담당자 · 파손/수리 메모','Cleaner · damage/repair memo')}</span><span class="totline">${o.cleanedAt? L('완료 ','Done ')+fmtDateTime(o.cleanedAt) : L('완료 전','Not finished')}</span></div>
-        <input class="inp" data-clean-staff data-id="${o.id}" value="${esc(o.cleanStaff||'')}" placeholder="${L('담당자 이름 (예: 정미경)','Cleaner name')}">
+        <input class="inp" data-clean-staff data-id="${o.id}" value="${esc(o.cleanStaff||'')}">
         <textarea class="inp" rows="2" data-clean-memo data-id="${o.id}" style="margin-top:6px;min-height:54px;padding:7px 9px;font-size:13px" placeholder="${L('파손·수리·분실 메모','Damage · repair · lost items')}">${esc(o.cleanMemo||'')}</textarea>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
           ${o.status==='checkout'? `<button type="button" class="btn btn-sm btn-primary" data-act="clean-done" data-id="${o.id}">✓ ${L('청소완료로','Mark cleaned')}</button>`:`<button type="button" class="btn btn-sm btn-ghost" data-act="clean-reopen" data-id="${o.id}">↩ ${L('퇴실점검으로 되돌리기','Back to checkout check')}</button>`}
@@ -1987,7 +1987,7 @@ function cleaningTabHTML(){
   const today=departuresOn(todayYmd());
   const fchips=[['pending',L('점검·청소 대기','Pending')+' ('+pending.length+')'],['done',L('청소완료','Cleaned')+' ('+done.length+')']];
   return `<div class="page-head">
-    <div><h1>${L('청소 · 시설 점검 보드','Cleaning & facility check board')}</h1><p>${L('퇴실 객실마다 침구·수건·어메니티·냉장고·바베큐 그릴·보일러·잠금 체크리스트, 담당자, 파손·수리 메모, 완료 시각을 기록해요.','For each check-out room: bedding, towels, amenities, fridge, BBQ grill, boiler and lock-up checklist, cleaner, damage memo and finish time.')}</p></div>
+    <div><h1>${L('청소 · 시설 점검 보드','Cleaning & facility check board')}</h1></div>
   </div>
   ${today.length? `<div class="banner info">🚪 <span class="grow">${L('오늘 퇴실 예정 <b>'+today.length+'팀</b>: ','Checking out today: <b>'+today.length+'</b> — ')}${esc(today.map(o=>roomLabel(o.room)+' '+o.name+'('+statusLabel(o.status)+')').join(' · '))}</span></div>`:''}
   <div class="card pad" style="padding:12px 13px;margin-bottom:12px">
@@ -2027,7 +2027,7 @@ function refundTabHTML(){
   const histRows=hist.map(rr=>`<tr><td>${esc(rr.orderCode||'-')}</td><td>${esc(rr.name||'-')}</td><td>${esc(fmtDateISO(rr.at))}</td><td>${money(rr.paid!=null? rr.paid: rr.amount)} → ${money(rr.amount)}</td><td>${esc(payLabel(rr.method))}</td><td>${esc(rr.memo||'')}</td><td><button type="button" class="btn btn-sm btn-ghost" data-act="ref-print-hist" data-id="${rr.id}">🖨 A4</button></td></tr>`).join('');
   const reasonSeg=[['customer',L('고객 사정','Guest')],['disaster',L('천재지변·기후변화','Force majeure')],['operator',L('숙소 귀책','Property fault')]];
   return `<div class="page-head">
-    <div><h1>${L('취소 · 환불 계산기 · 보증금 관리','Cancellation · refund calculator · deposits')}</h1><p>${L('「소비자분쟁해결기준(숙박업)」 기준으로 성수기·비수기, 주중·주말, 천재지변·숙소 귀책에 따라 환불액을 자동 계산해요.','Refund is calculated under the Korean Consumer Dispute Resolution Standard (Lodging) by peak / off-peak, weekday / weekend, force majeure or property fault.')}</p></div>
+    <div><h1>${L('취소 · 환불 계산기 · 보증금 관리','Cancellation · refund calculator · deposits')}</h1></div>
   </div>
   <div class="banner info" style="align-items:flex-start"><span class="grow">📜 <b>${L('우리 숙소 취소·환불 규정','Our cancellation policy')}</b><br>${esc(L(state.db.settings.cancelPolicy, state.db.settings.cancelPolicyEn))}</span><button type="button" class="btn btn-sm btn-ghost" data-act="settings-open">${L('규정 수정','Edit policy')}</button></div>
 
@@ -2059,7 +2059,7 @@ function refundTabHTML(){
         <div class="calc-note">${L('숙소에 남는 금액: '+money(r.kept),'Kept by the property: '+money(r.kept))}</div>
       </div>
       <div class="calc-card"><h5>${L('고지 · 확인 기록','Notice & confirmation')}</h5>
-        <label class="field">${L('메모 (고객 요청·안내 내용)','Memo (request · notice)')}<textarea class="inp" id="refNote" rows="4" placeholder="${L('예: D-5 고객 사정 취소, 환불 규정 안내 후 동의','e.g. D-5 guest cancellation, policy explained and agreed')}">${esc(d.note||'')}</textarea></label>
+        <label class="field">${L('메모 (고객 요청·안내 내용)','Memo (request · notice)')}<textarea class="inp" id="refNote" rows="4">${esc(d.note||'')}</textarea></label>
         <div class="checkline" style="align-items:flex-start"><input type="checkbox" id="refNotice" ${d.notice?'checked':''}> <span>${L('취소·환불 기준을 고객에게 고지하고 동의를 받았어요.','I explained the cancellation and refund standard to the guest and they agreed.')}</span></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
           <button type="button" class="btn btn-sm btn-primary" data-act="ref-save">${L('취소 처리 · 환불 저장','Save cancellation & refund')}</button>
@@ -2071,7 +2071,7 @@ function refundTabHTML(){
 
   <div class="card pad" style="margin-bottom:12px">
     <div class="list-head"><h3>💰 ${L('잔금 · 미수금 관리','Balances · unpaid')}</h3><span class="totline">${unpaid.length}${L('건','')} · ${money(unpaid.reduce((a,o)=>a+orderBalance(o),0))}</span></div>
-    ${unpaid.length? `<div class="mtable-wrap"><table class="mtable"><thead><tr><th>${L('예약','Booking')}</th><th>${L('고객','Guest')}</th><th>${L('숙박일','Stay')}</th><th>${L('상태','Status')}</th><th class="r">${L('총액','Total')}</th><th class="r">${L('입금','Paid')}</th><th class="r">${L('잔금','Balance')}</th><th>${L('보증금','Deposit')}</th><th></th></tr></thead><tbody>${unpaidRows}</tbody></table></div>` : `<div class="empty"><b>${L('미수금이 없어요','No outstanding balances')}</b>${L('모든 예약이 완납되었어요.','All bookings are paid in full.')}</div>`}
+    ${unpaid.length? `<div class="mtable-wrap"><table class="mtable"><thead><tr><th>${L('예약','Booking')}</th><th>${L('고객','Guest')}</th><th>${L('숙박일','Stay')}</th><th>${L('상태','Status')}</th><th class="r">${L('총액','Total')}</th><th class="r">${L('입금','Paid')}</th><th class="r">${L('잔금','Balance')}</th><th>${L('보증금','Deposit')}</th><th></th></tr></thead><tbody>${unpaidRows}</tbody></table></div>` : `<div class="empty"><b>${L('미수금이 없어요','No outstanding balances')}</b></div>`}
   </div>
 
   <div class="card pad" style="margin-bottom:12px">
@@ -2141,7 +2141,7 @@ function settleHTML(){
   const chRows=S.channels.map(c=>`<tr><td><b>${esc(c.name)}</b> <span class="totline">${c.pct}%</span></td><td class="r">${c.count}${L('건','')}</td><td class="r">${money(c.sales)}</td><td class="r" style="color:#b91c1c">− ${money(c.fee)}</td><td class="r"><b>${money(c.sales-c.fee)}</b></td></tr>`).join('');
   const roomRows=ROOM_ORDER.filter(r=>S.counts[r]).map(r=>`<tr><td>${ROOMS[r].ic} ${esc(roomLabel(r))}</td><td class="r">${S.counts[r]}${L('건','')}</td></tr>`).join('');
   return `<div class="page-head">
-    <div><h1>${L('정산 · 플랫폼 수수료 · 청소비','Settlement · platform fees · cleaning cost')}</h1><p>${L('월·채널·결제수단(카/앱/입/현)별 매출, 숙박·옵션 매출, 플랫폼 수수료, 환불, 청소비, 순수익을 A4 가로 리포트로 인쇄해요.','Monthly revenue by channel and payment method (card/app/transfer/cash), room and option sales, platform fees, refunds, cleaning cost and net profit — printed as an A4 landscape report.')}</p></div>
+    <div><h1>${L('정산 · 플랫폼 수수료 · 청소비','Settlement · platform fees · cleaning cost')}</h1></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <button type="button" class="btn btn-sm btn-ghost" data-act="settle-shift" data-v="-1">←</button>
       <b style="font-size:15px;min-width:100px;text-align:center">${fmtMonth(month)}</b>
@@ -2255,7 +2255,7 @@ function alertsHTML(){
   if(o && state.ui.tplOrder!==o.id) state.ui.tplOrder=o.id;
   const text=templateText(tpl, o);
   return `<div class="page-head">
-    <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1><p>${L('예약을 고르면 이름·객실·일정·인원·옵션·금액·도어락 안내가 자동으로 들어가요. 복사해서 카톡·문자(KO) 또는 WhatsApp·Email(EN)에 붙여넣으세요.','Pick a booking and the name, room, dates, guests, options, price and door-code note fill in. Copy and paste into KakaoTalk/SMS (KO) or WhatsApp/Email (EN).')}</p></div>
+    <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1></div>
   </div>
   <div class="card pad">
     <div class="tpl-grid">${TPLS.map(t=>`<button type="button" class="tpl-btn ${tpl===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${t.ic} ${L(t.ko,t.en)}</b><span>${L('예약 선택','Pick a booking')}</span></button>`).join('')}</div>

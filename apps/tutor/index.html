@@ -1373,7 +1373,7 @@ function attCardHTML(l){
       ${attPill(l.status)}
     </div>
     <div class="att-grid">${btns}</div>
-    <input class="inp att-memo" data-lesson-memo="1" data-id="${esc(l.id||'')}" data-sid="${esc(l.studentId)}" data-date="${esc(l.date)}" data-time="${esc(l.time)}" value="${esc(l.memo||'')}" placeholder="${L('회차 · 진도 메모 (예: 3회차 · 이차방정식 p.42)','Session note (e.g. #3 · quadratic equations p.42)')}" aria-label="${L('회차·진도 메모','Session note')}">
+    <input class="inp att-memo" data-lesson-memo="1" data-id="${esc(l.id||'')}" data-sid="${esc(l.studentId)}" data-date="${esc(l.date)}" data-time="${esc(l.time)}" value="${esc(l.memo||'')}" aria-label="${L('회차·진도 메모','Session note')}">
   </div>`;
 }
 function mkItemHTML(l){
@@ -1409,9 +1409,9 @@ function todayHTML(){
   const nMake=list.filter(l=>l.status==='makeup').length;
   const pend=pendingMakeups().slice().sort((a,b)=>String(a.date+b.time).localeCompare(String(b.date+b.time)));
   const unbooked=pend.filter(l=>!l.makeupLessonId).length;
-  const cards=list.length? list.map(attCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('이 날은 예정된 수업이 없어요','No lessons scheduled on this day')}</b>${L('다른 날짜를 고르거나 수강생 시간표를 확인하세요.','Pick another date or check the student timetable.')}</div></div>`;
+  const cards=list.length? list.map(attCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('이 날은 예정된 수업이 없어요','No lessons scheduled on this day')}</b></div></div>`;
   return `
-  <div class="page-head"><div><h1>${L('오늘 수업 · 출결 보드','Today\'s lessons & attendance')}</h1><p>${L('날짜별 수업을 원탭으로 출결 처리하고, 보강 대기와 이월을 한눈에 봐요.','One-tap attendance by date — with the make-up queue and carried-over lessons at a glance.')}</p></div></div>
+  <div class="page-head"><div><h1>${L('오늘 수업 · 출결 보드','Today\'s lessons & attendance')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="datebar">
     <button type="button" class="btn btn-sm btn-ghost" data-act="day-shift" data-v="-1">← ${L('이전','Prev')}</button>
@@ -1433,9 +1433,9 @@ function todayHTML(){
   ${cards}
   <div id="mkSection" class="card pad" style="margin-top:14px">
     <div class="sec-title">🔁 ${L('보강 대기 · 이월','Make-up queue · carried over')} <span class="pill ${pend.length?'st-work':'st-paid'}">${pend.length}${L('건','')}</span></div>
-    ${pend.length? pend.map(mkItemHTML).join('') : `<div class="empty"><b>${L('보강 대기 중인 수업이 없어요','No make-ups pending')}</b>${L('결석·사전결석으로 표시한 수업이 여기에 모여요.','Lessons marked no-show or advance-cancel collect here.')}</div>`}
+    ${pend.length? pend.map(mkItemHTML).join('') : `<div class="empty"><b>${L('보강 대기 중인 수업이 없어요','No make-ups pending')}</b></div>`}
   </div>
-  <p class="hint">${L('※ 당일결석은 보강 대상, 사전결석은 이월로 기록돼요. 선생님 사정 휴강은 선생님휴강으로 따로 남겨 두세요.','※ No-show = make-up owed, advance cancel = carried over. Teacher-side cancellations are recorded separately as Teacher off.')}</p>`;
+  `;
 }
 
 /* ============================================================
@@ -1486,7 +1486,7 @@ function studentsHTML(){
   const list=filteredStudents();
   const waiting=state.db.consults.filter(c=>c.status!=='enrolled').sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)));
   return `
-  <div class="page-head"><div><h1>${L('수강생 · 수업일지 · 상담','Students · lesson logs · enquiries')}</h1><p>${L('과목·레벨·시간표·형제 할인·교재·수업 일지(진도·과제·준비물)를 한 곳에.','Subject, level, timetable, sibling discount, textbooks and lesson logs (progress · homework · next prep) in one place.')}</p></div>
+  <div class="page-head"><div><h1>${L('수강생 · 수업일지 · 상담','Students · lesson logs · enquiries')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="student-new">＋ ${L('수강생 추가','Add student')}</button></div>
   <div class="toolbar">
     <input class="inp search" type="search" id="stuSearch" value="${esc(state.ui.stuSearch||'')}" placeholder="${L('이름·과목·학부모 검색','Search name, subject, parent')}" aria-label="${L('수강생 검색','Search students')}">
@@ -1498,12 +1498,12 @@ function studentsHTML(){
     <span class="grow"></span>
     <span class="muted small">${L('총','Total')} ${list.length}${L('명','')}</span>
   </div>
-  ${list.length? `<div class="stu-grid">${list.map(studentCardHTML).join('')}</div>` : `<div class="card pad"><div class="empty"><b>${L('조건에 맞는 수강생이 없어요','No students match')}</b>${L('＋ 수강생 추가로 새 학생을 등록해 보세요.','Add a student to get started.')}</div></div>`}
+  ${list.length? `<div class="stu-grid">${list.map(studentCardHTML).join('')}</div>` : `<div class="card pad"><div class="empty"><b>${L('조건에 맞는 수강생이 없어요','No students match')}</b></div></div>`}
 
   <div class="sec-head"><div><h2>✨ ${L('신규 상담 · 체험 대기','New enquiries · trial waitlist')}</h2><p>${L('문의 → 체험 예약 → 체험 완료 → 등록 흐름을 원탭으로 관리해요.','One-tap through enquiry → trial booked → trial done → enrolled.')}</p></div>
     <button type="button" class="btn btn-sm btn-primary" data-act="consult-new">＋ ${L('상담 추가','Add enquiry')}</button></div>
   <div class="card pad">
-    ${waiting.length? waiting.map(consultCardHTML).join('') : `<div class="empty"><b>${L('대기 중인 상담이 없어요','No enquiries waiting')}</b>${L('＋ 상담 추가로 신규 문의를 기록하세요.','Add an enquiry to record a new lead.')}</div>`}
+    ${waiting.length? waiting.map(consultCardHTML).join('') : `<div class="empty"><b>${L('대기 중인 상담이 없어요','No enquiries waiting')}</b></div>`}
   </div>`;
 }
 
@@ -1560,7 +1560,7 @@ function tuitionHTML(){
   if(filt==='unpaid') list=list.filter(v=>invBalance(v)>0);
   if(filt==='paid') list=list.filter(v=>invBalance(v)<=0);
   return `
-  <div class="page-head"><div><h1>${L('교습비 청구 · 납부','Tuition billing & payments')}</h1><p>${L('월 회비·회차권·교재비·재료비·형제 할인을 항목별로 청구하고, 납부·미납·현금영수증까지 한눈에.','Bill monthly fees, lesson packs, textbooks, materials and sibling discounts line by line — with payments, balances and cash receipts.')}</p></div></div>
+  <div class="page-head"><div><h1>${L('교습비 청구 · 납부','Tuition billing & payments')}</h1></div></div>
   <div class="datebar">
     <button type="button" class="btn btn-sm btn-ghost" data-act="fee-shift" data-v="-1">← ${L('이전 달','Prev')}</button>
     <b style="font-size:16px">${esc(fmtMonth(ym))}</b>
@@ -1586,7 +1586,7 @@ function tuitionHTML(){
     <span class="muted small">${L('※ 수납액은 결제수단(카/앱/입/현)과 함께 기록돼요.','※ Payments are recorded with method (card / app / transfer / cash).')}</span>
   </div>
   <div class="card pad" data-inv-list="1">
-    ${list.length? list.map(invRowHTML).join('') : `<div class="empty"><b>${L('이 달 청구서가 없어요','No invoices for this month')}</b>${L('＋ 이 달 청구서 자동 생성을 누르면 재원 수강생 전원의 청구서가 만들어져요.','Tap Generate to create invoices for every active student.')}</div>`}
+    ${list.length? list.map(invRowHTML).join('') : `<div class="empty"><b>${L('이 달 청구서가 없어요','No invoices for this month')}</b></div>`}
   </div>
   <div class="sec-head"><div><h2>⏰ ${L('미납 현황','Outstanding list')}</h2><p>${L('미납 학생에게 리마인드 문구를 원클릭으로 보내요.','Send a one-click reminder to unpaid families.')}</p></div></div>
   <div class="card pad">
@@ -1676,7 +1676,7 @@ function refundTabHTML(){
       <label class="field mt8">${L('납부액 (원)','Paid (KRW)')}<input class="inp" type="number" inputmode="numeric" id="refPaid" value="${esc(d.paid)}"></label>`;
   } else if(d.reason==='before'){
     fields = `<label class="field">${L('납부액 (원)','Paid (KRW)')}<input class="inp" type="number" inputmode="numeric" id="refPaid" value="${esc(d.paid)}"></label>
-      <label class="field mt8">${L('사유','Reason')}<input class="inp" id="refMemo" value="${esc(d.memo)}" placeholder="${L('예: 개강 전 개인 사정으로 취소','e.g. cancelled before the first lesson')}"></label>`;
+      <label class="field mt8">${L('사유','Reason')}<input class="inp" id="refMemo" value="${esc(d.memo)}"></label>`;
   } else if(isMonth){
     fields = `
       <div class="field-2"><label class="field">${L('교습 시작일','Course start')}<input class="inp" type="date" id="refStart" value="${esc(d.startDate)}"></label>
@@ -1690,11 +1690,11 @@ function refundTabHTML(){
       <label class="field mt8">${L('납부액 (원)','Paid (KRW)')}<input class="inp" type="number" inputmode="numeric" id="refPaid" value="${esc(d.paid)}"></label>`;
   }
   if(d.reason!=='before'){
-    fields += `<label class="field mt8">${L('메모 · 사유','Memo / reason')}<input class="inp" id="refMemo" value="${esc(d.memo)}" placeholder="${L('예: 이사로 중도 해지 · 학부모 요청','e.g. moving away · parent request')}"></label>`;
+    fields += `<label class="field mt8">${L('메모 · 사유','Memo / reason')}<input class="inp" id="refMemo" value="${esc(d.memo)}"></label>`;
   }
   const hist=state.db.refunds.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   return `
-  <div class="page-head"><div><h1>${L('교습비 환불 계산기 (학원법 별표 4)','Tuition refund calculator (Hagwon Act Annex 4)')}</h1><p>${L('「학원의 설립·운영 및 과외교습에 관한 법률 시행령」 별표 4 반환 기준으로 자동 계산하고 A4 반환 확인서까지.','Calculated under Annex 4 of the Enforcement Decree of the Hagwon Act — with an A4 refund confirmation.')}</p></div></div>
+  <div class="page-head"><div><h1>${L('교습비 환불 계산기 (학원법 별표 4)','Tuition refund calculator (Hagwon Act Annex 4)')}</h1></div></div>
   <div class="ref-grid">
     <div class="card pad">
       <div class="sec-title">🧮 ${L('반환 사유 · 기준 선택','Reason & basis')}</div>
@@ -1722,7 +1722,7 @@ function refundTabHTML(){
     ${hist.length? `<div style="overflow-x:auto"><table class="mtable"><thead><tr><th>${L('일시','Date')}</th><th>${L('수강생','Student')}</th><th>${L('기준','Basis')}</th><th class="r">${L('납부액','Paid')}</th><th class="r">${L('반환률','Rate')}</th><th class="r">${L('반환액','Refund')}</th><th></th></tr></thead><tbody>${hist.map(r=>`<tr>
       <td>${esc(fmtDateISO(r.at))}</td><td>${esc(r.name||'-')}</td><td>${esc(r.basis==='month'?L('월 기준','Monthly'):L('회차 기준','Per session'))}</td>
       <td class="r">${moneyPlain(r.paid)}</td><td class="r">${Math.round((Number(r.pct)||0)*10)/10}%</td><td class="r"><b>${moneyPlain(r.refund)}</b></td>
-      <td class="r"><button type="button" class="btn btn-sm btn-ghost" data-act="ref-print-hist" data-id="${esc(r.id)}">🖨 ${L('인쇄','Print')}</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="empty"><b>${L('아직 저장한 환불 이력이 없어요','No refunds saved yet')}</b>${L('위 계산기에서 계산한 뒤 [환불 이력에 저장]을 누르세요.','Calculate above, then press Save to refund history.')}</div>`}
+      <td class="r"><button type="button" class="btn btn-sm btn-ghost" data-act="ref-print-hist" data-id="${esc(r.id)}">🖨 ${L('인쇄','Print')}</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="empty"><b>${L('아직 저장한 환불 이력이 없어요','No refunds saved yet')}</b></div>`}
   </div>`;
 }
 
@@ -1769,7 +1769,7 @@ function settleHTML(){
   const payList=S.pays.slice().sort((a,b)=>String(a.p.at).localeCompare(String(b.p.at))).map(x=>`<div class="pay-line"><span>${esc(fmtDateISO(x.p.at))}</span><span class="grow">${esc(studentName(x.inv.studentId))} · <b>${payLabel(x.p.method)}</b>${x.p.method==='cash'? ' · '+(x.p.cashReceipt==='issued'? L('영수증 발행','Receipt issued'):x.p.cashReceipt==='auto'? L('자진발급','Self-issued'):`<span class="warn-text">${L('영수증 미발행','No receipt')}</span>`):''}</span><b>${moneyPlain(x.p.amount)}</b></div>`).join('')||`<div class="empty">${L('입금 내역이 없어요.','No payments.')}</div>`;
   const unRows=S.unissued.map(x=>`<div class="pay-line"><span>${esc(fmtDateISO(x.p.at))}</span><span class="grow">${esc(studentName(x.inv.studentId))} · ${L('현금 ','Cash ')}${moneyPlain(x.p.amount)}</span><button type="button" class="btn btn-sm btn-soft" data-act="pay-open" data-id="${esc(x.inv.id)}">${L('영수증 발행 처리','Issue receipt')}</button></div>`).join('');
   return `
-  <div class="page-head"><div><h1>${L('월 정산 (카/앱/입/현)','Monthly settlement (card / app / transfer / cash)')}</h1><p>${L('월·과목·결제수단별 수납, 환불, 미납, 현금영수증 미발행을 모아 A4 가로 리포트로 인쇄해요.','Revenue by month, subject and payment method with refunds, balances and missing cash receipts — printed as an A4 landscape report.')}</p></div></div>
+  <div class="page-head"><div><h1>${L('월 정산 (카/앱/입/현)','Monthly settlement (card / app / transfer / cash)')}</h1></div></div>
   <div class="datebar">
     <button type="button" class="btn btn-sm btn-ghost" data-act="settle-shift" data-v="-1">← ${L('이전 달','Prev')}</button>
     <b style="font-size:16px">${esc(fmtMonth(ym))}</b>
@@ -1908,7 +1908,7 @@ function alertsHTML(){
   const chLabel=L('카카오톡 · 문자용 문구','KakaoTalk · SMS wording');
   const chLabelEn=L('WhatsApp · Email wording','WhatsApp · Email wording');
   return `
-  <div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Messages — one-click copy')}</h1><p>${L('등·하원 출결 · 수업 일지 · 보강 조율 · 교습비 · 미납 · 교재비 · 신규 상담 문구를 복사해 붙여넣기만 하세요.','Copy arrival, lesson notes, make-up, tuition, unpaid, textbook and enquiry messages and paste them in.')}</p></div></div>
+  <div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Messages — one-click copy')}</h1></div></div>
   <div class="tpl-chips">${chips}</div>
   <div class="card pad">
     <div class="toolbar" style="margin-bottom:8px">
@@ -1923,7 +1923,7 @@ function alertsHTML(){
       <button type="button" class="btn btn-ghost" data-act="msg-regen">↺ ${L('다시 만들어 재생성','Rebuild from data')}</button>
     </div>
   </div>
-  <p class="hint">${L('※ 문구 복사만으로는 아무것도 발송되지 않아요. 카카오톡·문자·WhatsApp·Email에 직접 붙여넣어 보내세요.','※ Copying sends nothing — paste it into KakaoTalk, SMS, WhatsApp or Email yourself.')}</p>`;
+  `;
 }
 
 /* ============================================================

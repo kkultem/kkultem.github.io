@@ -1318,7 +1318,7 @@ function todayHTML(){
   const pendAppr=pendingApprovalList();
 
   let h=`<div class="page-head">
-    <div><h1>${L('오늘 출동 현황','Today\'s field schedule')}</h1><p>${L('방문 일정·현장 상태(도착→작업중→완료→미수금), AS 보증·다음 점검·정기계약을 한눈에 봐요.','Visits, site status (on site → working → done → unpaid), warranty, next service and contracts at a glance.')}</p></div>
+    <div><h1>${L('오늘 출동 현황','Today\'s field schedule')}</h1></div>
     <div class="quick-row">
       <button type="button" class="btn btn-primary" data-act="job-new">+ ${L('새 작업·견적','New job')}</button>
       <button type="button" class="btn btn-ghost" data-act="tab" data-v="machines">${L('고객 · AS','Customers & AS')}</button>
@@ -1360,13 +1360,13 @@ function todayHTML(){
       <button type="button" class="st-box acc-done" data-act="status-jump" data-v="done"><b>${cnt('done')}</b><span>${L('완료','Done')}</span></button>
       <button type="button" class="st-box acc-unp" data-act="status-jump" data-v="unpaid"><b>${cnt('unpaid')}</b><span>${L('미수금','Unpaid')}</span></button>
     </div>
-    ${todayList.length? todayList.map(j=>slotRowHTML(j)).join('') : `<div class="empty"><b>${L('오늘 출동이 없어요','No visits today')}</b>${L('새 작업을 접수해 보세요.','Add a new job to get started.')}</div>`}
+    ${todayList.length? todayList.map(j=>slotRowHTML(j)).join('') : `<div class="empty"><b>${L('오늘 출동이 없어요','No visits today')}</b></div>`}
   </div>`;
 
   h+=`<div class="dash-grid"><div class="dash-col">
     <section class="card pad">
       <div class="list-head"><h3>${L('작업 승인 대기','Awaiting customer approval')}</h3><span class="totline">${pendAppr.length}${L('건','')}</span></div>
-      ${pendAppr.length? pendAppr.slice(0,5).map(j=>`<div class="lrow" data-act="job-open" data-id="${j.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(j.customerName)}</span>${kindPill(j.kind)}<span class="pill wa-soon">${L('승인 대기','Pending')}</span></div><div class="lrow-sub">${fmtDate(j.date,false)} ${fmtTimeLabel(j.time)} · ${esc(itemsSummary(j))} · ${money(j.total)}</div></div><div class="lrow-right"><button type="button" class="btn btn-sm btn-soft" data-act="job-approve" data-id="${j.id}">${L('견적 승인 서명','Sign approval')}</button></div></div>`).join('') : `<div class="empty"><b>${L('승인 대기 작업이 없어요','Nothing awaiting approval')}</b>${L('작업 전에 견적을 보여주고 서명을 받으면 여기에 모여요.','Jobs appear here until the quote is signed.')}</div>`}
+      ${pendAppr.length? pendAppr.slice(0,5).map(j=>`<div class="lrow" data-act="job-open" data-id="${j.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(j.customerName)}</span>${kindPill(j.kind)}<span class="pill wa-soon">${L('승인 대기','Pending')}</span></div><div class="lrow-sub">${fmtDate(j.date,false)} ${fmtTimeLabel(j.time)} · ${esc(itemsSummary(j))} · ${money(j.total)}</div></div><div class="lrow-right"><button type="button" class="btn btn-sm btn-soft" data-act="job-approve" data-id="${j.id}">${L('견적 승인 서명','Sign approval')}</button></div></div>`).join('') : `<div class="empty"><b>${L('승인 대기 작업이 없어요','Nothing awaiting approval')}</b></div>`}
     </section>
     <section class="card pad">
       <div class="list-head"><h3>${L('미수금','Outstanding balances')}</h3><span class="totline">${unpaid.length}${L('건 · ',' · ')}${money(receivables)}</span></div>
@@ -1379,7 +1379,7 @@ function todayHTML(){
     </section>
     <section class="card pad">
       <div class="list-head"><h3>${L('다음 점검 도래 (에어컨 시즌)','Next service due (AC season)')}</h3><button type="button" class="more" data-act="tab" data-v="machines">${L('기기 보기 →','Units →')}</button></div>
-      ${nextAlerts.length? nextAlerts.slice(0,5).map(m=>{ const c=findCustomer(m.customerId); const n=nextServiceInfo(m); return `<div class="lrow" data-act="machine-open" data-id="${m.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(c?c.name:'-')}</span>${nextServiceBadge(m)}</div><div class="lrow-sub">${esc(mkLabel(m.kind))}${m.model?' · '+esc(m.model):''}${m.location?' · '+esc(m.location):''}${n.date?' · '+fmtDate(n.date,false):''}</div></div><div class="lrow-right"><button type="button" class="btn btn-sm btn-soft" data-act="machine-msg" data-id="${m.id}">${L('안내 문구','Message')}</button></div></div>`; }).join('') : `<div class="empty"><b>${L('다음 점검 대상이 없어요','No units due')}</b>${L('기기 카드에 다음 점검일을 넣으면 30일 전부터 여기에 모여요.','Set a next service date and units collect here 30 days before.')}</div>`}
+      ${nextAlerts.length? nextAlerts.slice(0,5).map(m=>{ const c=findCustomer(m.customerId); const n=nextServiceInfo(m); return `<div class="lrow" data-act="machine-open" data-id="${m.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(c?c.name:'-')}</span>${nextServiceBadge(m)}</div><div class="lrow-sub">${esc(mkLabel(m.kind))}${m.model?' · '+esc(m.model):''}${m.location?' · '+esc(m.location):''}${n.date?' · '+fmtDate(n.date,false):''}</div></div><div class="lrow-right"><button type="button" class="btn btn-sm btn-soft" data-act="machine-msg" data-id="${m.id}">${L('안내 문구','Message')}</button></div></div>`; }).join('') : `<div class="empty"><b>${L('다음 점검 대상이 없어요','No units due')}</b></div>`}
     </section>
     <section class="card pad">
       <div class="list-head"><h3>${L('만료 임박 · 만료 정기계약','Contracts expiring')}</h3><button type="button" class="more" data-act="tab" data-v="machines">${L('정기계약 관리 →','Contracts →')}</button></div>
@@ -1441,15 +1441,15 @@ function jobsHTML(){
   const cnt=f2=>jobFilterList(all,f2).length;
   const filters=[['upcoming',L('다가오는 출동','Upcoming')],['unpaid',L('미수금','Unpaid')],['past',L('완료','Done')],['cancelled',L('취소','Cancelled')],['all',L('전체','All')]];
 
-  let h=`<div class="page-head"><div><h1>${L('작업 · 견적','Jobs & quotes')}</h1><p>${L('출동 예약·현장 견적·작업 승인 서명·추가 작업 승인·작업 전/후 사진까지 한곳에서 정리해요.','Visits, on-site quotes, signed approval, extra-work approvals and before/after photos in one place.')}</p></div>
+  let h=`<div class="page-head"><div><h1>${L('작업 · 견적','Jobs & quotes')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="job-new">+ ${L('새 작업·견적','New job')}</button></div>`;
-  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객 · 담당자 · 연락처 · 작업번호 · 주소 · 항목 검색','Search customer, contact, phone, job no., address or item')}</span><input id="jSearch" class="inp" value="${esc(state.ui.jSearch||'')}" placeholder="${L('예: 행복분식 · 김순자 · 7788 · FS- · 벽걸이','e.g. Happy Snack, Kim, 7788, FS-, wall AC')}" autocomplete="off"></div></div>`;
+  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객 · 담당자 · 연락처 · 작업번호 · 주소 · 항목 검색','Search customer, contact, phone, job no., address or item')}</span><input id="jSearch" class="inp" value="${esc(state.ui.jSearch||'')}" autocomplete="off"></div></div>`;
   h+=`<div class="chips" style="margin-bottom:12px">${filters.map(([v,l])=>`<button type="button" class="chip sm ${f===v?'on':''}" data-act="job-filter" data-v="${v}">${l} <b style="font-size:11px;opacity:.7">${cnt(v)}</b></button>`).join('')}</div>`;
   h+=`<div id="jobList">${jobListHTML(list)}</div>`;
   return h;
 }
 function jobListHTML(list){
-  if(!list.length) return `<div class="card pad"><div class="empty"><b>${L('작업이 없어요','No jobs here')}</b>${L('새 작업을 접수해 보세요.','Add a new job.')}</div></div>`;
+  if(!list.length) return `<div class="card pad"><div class="empty"><b>${L('작업이 없어요','No jobs here')}</b></div></div>`;
   let h=''; let lastDate='';
   list.forEach(j=>{
     if(j.date!==lastDate){ lastDate=j.date; const rel=j.date===todayYmd()?L(' · 오늘',' · today'): j.date===addDays(todayYmd(),1)?L(' · 내일',' · tomorrow'): j.date<todayYmd()?L(' · 지난',' · past'):''; h+=`<div class="day-sep"><span>${fmtDate(j.date)}${rel}</span><i></i></div>`; }
@@ -1491,20 +1491,20 @@ function jobFormHTML(){
   const cust = d.custId? findCustomer(d.custId):null;
   const custMachines = cust? state.db.machines.filter(m=>m.customerId===cust.id) : [];
   const catList=CATALOG.filter(c=>c.kind===d.kind);
-  let h=`<div class="page-head"><div><h1>${L('새 작업 · 현장 견적','New job & on-site quote')}</h1><p>${L('고객·현장·기기 → 서비스 항목 → 작업 전 체크·사진 → 견적 승인 서명까지 — 현장에서 2분이면 끝나요.','Customer, site, unit → items → pre-work check & photos → signed approval — about two minutes on site.')}</p></div>
+  let h=`<div class="page-head"><div><h1>${L('새 작업 · 현장 견적','New job & on-site quote')}</h1></div>
     <button type="button" class="btn btn-ghost" data-act="job-new-cancel">← ${L('작업 목록','Back to list')}</button></div>
   <div class="intake-grid"><div class="intake-col">`;
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">1</span>${L('고객 · 현장','Customer & site')}</div>
     <div class="field-3">
-      <label class="field"><span>${L('고객명 (상호 · 성명)','Customer (shop / name)')}</span><input id="dName" class="inp" value="${esc(d.name)}" placeholder="${L('예: 행복분식','e.g. Happy Snack')}" autocomplete="off"></label>
-      <label class="field"><span>${L('담당자 · 대표','Contact person')}</span><input id="dContact" class="inp" value="${esc(d.contact)}" placeholder="${L('예: 김순자','e.g. Ms Kim')}" autocomplete="off"></label>
+      <label class="field"><span>${L('고객명 (상호 · 성명)','Customer (shop / name)')}</span><input id="dName" class="inp" value="${esc(d.name)}" autocomplete="off"></label>
+      <label class="field"><span>${L('담당자 · 대표','Contact person')}</span><input id="dContact" class="inp" value="${esc(d.contact)}" autocomplete="off"></label>
       <label class="field"><span>${L('연락처','Phone')}</span><input id="dPhone" class="inp" inputmode="tel" value="${esc(d.phone)}" placeholder="010-0000-0000" autocomplete="off"></label>
     </div>
     <div id="custSuggest" class="suggest"></div>
     <div class="field-2" style="margin-top:10px">
-      <label class="field"><span>${L('방문 주소','Site address')}</span><input id="dAddress" class="inp" value="${esc(d.address)}" placeholder="${L('예: 충남 아산시 탕정면 …','e.g. Asan, Tangjeong …')}"></label>
-      <label class="field"><span>${L('주차 · 출입 메모','Parking & access note')}</span><input id="dAccess" class="inp" value="${esc(d.access)}" placeholder="${L('예: 후면 주차 1대 · 방재실 차단 요청','e.g. rear parking, ask guard desk')}"></label>
+      <label class="field"><span>${L('방문 주소','Site address')}</span><input id="dAddress" class="inp" value="${esc(d.address)}"></label>
+      <label class="field"><span>${L('주차 · 출입 메모','Parking & access note')}</span><input id="dAccess" class="inp" value="${esc(d.access)}"></label>
     </div>
     ${cust?`<div class="chips" style="margin-top:8px"><span class="pill st-pink">${L('단골 고객','Regular')} · ${L('작업 '+state.db.jobs.filter(j=>j.customerId===cust.id && j.status==='done').length+'회',''+state.db.jobs.filter(j=>j.customerId===cust.id && j.status==='done').length+' jobs')}</span>${cust.memo?`<span class="pill st-paid">${esc(cust.memo)}</span>`:''}</div>`:''}
     <p class="hint">${L('고객명·담당자·연락처 일부를 치면 단골이 뜨고, 누르면 주소·주차/출입 메모·기기가 자동으로 채워져요.','Type part of the name or phone and regulars appear; tap one to fill address, access note and units.')}</p>
@@ -1516,12 +1516,12 @@ function jobFormHTML(){
     <div class="field-3">
       <label class="field"><span>${L('방문 날짜','Visit date')}</span><input id="dDate" type="date" class="inp" value="${d.date}"></label>
       <label class="field"><span>${L('방문 시간','Visit time')}</span><input id="dTime" type="time" class="inp" value="${d.time}"></label>
-      <label class="field"><span>${L('현장 메모','Site note')}</span><input id="dMemo" class="inp" value="${esc(d.memo)}" placeholder="${L('예: 영업 전 방문 · 2대','e.g. before opening, 2 units')}"></label>
+      <label class="field"><span>${L('현장 메모','Site note')}</span><input id="dMemo" class="inp" value="${esc(d.memo)}"></label>
     </div>
     <div class="field-2" style="margin-top:10px">
       <label class="field"><span>${L('기기 선택 (고객 기기)','Unit (customer\'s units)')}</span>
         <select id="dMachine" class="inp"><option value="">${L('기기 선택 안 함 · 아래에 직접 입력','No unit · type below')}</option>${custMachines.map(m=>`<option value="${m.id}" ${d.machineId===m.id?'selected':''}>${esc(mkLabel(m.kind))} · ${esc(m.model||'모델 미입력')}${m.location?' · '+esc(m.location):''}</option>`).join('')}</select></label>
-      <label class="field"><span>${L('기기 표기 (직접 입력)','Unit label (manual)')}</span><input id="dMachineLabel" class="inp" value="${esc(d.machineLabel)}" placeholder="${L('예: 벽걸이 · LG SQ06 · 제조번호','e.g. Wall · LG SQ06 · serial')}"></label>
+      <label class="field"><span>${L('기기 표기 (직접 입력)','Unit label (manual)')}</span><input id="dMachineLabel" class="inp" value="${esc(d.machineLabel)}"></label>
     </div>
     <p class="hint">${custMachines.length? L('기기를 고르면 AS 보증 D-day와 다음 점검일이 자동으로 관리돼요.','Pick a unit and its warranty D-day and next service date are tracked automatically.'):L('고객의 기기가 등록돼 있지 않아요 — 고객·AS 탭에서 기기를 추가하면 AS 보증·다음 점검을 자동 관리해요.','No units registered for this customer — add one in Customers & AS to track warranty and next service.')}</p>
   </section>`;
@@ -1536,7 +1536,7 @@ function jobFormHTML(){
   h+=`<section class="card pad"><div class="sec-title"><span class="step">4</span>${L('작업 전 체크 · 작업 전 사진','Pre-work check & before photos')}</div>
     <div class="check-grid">
       <div class="full"><span class="chart-lbl">${L('오염 상태','Dirt level')}</span><div class="seg sm">${DIRT_OPTS.map(([v,ko,en])=>`<button type="button" class="${d.check.dirt===v?'on':''}" data-act="dirt-set" data-v="${v}">${L(ko,en)}</button>`).join('')}</div></div>
-      <label class="field full"><span>${L('작업 전 상태 메모 (차단기 위치 · 노후 · 기존 증상)','Pre-work note (breaker, ageing, existing fault)')}</span><input class="inp" data-ck="note" value="${esc(d.check.note||'')}" placeholder="${L('예: 차단기 신발장 안 AC · 커버 나사 풀림','e.g. breaker in shoe cabinet, loose cover screw')}"></label>
+      <label class="field full"><span>${L('작업 전 상태 메모 (차단기 위치 · 노후 · 기존 증상)','Pre-work note (breaker, ageing, existing fault)')}</span><input class="inp" data-ck="note" value="${esc(d.check.note||'')}"></label>
     </div>
     <div class="chart-lbl" style="margin-top:12px">${L('작업 전 사진 (최대 4장)','Before photos (up to 4)')}</div>
     <div class="photo-row">${d.beforePhotos.map((p,i)=>`<div class="photo"><img src="${p}" alt=""><button type="button" data-act="draft-photo-del" data-i="${i}" aria-label="remove">×</button></div>`).join('')}${d.beforePhotos.length<4?`<label class="photo-add"><input id="photoInput" type="file" accept="image/*" capture="environment" multiple hidden><span class="plus">+</span><small>${L('촬영 / 첨부','Camera / file')}</small></label>`:''}</div>
@@ -1587,11 +1587,11 @@ function machinesHTML(){
   const ma=machineAlerts();
   const T=todayYmd();
 
-  let h=`<div class="page-head"><div><h1>${L('고객 · AS','Customers & AS')}</h1><p>${L('정기 유지보수 계약·다회권, 기기별 AS 보증 D-day·다음 점검, 고객·현장·기기 정보까지.','Maintenance contracts, warranty D-day and next service per unit, plus customers, sites and equipment.')}</p></div>
+  let h=`<div class="page-head"><div><h1>${L('고객 · AS','Customers & AS')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-ghost" data-act="cust-new">+ ${L('고객 추가','Add customer')}</button><button type="button" class="btn btn-primary" data-act="contract-new">+ ${L('정기계약 발급','New contract')}</button></div></div>`;
 
   h+=`<div class="list-head" style="margin:0 0 8px"><h3>${L('정기 유지보수 계약 · 다회권','Maintenance contracts · multi-visit passes')}</h3><span class="totline">${contracts.length}${L('건','')}</span></div>`;
-  if(!contracts.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 정기계약이 없어요','No contracts yet')}</b>${L('정기계약을 발급하면 여기서 1터치로 회차 차감·환불 계산을 할 수 있어요.','Issue a contract and deduct visits or calculate refunds in one tap.')}</div></div>`;
+  if(!contracts.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 정기계약이 없어요','No contracts yet')}</b></div></div>`;
   else {
     h+=`<div class="pgrid">`;
     contracts.forEach(p=>{
@@ -1616,7 +1616,7 @@ function machinesHTML(){
   }
 
   h+=`<section class="card pad" style="margin-top:18px"><div class="list-head"><h3>${L('AS 보증 · 다음 점검 알림 대상','Warranty & next-service alerts')}</h3><span class="totline">${ma.length}${L('대','')}</span></div>`;
-  if(!ma.length) h+=`<div class="empty"><b>${L('알림 대상 기기가 없어요','No units need attention')}</b>${L('작업 완료 시 AS 보증 만료일과 다음 점검일이 자동 갱신돼요.','Warranty and next-service dates update automatically when a job is completed.')}</div>`;
+  if(!ma.length) h+=`<div class="empty"><b>${L('알림 대상 기기가 없어요','No units need attention')}</b></div>`;
   else {
     h+=`<div class="mgrid">`;
     ma.forEach(({m,kind,left,w,n})=>{
@@ -1639,7 +1639,7 @@ function machinesHTML(){
   h+=`</section>`;
 
   h+=`<div class="list-head" style="margin:20px 0 8px"><h3>${L('고객 · 기기','Customers & units')}</h3><span class="totline">${custs.length} / ${d.customers.length}</span></div>`;
-  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객명 · 담당자 · 연락처 · 주소 · 기기 모델·제조번호 검색','Search customer, contact, phone, address or unit model/serial')}</span><input id="custSearch" class="inp" value="${esc(q)}" placeholder="${L('예: 행복분식 · 김순자 · 7788 · LG SQ06','e.g. Happy Snack, Kim, 7788, LG SQ06')}" autocomplete="off"></div></div>`;
+  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객명 · 담당자 · 연락처 · 주소 · 기기 모델·제조번호 검색','Search customer, contact, phone, address or unit model/serial')}</span><input id="custSearch" class="inp" value="${esc(q)}" autocomplete="off"></div></div>`;
   h+=`<div id="custList">${custListHTML(custs,d.customers.length)}</div>`;
   return h;
 }
@@ -1701,13 +1701,13 @@ function reportData(month){
 function reportHTML(){
   const month=state.ui.reportMonth||todayYmd().slice(0,7);
   const rd=reportData(month);
-  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1><p>${L('월별 수납·결제수단(카·앱·입·현)·서비스 유형별 매출·추가 작업 승인·미수금·정기계약·환불을 A4 가로 한 장으로 인쇄하거나 PDF로 저장해요.','Monthly payments (Card · App · Transfer · Cash), revenue by service type, approved extras, outstanding, contracts and refunds — print on A4 landscape or save as PDF.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1></div></div>
   <div class="rep-bar no-print">
     <div class="month-nav"><button type="button" data-act="report-prev" aria-label="previous">‹</button><span class="month-lbl">${fmtMonth(month)}</span><button type="button" data-act="report-next" aria-label="next">›</button></div>
     <span style="flex:1"></span>
     <button type="button" class="btn btn-primary" data-act="report-print">${L('A4 인쇄 / PDF 저장','Print A4 / Save PDF')}</button>
   </div>
-  <p class="hint mobile-only no-print" style="margin:-4px 0 10px">${L('A4 미리보기는 좌우로 밀어서 볼 수 있어요. 인쇄하면 한 장에 맞게 출력돼요.','Swipe sideways to preview the A4 sheet. Printing fits it to one page.')}</p>
+  
   <div class="sheet-wrap">${reportSheetHTML(rd,false)}</div>`;
 }
 function reportSheetHTML(rd,forPrint){
@@ -1912,7 +1912,7 @@ function jobModalHTML(id){
   /* pre-work check */
   h+=`<div class="m-sec"><h4>${L('작업 전 체크 · 체크리스트','Pre-work check & checklist')}</h4>
     <div class="seg sm">${DIRT_OPTS.map(([v,ko,en])=>`<button type="button" class="${j.check.dirt===v?'on':''}" data-act="dirt-set" data-v="${v}">${L(ko,en)}</button>`).join('')}</div>
-    <label class="field" style="margin-top:8px"><span>${L('작업 전 상태 메모','Pre-work note')}</span><input class="inp" data-ck="note" value="${esc(j.check.note||'')}" placeholder="${L('예: 차단기 신발장 안 AC · 커버 나사 풀림','e.g. breaker in shoe cabinet, loose cover screw')}"></label>
+    <label class="field" style="margin-top:8px"><span>${L('작업 전 상태 메모','Pre-work note')}</span><input class="inp" data-ck="note" value="${esc(j.check.note||'')}"></label>
     <div style="margin-top:8px">${checklistEditorHTML(j.checklist)}</div>
   </div>`;
 
@@ -1974,7 +1974,7 @@ function msgModalHTML(mo){
   let h=`<div class="m-head"><div><h3>${L(t[0],t[1])}</h3><div class="sub">${sub}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>`;
   h+=`<div class="stage-tabs">${stages.map(v=>`<button type="button" class="chip sm ${st===v?'on':''}" data-act="msg-stage" data-v="${v}">${L(MSG_TITLES[v][0],MSG_TITLES[v][1])}</button>`).join('')}</div>`;
   h+=`<textarea id="msgText" class="msg-box" readonly>${esc(text)}</textarea>`;
-  h+=`<p class="hint">${state.lang==='ko'? '복사해서 카카오톡·문자·알림톡에 붙여넣으세요. (외부 유료 API 없이 0원 운영)' : 'Copy and paste into KakaoTalk, SMS, Email or WhatsApp. (No paid API needed.)'}</p>`;
+  h+=``;
   h+=`<div class="m-actions"><button type="button" class="btn btn-primary" data-act="msg-copy">${L('문구 복사','Copy message')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
   return h;
 }
@@ -2004,7 +2004,7 @@ function extraModalHTML(id){
   <div class="chart-lbl">${L('추가 항목 (공임 · 부품)','Extra items (labour · parts)')}</div>
   <div class="cat-grid">${catList.map(c=>{ const n=d.items.filter(x=>x.key===c.key).reduce((a,x)=>a+x.qty,0); return `<button type="button" class="chip pchip ${n?'on':''}" data-act="extra-add" data-key="${c.key}"><span><span class="grp-lbl ${c.grp==='part'?'part':'labor'}">${grpLabel(c.grp)}</span>${L(c.ko,c.en)}</span><b>${money(c.price)}</b>${n?`<i class="qbadge">${n}</i>`:''}</button>`; }).join('')}<button type="button" class="chip pchip ghost" data-act="extra-custom"><span>+ ${L('직접 입력','Custom')}</span><b>${L('품목명 작성','type name')}</b></button></div>
   ${d.items.length? `<div class="lines">${d.items.map((x,i)=>extraLineHTML(x,i)).join('')}</div>` : `<div class="empty-line">${L('추가할 항목을 눌러 주세요.','Tap the extra items above.')}</div>`}
-  <label class="field" style="margin-top:10px"><span>${L('추가 사유 · 안내 내용','Reason / what was explained')}</span><input id="extraNote" class="inp" value="${esc(d.note||'')}" placeholder="${L('예: 천장형 필터 4개 노후 — 교체 추가 안내','e.g. 4 ceiling filters worn — replacement explained')}"></label>
+  <label class="field" style="margin-top:10px"><span>${L('추가 사유 · 안내 내용','Reason / what was explained')}</span><input id="extraNote" class="inp" value="${esc(d.note||'')}"></label>
   <div class="tot-box"><div class="tot-row big"><span>${L('추가 승인 금액','Extra approval amount')}</span><span>${money(total)}</span></div></div>
   <div class="sig-wrap" style="margin-top:10px"><canvas id="sigPad" width="640" height="200"></canvas>${d.signature?'':`<span class="sig-ph">${L('고객 추가 작업 승인 서명','Customer approval signature')}</span>`}<button type="button" class="sig-clear" data-act="extra-sig-clear">${L('지우기','Clear')}</button></div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="extra-save" data-id="${j.id}">${L('추가 승인 저장','Save extra approval')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
@@ -2071,7 +2071,7 @@ function refundModalHTML(id){
   const j=findJob(id); if(!j) return '';
   return `<div class="m-head"><div><h3>${L('환불 처리','Record refund')}</h3><div class="sub">${j.no} · ${esc(j.customerName)} · ${L('수납액','Paid')} ${money(j.paid||0)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <label class="field"><span>${L('환불 금액 (원)','Refund amount (KRW)')}</span><input id="refundAmt" class="inp" type="number" inputmode="numeric" value="${j.paid||0}"></label>
-  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp" placeholder="${L('예: 냉매 누출 재발 — 부분 환불','e.g. refrigerant leak again — partial refund')}"></label>
+  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp"></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="refund-save" data-id="${j.id}">${L('환불 저장','Save refund')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
 
@@ -2081,7 +2081,7 @@ function contractModalHTML(){
   return `<div class="m-head"><div><h3>${L('정기 유지보수 계약 · 다회권 발급','Issue a maintenance contract')}</h3><div class="sub">${L('횟수권(정기 청소·점검)은 1회씩, 금액권은 금액으로 차감돼요.','Count contracts (regular clean / inspection) deduct 1 visit; credit contracts deduct an amount.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec" style="margin-top:0"><label class="field"><span>${L('고객','Customer')}</span><select id="contractCust" class="inp">${d.customers.map(c=>`<option value="${c.id}">${esc(c.name)}${c.contact?' ('+esc(c.contact)+')':''}${c.phone?' · '+esc(c.phone):''}</option>`).join('')}</select></label></div>
   <div class="m-sec"><div class="seg">${[['count',L('횟수권 · 정기계약','Count contract')],['amount',L('금액권','Credit contract')]].map(([v,l])=>`<button type="button" class="${pt===v?'on':''}" data-act="contract-type" data-v="${v}">${l}</button>`).join('')}</div></div>
-  <div class="m-sec"><label class="field"><span>${L('계약 이름','Contract name')}</span><input id="contractName" class="inp" placeholder="${pt==='count'?L('예: 분기 유지보수 4회 · 연 2회 청소권','e.g. Quarterly maintenance 4 visits'):L('예: 집수리 금액권','e.g. Home repair credit')}"></label></div>
+  <div class="m-sec"><label class="field"><span>${L('계약 이름','Contract name')}</span><input id="contractName" class="inp"></label></div>
   <div class="field-2" style="margin-top:10px"><label class="field"><span>${pt==='count'?L('총 횟수','Total visits'):L('총 금액 (원)','Total credit (KRW)')}</span><input id="contractTotal" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'4':'300000'}"></label><label class="field"><span>${L('판매가 (원)','Sale price (KRW)')}</span><input id="contractPrice" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'400000':'300000'}"></label></div>
   <div class="field-3" style="margin-top:10px"><label class="field"><span>${L('시작일','Start date')}</span><input id="contractStart" type="date" class="inp" value="${T}"></label><label class="field"><span>${L('유효기간','Valid for')}</span><select id="contractMonths" class="inp"><option value="6">${L('6개월','6 months')}</option><option value="12" selected>${L('12개월','12 months')}</option><option value="24">${L('24개월','24 months')}</option></select></label><label class="field"><span>${L('점검 주기','Visit cycle')}</span><select id="contractCycle" class="inp"><option value="0">${L('해당 없음','N/A')}</option><option value="1">${L('1개월','1 month')}</option><option value="3">${L('3개월','3 months')}</option><option value="6">${L('6개월','6 months')}</option><option value="12">${L('12개월','12 months')}</option></select></label></div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="contract-save">${L('발급하기','Issue contract')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
@@ -2126,8 +2126,8 @@ function custModalHTML(id){
       <label class="field"><span>${L('담당자 · 대표','Contact person')}</span><input id="cuContact" class="inp" value="${esc(c.contact||'')}"></label>
       <label class="field"><span>${L('연락처','Phone')}</span><input id="cuPhone" class="inp" inputmode="tel" value="${esc(c.phone||'')}"></label>
       <label class="field"><span>${L('주소','Address')}</span><input id="cuAddress" class="inp" value="${esc(c.address||'')}"></label>
-      <label class="field"><span>${L('주차 · 출입 메모','Parking & access note')}</span><input id="cuAccess" class="inp" value="${esc(c.access||'')}" placeholder="${L('예: 후면 주차 1대 · 방재실 차단 요청','e.g. rear parking, ask guard desk')}"></label>
-      <label class="field"><span>${L('고객 메모','Customer memo')}</span><input id="cuMemo" class="inp" value="${esc(c.memo||'')}" placeholder="${L('예: 기름때 심함 · 연 2회 정기','e.g. heavy grease, twice a year')}"></label>
+      <label class="field"><span>${L('주차 · 출입 메모','Parking & access note')}</span><input id="cuAccess" class="inp" value="${esc(c.access||'')}"></label>
+      <label class="field"><span>${L('고객 메모','Customer memo')}</span><input id="cuMemo" class="inp" value="${esc(c.memo||'')}"></label>
     </div>
     <div style="margin-top:10px"><button type="button" class="btn btn-primary btn-sm" data-act="cust-save" data-id="${c.id}">${L('고객 정보 저장','Save customer')}</button></div>
   </div>
@@ -2141,10 +2141,10 @@ function custModalHTML(id){
 }
 function newCustModalHTML(){
   return `<div class="m-head"><div><h3>${L('고객 추가','Add a customer')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
-  <div class="field-2"><label class="field"><span>${L('고객명 (상호 · 성명)','Customer (shop / name)')}</span><input id="ncName" class="inp" placeholder="${L('예: 행복분식','e.g. Happy Snack')}"></label><label class="field"><span>${L('담당자 · 대표','Contact person')}</span><input id="ncContact" class="inp" placeholder="${L('예: 김순자','e.g. Ms Kim')}"></label></div>
-  <div class="field-2" style="margin-top:10px"><label class="field"><span>${L('연락처','Phone')}</span><input id="ncPhone" class="inp" inputmode="tel" placeholder="010-0000-0000"></label><label class="field"><span>${L('주소','Address')}</span><input id="ncAddress" class="inp" placeholder="${L('예: 충남 아산시 탕정면 …','e.g. Asan, Tangjeong …')}"></label></div>
-  <label class="field" style="margin-top:10px"><span>${L('주차 · 출입 메모','Parking & access note')}</span><input id="ncAccess" class="inp" placeholder="${L('예: 후면 주차 1대 · 방재실 차단 요청','e.g. rear parking, ask guard desk')}"></label>
-  <label class="field" style="margin-top:10px"><span>${L('메모','Memo')}</span><textarea id="ncMemo" class="inp" rows="2" placeholder="${L('예: 기름때 심함 · 연 2회 정기','e.g. heavy grease, twice a year')}"></textarea></label>
+  <div class="field-2"><label class="field"><span>${L('고객명 (상호 · 성명)','Customer (shop / name)')}</span><input id="ncName" class="inp"></label><label class="field"><span>${L('담당자 · 대표','Contact person')}</span><input id="ncContact" class="inp"></label></div>
+  <div class="field-2" style="margin-top:10px"><label class="field"><span>${L('연락처','Phone')}</span><input id="ncPhone" class="inp" inputmode="tel" placeholder="010-0000-0000"></label><label class="field"><span>${L('주소','Address')}</span><input id="ncAddress" class="inp"></label></div>
+  <label class="field" style="margin-top:10px"><span>${L('주차 · 출입 메모','Parking & access note')}</span><input id="ncAccess" class="inp"></label>
+  <label class="field" style="margin-top:10px"><span>${L('메모','Memo')}</span><textarea id="ncMemo" class="inp" rows="2"></textarea></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="cust-save-new">${L('저장','Save')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
 
@@ -2152,14 +2152,14 @@ function newCustModalHTML(){
 function machineFieldsHTML(m){
   return `<div class="field-3">
       <label class="field"><span>${L('기기 종류','Unit type')}</span><select id="mkKind" class="inp">${MACHINE_KINDS.map(k=>`<option value="${k[0]}" ${m.kind===k[0]?'selected':''}>${L(k[1],k[2])}</option>`).join('')}</select></label>
-      <label class="field"><span>${L('모델명','Model')}</span><input id="mkModel" class="inp" value="${esc(m.model||'')}" placeholder="${L('예: LG SQ06EA1VEE','e.g. LG SQ06EA1VEE')}"></label>
+      <label class="field"><span>${L('모델명','Model')}</span><input id="mkModel" class="inp" value="${esc(m.model||'')}"></label>
       <label class="field"><span>${L('제조번호','Serial no.')}</span><input id="mkSerial" class="inp" value="${esc(m.serial||'')}" placeholder="AC-LG-…"></label>
-      <label class="field"><span>${L('설치 위치','Location')}</span><input id="mkLocation" class="inp" value="${esc(m.location||'')}" placeholder="${L('예: 거실 · 5층 사무실','e.g. living room · 5F office')}"></label>
+      <label class="field"><span>${L('설치 위치','Location')}</span><input id="mkLocation" class="inp" value="${esc(m.location||'')}"></label>
       <label class="field"><span>${L('설치일','Installed')}</span><input id="mkInstall" type="date" class="inp" value="${esc(m.installDate||'')}"></label>
       <label class="field"><span>${L('최근 작업일','Last service')}</span><input id="mkLast" type="date" class="inp" value="${esc(m.lastServiceDate||'')}"></label>
       <label class="field"><span>${L('AS 보증 만료일','Warranty until')}</span><input id="mkWarranty" type="date" class="inp" value="${esc(m.warrantyUntil||'')}"></label>
       <label class="field"><span>${L('다음 점검일','Next service')}</span><input id="mkNext" type="date" class="inp" value="${esc(m.nextServiceDate||'')}"></label>
-      <label class="field"><span>${L('기기 메모','Unit memo')}</span><input id="mkMemo" class="inp" value="${esc(m.memo||'')}" placeholder="${L('예: 차단기 위치 · 노후 · 나사 풀림','e.g. breaker location, ageing, loose screw')}"></label>
+      <label class="field"><span>${L('기기 메모','Unit memo')}</span><input id="mkMemo" class="inp" value="${esc(m.memo||'')}"></label>
     </div>`;
 }
 function machineModalHTML(id){
@@ -2236,7 +2236,7 @@ function settingsModalHTML(){
       </div>
       <section class="card pad">
         <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
-        <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+        
         <p class="hint" style="margin-top:4px"><b>${L('마지막 백업: ', 'Last backup: ')}</b>${s.lastBackupAt? esc(fmtDateTime(s.lastBackupAt)) : L('아직 없음', 'none yet')}</p>
         <div class="backup-row" style="margin-top:10px">
           <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>

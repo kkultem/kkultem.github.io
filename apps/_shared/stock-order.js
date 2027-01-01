@@ -467,6 +467,7 @@
       name: String(s.name || '').slice(0, 60),
       nameEn: String(s.nameEn || '').slice(0, 60),
       phone: String(s.phone || '').slice(0, 30),
+      contact: String(s.contact || '').slice(0, 30),
       moq: Math.max(0, intOf(s.moq, 0)),
       memo: String(s.memo || '').slice(0, 120),
       memoEn: String(s.memoEn || '').slice(0, 120)
@@ -823,7 +824,7 @@
       + '.kso-overlay{position:fixed;inset:0;z-index:1600;background:rgba(11,16,32,.55);display:flex;align-items:flex-start;justify-content:center;padding:14px 10px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}'
       + '.kso-overlay[hidden]{display:none}'
       + '.kso-sheet{position:relative;width:100%;max-width:740px;background:#F6F7FA;border-radius:20px;box-shadow:0 30px 70px -24px rgba(28,32,80,.5);overflow:hidden}'
-      + '.kso-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 14px 10px;background:#fff;border-bottom:1px solid #E3E6EC}'
+      + '.kso-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px 9px;background:#fff;border-bottom:1px solid #E3E6EC}'
       + '.kso-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.3}'
       + '.kso-head .kso-hsub{font-size:11.5px;color:#596273;font-weight:600;margin-top:3px;line-height:1.4}'
       + '.kso-x{width:34px;height:34px;flex:none;border:1px solid #E3E6EC;background:#fff;border-radius:10px;font-size:19px;line-height:1;font-weight:700;padding:0}'
@@ -833,9 +834,9 @@
       + '.kso-tab.on{color:#4338CA;border-bottom-color:#4338CA}'
       + '.kso-tb{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#EEF0FF;color:#4338CA;font-size:10.5px;font-weight:800}'
       + '.kso-tb.warn{background:#FEF3F2;color:#B42318}'
-      + '.kso-body{padding:12px 12px 18px;background:#F6F7FA;min-width:0}'
+      + '.kso-body{padding:12px 12px 86px;background:#F6F7FA;min-width:0}'
       + '.kso-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #E3E6EC;background:#fff;color:#0A0D14;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:800;min-height:34px;white-space:nowrap;line-height:1.2}'
-      + '.kso-btn.sm{padding:4px 8px;min-height:28px;font-size:11.5px;border-radius:8px}'
+      + '.kso-btn.sm{padding:3px 7px;min-height:26px;font-size:11.5px;border-radius:8px}'
       + '.kso-primary{background:#4338CA;border-color:#4338CA;color:#fff}'
       + '.kso-soft{background:#EEF0FF;border-color:#C7D2FE;color:#3730A3}'
       + '.kso-green{background:#ECFDF3;border-color:#A7E3C8;color:#067647}'
@@ -859,8 +860,8 @@
       + '.kso-chip.on{background:#4338CA;border-color:#4338CA;color:#fff}'
       + '.kso-cnt{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#EEF0FF;color:#3730A3;font-size:10px;font-weight:800}'
       + '.kso-chip.on .kso-cnt{background:rgba(255,255,255,.25);color:#fff}'
-      + '.kso-sup,.kso-bn{background:#fff;border:1px solid #E3E6EC;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(10,13,20,.04);min-width:0}'
-      + '.kso-sup-h,.kso-bn-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}'
+      + '.kso-sup,.kso-bn{background:#fff;border:1px solid #E3E6EC;border-radius:16px;padding:10px;margin-bottom:9px;box-shadow:0 1px 2px rgba(10,13,20,.04);min-width:0}'
+      + '.kso-sup-h,.kso-bn-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}'
       + '.kso-sup-h h3,.kso-bn-h h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3}'
       + '.kso-phone{font-size:11.5px;font-weight:800;color:#4338CA}'
       + '.kso-sp{margin-left:auto;display:inline-flex;gap:5px;flex-wrap:wrap}'
@@ -868,37 +869,46 @@
       + '.kso-grp{border:1px solid #EEF0F4;border-radius:12px;margin-top:8px;overflow:hidden}'
       + '.kso-grp.auto{border-color:#DBEAFE;background:#F8FBFF}'
       + '.kso-grp.manual{border-color:#FDE68A;background:#FFFDF5}'
-      + '.kso-grp-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;font-size:11.5px;font-weight:800;border-bottom:1px solid #EEF0F4}'
+      + '.kso-grp-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 9px;font-size:11px;font-weight:800;border-bottom:1px solid #EEF0F4}'
       + '.kso-grp.auto .kso-grp-h{color:#1D4ED8;background:#EFF6FF}'
       + '.kso-grp.manual .kso-grp-h{color:#B54708;background:#FFFAEB}'
       + '.kso-grp-h .kso-gh{font-weight:600;color:#596273;font-size:10.5px}'
       + '.kso-grp-h .kso-gc{margin-left:auto;font-weight:700;color:#596273;font-size:10.5px}'
-      + '.kso-row{padding:8px 10px;border-top:1px solid #F1F3F6;min-width:0}'
+      + '.kso-row{padding:5px 9px;border-top:1px solid #F1F3F6;min-width:0}'
       + '.kso-grp .kso-row:first-of-type{border-top:0}'
       + '.kso-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}'
       + '.kso-row-nm{min-width:0;flex:1 1 140px}'
       + '.kso-row-nm b{font-size:13.5px;font-weight:800}'
       + '.kso-pills{display:inline-flex;flex-wrap:wrap;gap:3px;vertical-align:middle;margin-left:3px}'
-      + '.kso-row-bot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:#475569;font-weight:600}'
+      + '.kso-row-bot{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px;font-size:11px;color:#475569;font-weight:600}'
       + '.kso-stepper{display:inline-flex;align-items:center;gap:4px;flex:none}'
-      + '.kso-stp{width:34px;height:34px;border-radius:10px;border:1px solid #E3E6EC;background:#fff;font-size:18px;font-weight:800;line-height:1;display:inline-grid;place-items:center;padding:0}'
+      + '.kso-stp{width:30px;height:30px;border-radius:9px;border:1px solid #E3E6EC;background:#fff;font-size:16px;font-weight:800;line-height:1;display:inline-grid;place-items:center;padding:0}'
       + '.kso-stp.plus{background:#EEF0FF;border-color:#C7D2FE;color:#3730A3}'
-      + '.kso-sq{display:inline-flex;align-items:baseline;gap:2px;min-width:54px;justify-content:center}'
-      + '.kso-sq b{font-size:16px;font-weight:800;letter-spacing:-.01em}'
+      + '.kso-sq{display:inline-flex;align-items:baseline;gap:2px;min-width:46px;justify-content:center}'
+      + '.kso-sq b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}'
       + '.kso-sq span{font-size:10.5px;color:#596273;font-weight:700}'
-      + '.kso-min{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#475569;white-space:nowrap}'
-      + '.kso-num{width:52px;min-width:0;border:1.2px solid #E3E6EC;border-radius:8px;padding:4px 5px;font-size:12px;font-weight:800;text-align:center;background:#fff;outline:none;color:#0A0D14}'
+      + '.kso-min{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:#475569;white-space:nowrap}'
+      + '.kso-num{width:44px;min-width:0;border:1.2px solid #E3E6EC;border-radius:8px;padding:2px 3px;font-size:11.5px;font-weight:800;text-align:center;background:#fff;outline:none;color:#0A0D14}'
       + '.kso-num:focus{border-color:#4338CA;box-shadow:0 0 0 2px rgba(67,56,202,.12)}'
-      + '.kso-meta{font-size:10.5px;color:#8A93A3;font-weight:600}'
+      + '.kso-meta{font-size:10px;color:#8A93A3;font-weight:600}'
+      + '.kso-row-bot .kso-meta,.kso-sc-m .kso-meta{flex:1 1 60px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
       + '.kso-row-acts{margin-left:auto;display:inline-flex;gap:5px;flex-wrap:wrap}'
       + '.kso-empty{padding:22px 12px;text-align:center;font-size:12.5px;color:#596273;font-weight:600;background:#fff;border:1px dashed #CBD5E1;border-radius:14px}'
       + '.kso-search{display:flex;align-items:center;gap:6px;background:#fff;border:1.2px solid #E3E6EC;border-radius:12px;padding:0 10px;margin-bottom:8px}'
       + '.kso-search input{flex:1;min-width:0;border:0;outline:none;padding:9px 0;font-size:13px;font-weight:600;background:transparent;color:#0A0D14}'
-      + '.kso-sc{background:#fff;border:1px solid #E3E6EC;border-radius:14px;padding:10px 11px;margin-bottom:8px;min-width:0}'
+      + '.kso-sc{background:#fff;border:1px solid #E3E6EC;border-radius:14px;padding:7px 10px;margin-bottom:7px;min-width:0}'
       + '.kso-sc-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}'
       + '.kso-sc-h b{font-size:13.5px;font-weight:800}'
-      + '.kso-sc-m{font-size:11.5px;color:#596273;font-weight:600;margin-top:3px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}'
-      + '.kso-sc-a{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}'
+      + '.kso-sc-m{font-size:11px;color:#596273;font-weight:600;margin-top:2px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}'
+      + '.kso-sc-a{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}'
+      + '.kso-sc-a .kso-hs{flex:1 1 120px;min-width:0}'
+      + '.kso-cartbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(720px,calc(100% - 20px));z-index:1650;padding:8px 10px;background:rgba(255,255,255,.98);border:1px solid #E3E6EC;border-radius:14px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px -10px rgba(10,13,20,.35)}'
+      + '.kso-cart-chips{display:flex;gap:5px;overflow-x:auto;flex:1;min-width:0;padding:1px 0;scrollbar-width:none}'
+      + '.kso-cart-chips::-webkit-scrollbar{display:none}'
+      + '.kso-cart-chip{display:inline-flex;align-items:center;gap:4px;flex:none;border:1px solid #C7D2FE;background:#EEF0FF;color:#3730A3;border-radius:999px;padding:4px 4px 4px 9px;font-size:11.5px;font-weight:800;white-space:nowrap}'
+      + '.kso-cart-chip.auto{border-color:#BFDBFE;background:#EFF6FF;color:#1D4ED8;padding:4px 9px}'
+      + '.kso-cart-x{width:20px;height:20px;border-radius:999px;border:0;background:#fff;color:#4338CA;font-size:12px;font-weight:800;padding:0;line-height:1;display:inline-grid;place-items:center}'
+      + '.kso-cart-go{flex:none;border:0;border-radius:12px;background:#4338CA;color:#fff;font-size:13px;font-weight:800;padding:0 14px;min-height:42px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}'
       + '.kso-shopbar{background:#fff;border:1px solid #E3E6EC;border-radius:14px;padding:10px 11px;margin-bottom:10px}'
       + '.kso-line{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid #F1F3F6;flex-wrap:wrap;min-width:0}'
       + '.kso-line:first-child{border-top:0}'
@@ -933,7 +943,7 @@
       + '.kso-grow{flex:1;min-width:0}'
       + '.kso-toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1800;background:#0B1020;color:#fff;border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:700;max-width:min(92vw,430px);box-shadow:0 12px 30px -10px rgba(0,0,0,.5);text-align:center}'
       + '.kso-toast[hidden]{display:none}'
-      + '@media(max-width:480px){.kso-g3{grid-template-columns:1fr 1fr}.kso-overlay{padding:8px 6px 20px}.kso-sheet{border-radius:16px}.kso-body{padding:10px 9px 16px}.kso-sup,.kso-bn,.kso-sc{padding:10px}.kso-head{padding:12px 12px 8px}.kso-head h2{font-size:17px}}';
+      + '@media(max-width:480px){.kso-g3{grid-template-columns:1fr 1fr}.kso-overlay{padding:8px 6px 20px}.kso-sheet{border-radius:16px}.kso-body{padding:10px 9px 80px}.kso-sup,.kso-bn,.kso-sc{padding:8px}.kso-head{padding:10px 12px 8px}.kso-head h2{font-size:17px}}';
     var el = document.createElement('style');
     el.id = 'ksoStyle';
     el.appendChild(document.createTextNode(css));
@@ -950,8 +960,23 @@
   }
   function headHTML() {
     return '<div class="kso-head"><div><h2>📦 ' + esc(L('재고·발주', 'Stock & Order')) + '</h2>'
-      + '<div class="kso-hsub">' + esc(L('거래처별 자동·수동 발주와 입고 검수 · 기록은 이 기기에만 저장돼요', 'Auto / manual ordering per supplier and receiving checks · stored on this device only')) + '</div></div>'
+      + '</div>'
       + '<button type="button" class="kso-x" data-kso-act="close" aria-label="' + esc(L('닫기', 'Close')) + '">×</button></div>';
+  }
+  function cartBarHTML() {
+    if (st.ui.tab !== 'stock') return '';
+    var bundles = buildBundles();
+    if (!bundles.length) return '';
+    var chips = '';
+    bundles.forEach(function (b) {
+      b.manualLines.forEach(function (l) {
+        chips += '<span class="kso-cart-chip">' + esc(itemName(l.item)) + ' ' + esc(l.qty + itemOrderUnit(l.item))
+          + '<button type="button" class="kso-cart-x" data-kso-act="cart-remove" data-id="' + esc(l.item.id) + '" aria-label="' + esc(itemName(l.item) + ' ' + L('빼기', 'remove')) + '">×</button></span>';
+      });
+      if (b.autoLines.length) chips += '<span class="kso-cart-chip auto">⚡ ' + esc(b.supplier ? supName(b.supplier) : L('거래처 미지정', 'No supplier')) + ' ' + b.autoLines.length + '</span>';
+    });
+    return '<div class="kso-cartbar"><div class="kso-cart-chips">' + chips + '</div>'
+      + '<button type="button" class="kso-cart-go" data-kso-act="tab" data-v="order">' + esc(L('발주하기', 'Order')) + ' →</button></div>';
   }
   function modalHTML() {
     var c = counts();
@@ -963,7 +988,7 @@
       + tabBtn('order', '🧾', L('발주서', 'Order'), c.bundles)
       + tabBtn('receive', '🚚', L('입고 검수', 'Receiving'), c.pending)
       + '</div>'
-      + '<div class="kso-body">' + body + '</div>'
+      + '<div class="kso-body">' + body + cartBarHTML() + '</div>'
       + '</div>';
   }
 
@@ -1011,7 +1036,7 @@
 
     var blocks = '';
     if (!st.db.items.length && !sups.length) {
-      blocks = '<div class="kso-empty">' + esc(L('거래처와 품목이 없어요 — [＋ 거래처 추가]로 첫 거래처를 등록하고, 품목을 추가해 보세요.', 'No suppliers or items yet — add your first supplier and items.')) + '</div>';
+      blocks = '<div class="kso-empty">' + esc(L('거래처·품목이 없어요', 'No suppliers or items yet')) + '</div>';
     } else if (cur === 'all') {
       blocks = sups.map(function (s) { return supBlockHTML(s); }).join('');
       if (hasUn) blocks += supBlockHTML(null);
@@ -1040,7 +1065,7 @@
     var triggered = !pend[it.id] && isTriggered(it);
     var waiting = !!pend[it.id];
     var pills = '';
-    if (triggered) pills += pill('⚡ ' + esc(L('기준 이하 → 자동 담김', 'At or below → auto-added')), 'amber');
+    if (triggered) pills += pill('⚡ ' + esc(L('자동 담김', 'Auto-added')), 'amber');
     else if (waiting) pills += pill('🚚 ' + esc(L('입고 대기 중', 'Awaiting delivery')), 'blue');
     else pills += pill(esc(L('기준 초과', 'Above threshold')), 'gray');
     if (it.price > it.prevPrice && it.prevPrice > 0) pills += pill('↑ ' + esc(L('단가', 'Price') + ' ' + pctText((it.price - it.prevPrice) / it.prevPrice * 100)), 'red');
@@ -1060,7 +1085,7 @@
     if (inB) pills += pill('✓ ' + esc(L('담김', 'Added') + ' ' + it.manualQty + itemOrderUnit(it)), 'green');
     return '<div class="kso-row" data-kso-row="' + esc(it.id) + '" data-mode="manual">'
       + '<div class="kso-row-top"><div class="kso-row-nm"><b>' + esc(itemName(it)) + '</b> <span class="kso-pills">' + pills + '</span></div>' + stockStepper(it) + '</div>'
-      + '<div class="kso-row-bot"><span class="kso-meta">' + esc(itemMeta(it)) + ' · ' + esc(L('기준 없이 필요할 때 담아요', 'no threshold — add when needed')) + '</span>'
+      + '<div class="kso-row-bot"><span class="kso-meta">' + esc(itemMeta(it)) + '</span>'
       + '<span class="kso-row-acts">'
       + '<button type="button" class="kso-btn sm ' + (inB ? 'kso-green' : 'kso-primary') + '" data-kso-act="manual-toggle" data-id="' + esc(it.id) + '" aria-pressed="' + inB + '">' + (inB ? esc(L('담김 ✓', 'Added ✓')) : esc(L('＋ 발주에 담기', '+ Add to order'))) + '</button>'
       + '<button type="button" class="kso-btn sm kso-soft" data-kso-act="item-edit" data-id="' + esc(it.id) + '">' + esc(L('수정', 'Edit')) + '</button>'
@@ -1076,6 +1101,7 @@
     var manIn = manuals.filter(function (it) { return intOf(it.manualQty, 0) > 0; }).length;
     var head = '<div class="kso-sup-h"><h3>' + esc(sup ? supName(sup) : L('거래처 미지정', 'No supplier')) + '</h3>'
       + (sup && sup.phone ? '<a class="kso-phone" href="tel:' + esc(String(sup.phone).replace(/[^0-9+]/g, '')) + '">📞 ' + esc(sup.phone) + '</a>' : '')
+      + (sup && sup.contact ? '<span class="kso-hs">' + esc(L('담당 ', 'Contact ') + sup.contact) + '</span>' : '')
       + (sup && sup.moq ? pill('MOQ ' + money(sup.moq), 'gray') : '')
       + '<span class="kso-sp">'
       + (sup ? '<button type="button" class="kso-btn sm" data-kso-act="sup-edit" data-id="' + esc(sup.id) + '">✏️ ' + esc(L('거래처', 'Supplier')) + '</button>' : '')
@@ -1084,14 +1110,14 @@
       + (sup && (sup.memo || sup.memoEn) ? '<div class="kso-hs" style="margin:-2px 0 4px">' + esc(L(sup.memo, sup.memoEn || sup.memo)) + '</div>' : '');
 
     var autoRows = autos.map(function (it) { return supAutoRowHTML(it, pend); }).join('')
-      || '<div class="kso-empty" style="margin:8px 10px">' + esc(L('자동 발주 품목이 없어요. [＋ 품목 추가]에서 발주 방식을 “자동(기준 이하)”으로 등록해 보세요.', 'No auto items yet. Use [＋ Add item] and pick the "Auto (at or below)" mode.')) + '</div>';
+      || '<div class="kso-empty" style="margin:8px 10px">' + esc(L('자동 발주 품목 없음', 'No auto items')) + '</div>';
     var manualRows = manuals.map(supManualRowHTML).join('')
-      || '<div class="kso-empty" style="margin:8px 10px">' + esc(L('수동 발주 품목이 없어요. 품목 수정에서 발주 방식을 “수동”으로 바꾸면 여기에 모여요.', 'No manual items yet. Switch an item to "Manual" to list it here.')) + '</div>';
+      || '<div class="kso-empty" style="margin:8px 10px">' + esc(L('수동 발주 품목 없음', 'No manual items')) + '</div>';
 
     return '<section class="kso-sup" data-kso-sup="' + esc(sid) + '">'
       + head
-      + '<div class="kso-grp auto"><div class="kso-grp-h"><span>⚡ ' + esc(L('자동 발주 품목', 'Auto order items')) + '</span><span class="kso-gh">(' + esc(L('기준 이하 자동 담김', 'auto-added at or below')) + ')</span><span class="kso-gc">' + esc(L('자동 담김 ' + trigN + ' · 전체 ' + autos.length, trigN + ' triggered · ' + autos.length + ' total')) + '</span></div>' + autoRows + '</div>'
-      + '<div class="kso-grp manual"><div class="kso-grp-h"><span>✋ ' + esc(L('수동 발주 품목', 'Manual order items')) + '</span><span class="kso-gh">(' + esc(L('묶음으로 끼워 넣기', 'add to the bundle')) + ')</span><span class="kso-gc">' + esc(L('담김 ' + manIn + ' · 전체 ' + manuals.length, manIn + ' added · ' + manuals.length + ' total')) + '</span></div>' + manualRows + '</div>'
+      + '<div class="kso-grp auto"><div class="kso-grp-h"><span>⚡ ' + esc(L('자동 발주 품목', 'Auto order items')) + '</span><span class="kso-gc">' + esc(L('자동 담김 ' + trigN + ' · 전체 ' + autos.length, trigN + ' triggered · ' + autos.length + ' total')) + '</span></div>' + autoRows + '</div>'
+      + '<div class="kso-grp manual"><div class="kso-grp-h"><span>✋ ' + esc(L('수동 발주 품목', 'Manual order items')) + '</span><span class="kso-gc">' + esc(L('담김 ' + manIn + ' · 전체 ' + manuals.length, manIn + ' added · ' + manuals.length + ' total')) + '</span></div>' + manualRows + '</div>'
       + '</section>';
   }
 
@@ -1103,8 +1129,8 @@
       var hay = (it.name + ' ' + (it.nameEn || '') + ' ' + it.unit + ' ' + (it.unitEn || '') + ' ' + supName(findSup(it.supplierId))).toLowerCase();
       return hay.indexOf(q) >= 0;
     });
-    var search = '<div class="kso-search"><span>🔍</span><input id="ksoQ" type="search" autocomplete="off" value="' + esc(st.ui.q || '') + '" placeholder="' + esc(L('품목명 검색... (예: 세제, 샴푸, 원두)', 'Search items... (e.g. detergent, shampoo, beans)')) + '" aria-label="' + esc(L('품목 검색', 'Search items')) + '">' + (st.ui.q ? '<button type="button" class="kso-btn sm" data-kso-act="q-clear">×</button>' : '') + '</div>';
-    if (!list.length) return search + '<div class="kso-empty">' + esc(L('조건에 맞는 품목이 없어요. 검색어를 지우거나 [＋ 품목 추가]로 등록해 주세요.', 'No items match. Clear the search or add an item.')) + '</div>';
+    var search = '<div class="kso-search"><span>🔍</span><input id="ksoQ" type="search" autocomplete="off" value="' + esc(st.ui.q || '') + '" placeholder="' + esc(L('품목 검색', 'Search items')) + '" aria-label="' + esc(L('품목 검색', 'Search items')) + '">' + (st.ui.q ? '<button type="button" class="kso-btn sm" data-kso-act="q-clear">×</button>' : '') + '</div>';
+    if (!list.length) return search + '<div class="kso-empty">' + esc(L('조건에 맞는 품목이 없어요', 'No items match')) + '</div>';
     var cards = list.map(function (it) {
       var isMan = it.orderMode === 'manual';
       var pills = isMan ? pill('✋ ' + esc(L('수동', 'Manual')), 'violet') : pill('⚡ ' + esc(L('자동', 'Auto')), 'blue');
@@ -1112,13 +1138,13 @@
       else if (!isMan && isTriggered(it)) pills += pill(esc(L('기준 이하 · 자동 담김', 'At or below · auto-added')), 'amber');
       if (it.price > it.prevPrice && it.prevPrice > 0) pills += pill('↑ ' + esc(pctText((it.price - it.prevPrice) / it.prevPrice * 100)), 'red');
       var threshold = isMan
-        ? L('기준 없음 · 담으면 ' + it.orderQty + itemOrderUnit(it), 'No threshold · ' + it.orderQty + ' ' + itemOrderUnit(it) + ' when added')
+        ? L('담으면 ' + it.orderQty + itemOrderUnit(it), '' + it.orderQty + ' ' + itemOrderUnit(it) + ' when added')
         : L('기준 ' + qtyText(it.reorderAt) + itemUnit(it) + ' 이하 → 자동 ' + it.orderQty + itemOrderUnit(it), 'At ≤ ' + qtyText(it.reorderAt) + ' ' + itemUnit(it) + ' → auto ' + it.orderQty + ' ' + itemOrderUnit(it));
       return '<div class="kso-sc" data-kso-sc="' + esc(it.id) + '">'
         + '<div class="kso-sc-h"><b>' + esc(itemName(it)) + '</b>' + stockStepper(it) + '</div>'
-        + '<div class="kso-sc-m">' + pills + '<span>' + esc(supName(findSup(it.supplierId))) + '</span><span class="kso-meta">' + esc(itemMeta(it)) + '</span></div>'
-        + '<div class="kso-sc-m"><span class="kso-hs">' + esc(threshold) + '</span></div>'
+        + '<div class="kso-sc-m">' + pills + '<span class="kso-meta">' + esc(supName(findSup(it.supplierId))) + ' · ' + esc(itemMeta(it)) + '</span></div>'
         + '<div class="kso-sc-a">'
+        + '<span class="kso-hs">' + esc(threshold) + '</span>'
         + (isMan ? '<button type="button" class="kso-btn sm ' + (intOf(it.manualQty, 0) > 0 ? 'kso-green' : 'kso-primary') + '" data-kso-act="manual-toggle" data-id="' + esc(it.id) + '">' + (intOf(it.manualQty, 0) > 0 ? esc(L('담김 ✓', 'Added ✓')) : esc(L('＋ 발주에 담기', '+ Add to order'))) + '</button>' : '')
         + '<button type="button" class="kso-btn sm kso-soft" data-kso-act="item-edit" data-id="' + esc(it.id) + '">' + esc(L('수정', 'Edit')) + '</button>'
         + '</div></div>';
@@ -1130,11 +1156,11 @@
   /* 렌더 — 발주서 탭                                                      */
   /* ------------------------------------------------------------------ */
   function orderHTML() {
-    var shop = '<div class="kso-shopbar"><label class="kso-field">' + esc(L('상호명 (발주 문자 문구에 들어가요)', 'Shop name (used in order messages)'))
+    var shop = '<div class="kso-shopbar"><label class="kso-field">' + esc(L('상호명', 'Shop name'))
       + '<input class="kso-in" type="text" maxlength="40" data-kso-in="shop" value="' + esc(st.db.shop || '') + '" placeholder="' + esc(L('우리 매장', 'Our shop')) + '"></label></div>';
     var bundles = buildBundles();
     if (!bundles.length) {
-      return shop + '<div class="kso-empty">' + esc(L('지금 담긴 발주 품목이 없어요. 재고 탭에서 기준 이하로 떨어진 ⚡ 자동 품목을 확인하거나, ✋ 수동 품목을 [＋ 발주에 담기]로 넣어 보세요.', 'No items in the order yet. Check the ⚡ auto items at or below their threshold, or tap [+ Add to order] on a ✋ manual item.')) + '</div>';
+      return shop + '<div class="kso-empty">' + esc(L('담긴 발주 품목이 없어요', 'No items in the order yet')) + '</div>';
     }
     return shop + bundles.map(bundleHTML).join('');
   }
@@ -1151,8 +1177,8 @@
     var it = l.item;
     var ul = itemOrderUnit(it);
     var hint = l.manual
-      ? L('직접 끼워 넣음 · ' + money(l.price) + '/' + ul, 'Added manually · ' + money(l.price) + '/' + ul)
-      : L('기준 ' + qtyText(it.reorderAt) + itemUnit(it) + ' 이하 → ' + it.orderQty + ul + ' 자동 담김' + (it.packQty > 1 ? ' · 1' + ul + '=' + it.packQty + itemUnit(it) : ''), 'At ≤ ' + qtyText(it.reorderAt) + ' ' + itemUnit(it) + ' → ' + it.orderQty + ' ' + ul + ' auto' + (it.packQty > 1 ? ' · 1' + ul + '=' + it.packQty + ' ' + itemUnit(it) : ''));
+      ? L(money(l.price) + '/' + ul, money(l.price) + '/' + ul)
+      : L('기준 ' + qtyText(it.reorderAt) + itemUnit(it) + ' 이하 → ' + it.orderQty + ul, 'At ≤ ' + qtyText(it.reorderAt) + ' ' + itemUnit(it) + ' → ' + it.orderQty + ' ' + ul);
     var over = l.qty >= Math.max(1, it.orderQty || 1) * 3 && l.qty > 3;
     return '<div class="kso-line">'
       + '<div class="kso-ln">' + esc(itemName(it)) + ' ' + (l.manual ? pill('✋ ' + esc(L('수동', 'Manual')), 'amber') : pill('⚡ ' + esc(L('자동', 'Auto')), 'blue')) + '<span class="kso-ls">' + esc(hint) + '</span></div>'
@@ -1180,11 +1206,11 @@
       + pill(esc(L('자동 ' + b.autoLines.length + ' · 수동 ' + b.manualLines.length + ' 품목 · 합계 ', 'auto ' + b.autoLines.length + ' · manual ' + b.manualLines.length + ' · total ') + money(b.total)), 'gray')
       + '</div>'
       + moqBlock
-      + '<div class="kso-grp auto"><div class="kso-grp-h"><span>⚡ ' + esc(L('자동 발주', 'Auto order')) + '</span><span class="kso-gh">' + esc(L('기준 이하 자동 담김', 'auto-added at or below')) + '</span><span class="kso-gc">' + b.autoLines.length + '</span></div>'
-      + (b.autoLines.length ? b.autoLines.map(bundleLineHTML).join('') : '<div class="kso-empty" style="margin:8px 10px">' + esc(L('기준 이하로 떨어진 자동 품목이 없어요.', 'No auto items at or below their threshold.')) + '</div>')
+      + '<div class="kso-grp auto"><div class="kso-grp-h"><span>⚡ ' + esc(L('자동 발주', 'Auto order')) + '</span><span class="kso-gc">' + b.autoLines.length + '</span></div>'
+      + (b.autoLines.length ? b.autoLines.map(bundleLineHTML).join('') : '<div class="kso-empty" style="margin:8px 10px">' + esc(L('자동 품목 없음', 'No auto items')) + '</div>')
       + '</div>'
-      + '<div class="kso-grp manual"><div class="kso-grp-h"><span>✋ ' + esc(L('수동 발주', 'Manual order')) + '</span><span class="kso-gh">' + esc(L('묶음으로 끼워 넣기', 'added to the bundle')) + '</span><span class="kso-gc">' + b.manualLines.length + '</span></div>'
-      + (b.manualLines.length ? b.manualLines.map(bundleLineHTML).join('') : '<div class="kso-empty" style="margin:8px 10px">' + esc(L('수동 묶음이 비어 있어요 — 재고 탭의 ✋ 수동 품목에서 [＋ 발주에 담기]로 끼워 넣어요.', 'No manual items yet — use [+ Add to order] on a ✋ manual item in the Stock tab.')) + '</div>')
+      + '<div class="kso-grp manual"><div class="kso-grp-h"><span>✋ ' + esc(L('수동 발주', 'Manual order')) + '</span><span class="kso-gc">' + b.manualLines.length + '</span></div>'
+      + (b.manualLines.length ? b.manualLines.map(bundleLineHTML).join('') : '<div class="kso-empty" style="margin:8px 10px">' + esc(L('수동 묶음 없음', 'No manual items')) + '</div>')
       + '</div>'
       + '<pre class="kso-msg" id="ksoMsg-' + esc(sid) + '">' + esc(msg) + '</pre>'
       + '<div class="kso-bacts2">'
@@ -1192,7 +1218,6 @@
       + '<button type="button" class="kso-btn sm" data-kso-act="bundle-sms" data-id="' + esc(sid) + '">💬 ' + esc(L('문자 보내기', 'Send SMS')) + '</button>'
       + '<button type="button" class="kso-btn sm kso-primary" data-kso-act="bundle-confirm" data-id="' + esc(sid) + '">✅ ' + esc(L('발주 확정 → 입고 대기', 'Confirm → awaiting delivery')) + '</button>'
       + '</div>'
-      + '<div class="kso-hs" style="margin-top:6px">' + esc(L('확정하면 오늘 발주로 기록되고 배송 예정일(' + fmtDate(addDays(todayYmd(), 1), false) + ')이 자동 계산돼요. 문자는 사장님이 직접 보내요.', 'Confirming records today’s order and sets the delivery date (' + fmtDate(addDays(todayYmd(), 1), false) + '). Messages are sent by you, never automatically.')) + '</div>'
       + '</div>';
   }
 
@@ -1259,7 +1284,7 @@
     var done = st.db.orders.filter(function (o) { return o.status === 'received'; })
       .sort(function (a, b) { return String(b.receivedAt || b.date).localeCompare(String(a.receivedAt || a.date)); }).slice(0, 5);
     var pendHTML = pend.length ? pend.map(receiptCardHTML).join('')
-      : '<div class="kso-empty">' + esc(L('입고 대기 중인 발주가 없어요. 발주서 탭에서 [발주 확정 → 입고 대기]를 누르면 여기에 모여요.', 'No orders awaiting delivery. Confirm an order in the Order tab and it will appear here.')) + '</div>';
+      : '<div class="kso-empty">' + esc(L('입고 대기 중인 발주가 없어요', 'No orders awaiting delivery')) + '</div>';
     var doneHTML = done.length
       ? '<div class="kso-hs" style="margin:14px 2px 6px;font-weight:800">' + esc(L('최근 입고 완료', 'Recently received')) + '</div>'
         + done.map(function (o) {
@@ -1315,15 +1340,14 @@
     var modeAuto = d.orderMode !== 'manual';
     return '<div class="kso-subwrap" data-kso-act="sub-backdrop"><div class="kso-subc" role="dialog" aria-modal="true" aria-label="' + esc(isNew ? L('품목 추가', 'Add item') : L('품목 수정', 'Edit item')) + '">'
       + '<h3>' + esc(isNew ? L('품목 추가', 'Add item') : L('품목 수정', 'Edit item')) + '</h3>'
-      + '<div class="kso-subt">' + esc(L('발주 방식(⚡ 자동 / ✋ 수동)에 따라 재고 화면에서 두 그룹으로 나뉘어 보여요.', 'The order mode (⚡ auto / ✋ manual) decides which group it appears in.')) + '</div>'
-      + '<div class="kso-g2"><label class="kso-field">' + esc(L('품목명 (한글) *', 'Item name *')) + '<input class="kso-in" id="ksoFName" data-kso-field="name" value="' + esc(d.name) + '" maxlength="60" placeholder="' + esc(L('예: 젤 네일 컬러', 'e.g. Gel nail colour')) + '"></label>'
+      + '<div class="kso-g2"><label class="kso-field">' + esc(L('품목명 (한글) *', 'Item name *')) + '<input class="kso-in" id="ksoFName" data-kso-field="name" value="' + esc(d.name) + '" maxlength="60"></label>'
       + '<label class="kso-field">' + esc(L('품목명 (영문)', 'Item name (EN)')) + '<input class="kso-in" id="ksoFNameEn" data-kso-field="nameEn" value="' + esc(d.nameEn) + '" maxlength="60"></label></div>'
       + '<div class="kso-g2 kso-sec"><label class="kso-field">' + esc(L('거래처', 'Supplier')) + '<select class="kso-in" id="ksoFSup" data-kso-field="supplierId">' + optSup(d.supplierId) + '</select></label>'
       + '<label class="kso-field">' + esc(L('단가 (원 / 발주 단위)', 'Price (per order unit)')) + '<input class="kso-in" id="ksoFPrice" type="number" min="0" step="100" inputmode="numeric" data-kso-field="price" value="' + esc(d.price) + '"></label></div>'
       + '<div class="kso-sec"><div class="kso-field">' + esc(L('발주 방식', 'Order mode')) + '</div>'
       + '<div class="kso-seg" style="margin-top:5px">'
-      + '<button type="button" class="' + (modeAuto ? 'on' : '') + '" data-kso-act="item-mode" data-v="auto">⚡ ' + esc(L('자동 (기준 이하 자동 담김)', 'Auto (at or below)')) + '</button>'
-      + '<button type="button" class="' + (!modeAuto ? 'on' : '') + '" data-kso-act="item-mode" data-v="manual">✋ ' + esc(L('수동 (필요할 때 담기)', 'Manual (add when needed)')) + '</button>'
+      + '<button type="button" class="' + (modeAuto ? 'on' : '') + '" data-kso-act="item-mode" data-v="auto">⚡ ' + esc(L('자동', 'Auto')) + '</button>'
+      + '<button type="button" class="' + (!modeAuto ? 'on' : '') + '" data-kso-act="item-mode" data-v="manual">✋ ' + esc(L('수동', 'Manual')) + '</button>'
       + '</div></div>'
       + '<div class="kso-g3 kso-sec"><label class="kso-field">' + esc(L('실사 단위', 'Count unit')) + '<input class="kso-in" id="ksoFUnit" data-kso-field="unit" value="' + esc(d.unit) + '" maxlength="12"></label>'
       + '<label class="kso-field">' + esc(L('발주 단위', 'Order unit')) + '<input class="kso-in" id="ksoFOU" data-kso-field="orderUnit" value="' + esc(d.orderUnit) + '" maxlength="12"></label>'
@@ -1343,12 +1367,12 @@
     var isNew = !s.id;
     return '<div class="kso-subwrap" data-kso-act="sub-backdrop"><div class="kso-subc" role="dialog" aria-modal="true" aria-label="' + esc(isNew ? L('거래처 추가', 'Add supplier') : L('거래처 수정', 'Edit supplier')) + '">'
       + '<h3>' + esc(isNew ? L('거래처 추가', 'Add supplier') : L('거래처 수정', 'Edit supplier')) + '</h3>'
-      + '<div class="kso-subt">' + esc(L('연락처와 최소주문금액(MOQ)을 넣으면 발주서에서 문자 보내기와 MOQ 경고가 자동으로 동작해요.', 'Phone and minimum order (MOQ) power SMS sending and MOQ warnings in the order sheet.')) + '</div>'
-      + '<div class="kso-g2"><label class="kso-field">' + esc(L('거래처명 (한글) *', 'Supplier name *')) + '<input class="kso-in" id="ksoGSupName" data-kso-field="name" value="' + esc(d.name) + '" maxlength="60" placeholder="' + esc(L('예: 세탁용품 도매', 'e.g. Laundry Supply Wholesale')) + '"></label>'
+      + '<div class="kso-g2"><label class="kso-field">' + esc(L('거래처명 (한글) *', 'Supplier name *')) + '<input class="kso-in" id="ksoGSupName" data-kso-field="name" value="' + esc(d.name) + '" maxlength="60"></label>'
       + '<label class="kso-field">' + esc(L('거래처명 (영문)', 'Supplier name (EN)')) + '<input class="kso-in" id="ksoGSupNameEn" data-kso-field="nameEn" value="' + esc(d.nameEn) + '" maxlength="60"></label></div>'
-      + '<div class="kso-g2 kso-sec"><label class="kso-field">' + esc(L('연락처 (문자·전화)', 'Phone (SMS · call)')) + '<input class="kso-in" id="ksoGPhone" data-kso-field="phone" value="' + esc(d.phone) + '" maxlength="30" placeholder="010-0000-0000"></label>'
-      + '<label class="kso-field">' + esc(L('최소주문금액 (MOQ, 원)', 'Minimum order (MOQ, KRW)')) + '<input class="kso-in" id="ksoGMoq" type="number" min="0" step="1000" inputmode="numeric" data-kso-field="moq" value="' + esc(d.moq) + '"><span class="kso-hs">' + esc(L('0이면 제한 없음', '0 = no minimum')) + '</span></label></div>'
-      + '<label class="kso-field kso-sec">' + esc(L('메모 (한글)', 'Note')) + '<input class="kso-in" id="ksoGMemo" data-kso-field="memo" value="' + esc(d.memo) + '" maxlength="120" placeholder="' + esc(L('예: 오후 3시 마감 · 다음 날 배송', 'e.g. cut-off 3 PM · next-day delivery')) + '"></label>'
+      + '<div class="kso-g3 kso-sec"><label class="kso-field">' + esc(L('연락처 (문자·전화)', 'Phone (SMS · call)')) + '<input class="kso-in" id="ksoGPhone" data-kso-field="phone" value="' + esc(d.phone) + '" maxlength="30" placeholder="010-0000-0000"></label>'
+      + '<label class="kso-field">' + esc(L('담당자 (선택)', 'Contact (optional)')) + '<input class="kso-in" id="ksoGContact" data-kso-field="contact" value="' + esc(d.contact || '') + '" maxlength="30"></label>'
+      + '<label class="kso-field">' + esc(L('최소주문금액 (MOQ, 원)', 'Minimum order (MOQ, KRW)')) + '<input class="kso-in" id="ksoGMoq" type="number" min="0" step="1000" inputmode="numeric" data-kso-field="moq" value="' + esc(d.moq) + '"></label></div>'
+      + '<label class="kso-field kso-sec">' + esc(L('메모 (한글)', 'Note')) + '<input class="kso-in" id="ksoGMemo" data-kso-field="memo" value="' + esc(d.memo) + '" maxlength="120"></label>'
       + '<div class="kso-foot">'
       + (isNew ? '' : '<button type="button" class="kso-btn kso-danger" data-kso-act="sup-del" data-id="' + esc(s.id) + '">' + esc(L('삭제', 'Delete')) + '</button>')
       + '<span class="kso-grow"></span>'
@@ -1370,14 +1394,13 @@
       return '<div class="kso-sec" style="border-top:1px solid #EEF0F4;padding-top:8px">'
         + '<b style="font-size:13px">' + esc(it ? itemName(it) : L(l.name, l.nameEn || l.name)) + '</b> <span class="kso-hs">' + esc(L('발주 ' + qtyText(l.qty) + ul + ' · 남은 ' + qtyText(rem) + ul, 'ordered ' + qtyText(l.qty) + ' ' + ul + ' · remaining ' + qtyText(rem) + ' ' + ul)) + '</span>'
         + '<div class="kso-g2 kso-sec"><label class="kso-field">' + esc(L('실제 받은 수량 (' + ul + ')', 'Actually received (' + ul + ')')) + '<input class="kso-in" type="number" min="0" max="' + qtyText(l.qty) + '" step="1" inputmode="numeric" data-kso-field="rq:' + idx + '" value="' + esc(q) + '"></label>'
-        + '<label class="kso-field">' + esc(L('입고 단가 (원/' + ul + ', 다르면 수정)', 'Received price (per ' + ul + ', edit if different)')) + '<input class="kso-in" type="number" min="0" step="100" inputmode="numeric" data-kso-field="rp:' + idx + '" value="' + esc(p) + '"></label></div>'
+        + '<label class="kso-field">' + esc(L('입고 단가 (원/' + ul + ')', 'Received price (per ' + ul + ')')) + '<input class="kso-in" type="number" min="0" step="100" inputmode="numeric" data-kso-field="rp:' + idx + '" value="' + esc(p) + '"></label></div>'
         + '</div>';
     }).join('');
     return '<div class="kso-subwrap" data-kso-act="sub-backdrop"><div class="kso-subc" role="dialog" aria-modal="true" aria-label="' + esc(L('일부 입고 / 누락 검수', 'Partial delivery / short check')) + '">'
       + '<h3>' + esc(L('일부 입고 / 누락 검수', 'Partial delivery / short check')) + '</h3>'
       + '<div class="kso-subt">' + esc(supName(sup) + ' · ' + (o.no || '') + ' · ' + L('배송 예정 ', 'due ') + fmtDate(o.deliveryDue, true)) + '</div>'
       + rows
-      + '<div class="kso-warn blue" style="margin-top:10px">💡 ' + esc(L('받은 수량만 재고에 올라가요. 부족분이 있으면 저장 후 [누락 재요청 문자]를 바로 보낼 수 있어요.', 'Only received quantities go to stock. After saving, use [Short re-request] to message the supplier.')) + '</div>'
       + '<div class="kso-foot"><span class="kso-grow"></span>'
       + '<button type="button" class="kso-btn" data-kso-act="sub-close">' + esc(L('취소', 'Cancel')) + '</button>'
       + '<button type="button" class="kso-btn kso-primary" data-kso-act="recv-save" data-id="' + esc(o.id) + '">' + esc(L('입고 반영', 'Apply receipt')) + '</button></div>'
@@ -1569,6 +1592,13 @@
       }
       case 'toast-act': { var fnT = toastAction; toastAction = null; var tEl = document.getElementById('ksoToast'); if (tEl) tEl.hidden = true; if (typeof fnT === 'function') { try { fnT(); } catch (e) {} } break; }
       case 'manual-toggle': toggleManual(id); render(); break;
+      case 'cart-remove': {
+        var itC = findItem(id);
+        if (!itC) break;
+        itC.manualQty = 0; save(); render();
+        toast(L(itemName(itC) + '을 발주에서 뺐어요.', itemName(itC) + ' removed from the order.'));
+        break;
+      }
 
       case 'line-step': {
         var manual = el.getAttribute('data-mode') === 'manual';
@@ -1818,7 +1848,7 @@
         break;
       }
       case 'sup-new': {
-        st.ui.sub = { type: 'sup', id: '', draft: { name: '', nameEn: '', phone: '', moq: 0, memo: '', memoEn: '' } };
+        st.ui.sub = { type: 'sup', id: '', draft: { name: '', nameEn: '', phone: '', contact: '', moq: 0, memo: '', memoEn: '' } };
         
         render();
         break;
@@ -1826,7 +1856,7 @@
       case 'sup-edit': {
         var sup6 = findSup(id);
         if (!sup6) break;
-        st.ui.sub = { type: 'sup', id: sup6.id, draft: { name: sup6.name, nameEn: sup6.nameEn, phone: sup6.phone, moq: sup6.moq, memo: sup6.memo, memoEn: sup6.memoEn } };
+        st.ui.sub = { type: 'sup', id: sup6.id, draft: { name: sup6.name, nameEn: sup6.nameEn, phone: sup6.phone, contact: sup6.contact || '', moq: sup6.moq, memo: sup6.memo, memoEn: sup6.memoEn } };
         
         render();
         break;
@@ -1837,7 +1867,7 @@
         var d4 = s4.draft;
         var snm = String(d4.name || '').trim() || String(d4.nameEn || '').trim();
         if (!snm) { toast(L('거래처명을 넣어 주세요.', 'Enter a supplier name.'), 'err'); break; }
-        var ns = normSupplier({ id: s4.id || uid('sup'), name: snm, nameEn: String(d4.nameEn || '').trim() || snm, phone: String(d4.phone || '').trim(), moq: Math.max(0, intOf(d4.moq, 0)), memo: String(d4.memo || '').trim(), memoEn: String(d4.memoEn || '').trim() || String(d4.memo || '').trim() });
+        var ns = normSupplier({ id: s4.id || uid('sup'), name: snm, nameEn: String(d4.nameEn || '').trim() || snm, phone: String(d4.phone || '').trim(), contact: String(d4.contact || '').trim(), moq: Math.max(0, intOf(d4.moq, 0)), memo: String(d4.memo || '').trim(), memoEn: String(d4.memoEn || '').trim() || String(d4.memo || '').trim() });
         var isNewSup = !s4.id;
         var nsTxt = (st.lang === 'en' ? ns.nameEn : ns.name) + ' · ' + (ns.phone || L('연락처 없음', 'no phone')) + ' · ' + L('MOQ ' + (ns.moq ? money(ns.moq) : '없음'), 'MOQ ' + (ns.moq ? money(ns.moq) : 'none'));
         askConfirm({

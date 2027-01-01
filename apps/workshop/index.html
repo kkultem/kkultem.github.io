@@ -1825,13 +1825,13 @@ function boardHTML(){
     return `<section class="rcol st-${s.id}" data-col="${s.id}"><div class="rcol-head"><span class="rcol-name">${L(s.ko,s.en)}</span><span class="rcnt">${items.length}</span></div><div class="rcol-body">${body}</div></section>`;
   }).join('');
   const sessions=sessionsOfDate(date);
-  const sessHTML=sessions.length? sessions.map(sessionCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('이 날짜에 잡힌 회차가 없어요','No sessions on this date')}</b>${L('아래 <b>+ 새 예약</b>으로 회차를 추가하거나 다른 날짜를 골라 보세요.','Use <b>+ New booking</b> below or pick another date.')}</div>`;
+  const sessHTML=sessions.length? sessions.map(sessionCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('이 날짜에 잡힌 회차가 없어요','No sessions on this date')}</b></div>`;
   const totalPeople=sessions.reduce((s,x)=>s+x.people,0);
   const totalCap=sessions.reduce((s,x)=>{ const c=classById(x.classId); return s+(c? Number(c.capacity)||0:0); },0);
   const totalRemain=Math.max(0,totalCap-totalPeople);
   const alertN=state.db.bookings.filter(b=>{ const i=pickupInfo(b); return i && i.level>=2; }).length;
   const nosigN=state.db.bookings.filter(b=>b.status!=='cancelled' && !signedOK(b)).length;
-  return `<div class="page-head"><div><h1>${L('수업 보드 — 회차 정원·잔여석 · 예약 상태 원탭','Class board — seats per session · one-tap stages')}</h1><p>${L('날짜별 회차의 정원·잔여석을 보고, 카드의 상태 칩을 눌러 예약 → 입금확인 → 참여완료 → 후작업중 → 수령대기 → 수령완료 → 취소·노쇼로 바로 넘겨요','See seats left for each session and tap a status chip to move a booking through Reserved → Paid → Attended → In the making → Ready → Picked up → Cancelled · No-show')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('수업 보드 — 회차 정원·잔여석 · 예약 상태 원탭','Class board — seats per session · one-tap stages')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="datebar" style="margin-top:12px">
     <button type="button" class="btn btn-ghost btn-sm" data-act="board-date-shift" data-v="-1" aria-label="prev">‹</button>
@@ -1902,8 +1902,8 @@ function bookingHTML(){
   const alert=state.db.bookings.filter(b=>{ const i=pickupInfo(b); return i && i.level>=2; }).length;
   const readyN=state.db.bookings.filter(b=>b.status==='ready').length;
   const unpaid=state.db.bookings.reduce((s,b)=>s+bookingUnpaid(b),0);
-  const cards=list.length? list.map(bookingListCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('예약 기록이 없어요','No bookings yet')}</b>${L('+ 새 예약으로 첫 예약을 등록해 보세요.','Tap + New booking to add the first one.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('예약·작품 수령·안전 동의서','Bookings · pickup · safety consent')}</h1><p>${L('참가자·인원·옵션·알레르기를 기록하고, 안전·초상권·파손/미수령 동의 + 전자 서명, 작품 사진(900px), 후작업 7단계와 미수령 D-day를 추적해요','Record guests, seats, options and allergies; capture safety · portrait · breakage/unclaimed consent with an e-signature, work photos (900px), the 7 making stages and pickup D-day')}</p></div></div>
+  const cards=list.length? list.map(bookingListCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('예약 기록이 없어요','No bookings yet')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('예약·작품 수령·안전 동의서','Bookings · pickup · safety consent')}</h1></div></div>
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('전체 예약','All bookings')}</div><div class="k-val">${state.db.bookings.length}</div><div class="k-sub">${L('이 달 ','this month ')}${state.db.bookings.filter(b=>b.date.slice(0,7)===todayYmd().slice(0,7)).length}${L('건','')}</div></div>
     <div class="kpi acc-amber"><div class="k-lbl">${L('서명 필요','Signature needed')}</div><div class="k-val">${nosig}</div><div class="k-sub">${L('동의 4항목 + 서명','consent 4 items + signature')}</div></div>
@@ -1946,7 +1946,7 @@ function passesHTML(){
     return rank(passStatus(a))-rank(passStatus(b)) || String(a.endDate).localeCompare(String(b.endDate));
   });
   const act=list.filter(p=>passStatus(p)==='active').length, exp=list.filter(p=>passStatus(p)==='expiring').length, exd=list.filter(p=>passStatus(p)==='expired').length;
-  const cards=list.length? list.map(passCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 회차권이 없어요','No passes yet')}</b>${L('+ 회차권 등록으로 다회권·정규반을 등록해 보세요.','Tap + Add pass to register a class pack.')}</div>`;
+  const cards=list.length? list.map(passCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 회차권이 없어요','No passes yet')}</b></div>`;
 
   /* --- 취소 시점별 환불 계산기 --- */
   const cDate=state.ui.cancelDate||todayYmd();
@@ -1996,10 +1996,10 @@ function passesHTML(){
     ${rp.status==='cancelled'? `<div class="g-note" style="margin-top:8px">${L('이미 해지 처리됨 — ','Already cancelled — ')}${money(rp.refundAmount)} (${esc(String(rp.refundBasis||'').toUpperCase())}${L('안',' option')}, ${esc(fmtDate(rp.refundDate))})</div>`:''}
     <div class="m-actions" style="margin-top:8px"><button type="button" class="btn btn-primary" data-act="print-refund" data-id="${rp.id}">🖨 A4 ${L('환불 확인서','refund sheet')}</button></div>`;
   } else {
-    refundBody=`<div class="empty"><b>${L('등록된 회차권이 없어요','No pass yet')}</b>${L('회차권을 먼저 등록하면 중도해지 환불액을 계산해요','Add a pass to calculate the mid-term refund')}</div>`;
+    refundBody=`<div class="empty"><b>${L('등록된 회차권이 없어요','No pass yet')}</b></div>`;
   }
 
-  return `<div class="page-head"><div><h1>${L('회차권·정규반·취소 환불 계산기','Passes · regular courses · cancellation refund')}</h1><p>${L('회차 차감·만료 D-day, 취소 시점별(D-7/D-3/D-1/당일) 위약금·재료비 공제 환불, 정규반 중도해지 3안 비교와 A4 환불 확인서','Session use and expiry D-day; cancellation refund by timing (D-7/D-3/D-1/class day) with penalty and materials; three mid-term refund options and an A4 refund statement')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('회차권·정규반·취소 환불 계산기','Passes · regular courses · cancellation refund')}</h1></div></div>
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('회차권','Passes')}</div><div class="k-val">${list.length}</div><div class="k-sub">${L('다회권·기간제 정규반','class packs · term passes')}</div></div>
     <div class="kpi acc-brand"><div class="k-lbl">${L('사용중','Active')}</div><div class="k-val">${act}</div><div class="k-sub">${L('만료 15일 이상 남음','15+ days left')}</div></div>
@@ -2113,8 +2113,8 @@ function costsHTML(){
       ${low? `<div class="low-stock small">${L('권장 발주 ','Reorder ')}${suggest}${esc(s.unit||'')}</div>`:''}
       <div class="pcard-acts"><button type="button" class="btn btn-ghost" data-act="stock-open" data-id="${s.id}">${L('수정','Edit')}</button><button type="button" class="btn btn-ghost" data-act="stock-del" data-id="${s.id}">${L('삭제','Delete')}</button></div>
     </article>`;
-  }).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 재료가 없어요','No materials yet')}</b>${L('+ 재료 추가로 흙·유약·왁스·향료·가죽을 등록해 두세요.','Tap + Add material to track clay, glaze, wax, fragrance or leather.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('클래스 원가·플랫폼 순마진·재료 재고','Class cost · channel margin · material stock')}</h1><p>${L('재료·키트·포장·강사비·장소비에서 인당 실제 원가를, 채널별(직접·네이버예약·솜씨당·프립·클래스101·아이디어스·외국인 플랫폼) 수수료를 빼 실제 순마진을 비교해요','Turn materials, kit, packing, instructor and venue into a real cost per seat, then compare net margin after each channel\'s fee (direct · Naver · Ssomdang · Frip · Class101 · Idus · intl. platforms)')}</p></div></div>
+  }).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 재료가 없어요','No materials yet')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('클래스 원가·플랫폼 순마진·재료 재고','Class cost · channel margin · material stock')}</h1></div></div>
   <div class="sec-head"><div><h2>${L('① 클래스별 원가 (값을 바꾸면 바로 저장돼요)','1. Cost per class (edits save instantly)')}</h2><p>${L('정원으로 회차 고정비(강사·장소)를 나눠 인당 원가를 계산해요','Fixed session cost (instructor, venue) is spread across the seats for a unit cost')}</p></div><button type="button" class="btn btn-primary btn-sm" data-act="class-new">+ ${L('클래스 추가','Add class')}</button></div>
   <div class="cost-grid">${classes.map(costCardHTML).join('')||`<div class="empty"><b>${L('클래스가 없어요','No classes')}</b></div>`}</div>
 
@@ -2127,7 +2127,7 @@ function costsHTML(){
       <thead><tr><th>${L('채널','Channel')}</th><th class="r">${L('수수료율','Fee %')}</th><th class="r">${L('수수료','Fee')}</th><th class="r">${L('실수령','Net received')}</th><th class="r">${L('인당 원가','Unit cost')}</th><th class="r">${L('인당 순마진','Net margin / seat')}</th><th class="r">${L('마진율','Margin %')}</th></tr></thead>
       <tbody>${rowsHTML||''}</tbody>
     </table></div>
-    <div class="hint" style="margin-top:6px">${L('수수료율은 2026년 공개 자료 기준 참고값(솜씨당 18% · 프립 9.9% · 아이디어스 15% · 클래스101 플랜별 20~60% · 네이버예약 1.8~2.9% · 카드 3.3%)이며, 실제 계약 조건에 맞게 고쳐 쓰세요.','Default rates are 2026 public references (Ssomdang 18% · Frip 9.9% · Idus 15% · Class101 plan 20–60% · Naver Booking 1.8–2.9% · card 3.3%). Adjust to your contract.')}</div>
+    
   </div>
 
   <div class="sec-head"><div><h2>${L('③ 재료·키트 재고','3. Material & kit stock')}</h2><p>${L('안전재고 이하로 떨어지면 빨갛게 경고하고 권장 발주량을 알려줘요','Drops to or below safety stock are flagged in red with a suggested reorder quantity')}</p></div>
@@ -2204,7 +2204,7 @@ function settleHTML(){
     const c=settleDaily(x);
     return `<tr><td>${fmtDate(x.date)}</td><td class="r">${money(x.card)}</td><td class="r">${money(x.app)}</td><td class="r">${money(x.bank)}</td><td class="r">${money(x.cash)}</td><td class="r">${money(x.cashOut)}</td><td class="r">${money(x.cashCounted)}</td><td class="r" style="color:${c.diff<0?'#b91c1c':'#047857'}">${c.diff>0?'+':''}${money(c.diff)}</td></tr>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${L('정산 — 카드/앱/입금/현금 · 월 리포트','Settlement — card / app / bank / cash · monthly report')}</h1><p>${L('월·클래스 유형·결제수단·채널별 매출·재료원가·플랫폼수수료·순이익·미수금·환불을 보고 A4 가로 리포트로 인쇄해요','View revenue, material cost, platform fees, net profit, unpaid and refunds by month, class type, payment method and channel — print an A4 landscape report')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('정산 — 카드/앱/입금/현금 · 월 리포트','Settlement — card / app / bank / cash · monthly report')}</h1></div></div>
   <div class="rep-bar">
     <div class="month-nav"><button type="button" data-act="settle-month-shift" data-v="-1" aria-label="prev">‹</button><span class="month-lbl">${esc(fmtMonth(ym))}</span><button type="button" data-act="settle-month-shift" data-v="1" aria-label="next">›</button></div>
     <button type="button" class="btn btn-sm btn-ghost" data-act="settle-month-this">${L('이번 달','This month')}</button>
@@ -2240,7 +2240,7 @@ function settleHTML(){
         <label class="field">${L('현금','Cash')}<input class="inp" id="st_cash" type="number" min="0" step="1000" value="${Number(s.cash)||0}"></label>
         <label class="field">${L('현금 출금','Cash out')}<input class="inp" id="st_cashOut" type="number" min="0" step="1000" value="${Number(s.cashOut)||0}"></label>
         <label class="field">${L('실제 현금','Counted cash')}<input class="inp" id="st_cashCounted" type="number" min="0" step="1000" value="${Number(s.cashCounted)||0}"></label>
-        <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="st_memo" value="${esc(s.memo||'')}" placeholder="${L('예: 재료 발주·환불 지급','e.g. material order, refund paid')}"></label>
+        <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="st_memo" value="${esc(s.memo||'')}"></label>
       </div>
       <div class="tot-box" id="settleSummary">${settleSummaryHTML(s)}</div>
       <div class="m-actions"><button type="button" class="btn btn-primary" data-act="settle-save">${L('정산 저장','Save settlement')}</button></div>
@@ -2271,7 +2271,7 @@ function msgsHTML(){
   const b=pickBookingForTpl();
   const opts=state.db.bookings.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,40).map(x=>`<option value="${x.id}" ${b&&x.id===b.id?'selected':''}>${esc(x.no+' · '+personName(x)+' · '+classNameOf(x)+' · '+fmtDate(x.date))}</option>`).join('');
   const text=templateText(kind);
-  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1><p>${L('예약 확정·오시는 길/준비물·예약금·후작업 진행·작품 수령·미수령 리마인드·단체 출강 견적·취소/환불을 기록으로 채워 복사해요. KO는 카톡/문자, EN은 WhatsApp/Email용이에요','Templates are filled from your records: confirmation, directions, deposit, progress, pickup, unclaimed reminder, group quote, cancellation. KO for Kakao/SMS, EN for WhatsApp/Email.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1></div></div>
   <div class="tpl-grid">${tpls}</div>
   <div class="card pad" style="margin-top:12px">
     <div class="datebar">
@@ -2283,7 +2283,7 @@ function msgsHTML(){
       <button type="button" class="btn btn-primary" data-act="tpl-copy" style="align-self:flex-end">⧉ ${L('문구 복사','Copy message')}</button>
     </div>
     <textarea class="msg-area" id="msgText" readonly>${esc(text)}</textarea>
-    <div class="hint" style="margin-top:6px">${L('보내기 전에 이름·날짜·금액을 한 번 확인하세요. 복사 후 카카오톡·문자·WhatsApp·Email에 붙여넣으면 돼요.','Double-check name, date and amount before sending. Tap Copy, then paste into KakaoTalk, SMS, WhatsApp or Email.')}</div>
+    
   </div>`;
 }
 
@@ -2355,19 +2355,19 @@ function bookingModalHTML(){
   return `<div class="m-head"><div><h3>${d.id? L('예약·동의서 ','Booking & consent ')+esc(d.no) : L('새 예약','New booking')}</h3><div class="sub">${esc(classNameOf(d))} · ${esc(personName(d))}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   ${ns>0? `<div class="g-note" style="margin-top:0">⚠️ ${L('이 연락처에 노쇼 이력이 '+ns+'회 있어요 — 예약금을 먼저 받고 문자·카톡으로 확인해 두세요.','This phone has '+ns+' no-show record(s) — take a deposit and confirm in writing first.')}</div>`:''}
   <div class="m-sec"><h4>${L('클래스 · 회차 일시','Class · session')}</h4>
-    <div class="field-3"><label class="field">${L('클래스','Class')}<select class="inp" id="bkClass">${clsOpts}</select></label><label class="field">${L('유형','Type')}<select class="inp" id="bkType">${typeOpts}</select></label><label class="field">${L('회차 이름 (선택)','Session label (optional)')}<input class="inp" id="bkClassName" value="${esc(d.className||'')}" placeholder="${L('예: 토요일 오후반 · 2조','e.g. Saturday PM · group 2')}"></label></div>
+    <div class="field-3"><label class="field">${L('클래스','Class')}<select class="inp" id="bkClass">${clsOpts}</select></label><label class="field">${L('유형','Type')}<select class="inp" id="bkType">${typeOpts}</select></label><label class="field">${L('회차 이름 (선택)','Session label (optional)')}<input class="inp" id="bkClassName" value="${esc(d.className||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('수업 날짜','Date')}<input class="inp" id="bkDate" type="date" value="${esc(d.date||todayYmd())}"></label><label class="field">${L('시작','Start')}<input class="inp" id="bkStart" type="time" value="${esc(d.start||'14:00')}"></label><label class="field">${L('종료','End')}<input class="inp" id="bkEnd" type="time" value="${esc(d.end||'16:00')}"></label></div>
-    <div class="field-3 mt8"><label class="field">${L('인당 수강료','Price / seat')}<input class="inp" id="bkUnit" type="number" min="0" step="1000" value="${Number(d.unitPrice)||0}"></label><label class="field">${L('인원','Guests')}<input class="inp" id="bkPeople" type="number" min="1" step="1" value="${Number(d.people)||1}"></label><label class="field">${L('옵션','Option')}<input class="inp" id="bkOption" value="${esc(d.option||'')}" placeholder="${L('예: 머그컵 추가 · 출강 이동비','e.g. extra mug · travel fee')}"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('인당 수강료','Price / seat')}<input class="inp" id="bkUnit" type="number" min="0" step="1000" value="${Number(d.unitPrice)||0}"></label><label class="field">${L('인원','Guests')}<input class="inp" id="bkPeople" type="number" min="1" step="1" value="${Number(d.people)||1}"></label><label class="field">${L('옵션','Option')}<input class="inp" id="bkOption" value="${esc(d.option||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('옵션 추가금','Option fee')}<input class="inp" id="bkOptionFee" type="number" min="0" step="1000" value="${Number(d.optionFee)||0}"></label><div class="field">${L('합계 (단가×인원+옵션)','Total (price×guests+option)')}<div class="tot-box" style="margin-top:0;padding:9px 11px;font-weight:800;font-size:16px" id="bkTotView">${money(total)}</div></div><div class="field">${L('정원 · 원가','Capacity · cost')}<div class="hint" style="padding-top:6px">${esc(capText)}</div></div></div>
   </div>
   <div class="m-sec"><h4>${L('참가자 · 주의 배지','Guest · alert badges')}</h4>
-    <div class="field-3"><label class="field">${L('참가자 이름','Guest name')}<input class="inp" id="bkName" value="${esc((d.customer&&d.customer.name)||'')}" placeholder="${L('예: 김하늘','e.g. Alex Kim')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="bkPhone" type="tel" value="${esc((d.customer&&d.customer.phone)||'')}" placeholder="010-0000-0000"></label><label class="field">${L('이메일 (선택)','Email (optional)')}<input class="inp" id="bkEmail" type="email" value="${esc((d.customer&&d.customer.email)||'')}"></label></div>
+    <div class="field-3"><label class="field">${L('참가자 이름','Guest name')}<input class="inp" id="bkName" value="${esc((d.customer&&d.customer.name)||'')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="bkPhone" type="tel" value="${esc((d.customer&&d.customer.phone)||'')}" placeholder="010-0000-0000"></label><label class="field">${L('이메일 (선택)','Email (optional)')}<input class="inp" id="bkEmail" type="email" value="${esc((d.customer&&d.customer.email)||'')}"></label></div>
     <div class="flexwrap mt8">
       <label class="chk-inline" style="border:0;padding:4px 2px"><input type="checkbox" id="bkAllergy" ${d.flags&&d.flags.allergy?'checked':''}><span>${L('알레르기·향료 주의','Allergy · fragrance alert')}</span></label>
       <label class="chk-inline" style="border:0;padding:4px 2px"><input type="checkbox" id="bkBeginner" ${d.flags&&d.flags.beginner?'checked':''}><span>${L('초보','Beginner')}</span></label>
       <label class="chk-inline" style="border:0;padding:4px 2px"><input type="checkbox" id="bkMinor" ${d.flags&&d.flags.minor?'checked':''}><span>${L('미성년·보호자 동반','Minor · guardian present')}</span></label>
       <label class="chk-inline" style="border:0;padding:4px 2px"><input type="checkbox" id="bkGroup" ${d.flags&&d.flags.group?'checked':''}><span>${L('단체·기업','Group / corporate')}</span></label>
-      <label class="field" style="min-width:170px;flex:1">${L('보호자 이름','Guardian name')}<input class="inp" id="bkGuardian" value="${esc((d.flags&&d.flags.guardian)||'')}" placeholder="${L('예: 어머니 박소라','e.g. mother, Sara Park')}"></label>
+      <label class="field" style="min-width:170px;flex:1">${L('보호자 이름','Guardian name')}<input class="inp" id="bkGuardian" value="${esc((d.flags&&d.flags.guardian)||'')}"></label>
     </div>
     <label class="field mt8">${L('메모 (알레르기·요청사항)','Memo (allergy · requests)')}<textarea class="inp" id="bkMemo" rows="2">${esc(d.memo||'')}</textarea></label>
   </div>
@@ -2391,7 +2391,7 @@ function bookingModalHTML(){
     <div class="hint mt8">${d.sig && d.signedAt? L('서명 완료 · ','Signed · ')+esc(fmtDateTime(d.signedAt)) : L('서명은 저장할 때 함께 기록돼요. 서명 후 [저장]을 눌러 주세요.','The signature is saved with the record — tap Save after signing.')}</div>
   </div>
   <div class="m-sec"><h4>${L('취소·환불 (해당 시)','Cancellation · refund (if any)')}</h4>
-    <div class="field-3"><label class="field">${L('취소 구분','Cancellation type')}<select class="inp" id="bkCancelKind">${cancelOpts}</select></label><label class="field">${L('취소 사유','Reason')}<input class="inp" id="bkCancelReason" value="${esc(d.cancelReason||'')}" placeholder="${L('예: 개인 사정 · 일정 변경','e.g. personal reason')}"></label><div class="field">${L('환불액','Refund amount')}<input class="inp" id="bkRefund" type="number" min="0" step="1000" value="${Number(d.refund)||0}"></div></div>
+    <div class="field-3"><label class="field">${L('취소 구분','Cancellation type')}<select class="inp" id="bkCancelKind">${cancelOpts}</select></label><label class="field">${L('취소 사유','Reason')}<input class="inp" id="bkCancelReason" value="${esc(d.cancelReason||'')}"></label><div class="field">${L('환불액','Refund amount')}<input class="inp" id="bkRefund" type="number" min="0" step="1000" value="${Number(d.refund)||0}"></div></div>
     <div class="field-3 mt8"><label class="field">${L('환불일','Refund date')}<input class="inp" id="bkRefundDate" type="date" value="${esc(d.refundDate||'')}"></label><div class="field" style="grid-column:2/-1">${L('금액은 [회차권·환불] 탭의 취소 시점별 환불 계산기에서 계산해 [환불 확정]을 누르면 자동으로 채워져요.','Amounts are filled automatically when you use the cancellation refund calculator and press Confirm refund.')}</div></div>
   </div>
   <div class="m-actions">
@@ -2443,13 +2443,13 @@ function passModalHTML(){
   const sOpts=[['active',L('사용중 (활성)','Active')],['cancelled',L('해지·환불 완료','Cancelled · refunded')]].map(x=>`<option value="${x[0]}" ${d.status===x[0]?'selected':''}>${esc(x[1])}</option>`).join('');
   return `<div class="m-head"><div><h3>${d.isNew? L('회차권·정규반 등록','Add class pass') : L('회차권 수정 ','Edit pass ')+esc(d.no||'')}</h3><div class="sub">${d.isNew? L('수강생·회차 수·기간·실결제액을 넣으면 만료 D-day와 중도해지 환불을 계산해요.','Enter the holder, sessions, period and paid amount to track expiry D-day and mid-term refunds.') : esc(passClassName(d))+' · '+esc((d.holder&&d.holder.name)||'')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><h4>${L('수강생 · 클래스','Holder · class')}</h4>
-    <div class="field-3"><label class="field">${L('수강생 이름','Holder name')}<input class="inp" id="psName" value="${esc((d.holder&&d.holder.name)||'')}" placeholder="${L('예: 김서연','e.g. Sarah Kim')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="psPhone" type="tel" value="${esc((d.holder&&d.holder.phone)||'')}"></label><label class="field">${L('클래스','Class')}<select class="inp" id="psClass">${cOpts}</select></label></div>
-    <div class="field-3 mt8"><label class="field">${L('회차 이름 (선택)','Label (optional)')}<input class="inp" id="psClassName" value="${esc(d.className||'')}" placeholder="${L('예: 수요일 정규반','e.g. Wednesday regular')}"></label><label class="field">${L('권종','Pass type')}<select class="inp" id="psType">${tOpts}</select></label><label class="field">${L('상태','Status')}<select class="inp" id="psStatus">${sOpts}</select></label></div>
+    <div class="field-3"><label class="field">${L('수강생 이름','Holder name')}<input class="inp" id="psName" value="${esc((d.holder&&d.holder.name)||'')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="psPhone" type="tel" value="${esc((d.holder&&d.holder.phone)||'')}"></label><label class="field">${L('클래스','Class')}<select class="inp" id="psClass">${cOpts}</select></label></div>
+    <div class="field-3 mt8"><label class="field">${L('회차 이름 (선택)','Label (optional)')}<input class="inp" id="psClassName" value="${esc(d.className||'')}"></label><label class="field">${L('권종','Pass type')}<select class="inp" id="psType">${tOpts}</select></label><label class="field">${L('상태','Status')}<select class="inp" id="psStatus">${sOpts}</select></label></div>
   </div>
   <div class="m-sec"><h4>${L('기간 · 회차 · 금액','Period · sessions · amount')}</h4>
     <div class="field-3"><label class="field">${L('시작일','Start')}<input class="inp" id="psStart" type="date" value="${esc(d.startDate||todayYmd())}"></label><label class="field">${L('종료일 (유효기간)','End (expiry)')}<input class="inp" id="psEnd" type="date" value="${esc(d.endDate||'')}"></label><div class="field">${L('만료 D-day','Expiry D-day')}<div class="tot-box" style="margin-top:0;padding:9px 11px;font-weight:800">${d.endDate? 'D-'+daysBetween(todayYmd(), d.endDate):'-'}</div></div></div>
     <div class="field-3 mt8"><label class="field">${L('총 회차 수','Total sessions')}<input class="inp" id="psQty" type="number" min="1" step="1" value="${Number(d.totalQty)||8}"></label><label class="field">${L('사용 회차','Used sessions')}<input class="inp" id="psUsed" type="number" min="0" step="1" value="${Number(d.usedQty)||0}"></label><label class="field">${L('정상가 1회 (환불 계산용)','Normal rate / session')}<input class="inp" id="psRate" type="number" min="0" step="1000" value="${Number(d.normalRate)||0}"></label></div>
-    <div class="field-3 mt8"><label class="field">${L('실결제액','Amount paid')}<input class="inp" id="psPaid" type="number" min="0" step="1000" value="${Number(d.paid)||0}"></label><label class="field" style="grid-column:2/-1">${L('메모 (결석·이월·보강)','Memo (absence · carry-over · make-up)')}<input class="inp" id="psMemo" value="${esc(d.memo||'')}" placeholder="${L('예: 3회 결석 → 1회 이월','e.g. 1 absence carried over')}"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('실결제액','Amount paid')}<input class="inp" id="psPaid" type="number" min="0" step="1000" value="${Number(d.paid)||0}"></label><label class="field" style="grid-column:2/-1">${L('메모 (결석·이월·보강)','Memo (absence · carry-over · make-up)')}<input class="inp" id="psMemo" value="${esc(d.memo||'')}"></label></div>
   </div>
   <div class="m-actions">
     <button type="button" class="btn btn-primary" data-act="pass-save">${L('저장','Save')}</button>
@@ -2462,7 +2462,7 @@ function stockModalHTML(){
   const d=state.ui.stockDraft||blankStockDraft();
   return `<div class="m-head"><div><h3>${d.isNew? L('재료·키트 추가','Add material') : L('재료 수정','Edit material')}</h3><div class="sub">${L('현재고가 안전재고 이하로 떨어지면 빨갛게 경고하고 권장 발주량을 계산해요.','When stock falls to or below the safety level it is flagged in red with a suggested reorder.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><h4>${L('재료 정보','Material')}</h4>
-    <div class="field-2"><label class="field">${L('품목 이름','Item name')}<input class="inp" id="stkName" value="${esc(d.name||'')}" placeholder="${L('예: 흑토 25kg (포대)','e.g. Black clay 25kg')}"></label><label class="field">${L('단위','Unit')}<input class="inp" id="stkUnit" value="${esc(d.unit||'')}" placeholder="${L('포대 · 통 · 병 · 장','bag · jar · bottle')}"></label></div>
+    <div class="field-2"><label class="field">${L('품목 이름','Item name')}<input class="inp" id="stkName" value="${esc(d.name||'')}"></label><label class="field">${L('단위','Unit')}<input class="inp" id="stkUnit" value="${esc(d.unit||'')}" placeholder="${L('포대 · 통 · 병 · 장','bag · jar · bottle')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('현재고','In stock')}<input class="inp" id="stkQty" type="number" min="0" step="0.5" value="${fmtNum(d.qty)}"></label><label class="field">${L('안전재고','Safety stock')}<input class="inp" id="stkSafety" type="number" min="0" step="0.5" value="${fmtNum(d.safety)}"></label><label class="field">${L('단가','Unit cost')}<input class="inp" id="stkUnitCost" type="number" min="0" step="100" value="${Number(d.unitCost)||0}"></label></div>
     <label class="field mt8">${L('공급처 (선택)','Supplier (optional)')}<input class="inp" id="stkSupplier" value="${esc(d.supplier||'')}"></label>
   </div>
@@ -2474,7 +2474,7 @@ function classModalHTML(){
   const tOpts=CLASS_TYPES.map(x=>`<option value="${x.id}" ${d.type===x.id?'selected':''}>${esc(L(x.ko,x.en))}</option>`).join('');
   return `<div class="m-head"><div><h3>${L('클래스 추가','Add class')}</h3><div class="sub">${L('원가 계산과 예약 모달의 클래스 목록에 추가돼요.','Adds to the cost table and the booking class list.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><h4>${L('클래스 정보','Class')}</h4>
-    <div class="field-2"><label class="field">${L('클래스 이름 (KO)','Class name (KO)')}<input class="inp" id="clKo" value="${esc(d.ko||'')}" placeholder="${L('예: 도자기 물레 원데이','')}"></label><label class="field">${L('Class name (EN)','Class name (EN)')}<input class="inp" id="clEn" value="${esc(d.en||'')}" placeholder="e.g. Wheel Throwing One-day"></label></div>
+    <div class="field-2"><label class="field">${L('클래스 이름 (KO)','Class name (KO)')}<input class="inp" id="clKo" value="${esc(d.ko||'')}"></label><label class="field">${L('Class name (EN)','Class name (EN)')}<input class="inp" id="clEn" value="${esc(d.en||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('유형','Type')}<select class="inp" id="clType">${tOpts}</select></label><label class="field">${L('정원 (명)','Capacity')}<input class="inp" id="clCap" type="number" min="1" step="1" value="${Number(d.capacity)||6}"></label><label class="field">${L('인당 수강료','Price / seat')}<input class="inp" id="clPrice" type="number" min="0" step="1000" value="${Number(d.price)||0}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('재료비','Materials')}<input class="inp" id="clMat" type="number" min="0" step="500" value="${Number(d.material)||0}"></label><label class="field">${L('키트비','Kit')}<input class="inp" id="clKit" type="number" min="0" step="500" value="${Number(d.kit)||0}"></label><label class="field">${L('포장비','Packing')}<input class="inp" id="clPack" type="number" min="0" step="500" value="${Number(d.pack)||0}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('기타(소모품)','Other')}<input class="inp" id="clOther" type="number" min="0" step="500" value="${Number(d.other)||0}"></label><label class="field">${L('회차 고정비(강사·장소)','Fixed / session')}<input class="inp" id="clFixed" type="number" min="0" step="1000" value="${Number(d.sessionFixed)||0}"></label></div>

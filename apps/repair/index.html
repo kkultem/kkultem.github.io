@@ -1409,7 +1409,7 @@ function boardHTML(){
   }).join('');
   const actN=state.db.tickets.filter(t=>ACTIVE_STATUSES.indexOf(t.status)>=0).length;
   return `${backupBannerHTML()}
-  <div class="page-head"><div><h1>${L('접수·수리 현황 보드','Repair status board')}</h1><p>${L('카드의 상태 칩을 누르면 한 번에 단계가 바뀌어요 · 시리얼·전화·접수번호 검색','Tap a status chip on a card to move the stage · search by serial, phone or ticket no.')}</p></div>
+  <div class="page-head"><div><h1>${L('접수·수리 현황 보드','Repair status board')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-primary" data-act="ticket-new">＋ ${L('새 접수','New intake')}</button></div></div>
   <div class="status-strip">${strip}</div>
   <div class="toolbar">
@@ -1445,9 +1445,9 @@ function intakeHTML(){
     const hay=[t.no,t.customer.name,t.customer.phone,t.serial,t.model,t.brand,t.symptom].join(' ').toLowerCase();
     return hay.indexOf(q)>=0;
   });
-  const cards=list.length? list.map(intakeCardHTML).join('') : `<div class="empty"><b>${L('접수 기록이 없어요','No intake records yet')}</b>${L('새 접수를 눌러 첫 기기를 등록해 보세요.','Tap New intake to register your first device.')}</div>`;
+  const cards=list.length? list.map(intakeCardHTML).join('') : `<div class="empty"><b>${L('접수 기록이 없어요','No intake records yet')}</b></div>`;
   const stats=state.db.tickets.reduce((o,t)=>{ const c=checkStats(t); if(c.ng>0) o.ng++; if(!t.sig) o.nosig++; if(t.passcode) o.pass++; return o; },{ng:0,nosig:0,pass:0});
-  return `<div class="page-head"><div><h1>${L('수리 접수증 · 사전 점검 · 전자 서명','Repair intake · pre-check · e-signature')}</h1><p>${L('입고 전 12항목 체크와 사진, 데이터 손실 면책 동의를 서명으로 남겨요','Record the 12-point pre-check, photos and a signed data-loss consent at drop-off')}</p></div>
+  return `<div class="page-head"><div><h1>${L('수리 접수증 · 사전 점검 · 전자 서명','Repair intake · pre-check · e-signature')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-primary" data-act="ticket-new">＋ ${L('새 접수','New intake')}</button></div></div>
   <div class="status-strip">
     <div class="st-box"><b>${state.db.tickets.length}</b><span>${L('전체 접수','Tickets')}</span></div>
@@ -1532,7 +1532,7 @@ function quoteHTML(){
   if(t) state.ui.qTicketId=t.id;
   const tOpts=tickets.map(x=>`<option value="${x.id}" ${t&&x.id===t.id?'selected':''}>${esc(x.no+' · '+deviceName(x)+' · '+(x.customer.name||''))}</option>`).join('');
   let qbox='';
-  if(!t){ qbox=`<div class="empty"><b>${L('접수된 기기가 없어요','No tickets yet')}</b>${L('먼저 접수를 등록하면 견적을 짤 수 있어요.','Register an intake first to build a quote.')}</div>`; }
+  if(!t){ qbox=`<div class="empty"><b>${L('접수된 기기가 없어요','No tickets yet')}</b></div>`; }
   else {
     const partOpts=state.db.parts.map(p=>`<option value="${p.id}">${esc(p.name+' · '+gradeLabel(p.grade)+' · '+L('재고','stock')+' '+p.qty+' · '+money(p.cost))}</option>`).join('');
     const rows=(t.est.parts||[]).map(quoteRowHTML).join('');
@@ -1578,7 +1578,7 @@ function quoteHTML(){
           <span class="a-del"></span>
           <select class="inp a-ch" id="apChannel" aria-label="channel">${chOpts}</select>
           <select class="inp a-ans" id="apAnswer" aria-label="answer">${anOpts}</select>
-          <input class="inp a-memo" id="apMemo" value="${esc(drafted.memo||'')}" placeholder="${L('메모 (예: 문자 14:20 발송, 승인 회신)','Memo (e.g. SMS 14:20 sent, replied OK)')}">
+          <input class="inp a-memo" id="apMemo" value="${esc(drafted.memo||'')}">
         </div>
         <div class="m-actions"><button type="button" class="btn btn-primary btn-sm" data-act="appr-add">＋ ${L('승인 기록 추가','Add approval record')}</button></div>
         ${(t.approvals||[]).length? `<div class="small muted mt8">${L('승인 합계','Approved')} ${money(extrasApproved(t))} · ${L('대기','Pending')} ${money(extrasPending(t).reduce((s,a)=>s+(Number(a.amount)||0),0))}</div>`:''}
@@ -1588,9 +1588,9 @@ function quoteHTML(){
     ${state.db.parts.filter(p=>Number(p.qty)<=Number(p.safety)).length? `<div class="banner red"><span class="grow">⚠️ ${L('안전재고 이하 부품 '+state.db.parts.filter(p=>Number(p.qty)<=Number(p.safety)).length+'종 — 발주가 필요해요.',''+state.db.parts.filter(p=>Number(p.qty)<=Number(p.safety)).length+' part(s) at or below safety stock — reorder needed.')}</span></div>`:''}
     <div class="parts-grid">${state.db.parts.length? state.db.parts.map(partCardHTML).join('') : `<div class="empty"><b>${L('부품이 없어요','No parts yet')}</b></div>`}</div>
     <div class="sec-head"><div><h2>${L('RMA 불량 반품 기록','Defective parts · RMA log')}</h2><p>${L('공급사에 반품·크레딧 요청한 불량 부품을 단계별로 추적해요','Track defective parts sent back to suppliers through each step')}</p></div></div>
-    <div>${state.db.rma.length? state.db.rma.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(rmaCardHTML).join('') : `<div class="empty"><b>${L('RMA 기록이 없어요','No RMA records')}</b>${L('부품 카드의 ‘불량 RMA’로 등록하세요.','Use “Defect RMA” on a part card to log one.')}</div>`}</div>`;
+    <div>${state.db.rma.length? state.db.rma.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(rmaCardHTML).join('') : `<div class="empty"><b>${L('RMA 기록이 없어요','No RMA records')}</b></div>`}</div>`;
   }
-  return `<div class="page-head"><div><h1>${L('견적 · 추가 승인 · 부품 재고','Quote · extra approvals · parts')}</h1><p>${L('부품 등급·원가·공임에서 총액과 순마진을 바로 계산해요','Total and net margin straight from part grade, cost and labor')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('견적 · 추가 승인 · 부품 재고','Quote · extra approvals · parts')}</h1></div></div>
   <div class="toolbar"><select class="inp" id="qTicketSel" style="flex:1;max-width:520px" aria-label="${L('견적 기기 선택','Select ticket')}">${tOpts||`<option value="">${L('접수 없음','No tickets')}</option>`}</select></div>
   ${qbox}`;
 }
@@ -1646,7 +1646,7 @@ function warrantyHTML(){
   const expired=picked.filter(t=>{ const d=warrantyDday(t); return d!=null && d<0; });
   const uncl=state.db.tickets.filter(t=>t.status==='ready'||t.status==='unclaimed').sort((a,b)=>(unclaimedDays(b)||0)-(unclaimedDays(a)||0));
   const uc14=uncl.filter(t=>unclaimLevel(t)>=1).length; const uc30=uncl.filter(t=>unclaimLevel(t)>=2).length; const uc60=uncl.filter(t=>unclaimLevel(t)>=3).length; const uc90=uncl.filter(t=>unclaimLevel(t)>=4).length;
-  return `<div class="page-head"><div><h1>${L('AS 보증 · 미수령 보관 추적','Warranty & unclaimed devices')}</h1><p>${L('출고일 기준 보증 D-day, 같은 기기 재접수는 보증 여부를 자동으로 표시해요','Warranty D-day from pickup; a repeat intake with the same serial is auto-flagged as warranty')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('AS 보증 · 미수령 보관 추적','Warranty & unclaimed devices')}</h1></div></div>
   <div class="status-strip">
     <div class="st-box acc-done"><b>${active.length}</b><span>${L('보증중','In warranty')}</span></div>
     <div class="st-box acc-arr"><b>${soon.length}</b><span>${L('D-30 임박','D-30 soon')}</span></div>
@@ -1703,7 +1703,7 @@ function settleHTML(){
     const c=settleDaily(x);
     return `<tr><td>${fmtDate(x.date)}</td><td class="r">${money(x.card)}</td><td class="r">${money(x.app)}</td><td class="r">${money(x.bank)}</td><td class="r">${money(x.cash)}</td><td class="r">${money(x.cashOut)}</td><td class="r">${money(x.cashCounted)}</td><td class="r" style="color:${c.diff<0?'#b91c1c':'#047857'}">${c.diff>0?'+':''}${money(c.diff)}</td></tr>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${L('정산 — 카드/앱/입금/현금 · 월 리포트','Settlement — card / app / bank / cash · monthly report')}</h1><p>${L('월별 매출·부품원가·순이익·환불·미수금을 기기유형·결제수단으로 걸러 봐요','Filter monthly revenue, parts cost, net profit, refunds and unpaid by device type and payment method')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('정산 — 카드/앱/입금/현금 · 월 리포트','Settlement — card / app / bank / cash · monthly report')}</h1></div></div>
   <div class="rep-bar">
     <div class="month-nav"><button type="button" data-act="settle-month-shift" data-v="-1" aria-label="prev">‹</button><span class="month-lbl">${esc(fmtMonth(ym))}</span><button type="button" data-act="settle-month-shift" data-v="1" aria-label="next">›</button></div>
     <button type="button" class="btn btn-sm btn-ghost" data-act="settle-month-this">${L('이번 달','This month')}</button>
@@ -1738,7 +1738,7 @@ function settleHTML(){
         <label class="field">${L('현금','Cash')}<input class="inp" id="st_cash" type="number" min="0" step="1000" value="${Number(s.cash)||0}"></label>
         <label class="field">${L('현금 출금','Cash out')}<input class="inp" id="st_cashOut" type="number" min="0" step="1000" value="${Number(s.cashOut)||0}"></label>
         <label class="field">${L('실제 현금','Counted cash')}<input class="inp" id="st_cashCounted" type="number" min="0" step="1000" value="${Number(s.cashCounted)||0}"></label>
-        <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="st_memo" value="${esc(s.memo||'')}" placeholder="${L('예: 카드 단말기 수수료 제외 전','e.g. before card fees')}"></label>
+        <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="st_memo" value="${esc(s.memo||'')}"></label>
       </div>
       <div class="tot-box" id="settleSummary">${settleSummaryHTML(s)}</div>
       <div class="m-actions"><button type="button" class="btn btn-primary" data-act="settle-save">${L('정산 저장','Save settlement')}</button></div>
@@ -1770,13 +1770,13 @@ function msgsHTML(){
   const kindObj=TPL_LIST.find(k=>k.id===kind)||TPL_LIST[0];
   const tpls=TPL_LIST.map(k=>`<button type="button" class="tpl-btn ${kind===k.id?'on':''}" data-act="tpl-pick" data-v="${k.id}"><b>${esc(L(k.ko,k.en))}</b><small>${esc(L(k.hko,k.hen))}</small></button>`).join('');
   const text=t? templateText(kind):'';
-  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1><p>${L('접수·견적·추가 승인·부품 지연·출고·보증·미수령 안내를 기기 기록으로 채워 바로 복사해요','Intake, quote, extra approval, parts delay, pickup, warranty and unclaimed reminders filled from the ticket')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1></div></div>
   <div class="toolbar"><select class="inp" id="msgTicketSel" style="flex:1;max-width:560px" aria-label="${L('기기 선택','Select ticket')}">${tOpts||`<option value="">${L('접수 없음','No tickets')}</option>`}</select></div>
   <div class="card pad">
     <div class="tpl-grid">${tpls}</div>
     <div class="sec-title mt12" style="margin-bottom:6px"><span class="step">✉</span>${esc(L(kindObj.ko,kindObj.en))}${t? ` <span class="small muted">· ${esc(t.no)} ${esc(deviceName(t))}</span>`:''}</div>
     <textarea class="msg-area" id="msgPreview" readonly>${esc(text)}</textarea>
-    <div class="hint">${L('KO 문구는 카카오톡·문자에, EN 문구는 WhatsApp·Email에 붙여넣으세요.','Paste KO into KakaoTalk/SMS and EN into WhatsApp/Email.')}</div>
+    
     <div class="m-actions">
       <button type="button" class="btn btn-primary" data-act="msg-copy">${L('복사하기','Copy message')}</button>
       <button type="button" class="btn btn-ghost" data-act="msg-regen">${L('최신 기록으로 다시 만들기','Rebuild from latest data')}</button>
@@ -1832,7 +1832,7 @@ function ticketModalHTML(){
   return `<div class="m-head"><div><h3>${isNew? L('새 수리 접수','New repair intake') : L('수리 접수·점검','Repair intake & pre-check')+' '+esc(d.no)}</h3><div class="sub">${isNew? L('고객·기기 정보와 입고 전 12항목 점검을 기록해요.','Record customer, device and the 12-point pre-check.') : esc(deviceName(d))+' · '+esc((d.customer&&d.customer.name)||'')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   ${wmatch? `<div class="g-note blue" style="margin-top:0">🔁 ${L('같은 시리얼·연락처의 보증기간 내 출고 건이 있어요 ('+wmatch.no+', 보증 D-'+warrantyDday(wmatch)+') — 보증 재수리로 표시돼요.','An in-warranty repair with the same serial/phone exists ('+wmatch.no+', warranty D-'+warrantyDday(wmatch)+') — this intake is flagged as warranty rework.')}</div>`:''}
   ${isNew? `<div class="m-sec"><h4>${L('고객 · 기기','Customer · device')}</h4>
-    <div class="field-2"><label class="field">${L('고객 이름','Customer name')}<input class="inp" id="tkName" value="${esc(d.customer.name||'')}" placeholder="${L('예: 김민수','e.g. Alex Kim')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="tkPhone" type="tel" value="${esc(d.customer.phone||'')}" placeholder="010-0000-0000"></label></div>
+    <div class="field-2"><label class="field">${L('고객 이름','Customer name')}<input class="inp" id="tkName" value="${esc(d.customer.name||'')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="tkPhone" type="tel" value="${esc(d.customer.phone||'')}" placeholder="010-0000-0000"></label></div>
     <div class="field-3 mt8"><label class="field">${L('기기 유형','Device type')}<select class="inp" id="tkType">${typeOpts}</select></label><label class="field">${L('브랜드','Brand')}<input class="inp" id="tkBrand" value="${esc(d.brand||'')}" placeholder="Apple · Samsung · LG"></label><label class="field">${L('모델명','Model')}<input class="inp" id="tkModel" value="${esc(d.model||'')}" placeholder="${L('iPhone 13 · 그램 15','iPhone 13 · Gram 15')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('색상','Color')}<input class="inp" id="tkColor" value="${esc(d.color||'')}"></label><label class="field">${L('시리얼 / IMEI','Serial / IMEI')}<input class="inp" id="tkSerial" value="${esc(d.serial||'')}" autocomplete="off"></label><label class="field">${L('접수일','Received date')}<input class="inp" id="tkReceived" type="date" value="${esc(d.receivedDate||todayYmd())}"></label></div>
     <label class="field mt8">${L('접수 증상 (고객 표현 그대로)','Reported symptom (in the customer’s words)')}<textarea class="inp" id="tkSymptom" rows="2">${esc(d.symptom||'')}</textarea></label>
@@ -1905,7 +1905,7 @@ function partModalHTML(){
   const d=state.ui.partDraft||blankPartDraft();
   const gOpts=GRADES.map(x=>`<option value="${x.id}" ${d.grade===x.id?'selected':''}>${esc(L(x.ko,x.en))}</option>`).join('');
   return `<div class="m-head"><div><h3>${d.isNew? L('부품 추가','Add part') : L('부품 수정','Edit part')}</h3><div class="sub">${L('등급·원가·안전재고를 적어 두면 견적 마진과 부족 경고에 쓰여요.','Grade, cost and safety stock drive quote margins and low-stock warnings.')}</div></div><button type="button" class="m-close" data-act="modal-close">×</button></div>
-  <label class="field">${L('부품명','Part name')}<input class="inp" id="ptName" value="${esc(d.name)}" placeholder="${L('예: 아이폰 13 액정 (호환)','e.g. iPhone 13 screen (compatible)')}"></label>
+  <label class="field">${L('부품명','Part name')}<input class="inp" id="ptName" value="${esc(d.name)}"></label>
   <div class="field-2 mt8"><label class="field">${L('등급','Grade')}<select class="inp" id="ptGrade">${gOpts}</select></label><label class="field">${L('공급사 SKU / 품번','Supplier SKU')}<input class="inp" id="ptSku" value="${esc(d.sku)}"></label></div>
   <div class="field-3 mt8"><label class="field">${L('부품 원가 (배송 포함)','Unit cost (landed)')}<input class="inp" id="ptCost" type="number" min="0" step="100" value="${Number(d.cost)||0}"></label><label class="field">${L('재고 수량','Stock qty')}<input class="inp" id="ptQty" type="number" min="0" step="1" value="${Number(d.qty)||0}"></label><label class="field">${L('안전재고','Safety stock')}<input class="inp" id="ptSafety" type="number" min="0" step="1" value="${Number(d.safety)||0}"></label></div>
   <label class="field mt8">${L('공급사','Supplier')}<input class="inp" id="ptSupplier" value="${esc(d.supplier)}"></label>
@@ -1928,7 +1928,7 @@ function rmaModalHTML(){
   const sOpts=RMA_STATUS.map(s=>`<option value="${s.id}" ${d.status===s.id?'selected':''}>${esc(L(s.ko,s.en))}</option>`).join('');
   return `<div class="m-head"><div><h3>${L('RMA — 불량 부품 반품 기록','RMA — defective part return')}</h3><div class="sub">${L('격리한 불량 부품을 공급사 결정(승인/거절/크레딧)까지 단계별로 추적해요.','Keep the failed part quarantined and track it to the supplier decision (approved / rejected / credited).')}</div></div><button type="button" class="m-close" data-act="modal-close">×</button></div>
   <div class="field-2"><label class="field">${L('부품','Part')}<select class="inp" id="rmPart">${pOpts||`<option value="">${L('부품 없음','No parts')}</option>`}</select></label><label class="field">${L('불량 수량','Qty')}<input class="inp" id="rmQty" type="number" min="1" step="1" value="${Number(d.qty)||1}"></label></div>
-  <label class="field mt8">${L('불량 증상·사유','Fault / reason')}<input class="inp" id="rmReason" value="${esc(d.reason)}" placeholder="${L('예: 장착 전 백라이트 불량(DOA)','e.g. dead backlight on arrival (DOA)')}"></label>
+  <label class="field mt8">${L('불량 증상·사유','Fault / reason')}<input class="inp" id="rmReason" value="${esc(d.reason)}"></label>
   <div class="field-3 mt8"><label class="field">${L('공급사','Supplier')}<input class="inp" id="rmSupplier" value="${esc(d.supplier)}"></label><label class="field">${L('상태','Status')}<select class="inp" id="rmStatus">${sOpts}</select></label><label class="field">${L('크레딧/환급액','Credit / refund')}<input class="inp" id="rmCredit" type="number" min="0" step="100" value="${Number(d.credit)||0}"></label></div>
   <div class="field-2 mt8"><label class="field">${L('요청일','Date')}<input class="inp" id="rmDate" type="date" value="${esc(d.date||todayYmd())}"></label><label class="field">${L('메모 (RMA 번호·운송장)','Memo (RMA ref · tracking)')}<input class="inp" id="rmMemo" value="${esc(d.memo)}"></label></div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="rma-save">${L('RMA 기록 저장','Save RMA')}</button></div>`;
@@ -1963,7 +1963,7 @@ function settingsModalHTML(){
     </section>
     <section>
       <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
-      <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+      
       <p class="hint" style="margin-top:4px"><b>${L('마지막 백업: ','Last backup: ')}</b>${s.lastBackupAt? esc(fmtDateTime(s.lastBackupAt)) : L('아직 없음','none yet')}</p>
       <div class="backup-row" style="margin-top:10px">
         <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>

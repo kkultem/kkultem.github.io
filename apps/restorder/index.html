@@ -138,12 +138,12 @@ textarea.inp{resize:vertical;line-height:1.5}
 
 /* ---------- item cards (stock) ---------- */
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:9px}
-.icard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
 .icard.low{border-color:#fca5a5;background:#fffafa}
 .icard .itop{display:flex;flex-direction:row;align-items:flex-start;gap:8px;min-width:0}
 .icard .nm{flex:1;min-width:0}
-.icard .nm b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
-.icard .nm .meta{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.icard .nm b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.icard .nm .meta{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px;overflow-wrap:anywhere}
 .pill{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;white-space:nowrap}
 .pill.cat-liquor{background:var(--violet-soft);color:var(--violet)}
 .pill.cat-drink{background:var(--sky-soft);color:var(--sky)}
@@ -156,14 +156,15 @@ textarea.inp{resize:vertical;line-height:1.5}
 .pill.blue{background:var(--sky-soft);color:var(--sky)}
 .icard .stockrow{display:flex;align-items:center;gap:8px}
 .icard .qtybox{flex:1;min-width:0;display:flex;align-items:baseline;gap:4px}
-.icard .qty{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.icard .qty{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .icard .unit{font-size:12px;font-weight:700;color:var(--muted)}
 .icard .of{font-size:11px;color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap}
-.stp{width:42px;height:42px;flex:none;border-radius:12px;border:1.4px solid var(--line);background:#fff;font-size:21px;font-weight:800;line-height:1;color:var(--ink);display:grid;place-items:center}
+.stp{width:36px;height:36px;flex:none;border-radius:11px;border:1.4px solid var(--line);background:#fff;font-size:18px;font-weight:800;line-height:1;color:var(--ink);display:grid;place-items:center}
 .stp.plus{background:var(--brand-soft);border-color:#f3c9ae;color:var(--brand-ink)}
 .stp:active{transform:scale(.96)}
-.icard .subline{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px;color:var(--muted);font-weight:600}
+.icard .subline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:10.5px;color:var(--muted);font-weight:600}
 .icard .acts{display:flex;gap:5px;flex-wrap:wrap}
+.icard .acts .btn{min-height:28px;padding:3px 8px}
 .icard .acts .btn{flex:1;min-width:0}
 .cntinp{width:84px;border:1.5px solid var(--brand);border-radius:11px;padding:6px 8px;font-size:20px;font-weight:800;text-align:center;outline:none;background:#fffdf9}
 .cntinp.blank{border-color:#f3c9ae;background:#fff7ee}
@@ -186,24 +187,24 @@ textarea.inp{resize:vertical;line-height:1.5}
 .empty{padding:18px 10px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;border:1px dashed var(--line);border-radius:13px;background:#fdfcf9}
 
 /* ---------- order bundles ---------- */
-.bundle{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px;margin-bottom:10px}
+.bundle{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;margin-bottom:9px}
 .bundle.sent{border-color:#bbf7d0;background:#fbfffc}
 .bundle-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .bundle h3{margin:0;font-size:15.5px;font-weight:800}
 .bundle .phone{font-size:12.5px;font-weight:800;color:var(--brand-ink);text-decoration:none}
-.oline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line2)}
+.oline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0;border-top:1px dashed var(--line2)}
 .oline .on{flex:1;min-width:110px;font-size:13px;font-weight:700;overflow-wrap:anywhere}
 .oline .os{font-size:11px;color:var(--muted);font-weight:600}
 .oline .ot{font-size:12px;font-weight:800;min-width:74px;text-align:right;white-space:nowrap}
 .qtyctl{display:inline-flex;align-items:center;gap:4px}
-.qtyctl button{width:32px;height:32px;border-radius:9px;border:1.3px solid var(--line);background:#fff;font-size:17px;font-weight:800;line-height:1}
+.qtyctl button{width:30px;height:30px;border-radius:9px;border:1.3px solid var(--line);background:#fff;font-size:16px;font-weight:800;line-height:1}
 .qtyctl button.plus{background:var(--brand-soft);border-color:#f3c9ae;color:var(--brand-ink)}
-.qtyctl input{width:56px;height:32px;text-align:center;border:1.4px solid var(--line);border-radius:9px;font-weight:800;font-size:14px;background:#fff}
+.qtyctl input{width:50px;height:30px;text-align:center;border:1.4px solid var(--line);border-radius:9px;font-weight:800;font-size:13px;background:#fff}
 .qtyctl input.over{border-color:var(--red);background:var(--red-soft);color:var(--red)}
 .warnline{margin:5px 0 0;font-size:11.5px;font-weight:800;color:var(--red);background:var(--red-soft);border:1px solid #fecaca;border-radius:9px;padding:5px 8px}
 .okline{margin:5px 0 0;font-size:11.5px;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid #bbf7d0;border-radius:9px;padding:5px 8px}
 .amberline{margin:5px 0 0;font-size:11.5px;font-weight:800;color:var(--amber);background:var(--amber-soft);border:1px solid #fde68a;border-radius:9px;padding:5px 8px}
-.msgpre{white-space:pre-wrap;word-break:break-word;background:#fbf9f4;border:1px dashed var(--line);border-radius:11px;padding:10px;font-size:12.5px;font-weight:600;line-height:1.55;margin:8px 0;font-family:inherit}
+.msgpre{white-space:pre-wrap;word-break:break-word;background:#fbf9f4;border:1px dashed var(--line);border-radius:11px;padding:8px;font-size:12px;font-weight:600;line-height:1.5;margin:6px 0;font-family:inherit}
 .bundle .bacts{display:flex;flex-wrap:wrap;gap:6px}
 .bundle .bacts .btn{flex:1 1 auto}
 
@@ -321,45 +322,52 @@ textarea.inp{resize:vertical;line-height:1.5}
 
 /* ---------- stock by supplier ---------- */
 .seg.supchips .sb.add{border-style:dashed;color:var(--brand-ink);background:#fff}
-.supblock{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin-bottom:10px;min-width:0}
-.sup-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:7px}
-.sup-hd h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.supblock{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;margin-bottom:9px;min-width:0}
+.sup-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px}
+.sup-hd h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
 .sup-hd .phone{font-size:12.5px;font-weight:800;color:var(--brand-ink);text-decoration:none}
 .sup-hd .hd-add{margin-left:auto}
-.sup-sum{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-size:11.5px;font-weight:700;color:var(--ink2);background:#fbf9f4;border:1px dashed var(--line);border-radius:11px;padding:6px 9px;margin-bottom:4px}
+.sup-sum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11px;font-weight:700;color:var(--ink2);background:#fbf9f4;border:1px dashed var(--line);border-radius:10px;padding:4px 8px;margin-bottom:3px}
 .sup-sum .ss-item{white-space:nowrap}
 .sup-sum b{font-weight:800;color:var(--ink)}
 .sup-sum .btn{margin-left:auto}
-.sgroup{border:1px solid var(--line2);border-radius:13px;padding:9px 10px;margin-top:8px;min-width:0}
+.sgroup{border:1px solid var(--line2);border-radius:13px;padding:7px 8px;margin-top:6px;min-width:0}
 .sgroup.auto{border-color:#bbf7d0;background:#f6fdf9}
 .sgroup.manual{border-color:#fde68a;background:#fffcf2}
-.sgroup-h{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:7px;font-size:13px;font-weight:800;color:var(--ink)}
+.sgroup-h{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:4px;font-size:12px;font-weight:800;color:var(--ink)}
 .sgroup-h .sg-hs{font-size:11px;color:var(--muted);font-weight:700}
 .sgroup-h .sg-cnt{margin-left:auto;font-size:10.5px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink2);white-space:nowrap}
-.srows{display:flex;flex-direction:column;gap:6px}
-.srow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 9px;min-width:0}
+.srows{display:flex;flex-direction:column;gap:4px}
+.srow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px 8px;min-width:0}
 .srow.trig{border-color:#fbbf24;background:#fffdf3}
 .srow.in{border-color:#86efac;background:#f8fffb}
 .srow-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
 .srow-nm{flex:1;min-width:130px;overflow-wrap:anywhere}
-.srow-nm b{font-size:13.5px;font-weight:800}
+.srow-nm b{font-size:13px;font-weight:800}
 .srow-pills{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
 .srow-stock{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:auto}
 .srow-stock .sq{min-width:46px;text-align:center;line-height:1.1}
-.srow-stock .sq b{font-size:17px;font-weight:800}
+.srow-stock .sq b{font-size:15px;font-weight:800}
 .srow-stock .sq span{font-size:11px;color:var(--muted);font-weight:700;margin-left:2px}
-.stp.sm{width:32px;height:32px;border-radius:9px;font-size:17px}
-.srow-bot{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.stp.sm{width:28px;height:28px;border-radius:8px;font-size:15px}
+.srow-bot{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;margin-top:3px;font-size:11px;font-weight:700;color:var(--ink2)}
 .smin{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
-.snum{width:56px;min-height:32px;border:1.4px solid var(--line);border-radius:9px;padding:3px 5px;text-align:center;font-weight:800;font-size:13px;background:#fff;color:var(--ink);-moz-appearance:textfield}
+.snum{width:46px;min-height:26px;border:1.4px solid var(--line);border-radius:8px;padding:2px 4px;text-align:center;font-weight:800;font-size:11.5px;background:#fff;color:var(--ink);-moz-appearance:textfield}
 .snum::-webkit-outer-spin-button,.snum::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .sarrow{color:var(--muted);font-weight:800}
+.cartbar{position:sticky;bottom:8px;z-index:30;display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px -12px rgba(28,25,23,.4)}
+.cchips{display:flex;gap:5px;overflow-x:auto;flex:1;min-width:0;padding:1px 0;scrollbar-width:none}
+.cchips::-webkit-scrollbar{display:none}
+.cchip{display:inline-flex;align-items:center;gap:4px;flex:none;border:1px solid #f3c9ae;background:var(--brand-soft);color:var(--brand-ink);border-radius:999px;padding:4px 4px 4px 9px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.cchip.auto{border-color:#bbf7d0;background:var(--green-soft);color:var(--green);padding:4px 9px}
+.cx{width:20px;height:20px;border-radius:999px;border:0;background:#fff;color:var(--brand-ink);font-size:12px;font-weight:800;padding:0;line-height:1;display:inline-grid;place-items:center}
+.cgo{flex:none;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:13px;font-weight:800;padding:0 14px;min-height:42px;white-space:nowrap}
 .srow-meta{margin-right:2px}
 .srow-acts{margin-left:auto;display:inline-flex;gap:5px;flex-wrap:wrap}
 .icard.manual{border-style:dashed;border-color:#fde68a}
 
 /* ---------- order bundle auto/manual subgroups ---------- */
-.bsub{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:9px 0 2px;padding:5px 9px;border-radius:9px;font-size:12px;font-weight:800}
+.bsub{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:6px 0 2px;padding:3px 8px;border-radius:9px;font-size:11.5px;font-weight:800}
 .bsub.auto{background:var(--green-soft);color:var(--green);border:1px solid #bbf7d0}
 .bsub.manual{background:var(--amber-soft);color:var(--amber);border:1px solid #fde68a}
 .bsub .bh{font-size:10.5px;font-weight:700;opacity:.85}
@@ -1079,7 +1087,6 @@ function groupEventCardHTML(){
     return `<div class="lrow"><div class="grow"><b>${fmtDate(e.date,true)}</b> <span class="sm">${e.headcount? L(e.headcount+'명',''+e.headcount+' guests')+' · ':''}${esc(e.memo||'')}${itms? ' · '+esc(itms):''}</span></div>${act? `<span class="pill amber">${L('발주량에 가산됨','added to orders')}</span>`:''}<button type="button" class="btn btn-sm btn-danger" data-act="event-del" data-id="${e.id}">${L('삭제','Delete')}</button></div>`;
   }).join('');
   return `<div class="card" style="padding:11px 13px"><div class="card-h" style="margin-bottom:6px"><h3 style="font-size:13.5px">🎉 ${L('단체 예약','Group bookings')}</h3><button type="button" class="btn btn-sm btn-soft" data-act="event-new">＋ ${L('단체 예약 추가','Add booking')}</button></div>
-    <div class="hs" style="margin-bottom:6px">${L('예약일이 오늘~2일 안이면 인원과 추가 수량이 그날 발주 추천에 자동으로 더해져요.','Bookings within today to 2 days add their extra quantities to the order suggestions.')}</div>
     <div class="list">${rows || `<div class="empty" style="padding:10px">${L('예약이 없어요. [+ 단체 예약 추가]로 인원·추가 수량을 넣어 보세요.','No bookings. Use [+ Add booking] to enter guests and extra quantities.')}</div>`}</div></div>`;
 }
 
@@ -1224,7 +1231,7 @@ function itemCardHTML(it){
   </div>`;
 }
 function stockViewToggleHTML(view){
-  const btn=(v,ico,title,sub)=>`<button type="button" class="vbtn ${view===v?'on':''}" data-act="stock-view" data-v="${v}" role="tab" aria-selected="${view===v}"><span class="vi">${ico}</span><span class="vt"><b>${title}</b><small>${sub}</small></span></button>`;
+  const btn=(v,ico,title,sub)=>`<button type="button" class="vbtn ${view===v?'on':''}" data-act="stock-view" data-v="${v}" role="tab" aria-selected="${view===v}"><span class="vi">${ico}</span><span class="vt"><b>${title}</b></span></button>`;
   return `<div class="viewseg" role="tablist" aria-label="${L('재고 보기 방식','Stock view')}">${btn('supplier','🏪',L('거래처별','By supplier'),L('거래처별 자동 · 수동 발주 묶음','Auto / manual groups per supplier'))}${btn('item','📦',L('품목별','By item'),L('주류 · 음료 · 식자재 · 소모품','Liquor · Drinks · Ingredients · Supplies'))}</div>`;
 }
 /* ---------- 거래처별 보기 ---------- */
@@ -1266,13 +1273,13 @@ function supAutoRowHTML(it){
     <div class="srow-top">
       <div class="srow-nm"><b>${esc(itemName(it))}</b> <span class="srow-pills">${srowCommonPills(it)}${status}</span></div>
       ${srowStockHTML(it)}
+      <button type="button" class="btn btn-sm btn-soft" data-act="item-open" data-id="${it.id}">${L('수정','Edit')}</button>
     </div>
     <div class="srow-bot">
-      <label class="smin">${L('기준','At ≤')} <input class="snum" data-policy="reorderAt" data-id="${it.id}" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(it.reorderAt)}" aria-label="${esc(itemName(it))} ${L('발주 기준 수량','reorder point')}"> ${esc(unitS)} ${L('이하','or less')}</label>
+      <label class="smin">${L('기준','At ≤')} <input class="snum" data-policy="reorderAt" data-id="${it.id}" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(it.reorderAt)}" aria-label="${esc(itemName(it))} ${L('발주 기준 수량','reorder point')}"> ${esc(unitS)}</label>
       <span class="sarrow">→</span>
-      <label class="smin">${L('자동 발주','auto order')} <input class="snum" data-policy="orderQty" data-id="${it.id}" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.orderQty||1)}" aria-label="${esc(itemName(it))} ${L('기본 발주 수량','default order qty')}"> ${esc(unitO)}</label>
+      <label class="smin">${L('자동','auto')} <input class="snum" data-policy="orderQty" data-id="${it.id}" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.orderQty||1)}" aria-label="${esc(itemName(it))} ${L('기본 발주 수량','default order qty')}"> ${esc(unitO)}</label>
       ${meta? `<span class="hs srow-meta">${meta}</span>`:''}
-      <span class="srow-acts"><button type="button" class="btn btn-sm btn-soft" data-act="item-open" data-id="${it.id}">${L('수정','Edit')}</button></span>
     </div>
   </div>`;
 }
@@ -1289,7 +1296,7 @@ function supManualRowHTML(it){
       ${srowStockHTML(it)}
     </div>
     <div class="srow-bot">
-      <span class="hs srow-meta">${meta? meta+' · ':''}${L('기준 없이 필요할 때 담아요','no threshold — add when needed')}</span>
+      <span class="hs srow-meta">${meta}</span>
       <span class="srow-acts">
         <button type="button" class="btn btn-sm ${inB?'btn-green':'btn-primary'}" data-act="manual-toggle" data-id="${it.id}" aria-pressed="${inB}">${inB? L('담김 ✓','Added ✓') : L('＋ 발주에 담기','+ Add to order')}</button>
         <button type="button" class="btn btn-sm btn-soft" data-act="item-open" data-id="${it.id}">${L('수정','Edit')}</button>
@@ -1315,17 +1322,17 @@ function supStockBlockHTML(sup){
       <button type="button" class="btn btn-sm btn-soft" data-act="sup-open" data-id="${sup.id}">✏️ ${L('연락처 수정','Edit contact')}</button>
     </div>`;
   }
-  const autoRows=autos.map(supAutoRowHTML).join('') || `<div class="empty" style="padding:10px">${L('자동 발주 품목이 없어요. [＋ 품목 추가]에서 발주 방식을 “자동(기준 이하)”로 등록해 보세요.','No auto items yet. Use [＋ Add item] and pick the “Auto (at or below)” order mode.')}</div>`;
-  const manualRows=manuals.map(supManualRowHTML).join('') || `<div class="empty" style="padding:10px">${L('수동 발주 품목이 없어요. 품목 수정에서 발주 방식을 “수동(묶음)”으로 바꾸면 여기에 모여요.','No manual items yet. Switch an item’s order mode to “Manual (bundle)” to list it here.')}</div>`;
+  const autoRows=autos.map(supAutoRowHTML).join('') || `<div class="empty" style="padding:10px">${L('자동 발주 품목 없음','No auto items')}</div>`;
+  const manualRows=manuals.map(supManualRowHTML).join('') || `<div class="empty" style="padding:10px">${L('수동 발주 품목 없음','No manual items')}</div>`;
   return `<section class="supblock" data-supblock="${esc(sid)}">
     <div class="sup-hd"><h3>${esc(sup? supplierName(sup): L('거래처 미지정','No supplier'))}</h3>${sup? `<span class="pill gray">${esc(supplierKindLabel(sup.kind))}</span>`:''}${sup&&sup.phone? `<a class="phone" href="tel:${esc(String(sup.phone).replace(/[^0-9+]/g,''))}">📞 ${esc(sup.phone)}</a>`:''}<button type="button" class="btn btn-sm btn-soft hd-add" data-act="item-new-for" data-id="${esc(sid)}">＋ ${L('품목 추가','Add item')}</button></div>
     ${summary}
     <div class="sgroup auto">
-      <div class="sgroup-h"><span>⚡ ${L('자동 발주 품목','Auto order items')}</span><span class="sg-hs">(${L('기준 이하 자동 담김','auto-added at or below')})</span><span class="sg-cnt">${L('자동 담김 '+trigN+' · 전체 '+autos.length,''+trigN+' triggered · '+autos.length+' total')}</span></div>
+      <div class="sgroup-h"><span>⚡ ${L('자동 발주 품목','Auto order items')}</span><span class="sg-cnt">${L('자동 담김 '+trigN+' · 전체 '+autos.length,''+trigN+' triggered · '+autos.length+' total')}</span></div>
       <div class="srows">${autoRows}</div>
     </div>
     <div class="sgroup manual">
-      <div class="sgroup-h"><span>✋ ${L('수동 발주 품목','Manual order items')}</span><span class="sg-hs">(${L('묶음으로 끼워 넣기','add to the bundle')})</span><span class="sg-cnt">${L('담김 '+manualIn+' · 전체 '+manuals.length,''+manualIn+' added · '+manuals.length+' total')}</span></div>
+      <div class="sgroup-h"><span>✋ ${L('수동 발주 품목','Manual order items')}</span><span class="sg-cnt">${L('담김 '+manualIn+' · 전체 '+manuals.length,''+manualIn+' added · '+manuals.length+' total')}</span></div>
       <div class="srows">${manualRows}</div>
     </div>
   </section>`;
@@ -1345,7 +1352,7 @@ function supplierViewHTML(){
   if(cur==='all') blocks=sups.map(s=>supStockBlockHTML(s)).join('') + (hasUn? supStockBlockHTML(null):'');
   else if(cur==='__none') blocks=supStockBlockHTML(null);
   else blocks=supStockBlockHTML(findSupplier(cur));
-  if(!sups.length && !hasUn) blocks=`<div class="empty">${L('거래처와 품목이 없어요 — [＋ 거래처 추가]로 첫 거래처를 등록하고, 품목을 추가해 보세요.','No suppliers or items yet — add your first supplier and items.')}</div>`;
+  if(!sups.length && !hasUn) blocks=`<div class="empty">${L('거래처·품목이 없어요','No suppliers or items yet')}</div>`;
   return `<div class="seg supchips" role="tablist" aria-label="${L('거래처','Suppliers')}">${chips}</div>${blocks}`;
 }
 /* ---------- 품목별 보기 ---------- */
@@ -1363,8 +1370,21 @@ function stockItemViewHTML(){
     }).join('')}</div>`:'';
   return `<div class="seg" role="tablist" aria-label="${L('재고 카테고리','Stock categories')}">${segs}</div>
   ${subs}
-  <div class="searchbar"><span>🔍</span><input id="stockQ" type="search" value="${esc(state.ui.stockQ||'')}" placeholder="${L('품목명 검색... (예: 참이슬, 대파, 소주)','Search items... (e.g. soju, beer, onion)')}" autocomplete="off">${state.ui.stockQ? `<button type="button" data-act="stock-q-clear" aria-label="${L('검색 지우기','Clear search')}">×</button>`:''}</div>
-  ${list.length? `<div class="igrid">${list.map(itemCardHTML).join('')}</div>` : `<div class="empty">${L('조건에 맞는 품목이 없어요. 검색어를 지우거나 [+ 품목 추가]로 등록해 주세요.','No items match. Clear the search or add an item.')}</div>`}`;
+  <div class="searchbar"><span>🔍</span><input id="stockQ" type="search" value="${esc(state.ui.stockQ||'')}" placeholder="${L('품목 검색','Search items')}" autocomplete="off">${state.ui.stockQ? `<button type="button" data-act="stock-q-clear" aria-label="${L('검색 지우기','Clear search')}">×</button>`:''}</div>
+  ${list.length? `<div class="igrid">${list.map(itemCardHTML).join('')}</div>` : `<div class="empty">${L('조건에 맞는 품목이 없어요','No items match')}</div>`}`;
+}
+function stockCartBarHTML(){
+  const bundles=buildBundles().filter(b=>b.lines.length>0);
+  if(!bundles.length) return '';
+  let chips='';
+  bundles.forEach(b=>{
+    (b.manualLines||[]).forEach(l=>{
+      const ul=lineUnitLabel(l.item,l), q=Math.round(l.qty*100)/100;
+      chips+=`<span class="cchip">${esc(itemName(l.item))} ${esc(q)}${esc(ul)}<button type="button" class="cx" data-act="cart-remove" data-id="${esc(l.item.id)}" aria-label="${esc(itemName(l.item))} ${L('빼기','remove')}">×</button></span>`;
+    });
+    if((b.autoLines||[]).length) chips+=`<span class="cchip auto">⚡ ${esc(supplierName(b.supplier))} ${b.autoLines.length}</span>`;
+  });
+  return `<div class="cartbar"><div class="cchips">${chips}</div><button type="button" class="cgo" data-act="go-order" data-id="">${L('발주하기','Order')} →</button></div>`;
 }
 function stockHTML(){
   const cc=catCounts();
@@ -1378,14 +1398,14 @@ function stockHTML(){
     <div class="kpi ${expSoon?'amber':''}"><div class="kl">${L('유통기한 임박','Expiring soon')}</div><div class="kv">${expSoon}${L('개','')}</div><div class="kd">D-${state.db.settings.expiryWarnDays} ${L('이내·지남','or less · expired')}</div></div>
     <div class="kpi"><div class="kl">${L('이번 달 폐기 손실','Waste this month')}</div><div class="kv">${money(monthWasteTotal())}</div><div class="kd">${L('폐기 '+warnTotal+'건',''+warnTotal+' records')}</div></div>
   </div>`;
-  const cntBanner = cnt? `<div class="banner blue"><span class="grow">📋 <b>${L('실사 모드','Stock-count mode')}</b> — ${L('큰 −/＋로 남은 수량을 맞추고, 숫자를 직접 입력해도 돼요. <b>빈칸은 0이 아니라 그대로</b> 남아요.','Use the big −/＋ or type the counted quantity. <b>A blank field is NOT zero</b> — it stays unchanged.')} <span id="cntInfo" class="pill blue"></span></span>
+  const cntBanner = cnt? `<div class="banner blue"><span class="grow">📋 <b>${L('실사 모드','Stock-count mode')}</b> — ${L('빈칸은 0이 아니라 그대로 남아요','<b>A blank field is NOT zero</b> — it stays unchanged.')} <span id="cntInfo" class="pill blue"></span></span>
       <button type="button" class="btn btn-sm btn-primary" data-act="count-apply">✅ ${L('실사 반영','Apply count')}</button>
       <button type="button" class="btn btn-sm" data-act="count-cancel">${L('취소','Cancel')}</button></div>`:'';
   const body = view==='item'? stockItemViewHTML() : supplierViewHTML();
-  return `<div class="page-head"><div><h2>${L('재고','Stock')}</h2><div class="sub">${L('거래처별 자동·수동 발주 묶음으로 보거나, 품목별(주류·음료·식자재·소모품)로 봐요 · 수량은 큰 −/＋로 바로 조정','View auto / manual order groups per supplier, or switch to items (liquor · drinks · ingredients · supplies) · adjust with the big −/＋ buttons')}</div></div>
+  return `<div class="page-head"><div><h2>${L('재고','Stock')}</h2></div>
     <div class="head-acts"><button type="button" class="btn ${cnt?'btn-primary':'btn-soft'}" data-act="count-toggle">📋 ${cnt? L('실사 모드 종료','Exit count mode'):L('실사 모드','Count mode')}</button><button type="button" class="btn btn-primary" data-act="item-new">＋ ${L('품목 추가','Add item')}</button><button type="button" class="btn" data-act="waste-log">🗑 ${L('폐기 기록','Waste log')}</button></div></div>
   ${staffBannerHTML()}${kpi}${cntBanner}${stockViewToggleHTML(view)}${body}
-  <div class="card mt10"><div class="card-h"><h3>📌 ${L('이번 달 폐기 기록','Waste this month')}</h3><span class="hs">${money(monthWasteTotal())}</span></div>${wasteListHTML(5)}</div>`;
+  <div class="card mt10"><div class="card-h"><h3>📌 ${L('이번 달 폐기 기록','Waste this month')}</h3><span class="hs">${money(monthWasteTotal())}</span></div>${wasteListHTML(5)}</div>${stockCartBarHTML()}`;
 }
 function wasteListHTML(limit){
   const list=state.db.waste.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -1460,13 +1480,13 @@ function bundleLineHTML(l){
       ? `<span class="pill amber">${L('수동','Manual')}</span>`
       : `<span class="pill blue">${L('자동','Auto')}</span>`;
     const hint = l.isManual
-      ? L('직접 끼워 넣음 · 단가 ','Added manually · ')+money(l.price)+'/'+esc(ul)
+      ? money(l.price)+'/'+esc(ul)
       : (it.reorderAt>0
-          ? L('기준 '+it.reorderAt+esc(sellUnitLabel(it))+' 이하 → '+it.orderQty+esc(orderUnitLabel(it))+' 자동 담김'+(eventBoost(it)>0? ' + 단체 예약 +'+eventBoost(it)+esc(orderUnitLabel(it))+' = '+suggestQty(it)+esc(orderUnitLabel(it)):'')+(draftQty(it)!==null? ' (수량 조정)':''),
-              'auto at ≤'+it.reorderAt+' '+esc(sellUnitLabel(it))+' → '+it.orderQty+' '+esc(orderUnitLabel(it))+(eventBoost(it)>0? ' + group booking +'+eventBoost(it)+' = '+suggestQty(it)+' '+esc(orderUnitLabel(it)):'')+(draftQty(it)!==null? ' (edited)':''))
+          ? L('기준 '+it.reorderAt+esc(sellUnitLabel(it))+' 이하 → '+it.orderQty+esc(orderUnitLabel(it))+(eventBoost(it)>0? ' + 단체 +'+eventBoost(it)+' = '+suggestQty(it)+esc(orderUnitLabel(it)):'')+(draftQty(it)!==null? ' (수정)':''),
+              'at ≤'+it.reorderAt+' '+esc(sellUnitLabel(it))+' → '+it.orderQty+' '+esc(orderUnitLabel(it))+(eventBoost(it)>0? ' + group +'+eventBoost(it)+' = '+suggestQty(it)+' '+esc(orderUnitLabel(it)):'')+(draftQty(it)!==null? ' (edited)':''))
           : L('추천 '+suggestQty(it)+' · ','suggested '+suggestQty(it)+' · ')+money(l.price)+'/'+esc(ul));
     return `<div class="oline">
-      <div class="on">${esc(itemName(it))} ${badge}<div class="os">${hint}${!l.isManual && it.packQty>1? ' · 1'+esc(orderUnitLabel(it))+'='+it.packQty+esc(sellUnitLabel(it)):''}</div></div>
+      <div class="on">${esc(itemName(it))} ${badge}<div class="os">${hint}</div></div>
       <div class="qtyctl">
         <button type="button" data-act="dq" data-id="${it.id}" data-v="-1" aria-label="${L('빼기','minus')}">−</button>
         <input type="number" min="0" step="${l.unit==='sell'? '0.1':'1'}" inputmode="decimal" class="${over?'over':''}" data-dq="${it.id}" ${l.isManual? `data-mq="${l.unit}"`:''} value="${qty}" aria-label="${esc(itemName(it))} ${L('발주 수량','order qty')}">
@@ -1482,10 +1502,10 @@ function bundleHTML(b){
   const info=b.deadline;
   const sentT=b.todayOrders||[];
   /* 자동 / 수동 두 묶음으로 나눠서 보여 줘요 (#58975) */
-  const linesHTML = `<div class="bsub auto"><span>⚡ ${L('자동 발주','Auto order')}</span><span class="bh">${L('기준 이하 자동 담김','auto-added at or below')}</span><span class="bc">${b.autoLines.length}</span></div>`
-    + (b.autoLines.length? b.autoLines.map(bundleLineHTML).join('') : `<div class="gempty">${L('기준 이하로 떨어진 자동 품목이 없어요.','No auto items at or below their threshold.')}</div>`)
-    + `<div class="bsub manual"><span>✋ ${L('수동 발주','Manual order')}</span><span class="bh">${L('묶음으로 끼워 넣기','added to the bundle')}</span><span class="bc">${b.manualLines.length}</span></div>`
-    + (b.manualLines.length? b.manualLines.map(bundleLineHTML).join('') : `<div class="gempty">${L('수동 묶음이 비어 있어요 — 재고 탭의 거래처별 보기에서 [+ 발주에 담기]로 끼워 넣어요.','No manual items yet — add one with [+ Add to order] in Stock → By supplier.')}</div>`);
+  const linesHTML = `<div class="bsub auto"><span>⚡ ${L('자동 발주','Auto order')}</span><span class="bc">${b.autoLines.length}</span></div>`
+    + (b.autoLines.length? b.autoLines.map(bundleLineHTML).join('') : `<div class="gempty">${L('자동 품목 없음','No auto items')}</div>`)
+    + `<div class="bsub manual"><span>✋ ${L('수동 발주','Manual order')}</span><span class="bc">${b.manualLines.length}</span></div>`
+    + (b.manualLines.length? b.manualLines.map(bundleLineHTML).join('') : `<div class="gempty">${L('수동 묶음 없음','No manual items')}</div>`);
   const msg=bundleMessage(b);
   const dupBlock = sentT.length? `<div class="amberline">🔒 ${L('중복 발주 잠금 — 오늘 이 거래처에 이미 발주했어요 ('+sentT.length+'건). 다시 보내려면 사유를 적어야 해요.','Duplicate lock — already ordered from this supplier today ('+sentT.length+'). A reason is required to send again.')}</div>`:'';
   const dupItems = b.dupLines.length? `<div class="amberline">⚠️ ${L('오늘 이미 발주한 품목: '+b.dupLines.map(l=>itemName(l.item)).join(', '),'Already ordered today: '+b.dupLines.map(l=>itemName(l.item)).join(', '))}</div>`:'';
@@ -1509,7 +1529,6 @@ function bundleHTML(b){
       <button type="button" class="btn btn-sm btn-primary" data-act="bundle-confirm" data-id="${sid}">${lockedNow?'🔒 ':''}✅ ${L('발주 확정 → 입고 대기','Confirm → awaiting delivery')}</button>
       <button type="button" class="btn btn-sm" data-act="pick-open" data-id="${sid}">＋ ${L('묶음발주 추가 (수동)','Add to bundle (manual)')}</button>
     </div>
-    <div class="hs mt8">${L('누르면 오늘 발주로 기록되고 배송 예정일('+fmtDateShort(b.dueDate)+')이 자동 계산돼요. 문자는 사장님이 직접 보내요.','Confirming records today’s order and sets the delivery date ('+fmtDateShort(b.dueDate)+'). Messages are sent by you, never automatically.')}</div>
   </div>`;
 }
 function policyCardHTML(){
@@ -1529,7 +1548,7 @@ function policyCardHTML(){
     const subline=`<div class="sm">${esc(supplierName(findSupplier(it.supplierId)))} · ${L('현재고 ','stock ')}${it.stock}${esc(sellUnitLabel(it))}${it.packQty>1? ' (1'+esc(orderUnitLabel(it))+'='+it.packQty+esc(sellUnitLabel(it))+')':''} ${me? `<span class="pill amber">${L('수동 묶음 중','manual')}</span>`:''}</div>`;
     if(itemOrderMode(it)==='manual') return `<div class="lrow policyrow" data-policy-row="${it.id}">
       <div class="grow"><b>${esc(itemName(it))}</b> <span class="pill amber">✋ ${L('수동 묶음','Manual')}</span>${subline}</div>
-      <span class="hs">${L('자동 기준 없음 — 재고 탭의 거래처별 보기 ✋ 그룹에서 [+ 발주에 담기]로 담아요','No auto threshold — add it in Stock → By supplier → ✋ Manual')}</span>
+      <span class="hs">${L('자동 기준 없음','No auto threshold')}</span>
     </div>`;
     return `<div class="lrow policyrow" data-policy-row="${it.id}">
       <div class="grow"><b>${esc(itemName(it))}</b>${subline}</div>
@@ -1541,9 +1560,8 @@ function policyCardHTML(){
       </label>
     </div>`;
   }).join('');
-  return `<div class="card" style="border-color:#f3c9ae;background:#fffdf9"><div class="card-h"><h3>⚙ ${L('발주 기준 설정 — “N개 이하 시 자동 담김”','Reorder rules — “auto-add when stock is at or below N”')}</h3><span class="hs">${L('바꾸면 바로 발주서에 반영','Changes apply to bundles immediately')}</span></div>
+  return `<div class="card" style="border-color:#f3c9ae;background:#fffdf9"><div class="card-h"><h3>⚙ ${L('발주 기준 설정 — “N개 이하 시 자동 담김”','Reorder rules — “auto-add when stock is at or below N”')}</h3></div>
     <div class="seg">${segs}</div>${subs}
-    <div class="hs" style="margin-bottom:6px">${L('예: 참이슬 30병 이하 → 2박스 자동 담김. 주류는 소주·맥주·막걸리/전통주·양주/하이볼·기타 하위 칩으로 골라서 입력하세요. 기준을 0으로 두면 예전처럼 “목표재고 × 요일 배수 − 현재고” 공식으로 추천해요. ✋ 수동 묶음 품목은 자동 기준 없이 필요할 때 재고 탭의 거래처별 보기에서 담아요.','e.g. Chamisul: at or below 30 bottles → add 2 cases automatically. Use the liquor sub-chips to tune each group. Set the threshold to 0 to fall back to par × weekday multiplier − stock. ✋ Manual items have no threshold; add them anytime in Stock → By supplier.')}</div>
     <div class="list">${rows || `<div class="empty">${L('품목이 없어요.','No items.')}</div>`}</div>
   </div>`;
 }
@@ -1560,14 +1578,14 @@ function orderHTML(){
     return `<div class="lrow"><div class="grow"><b>${esc(supplierName(sup))}</b> <span class="sm">${esc(o.no||'')} · ${fmtDateShort(o.date)} → ${L('배송','due')} ${fmtDateShort(o.deliveryDue)} · ${money(o.total)}</span></div>${stc}${o.status!=='received'? `<button type="button" class="btn btn-sm btn-soft" data-act="go-receive">${L('입고 확인','Check in')}</button>`:''}</div>`;
   }).join('') || `<div class="empty">${L('발주 이력이 없어요.','No order history yet.')}</div>`;
   const policyOpen=!!state.ui.policyOpen;
-  return `<div class="page-head"><div><h2>${L('발주서','Orders')}</h2><div class="sub">${L('품목별 “N개 이하 시 자동 담김” 기준으로 거래처별 발주서가 자동으로 묶여요 · 안 걸린 품목은 [+ 묶음발주 추가]로 수동 합류','Each item auto-joins when stock falls to its “at or below” level · add anything else with [+ Add to bundle]')}</div></div>
+  return `<div class="page-head"><div><h2>${L('발주서','Orders')}</h2></div>
     <div class="head-acts"><button type="button" class="btn ${policyOpen?'btn-primary':'btn-soft'}" data-act="policy-toggle">⚙ ${L('발주 기준 설정','Reorder rules')}</button><button type="button" class="btn" data-act="draft-reset">↩️ ${L('수량 조정 되돌리기','Reset edited quantities')}</button><button type="button" class="btn btn-sm" data-act="open-sup">🏪 ${L('거래처·단가','Suppliers')}</button></div></div>
   ${staffBannerHTML()}
   ${policyOpen? policyCardHTML():''}
-  <div class="banner blue"><span class="grow">🔒 ${L('자동 발송은 하지 않아요 — 문구를 복사하거나 문자 앱을 열고, <b>보내기</b>는 사장님이 직접 눌러요. 발주 확정 시 배송 예정일이 자동으로 계산돼 <b>입고·명세</b> 탭에 들어가요.','Never auto-sent — copy the message or open your SMS app; <b>you</b> press send. Confirming adds the order to the <b>Receiving</b> tab with a delivery date.')}</span></div>
+  <div class="banner blue"><span class="grow">🔒 ${L('자동 발송 없음 — 보내기는 사장님이 직접 눌러요. 확정하면 입고·명세로 들어가요.','Never auto-sent — you press send. Confirmed orders go to Receiving.')}</span></div>
   ${overCount? `<div class="banner warn"><span class="grow">⚠️ ${L('과다 발주 의심 '+overCount+'건 — 빨간 칸을 확인해 주세요.',''+overCount+' over-order line(s) flagged in red.')}</span></div>`:''}
   ${orderBundleFilterChips(bundles)}
-  ${shown.length? shown.map(bundleHTML).join('') : `<div class="empty">${L('발주할 부족 품목이 없어요. 재고 탭에서 목표재고·안전재고를 조정하거나 [+ 품목 추가]로 등록해 보세요.','Nothing to reorder. Adjust par/safety in Stock or add an item.')}</div>`}
+  ${shown.length? shown.map(bundleHTML).join('') : `<div class="empty">${L('발주할 부족 품목이 없어요','Nothing to reorder')}</div>`}
   <div class="card mt10"><div class="card-h"><h3>📜 ${L('발주 이력','Order history')}</h3><span class="hs">${history.length}${L('건','')}</span></div><div class="list">${histHTML}</div></div>`;
 }
 
@@ -1675,14 +1693,14 @@ function receiveHTML(){
   const doneList=done.slice(0,20).map(o=>{
     const sup=findSupplier(o.supplierId);
     return `<div class="lrow"><div class="grow"><b>${esc(supplierName(sup))}</b> <span class="sm">${esc(o.no||'')} · ${L('입고 ','received ')}${fmtDateShort(String(o.receivedAt||'').slice(0,10)||o.deliveryDue)} · ${money(o.lines.reduce((a,l)=>a+Number(l.receivedQty||l.qty)*(l.receivedPrice!=null? l.receivedPrice:l.price),0))}</span></div><span class="pill green">✓ ${L('입고 완료','Received')}</span></div>`;
-  }).join('') || `<div class="empty">${L('아직 입고 완료된 발주가 없어요. 위의 [전체 입고]를 눌러 보세요.','No received orders yet. Try [Receive all] above.')}</div>`;
+  }).join('') || `<div class="empty">${L('아직 입고 완료된 발주가 없어요','No received orders yet')}</div>`;
   const depot=state.ui.depot||{soju:'',beer:''};
   const depotOut=100*(intOf(depot.soju,0))+130*(intOf(depot.beer,0));
-  return `<div class="page-head"><div><h2>${L('입고·명세','Receiving')}</h2><div class="sub">${L('발주 확정 → 배송 예정일 자동 계산 · 도착하면 전체 입고 / 일부 입고(누락) / 미도착(지연) 3버튼으로 검수','Confirming an order sets the delivery date automatically · check in with 3 buttons: receive all / partial (short) / not arrived (late)')}</div></div>
+  return `<div class="page-head"><div><h2>${L('입고·명세','Receiving')}</h2></div>
     <div class="head-acts"><button type="button" class="btn btn-soft" data-act="print-report">🖨 ${L('A4 리포트','A4 report')}</button><button type="button" class="btn" data-act="tab" data-v="order">🧾 ${L('발주서 보기','Orders')}</button></div></div>
   ${staffBannerHTML()}${kpi}${alertBanner}
   <div class="card"><div class="card-h"><h3>🚚 ${L('입고 검수 대기','Waiting for check-in')}</h3><span class="hs">${L('오늘 입고 예정 '+due.length+' · 지연/미입고 '+late.length,'due today '+due.length+' · late/short '+late.length)}</span></div>
-    ${pending.length? pending.map(receiveCardHTML).join('') : `<div class="empty">${L('입고 대기 중인 발주가 없어요. 발주 탭에서 [발주 확정]을 누르면 여기에 바로 들어와요.','No orders waiting for delivery. Confirm an order in the Order tab and it appears here.')}</div>`}
+    ${pending.length? pending.map(receiveCardHTML).join('') : `<div class="empty">${L('입고 대기 중인 발주가 없어요','No orders waiting for delivery')}</div>`}
   </div>
   <div class="two-col mt10">
     <div class="card"><div class="card-h"><h3>💹 ${L('단가 변동','Price changes')}</h3><span class="hs">${L('직전 단가 대비','vs last price')}</span></div><div class="list">${priceList}</div></div>
@@ -1869,7 +1887,7 @@ function posHTML(){
     }).join('');
     const unmatchedRows=sug.unmatched.map(u=>`<div class="sugrow"><div class="sname">${esc(u.name)}<small>${L('미연결 — 주류·음료 품목과 매칭되지 않아 차감에서 제외','Unmatched — not a liquor/drink item, excluded')}</small></div><div class="sqty">${u.qty}</div><div class="safter">–</div></div>`).join('');
     sugHTML=`<div class="m-sec"><b>③ ${L('재고 차감 제안 (주류·음료) — 오늘 판매량 × 판매 단위','Stock deduction suggestion (liquor · drinks)')}</b>
-      ${(applied? applied.lines.length : sug.matched.length)? matchedRows : `<div class="empty">${L('매칭된 주류·음료가 없어요. 품목 수정의 “POS 매칭 검색어”에 상품명을 넣어 주세요.','No matched liquor/drink products. Add the POS name to the item’s “POS search words”.')}</div>`}
+      ${(applied? applied.lines.length : sug.matched.length)? matchedRows : `<div class="empty">${L('매칭된 주류·음료가 없어요','No matched items')}</div>`}
       ${!applied && sug.unmatched.length? `<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--muted)">${L('미연결 상품 '+sug.unmatched.length+'건 보기 (재고 차감 제외)','Show '+sug.unmatched.length+' unmatched products (excluded)')}</summary><div style="margin-top:6px">${unmatchedRows}</div></details>`:''}
       <div class="row mt10">
         ${applied? `<span class="okline grow">✓ ${L((appliedToday? '오늘 ':'')+'반영됨 ('+fmtDateShort(applied.date)+' '+fmtTimeHM(p2time(applied.at))+') — '+applied.lines.length+'품목 차감, 되돌리기 가능',(appliedToday? 'Applied today ':'Applied ')+fmtDateShort(applied.date)+' '+fmtTimeHM(p2time(applied.at))+' — '+applied.lines.length+' items, undo available')}</span><button type="button" class="btn btn-danger" data-act="pos-undo">↩️ ${L('되돌리기(Undo)','Undo')}</button>`
@@ -1882,10 +1900,10 @@ function posHTML(){
   const hist=state.db.pos.history.slice().reverse().slice(0,10).map(h=>{
     return `<div class="lrow"><div class="grow"><b>${fmtDateShort(h.date)} ${fmtTimeHM(p2time(h.at))}</b> <span class="sm">${esc(h.source||'')} · ${L('품목 '+h.count+' · 총 '+h.totalQty+'개',''+h.count+' items · '+h.totalQty+' units')}</span></div><span class="pill ${h.undone?'gray':'green'}">${h.undone? L('되돌림','Undone') : L('적용됨','Applied')}</span></div>`;
   }).join('') || `<div class="empty">${L('아직 POS 매출을 반영한 적이 없어요.','No POS sales applied yet.')}</div>`;
-  return `<div class="page-head"><div><h2>📊 ${L('POS 매출 CSV → 재고 차감 (선택 기능)','POS sales CSV → stock (optional)')}</h2><div class="sub">${L('토스플레이스 · 페이히어 · OKPOS 매출 CSV/엑셀 붙여넣기·업로드 → 헤더 자동 감지 → 주류·음료 자동 차감 제안 → 하루 1회 일괄 적용 · 되돌리기','Paste or upload a POS sales CSV/Excel export (Toss Place · Payhere · OKPOS) → auto header detection → liquor/drink deduction suggestion → apply once a day · undo')}</div></div><div class="head-acts"><button type="button" class="btn" data-act="tab" data-v="today">← ${L('오늘로','Today')}</button></div></div>
+  return `<div class="page-head"><div><h2>📊 ${L('POS 매출 CSV → 재고 차감 (선택 기능)','POS sales CSV → stock (optional)')}</h2></div><div class="head-acts"><button type="button" class="btn" data-act="tab" data-v="today">← ${L('오늘로','Today')}</button></div></div>
   <div class="card"><div class="card-h"><h3>① ${L('POS 매출 올리기 (파일 업로드 또는 붙여넣기)','Import POS sales (file or paste)')}</h3><span class="hs">CSV · TSV · 엑셀 복사</span></div>
     <div class="row"><input type="file" id="posFile" accept=".csv,.tsv,.txt,text/csv,text/plain" class="inp" style="padding:6px"><button type="button" class="btn btn-soft" data-act="pos-sample">🧪 ${L('예시 CSV 채우기','Fill sample CSV')}</button></div>
-    <textarea class="inp mt8" id="posText" rows="6" placeholder="${L('POS에서 내려받은 매출 파일 내용을 여기에 붙여넣으세요. (예: 주문기준일자,결제상태,상품명,카테고리,수량,실판매금액)','Paste your POS sales export here. (e.g. date,status,product,category,qty,net sales)')}">${esc(state.ui.posText||'')}</textarea>
+    <textarea class="inp mt8" id="posText" rows="6" placeholder="${L('POS 매출 CSV 붙여넣기','Paste POS sales CSV')}">${esc(state.ui.posText||'')}</textarea>
     <div class="row mt8"><button type="button" class="btn btn-primary" data-act="pos-analyze">📊 ${L('분석하기 (헤더 자동 감지)','Analyze (auto-detect headers)')}</button>${draft? `<button type="button" class="btn btn-danger" data-act="pos-clear">${L('올린 자료 지우기','Clear import')}</button>`:''}<span class="hs">${L('엑셀(.xlsx)은 파일을 열어 셀을 복사 → 붙여넣기 하면 돼요.','For .xlsx, open the file, copy the cells and paste here.')}</span></div>
     ${mappingHTML}
     ${sugHTML}
@@ -1916,15 +1934,15 @@ function suppliersHTML(){
       ${L(s.memo||'', s.memoEn||s.memo||'')? `<div class="hs">${esc(L(s.memo||'', s.memoEn||s.memo||''))}</div>`:''}
       <div class="acts"><button type="button" class="btn btn-sm btn-soft" data-act="sup-open" data-id="${s.id}">✏️ ${L('수정','Edit')}</button><button type="button" class="btn btn-sm" data-act="sup-items" data-id="${s.id}">📦 ${L('품목 보기','Items')}</button><button type="button" class="btn btn-sm btn-danger" data-act="sup-del" data-id="${s.id}">${L('삭제','Delete')}</button></div>
     </div>`;
-  }).join('') || `<div class="empty">${L('거래처가 없어요. [+ 거래처 추가]로 첫 거래처를 등록하세요.','No suppliers yet. Add your first supplier.')}</div>`;
+  }).join('') || `<div class="empty">${L('거래처가 없어요','No suppliers yet')}</div>`;
   const changed=priceChangedItems().sort((a,b)=>Math.abs(priceChangePct(b))-Math.abs(priceChangePct(a)));
   const priceRows=changed.map(it=>{
     const p=priceChangePct(it), up=p>0, al=p>=state.db.settings.priceAlertPct && up;
     const sup=findSupplier(it.supplierId);
     return `<div class="lrow"><div class="grow"><b>${esc(itemName(it))}</b> <span class="sm">${esc(supplierName(sup))} · ${L('이전 ','was ')}${money(it.prevPrice)} → ${money(it.price)} /${esc(orderUnitLabel(it))}${it.priceDate? ' · '+fmtDateShort(it.priceDate):''}</span></div><span class="pill ${al?'red':up?'amber':'green'}">${al?'⚠️ ':''}${pctText(p)}</span></div>`;
-  }).join('') || `<div class="empty">${L('단가 변동 기록이 없어요. 입고 검수에서 단가를 바꾸면 자동 기록돼요.','No price changes yet. Editing a price at check-in records it here.')}</div>`;
+  }).join('') || `<div class="empty">${L('단가 변동 기록이 없어요','No price changes yet')}</div>`;
   const totalItems=state.db.items.length;
-  return `<div class="page-head"><div><h2>🏪 ${L('거래처 · 단가표','Suppliers & prices')}</h2><div class="sub">${L('거래처 '+state.db.suppliers.length+'곳 · 품목 '+totalItems+'개 — 연락처·마감시간·배송일·휴무일·최소주문금액·단가표를 직접 추가·수정·삭제',''+state.db.suppliers.length+' suppliers · '+totalItems+' items — add, edit and delete contacts, cut-off times, delivery days, closed days, minimum orders and prices')}</div></div>
+  return `<div class="page-head"><div><h2>🏪 ${L('거래처 · 단가표','Suppliers & prices')}</h2><div class="sub">${L('거래처 '+state.db.suppliers.length+'곳 · 품목 '+totalItems+'개',''+state.db.suppliers.length+' suppliers · '+totalItems+' items')}</div></div>
     <div class="head-acts"><button type="button" class="btn" data-act="tab" data-v="today">← ${L('오늘로','Today')}</button><button type="button" class="btn btn-primary" data-act="sup-new">＋ ${L('거래처 추가','Add supplier')}</button></div></div>
   <div class="sgrid">${cards}</div>
   <div class="card mt10"><div class="card-h"><h3>💹 ${L('최근 단가 변동','Recent price changes')}</h3><span class="hs">+${state.db.settings.priceAlertPct}% ${L('이상 빨간 경고','or more = red alert')}</span></div><div class="list">${priceRows}</div></div>`;
@@ -2009,22 +2027,22 @@ function itemModalHTML(d){
   const subOpts=SUBS.map(s=>`<option value="${s.id}" ${d.sub===s.id?'selected':''}>${esc(L(s.ko,s.en))}</option>`).join('');
   const modeSel=`<div class="m-sec" style="border-color:#f3c9ae;background:#fffdf9"><b>${L('발주 방식 — ① 자동(기준 이하) | ② 수동(묶음)','Order mode — 1 Auto (at or below) | 2 Manual (bundle)')}</b>
     <div class="modeSel" role="group" aria-label="${L('발주 방식','Order mode')}">
-      <button type="button" class="modeopt ${mode==='auto'?'on':''}" data-act="it-mode" data-v="auto" aria-pressed="${mode==='auto'}"><span>⚡ ${L('자동 (기준 이하)','Auto (at or below)')}</span><small>${L('재고가 기준 수량 이하로 떨어지면 그 거래처 발주서에 자동으로 담겨요.','Joins the supplier order automatically when stock drops to the reorder point.')}</small></button>
-      <button type="button" class="modeopt ${mode==='manual'?'on':''}" data-act="it-mode" data-v="manual" aria-pressed="${mode==='manual'}"><span>✋ ${L('수동 (묶음)','Manual (bundle)')}</span><small>${L('하이볼·희귀주류·비정기 소모품처럼 필요할 때 [+ 발주에 담기]로 같은 발주서에 끼워 넣어요.','For highball, rare liquor or odd supplies — add it yourself with [+ Add to order].')}</small></button>
+      <button type="button" class="modeopt ${mode==='auto'?'on':''}" data-act="it-mode" data-v="auto" aria-pressed="${mode==='auto'}"><span>⚡ ${L('자동 (기준 이하)','Auto (at or below)')}</span></button>
+      <button type="button" class="modeopt ${mode==='manual'?'on':''}" data-act="it-mode" data-v="manual" aria-pressed="${mode==='manual'}"><span>✋ ${L('수동 (묶음)','Manual (bundle)')}</span></button>
     </div></div>`;
   const thresholdFields = mode==='manual'
-    ? `<input type="hidden" id="itReorderAt" value="${esc(d.reorderAt)}"><div class="grid2 mt8"><label class="field">${L('기본 담는 수량 (발주 단위, 예: 1박스)','Default quantity (order units, e.g. 1 case)')}<input class="inp" id="itOrderQty" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.orderQty||1)}"><span class="hint">${L('재고 탭 거래처별 보기에서 [+ 발주에 담기]를 누를 때 들어가는 수량 (발주서에서 바꿀 수 있어요)','Quantity added when you tap [+ Add to order] in Stock → By supplier (editable in the order)')}</span></label></div>`
-    : `<div class="grid2 mt8"><label class="field">${L('발주 기준 — 이 수량 이하가 되면 자동 담김 (판매 단위)','Reorder point — auto-add when stock is at or below (selling units)')}<input class="inp" id="itReorderAt" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.reorderAt)}"><span class="hint">${L('예: 참이슬 30이라면 30병 이하일 때 자동으로 발주서에 담겨요. 0이면 목표재고 공식 사용','e.g. 30 → joins the order when 30 bottles or fewer remain. 0 = use par formula')}</span></label><label class="field">${L('기본 발주 수량 (발주 단위, 예: 2박스)','Default order quantity (order units, e.g. 2 cases)')}<input class="inp" id="itOrderQty" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.orderQty||1)}"><span class="hint">${L('자동 담김 때 넣을 수량이에요','Quantity added when it auto-joins')}</span></label></div>`;
-  return `<div class="m-head"><div><h3>${d._new? L('품목 추가','Add item') : L('품목 수정','Edit item')}</h3><div class="sub">${L('단가는 발주 단위(박스·포·단) 기준으로 적어 주세요','Enter prices per order unit (case · sack · bunch)')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
-    <div class="grid2"><label class="field">${L('품목명 (한글) *','Name *')}<input class="inp" id="itName" value="${esc(d.name)}" placeholder="${L('예: 참이슬 후레쉬','e.g. House Soju')}"></label><label class="field">${L('품목명 (영문)','Name (EN)')}<input class="inp" id="itNameEn" value="${esc(d.nameEn)}" placeholder="${L('예: Chamisul Fresh','e.g. Chamisul Fresh')}"></label></div>
-    <div class="grid3 mt8"><label class="field">${L('카테고리','Category')}<select class="inp" id="itCat">${catOpts}</select></label><label class="field">${L('주류 하위 분류','Liquor sub-type')}<select class="inp" id="itSub">${subOpts}</select><span class="hint">${L('주류일 때만 적용','Only for liquor')}</span></label><label class="field">${L('거래처','Supplier')}<select class="inp" id="itSup">${supOpts}</select></label></div>
+    ? `<input type="hidden" id="itReorderAt" value="${esc(d.reorderAt)}"><div class="grid2 mt8"><label class="field">${L('기본 담는 수량 (발주 단위)','Default quantity (order units)')}<input class="inp" id="itOrderQty" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.orderQty||1)}"></label></div>`
+    : `<div class="grid2 mt8"><label class="field">${L('발주 기준 (판매 단위)','Reorder point (selling units)')}<input class="inp" id="itReorderAt" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.reorderAt)}"></label><label class="field">${L('기본 발주 수량 (발주 단위)','Default order quantity (order units)')}<input class="inp" id="itOrderQty" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.orderQty||1)}"></label></div>`;
+  return `<div class="m-head"><div><h3>${d._new? L('품목 추가','Add item') : L('품목 수정','Edit item')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="grid2"><label class="field">${L('품목명 (한글) *','Name *')}<input class="inp" id="itName" value="${esc(d.name)}" placeholder="${L('품목명','Item name')}"></label><label class="field">${L('품목명 (영문)','Name (EN)')}<input class="inp" id="itNameEn" value="${esc(d.nameEn)}"></label></div>
+    <div class="grid3 mt8"><label class="field">${L('카테고리','Category')}<select class="inp" id="itCat">${catOpts}</select></label><label class="field">${L('주류 하위 분류','Liquor sub-type')}<select class="inp" id="itSub">${subOpts}</select></label><label class="field">${L('거래처','Supplier')}<select class="inp" id="itSup">${supOpts}</select></label></div>
     ${modeSel}
-    <div class="grid3 mt8"><label class="field">${L('판매 단위','Selling unit')}<input class="inp" id="itSellUnit" value="${esc(d.sellUnit)}" placeholder="${L('병·캔·개·kg·봉','bottle · can · ea · kg')}"></label><label class="field">${L('판매 단위 (영문)','Selling unit (EN)')}<input class="inp" id="itSellUnitEn" value="${esc(d.sellUnitEn)}" placeholder="bottle"></label><label class="field">${L('1발주단위 = 몇 판매단위?','Selling units per order unit')}<input class="inp" id="itPack" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.packQty)}"><span class="hint">${L('소주 1박스=30병 → 30','Soju 1 case = 30 bottles → 30')}</span></label></div>
-    <div class="grid3 mt8"><label class="field">${L('발주 단위','Order unit')}<input class="inp" id="itOrderUnit" value="${esc(d.orderUnit)}" placeholder="${L('박스·포·단','case · sack')}"></label><label class="field">${L('발주 단위 (영문)','Order unit (EN)')}<input class="inp" id="itOrderUnitEn" value="${esc(d.orderUnitEn)}" placeholder="case"></label><label class="field">${L('공병 보증금 (원/병)','Bottle deposit (KRW/bottle)')}<input class="inp" id="itDeposit" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.deposit)}"><span class="hint">${L('소주 100 · 맥주 130','soju 100 · beer 130')}</span></label></div>
-    <div class="grid3 mt8"><label class="field">${L('현재고 (판매 단위)','Stock (selling units)')}<input class="inp" id="itStock" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.stock)}"></label><label class="field">${L('목표 재고 (판매 단위)','Par stock (selling units)')}<input class="inp" id="itPar" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.par)}"><span class="hint">${L('요일 배수 × 목표 − 현재고 = 발주량','par × weekday multiplier − stock = order')}</span></label><label class="field">${L('안전재고 (부족 경고 기준)','Safety stock (low alert)')}<input class="inp" id="itSafety" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.safety)}"></label></div>
+    <div class="grid3 mt8"><label class="field">${L('판매 단위','Selling unit')}<input class="inp" id="itSellUnit" value="${esc(d.sellUnit)}" placeholder="${L('병·캔·개·kg·봉','bottle · can · ea · kg')}"></label><label class="field">${L('판매 단위 (영문)','Selling unit (EN)')}<input class="inp" id="itSellUnitEn" value="${esc(d.sellUnitEn)}" placeholder="bottle"></label><label class="field">${L('1발주단위 = 몇 판매단위?','Selling units per order unit')}<input class="inp" id="itPack" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.packQty)}"></label></div>
+    <div class="grid3 mt8"><label class="field">${L('발주 단위','Order unit')}<input class="inp" id="itOrderUnit" value="${esc(d.orderUnit)}" placeholder="${L('박스·포·단','case · sack')}"></label><label class="field">${L('발주 단위 (영문)','Order unit (EN)')}<input class="inp" id="itOrderUnitEn" value="${esc(d.orderUnitEn)}" placeholder="case"></label><label class="field">${L('공병 보증금 (원/병)','Bottle deposit (KRW/bottle)')}<input class="inp" id="itDeposit" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.deposit)}"></label></div>
+    <div class="grid3 mt8"><label class="field">${L('현재고 (판매 단위)','Stock (selling units)')}<input class="inp" id="itStock" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.stock)}"></label><label class="field">${L('목표 재고 (판매 단위)','Par stock (selling units)')}<input class="inp" id="itPar" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.par)}"></label><label class="field">${L('안전재고 (부족 경고 기준)','Safety stock (low alert)')}<input class="inp" id="itSafety" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.safety)}"></label></div>
     ${thresholdFields}
-    <div class="grid3 mt8"><label class="field">${L('단가 (발주 단위)','Price per order unit')}<input class="inp" id="itPrice" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.price)}"></label><label class="field">${L('이전 단가','Previous price')}<input class="inp" id="itPrevPrice" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.prevPrice)}"><span class="hint">${L('인상률 경고 비교용','for increase alert')}</span></label><label class="field">${L('소비기한 (선택)','Expiry date (optional)')}<input class="inp" id="itExpiry" type="date" value="${esc(d.expiry||'')}"></label></div>
-    <label class="field mt8">${L('POS 매칭 검색어 (쉼표로 구분, 선택)','POS matching words (comma-separated, optional)')}<input class="inp" id="itAlias" value="${esc(d.alias||'')}" placeholder="${L('예: 콜라,코카콜라,코카콜라355','e.g. cola, coca-cola')}"><span class="hint">${L('POS 매출 CSV의 상품명과 자동 매칭할 때 써요','Used to match product names in POS sales CSV')}</span></label>
+    <div class="grid3 mt8"><label class="field">${L('단가 (발주 단위)','Price per order unit')}<input class="inp" id="itPrice" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.price)}"></label><label class="field">${L('이전 단가','Previous price')}<input class="inp" id="itPrevPrice" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.prevPrice)}"></label><label class="field">${L('소비기한 (선택)','Expiry date (optional)')}<input class="inp" id="itExpiry" type="date" value="${esc(d.expiry||'')}"></label></div>
+    <label class="field mt8">${L('POS 매칭 검색어 (쉼표로 구분, 선택)','POS matching words (comma-separated, optional)')}<input class="inp" id="itAlias" value="${esc(d.alias||'')}" ></label>
     <div class="m-foot">${d._new? '': `<button type="button" class="btn btn-danger" data-act="item-del" data-id="${d.id}">${L('삭제','Delete')}</button>`}<span class="grow"></span><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="item-save">${L('저장','Save')}</button></div>`;
 }
 
@@ -2041,13 +2059,13 @@ function dayChecksHTML(prefix, selected){
 function supplierModalHTML(d){
   if(!d) return '';
   const kindOpts=SUPPLIER_KINDS.map(k=>`<option value="${k.id}" ${d.kind===k.id?'selected':''}>${esc(L(k.ko,k.en))}</option>`).join('');
-  return `<div class="m-head"><div><h3>${d._new? L('거래처 추가','Add supplier') : L('거래처 수정','Edit supplier')}</h3><div class="sub">${L('마감 시간·배송일·휴무일·최소주문금액을 넣으면 발주 타임라인과 경고가 자동으로 계산돼요','Cut-off, delivery days, closed days and minimum order power the timeline and warnings')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
-    <div class="grid2"><label class="field">${L('거래처명 (한글) *','Supplier name *')}<input class="inp" id="supName" value="${esc(d.name)}" placeholder="${L('예: 우리주류도매','e.g. Woori Liquor Wholesale')}"></label><label class="field">${L('거래처명 (영문)','Supplier name (EN)')}<input class="inp" id="supNameEn" value="${esc(d.nameEn)}"></label></div>
+  return `<div class="m-head"><div><h3>${d._new? L('거래처 추가','Add supplier') : L('거래처 수정','Edit supplier')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="grid2"><label class="field">${L('거래처명 (한글) *','Supplier name *')}<input class="inp" id="supName" value="${esc(d.name)}" placeholder="${L('거래처명','Supplier name')}"></label><label class="field">${L('거래처명 (영문)','Supplier name (EN)')}<input class="inp" id="supNameEn" value="${esc(d.nameEn)}"></label></div>
     <div class="grid3 mt8"><label class="field">${L('거래처 유형','Type')}<select class="inp" id="supKind">${kindOpts}</select></label><label class="field">${L('연락처 (문자·전화)','Phone (SMS · call)')}<input class="inp" id="supPhone" value="${esc(d.phone)}" placeholder="010-0000-0000"></label><label class="field">${L('담당자 (선택)','Contact (optional)')}<input class="inp" id="supContact" value="${esc(d.contact)}"></label></div>
-    <div class="grid3 mt8"><label class="field">${L('발주 마감 시간','Order cut-off time')}<input class="inp" id="supCutoff" type="time" value="${esc(d.cutoff)}"></label><label class="field">${L('배송 시점','Delivery timing')}<select class="inp" id="supOffset"><option value="1" ${d.deliveryOffset!==0?'selected':''}>${L('마감 다음 날 배송','Next-day delivery')}</option><option value="0" ${d.deliveryOffset===0?'selected':''}>${L('마감 당일 배송 (새벽 마감)','Same-day delivery (early cut-off)')}</option></select></label><label class="field">${L('최소주문금액 (MOQ, 원)','Minimum order (MOQ, KRW)')}<input class="inp" id="supMoq" type="number" min="0" step="1000" inputmode="numeric" value="${esc(d.moq)}"><span class="hint">${L('0이면 제한 없음','0 = no minimum')}</span></label></div>
+    <div class="grid3 mt8"><label class="field">${L('발주 마감 시간','Order cut-off time')}<input class="inp" id="supCutoff" type="time" value="${esc(d.cutoff)}"></label><label class="field">${L('배송 시점','Delivery timing')}<select class="inp" id="supOffset"><option value="1" ${d.deliveryOffset!==0?'selected':''}>${L('마감 다음 날 배송','Next-day delivery')}</option><option value="0" ${d.deliveryOffset===0?'selected':''}>${L('마감 당일 배송 (새벽 마감)','Same-day delivery (early cut-off)')}</option></select></label><label class="field">${L('최소주문금액 (MOQ, 원)','Minimum order (MOQ, KRW)')}<input class="inp" id="supMoq" type="number" min="0" step="1000" inputmode="numeric" value="${esc(d.moq)}"></label></div>
     <div class="m-sec"><b>${L('배송일','Delivery days')}</b><div class="daychips">${dayChecksHTML('supDay', d.deliveryDays)}</div></div>
     <div class="m-sec"><b>${L('휴무일 (발주 마감이 휴무일이면 다음 영업일로 넘겨요)','Closed days (cut-off rolls to the next open day)')}</b><div class="daychips">${dayChecksHTML('supOff', d.closedDays)}</div></div>
-    <div class="grid2 mt8"><label class="field">${L('메모 (한글)','Note')}<input class="inp" id="supMemo" value="${esc(d.memo)}" placeholder="${L('예: 월~금 오전 6시 마감 · 공병 회수','e.g. order by 6 AM · bottle pickup')}"></label><label class="field">${L('메모 (영문)','Note (EN)')}<input class="inp" id="supMemoEn" value="${esc(d.memoEn)}"></label></div>
+    <div class="grid2 mt8"><label class="field">${L('메모 (한글)','Note')}<input class="inp" id="supMemo" value="${esc(d.memo)}" ></label><label class="field">${L('메모 (영문)','Note (EN)')}<input class="inp" id="supMemoEn" value="${esc(d.memoEn)}"></label></div>
     <div class="m-foot">${d._new? '': `<button type="button" class="btn btn-danger" data-act="sup-del-modal" data-id="${d.id}">${L('삭제','Delete')}</button>`}<span class="grow"></span><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="sup-save">${L('저장','Save')}</button></div>`;
 }
 
@@ -2061,11 +2079,11 @@ function wasteModalHTML(d){
   const items=state.db.items.slice().sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
   const opts=items.map(it=>`<option value="${it.id}" ${d.itemId===it.id?'selected':''}>${esc(itemName(it))} (${it.stock}${esc(sellUnitLabel(it))})</option>`).join('');
   const reasons=WASTE_REASONS.map(r=>`<button type="button" class="chipbtn ${d.reason===r.id?'on':''}" data-act="waste-reason" data-v="${r.id}">${esc(L(r.ko,r.en))}</button>`).join('');
-  return `<div class="m-head"><div><h3>${L('폐기 기록','Log waste')}</h3><div class="sub">${L('버린 수량만큼 재고에서 빼고, 이번 달 폐기 손실에 쌓여요','Deduct from stock and add to this month’s waste loss')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+  return `<div class="m-head"><div><h3>${L('폐기 기록','Log waste')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
     <label class="field">${L('품목','Item')}<select class="inp" id="wasteItem">${opts}</select></label>
     <div class="grid2 mt8"><label class="field">${L('폐기 수량 (판매 단위)','Quantity (selling units)')}<input class="inp" id="wasteQty" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.qty||'')}" placeholder="0"></label><label class="field">${L('폐기 원가 (자동 계산)','Waste cost (auto)')}<div class="inp" id="wasteCost" style="display:flex;align-items:center;background:#fbf9f4">${money(wasteCostOf(d))}</div></label></div>
     <div class="m-sec"><b>${L('폐기 사유 (3가지)','Reason (3)')}</b><div class="chipset">${reasons}</div></div>
-    <label class="field mt8">${L('메모 (선택)','Note (optional)')}<input class="inp" id="wasteMemo" value="${esc(d.memo||'')}" placeholder="${L('예: 잎 끝이 물러 폐기','e.g. wilted leaves')}"></label>
+    <label class="field mt8">${L('메모 (선택)','Note (optional)')}<input class="inp" id="wasteMemo" value="${esc(d.memo||'')}" ></label>
     <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="waste-save">${L('폐기 기록 저장','Save waste record')}</button></div>`;
 }
 function syncWasteDraft(){
@@ -2098,7 +2116,6 @@ function recvModalHTML(d){
   }).join('');
   return `<div class="m-head"><div><h3>${L('일부 입고 / 누락 검수','Partial delivery / short check')}</h3><div class="sub">${esc(supplierName(sup))} · ${esc(o.no||'')} · ${L('배송 예정 ','due ')}${fmtDate(o.deliveryDue,true)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
     ${rows}
-    <div class="banner info mt10" style="margin-bottom:0"><span class="grow">💡 ${L('받은 수량만 재고에 올라가요. 부족분이 있으면 저장 후 [누락 재요청 문자]를 바로 보낼 수 있어요.','Only received quantities go to stock. After saving, use [Short re-request] to message the supplier.')}</span></div>
     <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="recv-save">${L('입고 반영','Apply receipt')}</button></div>`;
 }
 function applyReceipt(order, recvMap){
@@ -2143,7 +2160,7 @@ function applyReceipt(order, recvMap){
 /* ---------- message modal ---------- */
 function msgModalHTML(m){
   return `<div class="m-head"><div><h3>${esc(m.title||'')}</h3><div class="sub">${esc(m.sub||'')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
-    <div class="banner amber" style="background:var(--amber-soft);border-color:#fde68a;color:var(--amber)"><span class="grow">🔒 ${L('자동 발송이 아니에요 — 복사해서 카톡·문자에 붙여넣거나, [문자 보내기]로 문자 앱을 연 뒤 사장님이 직접 보내요.','Not sent automatically — copy it into KakaoTalk/SMS, or open your SMS app and press send yourself.')}</span></div>
+    <div class="banner amber" style="background:var(--amber-soft);border-color:#fde68a;color:var(--amber)"><span class="grow">🔒 ${L('자동 발송 아님 — 보내기는 사장님이 직접 눌러요','Not auto-sent — you press send')}</span></div>
     <div class="msgpre" id="msgOut">${esc(m.text||'')}</div>
     <div class="m-foot"><button type="button" class="btn btn-soft" data-act="msg-copy">📋 ${L('복사','Copy')}</button>${m.phone? `<a class="btn btn-primary" href="${esc('sms:'+String(m.phone).replace(/[^0-9+]/g,'')+'?body='+encodeURIComponent(m.text||''))}">💬 ${L('문자 보내기','Send SMS')}</a>`:''}<button type="button" class="btn" data-act="modal-close">${L('닫기','Close')}</button></div>`;
 }
@@ -2165,16 +2182,14 @@ function pickModalHTML(d){
       <button type="button" class="btn btn-sm btn-primary" data-act="manual-add" data-id="${it.id}">＋ ${L('끼워 넣기','Add')}</button>
     </div>`;
   }).join('');
-  return `<div class="m-head"><div><h3>＋ ${L('묶음발주 추가 (수동)','Add to bundle (manual)')}</h3><div class="sub">${esc(supplierName(sup))} ${L('발주서에 자동 기준에 안 걸린 품목을 직접 끼워 넣어요','— add an item that the auto rule did not include')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
-    <div class="banner blue" style="margin-bottom:8px"><span class="grow">${L('예: 짐빔 하이볼 3<small>병</small>, 토닉워터 1팩 — 수량을 넣고 단위(박스/병)를 고른 뒤 [끼워 넣기]를 누르면 같은 거래처 발주서에 합류해요. 합계와 최소주문금액(MOQ)도 다시 계산돼요.','e.g. 3 bottles of highball or 1 pack of tonic — enter a quantity, pick the unit and tap [Add]. It joins the same supplier order and recalculates the total and minimum order.')}</span></div>
+  return `<div class="m-head"><div><h3>＋ ${L('묶음발주 추가 (수동)','Add to bundle (manual)')}</h3><div class="sub">${esc(supplierName(sup))}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
     <div class="list">${rows || `<div class="empty">${L('이 거래처의 모든 품목이 이미 발주서에 들어 있어요.','Every item from this supplier is already in the bundle.')}</div>`}</div>
     <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('닫기','Close')}</button></div>`;
 }
 
 /* ---------- owner PIN modal ---------- */
 function pinModalHTML(){
-  return `<div class="m-head"><div><h3>🔐 ${L('사장님 승인 (PIN)','Owner approval (PIN)')}</h3><div class="sub">${L('직원 입력 모드가 켜져 있어요 — 사장님 4자리 PIN을 넣으면 단가·발주 확정·문자가 열려요.','Staff input mode is on — enter the owner 4-digit PIN to unlock prices, order confirmation and SMS.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
-    <div class="banner blue" style="margin-bottom:8px"><span class="grow">${L('승인은 이 화면에서만 유지돼요. 잠시 자리를 비울 때는 [🔒 다시 잠금]을 눌러 주세요.','Approval lasts for this screen only. Use [🔒 Lock again] when you step away.')}</span></div>
+  return `<div class="m-head"><div><h3>🔐 ${L('사장님 승인 (PIN)','Owner approval (PIN)')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
     <label class="field">${L('사장님 PIN (4자리 숫자)','Owner PIN (4 digits)')}<input class="inp" id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="font-size:24px;letter-spacing:.5em;text-align:center;font-weight:800"></label>
     <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="pin-submit">🔓 ${L('승인','Unlock')}</button></div>`;
 }
@@ -2189,7 +2204,7 @@ function eventModalHTML(d){
       <input class="inp" data-evtqty="${it.id}" type="number" min="0" step="1" inputmode="numeric" value="${esc(v)}" placeholder="+0" style="width:84px;min-height:34px;text-align:center;font-weight:800" aria-label="${esc(itemName(it))} ${L('추가 수량','extra qty')}">
     </div>`;
   }).join('');
-  return `<div class="m-head"><div><h3>🎉 ${L('단체 예약 추가','Add group booking')}</h3><div class="sub">${L('예약일·인원·추가 발주 수량을 넣으면 예약일 전 3일 안에 발주 추천에 자동으로 더해져요','Enter date, guests and extra order quantities — they add to suggestions within 3 days of the booking')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+  return `<div class="m-head"><div><h3>🎉 ${L('단체 예약 추가','Add group booking')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
     <div class="grid3"><label class="field">${L('예약일','Booking date')}<input class="inp" id="evtDate" type="date" value="${esc(d.date)}"></label><label class="field">${L('인원 (명)','Guests')}<input class="inp" id="evtHead" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.headcount||'')}"></label><label class="field">${L('메모 (예: 회식·단체)','Note (e.g. team dinner)')}<input class="inp" id="evtMemo" value="${esc(d.memo||'')}"></label></div>
     <div class="m-sec"><b>${L('추가 발주 수량 (발주 단위, 넣을 품목만)','Extra order quantities (order units, only what you need)')}</b><div class="hs" style="margin-bottom:6px">${L('예: 삼겹살 +5kg, 참이슬 +1박스','e.g. pork belly +5kg, soju +1 case')}</div><div class="list" style="max-height:320px;overflow-y:auto">${rows}</div></div>
     <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="event-save">${L('단체 예약 저장','Save booking')}</button></div>`;
@@ -2199,7 +2214,7 @@ function eventModalHTML(d){
 function settingsModalHTML(){
   const s=state.db.settings;
   const mOpt=(label,id,val)=>`<label class="field">${label}<input class="inp" id="${id}" type="number" min="0" max="3" step="0.05" inputmode="decimal" value="${esc(val)}"></label>`;
-  return `<div class="m-head"><div><h3>⚙ ${L('설정 · 백업','Settings · backup')}</h3><div class="sub">${L('매장 정보, 발주 배수, 단가·소비기한 경고 기준, 백업·복원','Store info, order multipliers, price/expiry alerts, backup & restore')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+  return `<div class="m-head"><div><h3>⚙ ${L('설정 · 백업','Settings · backup')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
     <div class="m-sec"><b>${L('매장 정보','Store information')}</b>
       <div class="grid2"><label class="field">${L('매장명 (한글)','Store name')}<input class="inp" id="setName" value="${esc(s.name)}"></label><label class="field">${L('매장명 (영문)','Store name (EN)')}<input class="inp" id="setNameEn" value="${esc(s.nameEn)}"></label></div>
       <div class="grid3 mt8"><label class="field">${L('대표자','Owner')}<input class="inp" id="setOwner" value="${esc(s.owner)}"></label><label class="field">${L('전화','Phone')}<input class="inp" id="setPhone" value="${esc(s.phone)}"></label><label class="field">${L('주소','Address')}<input class="inp" id="setAddress" value="${esc(s.address)}"></label></div>
@@ -2215,10 +2230,10 @@ function settingsModalHTML(){
     </div>
     <div class="m-sec" style="border-color:#f3c9ae;background:#fffdf9"><b>${L('고급 옵션 — 필요할 때만 켜세요 (기본 OFF)','Advanced options — turn on only if needed (default OFF)')}</b>
       <div class="list">
-        <label class="daychk ${s.staffApproval?'on':''}" data-daylab="setStaffApproval" style="align-items:flex-start;padding:8px 10px"><input type="checkbox" id="setStaffApproval" ${s.staffApproval?'checked':''}><span><b>👥 ${L('직원 입력 → 사장 PIN 승인 잠금','Staff input → owner PIN approval lock')}</b><br><span class="hint">${L('켜면 직원은 부족 수량 체크·수량 조정만 하고, 단가·발주 확정·문자는 사장님 4자리 PIN 확인 후에만 열려요.','When on, staff can only check stock and adjust quantities; prices, order confirmation and SMS unlock only with the owner 4-digit PIN.')}</span></span></label>
-        <label class="daychk ${s.groupEvent?'on':''}" data-daylab="setGroupEvent" style="align-items:flex-start;padding:8px 10px"><input type="checkbox" id="setGroupEvent" ${s.groupEvent?'checked':''}><span><b>🎉 ${L('단체 예약 수요 가산','Group booking demand boost')}</b><br><span class="hint">${L('켜면 오늘 탭에 작은 [+ 단체 예약] 카드가 생겨 예약 인원·추가 수량을 그날 발주량에 더해요.','When on, a small [+ Group booking] card appears on Today and adds guest-driven extra quantities to that day’s orders.')}</span></span></label>
+        <label class="daychk ${s.staffApproval?'on':''}" data-daylab="setStaffApproval" style="align-items:flex-start;padding:8px 10px"><input type="checkbox" id="setStaffApproval" ${s.staffApproval?'checked':''}><span><b>👥 ${L('직원 입력 → 사장 PIN 승인 잠금','Staff input → owner PIN approval lock')}</b></span></label>
+        <label class="daychk ${s.groupEvent?'on':''}" data-daylab="setGroupEvent" style="align-items:flex-start;padding:8px 10px"><input type="checkbox" id="setGroupEvent" ${s.groupEvent?'checked':''}><span><b>🎉 ${L('단체 예약 수요 가산','Group booking demand boost')}</b></span></label>
       </div>
-      <label class="field mt8">${L('사장님 PIN (4자리 숫자)','Owner PIN (4 digits)')}<input class="inp" id="setStaffPin" type="text" inputmode="numeric" maxlength="4" value="${esc(s.staffPin)}" style="max-width:160px;text-align:center;letter-spacing:.3em;font-weight:800"><span class="hint">${L('직원 입력 잠금을 켤 때 꼭 4자리 숫자로 바꿔 두세요 (기본 1234).','Change this to your own 4 digits when turning the staff lock on (default 1234).')}</span></label>
+      <label class="field mt8">${L('사장님 PIN (4자리 숫자)','Owner PIN (4 digits)')}<input class="inp" id="setStaffPin" type="text" inputmode="numeric" maxlength="4" value="${esc(s.staffPin)}" style="max-width:160px;text-align:center;letter-spacing:.3em;font-weight:800"></label>
     </div>
     <div class="m-sec"><b>${L('백업 · 복원 (중요)','Backup & restore (important)')}</b>
       <div class="row"><button type="button" class="btn btn-soft" data-act="backup-export">💾 ${L('JSON 내보내기','Export JSON')}</button><label class="btn" style="margin:0">📂 ${L('JSON 불러오기','Import JSON')}<input id="setImport" type="file" accept="application/json,.json" style="display:none"></label><span class="hs">${L('마지막 백업: ','Last backup: ')}${s.lastBackupAt? fmtDateISO(s.lastBackupAt):L('없음','never')}</span></div>
@@ -2537,6 +2552,7 @@ document.addEventListener('click', async function(e){
       if(v==='supplier' && state.ui.countMode){ toast(L('실사 모드에서는 품목별 보기로 수량을 입력해요 — [실사 반영]이나 [취소] 뒤에 거래처별로 돌아가요.','Count mode uses the By item view — finish or cancel the count first.')); break; }
       state.ui.stockView=v; render(); break; }
     case 'stock-sup': state.ui.stockSup=el.dataset.v||'all'; render(); break;
+    case 'cart-remove': { const it=findItem(el.dataset.id); if(!it) break; if(state.db.manual) delete state.db.manual[it.id]; save(); render(); toast(L(itemName(it)+'을 발주서에서 뺐어요.','Removed '+itemName(it)+' from the order.')); break; }
     case 'manual-toggle': {
       const it=findItem(el.dataset.id); if(!it) break;
       if(!state.db.manual) state.db.manual={};

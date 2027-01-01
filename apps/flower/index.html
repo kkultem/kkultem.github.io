@@ -1351,7 +1351,7 @@ function boardHTML(){
   }).join('');
   return `${backupBannerHTML()}
   <div class="page-head">
-    <div><h1>${L('픽업·배송 타임보드','Pickup & delivery time board')}</h1><p>${L('날짜별·시간대별 픽업·퀵·택배 슬롯과 주문 상태를 원탭으로 관리해요.','Manage pickup, quick delivery and parcel slots and order status in one tap.')}</p></div>
+    <div><h1>${L('픽업·배송 타임보드','Pickup & delivery time board')}</h1></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <button type="button" class="btn btn-sm btn-ghost" data-act="day-shift" data-v="-1">← ${L('이전','Prev')}</button>
       <input class="inp date-inp" type="date" id="boardDate" value="${D}" aria-label="${L('날짜','Date')}">
@@ -1372,7 +1372,7 @@ function boardHTML(){
   </div>
   <div class="card pad">
     <div class="list-head"><h3>${L('시간대별 슬롯','Slots by time')} — ${fmtDate(D)} ${weekdayLong(D)}</h3><span class="totline">${L('정원 −/＋ · 마감 토글','Capacity −/＋ · close toggle')}</span></div>
-    ${slots || `<div class="empty"><b>${L('시간대가 없어요','No time slots')}</b>${L('⚙ 설정에서 시간대를 추가하세요.','Add time slots in ⚙ Settings.')}</div>`}
+    ${slots || `<div class="empty"><b>${L('시간대가 없어요','No time slots')}</b></div>`}
   </div>`;
 }
 
@@ -1416,7 +1416,7 @@ function ordersHTML(){
   const filters=[['upcoming',L('다가오는 주문','Upcoming')],['today',L('오늘','Today')],['active',L('진행 중','In progress')],['unpaid',L('잔금 미수','Unpaid')],['done',L('완료','Completed')],['issue',L('취소·노쇼','Cancelled · no-show')],['all',L('전체','All')]];
   const chips=[['all',L('전체 품목','All items')]].concat(KIND_ORDER.map(k=>[k,KINDS[k].ic+' '+kindLabel(k)]));
   return `<div class="page-head">
-    <div><h1>${L('맞춤 주문서 · 시안 · 검수','Custom order sheets · design · check')}</h1><p>${L('레터링·디자인·알레르기·완성 검수 사진·서명·예약금을 주문 하나에 기록해요.','Lettering, design, allergies, finish photos, signature and deposit in one order.')}</p></div>
+    <div><h1>${L('맞춤 주문서 · 시안 · 검수','Custom order sheets · design · check')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="order-new" data-date="${state.ui.date||todayYmd()}" data-time="">＋ ${L('새 주문서','New order')}</button>
   </div>
   <div class="card pad" style="padding:12px 13px;margin-bottom:12px">
@@ -1424,7 +1424,7 @@ function ordersHTML(){
     <div class="chips" style="margin-bottom:8px">${chips.map(c=>`<button type="button" class="chip sm ${state.ui.kindFilter===c[0]?'on':''}" data-act="kind-filter" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>
     <input class="inp" id="orderSearchInput" placeholder="${L('주문번호·고객명·전화·레터링으로 검색','Search by code, client, phone or lettering')}" value="${esc(state.ui.orderSearch||'')}">
   </div>
-  ${list.length? list.map(orderCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('조건에 맞는 주문이 없어요','No orders match')}</b>${L('필터를 바꾸거나 새 주문서를 만들어 보세요.','Change the filter or create a new order.')}</div></div>`}`;
+  ${list.length? list.map(orderCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('조건에 맞는 주문이 없어요','No orders match')}</b></div></div>`}`;
 }
 
 /* ============================================================
@@ -1524,12 +1524,12 @@ function orderModalHTML(){
   <section class="m-sec"><h4>${L('1 · 주문 기본','1 · Order basics')}</h4>
     <div class="field-2"><label class="field">${L('고객 선택','Pick client')}<select class="inp" id="ordCustomer">${custOpts}</select></label>
       <label class="field">${L('품목','Item')}<div class="chips" style="gap:5px">${kindChips}</div></label></div>
-    <div class="field-2" style="margin-top:8px"><label class="field">${L('주문자 이름','Client name')}<input class="inp" id="ordName" value="${esc(d.name||'')}" placeholder="${L('예: 김서연','e.g. Seoyeon Kim')}"></label>
+    <div class="field-2" style="margin-top:8px"><label class="field">${L('주문자 이름','Client name')}<input class="inp" id="ordName" value="${esc(d.name||'')}"></label>
       <label class="field">${L('주문자 연락처','Client phone')}<input class="inp" id="ordPhone" value="${esc(d.phone||'')}" inputmode="tel"></label></div>
     <div class="field-2" style="margin-top:8px"><label class="field">${L('받는 분','Recipient')}<input class="inp" id="ordRecipient" value="${esc(d.recipient||'')}"></label>
       <label class="field">${L('받는 분 연락처','Recipient phone')}<input class="inp" id="ordRecipientPhone" value="${esc(d.recipientPhone||'')}" inputmode="tel"></label></div>
     <label class="field" style="margin-top:8px">${L('배송지 주소 (퀵·택배)','Delivery address (quick · parcel)')}<input class="inp" id="ordAddress" value="${esc(d.address||'')}"></label>
-    <label class="field" style="margin-top:8px">${L('품목명','Item name')}<input class="inp" id="ordTitle" value="${esc(d.title||'')}" placeholder="${L('예: 생일 레터링 케이크 (1호)','e.g. Birthday lettering cake (no.1)')}"></label>
+    <label class="field" style="margin-top:8px">${L('품목명','Item name')}<input class="inp" id="ordTitle" value="${esc(d.title||'')}"></label>
     <div class="field-3" style="margin-top:8px">
       <label class="field">${L('픽업·배송 날짜','Date')}<input class="inp" type="date" id="ordDate" value="${esc(d.date||'')}"></label>
       <label class="field">${L('시간대','Time slot')}<select class="inp" id="ordTime">${timeOpts}</select></label>
@@ -1541,7 +1541,7 @@ function orderModalHTML(){
   </section>
 
   <section class="m-sec"><h4>${L('2 · 레터링 · 시안','2 · Lettering & design')}</h4>
-    <label class="field">${L('레터링 문구 (주문서에 적은 그대로 제작)','Lettering text (made exactly as written)')}<input class="inp" id="ordLetter" maxlength="60" value="${esc(d.lettering.text||'')}" placeholder="${L('예: 생일 축하해, 지민아!','e.g. Happy Birthday, Jimin!')}"></label>
+    <label class="field">${L('레터링 문구 (주문서에 적은 그대로 제작)','Lettering text (made exactly as written)')}<input class="inp" id="ordLetter" maxlength="60" value="${esc(d.lettering.text||'')}"></label>
     <div class="letter-wrap" id="letterWrap">${letterPreviewHTML(d)}</div>
     <div class="field-3" style="margin-top:8px">
       <label class="field">${L('글자 색','Letter colour')}<input class="inp" id="ordLetterColor" value="${esc(d.lettering.color||'')}" placeholder="${L('초코·골드·핑크','Choco · gold · pink')}"></label>
@@ -1564,7 +1564,7 @@ function orderModalHTML(){
   <section class="m-sec"><h4>${L('3 · 알레르기 · 금지 소재','3 · Allergies & forbidden items')}</h4>
     ${custAll.length? `<div class="banner red" style="margin-bottom:6px;padding:8px 11px">⚠ ${L('고객 카드에 저장된 알레르기: <b>'+esc(custAll.map(allergenLabel).join(', '))+'</b> — 눌러서 추가하세요.','Allergies saved on the client card: <b>'+esc(custAll.map(allergenLabel).join(', '))+'</b> — tap to add.')}</div>`:''}
     <div class="chips" style="gap:5px">${allChips}</div>
-    <div class="field-2" style="margin-top:8px"><label class="field">${L('알레르기·대체 메모','Allergy · substitution note')}<input class="inp" id="ordAllergyNote" value="${esc(d.allergyNote||'')}" placeholder="${L('예: 견과 장식 금지, 같은 작업대 혼입 안내','e.g. no nut garnish; trace cross-contact noted')}"></label>
+    <div class="field-2" style="margin-top:8px"><label class="field">${L('알레르기·대체 메모','Allergy · substitution note')}<input class="inp" id="ordAllergyNote" value="${esc(d.allergyNote||'')}"></label>
       <label class="field">${L('금지 소재','Forbidden items')}<input class="inp" id="ordForbidden" value="${esc(d.forbidden||'')}"></label></div>
     <div class="calc-note">${L('달걀·우유·밀·견과(땅콩·호두·잣)·대두 등은 양과 관계없이 표시 대상이에요. 같은 작업대에서 다른 재료를 쓰므로 혼입 가능성도 함께 안내하세요.','Egg, milk, wheat, nuts (peanut, walnut, pine), soy and more must be declared regardless of amount. Note trace cross-contact from shared workspaces too.')}</div>
   </section>
@@ -1633,7 +1633,7 @@ function refundTabHTML(){
   const hist=state.db.refunds.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const histRows=hist.map(r=>`<tr><td>${esc(r.orderCode||'-')}</td><td>${esc(r.name||'-')}</td><td>${esc(fmtDateISO(r.at))}</td><td>${money(r.paid!=null? r.paid: r.amount)} → ${money(r.amount)}</td><td>${esc(payLabel(r.method))}</td><td>${esc(r.memo||bandLabel(r.band))}</td><td><button type="button" class="btn btn-sm btn-ghost" data-act="ref-print-hist" data-id="${r.id}">🖨 A4</button></td></tr>`).join('');
   return `<div class="page-head">
-    <div><h1>${L('취소 · 환불 규정 · 예약금 관리','Cancellation · refund policy · deposits')}</h1><p>${L('픽업일 기준 D-7 · D-3 · 당일 구간과 제작 착수 여부로 환불액을 자동 계산해요.','Refund is calculated from D-7 / D-3 / same-day bands and whether production has started.')}</p></div>
+    <div><h1>${L('취소 · 환불 규정 · 예약금 관리','Cancellation · refund policy · deposits')}</h1></div>
   </div>
   <div class="banner info" style="align-items:flex-start"><span class="grow">📜 <b>${L('우리 매장 취소·환불 규정','Our cancellation policy')}</b><br>${esc(L(state.db.settings.cancelPolicy, state.db.settings.cancelPolicyEn))}</span><button type="button" class="btn btn-sm btn-ghost" data-act="settings-open">${L('규정 수정','Edit policy')}</button></div>
 
@@ -1661,7 +1661,7 @@ function refundTabHTML(){
         <div class="calc-note">${L('매장에 남는 금액: '+money(c.kept),'Kept by the shop: '+money(c.kept))}</div>
       </div>
       <div class="calc-card"><h5>${L('고지 · 확인 기록','Notice & confirmation')}</h5>
-        <label class="field">${L('메모 (고객 요청·안내 내용)','Memo (request · notice)')}<textarea class="inp" id="refNote" rows="4" placeholder="${L('예: D-2 고객 사정 취소, 환불 규정 안내 후 동의','e.g. D-2 customer cancellation, policy explained and agreed')}">${esc(d.note||'')}</textarea></label>
+        <label class="field">${L('메모 (고객 요청·안내 내용)','Memo (request · notice)')}<textarea class="inp" id="refNote" rows="4">${esc(d.note||'')}</textarea></label>
         <div class="checkline" style="align-items:flex-start"><input type="checkbox" id="refNotice" ${d.notice?'checked':''}> <span>${L('제작 착수 후 환불 불가·취소 규정을 고객에게 고지하고 동의를 받았어요.','I told the customer about the non-refundable production start / cancellation terms and they agreed.')}</span></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
           <button type="button" class="btn btn-sm btn-primary" data-act="ref-save">${L('취소 처리 · 환불 저장','Save cancellation & refund')}</button>
@@ -1673,7 +1673,7 @@ function refundTabHTML(){
 
   <div class="card pad" style="margin-bottom:12px">
     <div class="list-head"><h3>💰 ${L('예약금 · 미수금 관리','Deposits & unpaid balances')}</h3><span class="totline">${L(unpaid.length+'건 · 합계 ','')}${unpaid.length}${L('건','')} · ${money(unpaid.reduce((a,o)=>a+orderBalance(o),0))}</span></div>
-    ${unpaid.length? `<div class="mtable-wrap"><table class="mtable"><thead><tr><th>${L('주문','Order')}</th><th>${L('고객','Client')}</th><th>${L('픽업','Pickup')}</th><th>${L('상태','Status')}</th><th class="r">${L('총액','Total')}</th><th class="r">${L('입금','Paid')}</th><th class="r">${L('잔금','Balance')}</th><th>${L('예약금','Deposit')}</th><th></th></tr></thead><tbody>${unpaidRows}</tbody></table></div>` : `<div class="empty"><b>${L('미수금이 없어요','No outstanding balances')}</b>${L('모든 주문이 완납되었어요.','All orders are paid in full.')}</div>`}
+    ${unpaid.length? `<div class="mtable-wrap"><table class="mtable"><thead><tr><th>${L('주문','Order')}</th><th>${L('고객','Client')}</th><th>${L('픽업','Pickup')}</th><th>${L('상태','Status')}</th><th class="r">${L('총액','Total')}</th><th class="r">${L('입금','Paid')}</th><th class="r">${L('잔금','Balance')}</th><th>${L('예약금','Deposit')}</th><th></th></tr></thead><tbody>${unpaidRows}</tbody></table></div>` : `<div class="empty"><b>${L('미수금이 없어요','No outstanding balances')}</b></div>`}
   </div>
 
   <div class="card pad">
@@ -1727,13 +1727,13 @@ function crmHTML(){
   const losses=state.db.losses.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const lossRows=losses.map(l=>`<tr><td>${esc(fmtDate(l.date,false))}</td><td>${esc(l.item||'-')}</td><td>${esc(l.qty||'-')}</td><td>${esc(l.reason||'-')}</td><td class="r">${money(l.amount)}</td><td>${esc(l.memo||'')}</td><td><button type="button" class="act-reset" data-act="loss-del" data-id="${l.id}">✕</button></td></tr>`).join('');
   return `<div class="page-head">
-    <div><h1>${L('기념일 고객 CRM · 원가/로스 계산기','Anniversary CRM · cost & loss calculator')}</h1><p>${L('고객 기념일 D-day와 재주문 선호 스타일을 챙기고, 로스까지 반영한 판매가를 계산해요.','Track client anniversaries and preferred styles, and price items with loss included.')}</p></div>
+    <div><h1>${L('기념일 고객 CRM · 원가/로스 계산기','Anniversary CRM · cost & loss calculator')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="customer-new">＋ ${L('새 고객','New client')}</button>
   </div>
 
   <div class="card pad" style="margin-bottom:12px">
     <div class="list-head"><h3>🎂 ${L('다가오는 기념일 (60일 내)','Upcoming anniversaries (60 days)')}</h3></div>
-    ${anns.length? `<div class="pgrid">${anns.map(a=>`<div class="mcard ${a.dday<=7?'soon':''}"><div class="mcard-top"><b class="mcard-name">${esc(a.name)}</b><span class="pill ${a.dday<=7?'st-pink':'st-rcv'}">D-${a.dday}</span></div><div class="mcard-sub">${esc(a.label)} · ${esc(a.date)} · ${esc(fmtDate(a.next,false))}</div><div class="mcard-days"><button type="button" class="btn btn-sm btn-soft" data-act="anniv-msg" data-id="${a.customerId}" data-label="${esc(a.label)}" data-dday="${a.dday}">${L('리마인드 문구','Reminder text')}</button></div></div>`).join('')}</div>` : `<div class="empty"><b>${L('60일 내 기념일이 없어요','No anniversaries within 60 days')}</b>${L('고객 카드에 생일·결혼기념일·개업일을 등록하세요.','Add birthdays, anniversaries or opening days to client cards.')}</div>`}
+    ${anns.length? `<div class="pgrid">${anns.map(a=>`<div class="mcard ${a.dday<=7?'soon':''}"><div class="mcard-top"><b class="mcard-name">${esc(a.name)}</b><span class="pill ${a.dday<=7?'st-pink':'st-rcv'}">D-${a.dday}</span></div><div class="mcard-sub">${esc(a.label)} · ${esc(a.date)} · ${esc(fmtDate(a.next,false))}</div><div class="mcard-days"><button type="button" class="btn btn-sm btn-soft" data-act="anniv-msg" data-id="${a.customerId}" data-label="${esc(a.label)}" data-dday="${a.dday}">${L('리마인드 문구','Reminder text')}</button></div></div>`).join('')}</div>` : `<div class="empty"><b>${L('60일 내 기념일이 없어요','No anniversaries within 60 days')}</b></div>`}
   </div>
 
   <div class="card pad" style="margin-bottom:12px">
@@ -1766,8 +1766,8 @@ function crmHTML(){
   <div class="card pad">
     <div class="list-head"><h3>🗑 ${L('재료 · 폐기 로스 기록','Material & waste loss log')}</h3></div>
     <div class="field-3" style="margin-bottom:8px">
-      <label class="field">${L('품목','Item')}<input class="inp" id="lossItem" placeholder="${L('예: 수국·생크림','e.g. hydrangea · cream')}"></label>
-      <label class="field">${L('수량','Qty')}<input class="inp" id="lossQty" placeholder="${L('예: 4줄기','e.g. 4 stems')}"></label>
+      <label class="field">${L('품목','Item')}<input class="inp" id="lossItem"></label>
+      <label class="field">${L('수량','Qty')}<input class="inp" id="lossQty"></label>
       <label class="field">${L('금액(원)','Amount')}<input class="inp" type="number" inputmode="numeric" id="lossAmount"></label>
     </div>
     <div class="field-3">
@@ -1789,7 +1789,7 @@ function customerModalHTML(){
   const hist=isNew? []: state.db.orders.filter(o=>o.customerId===d.id).sort((a,b)=>(b.date).localeCompare(a.date));
   return `<div class="m-head"><div><h3>${isNew? L('새 고객','New client') : esc(d.name||'')}</h3><div class="sub">${L('기념일·선호 스타일·알레르기를 저장해 두면 주문·리마인드 때 자동으로 꺼내 드려요.','Save anniversaries, preferred style and allergies to reuse on orders and reminders.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
     <div class="field-2"><label class="field">${L('이름','Name')}<input class="inp" id="custName" value="${esc(d.name||'')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="custPhone" value="${esc(d.phone||'')}" inputmode="tel"></label></div>
-    <label class="field" style="margin-top:8px">${L('선호 스타일 · 레터링 취향','Preferred style · lettering')}<input class="inp" id="custFav" value="${esc(d.favStyle||'')}" placeholder="${L('예: 핑크·화이트 톤, 리시안셔스','e.g. pink & white, lisianthus')}"></label>
+    <label class="field" style="margin-top:8px">${L('선호 스타일 · 레터링 취향','Preferred style · lettering')}<input class="inp" id="custFav" value="${esc(d.favStyle||'')}"></label>
     <label class="field" style="margin-top:8px">${L('메모','Memo')}<textarea class="inp" id="custMemo" rows="2">${esc(d.memo||'')}</textarea></label>
     <div class="m-sec"><h4>${L('알레르기 · 금지 소재','Allergies & forbidden')}</h4><div class="chips" style="gap:5px">${allChips}</div></div>
     <div class="m-sec"><h4>${L('기념일 (매년 반복)','Anniversaries (yearly)')}</h4><div id="annList">${annRows||`<div class="hint" style="margin-top:0">${L('등록된 기념일이 없어요.','No anniversaries yet.')}</div>`}</div>
@@ -1847,7 +1847,7 @@ function settleHTML(){
   const sheetOrders=state.db.orders.filter(o=>o.date>=todayYmd() && o.date<=addDays(todayYmd(),3) && ACTIVE_STATUS.indexOf(o.status)>=0).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const kindStats=KIND_ORDER.filter(k=>S.counts[k]).map(k=>`<span class="pill kd-pill">${KINDS[k].ic} ${kindLabel(k)} ${S.counts[k]}${L('건','')}</span>`).join('');
   return `<div class="page-head">
-    <div><h1>${L('정산 · 제작 지시서','Settlement · production sheets')}</h1><p>${L('결제수단별(카/앱/입/현) 매출·선금·잔금·미수금·환불·재료/폐기 로스를 모아 A4 가로 리포트로 인쇄해요.','Revenue by method (card/app/transfer/cash), deposits, balances, unpaid, refunds and waste losses in an A4 landscape report.')}</p></div>
+    <div><h1>${L('정산 · 제작 지시서','Settlement · production sheets')}</h1></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <button type="button" class="btn btn-sm btn-ghost" data-act="settle-shift" data-v="-1">←</button>
       <b style="font-size:15px;min-width:100px;text-align:center">${fmtMonth(month)}</b>
@@ -1959,7 +1959,7 @@ function alertsHTML(){
   const cust=findCustomer(state.ui.tplCustomer);
   const text=templateText(tpl, o, cust);
   return `<div class="page-head">
-    <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1><p>${L('주문·고객을 고르면 이름·레터링·픽업 시간·잔금이 자동으로 들어가요. 복사해서 카톡·문자(KO) 또는 WhatsApp·Email(EN)에 붙여넣으세요.','Pick an order or client and name, lettering, pickup time and balance fill in. Copy and paste into KakaoTalk/SMS (KO) or WhatsApp/Email (EN).')}</p></div>
+    <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1></div>
   </div>
   <div class="card pad">
     <div class="tpl-grid">${TPLS.map(t=>`<button type="button" class="tpl-btn ${tpl===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${t.ic} ${L(t.ko,t.en)}</b><span>${t.need==='order'? L('주문 선택','Pick an order'):L('고객 선택','Pick a client')}</span></button>`).join('')}</div>

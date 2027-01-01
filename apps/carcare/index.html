@@ -1125,7 +1125,7 @@ function dashHTML(){
   const readyList=ready.slice().sort((a,b)=>(a.readyAt||'').localeCompare(b.readyAt||'')).slice(0,5);
 
   let html=`<div class="page-head">
-    <div><h1>${L('오늘 현황','Today at a glance')}</h1><p>${L('입고·시공·출고 대기와 보증 재방문, 재시공 손실까지 한눈에 봐요.','Check-ins, jobs, pickups, warranty callbacks and rework loss at a glance.')}</p></div>
+    <div><h1>${L('오늘 현황','Today at a glance')}</h1></div>
     <div class="quick-row" style="margin-top:0">
       <button type="button" class="btn btn-primary" data-act="tab" data-v="intake">+ ${L('새 입고 접수','New check-in')}</button>
       <button type="button" class="btn btn-ghost" data-act="tab" data-v="board">${L('시공 보드','Work board')}</button>
@@ -1152,7 +1152,7 @@ function dashHTML(){
     <div class="dash-col">
       <section class="card pad">
         <div class="list-head"><h3>${L('입고 · 시공 중','Checked in & in progress')}</h3><button type="button" class="more" data-act="tab" data-v="board">${L('보드 보기 →','Open board →')}</button></div>
-        ${activeList.length? activeList.map(o=>dashRowHTML(o,'active')).join('') : `<div class="empty"><b>${L('지금 작업 중인 차가 없어요','No cars in the shop')}</b>${L('새 입고를 접수해 보세요.','Take a new check-in to get started.')}</div>`}
+        ${activeList.length? activeList.map(o=>dashRowHTML(o,'active')).join('') : `<div class="empty"><b>${L('지금 작업 중인 차가 없어요','No cars in the shop')}</b></div>`}
       </section>
       <section class="card pad">
         <div class="list-head"><h3>${L('출고 대기 — 완료 알림','Ready — pickup messages')}</h3><button type="button" class="more" data-act="tab" data-v="board">${L('보드 보기 →','Open board →')}</button></div>
@@ -1162,11 +1162,11 @@ function dashHTML(){
     <div class="dash-col">
       <section class="card pad">
         <div class="list-head"><h3>${L('보증 리터치 · 재방문 도래','Warranty callbacks due')}</h3><button type="button" class="more" data-act="tab" data-v="warranty">${L('보증서 관리 →','Warranties →')}</button></div>
-        ${wDue.length? wDue.slice(0,5).map(({o,info})=>`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${esc(o.plate)}</span><span class="pill ${warrantyBucketCls(info.bucket)}">${warrantyBucketLabel(info.bucket)}</span></div><div class="lrow-sub">${esc(o.customerName)} · ${esc(itemsSummary(o))} · ${L('만료','Expires')} ${fmtDate(info.expires)}</div></div><div class="lrow-right"><span class="lrow-amt">${info.bucket==='upcoming'? 'D-'+info.to6 : (info.bucket==='due12'? 'D+'+Math.abs(daysBetween(info.due12,today)) : 'D+'+Math.abs(info.to6))}</span><button type="button" class="btn btn-sm btn-soft" data-act="warranty-msg" data-id="${o.id}">${L('안내 문구','Message')}</button></div></div>`).join('') : `<div class="empty"><b>${L('점검 도래 보증이 없어요','No warranty callbacks due')}</b>${L('6개월·1년 점검 시기가 되면 여기에 모여요.','6-month and 1-year checks will show up here.')}</div>`}
+        ${wDue.length? wDue.slice(0,5).map(({o,info})=>`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${esc(o.plate)}</span><span class="pill ${warrantyBucketCls(info.bucket)}">${warrantyBucketLabel(info.bucket)}</span></div><div class="lrow-sub">${esc(o.customerName)} · ${esc(itemsSummary(o))} · ${L('만료','Expires')} ${fmtDate(info.expires)}</div></div><div class="lrow-right"><span class="lrow-amt">${info.bucket==='upcoming'? 'D-'+info.to6 : (info.bucket==='due12'? 'D+'+Math.abs(daysBetween(info.due12,today)) : 'D+'+Math.abs(info.to6))}</span><button type="button" class="btn btn-sm btn-soft" data-act="warranty-msg" data-id="${o.id}">${L('안내 문구','Message')}</button></div></div>`).join('') : `<div class="empty"><b>${L('점검 도래 보증이 없어요','No warranty callbacks due')}</b></div>`}
       </section>
       <section class="card pad">
         <div class="list-head"><h3>${L('재시공 · 클레임 경고','Rework & claim alerts')}</h3></div>
-        ${claims.length? claims.slice(0,5).map(o=>`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${o.ticket}</span>${(o.tags||[]).includes('redo')?`<span class="pill tag-reclean">${L('재시공','Rework')}</span>`:''}${(o.tags||[]).includes('claim')?`<span class="pill tag-claim">${L('클레임','Claim')}</span>`:''}<span class="lrow-name">${esc(o.plate)}</span></div><div class="lrow-sub">${esc(o.claimNote||o.memo||'-')}</div></div><div class="lrow-right"><span class="lrow-amt" style="color:#b91c1c">${money(o.lossAmount||0)}</span><span class="totline">${L('손실','loss')}</span></div></div>`).join('') : `<div class="empty"><b>${L('이번 달 재시공·클레임이 없어요','No rework or claims this month')}</b>${L('건별 사유와 손실액을 기록해 두면 정산에서 빠지는 돈이 보여요.','Log each reason and loss so the settlement shows what you lost.')}</div>`}
+        ${claims.length? claims.slice(0,5).map(o=>`<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${o.ticket}</span>${(o.tags||[]).includes('redo')?`<span class="pill tag-reclean">${L('재시공','Rework')}</span>`:''}${(o.tags||[]).includes('claim')?`<span class="pill tag-claim">${L('클레임','Claim')}</span>`:''}<span class="lrow-name">${esc(o.plate)}</span></div><div class="lrow-sub">${esc(o.claimNote||o.memo||'-')}</div></div><div class="lrow-right"><span class="lrow-amt" style="color:#b91c1c">${money(o.lossAmount||0)}</span><span class="totline">${L('손실','loss')}</span></div></div>`).join('') : `<div class="empty"><b>${L('이번 달 재시공·클레임이 없어요','No rework or claims this month')}</b></div>`}
       </section>
     </div>
   </div>`;
@@ -1200,7 +1200,7 @@ function boardHTML(){
     return {st,list};
   });
   let h=`<div class="page-head">
-    <div><h1>${L('시공 · 출고 보드','Work & pickup board')}</h1><p>${L('카드를 누르면 상세·검수·결제·보증서가 열리고, 버튼 한 번으로 다음 단계로 넘겨요.','Tap a card for details, QC, payment and warranty. One tap moves it to the next stage.')}</p></div>
+    <div><h1>${L('시공 · 출고 보드','Work & pickup board')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="tab" data-v="intake">+ ${L('새 입고','New check-in')}</button>
   </div>`;
   h+=`<div class="board">`;
@@ -1251,7 +1251,7 @@ function warrantyHTML(){
   const rank={due12:0,due6:1,upcoming:2,expired:3,active:4};
   list=list.slice().sort((a,b)=>rank[a.info.bucket]-rank[b.info.bucket] || (a.info.to6-b.info.to6));
 
-  let h=`<div class="page-head"><div><h1>${L('전자 보증서 · 리터치 관리','Digital warranties & re-touch care')}</h1><p>${L('출고 완료 건을 전자 보증서로 발급하고, 6개월·1년 점검 도래 차량을 자동으로 모아요.','Issue a digital warranty for every completed job and auto-sort 6-month and 1-year check-ups.')}</p></div></div>`;
+  let h=`<div class="page-head"><div><h1>${L('전자 보증서 · 리터치 관리','Digital warranties & re-touch care')}</h1></div></div>`;
   h+=`<div class="u-sum">
     <div class="kpi"><div class="k-lbl">${L('발급된 보증서','Warranties issued')}</div><div class="k-val">${all.length}<small>${L('건','')}</small></div><div class="k-sub">${L(`유효 ${cnt('active')} · 만료 ${expired}`, 'active '+cnt('active')+' · expired '+expired)}</div></div>
     <div class="kpi acc-amber"><div class="k-lbl">${L('6개월 점검 도래','6-month checks due')}</div><div class="k-val">${due6+upcoming}<small>${L('대','')}</small></div><div class="k-sub">${L(`임박 ${upcoming} · 지남 ${due6}`, 'soon '+upcoming+' · passed '+due6)}</div></div>
@@ -1268,7 +1268,7 @@ function warrantyHTML(){
   }
 
   if(!list.length){
-    h+=`<div class="card pad"><div class="empty"><b>${L('해당하는 보증서가 없어요','No warranties in this view')}</b>${L('출고 완료 건에 전자 보증서를 발급하면 여기에 모여요.','Issue a digital warranty on a completed job and it will appear here.')}</div></div>`;
+    h+=`<div class="card pad"><div class="empty"><b>${L('해당하는 보증서가 없어요','No warranties in this view')}</b></div></div>`;
   } else {
     list.forEach(({o,info})=>{
       const w=info.w; const big=warrantyBig(info);
@@ -1319,10 +1319,10 @@ function customersHTML(){
   const unpaid=d.orders.filter(o=>balance(o)>0).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
   const unpaidSum=unpaid.reduce((a,o)=>a+balance(o),0);
 
-  let h=`<div class="page-head"><div><h1>${L('고객 · 차량 · 월정액','Customers · vehicles · passes')}</h1><p>${L('차량번호·고객명으로 찾고, 차량별 시공 이력·다회권 잔액·미수금을 한곳에서 정리해요.','Search by plate or name; see each vehicle\'s history, pass balance and outstanding payments in one place.')}</p></div>
+  let h=`<div class="page-head"><div><h1>${L('고객 · 차량 · 월정액','Customers · vehicles · passes')}</h1></div>
     <div class="quick-row" style="margin-top:0"><button type="button" class="btn btn-ghost" data-act="cust-new">+ ${L('고객 추가','Add customer')}</button><button type="button" class="btn btn-primary" data-act="pass-new">+ ${L('다회권 발급','New pass')}</button></div></div>`;
 
-  h+=`<div class="card pad" style="margin-bottom:14px"><div class="field"><span>${L('차량번호 · 고객명 · 연락처 검색','Search plate, customer name or phone')}</span><input id="custSearch" class="inp" value="${esc(q)}" placeholder="${L('예: 4521 · 김도현 · 7788','e.g. 4521, Kim or 7788')}" autocomplete="off"></div></div>`;
+  h+=`<div class="card pad" style="margin-bottom:14px"><div class="field"><span>${L('차량번호 · 고객명 · 연락처 검색','Search plate, customer name or phone')}</span><input id="custSearch" class="inp" value="${esc(q)}" autocomplete="off"></div></div>`;
   h+=`<div id="custList">${custListHTML(vehs,custs,d.vehicles.length,d.customers.length)}</div>`;
 
   // unpaid
@@ -1334,7 +1334,7 @@ function customersHTML(){
   // passes
   const passes=d.passes.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
   h+=`<div class="list-head" style="margin:20px 0 8px"><h3>${L('월정액 · 다회권 (세차 · 코팅 유지관리)','Passes & wash club')}</h3><button type="button" class="more" data-act="pass-new">+ ${L('다회권 발급','New pass')}</button></div>`;
-  if(!passes.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 다회권이 없어요','No passes yet')}</b>${L('세차·코팅 유지관리 다회권을 발급하면 여기서 1터치로 차감할 수 있어요.','Issue a wash or coating-care pass and deduct with one tap.')}</div></div>`;
+  if(!passes.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 다회권이 없어요','No passes yet')}</b></div></div>`;
   else {
     h+=`<div class="pgrid">`;
     passes.forEach(p=>{
@@ -1361,7 +1361,7 @@ function customersHTML(){
 }
 
 function custListHTML(vehs,custs,totalV,totalC){
-  if(!vehs.length && !custs.length) return `<div class="card pad"><div class="empty"><b>${L('검색 결과가 없어요','Nothing found')}</b>${L('차량번호 4자리나 고객명으로 다시 찾아보세요.','Try the last 4 digits of the plate or the customer name.')}</div></div>`;
+  if(!vehs.length && !custs.length) return `<div class="card pad"><div class="empty"><b>${L('검색 결과가 없어요','Nothing found')}</b></div></div>`;
   let h='';
   if(vehs.length){
     h+=`<div class="list-head" style="margin-bottom:8px"><h3>${L('차량','Vehicles')}</h3><span class="totline">${vehs.length} / ${totalV}</span></div><div class="cgrid">`;
@@ -1418,13 +1418,13 @@ function reportData(month){
 function reportHTML(){
   const month=state.ui.reportMonth||todayYmd().slice(0,7);
   const rd=reportData(month);
-  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1><p>${L('월별 매출·결제수단 비중·미수금·재시공 손실·환불을 A4 가로 한 장으로 인쇄하거나 PDF로 저장해요.','Monthly sales, payment mix, outstanding balances, rework loss and refunds — print on A4 landscape or save as PDF.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1></div></div>
   <div class="rep-bar no-print">
     <div class="month-nav"><button type="button" data-act="report-prev" aria-label="previous">‹</button><span class="month-lbl">${fmtMonth(month)}</span><button type="button" data-act="report-next" aria-label="next">›</button></div>
     <span style="flex:1"></span>
     <button type="button" class="btn btn-primary" data-act="report-print">${L('A4 인쇄 / PDF 저장','Print A4 / Save PDF')}</button>
   </div>
-  <p class="hint mobile-only no-print" style="margin:-4px 0 10px">${L('A4 미리보기는 좌우로 밀어서 볼 수 있어요. 인쇄하면 한 장에 맞게 출력돼요.','Swipe sideways to preview the A4 sheet. Printing fits it to one page.')}</p>
+  
   <div class="sheet-wrap">${reportSheetHTML(rd,false)}</div>`;
 }
 function reportSheetHTML(rd,forPrint){
@@ -1479,7 +1479,7 @@ function reportSheetHTML(rd,forPrint){
 /* ================= SETTINGS ================= */
 function settingsHTML(){
   const s=state.db.settings;
-  return `<div class="page-head"><div><h1>${L('설정 · 연동 안내','Settings & integrations')}</h1><p>${L('매장 정보, 보증 기본값, 관리 주의사항, 백업, 알림 방식 안내까지.','Store info, warranty defaults, care notes, backups and messaging guidance.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('설정 · 연동 안내','Settings & integrations')}</h1></div></div>
   <div class="set-grid">
     <div class="set-col">
       <section class="card pad">
@@ -1530,7 +1530,7 @@ function settingsHTML(){
       </div>
       <section class="card pad">
         <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
-        <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+        
         <div class="backup-row" style="margin-top:10px">
           <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>
           <label class="btn btn-ghost file-btn">${L('JSON 불러오기','Import JSON')}<input id="backupInput" type="file" accept="application/json,.json"></label>
@@ -1560,23 +1560,23 @@ function intakeHTML(){
   const side=SIDE[active];
   const sd=it.damage.sides[active];
   const totalMarks=SIDES.reduce((a,s)=>a+it.damage.sides[s.k].marks.length,0);
-  let h=`<div class="page-head"><div><h1>${L('새 입고 접수','New vehicle check-in')}</h1><p>${L('차량번호 4자리로 단골을 찾고, 6면 흠집 체크·사진·서명까지 — 카운터에서 10초면 끝나요.','Find a regular by the last 4 digits of the plate, tick the 6-side condition map, add photos and a signature — about 10 seconds.')}</p></div></div>
+  let h=`<div class="page-head"><div><h1>${L('새 입고 접수','New vehicle check-in')}</h1></div></div>
   <div class="intake-grid"><div class="intake-col">`;
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">1</span>${L('차량','Vehicle')}</div>
     <div class="field-2">
-      <label class="field"><span>${L('차량번호','Plate number')}</span><input id="inPlate" class="inp" value="${esc(it.plate)}" placeholder="${L('예: 31가 4521','e.g. 31가 4521')}" autocomplete="off"></label>
+      <label class="field"><span>${L('차량번호','Plate number')}</span><input id="inPlate" class="inp" value="${esc(it.plate)}" autocomplete="off"></label>
       <label class="field"><span>${L('주행거리 (km)','Mileage (km)')}</span><input id="inMileage" class="inp" inputmode="numeric" value="${esc(it.mileage)}" placeholder="18400"></label>
-      <label class="field"><span>${L('차종','Model')}</span><input id="inModel" class="inp" value="${esc(it.model)}" placeholder="${L('예: GV70','e.g. GV70')}" autocomplete="off"></label>
-      <label class="field"><span>${L('브랜드','Brand')}</span><input id="inBrand" class="inp" value="${esc(it.brand)}" placeholder="${L('예: 제네시스','e.g. Genesis')}"></label>
+      <label class="field"><span>${L('차종','Model')}</span><input id="inModel" class="inp" value="${esc(it.model)}" autocomplete="off"></label>
+      <label class="field"><span>${L('브랜드','Brand')}</span><input id="inBrand" class="inp" value="${esc(it.brand)}"></label>
     </div>
     <div id="vehSuggest" class="suggest"></div>
-    <p class="hint">${L('차량번호 뒤 4자리만 쳐도 단골 차량이 뜨고, 누르면 고객 정보와 흠집 이력이 자동으로 불러와져요.','Type just the last 4 digits and matching vehicles appear; tap one to fill the customer and its history.')}</p>
+    
   </section>`;
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">2</span>${L('고객','Customer')}</div>
     <div class="field-2">
-      <label class="field"><span>${L('성함','Name')}</span><input id="inName" class="inp" value="${esc(it.name)}" placeholder="${L('예: 김도현','e.g. Jane Kim')}" autocomplete="off"></label>
+      <label class="field"><span>${L('성함','Name')}</span><input id="inName" class="inp" value="${esc(it.name)}" autocomplete="off"></label>
       <label class="field"><span>${L('연락처','Phone')}</span><input id="inPhone" class="inp" inputmode="tel" value="${esc(it.phone)}" placeholder="010-0000-0000" autocomplete="off"></label>
     </div>
     <div id="custSuggest" class="suggest"></div>
@@ -1599,15 +1599,15 @@ function intakeHTML(){
     <div class="dmg-body">
       <div class="dmg-side-lbl">${L(side.ko,side.en)} · ${L('흠집 체크','Tick marks')}</div>
       <div class="chips">${side.marks.map(k=>`<button type="button" class="chip ${sd.marks.includes(k)?'on':''}" data-act="intake-mark" data-k="${k}">${markLabel(k)}</button>`).join('')}</div>
-      <label class="field mt"><span>${L(side.ko+' 메모 (위치·크기)','Note for '+side.en+' (where & size)')}</span><input id="inDamageMemo" class="inp" value="${esc(sd.memo)}" placeholder="${L('예: 앞범퍼 좌측 2cm 스크래치','e.g. 2cm scratch, front bumper left')}"></label>
+      <label class="field mt"><span>${L(side.ko+' 메모 (위치·크기)','Note for '+side.en+' (where & size)')}</span><input id="inDamageMemo" class="inp" value="${esc(sd.memo)}"></label>
     </div>
     ${totalMarks||it.memo?`<div class="dmg-sum"><span class="pill st-work">${L('기록된 흠집 '+totalMarks+'개',''+totalMarks+' mark(s) recorded')}</span>${SIDES.filter(s=>it.damage.sides[s.k].marks.length).map(s=>`<span class="pill st-paid">${L(s.ko,s.en)}: ${it.damage.sides[s.k].marks.map(markLabel).join('·')}</span>`).join('')}</div>`:''}
-    <label class="field mt"><span>${L('입고 메모 (고객 요청·주의사항)','Check-in note (requests & cautions)')}</span><textarea id="inMemo" class="inp" rows="2" placeholder="${L('예: 열선 주의, 기존 스크래치 폴리싱 제외','e.g. mind the defroster, do not polish the existing scratch')}">${esc(it.memo)}</textarea></label>
+    <label class="field mt"><span>${L('입고 메모 (고객 요청·주의사항)','Check-in note (requests & cautions)')}</span><textarea id="inMemo" class="inp" rows="2">${esc(it.memo)}</textarea></label>
   </section>`;
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">6</span>${L('사진 첨부 (최대 8장)','Photos (up to 8)')}</div>
     <div class="photo-row">${it.photos.map((p,i)=>`<div class="photo"><img src="${p}" alt=""><button type="button" data-act="intake-photo-del" data-i="${i}" aria-label="remove">×</button></div>`).join('')}${it.photos.length<8?`<label class="photo-add"><input id="photoInput" type="file" accept="image/*" capture="environment" multiple hidden><span class="plus">+</span><small>${L('촬영 / 첨부','Camera / file')}</small></label>`:''}</div>
-    <p class="hint">${L('사진은 자동으로 줄여서(최대 900px) 이 기기에만 저장해요.','Photos are resized (max 900px) and stored on this device only.')}</p>
+    
   </section>`;
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">7</span>${L('결제','Payment')}</div>
@@ -1632,7 +1632,7 @@ function intakeHTML(){
 
 function lineHTML(x,i){
   const c=x.key?CAT[x.key]:null;
-  return `<div class="line-wrap"><div class="line">${x.key?`<span class="line-name">${esc(itemName(x))}</span>`:`<input class="inp item-name-input" data-idx="${i}" value="${esc(x.ko)}" placeholder="${L('품목명','Item name')}">`}<div class="qty"><button type="button" data-act="intake-qty" data-i="${i}" data-d="-1" aria-label="minus">−</button><span>${x.qty}</span><button type="button" data-act="intake-qty" data-i="${i}" data-d="1" aria-label="plus">+</button></div><label class="unit"><input class="inp unit-input" data-idx="${i}" type="number" inputmode="numeric" value="${x.unit}"><span>${L('원','KRW')}</span></label><b class="line-tot" id="lineTot-${i}">${money(x.qty*x.unit)}</b><button type="button" class="line-del" data-act="intake-remove" data-i="${i}" aria-label="remove">×</button></div>${c&&c.film?`<div class="line-film"><input class="inp brand-input" data-idx="${i}" value="${esc(x.brand||'')}" placeholder="${L('브랜드 (예: LLumar)','Brand (e.g. LLumar)')}">${c.shade?`<select class="inp shade-select" data-idx="${i}" aria-label="shade">${SHADES.map(s=>`<option value="${s}" ${x.shade===s?'selected':''}>${s?s:L('농도 선택','Shade')}</option>`).join('')}</select>`:`<input class="inp" value="${L('유리막·PPF','Coating / PPF')}" disabled>`}<input class="inp lot-input" data-idx="${i}" value="${esc(x.lot||'')}" placeholder="${L('로트 / 시리얼','Lot / serial')}"></div>`:''}</div>`;
+  return `<div class="line-wrap"><div class="line">${x.key?`<span class="line-name">${esc(itemName(x))}</span>`:`<input class="inp item-name-input" data-idx="${i}" value="${esc(x.ko)}" placeholder="${L('품목명','Item name')}">`}<div class="qty"><button type="button" data-act="intake-qty" data-i="${i}" data-d="-1" aria-label="minus">−</button><span>${x.qty}</span><button type="button" data-act="intake-qty" data-i="${i}" data-d="1" aria-label="plus">+</button></div><label class="unit"><input class="inp unit-input" data-idx="${i}" type="number" inputmode="numeric" value="${x.unit}"><span>${L('원','KRW')}</span></label><b class="line-tot" id="lineTot-${i}">${money(x.qty*x.unit)}</b><button type="button" class="line-del" data-act="intake-remove" data-i="${i}" aria-label="remove">×</button></div>${c&&c.film?`<div class="line-film"><input class="inp brand-input" data-idx="${i}" value="${esc(x.brand||'')}">${c.shade?`<select class="inp shade-select" data-idx="${i}" aria-label="shade">${SHADES.map(s=>`<option value="${s}" ${x.shade===s?'selected':''}>${s?s:L('농도 선택','Shade')}</option>`).join('')}</select>`:`<input class="inp" value="${L('유리막·PPF','Coating / PPF')}" disabled>`}<input class="inp lot-input" data-idx="${i}" value="${esc(x.lot||'')}" placeholder="${L('로트 / 시리얼','Lot / serial')}"></div>`:''}</div>`;
 }
 
 /* ============================================================
@@ -1719,7 +1719,7 @@ function orderModalHTML(id){
   h+=`</div>`;
 
   h+=`<div class="m-sec"><h4>${L('재시공 · 클레임 기록','Rework / claim log')}</h4><div class="tag-btns"><button type="button" class="tag-btn reclean ${(o.tags||[]).includes('redo')?'on':''}" data-act="order-tag" data-id="${o.id}" data-tag="redo">${L('재시공','Rework')}</button><button type="button" class="tag-btn claim ${(o.tags||[]).includes('claim')?'on':''}" data-act="order-tag" data-id="${o.id}" data-tag="claim">${L('클레임','Claim')}</button></div>
-    <label class="field" style="margin-top:8px"><span>${L('사유','Reason')}</span><input id="orderClaimNote" class="inp" value="${esc(o.claimNote||'')}" placeholder="${L('예: 측후면 먼지 유입 2곳 — 재시공 1회','e.g. dust in rear film, 2 spots — redo once')}"></label>
+    <label class="field" style="margin-top:8px"><span>${L('사유','Reason')}</span><input id="orderClaimNote" class="inp" value="${esc(o.claimNote||'')}"></label>
     <label class="field" style="margin-top:8px"><span>${L('손실액 (재료비 + 인건비)','Loss amount (materials + labour)')}</span><input id="orderLoss" class="inp" type="number" inputmode="numeric" value="${o.lossAmount||''}" placeholder="120000"></label></div>`;
 
   if(o.history&&o.history.length){
@@ -1746,7 +1746,7 @@ function msgModalHTML(m){
   let h=`<div class="m-head"><div><h3>${titles[st]||''}</h3><div class="sub">${o.ticket} · ${esc(o.plate)} · ${esc(o.customerName)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>`;
   if(stages.length>1) h+=`<div class="stage-tabs">${stages.map(v=>`<button type="button" class="chip ${st===v?'on':''}" data-act="msg-stage" data-v="${v}">${titles[v]||v}</button>`).join('')}</div>`;
   h+=`<textarea id="msgText" class="msg-box" readonly>${esc(text)}</textarea>`;
-  h+=`<p class="hint">${state.lang==='ko'? '복사해서 카카오톡·문자에 붙여넣으세요. (외부 유료 API 없이 0원 운영)' : 'Copy and paste into Email, WhatsApp or SMS. (No paid API needed.)'}</p>`;
+  h+=``;
   h+=`<div class="m-actions"><button type="button" class="btn btn-primary" data-act="msg-copy">${L('문구 복사','Copy message')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
   return h;
 }
@@ -1866,9 +1866,9 @@ function custModalHTML(id){
 }
 function newCustModalHTML(){
   return `<div class="m-head"><div><h3>${L('고객 추가','Add customer')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
-  <label class="field"><span>${L('성함','Name')}</span><input id="ncName" class="inp" placeholder="${L('예: 김도현','e.g. Jane Kim')}"></label>
+  <label class="field"><span>${L('성함','Name')}</span><input id="ncName" class="inp"></label>
   <label class="field" style="margin-top:10px"><span>${L('연락처','Phone')}</span><input id="ncPhone" class="inp" inputmode="tel" placeholder="010-0000-0000"></label>
-  <label class="field" style="margin-top:10px"><span>${L('메모','Note')}</span><textarea id="ncMemo" class="inp" rows="2" placeholder="${L('예: 손세차만, 썬팅 30/15 선호','e.g. hand wash only, tint 30/15')}"></textarea></label>
+  <label class="field" style="margin-top:10px"><span>${L('메모','Note')}</span><textarea id="ncMemo" class="inp" rows="2"></textarea></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="cust-save">${L('저장','Save')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
 function passModalHTML(){
@@ -1878,7 +1878,7 @@ function passModalHTML(){
   <div class="m-sec"><label class="field"><span>${L('고객','Customer')}</span><select id="passCust" class="inp">${d.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('')}</select></label></div>
   <div class="m-sec"><label class="field"><span>${L('차량 (선택)','Vehicle (optional)')}</span><select id="passVeh" class="inp"><option value="">${L('선택 없음','None')}</option>${d.vehicles.map(v=>{ const c=findCustomer(v.customerId); return `<option value="${v.id}">${esc(v.plate)} · ${esc(v.model)}${c?' · '+esc(c.name):''}</option>`; }).join('')}</select></label></div>
   <div class="m-sec"><div class="seg">${[['count',L('횟수권','Count pass')],['amount',L('금액권','Credit pass')]].map(([v,l])=>`<button type="button" class="${pt===v?'on':''}" data-act="pass-type" data-v="${v}">${l}</button>`).join('')}</div></div>
-  <div class="m-sec"><label class="field"><span>${L('다회권 이름','Pass name')}</span><input id="passName" class="inp" placeholder="${pt==='count'?L('예: 손세차 10회권','e.g. Hand wash 10-pack'):L('예: 세차 금액권','e.g. Wash credit')}"></label></div>
+  <div class="m-sec"><label class="field"><span>${L('다회권 이름','Pass name')}</span><input id="passName" class="inp"></label></div>
   <div class="field-2" style="margin-top:10px"><label class="field"><span>${pt==='count'?L('총 횟수','Total uses'):L('총 금액 (원)','Total credit (KRW)')}</span><input id="passTotal" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'10':'200000'}"></label><label class="field"><span>${L('판매가 (원)','Sale price (KRW)')}</span><input id="passPrice" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'270000':'200000'}"></label></div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="pass-save">${L('발급하기','Issue pass')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
@@ -1894,7 +1894,7 @@ function refundModalHTML(id){
   const o=findOrder(id); if(!o) return '';
   return `<div class="m-head"><div><h3>${L('환불 처리','Record refund')}</h3><div class="sub">${o.ticket} · ${esc(o.plate)} · ${L('수납액','Paid')} ${money(o.paid||0)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <label class="field"><span>${L('환불 금액 (원)','Refund amount (KRW)')}</span><input id="refundAmt" class="inp" type="number" inputmode="numeric" value="${o.paid||0}"></label>
-  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp" placeholder="${L('예: 유리막 얼룩 — 부분 환불','e.g. coating streaks — partial refund')}"></label>
+  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp"></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="refund-save" data-id="${o.id}">${L('환불 저장','Save refund')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
 

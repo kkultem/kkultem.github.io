@@ -1184,7 +1184,7 @@ function todayHTML(){
   const passLeftTotal=passes.reduce((a,p)=>a+passValueLeft(p),0);
 
   let h=`<div class="page-head">
-    <div><h1>${L('오늘 현황','Today at a glance')}</h1><p>${L('오늘 예약·예약금·회원권·리터치 도래까지 한눈에 봐요.','Today\'s bookings, deposits, passes and refill reminders at a glance.')}</p></div>
+    <div><h1>${L('오늘 현황','Today at a glance')}</h1></div>
     <div class="quick-row">
       <button type="button" class="btn btn-primary" data-act="booking-new">+ ${L('새 예약','New booking')}</button>
       <button type="button" class="btn btn-ghost" data-act="tab" data-v="passes">${L('회원권','Passes')}</button>
@@ -1219,12 +1219,12 @@ function todayHTML(){
   h+=`<div class="dash-grid"><div class="dash-col">
     <section class="card pad">
       <div class="list-head"><h3>${L('오늘 예약 시간표','Today\'s schedule')}</h3><button type="button" class="more" data-act="tab" data-v="bookings">${L('예약 전체 →','All bookings →')}</button></div>
-      ${todayList.length? todayList.map(b=>todayRowHTML(b)).join('') : `<div class="empty"><b>${L('오늘 예약이 없어요','No bookings today')}</b>${L('새 예약을 접수해 보세요.','Add a new booking to get started.')}</div>`}
+      ${todayList.length? todayList.map(b=>todayRowHTML(b)).join('') : `<div class="empty"><b>${L('오늘 예약이 없어요','No bookings today')}</b></div>`}
     </section>
   </div><div class="dash-col">
     <section class="card pad">
       <div class="list-head"><h3>${L('리터치 · 재방문 도래','Refill & revisit due')}</h3><button type="button" class="more" data-act="tab" data-v="bookings">${L('고객 보기 →','Customers →')}</button></div>
-      ${dueList.length? dueList.slice(0,5).map(({b,kind,due,diff})=>`<div class="lrow" data-act="booking-open" data-id="${b.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(b.customerName)}</span><span class="pill st-pink">${L(KIND_LBL[kind].ko,KIND_LBL[kind].en)}</span></div><div class="lrow-sub">${L('마지막 시술','Last visit')} ${fmtDate(b.date,false)} · ${esc(itemsSummary(b))}</div></div><div class="lrow-right"><span class="lrow-amt" style="font-size:12.5px;color:${diff<0?'#b91c1c':'var(--amber)'}">${diff<0? L(diff*-1+'일 지남', Math.abs(diff)+'d over') : diff===0? L('오늘 도래','Due today') : 'D-'+diff}</span><button type="button" class="btn btn-sm btn-soft" data-act="booking-msg" data-id="${b.id}" data-stage="rebook">${L('안내 문구','Message')}</button></div></div>`).join('') : `<div class="empty"><b>${L('리터치 도래 고객이 없어요','No refills due')}</b>${L('속눈썹 3주·네일 4주 뒤 자동으로 모여요.','Lash (3 wks) and nails (4 wks) appear here automatically.')}</div>`}
+      ${dueList.length? dueList.slice(0,5).map(({b,kind,due,diff})=>`<div class="lrow" data-act="booking-open" data-id="${b.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(b.customerName)}</span><span class="pill st-pink">${L(KIND_LBL[kind].ko,KIND_LBL[kind].en)}</span></div><div class="lrow-sub">${L('마지막 시술','Last visit')} ${fmtDate(b.date,false)} · ${esc(itemsSummary(b))}</div></div><div class="lrow-right"><span class="lrow-amt" style="font-size:12.5px;color:${diff<0?'#b91c1c':'var(--amber)'}">${diff<0? L(diff*-1+'일 지남', Math.abs(diff)+'d over') : diff===0? L('오늘 도래','Due today') : 'D-'+diff}</span><button type="button" class="btn btn-sm btn-soft" data-act="booking-msg" data-id="${b.id}" data-stage="rebook">${L('안내 문구','Message')}</button></div></div>`).join('') : `<div class="empty"><b>${L('리터치 도래 고객이 없어요','No refills due')}</b></div>`}
     </section>
     <section class="card pad">
       <div class="list-head"><h3>${L('만료 임박 · 만료 회원권','Passes expiring')}</h3><button type="button" class="more" data-act="tab" data-v="passes">${L('회원권 관리 →','Passes →')}</button></div>
@@ -1265,15 +1265,15 @@ function bookingsHTML(){
   const cnt=f2=>{ let l=all; if(f2==='upcoming') l=l.filter(b=>b.date>=T && ['booked','arrived'].includes(b.status)); else if(f2==='past') l=l.filter(b=>b.status==='done'); else if(f2==='lost') l=l.filter(b=>['noshow','cancelled'].includes(b.status)); return l.length; };
   const filters=[['upcoming',L('다가오는 예약','Upcoming')],['past',L('완료','Done')],['lost',L('노쇼·취소','No-show / cancel')],['all',L('전체','All')]];
 
-  let h=`<div class="page-head"><div><h1>${L('예약 · 시술 차트','Bookings & treatment charts')}</h1><p>${L('예약금 입금 여부·노쇼 이력·리마인드 문구까지 한곳에서 정리해요.','Deposits, no-show history and reminder messages in one place.')}</p></div>
+  let h=`<div class="page-head"><div><h1>${L('예약 · 시술 차트','Bookings & treatment charts')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="booking-new">+ ${L('새 예약','New booking')}</button></div>`;
-  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객명 · 연락처 · 예약번호 · 시술 검색','Search name, phone, booking no. or treatment')}</span><input id="bSearch" class="inp" value="${esc(state.ui.bSearch||'')}" placeholder="${L('예: 김서연 · 7788 · BT- · 속눈썹','e.g. Kim, 7788, BT-, lash')}" autocomplete="off"></div></div>`;
+  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객명 · 연락처 · 예약번호 · 시술 검색','Search name, phone, booking no. or treatment')}</span><input id="bSearch" class="inp" value="${esc(state.ui.bSearch||'')}" autocomplete="off"></div></div>`;
   h+=`<div class="chips" style="margin-bottom:12px">${filters.map(([v,l])=>`<button type="button" class="chip sm ${f===v?'on':''}" data-act="booking-filter" data-v="${v}">${l} <b style="font-size:11px;opacity:.7">${cnt(v)}</b></button>`).join('')}</div>`;
   h+=`<div id="bookingList">${bookingListHTML(list)}</div>`;
   return h;
 }
 function bookingListHTML(list){
-  if(!list.length) return `<div class="card pad"><div class="empty"><b>${L('예약이 없어요','No bookings here')}</b>${L('새 예약을 접수해 보세요.','Add a new booking.')}</div></div>`;
+  if(!list.length) return `<div class="card pad"><div class="empty"><b>${L('예약이 없어요','No bookings here')}</b></div></div>`;
   let h=''; let lastDate='';
   list.forEach(b=>{
     if(b.date!==lastDate){ lastDate=b.date; const rel=b.date===todayYmd()?L(' · 오늘',' · today'): b.date===addDays(todayYmd(),1)?L(' · 내일',' · tomorrow'):''; h+=`<div class="day-sep"><span>${fmtDate(b.date)}${rel}</span><i></i></div>`; }
@@ -1314,18 +1314,18 @@ function bookingFormHTML(){
   const total=Math.max(0, sub-(d.discount||0));
   const cust = d.custId? findCustomer(d.custId):null;
   const stats = d.custId || normPhone(d.phone).length>=4 ? noShowStats({customerId:d.custId||'', customerPhone:d.phone||''}) : {noshow:0,daycancel:0};
-  let h=`<div class="page-head"><div><h1>${L('새 예약 접수','New booking')}</h1><p>${L('고객·시술·예약금·차트·사전 동의·서명까지 — 카운터에서 1분이면 끝나요.','Customer, service, deposit, chart, consent and signature — about a minute at the counter.')}</p></div>
+  let h=`<div class="page-head"><div><h1>${L('새 예약 접수','New booking')}</h1></div>
     <button type="button" class="btn btn-ghost" data-act="booking-new-cancel">← ${L('예약 목록','Back to list')}</button></div>
   <div class="intake-grid"><div class="intake-col">`;
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">1</span>${L('고객','Customer')}</div>
     <div class="field-2">
-      <label class="field"><span>${L('성함','Name')}</span><input id="dName" class="inp" value="${esc(d.name)}" placeholder="${L('예: 김서연','e.g. Jane Kim')}" autocomplete="off"></label>
+      <label class="field"><span>${L('성함','Name')}</span><input id="dName" class="inp" value="${esc(d.name)}" autocomplete="off"></label>
       <label class="field"><span>${L('연락처','Phone')}</span><input id="dPhone" class="inp" inputmode="tel" value="${esc(d.phone)}" placeholder="010-0000-0000" autocomplete="off"></label>
     </div>
     <div id="custSuggest" class="suggest"></div>
     ${(cust||stats.noshow||stats.daycancel)?`<div class="chips" style="margin-top:8px">${cust?`<span class="pill st-pink">${L('단골','Regular')} · ${L('이용','visits')} ${state.db.bookings.filter(b=>b.customerId===cust.id&&b.status==='done').length}${L('회','')}</span>`:''}${noShowBadges(stats)}${cust&&cust.allergies?`<span class="pill st-unpaid">${L('알레르기','Allergy')}: ${esc(cust.allergies)}</span>`:''}${cust&&cust.memo?`<span class="pill st-paid">${esc(cust.memo)}</span>`:''}</div>`:''}
-    <p class="hint">${L('이름이나 연락처 일부를 치면 단골 고객이 뜨고, 누르면 알레르기·메모·노쇼 이력이 자동으로 불러와져요.','Type part of a name or phone and regulars appear; tap one to load allergies, notes and no-show history.')}</p>
+    
   </section>`;
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">2</span>${L('예약 날짜 · 시간','Date & time')}</div>
@@ -1333,7 +1333,7 @@ function bookingFormHTML(){
     <div class="field-3">
       <label class="field"><span>${L('날짜','Date')}</span><input id="dDate" type="date" class="inp" value="${d.date}"></label>
       <label class="field"><span>${L('시간','Time')}</span><input id="dTime" type="time" class="inp" value="${d.time}"></label>
-      <label class="field"><span>${L('예약 메모','Booking note')}</span><input id="dMemo" class="inp" value="${esc(d.memo)}" placeholder="${L('예: 리터치 · 패치 먼저','e.g. refill, patch first')}"></label>
+      <label class="field"><span>${L('예약 메모','Booking note')}</span><input id="dMemo" class="inp" value="${esc(d.memo)}"></label>
     </div>
   </section>`;
 
@@ -1357,7 +1357,7 @@ function bookingFormHTML(){
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">6</span>${L('시술 전 사진 (최대 4장)','Before photos (up to 4)')}</div>
     <div class="photo-row">${d.beforePhotos.map((p,i)=>`<div class="photo"><img src="${p}" alt=""><button type="button" data-act="draft-photo-del" data-i="${i}" aria-label="remove">×</button></div>`).join('')}${d.beforePhotos.length<4?`<label class="photo-add"><input id="photoInput" type="file" accept="image/*" capture="environment" multiple hidden><span class="plus">+</span><small>${L('촬영 / 첨부','Camera / file')}</small></label>`:''}</div>
-    <p class="hint">${L('사진은 자동으로 줄여서(최대 900px) 이 기기에만 저장해요.','Photos are resized (max 900px) and stored on this device only.')}</p>
+    
   </section>`;
 
   h+=`<section class="card pad"><div class="sec-title"><span class="step">7</span>${L('예약금 · 결제','Deposit & payment')}</div>
@@ -1422,11 +1422,11 @@ function chartEditorHTML(ch){
 function healthEditorHTML(h){
   const patch=h.patch||'na';
   return `<div class="chart-grid">
-    <label class="field full"><span>${L('알레르기 (제품·접착제·왁스·아크릴 등)','Allergies (products, adhesive, wax, acrylic…)')}</span><input class="inp" data-h="allergies" value="${esc(h.allergies||'')}" placeholder="${L('없음 / 예: 아크릴 알레르기','None / e.g. acrylic allergy')}"></label>
+    <label class="field full"><span>${L('알레르기 (제품·접착제·왁스·아크릴 등)','Allergies (products, adhesive, wax, acrylic…)')}</span><input class="inp" data-h="allergies" value="${esc(h.allergies||'')}"></label>
     <div class="field full"><span class="chart-lbl">${L('패치테스트','Patch test')}</span><div class="seg sm">${PATCH_OPTS.map(([v,ko,en])=>`<button type="button" class="${patch===v?'on':''}" data-act="health-patch" data-v="${v}">${L(ko,en)}</button>`).join('')}</div></div>
     <label class="field"><span>${L('패치테스트 날짜','Patch test date')}</span><input type="date" class="inp" data-h="patchDate" value="${esc(h.patchDate||'')}"></label>
     <label class="field"><span>${L('복용약 (이소트레티노인·항응고제 등)','Medications (isotretinoin, blood thinners…)')}</span><input class="inp" data-h="meds" value="${esc(h.meds||'')}" placeholder="${L('없음','None')}"></label>
-    <label class="field full"><span>${L('피부·두피·손톱 상태 메모','Skin · scalp · nail condition note')}</span><input class="inp" data-h="skinNote" value="${esc(h.skinNote||'')}" placeholder="${L('예: 민감성 · 붉어짐 · 상처 있음','e.g. sensitive, redness, broken skin')}"></label>
+    <label class="field full"><span>${L('피부·두피·손톱 상태 메모','Skin · scalp · nail condition note')}</span><input class="inp" data-h="skinNote" value="${esc(h.skinNote||'')}"></label>
     <label class="check full"><input type="checkbox" data-h-check="pregnant" ${h.pregnant?'checked':''}><span>${L('임신 중이거나 수유 중입니다','Pregnant or breastfeeding')}</span></label>
   </div>`;
 }
@@ -1446,12 +1446,12 @@ function passesHTML(){
   const unpaid=unpaidList(); const unpaidSum=unpaid.reduce((a,b)=>a+balance(b),0);
   const T=todayYmd();
 
-  let h=`<div class="page-head"><div><h1>${L('회원권 · 고객','Passes & customers')}</h1><p>${L('횟수권·금액권 잔여와 유효기간을 관리하고, 1터치 차감·환불 위약금 자동 계산까지.','Track uses, credit and expiry; one-tap deduction and automatic refund calculations.')}</p></div>
+  let h=`<div class="page-head"><div><h1>${L('회원권 · 고객','Passes & customers')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-ghost" data-act="cust-new">+ ${L('고객 추가','Add customer')}</button><button type="button" class="btn btn-primary" data-act="pass-new">+ ${L('회원권 발급','New pass')}</button></div></div>`;
 
   // passes
   h+=`<div class="list-head" style="margin:0 0 8px"><h3>${L('회원권 · 정액권 · 다회권','Memberships · credit · multi-use passes')}</h3><span class="totline">${passes.length}${L('장','')}</span></div>`;
-  if(!passes.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 회원권이 없어요','No passes yet')}</b>${L('회원권을 발급하면 여기서 1터치로 차감·환불 계산을 할 수 있어요.','Issue a pass and deduct or calculate refunds in one tap.')}</div></div>`;
+  if(!passes.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 회원권이 없어요','No passes yet')}</b></div></div>`;
   else {
     h+=`<div class="pgrid">`;
     passes.forEach(p=>{
@@ -1483,7 +1483,7 @@ function passesHTML(){
 
   // customers
   h+=`<div class="list-head" style="margin:20px 0 8px"><h3>${L('고객','Customers')}</h3><span class="totline">${custs.length} / ${d.customers.length}</span></div>`;
-  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객명 · 연락처 · 메모 검색','Search name, phone or note')}</span><input id="custSearch" class="inp" value="${esc(q)}" placeholder="${L('예: 김서연 · 7788 · 속눈썹','e.g. Kim, 7788, lash')}" autocomplete="off"></div></div>`;
+  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객명 · 연락처 · 메모 검색','Search name, phone or note')}</span><input id="custSearch" class="inp" value="${esc(q)}" autocomplete="off"></div></div>`;
   h+=`<div id="custList">${custListHTML(custs,d.customers.length)}</div>`;
   return h;
 }
@@ -1540,13 +1540,13 @@ function reportData(month){
 function reportHTML(){
   const month=state.ui.reportMonth||todayYmd().slice(0,7);
   const rd=reportData(month);
-  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1><p>${L('월별 수납·결제수단(카·앱·입·현)·노쇼 손실·미수금·환불을 A4 가로 한 장으로 인쇄하거나 PDF로 저장해요.','Monthly payments (Card · App · Transfer · Cash), no-show loss, outstanding and refunds — print on A4 landscape or save as PDF.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1></div></div>
   <div class="rep-bar no-print">
     <div class="month-nav"><button type="button" data-act="report-prev" aria-label="previous">‹</button><span class="month-lbl">${fmtMonth(month)}</span><button type="button" data-act="report-next" aria-label="next">›</button></div>
     <span style="flex:1"></span>
     <button type="button" class="btn btn-primary" data-act="report-print">${L('A4 인쇄 / PDF 저장','Print A4 / Save PDF')}</button>
   </div>
-  <p class="hint mobile-only no-print" style="margin:-4px 0 10px">${L('A4 미리보기는 좌우로 밀어서 볼 수 있어요. 인쇄하면 한 장에 맞게 출력돼요.','Swipe sideways to preview the A4 sheet. Printing fits it to one page.')}</p>
+  
   <div class="sheet-wrap">${reportSheetHTML(rd,false)}</div>`;
 }
 function reportSheetHTML(rd,forPrint){
@@ -1756,7 +1756,7 @@ function msgModalHTML(m){
   let h=`<div class="m-head"><div><h3>${L(t[0],t[1])}</h3><div class="sub">${b.no} · ${esc(b.customerName)} · ${fmtDate(b.date,false)} ${fmtTimeLabel(b.time)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>`;
   h+=`<div class="stage-tabs">${stages.map(v=>`<button type="button" class="chip sm ${st===v?'on':''}" data-act="msg-stage" data-v="${v}">${L(MSG_TITLES[v][0],MSG_TITLES[v][1])}</button>`).join('')}</div>`;
   h+=`<textarea id="msgText" class="msg-box" readonly>${esc(text)}</textarea>`;
-  h+=`<p class="hint">${state.lang==='ko'? '복사해서 카카오톡·문자·알림톡에 붙여넣으세요. (외부 유료 API 없이 0원 운영)' : 'Copy and paste into Email, WhatsApp or SMS. (No paid API needed.)'}</p>`;
+  h+=``;
   h+=`<div class="m-actions"><button type="button" class="btn btn-primary" data-act="msg-copy">${L('문구 복사','Copy message')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
   return h;
 }
@@ -1803,7 +1803,7 @@ function refundModalHTML(id){
   const b=findBooking(id); if(!b) return '';
   return `<div class="m-head"><div><h3>${L('환불 처리','Record refund')}</h3><div class="sub">${b.no} · ${esc(b.customerName)} · ${L('수납액','Paid')} ${money(b.paid||0)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <label class="field"><span>${L('환불 금액 (원)','Refund amount (KRW)')}</span><input id="refundAmt" class="inp" type="number" inputmode="numeric" value="${b.paid||0}"></label>
-  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp" placeholder="${L('예: 젤 제거 중 손톱 손상 — 부분 환불','e.g. nail damage during removal — partial refund')}"></label>
+  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp"></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="refund-save" data-id="${b.id}">${L('환불 저장','Save refund')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
 
@@ -1813,7 +1813,7 @@ function passModalHTML(){
   return `<div class="m-head"><div><h3>${L('회원권 · 정액권 발급','Issue a pass')}</h3><div class="sub">${L('횟수권은 1회씩, 금액권은 금액으로 차감돼요.','Count passes deduct 1 use; credit passes deduct an amount.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec" style="margin-top:0"><label class="field"><span>${L('고객','Customer')}</span><select id="passCust" class="inp">${d.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('')}</select></label></div>
   <div class="m-sec"><div class="seg">${[['count',L('횟수권','Count pass')],['amount',L('금액권','Credit pass')]].map(([v,l])=>`<button type="button" class="${pt===v?'on':''}" data-act="pass-type" data-v="${v}">${l}</button>`).join('')}</div></div>
-  <div class="m-sec"><label class="field"><span>${L('회원권 이름','Pass name')}</span><input id="passName" class="inp" placeholder="${pt==='count'?L('예: 속눈썹 연장 10회권','e.g. Lash 10-pack'):L('예: 피부관리 금액권','e.g. Facial credit')}"></label></div>
+  <div class="m-sec"><label class="field"><span>${L('회원권 이름','Pass name')}</span><input id="passName" class="inp"></label></div>
   <div class="field-2" style="margin-top:10px"><label class="field"><span>${pt==='count'?L('총 횟수','Total uses'):L('총 금액 (원)','Total credit (KRW)')}</span><input id="passTotal" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'10':'300000'}"></label><label class="field"><span>${L('판매가 (원)','Sale price (KRW)')}</span><input id="passPrice" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'450000':'300000'}"></label></div>
   <div class="field-2" style="margin-top:10px"><label class="field"><span>${L('시작일','Start date')}</span><input id="passStart" type="date" class="inp" value="${T}"></label><label class="field"><span>${L('유효기간','Valid for')}</span><select id="passMonths" class="inp"><option value="6">${L('6개월','6 months')}</option><option value="12" selected>${L('12개월','12 months')}</option><option value="24">${L('24개월','24 months')}</option></select></label></div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="pass-save">${L('발급하기','Issue pass')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
@@ -1853,17 +1853,17 @@ function custModalHTML(id){
   const ns=noShowStats({customerId:id});
   return `<div class="m-head"><div><h3>${esc(c.name)}</h3><div class="sub">${esc(c.phone||'')} · ${L('완료 '+bs.filter(b=>b.status==='done').length+'회 · 누적 '+money(spend), bs.filter(b=>b.status==='done').length+' visits · '+money(spend))}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="chips" style="margin-bottom:8px">${noShowBadges(ns)}${c.allergies?`<span class="pill st-unpaid">${L('알레르기','Allergy')}: ${esc(c.allergies)}</span>`:''}</div>
-  <div class="m-sec" style="margin-top:0"><div class="field-2"><label class="field"><span>${L('알레르기 · 주의사항','Allergies · cautions')}</span><input id="custAllergies" class="inp" value="${esc(c.allergies||'')}" placeholder="${L('예: 아크릴 알레르기','e.g. acrylic allergy')}"></label><label class="field"><span>${L('단골 메모','Regular\'s note')}</span><input id="custMemo" class="inp" value="${esc(c.memo||'')}" placeholder="${L('예: 무광 선호, 3주 리터치','e.g. matte, 3-week refill')}"></label></div><div style="margin-top:7px"><button type="button" class="btn btn-soft btn-sm" data-act="cust-memo-save" data-id="${c.id}">${L('메모 저장','Save notes')}</button></div></div>
+  <div class="m-sec" style="margin-top:0"><div class="field-2"><label class="field"><span>${L('알레르기 · 주의사항','Allergies · cautions')}</span><input id="custAllergies" class="inp" value="${esc(c.allergies||'')}"></label><label class="field"><span>${L('단골 메모','Regular\'s note')}</span><input id="custMemo" class="inp" value="${esc(c.memo||'')}"></label></div><div style="margin-top:7px"><button type="button" class="btn btn-soft btn-sm" data-act="cust-memo-save" data-id="${c.id}">${L('메모 저장','Save notes')}</button></div></div>
   ${ps.length?`<div class="m-sec"><h4>${L('회원권','Passes')}</h4>${ps.map(p=>{ const st=passStatus(p); return `<div class="tot-row" style="font-size:13px;display:flex;justify-content:space-between;padding:4px 0;gap:8px"><span>${esc(p.name)} <span class="pill ${passStatusCls(st)}">${passStatusLabel(st)}</span></span><b>${p.type==='count'? p.remaining+' / '+p.totalCount+L('회',' uses') : money(p.remainingAmount)+' / '+money(p.amount)}</b></div>`; }).join('')}</div>`:''}
   <div class="m-sec"><h4>${L('시술 이력','Booking history')}</h4>${bs.length? bs.map(b=>`<div class="lrow" data-act="booking-open" data-id="${b.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${fmtDate(b.date,false)} ${b.time}</span>${statusPill(b.status)}${b.chart.kind?`<span class="pill st-pink">${L(KIND_LBL[b.chart.kind].ko,KIND_LBL[b.chart.kind].en)}</span>`:''}</div><div class="lrow-sub">${esc(itemsSummary(b))}${chartRows(b.chart).length?' · '+esc(chartRows(b.chart).map(r=>r.value).slice(0,2).join(' · ')):''}</div></div><div class="lrow-right"><span class="lrow-amt">${money(b.total)}</span></div></div>`).join('') : `<div class="empty">${L('이력 없음','No bookings yet')}</div>`}</div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="cust-booking" data-id="${c.id}">${L('이 고객으로 새 예약','New booking for this customer')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
 }
 function newCustModalHTML(){
   return `<div class="m-head"><div><h3>${L('고객 추가','Add customer')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
-  <label class="field"><span>${L('성함','Name')}</span><input id="ncName" class="inp" placeholder="${L('예: 김서연','e.g. Jane Kim')}"></label>
+  <label class="field"><span>${L('성함','Name')}</span><input id="ncName" class="inp"></label>
   <label class="field" style="margin-top:10px"><span>${L('연락처','Phone')}</span><input id="ncPhone" class="inp" inputmode="tel" placeholder="010-0000-0000"></label>
-  <label class="field" style="margin-top:10px"><span>${L('알레르기 · 주의사항','Allergies · cautions')}</span><input id="ncAllergies" class="inp" placeholder="${L('없음 / 예: 아크릴 알레르기','None / e.g. acrylic allergy')}"></label>
-  <label class="field" style="margin-top:10px"><span>${L('메모','Note')}</span><textarea id="ncMemo" class="inp" rows="2" placeholder="${L('예: 무광 선호, 3주 리터치','e.g. matte finish, 3-week refill')}"></textarea></label>
+  <label class="field" style="margin-top:10px"><span>${L('알레르기 · 주의사항','Allergies · cautions')}</span><input id="ncAllergies" class="inp"></label>
+  <label class="field" style="margin-top:10px"><span>${L('메모','Note')}</span><textarea id="ncMemo" class="inp" rows="2"></textarea></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="cust-save">${L('저장','Save')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
 
@@ -1917,7 +1917,7 @@ function settingsModalHTML(){
       </div>
       <section class="card pad">
         <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
-        <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+        
         <p class="hint" style="margin-top:4px"><b>${L('마지막 백업: ', 'Last backup: ')}</b>${s.lastBackupAt? esc(fmtDateTime(s.lastBackupAt)) : L('아직 없음', 'none yet')}</p>
         <div class="backup-row" style="margin-top:10px">
           <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>

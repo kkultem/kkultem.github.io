@@ -1728,7 +1728,7 @@ function ordersHTML(){
     const cards=items.length? items.map(orderCardHTML).join('') : `<div class="ocol-empty">${L('이 단계에 주문이 없어요','No orders at this stage')}</div>`;
     return `<section class="ocol st-${s.id}" data-ocol="${s.id}"><div class="ocol-head"><span class="ocol-name">${esc(L(s.ko,s.en))}</span><span class="rcnt">${items.length}</span></div><div class="ocol-body">${cards}</div></section>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${L('주문·출고·CS 보드','Orders · shipping · CS board')}</h1><p>${L('주문 카드에서 상태(<b>신규주문 → 포장/발송준비 → 배송중 → 구매확정 → 교환/반품요청 → 검수/회수 → 완료/취소</b>)를 원탭하고, <b>출고지연·CS긴급·반품귀책미정</b> 배지로 먼저 처리할 주문을 찾아요','Tap a card’s status (<b>New → Packing → Shipped → Confirmed → Return requested → Inspecting → Done / cancelled</b>) and spot <b>late shipping, urgent CS and undecided bearer</b> with badges')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('주문·출고·CS 보드','Orders · shipping · CS board')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('오늘 주문','Orders today')}</div><div class="k-val">${st.today}</div><div class="k-sub">${L('오늘 접수된 주문','received today')}</div></div>
@@ -1789,7 +1789,7 @@ function marginInputsHTML(){
       ${marginFieldHTML('retPct',L('반품률','Return rate'),'%',0.1)}
       ${marginFieldHTML('retCost',L('반품 1건 손실','Loss per return'),L('원','KRW'))}
     </div>
-    <div class="hint">${L('반품 손실 = 회수 왕복배송비 + 검수·재포장 + 못 파는 경우 원가 일부. 반품률×건당 손실을 건당 비용으로 미리 반영해요.','Return loss = round-trip shipping + repacking + unsellable cost. Return rate × loss per return is spread over each order.')}</div>
+    
   </div>
   <div class="m-box"><h4>${L('원가 방식','Cost method')}</h4>
     <div class="seg sm" role="group" style="margin-bottom:10px">${modeSeg}</div>
@@ -1806,7 +1806,7 @@ function marginInputsHTML(){
       ${marginFieldHTML('target',L('목표 마진율','Target margin'),'%',1)}
       ${marginFieldHTML('conv',L('구매 전환율 (클릭 상한)','Conversion rate'),'%',0.1)}
     </div>
-    <div class="hint">${L('ROAS = 광고 매출 ÷ 광고비 × 100. 손익분기 ROAS <b>아래</b>면 광고를 쓸수록 적자예요.','ROAS = ad revenue ÷ ad spend × 100. Below the break-even ROAS every ad sale loses money.')}</div>
+    
   </div>`;
 }
 function marginResultHTML(){
@@ -1885,7 +1885,7 @@ function refreshMargin(){
   state.db.margin=Object.assign({}, curMargin()); save();
 }
 function marginHTML(){
-  return `<div class="page-head"><div><h1>${L('상품 마진·ROAS·손익분기 계산기','Product margin · ROAS · break-even')}</h1><p>${L('사입원가(해외수입 시 환율·관세·수입부가세)+포장재+택배비+플랫폼 수수료+부가세+광고비를 넣으면 <b>건당 실제 순마진·마진율·손익분기 판매가·손익분기 ROAS</b>가 자동으로 나와요','Enter cost (FX · duty · import VAT for imports), packaging, courier, platform fee, VAT and ads to get the <b>real net margin, margin rate, break-even price and break-even ROAS</b>')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('상품 마진·ROAS·손익분기 계산기','Product margin · ROAS · break-even')}</h1></div></div>
   <div class="mgrid2">
     <div class="card pad">${marginInputsHTML()}</div>
     <div><div id="mResult">${marginResultHTML()}</div><div id="mCompare">${marginCompareHTML()}</div></div>
@@ -1937,8 +1937,8 @@ function stockHTML(){
   const ss=skuStats(all);
   const reorderList=all.filter(s=>skuState(s)!=='ok');
   const fopts=[['',L('전체 SKU','All SKUs')],['low',L('발주 임박·품절','Reorder · out')],['out',L('품절만','Out only')],['ok',L('충분','OK')]].map(f=>`<option value="${f[0]}" ${filter===f[0]?'selected':''}>${esc(f[1])}</option>`).join('');
-  const cards=list.length? list.map(skuCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('조건에 맞는 SKU가 없어요','No SKUs match')}</b>${L('검색어를 지우거나 필터를 바꿔 보세요.','Clear the search or change the filter.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('SKU 재고·안전재고·사입 발주','SKU stock · safety stock · purchase orders')}</h1><p>${L('옵션별 SKU마다 현재고·안전재고·일평균 판매량을 넣으면 <b>소진 예상일(D-day)</b>과 <b>권장 발주량</b>(일평균×(리드타임+버퍼)+안전재고−현재고)을 자동으로 계산해요','Set on-hand, safety stock and daily average per option SKU to get the <b>days-to-stockout (D-day)</b> and <b>recommended order quantity</b> (daily × (lead + buffer) + safety − on hand)')}</p></div></div>
+  const cards=list.length? list.map(skuCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('조건에 맞는 SKU가 없어요','No SKUs match')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('SKU 재고·안전재고·사입 발주','SKU stock · safety stock · purchase orders')}</h1></div></div>
   <div class="dday-strip">
     <div class="dd ${ss.out?'red':ss.low?'amber':'green'}"><small>${L('발주 임박 · 품절','Reorder · out')}</small><b>${ss.low+ss.out}</b><span>SKU · ${L('품절 ','out ')}${ss.out} · ${L('부족 ','low ')}${ss.low}</span></div>
     <div class="dd green"><small>${L('재고 평가액 (매입가)','Stock value at cost')}</small><b>${money(ss.value)}</b><span>${L('매입단가 × 현재고','cost × on hand')}</span></div>
@@ -1991,7 +1991,7 @@ function csJudgeHTML(o){
   </div>`;
 }
 function csDetailHTML(o){
-  if(!o) return `<div class="card pad"><div class="empty"><b>${L('반품·교환·검수 중인 주문이 없어요','No returns or inspections in progress')}</b>${L('주문 보드에서 주문의 상태를 <b>교환·반품요청</b>으로 바꾸면 여기에 접수돼요.','Set an order’s status to <b>Return requested</b> on the board and it appears here.')}</div></div>`;
+  if(!o) return `<div class="card pad"><div class="empty"><b>${L('반품·교환·검수 중인 주문이 없어요','No returns or inspections in progress')}</b></div></div>`;
   const rOpts=CS_REASONS.map(r=>`<option value="${r.id}" ${o.csReason===r.id?'selected':''}>${esc(L(r.ko,r.en))}</option>`).join('');
   const insp=INSPECT_RESULTS.map(r=>`<button type="button" class="insp-b ${o.csInspect===r.id?'on':''}" data-act="cs-inspect" data-id="${o.id}" data-v="${r.id}">${esc(L(r.ko,r.en))}</button>`).join('');
   const photos=(o.csPhotos||[]).map((p,i)=>`<div class="photo"><img src="${p}" alt="${L('검수 사진','Inspection photo')} ${i+1}"><button type="button" data-act="cs-photo-del" data-id="${o.id}" data-i="${i}" aria-label="${L('사진 삭제','Remove photo')}">×</button></div>`).join('');
@@ -2029,9 +2029,9 @@ function csHTML(){
   const list=csOrders().slice().sort((a,b)=> (isCsUrgent(b)?1:0)-(isCsUrgent(a)?1:0) || String(a.csRequestAt||'').localeCompare(String(b.csRequestAt||'')));
   const o=curCsOrder();
   if(o && !state.ui.csOrder) state.ui.csOrder=o.id;
-  const listHTML=list.length? list.map(csListCardHTML).join('') : `<div class="empty"><b>${L('처리할 반품·교환이 없어요','No returns to handle')}</b>${L('주문 보드에서 <b>교환·반품요청</b>으로 바꾸면 여기에 모여요.','Change an order on the board to <b>Return requested</b> and it lands here.')}</div>`;
+  const listHTML=list.length? list.map(csListCardHTML).join('') : `<div class="empty"><b>${L('처리할 반품·교환이 없어요','No returns to handle')}</b></div>`;
   const s=state.db.settings;
-  return `<div class="page-head"><div><h1>${L('반품·교환·CS 판정 & 증빙','Returns · exchanges · CS decision & evidence')}</h1><p>${L('접수 사유와 배송완료일을 넣으면 <b>전자상거래법 청약철회 기한(단순변심 7일 / 불량·오배송 3개월·30일)</b>과 <b>왕복배송비 귀책</b>을 자동으로 판정하고, 사진·검수 결과와 함께 <b>A4 검수 확인서</b>로 인쇄해요','Enter the reason and delivery date to judge the <b>statutory withdrawal window (7 days / 3 months · 30 days)</b> and <b>who pays round-trip shipping</b>, then print the <b>A4 inspection sheet</b> with photos and result')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('반품·교환·CS 판정 & 증빙','Returns · exchanges · CS decision & evidence')}</h1></div></div>
   <div class="cs-layout">
     <div><div class="card pad"><div class="sec-title"><span class="step">${list.length}</span>${L('처리 중 (반품·교환·검수)','Open (returns · inspecting)')}</div>${listHTML}</div>
       <div class="card pad mt12"><div class="sec-title"><span class="step">§</span>${L('귀책 기준 한눈에','Fault rules at a glance')}</div>
@@ -2103,8 +2103,8 @@ function settleHTML(){
   const monthAll=state.db.settles.filter(r=>r.month===M);
   const chOpts=`<option value="">${L('전체 채널','All channels')}</option>`+CHANNELS.map(c=>`<option value="${c.id}" ${state.ui.settleChannel===c.id?'selected':''}>${esc(L(c.ko,c.en))}</option>`).join('');
   const meOpts=`<option value="">${L('전체 결제수단','All payments')}</option>`+PAY_METHODS.map(p=>`<option value="${p.id}" ${state.ui.settleMethod===p.id?'selected':''}>${esc(L(p.ko,p.en))} (${p.short})</option>`).join('');
-  const body=rows.length? rows.map(settleRowHTML).join('') : `<tr><td colspan="14"><div class="empty"><b>${L('이 달 정산 기록이 없어요','No settlement rows this month')}</b>${L('+ 정산 행 추가로 매출·수수료·광고비·실입금을 넣거나, 주문에서 매출을 불러와 보세요.','Add a settlement row with sales, fees, ads and deposits, or pull sales from your orders.')}</div></td></tr>`;
-  return `<div class="page-head"><div><h1>${L('정산 대조 — 채널별 정산예정 vs 실입금','Settlement reconciliation — expected vs deposited')}</h1><p>${L('월·채널·결제수단(<b>카드·앱결제·계좌입금·현금</b>)으로 정산 행을 걸러 <b>총매출·수수료·광고비·사입원가·택배/포장·반품손실·순이익</b>과 <b>정산예정과 실입금의 차액</b>을 맞춰 봐요','Filter settlement rows by month, channel and payment (<b>card · app · bank · cash</b>) to reconcile <b>sales, fees, ads, cost, shipping, return loss, profit</b> and the <b>gap between expected and deposited</b>')}</p></div></div>
+  const body=rows.length? rows.map(settleRowHTML).join('') : `<tr><td colspan="14"><div class="empty"><b>${L('이 달 정산 기록이 없어요','No settlement rows this month')}</b></div></td></tr>`;
+  return `<div class="page-head"><div><h1>${L('정산 대조 — 채널별 정산예정 vs 실입금','Settlement reconciliation — expected vs deposited')}</h1></div></div>
   <div class="rep-bar">
     <div class="month-nav"><button type="button" data-act="settle-month" data-v="-1" aria-label="${L('이전 달','Previous month')}">‹</button><span class="month-lbl">${esc(fmtMonth(M))}</span><button type="button" data-act="settle-month" data-v="1" aria-label="${L('다음 달','Next month')}">›</button></div>
     <button type="button" class="btn btn-sm btn-ghost" data-act="settle-month-this">${L('이번 달','This month')}</button>
@@ -2212,7 +2212,7 @@ function msgsHTML(){
   const opts=`<option value="">${L('주문 선택 (선택 안 함 — 치환 자리표시자)','Choose an order (or placeholders)')}</option>`+list.map(x=>`<option value="${x.id}" ${selId===x.id?'selected':''}>${esc(x.no)} · ${esc(x.customer||'-')} · ${esc(x.product||'-')}</option>`).join('');
   const tplBtns=TPL_LIST.map(t=>`<button type="button" class="tpl-btn ${tpl===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${esc(L(t.ko,t.en))}</b><small>${esc(L(t.chanKo,t.chanEn))}</small></button>`).join('');
   const text=messageText(tpl, o);
-  return `<div class="page-head"><div><h1>${L('알림·CS 문구 원클릭 복사','Notification · CS templates')}</h1><p>${L('발송 안내·품절/지연 사과·단순변심 반품 안내(왕복배송비)·불량/오배송 사과·리뷰 요청·사입 발주서를 주문에 맞춰 자동 치환해 <b>한 번에 복사</b>해요 (<b>KO</b>: 카톡/CS/문자 · <b>EN</b>: WhatsApp/Email)','Shipping notice, stockout/delay apology, change-of-mind return (round-trip shipping), damaged/wrong item apology, review request and supplier PO — auto-filled from the order and <b>copied in one tap</b> (<b>KO</b>: KakaoTalk/CS/SMS · <b>EN</b>: WhatsApp/Email)')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림·CS 문구 원클릭 복사','Notification · CS templates')}</h1></div></div>
   <div class="card pad">
     <div class="sec-title"><span class="step">1</span>${L('템플릿 고르기','Pick a template')}</div>
     <div class="tpl-grid">${tplBtns}</div>
@@ -2221,7 +2221,7 @@ function msgsHTML(){
       <span class="grow"></span>
       <button type="button" class="btn btn-primary" data-act="tpl-copy">📋 ${L('문구 복사','Copy text')}</button>
     </div>
-    ${tpl==='po'? `<div class="hint">${L('사입 발주서는 <b>발주 임박·품절 SKU</b> 기준으로 자동 작성돼요. 수량은 재고 탭의 권장 발주량을 따르고, 매입처별로 묶어서 나옵니다.','The supplier PO is built from <b>low-stock and out-of-stock SKUs</b> with the recommended quantities from the Stock tab, grouped by supplier.')}</div>`:''}
+    ${tpl==='po'? ``:''}
   </div>
   <div class="card pad mt12">
     <div class="sec-title"><span class="step">2</span>${L('문구 확인 · 복사','Review · copy')} <span class="small muted" style="font-weight:600">· ${esc(L(TPL_LIST.find(t=>t.id===tpl).ko, TPL_LIST.find(t=>t.id===tpl).en))}</span></div>
@@ -2250,7 +2250,7 @@ function orderModalHTML(d){
     <label class="field">${L('고객명','Customer')}<input class="inp" id="odCustomer" value="${esc(d.customer)}" placeholder="${L('홍길동','Jane Doe')}"></label>
     <label class="field">${L('연락처','Phone')}<input class="inp" id="odPhone" value="${esc(d.phone)}" placeholder="010-0000-0000"></label>
     <label class="field" style="grid-column:1/-1">${L('상품명','Product')}<input class="inp" id="odProduct" value="${esc(d.product)}" placeholder="${L('상품 이름','Product name')}"></label>
-    <label class="field">${L('SKU 코드','SKU code')}<input class="inp" id="odSku" list="skuList" value="${esc(d.sku)}" placeholder="${L('예: GH-01','e.g. GH-01')}">${skuOpts}</label>
+    <label class="field">${L('SKU 코드','SKU code')}<input class="inp" id="odSku" list="skuList" value="${esc(d.sku)}">${skuOpts}</label>
     <label class="field">${L('수량','Quantity')}<input class="inp" type="number" min="1" id="odQty" value="${d.qty}"></label>
     <label class="field">${L('결제금액 (원)','Amount paid (KRW)')}<input class="inp" type="number" min="0" step="100" id="odAmount" value="${d.amount}"></label>
     <label class="field">${L('결제수단','Payment')}<select class="inp" id="odPay">${payOpts}</select></label>
@@ -2337,7 +2337,7 @@ function settleModalHTML(d){
     <label class="field">${L('반품손실','Return loss')}<input class="inp" type="number" min="0" step="100" id="stRet" value="${d.ret}"></label>
     <label class="field">${L('정산예정 금액','Expected payout')}<input class="inp" type="number" min="0" step="100" id="stExpected" value="${d.expected}"></label>
     <label class="field">${L('실입금 금액','Deposited amount')}<input class="inp" type="number" min="0" step="100" id="stActual" value="${d.actual}"></label>
-    <label class="field" style="grid-column:1/-1">${L('차액 사유 메모','Gap memo')}<input class="inp" id="stMemo" value="${esc(d.memo)}" placeholder="${L('예: 주정산 70% 입금 · 30% 유보, 반품 사후공제, 서비스이용료 차감','e.g. weekly 70% paid · 30% reserved, later return deduction, service fee')}"></label>
+    <label class="field" style="grid-column:1/-1">${L('차액 사유 메모','Gap memo')}<input class="inp" id="stMemo" value="${esc(d.memo)}"></label>
   </div>
   <div class="hint">${L('순이익 = 매출 − 수수료 − 광고비 − 사입원가 − 택배·포장 − 반품손실 (자동 계산). 차액 = 정산예정 − 실입금.','Profit = sales − fee − ads − cost − courier/packing − return loss (auto). Gap = expected − deposited.')}</div>
   <div class="m-actions">

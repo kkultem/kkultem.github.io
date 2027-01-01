@@ -1981,8 +1981,8 @@ function boardHTML(){
   const bchips=`<button type="button" class="gchip ${building===''?'on':''}" data-act="board-building" data-v="">${L('전체 건물','All buildings')}<small>${all.length}</small></button>`+buildings().map(b=>`<button type="button" class="gchip ${building===b?'on':''}" data-act="board-building" data-v="${esc(b)}">${esc(b)}<small>${bcount[b]||0}</small></button>`).join('');
   const filters=[['',L('전체 상태','All statuses')],['occupied',L('입주중','Occupied')],['vacant',L('공실','Vacant')],['leaving',L('퇴실예정','Moving out')],['repair',L('점검·수리','Repair')],['pending',L('계약대기','Contract pending')],['unpaid',L('미납','Unpaid')],['renew',L('갱신임박·통지기한','Renew soon · notice')],['ticket',L('하자·수리 접수','Open repairs')],['depositpend',L('보증금 미정산','Deposit unsettled')]];
   const fopts=filters.map(f=>`<option value="${f[0]}" ${filter===f[0]?'selected':''}>${esc(f[1])}</option>`).join('');
-  const cards=list.length? list.map(unitCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('조건에 맞는 호실이 없어요','No units match')}</b>${L('건물·상태 필터를 바꾸거나 검색어를 지워 보세요.','Change the building or status filter, or clear the search.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('호실·건물 현황 보드','Units · building board')}</h1><p>${L('건물·층별 호실 카드에서 상태(<b>입주중 → 공실 → 퇴실예정 → 점검/수리 → 계약대기</b>)를 원탭하고, <b>미납·갱신임박(6~2개월)·하자접수·보증금미정산</b> 배지로 손볼 호실을 바로 찾아요','Tap a unit\\u2019s status (<b>Occupied → Vacant → Moving out → Repair → Contract pending</b>) and spot <b>unpaid, renewal-soon, open repairs and unsettled deposits</b> with badges')}</p></div></div>
+  const cards=list.length? list.map(unitCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('조건에 맞는 호실이 없어요','No units match')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('호실·건물 현황 보드','Units · building board')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="kpi-grid k6">
     <div class="kpi acc-brand"><div class="k-lbl">${L('총 호실','Units')}</div><div class="k-val">${bs.total}</div><div class="k-sub">${L('입주 ','occupied ')}${bs.occupied} · ${L('퇴실예정 ','leaving ')}${bs.leaving}${building? ' · '+esc(building):''}</div></div>
@@ -2041,18 +2041,18 @@ function chkRowHTML(u, kind, it){
   const btns=CHK_STATES.map(s=>`<button type="button" class="cst ${s.cls} ${cur===s.id?'on':''}" data-act="chk-set" data-kind="${kind}" data-item="${it.id}" data-v="${s.id}" aria-pressed="${cur===s.id}">${esc(L(s.ko,s.en))}</button>`).join('');
   return `<div class="crow"><div class="crow-name">${esc(L(it.ko,it.en))}</div>
     <div class="crow-body"><div class="crow-states" role="group">${btns}</div>
-      <input class="inp crow-note" data-chk-note="${it.id}" data-kind="${kind}" value="${esc(c.notes[it.id]||'')}" placeholder="${L('상태 메모 (예: 입주 당시 장판 자국, 부분 보수 견적 180,000원)','Note (e.g. mark before move-in, partial repair quote)')}"></div></div>`;
+      <input class="inp crow-note" data-chk-note="${it.id}" data-kind="${kind}" value="${esc(c.notes[it.id]||'')}"></div></div>`;
 }
 function contractHTML(){
   const u=cUnit();
-  if(!u) return `<div class="empty"><b>${L('호실이 없어요','No units')}</b>${L('호실 추가로 첫 호실을 등록하세요.','Add a unit to get started.')}</div>`;
+  if(!u) return `<div class="empty"><b>${L('호실이 없어요','No units')}</b></div>`;
   const li=leaseInfo(u); const kind=chkKind(); const c=chkOf(u, kind); const cs=chkStats(u, kind);
   const cap=capState(u);
   const uOpts=state.db.units.slice().sort((a,b)=> a.building===b.building? String(a.no).localeCompare(String(b.no),'ko'): a.building.localeCompare(b.building)).map(x=>`<option value="${x.id}" ${x.id===u.id?'selected':''}>${esc(unitTag(x)+' · '+(x.tenant.name||L('공실·임차인 없음','vacant')))}</option>`).join('');
   const diffItems=CHK_ITEMS.filter(it=>kind==='out' && u.chk.in.items[it.id] && u.chk.out.items[it.id] && u.chk.in.items[it.id]!==u.chk.out.items[it.id]);
   const photos=(c.photos||[]).map((src,i)=>`<div class="photo"><img src="${src}" alt=""><button type="button" data-act="chk-photo-del" data-kind="${kind}" data-i="${i}" aria-label="delete">×</button></div>`).join('');
   const dEnd=li.has? li.dEnd:null;
-  return `<div class="page-head"><div><h1>${L('임대차 계약 · 입퇴실 점검 · 전자 서명','Lease · move-in/out checklist · e-signature')}</h1><p>${L('임차인·보증금·월세·관리비·계약기간을 기록하고 <b>묵시적 갱신·통지 기한(D-180~D-60)</b>을 자동 D-day로 봐요. <b>5% 인상 상한 계산기</b>, <b>입·퇴실 원상복구 체크리스트 10항목 + 사진 + 전자 서명 + A4 확인서</b>까지 한 화면에서','Record tenant, deposit, rent, management fee and lease dates; the <b>tacit renewal notice window (D-180 to D-60)</b> runs as an automatic D-day. Includes the <b>5% increase cap calculator</b> and the <b>10-item move-in/out checklist with photos, e-signature and A4 sheet</b>')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('임대차 계약 · 입퇴실 점검 · 전자 서명','Lease · move-in/out checklist · e-signature')}</h1></div></div>
   <div class="toolbar">
     <select class="inp" id="contractUnit" style="max-width:340px">${uOpts}</select>
     <span class="grow"></span>
@@ -2128,7 +2128,7 @@ function contractHTML(){
         <div><div class="sig-wrap"><canvas id="chkSig"></canvas><button type="button" class="sig-clear" data-act="chk-sig-clear" data-kind="${kind}">${L('지우기','Clear')}</button></div>
           <div class="hint">${c.signedAt? L('서명일시 ','Signed ')+fmtDateTime(c.signedAt) : L('아래에 손가락이나 마우스로 서명하면 자동 저장돼요.','Sign below with a finger or mouse — saved automatically.')}</div></div>
         <div>
-          <label class="field">${L('서명자 이름','Signer name')}<input class="inp" id="chkSignBy" data-kind="${kind}" value="${esc(c.signedBy||u.tenant.name||'')}" placeholder="${L('예: 홍길동 (임차인)','e.g. tenant name')}"></label>
+          <label class="field">${L('서명자 이름','Signer name')}<input class="inp" id="chkSignBy" data-kind="${kind}" value="${esc(c.signedBy||u.tenant.name||'')}"></label>
           <div class="hint mt8">${L('서명 이미지·일시·서명자 이름은 <b>A4 입·퇴실 확인서</b>에 함께 인쇄돼요.','The signature image, time and signer name are printed on the <b>A4 move-in/out sheet</b>.')}</div>
           <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="print-chk" data-id="${u.id}" data-kind="${kind}">🖨 ${L('A4 확인서 인쇄','Print A4 sheet')}</button></div>
         </div>
@@ -2185,7 +2185,7 @@ function allocTableHTML(ym){
   const body=rows.map(r=>`<tr><td>${esc(unitTag(r.unit))}</td>${used.map(k=>`<td class="r">${money(r.items[k]||0)}</td>`).join('')}<td class="r"><b>${money(r.total)}</b></td></tr>`).join('');
   const tot=used.map(k=>`<td class="r">${money(rows.reduce((s,r)=>s+(r.items[k]||0),0))}</td>`).join('');
   return `<div class="tbl-scroll mt8"><table class="mtable"><thead><tr><th>${L('대상 호실','Unit')}</th>${head}<th class="r">${L('합계','Total')}</th></tr></thead><tbody>${body}<tr class="total"><td>${L('합계','Total')} (${rows.length})</td>${tot}<td class="r">${money(rows.reduce((s,r)=>s+r.total,1?0:0))}</td></tr></tbody></table></div>
-  <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="alloc-apply">${L('이 달 공과금에 반영','Apply to utilities this month')}</button><span class="hint" style="margin-top:0">${L('반영하면 각 호실의 공과금 항목이 위 금액으로 바뀌고 청구 합계가 다시 계산돼요.','Applying sets each unit\\u2019s utility items to these amounts and recalculates the charge total.')}</span></div>`;
+  <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="alloc-apply">${L('이 달 공과금에 반영','Apply to utilities this month')}</button></div>`;
 }
 function rentHTML(){
   const ym=rentMonth(); const filter=state.ui.rentFilter||'';
@@ -2200,7 +2200,7 @@ function rentHTML(){
   });
   shown.sort((a,b)=> a.unit.building===b.unit.building? String(a.unit.no).localeCompare(String(b.unit.no),'ko'): a.unit.building.localeCompare(b.unit.building));
   const ms=monthCollected(ym);
-  const cards=shown.length? shown.map(({unit,charge})=>rentCardHTML(unit, charge)).join('') : `<div class="empty"><b>${L('조건에 맞는 호실이 없어요','No units match')}</b>${L('이 달 청구 대상이 없거나 필터를 바꿔 보세요.','No charges this month, or change the filter.')}</div>`;
+  const cards=shown.length? shown.map(({unit,charge})=>rentCardHTML(unit, charge)).join('') : `<div class="empty"><b>${L('조건에 맞는 호실이 없어요','No units match')}</b></div>`;
   const chips=[['',L('전체','All')],['unpaid',L('미납','Unpaid')],['partial',L('부분납','Partial')],['full',L('완납','Paid')],['late2',L('2기/3기 연체','2–3 mo overdue')]];
   const cchips=chips.map(c=>`<button type="button" class="gchip ${filter===c[0]?'on':''}" data-act="rent-filter" data-v="${c[0]}">${esc(c[1])}</button>`).join('');
   /* 공과금 안분 */
@@ -2210,7 +2210,7 @@ function rentHTML(){
     const bOpts=ALLOC_BASIS.map(b=>`<option value="${b.id}" ${aB[k]===b.id?'selected':''}>${esc(L(b.ko,b.en))}</option>`).join('');
     return `<div class="alloc-item"><span>${esc(utilLabel(k))}</span><input class="inp" type="number" min="0" step="1000" data-alloc="total" data-k="${k}" value="${Number(aT[k])||0}" aria-label="${esc(utilLabel(k))} total"><select class="inp" data-alloc="basis" data-k="${k}" aria-label="${esc(utilLabel(k))} basis">${bOpts}</select></div>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${L('월세·관리비 수납 · 미납 추적','Rent · management fee collections · arrears')}</h1><p>${L('월별 호실 수납을 <b>완납 / 부분납 / 미납</b> 원탭으로 찍고, <b>연체일·연체료</b>와 <b>2기(상가 3기) 연체 경고</b>를 자동으로 받아요. 공과금(전기·수도·가스·청소·인터넷)은 <b>균등·면적·인원</b> 기준으로 안분하고, <b>A4 납부 청구서/확인서</b>로 인쇄해요','Tap <b>Full / Partial / Unpaid</b> per unit and month; overdue days, late fees and a <b>2-month (3 for commercial) warning</b> are calculated for you. Allocate utilities (electric · water · gas · cleaning · internet) by equal, area or people, and print the <b>A4 invoice / receipt</b>')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('월세·관리비 수납 · 미납 추적','Rent · management fee collections · arrears')}</h1></div></div>
   <div class="datebar"><div class="daynav">
     <button type="button" class="nav" data-act="rent-month" data-v="-1" aria-label="${L('이전 달','Previous month')}">‹</button>
     <span class="date-chip" style="font-size:14px;padding:7px 13px">${esc(fmtMonth(ym))}</span>
@@ -2231,7 +2231,7 @@ function rentHTML(){
       <select class="inp" id="allocBuilding" style="min-height:34px;padding:5px 9px;font-size:12.5px;width:auto"><option value="">${L('전체 건물','All buildings')}</option>${buildings().map(b=>`<option value="${esc(b)}" ${aBld===b?'selected':''}>${esc(b)}</option>`).join('')}</select></div>
     <div class="hint" style="margin-top:0;margin-bottom:8px">${L('이 달('+fmtMonth(ym)+') 입주·점검 호실 '+allocTargets(aBld).length+'곳을 대상으로 계산해요. 항목별로 <b>총액</b>과 <b>기준(균등·면적·인원)</b>을 고르고 [계산]을 누르세요. 개별 검침은 각 호실 카드의 <b>공과금 입력</b>으로 넣습니다. 상가 관리비는 항목별 내역 제공 의무(상가건물 임대차보호법 제19조의2)가 있으니 항목을 나눠 청구하세요.','Allocates across '+allocTargets(aBld).length+' occupied/repair units for '+fmtMonth(ym)+'. Pick a <b>total</b> and <b>basis (equal · area · people)</b> per item, then press Calculate. Enter metered amounts per unit with <b>Utilities</b>. Commercial management fees must be itemised on request (Commercial Building Lease Protection Act Art. 19-2).')}</div>
     <div class="alloc-grid">${allocRows}</div>
-    <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="alloc-calc" data-ym="${ym}">${L('계산','Calculate')}</button><span class="hint" style="margin-top:0">${L('안분한 금액은 [이 달 공과금에 반영]을 눌러야 호실 공과금에 들어가요.','Allocated amounts are written to the units only after you press Apply.')}</span></div>
+    <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="alloc-calc" data-ym="${ym}">${L('계산','Calculate')}</button></div>
     ${allocTableHTML(ym)}
   </section>`;
 }
@@ -2277,7 +2277,7 @@ function depositHTML(){
   const uOpts=state.db.units.slice().sort((a,b)=> a.building===b.building? String(a.no).localeCompare(String(b.no),'ko'): a.building.localeCompare(b.building)).map(x=>`<option value="${x.id}" ${u&&x.id===u.id?'selected':''}>${esc(unitTag(x)+' · '+(x.tenant.name||L('공실','vacant'))+(x.depositPending? L(' · 보증금미정산',' · deposit pending'):''))}</option>`).join('');
   const d=state.ui.depDraft||{items:[]};
   const tt=depTotals(u);
-  const rows=(d.items||[]).map((it,i)=>`<div class="dep-row"><input class="inp" data-dep="label" data-i="${i}" value="${esc(it.label||'')}" placeholder="${L('차감 항목 (예: 파손 수리)','Deduction item')}"><input class="inp" type="number" min="0" step="1000" data-dep="amount" data-i="${i}" value="${Number(it.amount)||0}" aria-label="${L('금액','Amount')}"><button type="button" class="del" data-act="dep-item-del" data-i="${i}" aria-label="${L('삭제','Delete')}">×</button></div>`).join('');
+  const rows=(d.items||[]).map((it,i)=>`<div class="dep-row"><input class="inp" data-dep="label" data-i="${i}" value="${esc(it.label||'')}"><input class="inp" type="number" min="0" step="1000" data-dep="amount" data-i="${i}" value="${Number(it.amount)||0}" aria-label="${L('금액','Amount')}"><button type="button" class="del" data-act="dep-item-del" data-i="${i}" aria-label="${L('삭제','Delete')}">×</button></div>`).join('');
   const presets=DEP_DEDUCT_PRESETS.map(p=>`<button type="button" class="chip sm" data-act="dep-item-add" data-v="${p.id}">+ ${esc(L(p.ko,p.en))}</button>`).join('');
   const recs=state.db.deposits.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const recRows=recs.length? recs.map(dp=>`<tr><td>${esc(fmtDate(dp.date,false))}</td><td>${esc(dp.unitNo||'')}</td><td>${esc(dp.tenantName||'-')}</td><td class="r">${money(dp.depositTotal)}</td><td class="r">-${money(dp.totalDeduct)}</td><td class="r"><b>${money(dp.returnAmt)}</b></td><td><button type="button" class="btn btn-ghost btn-sm" data-act="print-deposit-rec" data-id="${dp.id}">🖨 A4</button> <button type="button" class="btn btn-danger btn-sm" data-act="deposit-del" data-id="${dp.id}">×</button></td></tr>`).join('') : `<tr><td colspan="7">${L('정산 기록이 없어요','No settlements yet')}</td></tr>`;
@@ -2292,7 +2292,7 @@ function depositHTML(){
   const tkCounts={}; TICKET_STATUS_IDS.forEach(id=>tkCounts[id]=tkAll.filter(t=>t.status===id).length);
   const tkChips=[['',L('전체','All')],['open',L('진행 중','Open')],['received',L('접수','Received')],['judged',L('판정완료','Judged')],['assigned',L('업체배정','Assigned')],['working',L('작업중','Working')],['done',L('완료','Done')],['landlord',L('임대인 부담','Landlord'),],['tenant',L('임차인 부담','Tenant')]].map(c=>`<button type="button" class="gchip ${tkFilter===c[0]?'on':''}" data-act="tk-filter" data-v="${c[0]}">${esc(c[1])}${tkCounts[c[0]]!=null? `<small>${tkCounts[c[0]]}</small>`:''}</button>`).join('');
   const guide=TICKET_CAT_GUIDE;
-  return `<div class="page-head"><div><h1>${L('보증금 정산·퇴실 차감 & 시설 수리 티켓','Deposit settlement · move-out deductions & repair tickets')}</h1><p>${L('보증금에서 <b>연체 월세·관리비·파손 수리·청소비</b>를 항목별로 차감해 반환액을 계산하고 <b>A4 보증금 정산서</b>를 서명과 함께 남겨요. 하자는 <b>접수 → 책임 판정(임대인/임차인) → 업체배정 → 완료</b>로 추적하고 비용·영수증을 기록해요','Deduct <b>unpaid rent, fees, damage repair and cleaning</b> item by item, get the refund amount and print the <b>A4 deposit settlement</b> with a signature. Repairs run <b>Received → responsibility (landlord/tenant) → vendor assigned → Done</b> with cost and receipt')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('보증금 정산·퇴실 차감 & 시설 수리 티켓','Deposit settlement · move-out deductions & repair tickets')}</h1></div></div>
   <section class="panel">
     <div class="panel-head"><h3>${L('보증금 정산 (퇴실 차감)','Deposit settlement (move-out deductions)')}</h3><span class="sp"></span>
       <select class="inp" id="depUnitSel" style="max-width:360px;min-height:36px;padding:6px 10px;font-size:13px">${uOpts}</select>
@@ -2305,15 +2305,15 @@ function depositHTML(){
       <div class="kpi acc-brand"><div class="k-lbl">${L('계약기간','Lease term')}</div><div class="k-val" style="font-size:15px">${esc(u.leaseStart||'-')}</div><div class="k-sub">~ ${esc(u.leaseEnd||'-')}</div></div>
       <div class="kpi ${u.depositPending?'acc-red':'acc-green'}"><div class="k-lbl">${L('정산 상태','Settlement')}</div><div class="k-val" style="font-size:17px">${u.depositPending? L('미정산','Pending') : (depositsForUnit(u.id).length? L('정산 완료','Settled') : L('정산 전','Not started'))}</div><div class="k-sub">${L('퇴실 점검: ','move-out check ')}${chkStats(u,'out').done}/10</div></div>
     </div>
-    <div class="panel-head" style="margin-top:6px"><h3 style="font-size:13px">${L('차감 항목','Deduction items')}</h3><span class="hint" style="margin-top:0">${L('항목을 눌러 추가하거나 직접 입력하세요.','Tap a preset or type your own.')}</span></div>
+    <div class="panel-head" style="margin-top:6px"><h3 style="font-size:13px">${L('차감 항목','Deduction items')}</h3></div>
     <div class="flexwrap mb8">${presets}</div>
     <div class="dep-rows">${rows||`<div class="empty-line">${L('차감 항목이 없어요','No deductions')}</div>`}</div>
-    <div class="field mt8"><label class="field">${L('정산 메모 (통상 손모 안내·근거)','Settlement note (normal wear reasoning)')}<input class="inp" id="depMemo" value="${esc(d.memo||'')}" placeholder="${L('예: 장판 눌림·벽지 변색은 통상 손모로 공제하지 않음, 부분 보수 견적 기준','e.g. floor dents and faded paper are normal wear and not deducted; partial repair quote basis')}"></label></div>
+    <div class="field mt8"><label class="field">${L('정산 메모 (통상 손모 안내·근거)','Settlement note (normal wear reasoning)')}<input class="inp" id="depMemo" value="${esc(d.memo||'')}"></label></div>
     <div class="cgrid2 mt12">
       <div><div class="sec-title" style="margin-bottom:6px">${L('임차인 전자 서명','Tenant e-signature')}</div>
         <div class="sig-wrap"><canvas id="depSig"></canvas><button type="button" class="sig-clear" data-act="dep-sig-clear">${L('지우기','Clear')}</button></div>
         <div class="hint">${d.signedAt? L('서명일시 ','Signed ')+fmtDateTime(d.signedAt):L('서명하면 정산서에 함께 인쇄돼요.','Sign and it prints on the settlement sheet.')}</div></div>
-      <div><label class="field">${L('서명자 이름','Signer name')}<input class="inp" id="depSignBy" value="${esc(d.signedBy||'')}" placeholder="${L('예: 홍길동 (임차인)','e.g. tenant name')}"></label>
+      <div><label class="field">${L('서명자 이름','Signer name')}<input class="inp" id="depSignBy" value="${esc(d.signedBy||'')}"></label>
         <div class="hint mt8">${L('통상의 손모(자연 마모)는 특약이 없는 한 임대인 부담입니다. 훼손을 공제하려면 <b>훼손 부위·범위·견적</b>을 입증할 책임이 임대인에게 있어요(대법원 2018다284226, 대전고법 2024나16064). 부분 보수가 가능한데 전체 교체비를 공제하면 부당합니다.','Ordinary wear is the landlord\\u2019s cost unless agreed otherwise. To deduct damage the landlord must prove the damaged part, extent and quote (Supreme Court 2018다284226; Daejeon High Court 2024나16064). A full replacement cost is not fair where a partial repair would do.')}</div>
         <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="deposit-save">${L('정산 저장 · 공실로 전환','Save settlement · set vacant')}</button><button type="button" class="btn btn-soft" data-act="print-deposit">🖨 ${L('A4 보증금 정산서','A4 deposit settlement')}</button></div></div>
     </div>` : `<div class="empty"><b>${L('호실이 없어요','No units')}</b></div>`}
@@ -2328,7 +2328,7 @@ function depositHTML(){
       <button type="button" class="btn btn-primary" data-act="ticket-new">+ ${L('수리 접수','New repair')}</button></div>
     <div class="groupchips">${tkChips}</div>
     <div class="hint" style="margin-top:0;margin-bottom:8px">${L('책임 구분 기준 — <b>소모품·소규모 수선</b>(전구, 패킹, 도어락 배터리, 배수 막힘)은 임차인, <b>대규모 수선</b>(보일러·배관·누수·전기배선·창호)은 임대인 부담이 원칙이에요(대법원 94다34692·2007다91336). <b>임대인 부담 완료</b> 티켓의 비용은 정산의 수선비로 잡혀요.','Who pays — <b>consumables and minor fixes</b> (bulbs, washers, lock batteries, clogged drains) are the tenant\\u2019s; <b>major repairs</b> (boiler, pipes, leaks, wiring, windows) are the landlord\\u2019s (Supreme Court 94다34692, 2007다91336). Completed <b>landlord</b> tickets count as repair cost in Settlement.')}</div>
-    <div class="tk-list">${tkList.length? tkList.map(ticketCardHTML).join('') : `<div class="empty"><b>${L('수리 티켓이 없어요','No repair tickets')}</b>${L('+ 수리 접수로 첫 하자를 기록하세요.','Tap + New repair to log the first issue.')}</div>`}</div>
+    <div class="tk-list">${tkList.length? tkList.map(ticketCardHTML).join('') : `<div class="empty"><b>${L('수리 티켓이 없어요','No repair tickets')}</b></div>`}</div>
   </section>`;
 }
 
@@ -2365,7 +2365,7 @@ function settleHTML(){
   }).join('') || `<tr><td colspan="6">${L('이 달 임대인 부담 수선비가 없어요','No landlord repair costs this month')}</td></tr>`;
   const kindOpts=[['',L('전체 항목','All items')],['rent',L('월세','Rent')],['mgmt',L('관리비','Management fee')],['util',L('공과금·기타','Utilities · other')],['late',L('연체료','Late fee')],['repair',L('수선비','Repair cost')],['deposit',L('보증금 반환','Deposit refunds')]].map(k=>`<option value="${k[0]}" ${kind===k[0]?'selected':''}>${esc(k[1])}</option>`).join('');
   const bOpts=`<option value="">${L('전체 건물','All buildings')}</option>`+buildings().map(b=>`<option value="${esc(b)}" ${bld===b?'selected':''}>${esc(b)}</option>`).join('');
-  return `<div class="page-head"><div><h1>${L('월 정산 — 카/앱/입/현 · A4 가로 리포트','Monthly settlement — card/app/bank/cash · A4 landscape report')}</h1><p>${L('월·건물·항목 필터로 <b>총수납·관리비·수선비·순수익(NOI)·미납</b>을 보고, <b>보증금은 별도</b>로 표시해요. <b>세금계산서·현금영수증</b> 발행 여부를 체크하고 <b>A4 가로 월 정산 리포트</b>로 인쇄해요','Filter by month, building and item to see <b>collections, management fees, repair cost, NOI and arrears</b>; <b>deposits are shown separately</b>. Track <b>tax invoices and cash receipts</b> and print the <b>A4 landscape report</b>')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('월 정산 — 카/앱/입/현 · A4 가로 리포트','Monthly settlement — card/app/bank/cash · A4 landscape report')}</h1></div></div>
   <div class="datebar"><div class="daynav">
     <button type="button" class="nav" data-act="settle-month-shift" data-v="-1" aria-label="${L('이전 달','Previous month')}">‹</button>
     <span class="date-chip" style="font-size:14px;padding:7px 13px">${esc(fmtMonth(ym))}</span>
@@ -2477,7 +2477,7 @@ function msgsHTML(){
   const cur=TPL_LIST.find(x=>x.id===tpl)||TPL_LIST[0];
   const text=messageText(tpl, u);
   const cs=u? capCalc(u.monthly,u.deposit):null;
-  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1><p>${L('월세 납부 안내·미납 독촉(1차/2차)·계약 만료/갱신 통지(5% 안내)·수리 일정·퇴실 점검·보증금 반환·증빙 안내를 호실 정보로 자동 완성해요. KO는 카톡·문자, EN은 WhatsApp·Email로 보내세요','Rent due, overdue reminders (1st/2nd), lease end/renewal notice (5% cap), repair visit, move-out inspection, deposit return and proof notices — filled from the unit. Send KO by KakaoTalk/SMS and EN by WhatsApp/Email')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1></div></div>
   <div class="tpl-grid">${btns}</div>
   <div class="toolbar mt12">
     <select class="inp" id="msgUnit" style="max-width:340px">${tOpts}</select>
@@ -2513,15 +2513,15 @@ function unitModalHTML(){
   const depAuto=u.deposit? money(u.deposit):'-';
   return `<div class="m-head"><div><h3>${u.isNew? L('새 호실 등록','Add a unit') : L('호실·계약 편집','Edit unit · lease')+' — '+esc(u.building+' '+u.no)}</h3><div class="sub">${L('호실 정보와 임차인·보증금·월세·관리비·계약기간을 기록해요. 계약 만료 D-day와 갱신 통지 기한(만료 6~2개월 전)이 자동 계산됩니다.','Record the unit, tenant, deposit, rent, management fee and lease dates. The end D-day and renewal notice window (6–2 months before the end) are calculated automatically.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><h4>${L('호실 정보','Unit')}</h4>
-    <div class="field-3"><label class="field">${L('호실 번호','Unit no.')}<input class="inp" id="uNo" value="${esc(u.no||'')}" placeholder="${L('예: 201호','e.g. 201')}"></label>
-      <label class="field">${L('건물','Building')}<input class="inp" id="uBuilding" list="bldList" value="${esc(u.building||'')}" placeholder="${L('예: 매곡빌딩','e.g. Maegok Building')}"><datalist id="bldList">${dl}</datalist></label>
-      <label class="field">${L('층','Floor')}<input class="inp" id="uFloor" value="${esc(u.floor||'')}" placeholder="${L('예: 2','e.g. 2')}"></label></div>
+    <div class="field-3"><label class="field">${L('호실 번호','Unit no.')}<input class="inp" id="uNo" value="${esc(u.no||'')}"></label>
+      <label class="field">${L('건물','Building')}<input class="inp" id="uBuilding" list="bldList" value="${esc(u.building||'')}"><datalist id="bldList">${dl}</datalist></label>
+      <label class="field">${L('층','Floor')}<input class="inp" id="uFloor" value="${esc(u.floor||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('유형','Type')}<select class="inp" id="uType">${tOpts}</select></label>
       <label class="field">${L('면적 (m²)','Area (m²)')}<input class="inp" id="uArea" type="number" min="0" step="0.5" value="${Number(u.area)||0}"></label>
       <label class="field">${L('상주 인원','Occupants')}<input class="inp" id="uPeople" type="number" min="1" step="1" value="${Number(u.people)||1}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('과세 구분','Tax type')}<select class="inp" id="uTaxType">${xOpts}</select></label>
       <label class="field">${L('상태','Status')}<select class="inp" id="uStatus">${sOpts}</select></label>
-      <label class="field">${L('메모','Memo')}<input class="inp" id="uMemo" value="${esc(u.memo||'')}" placeholder="${L('예: 공실 · 임대 문의 접수 중','e.g. vacant · enquiries')}"></label></div>
+      <label class="field">${L('메모','Memo')}<input class="inp" id="uMemo" value="${esc(u.memo||'')}"></label></div>
   </div>
   <div class="m-sec"><h4>${L('임대 조건','Lease terms')}</h4>
     <div class="field-3"><label class="field">${L('보증금','Deposit')}<input class="inp" id="uDeposit" type="number" min="0" step="100000" value="${Number(u.deposit)||0}"></label>
@@ -2533,7 +2533,7 @@ function unitModalHTML(){
     <div class="hint mt8">${L('과세는 상가·업무용(부가세 10%·세금계산서), 면세는 상시 주거용 주택입니다. 만료일을 넣으면 만료 6개월 전~2개월 전 통지 기한이 자동 표시돼요. 갱신 시 차임·보증금 증액은 주택 5% 상한(제7조).','Commercial units are taxable (10% VAT, tax invoice); residential rent is exempt. With an end date the notice window (6 to 2 months before) appears automatically. Renewal increases on homes are capped at 5% (Art. 7).')}</div>
   </div>
   <div class="m-sec"><h4>${L('임차인 · 계약 조건','Tenant · lease terms')}</h4>
-    <div class="field-3"><label class="field">${L('임차인 이름','Tenant name')}<input class="inp" id="uTName" value="${esc(u.tenant.name||'')}" placeholder="${L('예: 홍길동 / 상호','e.g. name / business')}"></label>
+    <div class="field-3"><label class="field">${L('임차인 이름','Tenant name')}<input class="inp" id="uTName" value="${esc(u.tenant.name||'')}"></label>
       <label class="field">${L('연락처','Phone')}<input class="inp" id="uTPhone" value="${esc(u.tenant.phone||'')}" placeholder="010-0000-0000"></label>
       <label class="field">${L('이메일','Email')}<input class="inp" id="uTEmail" type="email" value="${esc(u.tenant.email||'')}" placeholder="name@example.com"></label></div>
     <div class="field-2 mt8"><label class="field">${L('사업자번호 (상가)','Business no. (commercial)')}<input class="inp" id="uTBizNo" value="${esc(u.tenant.bizNo||'')}" placeholder="000-00-00000"></label>
@@ -2601,7 +2601,7 @@ function ticketModalHTML(){
   <div class="m-sec"><h4>${L('접수 내용','Request')}</h4>
     <div class="field-2"><label class="field">${L('호실','Unit')}<select class="inp" id="tkUnit">${uOpts}</select></label>
       <label class="field">${L('분류','Category')}<select class="inp" id="tkCat">${cOpts}</select></label></div>
-    <label class="field mt8">${L('제목','Title')}<input class="inp" id="tkTitle" value="${esc(d.title||'')}" placeholder="${L('예: 보일러 온수 안 나옴','e.g. boiler has no hot water')}"></label>
+    <label class="field mt8">${L('제목','Title')}<input class="inp" id="tkTitle" value="${esc(d.title||'')}"></label>
     <div class="hint mt8">💡 ${esc(L(guide.ko, guide.en))}</div>
     <div class="field-3 mt8"><label class="field">${L('접수일','Received')}<input class="inp" id="tkDate" type="date" value="${esc(d.date||todayYmd())}"></label>
       <label class="field">${L('책임 판정','Responsibility')}<select class="inp" id="tkResp">${rOpts}</select></label>
@@ -2609,7 +2609,7 @@ function ticketModalHTML(){
     <label class="field mt8">${L('메모 (현장 확인·판단 근거)','Memo (on-site findings · basis)')}<textarea class="inp" id="tkMemo" rows="2" style="min-height:60px;font-weight:600">${esc(d.memo||'')}</textarea></label>
   </div>
   <div class="m-sec"><h4>${L('업체 · 일정 · 비용','Vendor · schedule · cost')}</h4>
-    <div class="field-3"><label class="field">${L('업체명','Vendor')}<input class="inp" id="tkVendor" value="${esc(d.vendor||'')}" placeholder="${L('예: 아산 보일러119','e.g. Asan Boiler')}"></label>
+    <div class="field-3"><label class="field">${L('업체명','Vendor')}<input class="inp" id="tkVendor" value="${esc(d.vendor||'')}"></label>
       <label class="field">${L('업체 연락처','Vendor phone')}<input class="inp" id="tkVendorPhone" value="${esc(d.vendorPhone||'')}" placeholder="041-000-0000"></label>
       <label class="field">${L('방문 예정일','Visit date')}<input class="inp" id="tkVisit" type="date" value="${esc(d.visitDate||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('비용','Cost')}<input class="inp" id="tkCost" type="number" min="0" step="10000" value="${Number(d.cost)||0}"></label>
@@ -2631,8 +2631,8 @@ function partialModalHTML(){
     <label class="field">${L('입금액 (누적 납부액)','Amount paid (cumulative)')}<input class="inp" id="ptAmount" type="number" min="0" step="10000" value="${Number(d.amount)||0}"></label>
     <label class="field">${L('결제수단','Method')}<select class="inp" id="ptMethod">${mOpts}</select></label></div>
     <div class="field-2 mt8"><label class="field">${L('입금일','Paid date')}<input class="inp" id="ptDate" type="date" value="${esc(d.paidDate||todayYmd())}"></label>
-      <label class="field">${L('메모','Memo')}<input class="inp" id="ptMemo" value="${esc(d.memo||'')}" placeholder="${L('예: 30만 원 입금, 잔액 다음 주','e.g. 300k paid, rest next week')}"></label></div>
-    <div class="hint mt8">${L('누적 납부액이 청구 합계에 이르면 자동으로 완납 처리돼요.','Once the cumulative amount reaches the total, the charge is marked fully paid.')}</div>
+      <label class="field">${L('메모','Memo')}<input class="inp" id="ptMemo" value="${esc(d.memo||'')}"></label></div>
+    
   </div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="partial-save">${L('저장','Save')}</button></div>`;
 }
@@ -2660,7 +2660,7 @@ function settingsModalHTML(){
       <label class="field">${L('연락처','Phone')}<input class="inp" id="setPhone" value="${esc(s.phone||'')}"></label></div>
     <div class="field-2 mt8"><label class="field">${L('주소 (한국어)','Address (Korean)')}<input class="inp" id="setAddress" value="${esc(s.address||'')}"></label>
       <label class="field">${L('주소 (English)','Address (English)')}<input class="inp" id="setAddressEn" value="${esc(s.addressEn||'')}"></label></div>
-    <label class="field mt8">${L('입금 계좌 (청구서·안내 문구에 표시)','Bank account (shown on invoices and texts)')}<input class="inp" id="setBank" value="${esc(s.bankAccount||'')}" placeholder="${L('예: ○○은행 123-456-789012 (예금주)','e.g. Bank 123-456-789012')}"></label>
+    <label class="field mt8">${L('입금 계좌 (청구서·안내 문구에 표시)','Bank account (shown on invoices and texts)')}<input class="inp" id="setBank" value="${esc(s.bankAccount||'')}"></label>
   </div>
   <div class="m-sec"><h4>${L('임대 기본값','Lease defaults')}</h4>
     <div class="field-3"><label class="field">${L('기본 납부일','Default due day')}<input class="inp" id="setDueDay" type="number" min="1" max="31" value="${Number(s.dueDay)||25}"></label>

@@ -2335,8 +2335,8 @@ function boardHTML(){
   const filters=[['',L('오늘 수업','Today\u2019s classes')],['todo',L('출결 미확인','Not yet marked')],['present',L('출석·지각','Present · late')],['absent',L('결석·휴원','Absent · leave')],['shuttle',L('셔틀 이용','Shuttle riders')],['shuttleWait',L('하차 미확인','Drop-off not checked')],['trial',L('체험생','Trial')],['unpaid',L('미납','Unpaid')],['ready',L('승급임박','Promotion ready')],['health',L('부상주의','Health watch')],['nosig',L('서명 필요','Signature needed')],['all',L('전체 원생','All students')]];
   const fopts=filters.map(f=>`<option value="${f[0]}" ${filter===f[0]?'selected':''}>${esc(f[1])}</option>`).join('');
   const waitShuttle=base.filter(m=>m.shuttle.use && attOf(date,m.id) && attOf(date,m.id).board && !attOf(date,m.id).off).length;
-  const cards=list.length? list.map(m=>attCardHTML(m,date)).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('조건에 맞는 수련생이 없어요','No students match')}</b>${L('부별·필터를 바꾸거나 전체 원생을 선택해 보세요.','Change the group or filter, or pick All students.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('오늘 출결·셔틀·부별 현황 보드','Today\u2019s attendance · shuttle · group board')}</h1><p>${L('부별(유치부·초등부·중고등부·성인부·선수부)로 오늘 수업 원생의 <b>출석 → 지각 → 결석 → 휴원</b>을 원탭하고, 셔틀은 <b>탑승·하차 확인</b>을 찍어요. 부상주의·승급임박·미납·체험생 배지가 한눈에 보여요','Filter by group (preschool · kids · teens · adults · team) and tap <b>Present → Late → Absent → Leave</b> for today\u2019s classes; for the shuttle mark <b>Boarded and Drop-off</b>. Health-watch, promotion-ready, unpaid and trial badges at a glance')}</p></div></div>
+  const cards=list.length? list.map(m=>attCardHTML(m,date)).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('조건에 맞는 수련생이 없어요','No students match')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('오늘 출결·셔틀·부별 현황 보드','Today\u2019s attendance · shuttle · group board')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="datebar"><div class="daynav">
     <button type="button" class="nav" data-act="board-day" data-v="-1" aria-label="${L('이전 날','Previous day')}">‹</button>
@@ -2411,8 +2411,8 @@ function membersHTML(){
   const trial=state.db.members.filter(m=>m.flags&&m.flags.trial).length;
   const sOpts=`<option value="">${L('전체 상태','All statuses')}</option><option value="active" ${stf==='active'?'selected':''}>${L('재원·체험','Active · trial')}</option><option value="paused" ${stf==='paused'?'selected':''}>${L('휴원','On leave')}</option><option value="trial" ${stf==='trial'?'selected':''}>${L('체험생','Trial')}</option><option value="nosig" ${stf==='nosig'?'selected':''}>${L('서명 필요','Signature needed')}</option><option value="health" ${stf==='health'?'selected':''}>${L('부상·건강주의','Health watch')}</option><option value="unpaid" ${stf==='unpaid'?'selected':''}>${L('미납','Unpaid')}</option><option value="ended" ${stf==='ended'?'selected':''}>${L('퇴관','Ended')}</option>`;
   const gOpts=`<option value="">${L('부별 전체','All groups')}</option>`+GROUPS.map(g=>`<option value="${g.id}" ${group===g.id?'selected':''}>${esc(g.icon+' '+L(g.ko,g.en))}</option>`).join('');
-  const cards=list.length? list.map(memberListCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('수련생이 없어요','No students')}</b>${L('+ 새 수련생으로 첫 수련생을 등록해 보세요.','Tap + New student to add the first one.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('수련생 카드 · 안전/보호자 전자 서명 동의서 · A4 입관 등록서','Student cards · safety & guardian e-signed consent · A4 intake sheet')}</h1><p>${L('이름·연령·보호자·건강특이(알레르기·천식·과거 부상)를 기록하고, <b>안전·스파링·셔틀·개인정보·초상권</b> 동의를 항목별로 체크받아 <b>전자 서명</b>으로 받아요. 서명 완료된 카드는 <b>A4 입관 등록서·동의서</b>로 인쇄돼요','Record name, age, guardian and health notes (allergy · asthma · past injury), tick the <b>safety · sparring · shuttle · privacy · portrait</b> consents and take an <b>e-signature</b>, then print the <b>A4 intake & consent sheet</b>')}</p></div></div>
+  const cards=list.length? list.map(memberListCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('수련생이 없어요','No students')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('수련생 카드 · 안전/보호자 전자 서명 동의서 · A4 입관 등록서','Student cards · safety & guardian e-signed consent · A4 intake sheet')}</h1></div></div>
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('전체 수련생','All students')}</div><div class="k-val">${state.db.members.length}</div><div class="k-sub">${L('재원·체험 ','active ')}${activeN}${L('명','')}</div></div>
     <div class="kpi ${nosig?'acc-amber':'acc-brand'}"><div class="k-lbl">${L('서명 필요','Signature needed')}</div><div class="k-val">${nosig}</div><div class="k-sub">${L('동의 항목 + 전자 서명','consents + e-signature')}</div></div>
@@ -2490,7 +2490,7 @@ function beltHTML(){
   const hist=[];
   state.db.members.forEach(m=>{ (m.belt.history||[]).forEach(h=>hist.push({m,h})); });
   hist.sort((a,b)=>String(b.h.examDate||b.h.date||'').localeCompare(String(a.h.examDate||a.h.date||'')));
-  return `<div class="page-head"><div><h1>${L('승급·승단 심사 · 띠/그랄 이력 · 심사비 4분리','Belt promotion · poom/dan exams · belt & grau history · itemised fees')}</h1><p>${L('출석일수·최소 수련기간을 기준으로 <b>심사 대상</b>을 자동 판정하고, <b>심사 접수</b>에서 심사비·띠값·증서·기타를 <b>나눠</b> 입력해요. 합격하면 띠·급수·그랄이 넘어가고 <b>A4 승급·심사 확인서</b>를 인쇄해요','Attendance and minimum time in rank decide who is <b>ready to test</b>; enter the fee split into <b>exam · belt · certificate · other</b>. On a pass the belt/geup/grau advances and the <b>A4 promotion sheet</b> prints')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('승급·승단 심사 · 띠/그랄 이력 · 심사비 4분리','Belt promotion · poom/dan exams · belt & grau history · itemised fees')}</h1></div></div>
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('심사 대상','Ready to test')}</div><div class="k-val">${ready.length}</div><div class="k-sub">${L('출석·기간 모두 충족','attendance + time met')}</div></div>
     <div class="kpi acc-amber"><div class="k-lbl">${L('심사 접수·결과 대기','Pending exams')}</div><div class="k-val">${upcoming.length}</div><div class="k-sub">${L('접수 후 결과 입력 전','entered, result not in')}</div></div>
@@ -2613,7 +2613,7 @@ function tuitionHTML(){
   state.db.orders.forEach(o=>{ if(!o.paid) unpaidRows.push({date:o.date, mid:o.memberId, who:o.memberName, label:o.name+' x'+o.qty, amount:o.amount, method:o.method}); });
   const receiptRows=state.db.payments.filter(needsCashReceipt);
   const refunds=state.db.refunds.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  return `<div class="page-head"><div><h1>${L('수련비·휴원·중도해지 환불 계산기 · 형제 할인 · 현금영수증','Tuition · leave · mid-term refund calculator · sibling discount · cash receipt')}</h1><p>${L('월/3/6/12개월 등록과 형제 할인을 관리하고, 휴원 일수만큼 수련 기간을 자동 연장해요. <b>중도해지 환불</b>은 실결제 환산안·정상가 차감안·업체 귀책안을 나란히 비교하고 <b>A4 환불 확인서</b>로 인쇄해요','Manage monthly / 3 / 6 / 12-month plans and sibling discounts, and leave extends the end date automatically. The <b>mid-term refund</b> compares actual-paid, list-price and provider-fault options side by side and prints the <b>A4 refund statement</b>')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('수련비·휴원·중도해지 환불 계산기 · 형제 할인 · 현금영수증','Tuition · leave · mid-term refund calculator · sibling discount · cash receipt')}</h1></div></div>
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('이번 달 수련비 수납','Tuition collected this month')}</div><div class="k-val">${money(tuitionPaid)}</div><div class="k-sub">${L('납부 완료 기준 ','paid only ')}${tuiList.filter(p=>p.paid).length}${L('건','')}</div></div>
     <div class="kpi ${unpaidAll?'acc-red':'acc-brand'}"><div class="k-lbl">${L('미납 합계','Total unpaid')}</div><div class="k-val">${money(unpaidAll)}</div><div class="k-sub">${L('수련비·심사비·용품','tuition · exam · gear')}</div></div>
@@ -2631,7 +2631,7 @@ function tuitionHTML(){
         <label>${L('청구 월','Billing month')}<input class="inp" id="billMonth" type="month" value="${esc(thisM)}"></label>
         <label>${L('금액','Amount')}<input class="inp" id="billAmount" type="number" min="0" step="1000" value="${Math.max(0,(m.plan.monthly||0)-(m.plan.siblingDisc||0))}"></label>
         <label>${L('결제수단','Method')}<select class="inp" id="billMethod">${methodOpts(m.plan.method)}</select></label>
-        <label>${L('메모','Memo')}<input class="inp" id="billMemo" placeholder="${L('예: 형제 할인 적용','e.g. sibling discount')}"></label>
+        <label>${L('메모','Memo')}<input class="inp" id="billMemo"></label>
       </div>
       <div class="flexwrap mt8"><label class="chk-inline" style="margin-top:0"><input type="checkbox" id="billPaid" checked><span>${L('납부 완료','Paid')}</span></label><label class="chk-inline" style="margin-top:0"><input type="checkbox" id="billReceipt"><span>${L('현금영수증 발급','Cash receipt issued')}</span></label><label class="chk-inline" style="margin-top:0"><input type="checkbox" id="billAddPaid"><span>${L('결제 누계에 합산','Add to paid total')}</span></label></div>
       <div class="dep-acts"><button type="button" class="btn btn-primary" data-act="bill-add" data-id="${m.id}">+ ${L('수련비 청구 등록','Add tuition charge')}</button></div>
@@ -2639,7 +2639,7 @@ function tuitionHTML(){
       <div class="dep-in mt8">
         <label>${L('휴원 시작','Leave from')}<input class="inp" id="holdFrom" type="date" value="${esc(T)}"></label>
         <label>${L('휴원 종료','Leave to')}<input class="inp" id="holdTo" type="date" value="${esc(addDays(T,7))}"></label>
-        <label>${L('사유','Reason')}<input class="inp" id="holdMemo" placeholder="${L('예: 시험 기간·부상','e.g. exams · injury')}"></label>
+        <label>${L('사유','Reason')}<input class="inp" id="holdMemo"></label>
       </div>
       <div class="dep-acts"><button type="button" class="btn btn-soft" data-act="hold-add" data-id="${m.id}">⏸ ${L('휴원 등록 · 기간 연장','Register leave · extend')}</button>${m&&m.plan.status==='paused'? `<button type="button" class="btn btn-primary" data-act="hold-resume" data-id="${m.id}">▶ ${L('복귀 처리','Mark returned')}</button>`:''}</div>`:''}
     </div>
@@ -2658,7 +2658,7 @@ function tuitionHTML(){
         <label>${L('총 횟수 (횟수제)','Total sessions (session mode)')}<input class="inp" id="refTotalS" type="number" min="0" step="1" value="${Number(state.ui.refTotalS)||0}"></label>
         <label>${L('사용 횟수 (횟수제)','Used sessions (session mode)')}<input class="inp" id="refUsedS" type="number" min="0" step="1" value="${Number(state.ui.refUsedS)||0}"></label>
         <label>${L('도복·용품 별도 공제','Gear deducted separately')}<input class="inp" id="refGoods" type="number" min="0" step="1000" value="${Number(state.ui.refGoods)||0}"></label>
-        <label style="grid-column:1/-1">${L('메모 (산출 근거)','Memo (basis)')}<input class="inp" id="refMemo" value="${esc(state.ui.refMemo||'')}" placeholder="${L('예: 6개월 60만 원, 60일 경과 · 이사','e.g. 6 months 600,000 · 60 days used · moving')}"></label>
+        <label style="grid-column:1/-1">${L('메모 (산출 근거)','Memo (basis)')}<input class="inp" id="refMemo" value="${esc(state.ui.refMemo||'')}"></label>
       </div>
       <div id="refSummary">${refSummaryHTML()}</div>
       <div class="dep-acts">
@@ -2732,7 +2732,7 @@ function settleHTML(){
   const orders=state.db.orders.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const unpaidOrders=state.db.orders.filter(o=>!o.paid).length;
   const undelivered=state.db.orders.filter(o=>!o.delivered).length;
-  return `<div class="page-head"><div><h1>${L('도복·용품 재고 & 월 정산 — 카/앱/입/현 · A4 가로 리포트','Gear stock & monthly settlement — card/app/bank/cash · A4 landscape')}</h1><p>${L('수련비·심사비·용품 매출·용품 원가·환불·미납을 월·구분·결제수단별로 집계해 A4 가로로 인쇄하고, 도복·띠·호구·글러브를 사이즈별 재고·안전재고·미납/미수령까지 추적해요','Aggregate tuition, exam fees, gear revenue and cost, refunds and unpaid by month, type and payment method with an A4 landscape report; track uniforms, belts, guards and gloves by size, safety stock, unpaid and undelivered')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('도복·용품 재고 & 월 정산 — 카/앱/입/현 · A4 가로 리포트','Gear stock & monthly settlement — card/app/bank/cash · A4 landscape')}</h1></div></div>
   <div class="rep-bar">
     <div class="month-nav"><button type="button" data-act="settle-month-shift" data-v="-1" aria-label="prev">‹</button><span class="month-lbl">${esc(fmtMonth(ym))}</span><button type="button" data-act="settle-month-shift" data-v="1" aria-label="next">›</button></div>
     <button type="button" class="btn btn-ghost btn-sm" data-act="settle-month-this">${L('이번 달','This month')}</button>
@@ -2781,11 +2781,11 @@ function msgsHTML(){
   const tplBtns=TPL_LIST.map(t=>`<button type="button" class="tpl-btn ${kind===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${esc(L(t.ko,t.en))}</b><small>${esc(L(t.hko,t.hen))}</small></button>`).join('');
   const opts=state.db.members.map(x=>`<option value="${x.id}" ${m&&m.id===x.id?'selected':''}>${esc(x.no)} · ${esc(x.name)} · ${esc(groupLabel(x.group))} · ${esc(beltShort(x.belt.rank))} · ${esc(planStatusLabel(x.plan.status))}</option>`).join('');
   const text=m? templateText(kind, m):'';
-  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1><p>${L('등원 확인·결석 안내·셔틀 지연·하차 완료·수련비 청구·수련비 미납·승급 심사 안내·휴원/복귀 확인·체험 수업 안내를 수련생 정보로 자동 완성해 카톡·문자·WhatsApp·Email에 바로 붙여넣어요','Auto-fill arrival check, absence, shuttle delay, drop-off, tuition invoice, unpaid, belt exam, leave/return and trial class notices from the student — paste into KakaoTalk, SMS, WhatsApp or Email')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1></div></div>
   <div class="toolbar"><select class="inp" id="msgMember" style="max-width:480px">${opts}</select></div>
   <div class="tpl-grid">${tplBtns}</div>
   <div class="mt12"><textarea class="msg-area" id="msgText" rows="10">${esc(text)}</textarea></div>
-  <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="tpl-copy">📋 ${L('문구 복사','Copy message')}</button><span class="hint">${L('복사 후 카카오톡·문자·WhatsApp·Email에 붙여넣어 보내세요. EN 모드에서는 영문 문구가 만들어져요.','Paste into KakaoTalk, SMS, WhatsApp or Email. In EN mode the message is generated in English.')}</span></div>`;
+  <div class="flexwrap mt8"><button type="button" class="btn btn-primary" data-act="tpl-copy">📋 ${L('문구 복사','Copy message')}</button></div>`;
 }
 
 
@@ -2852,7 +2852,7 @@ function memberModalHTML(){
   const hist=(d.belt.history||[]).slice().sort((a,b)=>String(b.examDate||b.date||'').localeCompare(String(a.examDate||a.date||''))).map(h=>`<div class="small" style="font-weight:700;margin-top:3px">· ${esc(fmtDate(h.examDate||h.date,false))} ${esc(L(examTypeLabel(h.type)))} ${esc(beltShort(h.from))} → ${esc(beltShort(h.to))} ${esc(L(examResultLabel(h.result)))}${h.certNo? ' ('+esc(h.certNo)+')':''}</div>`).join('');
   return `<div class="m-head"><div><h3>${d.id? (L('수련생 카드·서명 ','Student card · sign ')+esc(d.no)) : L('새 수련생','New student')}</h3><div class="sub">${esc(memberTitle(d))}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><h4>${L('기본 정보 · 보호자','Basic info · guardian')}</h4>
-    <div class="field-3"><label class="field">${L('이름','Name')}<input class="inp" id="mgName" value="${esc(d.name||'')}" placeholder="${L('예: 박서준','e.g. Alex Kim')}"></label><label class="field">${L('생년월일','Birth date')}<input class="inp" id="mgBirth" type="date" value="${esc(d.birth||'')}"></label><label class="field">${L('성별','Gender')}<select class="inp" id="mgGender"><option value="" ${!d.gender?'selected':''}>-</option><option value="남" ${d.gender==='남'?'selected':''}>${L('남','Male')}</option><option value="여" ${d.gender==='여'?'selected':''}>${L('여','Female')}</option></select></label></div>
+    <div class="field-3"><label class="field">${L('이름','Name')}<input class="inp" id="mgName" value="${esc(d.name||'')}"></label><label class="field">${L('생년월일','Birth date')}<input class="inp" id="mgBirth" type="date" value="${esc(d.birth||'')}"></label><label class="field">${L('성별','Gender')}<select class="inp" id="mgGender"><option value="" ${!d.gender?'selected':''}>-</option><option value="남" ${d.gender==='남'?'selected':''}>${L('남','Male')}</option><option value="여" ${d.gender==='여'?'selected':''}>${L('여','Female')}</option></select></label></div>
     <div class="field-3 mt8"><label class="field">${L('부별','Group')}<select class="inp" id="mgGroup">${gOpts}</select></label><label class="field">${L('입관일','Joined')}<input class="inp" id="mgJoin" type="date" value="${esc(d.joinDate||todayYmd())}"></label><label class="field">${L('수업 시간','Class time')}<input class="inp" id="mgTime" type="time" value="${esc(d.classTime||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('보호자 이름','Guardian name')}<input class="inp" id="mgGName" value="${esc(d.guardian.name||'')}"></label><label class="field">${L('관계','Relation')}<input class="inp" id="mgGRel" value="${esc(d.guardian.relation||'')}" placeholder="${L('부·모·본인','father · mother · self')}"></label><label class="field">${L('보호자 연락처','Guardian phone')}<input class="inp" id="mgGPhone" type="tel" value="${esc(d.guardian.phone||'')}" placeholder="010-0000-0000"></label></div>
     <div class="field-3 mt8"><label class="field">${L('수련생 연락처 (성인·중고등)','Student phone')}<input class="inp" id="mgPhone" type="tel" value="${esc(d.phone||'')}"></label><div class="field" style="grid-column:span 2">${L('수업 요일','Class days')}<div class="flexwrap">${dayBoxes}</div></div></div>
@@ -2860,18 +2860,18 @@ function memberModalHTML(){
   </div>
   <div class="m-sec"><h4>${L('셔틀 (승차 정류장·시간)','Shuttle (stop · time)')}</h4>
     <div class="flexwrap"><label class="chk-inline" style="margin-top:0"><input type="checkbox" id="mgShUse" ${d.shuttle.use?'checked':''}><span>🚌 ${L('셔틀 이용','Uses shuttle')}</span></label></div>
-    <div class="field-3 mt8"><label class="field">${L('승하차 정류장','Stop')}<input class="inp" id="mgShStop" value="${esc(d.shuttle.stop||'')}" placeholder="${L('예: 탕정 푸르지오 1단지','e.g. 1st Apt gate')}"></label><label class="field">${L('승차 시간','Pickup time')}<input class="inp" id="mgShTime" type="time" value="${esc(d.shuttle.time||'')}"></label><label class="field">${L('메모','Memo')}<input class="inp" id="mgShMemo" value="${esc(d.shuttle.memo||'')}"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('승하차 정류장','Stop')}<input class="inp" id="mgShStop" value="${esc(d.shuttle.stop||'')}"></label><label class="field">${L('승차 시간','Pickup time')}<input class="inp" id="mgShTime" type="time" value="${esc(d.shuttle.time||'')}"></label><label class="field">${L('메모','Memo')}<input class="inp" id="mgShMemo" value="${esc(d.shuttle.memo||'')}"></label></div>
     <div class="hint mt8">${L('셔틀을 체크하면 <b>셔틀 탑승 동의</b> 항목과 보드의 <b>탑승·하차 확인</b> 버튼이 함께 나타나요.','Ticking shuttle adds the <b>shuttle consent</b> and the <b>Boarded · Drop-off</b> buttons on the board.')}</div>
   </div>
   <div class="m-sec"><h4>${L('건강 · 부상 특이사항 (부상주의 배지)','Health · injury notes (health-watch badge)')}</h4>
-    <div class="field-3"><label class="field">${L('알레르기','Allergy')}<input class="inp" id="mgAllergy" value="${esc(d.health.allergy||'')}" placeholder="${L('예: 견과류','e.g. nuts')}"></label><label class="field">${L('과거 부상','Past injury')}<input class="inp" id="mgInjury" value="${esc(d.health.injury||'')}" placeholder="${L('예: 무릎 인대','e.g. knee ligament')}"></label><label class="field">${L('복용약','Medication')}<input class="inp" id="mgMeds" value="${esc(d.health.meds||'')}"></label></div>
-    <div class="flexwrap mt8"><label class="chk-inline" style="margin-top:0"><input type="checkbox" id="mgAsthma" ${d.health.asthma?'checked':''}><span>${L('천식·호흡기','Asthma · breathing')}</span></label><label class="field" style="flex:1;min-width:180px">${L('지도 시 주의사항','Coaching caution')}<input class="inp" id="mgAttention" value="${esc(d.flags.attention||'')}" placeholder="${L('예: 격파·고난도 동작 금지','e.g. no board breaking')}"></label></div>
+    <div class="field-3"><label class="field">${L('알레르기','Allergy')}<input class="inp" id="mgAllergy" value="${esc(d.health.allergy||'')}"></label><label class="field">${L('과거 부상','Past injury')}<input class="inp" id="mgInjury" value="${esc(d.health.injury||'')}"></label><label class="field">${L('복용약','Medication')}<input class="inp" id="mgMeds" value="${esc(d.health.meds||'')}"></label></div>
+    <div class="flexwrap mt8"><label class="chk-inline" style="margin-top:0"><input type="checkbox" id="mgAsthma" ${d.health.asthma?'checked':''}><span>${L('천식·호흡기','Asthma · breathing')}</span></label><label class="field" style="flex:1;min-width:180px">${L('지도 시 주의사항','Coaching caution')}<input class="inp" id="mgAttention" value="${esc(d.flags.attention||'')}"></label></div>
     <label class="field mt8">${L('건강 메모','Health memo')}<input class="inp" id="mgHealthNote" value="${esc(d.health.note||'')}"></label>
   </div>
   <div class="m-sec"><h4>${L('현재 띠 · 급수 · 품/단 · 그랄','Current belt · geup · poom/dan · grau')}</h4>
     <div class="field-3"><label class="field">${L('현재 띠','Current belt')}<select class="inp" id="mgBelt">${beltOptionsHTML(d.belt.rank)}</select></label><label class="field">${L('취득일','Since')}<input class="inp" id="mgBeltSince" type="date" value="${esc(d.belt.since||d.joinDate||'')}"></label><label class="field">${L('그랄·스트라이프 (0~4 · 주짓수)','Grau · stripes (0–4 · BJJ)')}<input class="inp" id="mgGrau" type="number" min="0" max="4" step="1" value="${Number(d.belt.grau)||0}" ${isBjj?'':'disabled'}></label></div>
     <div class="field-3 mt8"><label class="field">${L('이월 출석일수 (이전 띠에서 더 쌓은 출석)','Carried-over attendance')}<input class="inp" id="mgCarry" type="number" min="0" step="1" value="${Number(d.belt.carry)||0}"></label><div class="field" style="grid-column:span 2">${L('이력','History')}${hist||`<div class="small muted">${L('승급·심사 이력 없음','No exam history')}</div>`}</div></div>
-    <div class="hint mt8">${L('승급 판정은 <b>현재 띠 취득일</b>부터의 출석일수와 경과 일수로 계산돼요. 왼쪽 메뉴 [승급·심사]에서 기준과 심사 접수를 관리해요.','Readiness uses attendance and days since <b>this belt\u2019s award date</b>. Manage criteria and exams in [Belt · Exam].')}</div>
+    
   </div>
   <div class="m-sec"><h4>${L('등록 · 수련비 · 형제 할인','Plan · tuition · sibling discount')}</h4>
     <div class="field-3"><label class="field">${L('등록 종류','Plan type')}<select class="inp" id="mgPlanType">${pOpts}</select></label><label class="field">${L('월 수련비','Monthly tuition')}<input class="inp" id="mgMonthly" type="number" min="0" step="1000" value="${Number(d.plan.monthly)||0}"></label><label class="field">${L('결제 누계 (이용료)','Paid to date (fee)')}<input class="inp" id="mgPaidTotal" type="number" min="0" step="10000" value="${Number(d.plan.paidTotal)||0}"></label></div>
@@ -2881,7 +2881,7 @@ function memberModalHTML(){
   </div>
   <div class="m-sec"><h4>${L('동의 + 보호자 전자 서명','Consent + guardian e-signature')} — ${L('필수 ','required ')}${cs.done}/${cs.total}${cs.opt? ' · '+L('홍보 사진 동의','promo photo OK'):''}</h4>
     ${cons.join('')}
-    <label class="field mt8">${L('서명자 성명 (보호자·성인 본인)','Signed by (guardian · adult student)')}<input class="inp" id="mgSignedBy" value="${esc(d.signedBy||'')}" placeholder="${L('예: 박현우 (부)','e.g. Hyunwoo Park (father)')}"></label>
+    <label class="field mt8">${L('서명자 성명 (보호자·성인 본인)','Signed by (guardian · adult student)')}<input class="inp" id="mgSignedBy" value="${esc(d.signedBy||'')}"></label>
     <div class="sig-wrap mt8"><canvas id="sigPad"></canvas><div class="sig-ph" id="sigPh" ${d.sig?'style="display:none"':''}>${L('여기에 손가락·마우스로 서명해 주세요','Sign here with finger or mouse')}</div><button type="button" class="sig-clear" data-act="sig-clear">${L('지우기','Clear')}</button></div>
     <div class="hint mt8">${d.sig && d.signedAt? L('서명 완료 · ','Signed · ')+esc(fmtDateTime(d.signedAt))+(d.signedBy? ' · '+esc(d.signedBy):'') : L('서명은 저장할 때 함께 기록돼요. 서명 후 [저장]을 눌러 주세요.','The signature is saved with the record — tap Save after signing.')}</div>
   </div>
@@ -2970,10 +2970,10 @@ function goodsModalHTML(){
   const cOpts=GOODS_CATS.map(c=>`<option value="${c.id}" ${d.cat===c.id?'selected':''}>${esc(L(c.ko,c.en))}</option>`).join('');
   return `<div class="m-head"><div><h3>${d.isNew? L('용품 추가','Add gear item') : L('용품 수정 ','Edit gear ')+esc(d.name||'')}</h3><div class="sub">${L('품번·카테고리·사이즈·원가·판매가·재고·안전재고를 관리해요. 안전재고 이하가 되면 재고 부족 경고가 떠요. 메모에 교환·반품 규정을 적어 두세요.','Manage SKU, category, size, cost, price, stock and safety stock. At or below safety stock a low-stock warning appears. Keep exchange rules in the memo.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><h4>${L('용품 정보','Gear item')}</h4>
-    <div class="field-3"><label class="field">${L('품번 (SKU)','SKU')}<input class="inp" id="gdSku" value="${esc(d.sku||'')}" placeholder="예: TK-U170"></label><label class="field" style="grid-column:span 2">${L('용품 이름','Name')}<input class="inp" id="gdName" value="${esc(d.name||'')}" placeholder="${L('예: 태권도 도복 (170)','e.g. Taekwondo uniform (170)')}"></label></div>
-    <div class="field-3 mt8"><label class="field">${L('카테고리','Category')}<select class="inp" id="gdCat">${cOpts}</select></label><label class="field">${L('사이즈','Size')}<input class="inp" id="gdSize" value="${esc(d.size||'')}" placeholder="${L('예: 160 · 170 · M · 10oz','e.g. 160 · M · 10oz')}"></label><label class="field">${L('거래처','Supplier')}<input class="inp" id="gdSupplier" value="${esc(d.supplier||'')}"></label></div>
+    <div class="field-3"><label class="field">${L('품번 (SKU)','SKU')}<input class="inp" id="gdSku" value="${esc(d.sku||'')}"></label><label class="field" style="grid-column:span 2">${L('용품 이름','Name')}<input class="inp" id="gdName" value="${esc(d.name||'')}"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('카테고리','Category')}<select class="inp" id="gdCat">${cOpts}</select></label><label class="field">${L('사이즈','Size')}<input class="inp" id="gdSize" value="${esc(d.size||'')}"></label><label class="field">${L('거래처','Supplier')}<input class="inp" id="gdSupplier" value="${esc(d.supplier||'')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('원가','Cost')}<input class="inp" id="gdCost" type="number" min="0" step="500" value="${Number(d.cost)||0}"></label><label class="field">${L('판매가','Price')}<input class="inp" id="gdPrice" type="number" min="0" step="500" value="${Number(d.price)||0}"></label><label class="field">${L('재고 수량','Stock')}<input class="inp" id="gdStock" type="number" min="0" step="1" value="${Number(d.stock)||0}"></label></div>
-    <div class="field-3 mt8"><label class="field">${L('안전재고','Safety stock')}<input class="inp" id="gdSafety" type="number" min="0" step="1" value="${Number(d.safety)||0}"></label><label class="field" style="grid-column:span 2">${L('메모 (교환·반품 규정)','Memo (exchange · return rule)')}<input class="inp" id="gdMemo" value="${esc(d.memo||'')}" placeholder="${L('예: 이름 각인 시 교환 불가 · 미착용 7일 내 교환','e.g. no exchange after embroidering · 7 days unworn')}"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('안전재고','Safety stock')}<input class="inp" id="gdSafety" type="number" min="0" step="1" value="${Number(d.safety)||0}"></label><label class="field" style="grid-column:span 2">${L('메모 (교환·반품 규정)','Memo (exchange · return rule)')}<input class="inp" id="gdMemo" value="${esc(d.memo||'')}"></label></div>
   </div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="goods-save">${L('저장','Save')}</button>${d.id? `<button type="button" class="btn btn-danger" data-act="goods-del" data-id="${d.id}">${L('삭제','Delete')}</button>`:''}</div>`;
 }
@@ -2993,7 +2993,7 @@ function orderModalHTML(){
   <div class="m-sec"><h4>${L('주문 정보','Order')}</h4>
     <label class="field">${L('용품','Item')}<select class="inp" id="orItem">${gOpts}</select></label>
     <div class="field-3 mt8"><label class="field">${L('수련생 (선택)','Student (optional)')}<select class="inp" id="orMember">${mOpts}</select></label><label class="field">${L('수량','Qty')}<input class="inp" id="orQty" type="number" min="1" step="1" value="${qty}"></label><label class="field">${L('단가','Unit price')}<input class="inp" id="orPrice" type="number" min="0" step="500" value="${Number(d.unitPrice)||(it?it.price:0)}"></label></div>
-    <div class="field-3 mt8"><label class="field">${L('주문일','Date')}<input class="inp" id="orDate" type="date" value="${esc(d.date||todayYmd())}"></label><label class="field">${L('결제수단','Method')}<select class="inp" id="orMethod">${methodOpts}</select></label><label class="field">${L('메모','Memo')}<input class="inp" id="orMemo" value="${esc(d.memo||'')}" placeholder="${L('예: 이름 자수 (서준)','e.g. embroidered name')}"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('주문일','Date')}<input class="inp" id="orDate" type="date" value="${esc(d.date||todayYmd())}"></label><label class="field">${L('결제수단','Method')}<select class="inp" id="orMethod">${methodOpts}</select></label><label class="field">${L('메모','Memo')}<input class="inp" id="orMemo" value="${esc(d.memo||'')}"></label></div>
     <div class="flexwrap mt8"><label class="chk-inline" style="margin-top:0"><input type="checkbox" id="orPaid" ${d.paid?'checked':''}><span>${L('납부 완료','Paid')}</span></label><label class="chk-inline" style="margin-top:0"><input type="checkbox" id="orDelivered" ${d.delivered?'checked':''}><span>${L('수령 완료','Delivered')}</span></label></div>
     ${it&&it.memo? `<div class="hint mt8">${esc(L('교환·반품 규정: ','Exchange rule: ')+it.memo)}</div>`:''}
   </div>

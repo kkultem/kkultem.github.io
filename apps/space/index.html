@@ -1527,11 +1527,11 @@ function boardHTML(){
   }).join('');
   const actN=state.db.bookings.filter(b=>ACTIVE_STATUSES.indexOf(b.status)>=0 && b.status!=='cleaned').length;
   return `${backupBannerHTML()}
-  <div class="page-head"><div><h1>${L('공간·좌석 현황 보드','Space & seat status board')}</h1><p>${L('카드의 상태 칩을 누르면 한 번에 단계가 바뀌어요 · 공간유형 필터, 보증금·장비대여·민원주의 배지','Tap a status chip on a card to move the stage · filter by space type, deposit · gear · noise badges')}</p></div>
+  <div class="page-head"><div><h1>${L('공간·좌석 현황 보드','Space & seat status board')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-primary" data-act="booking-new">＋ ${L('새 예약','New booking')}</button></div></div>
   <div class="status-strip">${strip}</div>
   <div class="toolbar">
-    <input class="inp search" id="boardQ" type="search" value="${esc(q)}" placeholder="${L('예약번호·이용자·공간·전화 검색','Search booking no. · guest · space · phone')}" autocomplete="off">
+    <input class="inp search" id="boardQ" type="search" value="${esc(q)}" autocomplete="off">
     <select class="inp" id="boardType" aria-label="${L('공간유형','Space type')}">${topts}</select>
     <select class="inp" id="boardFilter" aria-label="${L('필터','Filter')}">${fopts}</select>
     <span class="small muted">${L('진행중 '+actN+'건 · 전체 '+state.db.bookings.length+'건',''+actN+' active · '+state.db.bookings.length+' total')}</span>
@@ -1565,9 +1565,9 @@ function bookingHTML(){
     const hay=[b.no,b.customer.name,b.customer.phone,b.spaceName,b.memo,spaceTypeLabel(b.spaceType)].join(' ').toLowerCase();
     return hay.indexOf(q)>=0;
   });
-  const cards=list.length? list.map(bookingListCardHTML).join('') : `<div class="empty"><b>${L('예약 기록이 없어요','No bookings yet')}</b>${L('새 예약을 눌러 첫 예약을 등록해 보세요.','Tap New booking to register your first booking.')}</div>`;
+  const cards=list.length? list.map(bookingListCardHTML).join('') : `<div class="empty"><b>${L('예약 기록이 없어요','No bookings yet')}</b></div>`;
   const stats=state.db.bookings.reduce((o,b)=>{ const ci=checkInStats(b), co=checkOutStats(b); if(b.status!=='cancelled' && (ci.done<ci.total || co.done<co.total)) o.incomplete++; if(b.status!=='cancelled' && !b.sig) o.nosig++; if(b.noise) o.noise++; return o; },{incomplete:0,nosig:0,noise:0});
-  return `<div class="page-head"><div><h1>${L('예약·입퇴실 점검 · 전자 서명 이용 확인서','Bookings · in/out check · signed use sheet')}</h1><p>${L('입·퇴실 점검 8항목과 사진, 이용·소음·파손 배상 약관 동의를 서명으로 남겨요','Record the 8-point check-in/out list, photos and a signed use/noise/damage consent')}</p></div>
+  return `<div class="page-head"><div><h1>${L('예약·입퇴실 점검 · 전자 서명 이용 확인서','Bookings · in/out check · signed use sheet')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-primary" data-act="booking-new">＋ ${L('새 예약','New booking')}</button></div></div>
   <div class="status-strip">
     <div class="st-box"><b>${state.db.bookings.length}</b><span>${L('전체 예약','Bookings')}</span></div>
@@ -1575,7 +1575,7 @@ function bookingHTML(){
     <div class="st-box acc-unp"><b>${stats.nosig}</b><span>${L('서명 없음','No signature')}</span></div>
     <div class="st-box acc-wrk"><b>${stats.noise}</b><span>${L('민원주의','Noise alert')}</span></div>
   </div>
-  <div class="toolbar"><input class="inp search" id="bookingQ" type="search" value="${esc(state.ui.bookingQ||'')}" placeholder="${L('이용자·공간·예약번호 검색','Search guest · space · booking no.')}" autocomplete="off"></div>
+  <div class="toolbar"><input class="inp search" id="bookingQ" type="search" value="${esc(state.ui.bookingQ||'')}" autocomplete="off"></div>
   <div class="wgrid">${cards}</div>`;
 }
 
@@ -1640,7 +1640,7 @@ function passesHTML(){
   const fault=state.ui.refundFault||'consumer';
   const pOpts=list.map(p=>`<option value="${p.id}" ${rp&&p.id===rp.id?'selected':''}>${esc(p.no+' · '+(p.label||passTypeLabel(p.type))+' · '+(p.holder.name||'')+' · '+passStatusLabel(p))}</option>`).join('');
   const fOpts=[['consumer',L('소비자 귀책 (본인 사정)','Consumer fault (own reason)')],['operator',L('사업자 귀책 (시설·운영 사정)','Operator fault (facility · operation)')]].map(f=>`<option value="${f[0]}" ${fault===f[0]?'selected':''}>${esc(f[1])}</option>`).join('');
-  return `<div class="page-head"><div><h1>${L('정기권·시간권·지정석·사물함 · 중도해지 환불 계산','Passes · hour · desk · locker · mid-term refund calculator')}</h1><p>${L('만료 D-day를 세고, 소비자분쟁해결기준(2025-14 스터디카페업) 대비 3가지 환불 안을 나란히 계산해요','Track expiry D-day and compare three refund options against the Korean Consumer Dispute Resolution Standards (2025-14 study cafe)')}</p></div>
+  return `<div class="page-head"><div><h1>${L('정기권·시간권·지정석·사물함 · 중도해지 환불 계산','Passes · hour · desk · locker · mid-term refund calculator')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-primary" data-act="pass-new">＋ ${L('정기권 등록','New pass')}</button></div></div>
   <div class="status-strip">
     <div class="st-box acc-done"><b>${act}</b><span>${L('이용중','Active')}</span></div>
@@ -1719,7 +1719,7 @@ function depositHTML(){
   });
   const lostAlertN=losts.filter(l=>lostLevel(l)>=2).length;
   const held=losts.filter(l=>l.status==='stored').length;
-  return `<div class="page-head"><div><h1>${L('보증금 · 파손/초과금 · 분실물·방치물','Deposits · damage/overtime · lost & abandoned items')}</h1><p>${L('보증금 예치/반환/차감 내역과 분실물 보관 D-day·처분 기준일 경고를 관리해요','Track deposit hold/return/deduction and lost-item storage D-day and disposal deadlines')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('보증금 · 파손/초과금 · 분실물·방치물','Deposits · damage/overtime · lost & abandoned items')}</h1></div></div>
   <div class="status-strip">
     <div class="st-box acc-arr"><b>${money(sum.held)}</b><span>${L('보증금 예치중 ('+sum.heldN+'건)','Deposits held ('+sum.heldN+')')}</span></div>
     <div class="st-box acc-done"><b>${money(sum.returned)}</b><span>${L('반환 완료 ('+sum.retN+'건)','Returned ('+sum.retN+')')}</span></div>
@@ -1727,7 +1727,7 @@ function depositHTML(){
     <div class="st-box acc-unp"><b>${lostAlertN}</b><span>${L('분실물 처분 임박·경과','Lost items due · overdue')}</span></div>
   </div>
   <div class="sec-head"><div><h2>${L('보증금 예치 · 반환 · 차감 내역','Deposit hold · return · deduction ledger')}</h2><p>${L('차감 사유: 파손 수리·오염·추가 청소·초과 이용·분실·미납 — 항목별 내역이 확인서에 인쇄돼요','Reasons: damage · stain · cleaning · overtime · loss · unpaid — itemised on the printed sheet')}</p></div></div>
-  <div class="wgrid">${ledger.length? ledger.map(depositCardHTML).join('') : `<div class="empty"><b>${L('보증금이 걸린 예약이 없어요','No bookings with a deposit')}</b>${L('예약 모달에서 보증금을 입력하면 여기에 나타나요.','Enter a deposit on a booking and it appears here.')}</div>`}</div>
+  <div class="wgrid">${ledger.length? ledger.map(depositCardHTML).join('') : `<div class="empty"><b>${L('보증금이 걸린 예약이 없어요','No bookings with a deposit')}</b></div>`}</div>
   <div class="sec-head"><div><h2>${L('분실물 · 사물함 방치물 ('+held+'건 보관 중)','Lost & abandoned items ('+held+' held)')}</h2><p>${L('보관 D-day와 처분 기준일을 세고, 1·2차 고지 후 반환·경찰서 이관·폐기를 기록해요','Counts storage D-day and disposal date; record 1st/2nd notice then return · police transfer · disposal')}</p></div><div class="quick-row"><button type="button" class="btn btn-primary btn-sm" data-act="lost-new">＋ ${L('분실물 등록','Add lost item')}</button></div></div>
   <div class="banner info"><span class="grow">⚖️ ${L('약관에 적어도 임의 폐기는 다툼이 돼요 — 처분 기준일 전 <b>내용증명급 최종 통지(2차 고지)</b>를 남기고, 고가품은 경찰서(유실물 포털 LOST112)로 이관하세요.','Even with terms, disposing without notice is disputed — send a <b>final written notice (2nd notice)</b> before the disposal date, and transfer valuables to the police (LOST112).')}</span></div>
   <div class="wgrid">${losts.length? losts.map(lostCardHTML).join('') : `<div class="empty"><b>${L('보관 중인 분실물이 없어요','No lost items held')}</b></div>`}</div>`;
@@ -1766,7 +1766,7 @@ function settleHTML(){
     const c=settleDaily(x);
     return `<tr><td>${fmtDate(x.date)}</td><td class="r">${money(x.card)}</td><td class="r">${money(x.app)}</td><td class="r">${money(x.bank)}</td><td class="r">${money(x.cash)}</td><td class="r">${money(x.cashOut)}</td><td class="r">${money(x.cashCounted)}</td><td class="r" style="color:${c.diff<0?'#b91c1c':'#047857'}">${c.diff>0?'+':''}${money(c.diff)}</td></tr>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${L('정산 — 카드/앱/입금/현금 · 월 리포트','Settlement — card / app / bank / cash · monthly report')}</h1><p>${L('월·공간유형·결제수단별 매출·보증금(별도)·차감/초과금·환불·미납을 보고 A4 가로 리포트로 인쇄해요','View revenue, deposits (separate), deductions/overtime, refunds and unpaid by month, space type and payment method — print an A4 landscape report')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('정산 — 카드/앱/입금/현금 · 월 리포트','Settlement — card / app / bank / cash · monthly report')}</h1></div></div>
   <div class="rep-bar">
     <div class="month-nav"><button type="button" data-act="settle-month-shift" data-v="-1" aria-label="prev">‹</button><span class="month-lbl">${esc(fmtMonth(ym))}</span><button type="button" data-act="settle-month-shift" data-v="1" aria-label="next">›</button></div>
     <button type="button" class="btn btn-sm btn-ghost" data-act="settle-month-this">${L('이번 달','This month')}</button>
@@ -1801,7 +1801,7 @@ function settleHTML(){
         <label class="field">${L('현금','Cash')}<input class="inp" id="st_cash" type="number" min="0" step="1000" value="${Number(s.cash)||0}"></label>
         <label class="field">${L('현금 출금','Cash out')}<input class="inp" id="st_cashOut" type="number" min="0" step="1000" value="${Number(s.cashOut)||0}"></label>
         <label class="field">${L('실제 현금','Counted cash')}<input class="inp" id="st_cashCounted" type="number" min="0" step="1000" value="${Number(s.cashCounted)||0}"></label>
-        <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="st_memo" value="${esc(s.memo||'')}" placeholder="${L('예: 카드 수수료 차감 전','e.g. before card fees')}"></label>
+        <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="st_memo" value="${esc(s.memo||'')}"></label>
       </div>
       <div class="tot-box" id="settleSummary">${settleSummaryHTML(s)}</div>
       <div class="m-actions"><button type="button" class="btn btn-primary" data-act="settle-save">${L('정산 저장','Save settlement')}</button></div>
@@ -1847,13 +1847,13 @@ function msgsHTML(){
     if(b) refText=b.no+' · '+spaceNameOf(b);
   }
   const text=templateText(kind);
-  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1><p>${L('예약 확정·출입/이용 안내·퇴실 점검 리마인드·만료/연장 안내·미납 독촉·분실물 안내를 기록으로 채워 바로 복사해요','Booking confirmation, access guide, check-out reminder, expiry/renewal, payment reminder and lost & found notices filled from your records')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 — 원클릭 복사','Message templates — one-click copy')}</h1></div></div>
   ${selHTML}
   <div class="card pad">
     <div class="tpl-grid">${tpls}</div>
     <div class="sec-title mt12" style="margin-bottom:6px"><span class="step">✉</span>${esc(L(kindObj.ko,kindObj.en))}${refText? ` <span class="small muted">· ${esc(refText)}</span>`:''}</div>
     <textarea class="msg-area" id="msgPreview" readonly>${esc(text)}</textarea>
-    <div class="hint">${L('KO 문구는 카카오톡·문자에, EN 문구는 WhatsApp·Email에 붙여넣으세요.','Paste KO into KakaoTalk/SMS and EN into WhatsApp/Email.')}</div>
+    
     <div class="m-actions">
       <button type="button" class="btn btn-primary" data-act="msg-copy">${L('복사하기','Copy message')}</button>
       <button type="button" class="btn btn-ghost" data-act="msg-regen">${L('최신 기록으로 다시 만들기','Rebuild from latest data')}</button>
@@ -1914,8 +1914,8 @@ function bookingModalHTML(){
   return `<div class="m-head"><div><h3>${isNew? L('새 예약','New booking') : L('예약·입퇴실 점검','Booking & in/out check')+' '+esc(d.no)}</h3><div class="sub">${isNew? L('이용자·공간·시간과 입퇴실 8항목 점검을 기록해요.','Record guest, space, time and the 8-point in/out check.') : esc(spaceNameOf(d))+' · '+esc((d.customer&&d.customer.name)||'')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   ${ns>0? `<div class="g-note" style="margin-top:0">⚠️ ${L('이 연락처에 노쇼 이력이 '+ns+'회 있어요 — 예약금·보증금을 먼저 받아 두세요.','This phone has '+ns+' no-show record(s) — ask for a prepayment or deposit first.')}</div>`:''}
   <div class="m-sec"><h4>${L('이용자 · 공간 정보','Guest · space')}</h4>
-    <div class="field-2"><label class="field">${L('이용자 이름','Guest name')}<input class="inp" id="bkName" value="${esc(d.customer.name||'')}" placeholder="${L('예: 김민수','e.g. Alex Kim')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="bkPhone" type="tel" value="${esc(d.customer.phone||'')}" placeholder="010-0000-0000"></label></div>
-    <div class="field-3 mt8"><label class="field">${L('공간 유형','Space type')}<select class="inp" id="bkType">${typeOpts}</select></label><label class="field">${L('공간 이름','Space name')}<input class="inp" id="bkSpace" value="${esc(d.spaceName||'')}" placeholder="${L('예: A룸 · 6인 회의실 / 3번 지정석','e.g. Room A · 6-seat meeting')}"></label><label class="field">${L('이용 인원','People')}<input class="inp" id="bkPeople" type="number" min="1" step="1" value="${Number(d.people)||1}"></label></div>
+    <div class="field-2"><label class="field">${L('이용자 이름','Guest name')}<input class="inp" id="bkName" value="${esc(d.customer.name||'')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="bkPhone" type="tel" value="${esc(d.customer.phone||'')}" placeholder="010-0000-0000"></label></div>
+    <div class="field-3 mt8"><label class="field">${L('공간 유형','Space type')}<select class="inp" id="bkType">${typeOpts}</select></label><label class="field">${L('공간 이름','Space name')}<input class="inp" id="bkSpace" value="${esc(d.spaceName||'')}"></label><label class="field">${L('이용 인원','People')}<input class="inp" id="bkPeople" type="number" min="1" step="1" value="${Number(d.people)||1}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('이용일','Date')}<input class="inp" id="bkDate" type="date" value="${esc(d.date||todayYmd())}"></label><label class="field">${L('시작','Start')}<input class="inp" id="bkStart" type="time" value="${esc(d.start||'10:00')}"></label><label class="field">${L('종료','End')}<input class="inp" id="bkEnd" type="time" value="${esc(d.end||'12:00')}"></label></div>
     <div class="field-3 mt8"><label class="field">${L('이용료','Fee')}<input class="inp" id="bkFee" type="number" min="0" step="1000" value="${Number(d.fee)||0}"></label><label class="field">${L('보증금','Deposit')}<input class="inp" id="bkDeposit" type="number" min="0" step="1000" value="${Number(d.deposit)||0}"></label><label class="field">${L('결제수단','Payment')}<select class="inp" id="bkPay">${payOpts}</select></label></div>
     <div class="field-3 mt8"><label class="field">${L('초과금','Overtime charge')}<input class="inp" id="bkExtra" type="number" min="0" step="1000" value="${Number(d.extra)||0}"></label><label class="field">${L('결제 금액','Paid amount')}<input class="inp" id="bkAmountPaid" type="number" min="0" step="1000" value="${Number(d.amountPaid)||0}"></label>${isNew? `<label class="field">${L('진행 상태','Stage')}<select class="inp" id="bkStatus">${statusOpts}</select></label>`: `<label class="field">${L('진행 상태','Stage')}<select class="inp" id="bkStatus">${statusOpts}</select></label>`}</div>
@@ -1982,7 +1982,7 @@ function passModalHTML(){
   const sOpts=[['active',L('이용중 (활성)','Active')],['cancelled',L('해지·환불 완료','Cancelled · refunded')]].map(x=>`<option value="${x[0]}" ${d.status===x[0]?'selected':''}>${esc(x[1])}</option>`).join('');
   return `<div class="m-head"><div><h3>${d.isNew? L('정기권·시간권·사물함 등록','Add pass · hour · locker') : L('정기권 수정','Edit pass')+' '+esc(d.no||'')}</h3><div class="sub">${L('실결제액과 정상가(1일/1시간)를 적어 두면 소비자분쟁해결기준 환불 계산에 쓰여요.','Paid amount and normal rate (per day/hour) drive the KC-standard refund calculator.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="field-2"><label class="field">${L('이용자 이름','Holder name')}<input class="inp" id="psName" value="${esc(d.holder.name||'')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="psPhone" type="tel" value="${esc(d.holder.phone||'')}"></label></div>
-  <div class="field-3 mt8"><label class="field">${L('종류','Type')}<select class="inp" id="psType">${tOpts}</select></label><label class="field">${L('상품명','Label')}<input class="inp" id="psLabel" value="${esc(d.label||'')}" placeholder="${L('예: 4주 지정석 정기권','e.g. 4-week desk pass')}"></label><label class="field">${L('상태','Status')}<select class="inp" id="psStatus">${sOpts}</select></label></div>
+  <div class="field-3 mt8"><label class="field">${L('종류','Type')}<select class="inp" id="psType">${tOpts}</select></label><label class="field">${L('상품명','Label')}<input class="inp" id="psLabel" value="${esc(d.label||'')}"></label><label class="field">${L('상태','Status')}<select class="inp" id="psStatus">${sOpts}</select></label></div>
   <div class="field-3 mt8"><label class="field">${L('시작일','Start date')}<input class="inp" id="psStart" type="date" value="${esc(d.startDate||todayYmd())}"></label><label class="field">${L('종료일(유효기간)','End date (valid until)')}<input class="inp" id="psEnd" type="date" value="${esc(d.endDate||addDays(todayYmd(),28))}"></label><label class="field">${L('총량 (시간권=시간)','Total qty (hours for hour pass)')}<input class="inp" id="psQty" type="number" min="0" step="1" value="${Number(d.totalQty)||0}"></label></div>
   <div class="field-3 mt8"><label class="field">${L('사용량 (시간권=사용 시간)','Used qty (hours for hour pass)')}<input class="inp" id="psUsed" type="number" min="0" step="1" value="${Number(d.usedQty)||0}"></label><label class="field">${L('실결제액','Paid amount')}<input class="inp" id="psPaid" type="number" min="0" step="1000" value="${Number(d.paid)||0}"></label><label class="field">${L('가입비·부대비용','Sign-up / add-on')}<input class="inp" id="psAddon" type="number" min="0" step="1000" value="${Number(d.addon)||0}"></label></div>
   <div class="field-3 mt8"><label class="field">${L('정상가 (1일/1시간)','Normal rate (per day/hour)')}<input class="inp" id="psRate" type="number" min="0" step="100" value="${Number(d.normalRate)||0}"></label><label class="field">${L('보증금 (이용료 제외)','Deposit (excluded from fee)')}<input class="inp" id="psDeposit" type="number" min="0" step="1000" value="${Number(d.deposit)||0}"></label></div>
@@ -2021,8 +2021,8 @@ function lostModalHTML(){
   const d=state.ui.lostDraft||blankLostDraft();
   const sOpts=LOST_STATUS.map(x=>`<option value="${x.id}" ${d.status===x.id?'selected':''}>${esc(L(x.ko,x.en))}</option>`).join('');
   return `<div class="m-head"><div><h3>${d.isNew? L('분실물·방치물 등록','Add lost / abandoned item') : L('분실물 수정','Edit lost item')+' '+esc(d.no||'')}</h3><div class="sub">${L('보관 D-day와 처분 기준일을 자동으로 세요.','Storage D-day and disposal date are calculated automatically.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
-  <label class="field">${L('품목','Item')}<input class="inp" id="lsItem" value="${esc(d.item||'')}" placeholder="${L('예: 검정 후드집업','e.g. Black hoodie')}"></label>
-  <div class="field-3 mt8"><label class="field">${L('발견일','Found date')}<input class="inp" id="lsFound" type="date" value="${esc(d.foundDate||todayYmd())}"></label><label class="field">${L('보관 장소','Found at')}<input class="inp" id="lsPlace" value="${esc(d.place||'')}" placeholder="${L('예: A룸 · 3번 지정석','e.g. Room A · desk 3')}"></label><label class="field">${L('보관 기간 (일)','Storage days')}<input class="inp" id="lsDays" type="number" min="1" step="1" value="${Number(d.storageDays)||14}"></label></div>
+  <label class="field">${L('품목','Item')}<input class="inp" id="lsItem" value="${esc(d.item||'')}"></label>
+  <div class="field-3 mt8"><label class="field">${L('발견일','Found date')}<input class="inp" id="lsFound" type="date" value="${esc(d.foundDate||todayYmd())}"></label><label class="field">${L('보관 장소','Found at')}<input class="inp" id="lsPlace" value="${esc(d.place||'')}"></label><label class="field">${L('보관 기간 (일)','Storage days')}<input class="inp" id="lsDays" type="number" min="1" step="1" value="${Number(d.storageDays)||14}"></label></div>
   <div class="field-2 mt8"><label class="field">${L('연락처 (소유자·안내 번호)','Contact (owner · notice)')}<input class="inp" id="lsContact" value="${esc(d.contact||'')}"></label><label class="field">${L('상태','Status')}<select class="inp" id="lsStatus">${sOpts}</select></label></div>
   <label class="field mt8">${L('메모 (고지 이력·보관 위치)','Memo (notice log · storage location)')}<textarea class="inp" id="lsNote" rows="2">${esc(d.note||'')}</textarea></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="lost-save">${L('저장','Save')}</button>${d.id? `<button type="button" class="btn btn-danger" data-act="lost-del-modal" data-id="${d.id}">${L('삭제','Delete')}</button>`:''}</div>`;
@@ -2057,7 +2057,7 @@ function settingsModalHTML(){
     </section>
     <section>
       <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
-      <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+      
       <p class="hint" style="margin-top:4px"><b>${L('마지막 백업: ','Last backup: ')}</b>${s.lastBackupAt? esc(fmtDateTime(s.lastBackupAt)) : L('아직 없음','none yet')}</p>
       <div class="backup-row" style="margin-top:10px">
         <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>

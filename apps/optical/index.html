@@ -1965,7 +1965,7 @@ function boardHTML(){
     const cards=items.length? items.map(jobCardHTML).join('') : `<div class="ocol-empty">${L('이 단계에 작업이 없어요','No jobs at this stage')}</div>`;
     return `<section class="ocol st-${s.id}" data-ocol="${s.id}"><div class="ocol-head"><span class="ocol-name">${esc(L(s.ko,s.en))}</span><span class="rcnt">${items.length}</span></div><div class="ocol-body">${cards}</div></section>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${L('오늘 작업 보드 — 접수부터 수령까지','Today’s job board — from intake to pickup')}</h1><p>${L('작업 카드에서 상태(<b>접수 → 검안 → 가공/발주 → 검수 → 수령 대기 → 완료 → 보류/취소</b>)를 원탭하고, <b>납기임박·지연·미수금·오류확인·재제작·수령 서명 대기</b> 배지로 먼저 처리할 작업을 찾아요','Tap a card’s status (<b>Intake → Exam → Lab/ordered → QC → Ready for pickup → Collected → On hold</b>) and spot what needs action with <b>due soon, late, unpaid, check error, remake and signature pending</b> badges')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('오늘 작업 보드 — 접수부터 수령까지','Today’s job board — from intake to pickup')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('진행 중 작업','Active jobs')}</div><div class="k-val">${st.active}</div><div class="k-sub">${L('전체 ','all ')}${all.length}${L('건 · 수령 대기 ',' · ready ')}${st.pickup}${L(' · 완료 ',' · done ')}${st.done}</div></div>
@@ -2059,7 +2059,7 @@ function rxIssuesHTML(j){
   const flag=lv>=2? `<span class="flag pl-red">${L('오류 '+list.filter(x=>x.level==='bad').length+' · 확인 '+list.filter(x=>x.level==='warn').length,'errors '+list.filter(x=>x.level==='bad').length+' · checks '+list.filter(x=>x.level==='warn').length)}</span>` : lv>=1? `<span class="flag pl-amber">${L('확인 '+list.filter(x=>x.level==='warn').length+'건',list.filter(x=>x.level==='warn').length+' to check')}</span>` : `<span class="flag pl-green">${L('이상 없음','All clear')}</span>`;
   return `<div class="m-box" style="margin-top:10px"><h4>${L('재제작 · 오류 체크','Remake · error check')} ${flag}</h4>
     <div class="issue-list">${list.map(x=>`<div class="issue ${x.level}"><span>${icon(x.level)}</span><span>${esc(x.text)}</span></div>`).join('')}</div>
-    <div class="hint">${L('처방 오류(도수·축·PD)와 이전 처방의 큰 변화를 자동으로 짚어 줘요. 렌즈미터로 실측한 값이 주문값과 다르면 재제작 근거가 되고(무상 재제작), 같으면서 불편하면 재검안·적응 기간을 먼저 확인하세요.','Automatically flags prescription errors (power, axis, PD) and big changes from the previous prescription. If the lensmeter reading differs from the order, that supports a free remake; if it matches but still feels wrong, start with a re-exam and adaptation period.')}</div>
+    
   </div>`;
 }
 function rxMoneyHTML(j){
@@ -2072,7 +2072,7 @@ function rxMoneyHTML(j){
   </div>`;
 }
 function rxDetailHTML(j){
-  if(!j) return `<div class="card pad"><div class="empty"><b>${L('작업이 없어요','No jobs')}</b>${L('작업 보드에서 <b>+ 작업 추가</b>로 첫 접수를 만들어 보세요.','Add a job on the board to create your first intake.')}</div></div>`;
+  if(!j) return `<div class="card pad"><div class="empty"><b>${L('작업이 없어요','No jobs')}</b></div></div>`;
   const f=(field,label,type,extra)=>`<label class="field">${esc(label)}<input class="inp" ${type?`type="${type}"`:''} data-rxf="${field}" data-id="${j.id}" value="${esc(j[field])}" ${extra||''}></label>`;
   const kindOpts=KINDS.map(k=>`<option value="${k.id}" ${j.kind===k.id?'selected':''}>${esc(L(k.ko,k.en))}</option>`).join('');
   const stOpts=STATUS.map(s=>`<option value="${s.id}" ${j.status===s.id?'selected':''}>${esc(L(s.ko,s.en))}</option>`).join('');
@@ -2154,7 +2154,7 @@ function rxDetailHTML(j){
     <div class="m-box" style="margin-top:10px"><h4>${L('수령 전자 서명 (수령 확인서)','Pickup e-signature (pickup confirmation)')}</h4>
       <div class="sig-wrap"><canvas id="rxSig"></canvas>${j.pickupSig? '': `<div class="sig-ph">${L('고객이 여기에 손가락·마우스로 서명해 주세요','Customer signs here with finger or mouse')}</div>`}<button type="button" class="sig-clear" data-act="rx-sig-clear" data-id="${j.id}">${L('지우기','Clear')}</button></div>
       <div class="sig-meta"><span>${j.pickupSig? L('수령 서명일 ','Signed ')+fmtDateISO(j.pickupAt) : L('서명 전','Not signed yet')}</span><span>${L('서명 후 자동 저장','Auto-saved on signature')}</span></div>
-      <label class="field mt8">${L('수령자 이름 / 관계','Collected by / relationship')}<input class="inp sig-name" id="rxSignBy" data-rxf="pickupBy" data-id="${j.id}" value="${esc(j.pickupBy)}" placeholder="${L('예: 김민수 / 본인, 가족 대리','e.g. Jane Doe / self, family')}"></label>
+      <label class="field mt8">${L('수령자 이름 / 관계','Collected by / relationship')}<input class="inp sig-name" id="rxSignBy" data-rxf="pickupBy" data-id="${j.id}" value="${esc(j.pickupBy)}"></label>
       <div class="hint">${L('서명하면 수령 확인서(A4)에 서명·수령일·보증기간이 함께 출력돼요. 보증기간은 완료(수령)일부터 계산해요.','Once signed, the A4 pickup confirmation prints the signature, pickup date and warranty period. Warranty runs from the completion (pickup) date.')}</div>
     </div>
     <label class="field mt12">${L('메모 · 특기사항','Memo · notes')}<textarea class="inp" rows="2" data-rxf="memo" data-id="${j.id}">${esc(j.memo||'')}</textarea></label>
@@ -2171,7 +2171,7 @@ function rxHTML(){
   const signed=list.filter(x=>x.pickupSig).length;
   const listHTML=list.length? list.map(rxPickCardHTML).join('') : `<div class="empty"><b>${L('작업이 없어요','No jobs')}</b></div>`;
   const s=state.db.settings;
-  return `<div class="page-head"><div><h1>${L('처방·의뢰서 — 도수·PD·치식·이전 기록 비교·수령 서명','Rx · lab order — powers, PD, tooth, comparison, pickup signature')}</h1><p>${L('처방(<b>SPH·CYL·AXIS·ADD·PD</b>)·렌즈·프레임 또는 <b>치과기공 의뢰 내용(치식·디자인·재료·쉐이드)</b>을 넣고, <b>이전 처방과 비교</b>·<b>재제작/오류 체크</b>·<b>검수 4항목</b>·고객 <b>수령 전자 서명</b>을 거쳐 <b>A4 처방·의뢰서 / 수령 확인서</b>로 인쇄해요','Enter the prescription (<b>SPH · CYL · AXIS · ADD · PD</b>), lens and frame or the <b>dental lab order (tooth, design, material, shade)</b>, compare with the <b>previous prescription</b>, run the <b>remake / error check</b> and <b>four QC items</b>, capture the <b>pickup e-signature</b> and print the <b>A4 order sheet and pickup confirmation</b>')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('처방·의뢰서 — 도수·PD·치식·이전 기록 비교·수령 서명','Rx · lab order — powers, PD, tooth, comparison, pickup signature')}</h1></div></div>
   <div class="split-layout">
     <div><div class="card pad"><div class="sec-title"><span class="step">${list.length}</span>${L('작업 (수령 서명 ','Jobs (pickup signed ')}${signed})</div>${listHTML}
       <div class="hint">${L('기본 보증: 안경 '+s.warrantyGlasses+'개월 · 치과기공 '+s.warrantyDental+'개월 · 수리 '+s.warrantyRepair+'개월 · 콘택트 '+s.warrantyContacts+'개월. 작업별로 값을 따로 정할 수 있어요.','Default warranty: glasses '+s.warrantyGlasses+' mo · dental '+s.warrantyDental+' mo · repair '+s.warrantyRepair+' mo · contacts '+s.warrantyContacts+' mo. Each job can override it.')}</div>
@@ -2238,9 +2238,9 @@ function stockHTML(){
     const rank=s=>supplyLate(s)?0:OPEN_SUPPLY_IDS.indexOf(s.status)>=0?1:s.status==='rma_req'?2:3;
     return rank(a)-rank(b) || String(a.eta||'9999').localeCompare(String(b.eta||'9999'));
   });
-  const lots=lotsSorted.length? lotsSorted.map(lotCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 재고 로트가 없어요','No stock lots yet')}</b>${L('콘택트렌즈·렌즈·용액·치과 재료의 로트번호와 유효기간을 넣어 두면 만료 D-day를 알려 줘요.','Add lot numbers and expiry dates for contact lenses, lenses, solutions and dental materials to track expiry D-days.')}</div>`;
-  const sups=supsSorted.length? supsSorted.map(supplyCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 발주가 없어요','No orders yet')}</b>${L('공급사 발주·백오더·RMA(불량·오배송·유효기간 임박)를 기록해요.','Track supplier orders, backorders and RMA (defect, wrong item, short expiry).')}</div>`;
-  return `<div class="page-head"><div><h1>${L('재고·유효기간 로트 & 공급사 발주·RMA','Stock lots · expiry & supplier orders · RMA')}</h1><p>${L('콘택트렌즈·렌즈·용액·치과 재료를 <b>로트번호·유효기간·안전재고</b>로 관리하고, 공급사 <b>발주 → 백오더 → 입고 완료 / RMA 요청 → RMA 완료(크레딧)</b>를 추적해요','Manage contact lenses, lenses, solutions and dental materials by <b>lot number, expiry and safety stock</b>, and track supplier <b>order → backorder → received / RMA requested → RMA done (credit)</b>')}</p></div></div>
+  const lots=lotsSorted.length? lotsSorted.map(lotCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 재고 로트가 없어요','No stock lots yet')}</b></div>`;
+  const sups=supsSorted.length? supsSorted.map(supplyCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 발주가 없어요','No orders yet')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('재고·유효기간 로트 & 공급사 발주·RMA','Stock lots · expiry & supplier orders · RMA')}</h1></div></div>
   <div class="dday-strip">
     <div class="dd"><small>${L('재고 로트','Stock lots')}</small><b>${ls.total}</b><span>${L('총 수량 ','total qty ')}${ls.qty}</span></div>
     <div class="dd ${ls.expired?'red':ls.warn?'amber':'green'}"><small>${L('유효기간 임박·만료','Expiring · expired')}</small><b>${ls.warn+ls.expired}</b><span>${L('임박 ','soon ')}${ls.warn} · ${L('만료 ','expired ')}${ls.expired}</span></div>
@@ -2318,8 +2318,8 @@ function refundHTML(){
   wlist.sort((a,b)=>order[a.w.state]-order[b.w.state] || a.w.dday-b.w.dday);
   let wActive=0, wSoon=0, wExpired=0;
   wlist.forEach(x=>{ if(x.w.state==='active') wActive++; else if(x.w.state==='soon') wSoon++; else wExpired++; });
-  const cards=wlist.length? wlist.map(x=>warrantyCardHTML(x.j)).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('보증 관리 중인 완료 작업이 없어요','No completed jobs in warranty')}</b>${L('완료(수령)일과 보증 개월이 있는 작업이 여기에 D-day 순으로 나와요.','Jobs with a completion date and warranty months appear here by D-day.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('환불·보증 — 맞춤 제작 선금/취소·환불 계산기 & 보증기간 D-day','Refunds · warranty — custom-order deposit / cancellation calculator & warranty D-days')}</h1><p>${L('단계(<b>제작 착수 전 → 발주 후 → 가공 중 → 완성·검수 후 → 수령 후</b>)와 귀책(<b>고객 단순변심 / 업체 오류 / 제품 하자 / 납기 지연</b>)을 고르면 공제와 환불액을 계산하고 <b>A4 취소·환불 확인서</b>로 인쇄해요. 완료 작업의 <b>보증 만료 D-day</b>도 함께 추적해요','Pick the stage (<b>before production → ordered → in production → finished → collected</b>) and the cause (<b>customer / shop error / defect / late delivery</b>) to calculate deductions and the refund, then print the <b>A4 confirmation</b>. Track <b>warranty expiry D-days</b> for completed jobs')}</p></div></div>
+  const cards=wlist.length? wlist.map(x=>warrantyCardHTML(x.j)).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('보증 관리 중인 완료 작업이 없어요','No completed jobs in warranty')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('환불·보증 — 맞춤 제작 선금/취소·환불 계산기 & 보증기간 D-day','Refunds · warranty — custom-order deposit / cancellation calculator & warranty D-days')}</h1></div></div>
   <div class="refund-grid">
     <div class="card pad">
       <div class="sec-title"><span class="step">₩</span>${L('선금/취소·환불 계산기','Deposit / cancellation · refund calculator')}</div>
@@ -2334,7 +2334,7 @@ function refundHTML(){
         <label class="field">${L('할인·포인트 회수 (원)','Discount recovery (KRW)')}<input class="inp" type="number" min="0" step="1000" data-rfd="discountBack" value="${r.discountBack}"></label>
         <label class="field">${L('기타 공제 (원)','Other deduction (KRW)')}<input class="inp" type="number" min="0" step="1000" data-rfd="otherCost" value="${r.otherCost}"></label>
         <label class="field">${L('위약금 (%) — 단순변심·발주 후','Penalty (%) — change of mind after order')}<input class="inp" type="number" min="0" max="100" data-rfd="penaltyPct" value="${r.penaltyPct}"></label>
-        <label class="field">${L('메모 · 사유','Memo · reason')}<input class="inp" data-rfd="memo" value="${esc(r.memo)}" placeholder="${L('예: 도수 재확인 요청 후 취소','e.g. cancelled after re-check request')}"></label>
+        <label class="field">${L('메모 · 사유','Memo · reason')}<input class="inp" data-rfd="memo" value="${esc(r.memo)}"></label>
       </div>
       <div class="hint">${L('공제 항목은 단계에 따라 달라져요 — <b>발주 후</b>에는 재료·렌즈 실비·할인 회수·위약금, <b>가공 중</b>에는 프레임 개봉·조정비까지 반영돼요. 업체 오류·제품 하자·납기 지연은 공제 없이 받은 금액 전액 환불로 계산해요.','Deductions depend on the stage — <b>after ordering</b>: material / lens cost, discount recovery and penalty; <b>in production</b>: add the frame opened / fitting cost. Shop error, defect and late delivery refund the full amount paid with no deduction.')}</div>
       <div id="refundResult">${refundResultHTML()}</div>
@@ -2402,8 +2402,8 @@ function settleHTML(){
   const estVat=state.db.settings.taxType==='general'? Math.round(t.sales/11) : Math.round(t.sales*0.03);
   const kdOpts=`<option value="">${L('전체 구분','All kinds')}</option>`+KINDS.map(k=>`<option value="${k.id}" ${state.ui.settleKind===k.id?'selected':''}>${esc(L(k.ko,k.en))}</option>`).join('');
   const meOpts=`<option value="">${L('전체 결제수단','All payments')}</option>`+PAY_METHODS.map(p=>`<option value="${p.id}" ${state.ui.settleMethod===p.id?'selected':''}>${esc(L(p.ko,p.en))} (${p.short})</option>`).join('');
-  const body=rows.length? rows.map(settleRowHTML).join('') : `<tr><td colspan="11"><div class="empty"><b>${L('이 달 정산 기록이 없어요','No ledger rows this month')}</b>${L('+ 정산 행 추가로 매출·원가를 넣거나, 구분을 고른 뒤 <b>작업에서 매출 불러오기</b>를 눌러 보세요.','Add a ledger row, or pick a kind and press <b>Pull sales from jobs</b>.')}</div></td></tr>`;
-  return `<div class="page-head"><div><h1>${L('정산 — 카/앱/입/현 매출 장부 · 현금영수증 체크 · 미수금','Settlement — card/app/bank/cash ledger · cash receipts · receivables')}</h1><p>${L('월·구분·결제수단(<b>카드·앱결제·계좌입금·현금</b>)으로 장부를 걸러 <b>매출·재료원가·외주가공원가·순이익</b>, <b>현금영수증 미발행</b>, <b>미수금</b>을 한 화면에서 봐요','Filter the ledger by month, kind and payment (<b>card · app · bank · cash</b>) to see <b>sales, material cost, lab cost, net profit</b>, <b>missing cash receipts</b> and <b>receivables</b>')}</p></div></div>
+  const body=rows.length? rows.map(settleRowHTML).join('') : `<tr><td colspan="11"><div class="empty"><b>${L('이 달 정산 기록이 없어요','No ledger rows this month')}</b></div></td></tr>`;
+  return `<div class="page-head"><div><h1>${L('정산 — 카/앱/입/현 매출 장부 · 현금영수증 체크 · 미수금','Settlement — card/app/bank/cash ledger · cash receipts · receivables')}</h1></div></div>
   <div class="rep-bar">
     <div class="month-nav"><button type="button" data-act="settle-month" data-v="-1" aria-label="${L('이전 달','Previous month')}">‹</button><span class="month-lbl">${esc(fmtMonth(M))}</span><button type="button" data-act="settle-month" data-v="1" aria-label="${L('다음 달','Next month')}">›</button></div>
     <button type="button" class="btn btn-sm btn-ghost" data-act="settle-month-this">${L('이번 달','This month')}</button>
@@ -2435,7 +2435,7 @@ function settleHTML(){
   <div class="settle-grid mt12">
     <div class="card pad"><div class="sec-title"><span class="step">↔</span>${L('구분별 요약','By kind')}</div>${settleGroupTableHTML(monthAll,'kind')}</div>
     <div class="card pad"><div class="sec-title"><span class="step">₩</span>${L('결제수단별 요약 (카/앱/입/현)','By payment (card / app / bank / cash)')}</div>${settleGroupTableHTML(monthAll,'method')}
-      <div class="hint">${L('장부는 <b>결제·수령일</b> 기준으로 잡아요. <b>[작업에서 매출 불러오기]</b>는 선택한 구분의 그 달 완료 작업 금액을 합산해 한 행으로 채워요.','Ledger rows follow the <b>payment / pickup date</b>. <b>Pull sales from jobs</b> sums the completed jobs of the chosen kind in that month into one row.')}</div>
+      
     </div>
   </div>
   <div class="hint mt12">${L('부가세 — 신고 매출은 입금액이 아니라 <b>공급가액</b> 기준이고, 과세 유형은 <b>','VAT — report <b>supply value</b>, not cash received. Taxpayer type: <b>')}${esc(taxTypeLabel(state.db.settings.taxType))}</b>${L('. 세금계산서 발행 시점·부가세 포함 여부는 계약서에 명시하세요.',' . State tax-invoice timing and VAT inclusion in the contract.')}</div>
@@ -2510,7 +2510,7 @@ function msgsHTML(){
   const tplBtns=TPL_LIST.map(t=>`<button type="button" class="tpl-btn ${tpl===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${esc(L(t.ko,t.en))}</b><small>${esc(L(t.chanKo,t.chanEn))}</small></button>`).join('');
   const text=messageText(tpl, j);
   const cur=TPL_LIST.find(t=>t.id===tpl)||TPL_LIST[0];
-  return `<div class="page-head"><div><h1>${L('알림 문구 원클릭 복사','Notification templates — one-tap copy')}</h1><p>${L('주문 접수 확인 · 처방 확인 요청 · 가공·입고 지연 · 검수 완료·수령 안내 · 치과기공 의뢰·납기 확인 · 보증·재제작 · 취소·환불 안내를 작업에 맞춰 자동 치환해 <b>한 번에 복사</b>해요 (<b>KO</b>: 카톡/문자 · <b>EN</b>: WhatsApp/SMS)','Order confirmation, prescription confirmation, delay notice, ready for pickup, dental lab order, warranty · remake and cancellation · refund — auto-filled from the job and <b>copied in one tap</b> (<b>KO</b>: KakaoTalk/SMS · <b>EN</b>: WhatsApp/SMS)')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 원클릭 복사','Notification templates — one-tap copy')}</h1></div></div>
   <div class="card pad">
     <div class="sec-title"><span class="step">1</span>${L('템플릿 고르기','Pick a template')}</div>
     <div class="tpl-grid">${tplBtns}</div>
@@ -2520,7 +2520,7 @@ function msgsHTML(){
       <button type="button" class="btn btn-primary" data-act="tpl-copy">📋 ${L('문구 복사','Copy text')}</button>
     </div>
     ${tpl==='refund'? `<div class="hint">${L('<b>환불·보증</b> 탭에서 계산한 환불액·공제액을 그대로 가져와요. 작업을 고르면 계산 결과가 다를 때만 반영돼요.','Pulls the refund and deduction from the <b>Refunds · warranty</b> calculator when the same job is loaded there.')}</div>`:''}
-    ${tpl==='dc'? `<div class="hint">${L('치과기공 작업을 고르면 환자명·치식·디자인·재료·쉐이드·의뢰 치과·납품 요구일이 자동으로 들어가요.','Pick a dental lab job to fill patient, tooth, design, material, shade, clinic and due date.')}</div>`:''}
+    ${tpl==='dc'? ``:''}
   </div>
   <div class="card pad mt12">
     <div class="sec-title"><span class="step">2</span>${L('문구 확인 · 복사','Review · copy')} <span class="small muted" style="font-weight:600">· ${esc(L(cur.ko,cur.en))}</span></div>
@@ -2551,7 +2551,7 @@ function jobModalHTML(d){
   <div class="field-2">
     <label class="field">${L('작업 번호','Job code')}<input class="inp" id="jbCode" value="${esc(d.code)}"></label>
     <label class="field">${L('구분','Kind')}<select class="inp" id="jbKind">${kindOpts}</select></label>
-    <label class="field">${L('고객 · 환자명','Customer · patient')}<input class="inp" id="jbCustomer" value="${esc(d.customer)}" placeholder="${L('예: 김민수','e.g. Jane Doe')}"></label>
+    <label class="field">${L('고객 · 환자명','Customer · patient')}<input class="inp" id="jbCustomer" value="${esc(d.customer)}"></label>
     <label class="field">${L('연락처','Phone')}<input class="inp" id="jbPhone" value="${esc(d.phone)}" placeholder="010-0000-0000"></label>
     <label class="field">${L('생년월일 (치과기공 의뢰서)','Date of birth (lab order)')}<input class="inp" type="date" id="jbBirth" value="${esc(d.birth||'')}"></label>
     <label class="field">${L('성별 (치과기공 의뢰서)','Sex (lab order)')}<select class="inp" id="jbSex">${sexOpts}</select></label>
@@ -2599,13 +2599,13 @@ function lotModalHTML(d){
   const kindOpts=LOT_KINDS.map(k=>`<option value="${k.id}" ${d.kind===k.id?'selected':''}>${esc(L(k.ko,k.en))}</option>`).join('');
   return `<div class="m-head"><div><h3>${d.id? L('재고 로트 편집','Edit lot') : L('재고 로트 추가','Add stock lot')}</h3><div class="sub">${L('로트번호 · 유효기간 · 안전재고','Lot no. · expiry · safety stock')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','Close')}">×</button></div>
   <div class="field-2">
-    <label class="field" style="grid-column:1/-1">${L('품목명','Item name')}<input class="inp" id="ltName" value="${esc(d.name)}" placeholder="${L('예: 아큐브 오아시스 1Day (-3.00)','e.g. Acuvue Oasys 1-Day (-3.00)')}"></label>
+    <label class="field" style="grid-column:1/-1">${L('품목명','Item name')}<input class="inp" id="ltName" value="${esc(d.name)}"></label>
     <label class="field">${L('구분','Kind')}<select class="inp" id="ltKind">${kindOpts}</select></label>
-    <label class="field">${L('로트번호','Lot no.')}<input class="inp" id="ltLotNo" value="${esc(d.lotNo)}" placeholder="${L('예: AV-2408A','e.g. AV-2408A')}"></label>
+    <label class="field">${L('로트번호','Lot no.')}<input class="inp" id="ltLotNo" value="${esc(d.lotNo)}"></label>
     <label class="field">${L('수량','Quantity')}<input class="inp" type="number" min="0" id="ltQty" value="${d.qty}"></label>
     <label class="field">${L('안전재고 (이하이면 경고)','Safety stock (warn at or below)')}<input class="inp" type="number" min="0" id="ltMin" value="${d.minQty}"></label>
     <label class="field">${L('유효기간 (비우면 없음)','Expiry (blank = none)')}<input class="inp" type="date" id="ltExp" value="${esc(d.expiresAt||'')}"></label>
-    <label class="field">${L('공급사','Supplier')}<input class="inp" id="ltSupplier" value="${esc(d.supplier)}" placeholder="${L('예: 아큐브코리아','e.g. Acuvue Korea')}"></label>
+    <label class="field">${L('공급사','Supplier')}<input class="inp" id="ltSupplier" value="${esc(d.supplier)}"></label>
     <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="ltMemo" value="${esc(d.memo||'')}"></label>
   </div>
   <div class="hint">${L('유효기간 <b>'+state.db.settings.lotWarnDays+'일 전</b>부터 임박으로 표시해요. 시착용 렌즈는 구분을 <b>체험·시착 렌즈</b>로 두어 판매용과 섞이지 않게 해요.','Lots turn due soon '+state.db.settings.lotWarnDays+' days before expiry. Mark trial lenses as <b>Trial lens</b> so they never mix with stock for sale.')}</div>
@@ -2632,14 +2632,14 @@ function supplyModalHTML(d){
   const rmaOpts=RMA_REASONS.map(r=>`<option value="${r.id}" ${d.rmaReason===r.id?'selected':''}>${esc(L(r.ko,r.en))}</option>`).join('');
   return `<div class="m-head"><div><h3>${d.id? L('발주 편집','Edit order') : L('발주 추가','Add order')}</h3><div class="sub">${L('공급사 발주 · 백오더 · RMA · 크레딧','Supplier order · backorder · RMA · credit')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','Close')}">×</button></div>
   <div class="field-2">
-    <label class="field">${L('공급사','Supplier')}<input class="inp" id="spSupplier" value="${esc(d.supplier)}" placeholder="${L('예: 에실로코리아','e.g. Essilor Korea')}"></label>
-    <label class="field">${L('품목 · 내용','Item · detail')}<input class="inp" id="spItem" value="${esc(d.item)}" placeholder="${L('예: 1.67 누진 렌즈 주문','e.g. 1.67 progressive lens order')}"></label>
+    <label class="field">${L('공급사','Supplier')}<input class="inp" id="spSupplier" value="${esc(d.supplier)}"></label>
+    <label class="field">${L('품목 · 내용','Item · detail')}<input class="inp" id="spItem" value="${esc(d.item)}"></label>
     <label class="field">${L('수량','Quantity')}<input class="inp" type="number" min="1" id="spQty" value="${d.qty}"></label>
     <label class="field">${L('상태','Status')}<select class="inp" id="spStatus">${stOpts}</select></label>
     <label class="field">${L('발주일','Ordered')}<input class="inp" type="date" id="spOrdered" value="${esc(d.orderedAt||'')}"></label>
     <label class="field">${L('입고 예정일 (ETA)','Expected arrival (ETA)')}<input class="inp" type="date" id="spEta" value="${esc(d.eta||'')}"></label>
     <label class="field">${L('RMA 사유','RMA reason')}<select class="inp" id="spRmaReason">${rmaOpts}</select></label>
-    <label class="field">${L('RMA 번호','RMA number')}<input class="inp" id="spRmaNo" value="${esc(d.rmaNo||'')}" placeholder="${L('예: RMA-2601-04','e.g. RMA-2601-04')}"></label>
+    <label class="field">${L('RMA 번호','RMA number')}<input class="inp" id="spRmaNo" value="${esc(d.rmaNo||'')}"></label>
     <label class="field">${L('크레딧 금액 (원)','Credit amount (KRW)')}<input class="inp" type="number" min="0" step="1000" id="spCredit" value="${d.credit}"></label>
     <label class="field">${L('메모','Memo')}<input class="inp" id="spMemo" value="${esc(d.memo||'')}"></label>
   </div>
@@ -2678,7 +2678,7 @@ function ledgerModalHTML(d){
     <label class="field">${L('재료·부품원가 (원)','Material · parts cost')}<input class="inp" type="number" min="0" step="1000" id="lgParts" value="${d.partsCost}"></label>
     <label class="field">${L('외주가공·기공원가 (원)','Lab · outsourcing cost')}<input class="inp" type="number" min="0" step="1000" id="lgLab" value="${d.labCost}"></label>
     <label class="field">${L('기타비용 (원)','Other cost (KRW)')}<input class="inp" type="number" min="0" step="1000" id="lgOther" value="${d.otherCost}"></label>
-    <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="lgMemo" value="${esc(d.memo)}" placeholder="${L('예: 현금 결제 — 손님 요청으로 현금영수증 발행','e.g. cash — receipt issued at customer’s request')}"></label>
+    <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="lgMemo" value="${esc(d.memo)}"></label>
   </div>
   <div class="hint">${L('순이익 = 매출 − 재료원가 − 외주가공원가 − 기타비용 (자동 계산). 결제수단이 <b>현금·계좌입금</b>이고 매출이 <b>10만 원 이상</b>이면 현금영수증 발행이 의무예요.','Profit = sales − material − lab − other (auto). When payment is <b>cash or bank transfer</b> and sales are <b>₩100,000 or more</b>, a cash receipt is mandatory.')}</div>
   <div class="m-actions">

@@ -1799,7 +1799,7 @@ function projectsHTML(){
     const cards=items.length? items.map(projectCardHTML).join('') : `<div class="ocol-empty">${L('이 단계에 프로젝트가 없어요','No projects at this stage')}</div>`;
     return `<section class="ocol st-${s.id}" data-ocol="${s.id}"><div class="ocol-head"><span class="ocol-name">${esc(L(s.ko,s.en))}</span><span class="rcnt">${items.length}</span></div><div class="ocol-body">${cards}</div></section>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${L('프로젝트·납품 파이프라인 보드','Project · delivery pipeline board')}</h1><p>${L('프로젝트 카드에서 상태(<b>견적/기획 → 촬영/소스수집 → 편집 1차 → 피드백/수정 → 최종 컨펌 → 납품 완료 → 보류/취소</b>)를 원탭하고, <b>납기임박·수정초과·잔금미납·라이선스주의</b> 배지로 먼저 처리할 프로젝트를 찾아요','Tap a card’s status (<b>Quote → Shoot → First cut → Feedback → Final approval → Delivered → On hold</b>) and find work that needs action with <b>due soon, revisions over, balance unpaid and license check</b> badges')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('프로젝트·납품 파이프라인 보드','Project · delivery pipeline board')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('진행 중 프로젝트','Active projects')}</div><div class="k-val">${st.active}</div><div class="k-sub">${L('전체 ','all ')}${all.length}${L('개 · 납품완료 ',' · delivered ')}${st.delivered}</div></div>
@@ -1862,7 +1862,7 @@ function ctSummaryHTML(p){
   </div>`;
 }
 function contractDetailHTML(p){
-  if(!p) return `<div class="card pad"><div class="empty"><b>${L('프로젝트가 없어요','No projects')}</b>${L('프로젝트 보드에서 <b>+ 프로젝트 추가</b>로 첫 견적을 만들어 보세요.','Add a project from the board to write your first quote.')}</div></div>`;
+  if(!p) return `<div class="card pad"><div class="empty"><b>${L('프로젝트가 없어요','No projects')}</b></div></div>`;
   const tyOpts=TYPES.map(t=>`<option value="${t.id}" ${p.type===t.id?'selected':''}>${esc(L(t.ko,t.en))}</option>`).join('');
   const payOpts=PAY_METHODS.map(m=>`<option value="${m.id}" ${p.payMethod===m.id?'selected':''}>${esc(L(m.ko,m.en))}</option>`).join('');
   const ratioOpts=RATIOS.map(r=>`<option value="${r}" ${p.ratio===r?'selected':''}>${r}</option>`).join('');
@@ -1910,7 +1910,7 @@ function contractDetailHTML(p){
     <div class="m-box" style="margin-top:10px"><h4>${L('제작 계약 전자 서명 (거래처 서명)','Production contract e-signature (client)')}</h4>
       <div class="sig-wrap"><canvas id="ctSig"></canvas>${p.signature? '': `<div class="sig-ph">${L('여기에 손가락·마우스로 서명해 주세요','Sign here with your finger or mouse')}</div>`}<button type="button" class="sig-clear" data-act="ct-sig-clear" data-id="${p.id}">${L('지우기','Clear')}</button></div>
       <div class="sig-meta"><span>${p.signature? L('서명일 ','Signed ')+fmtDateISO(p.signedAt) : L('서명 전','Not signed yet')}</span><span>${L('서명 후 저장 버튼 없이 자동 저장','Auto-saved on signature')}</span></div>
-      <label class="field mt8">${L('서명자 이름 / 직함','Signer name / title')}<input class="inp sig-name" data-ctf="signedBy" data-id="${p.id}" value="${esc(p.signedBy)}" placeholder="${L('예: 김체육 (총무)','e.g. Jane Doe (Marketing Lead)')}"></label>
+      <label class="field mt8">${L('서명자 이름 / 직함','Signer name / title')}<input class="inp sig-name" data-ctf="signedBy" data-id="${p.id}" value="${esc(p.signedBy)}"></label>
     </div>
     <label class="field mt12">${L('계약 메모 · 특약','Contract memo · special terms')}<textarea class="inp" rows="2" data-ctf="memo" data-id="${p.id}">${esc(p.memo||'')}</textarea></label>
     <div id="ctSummary">${ctSummaryHTML(p)}</div>
@@ -1926,7 +1926,7 @@ function contractHTML(){
   const signed=list.filter(x=>x.signature).length;
   const listHTML=list.length? list.map(ctPickCardHTML).join('') : `<div class="empty"><b>${L('프로젝트가 없어요','No projects')}</b></div>`;
   const s=state.db.settings;
-  return `<div class="page-head"><div><h1>${L('견적·수정 횟수·전자 서명 계약서','Quote · revision limit · e-signed contract')}</h1><p>${L('범위(<b>편수·길이·비율</b>)·<b>기본 수정 N회</b>·<b>추가 수정 단가</b>·<b>원본 파일 조건</b>·<b>2차 활용/저작권 범위</b>·<b>BGM·폰트·스톡·초상권 체크</b>를 넣고 거래처 서명(canvas)을 받아 <b>A4 견적서·제작 계약서</b>로 인쇄해요','Set scope (<b>episodes · length · ratio</b>), <b>included revisions</b>, <b>extra revision fee</b>, <b>source-file terms</b>, <b>usage & copyright scope</b> and <b>music · font · stock · portrait checks</b>, capture the client signature (canvas) and print the <b>A4 quote and production contract</b>')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('견적·수정 횟수·전자 서명 계약서','Quote · revision limit · e-signed contract')}</h1></div></div>
   <div class="split-layout">
     <div><div class="card pad"><div class="sec-title"><span class="step">${list.length}</span>${L('프로젝트 (계약 ','Projects (signed ')}${signed})</div>${listHTML}
       <div class="hint">${L('기본 규격: 기본 수정 '+s.includedRevisions+'회 · 추가 1회 '+money(s.extraFee)+' · 검수 '+s.reviewDays+'영업일 · 착수금 '+s.depositPct+'% / 중도금 '+s.midPct+'%. 프로젝트별로 값을 따로 정할 수 있어요.','Defaults: '+s.includedRevisions+' included revisions · '+money(s.extraFee)+' per extra round · '+s.reviewDays+' business-day review · deposit '+s.depositPct+'% / milestone '+s.midPct+'%. Each project can override them.')}</div>
@@ -1974,10 +1974,10 @@ function revCardHTML(r, p){
   </article>`;
 }
 function revDetailHTML(p){
-  if(!p) return `<div class="card pad"><div class="empty"><b>${L('프로젝트가 없어요','No projects')}</b>${L('먼저 프로젝트 보드에서 프로젝트를 추가하세요.','Add a project on the board first.')}</div></div>`;
+  if(!p) return `<div class="card pad"><div class="empty"><b>${L('프로젝트가 없어요','No projects')}</b></div></div>`;
   const rv=revSummary(p);
   const rs=roundsOf(p.id);
-  const listHTML=rs.length? rs.map(r=>revCardHTML(r,p)).join('') : `<div class="empty"><b>${L('아직 수정 라운드가 없어요','No revision rounds yet')}</b>${L('1차 시안을 보낸 뒤 거래처 의견을 받으면 <b>+ 라운드 추가</b>로 기록하세요. 라운드 번호가 기본 '+p.includedRevisions+'회를 넘으면 자동으로 추가금이 잡혀요.','After sending the first cut, log the client’s notes with <b>+ Add round</b>. Rounds beyond the included '+p.includedRevisions+' are priced automatically.')}</div>`;
+  const listHTML=rs.length? rs.map(r=>revCardHTML(r,p)).join('') : `<div class="empty"><b>${L('아직 수정 라운드가 없어요','No revision rounds yet')}</b></div>`;
   const nextNo=nextRoundNo(p.id); const willBeExtra=nextNo>p.includedRevisions;
   return `<div class="card pad" id="revDetail">
     <div class="flexwrap" style="justify-content:space-between">
@@ -2005,7 +2005,7 @@ function revisionsHTML(){
   const listHTML=list.length? list.map(revPickCardHTML).join('') : `<div class="empty"><b>${L('프로젝트가 없어요','No projects')}</b></div>`;
   const pendingAll=state.db.rounds.filter(r=>r.status==='pending').reduce((a,r)=>a+(r.fee||0),0);
   const approvedAll=state.db.rounds.filter(r=>r.status==='approved').reduce((a,r)=>a+(r.fee||0),0);
-  return `<div class="page-head"><div><h1>${L('수정 라운드·추가 작업 승인 로그','Revision rounds · extra work approvals')}</h1><p>${L('라운드별 <b>요청일·내용·기본/추가 구분</b>을 기록하면 기본 횟수 초과 시 <b>추가금이 자동 계산</b>되고, <b>승인 상태(대기/승인/거절)</b>에 따라 총액 반영이 갈려요. 대기 금액은 합계에 넣지 않아요','Log each round’s <b>date, notes and included/extra class</b>: rounds beyond the included count are <b>priced automatically</b>, and the <b>approval status</b> decides whether the fee counts. Pending amounts stay out of the total')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('수정 라운드·추가 작업 승인 로그','Revision rounds · extra work approvals')}</h1></div></div>
   <div class="dday-strip">
     <div class="dd green"><small>${L('프로젝트','Projects')}</small><b>${list.length}</b><span>${L('라운드 로그 보유 ','with round logs ')}${list.filter(x=>roundsOf(x.id).length>0).length}</span></div>
     <div class="dd amber"><small>${L('승인된 추가수정 매출','Approved extra revenue')}</small><b>${money(approvedAll)}</b><span>${L('총 계약가에 합산','added to contract totals')}</span></div>
@@ -2078,10 +2078,10 @@ function costHTML(){
   const cs=staffStats(null, M); const ls=licStats(); const rs=retainerStats();
   const staffSorted=state.db.staff.slice().sort((a,b)=>String(b.workDate||'').localeCompare(String(a.workDate||'')));
   const licSorted=state.db.licenses.slice().sort((a,b)=>{ const order={expired:0,warn:1,ok:2}; return order[licState(a).state]-order[licState(b).state] || String(a.expiresAt||'9999').localeCompare(String(b.expiresAt||'9999')); });
-  const crew=staffSorted.length? staffSorted.map(crewCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 외주 스태프가 없어요','No crew yet')}</b>${L('촬영·편집·성우·디자이너 외주비를 기록하면 원천징수(3.3%→2.2%)와 실지급액을 자동 계산해요.','Log camera, edit, voice or design fees and the withholding (3.3% → 2.2%) and net pay are calculated for you.')}</div>`;
-  const lics=licSorted.length? licSorted.map(licCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 라이선스가 없어요','No licences yet')}</b>${L('장비 렌탈·스톡 푸티지·음원·폰트의 만료일을 넣어 두면 만료 D-day를 알려 줘요.','Add expiry dates for equipment rentals, stock footage, music and fonts to track expiry D-days.')}</div>`;
-  const rets=state.db.retainers.length? state.db.retainers.map(retCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 리테이너가 없어요','No retainers yet')}</b>${L('월 정액·월 납품 건수를 넣고 이번 달 사용 건수를 −/＋로 차감해요.','Set the monthly fee and quota, then use −/＋ to track this month’s deliveries.')}</div>`;
-  return `<div class="page-head"><div><h1>${L('외주 스태프·장비/라이선스·월 리테이너 정산','Crew · equipment/licence · monthly retainer')}</h1><p>${L('스태프(촬영·편집·성우·디자이너) 외주비에서 <b>원천징수</b>(지급일 기준 2026년 3.3% · 2027-01-01부터 2.2%)를 자동 계산하고, 장비 렌탈·스톡·음원·폰트의 <b>만료 D-day</b>, 월 리테이너의 <b>납품 건수 차감·이월</b>을 추적해요','Withholding on crew fees (3.3% to 2026 · 2.2% from 2027-01-01, by payment date) is calculated automatically, with <b>expiry D-days</b> for equipment, stock, music and fonts and <b>quota use and rollover</b> for monthly retainers')}</p></div></div>
+  const crew=staffSorted.length? staffSorted.map(crewCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 외주 스태프가 없어요','No crew yet')}</b></div>`;
+  const lics=licSorted.length? licSorted.map(licCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 라이선스가 없어요','No licences yet')}</b></div>`;
+  const rets=state.db.retainers.length? state.db.retainers.map(retCardHTML).join('') : `<div class="empty" style="grid-column:1/-1"><b>${L('등록된 리테이너가 없어요','No retainers yet')}</b></div>`;
+  return `<div class="page-head"><div><h1>${L('외주 스태프·장비/라이선스·월 리테이너 정산','Crew · equipment/licence · monthly retainer')}</h1></div></div>
   <div class="dday-strip">
     <div class="dd"><small>${L('이번 달 외주비 (공급가)','Crew fees this month (gross)')}</small><b>${money(cs.gross)}</b><span>${esc(fmtMonth(M))} · ${cs.count}${L('건',' entries')}</span></div>
     <div class="dd amber"><small>${L('원천징수 합계','Withholding total')}</small><b>${money(cs.withhold)}</b><span>${L('다음 달 10일 납부 · 말일 지급명세서','due 10th next month · statement by month end')}</span></div>
@@ -2154,8 +2154,8 @@ function settleHTML(){
   const un=unpaidStats();
   const tyOpts=`<option value="">${L('전체 유형','All types')}</option>`+TYPES.map(c=>`<option value="${c.id}" ${state.ui.settleType===c.id?'selected':''}>${esc(L(c.ko,c.en))}</option>`).join('');
   const meOpts=`<option value="">${L('전체 결제수단','All payments')}</option>`+PAY_METHODS.map(p=>`<option value="${p.id}" ${state.ui.settleMethod===p.id?'selected':''}>${esc(L(p.ko,p.en))} (${p.short})</option>`).join('');
-  const body=rows.length? rows.map(settleRowHTML).join('') : `<tr><td colspan="12"><div class="empty"><b>${L('이 달 정산 기록이 없어요','No settlement rows this month')}</b>${L('+ 정산 행 추가로 매출·원가를 넣거나, 유형을 고른 뒤 <b>프로젝트에서 매출 불러오기</b>를 눌러 보세요.','Add a settlement row, or pick a type and press <b>Pull sales from projects</b>.')}</div></td></tr>`;
-  return `<div class="page-head"><div><h1>${L('정산 — 계약매출·추가수정·외주원가·미수금','Settlement — contract, extras, crew cost, receivables')}</h1><p>${L('월·유형·결제수단(<b>카드·앱결제·계좌입금·현금</b>)으로 정산 행을 걸러 <b>계약매출·추가수정매출·외주원가·라이선스원가·순이익</b>과 <b>착수금·중도금·잔금 미수금</b>을 한 화면에서 봐요','Filter settlement rows by month, type and payment (<b>card · app · bank · cash</b>) to see <b>contract sales, extra revision sales, crew cost, licence cost, net profit</b> and <b>deposit · milestone · balance receivables</b>')}</p></div></div>
+  const body=rows.length? rows.map(settleRowHTML).join('') : `<tr><td colspan="12"><div class="empty"><b>${L('이 달 정산 기록이 없어요','No settlement rows this month')}</b></div></td></tr>`;
+  return `<div class="page-head"><div><h1>${L('정산 — 계약매출·추가수정·외주원가·미수금','Settlement — contract, extras, crew cost, receivables')}</h1></div></div>
   <div class="rep-bar">
     <div class="month-nav"><button type="button" data-act="settle-month" data-v="-1" aria-label="${L('이전 달','Previous month')}">‹</button><span class="month-lbl">${esc(fmtMonth(M))}</span><button type="button" data-act="settle-month" data-v="1" aria-label="${L('다음 달','Next month')}">›</button></div>
     <button type="button" class="btn btn-sm btn-ghost" data-act="settle-month-this">${L('이번 달','This month')}</button>
@@ -2187,7 +2187,7 @@ function settleHTML(){
   <div class="settle-grid mt12">
     <div class="card pad"><div class="sec-title"><span class="step">↔</span>${L('유형별 요약','By type')}</div>${settleGroupTableHTML(monthAll,'type')}</div>
     <div class="card pad"><div class="sec-title"><span class="step">₩</span>${L('결제수단별 요약 (카/앱/입/현)','By payment (card / app / bank / cash)')}</div>${settleGroupTableHTML(monthAll,'method')}
-      <div class="hint">${L('정산 행은 <b>매출 인식월(납품완료일, 없으면 납기일)</b> 기준으로 잡아요. <b>[프로젝트에서 매출 불러오기]</b>는 선택한 유형의 그 달 프로젝트 계약금액·승인 추가수정·해당 프로젝트 외주비를 한 번에 채워요.','Settlement rows follow the <b>recognition month (delivery date, else due date)</b>. <b>Pull sales from projects</b> fills the chosen type’s contract amounts, approved extras and linked crew costs for the month.')}</div>
+      
     </div>
   </div>
   <div class="hint mt12">${L('부가세 — 신고 매출은 입금액이 아니라 <b>공급가액</b> 기준이고, 과세 유형은 <b>','VAT — report <b>supply value</b>, not cash received. Taxpayer type: <b>')}${esc(taxTypeLabel(state.db.settings.taxType))}</b>${L(' · 이 달 매출 기준 예상 부가세(참고) ',' · estimated VAT on this month’s revenue (reference) ')}<b>${money(state.db.settings.taxType==='general'? Math.round(t.revenue/11) : Math.round(t.revenue*0.03))}</b>${L('. 세금계산서 발행 시점·부가세 포함 여부는 계약서에 명시하세요. 외주비 원천징수는 <b>지급일</b> 기준(2026년 3.3% · 2027-01-01부터 2.2%)이며 지급한 달의 다음 달 10일까지 납부해요.','. State the tax invoice timing and VAT inclusion in the contract. Crew withholding follows the <b>payment date</b> (3.3% to 2026 · 2.2% from 2027-01-01) and is due by the 10th of the following month.')}</div>`;
@@ -2274,7 +2274,7 @@ function msgsHTML(){
   const tplBtns=TPL_LIST.map(t=>`<button type="button" class="tpl-btn ${tpl===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${esc(L(t.ko,t.en))}</b><small>${esc(L(t.chanKo,t.chanEn))}</small></button>`).join('');
   const text=messageText(tpl, p, r);
   const cur=TPL_LIST.find(t=>t.id===tpl)||TPL_LIST[0];
-  return `<div class="page-head"><div><h1>${L('알림 문구 원클릭 복사','Notification templates — one-tap copy')}</h1><p>${L('견적·계약 안내 · 착수금 요청 · 1차 시안 전달(수정 횟수 안내) · 추가 수정 비용 승인 요청 · 최종 납품/잔금 요청 · 리테이너 월말 리포트를 프로젝트에 맞춰 자동 치환해 <b>한 번에 복사</b>해요 (<b>KO</b>: 카톡/메일 · <b>EN</b>: WhatsApp/Email)','Quote & contract, deposit request, first cut delivery (revision rules), extra revision approval, final delivery & balance and the retainer monthly report — auto-filled from the project and <b>copied in one tap</b> (<b>KO</b>: KakaoTalk/Email · <b>EN</b>: WhatsApp/Email)')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 원클릭 복사','Notification templates — one-tap copy')}</h1></div></div>
   <div class="card pad">
     <div class="sec-title"><span class="step">1</span>${L('템플릿 고르기','Pick a template')}</div>
     <div class="tpl-grid">${tplBtns}</div>
@@ -2283,8 +2283,8 @@ function msgsHTML(){
       <span class="grow"></span>
       <button type="button" class="btn btn-primary" data-act="tpl-copy">📋 ${L('문구 복사','Copy text')}</button>
     </div>
-    ${tpl==='extra'? `<div class="hint">${L('프로젝트의 <b>승인 대기 추가 라운드</b>를 기준으로 자동 작성돼요. 승인 대기 금액은 총 계약가에 넣지 않고, 승인되면 합산돼요.','Built from the project’s <b>pending extra rounds</b>. Pending fees stay out of the contract total and count once approved.')}</div>`:''}
-    ${tpl==='retainer'? `<div class="hint">${L('<b>이번 달 사용 · 이월 · 잔여</b>를 리테이너 카드에서 그대로 가져와요. 미사용분은 다음 달까지만 이월돼요.','Pulls <b>used · carried over · remaining</b> straight from the retainer card. Unused units roll over one month only.')}</div>`:''}
+    ${tpl==='extra'? ``:''}
+    ${tpl==='retainer'? ``:''}
   </div>
   <div class="card pad mt12">
     <div class="sec-title"><span class="step">2</span>${L('문구 확인 · 복사','Review · copy')} <span class="small muted" style="font-weight:600">· ${esc(L(cur.ko,cur.en))}</span></div>
@@ -2313,9 +2313,9 @@ function projectModalHTML(d){
   <div class="field-2">
     <label class="field">${L('프로젝트 번호','Project code')}<input class="inp" id="pjCode" value="${esc(d.code)}"></label>
     <label class="field">${L('유형','Type')}<select class="inp" id="pjType">${tyOpts}</select></label>
-    <label class="field">${L('거래처','Client')}<input class="inp" id="pjClient" value="${esc(d.client)}" placeholder="${L('예: 하늘베이커리','e.g. Acme Co.')}"></label>
+    <label class="field">${L('거래처','Client')}<input class="inp" id="pjClient" value="${esc(d.client)}"></label>
     <label class="field">${L('담당자 연락처','Client contact')}<input class="inp" id="pjContact" value="${esc(d.contact)}" placeholder="010-0000-0000"></label>
-    <label class="field" style="grid-column:1/-1">${L('프로젝트명','Project title')}<input class="inp" id="pjTitle" value="${esc(d.title)}" placeholder="${L('예: 신메뉴 숏폼 6편','e.g. Product launch shorts ×6')}"></label>
+    <label class="field" style="grid-column:1/-1">${L('프로젝트명','Project title')}<input class="inp" id="pjTitle" value="${esc(d.title)}"></label>
     <label class="field">${L('상태','Status')}<select class="inp" id="pjStatusSel">${stOpts}</select></label>
     <label class="field">${L('화면 비율','Aspect ratio')}<select class="inp" id="pjRatio">${ratioOpts}</select></label>
     <label class="field">${L('편수','Episodes')}<input class="inp" type="number" min="1" id="pjEpisodes" value="${d.episodes}"></label>
@@ -2368,7 +2368,7 @@ function roundModalHTML(d){
   <div class="field-2">
     <label class="field">${L('요청일','Requested date')}<input class="inp" type="date" id="rvDate" value="${esc(d.reqDate||'')}"></label>
     <label class="field">${L('구분','Class')}<select class="inp" id="rvKind">${kindOpts}</select></label>
-    <label class="field" style="grid-column:1/-1">${L('요청 내용','What was requested')}<textarea class="inp" id="rvContent" rows="3" placeholder="${L('예: 2차 컷: 오프닝 로고 교체, 자막 폰트 변경, 엔딩 5초 추가','e.g. Cut 2: new opening logo, subtitle font change, +5s ending')}">${esc(d.content||'')}</textarea></label>
+    <label class="field" style="grid-column:1/-1">${L('요청 내용','What was requested')}<textarea class="inp" id="rvContent" rows="3">${esc(d.content||'')}</textarea></label>
     <label class="field">${L('추가금 (원)','Extra fee (KRW)')}<input class="inp" type="number" min="0" step="10000" id="rvFee" value="${d.fee}"></label>
     <label class="field">${L('승인 상태','Approval status')}<select class="inp" id="rvStatus">${stOpts}</select></label>
   </div>
@@ -2400,7 +2400,7 @@ function crewModalHTML(d){
   const rate=withholdRateFor(d.workDate||todayYmd()); const gross=Math.max(0,intOf(d.qty,1)*intOf(d.rate,0));
   return `<div class="m-head"><div><h3>${d.id? L('스태프 편집','Edit crew') : L('스태프 추가','Add crew')}</h3><div class="sub">${L('원천징수 ','Withholding ')}${rate}%</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','Close')}">×</button></div>
   <div class="field-2">
-    <label class="field">${L('이름','Name')}<input class="inp" id="cfName" value="${esc(d.name)}" placeholder="${L('예: 김도현','e.g. Alex Kim')}"></label>
+    <label class="field">${L('이름','Name')}<input class="inp" id="cfName" value="${esc(d.name)}"></label>
     <label class="field">${L('역할','Role')}<select class="inp" id="cfRole">${roleOpts}</select></label>
     <label class="field" style="grid-column:1/-1">${L('프로젝트','Project')}<select class="inp" id="cfProject">${pjOpts}</select></label>
     <label class="field">${L('지급일 (작업일)','Payment / work date')}<input class="inp" type="date" id="cfDate" value="${esc(d.workDate||'')}"></label>
@@ -2431,12 +2431,12 @@ function licModalHTML(d){
   const kindOpts=LIC_KINDS.map(k=>`<option value="${k.id}" ${d.kind===k.id?'selected':''}>${esc(L(k.ko,k.en))}</option>`).join('');
   return `<div class="m-head"><div><h3>${d.id? L('라이선스 편집','Edit licence') : L('라이선스 추가','Add licence')}</h3><div class="sub">${L('장비 렌탈 · 스톡 · 음원 · 폰트 만료 D-day','Equipment · stock · music · font expiry')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','Close')}">×</button></div>
   <div class="field-2">
-    <label class="field" style="grid-column:1/-1">${L('이름','Name')}<input class="inp" id="lcName" value="${esc(d.name)}" placeholder="${L('예: Artlist 음원 구독','e.g. Artlist music subscription')}"></label>
+    <label class="field" style="grid-column:1/-1">${L('이름','Name')}<input class="inp" id="lcName" value="${esc(d.name)}"></label>
     <label class="field">${L('구분','Kind')}<select class="inp" id="lcKind">${kindOpts}</select></label>
-    <label class="field">${L('업체 · 출처','Vendor · source')}<input class="inp" id="lcVendor" value="${esc(d.vendor)}" placeholder="${L('예: Artlist','e.g. Artlist')}"></label>
+    <label class="field">${L('업체 · 출처','Vendor · source')}<input class="inp" id="lcVendor" value="${esc(d.vendor)}"></label>
     <label class="field">${L('만료일 (비우면 영구)','Expires (blank = perpetual)')}<input class="inp" type="date" id="lcExp" value="${esc(d.expiresAt||'')}"></label>
     <label class="field">${L('비용 (원)','Cost (KRW)')}<input class="inp" type="number" min="0" step="1000" id="lcCost" value="${d.cost}"></label>
-    <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="lcMemo" value="${esc(d.memo||'')}" placeholder="${L('예: 상업·클라이언트 사용 포함 플랜','e.g. commercial + client use plan')}"></label>
+    <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="lcMemo" value="${esc(d.memo||'')}"></label>
   </div>
   <div class="hint">${L('만료 <b>'+state.db.settings.licenseWarnDays+'일 전</b>부터 임박으로 표시해요. 만료 뒤에는 새 프로젝트에 다시 쓰지 말고 갱신하거나 교체하세요.','Turns due soon '+state.db.settings.licenseWarnDays+' days before expiry. After expiry, renew or replace the asset before using it in a new project.')}</div>
   <div class="m-actions">
@@ -2459,14 +2459,14 @@ function blankRetDraft(){ return { id:null, client:'', title:'', quota:4, monthl
 function retModalHTML(d){
   return `<div class="m-head"><div><h3>${d.id? L('리테이너 편집','Edit retainer') : L('리테이너 추가','Add retainer')}</h3><div class="sub">${L('월 정액 · 월 납품 건수 · 차감·이월','Monthly fee · quota · use & rollover')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','Close')}">×</button></div>
   <div class="field-2">
-    <label class="field">${L('거래처','Client')}<input class="inp" id="rtClient" value="${esc(d.client)}" placeholder="${L('예: 카페 모아','e.g. Cafe Moa')}"></label>
-    <label class="field">${L('리테이너명','Retainer title')}<input class="inp" id="rtTitle" value="${esc(d.title)}" placeholder="${L('예: 숏폼 리테이너 월 4편','e.g. Shorts retainer, 4 / month')}"></label>
+    <label class="field">${L('거래처','Client')}<input class="inp" id="rtClient" value="${esc(d.client)}"></label>
+    <label class="field">${L('리테이너명','Retainer title')}<input class="inp" id="rtTitle" value="${esc(d.title)}"></label>
     <label class="field">${L('월 납품 건수 (할당)','Monthly quota')}<input class="inp" type="number" min="1" id="rtQuota" value="${d.quota}"></label>
     <label class="field">${L('월 정액 (원)','Monthly fee (KRW)')}<input class="inp" type="number" min="0" step="10000" id="rtFee" value="${d.monthlyFee}"></label>
     <label class="field">${L('시작 월','Start month')}<input class="inp" type="month" id="rtStart" value="${esc(d.startMonth||'')}"></label>
     <label class="field">${L('메모','Memo')}<input class="inp" id="rtMemo" value="${esc(d.memo||'')}"></label>
   </div>
-  <div class="hint">${L('이번 달 사용 건수는 카드의 −/＋ 버튼으로 바로 차감해요. 지난달까지 쓰지 않은 건수는 이월로 합산돼요(1개월 이월 기준).','Count this month’s deliveries with the −/＋ buttons on the card. Unused units from earlier months carry over into the next month.')}</div>
+  
   <div class="m-actions">
     ${d.id? `<button type="button" class="btn btn-danger" data-act="ret-del" data-id="${d.id}">${L('삭제','Delete')}</button>`:''}
     <button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button>
@@ -2502,9 +2502,9 @@ function settleModalHTML(d){
     <label class="field">${L('외주원가 (스태프)','Crew cost')}<input class="inp" type="number" min="0" step="1000" id="stStaff" value="${d.staffCost}"></label>
     <label class="field">${L('라이선스원가','Licence cost')}<input class="inp" type="number" min="0" step="1000" id="stLic" value="${d.licenseCost}"></label>
     <label class="field">${L('기타비용 (출장·장비·소모품)','Other cost')}<input class="inp" type="number" min="0" step="1000" id="stOther" value="${d.otherCost}"></label>
-    <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="stMemo" value="${esc(d.memo)}" placeholder="${L('예: 승인 추가수정 포함, 세금계산서 발행분','e.g. incl. approved extras, tax invoiced')}"></label>
+    <label class="field" style="grid-column:1/-1">${L('메모','Memo')}<input class="inp" id="stMemo" value="${esc(d.memo)}"></label>
   </div>
-  <div class="hint">${L('매출합 = 계약매출 + 추가수정매출 / 순이익 = 매출합 − 외주원가 − 라이선스원가 − 기타비용 (자동 계산).','Revenue = contract + extras / profit = revenue − crew − licence − other (auto).')}</div>
+  
   <div class="m-actions">
     ${d.id? `<button type="button" class="btn btn-danger" data-act="settle-del" data-id="${d.id}">${L('삭제','Delete')}</button>`:''}
     <button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button>

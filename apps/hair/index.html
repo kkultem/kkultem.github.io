@@ -1491,12 +1491,12 @@ function boardHTML(){
   const paidN=apps.filter(a=>a.status==='paid').length;
   const lost=apps.filter(a=>a.status==='noshow'||a.status==='cancel').length;
   const ov=overlapCount(date);
-  const cols=desgs.length? desgs.map(d=>designerColHTML(d, date)).join('') : `<div class="card pad"><div class="empty"><b>${L('아직 디자이너가 없어요.','No designers yet.')}</b>${L('디자이너를 등록하면 디자이너별 타임보드가 만들어져요.','Add designers to build the per-designer time board.')}<div class="mt8"><button type="button" class="btn btn-primary btn-sm" data-act="designer-new">＋ ${L('디자이너 추가','Add designer')}</button></div></div></div>`;
+  const cols=desgs.length? desgs.map(d=>designerColHTML(d, date)).join('') : `<div class="card pad"><div class="empty"><b>${L('아직 디자이너가 없어요.','No designers yet.')}</b></div></div></div>`;
   const gridStyle= desgs.length? `grid-template-columns:repeat(${desgs.length},minmax(288px,1fr))` : 'grid-template-columns:1fr';
   const dateLabel=fmtDate(date,true);
 
   return `${backupBannerHTML()}
-  <div class="page-head"><div><h1>${L('디자이너 예약 타임보드','Designer booking time board')}</h1><p>${L('날짜와 디자이너별 예약을 한눈에 보고, 상태를 원탭으로 넘기세요. 겹치는 예약은 자동으로 경고해요.','See every booking by date and designer, and move status in one tap. Overlapping bookings are flagged automatically.')}</p></div><button type="button" class="btn btn-primary" data-act="appt-new">＋ ${L('예약 추가','Add booking')}</button></div>
+  <div class="page-head"><div><h1>${L('디자이너 예약 타임보드','Designer booking time board')}</h1></div><button type="button" class="btn btn-primary" data-act="appt-new">＋ ${L('예약 추가','Add booking')}</button></div>
   <div class="board-tools">
     <button type="button" class="btn btn-ghost btn-sm" data-act="day-shift" data-v="-1" aria-label="${L('이전 날','Previous day')}">‹</button>
     <input class="inp date-inp" id="boardDate" type="date" value="${date}" aria-label="${L('날짜','Date')}">
@@ -1583,10 +1583,10 @@ function chartsHTML(){
   const allergyN=state.db.customers.filter(c=>c.allergy).length;
   const q=(state.ui.custQ||'').trim().toLowerCase();
   const custs=state.db.customers.filter(c=> !q || (c.name||'').toLowerCase().indexOf(q)>=0 || normPhone(c.phone).indexOf(normPhone(q))>=0);
-  const recent=charts.slice(0,8).map(chartCardHTML).join('') || `<div class="card pad"><div class="empty"><b>${L('아직 시술 차트가 없어요.','No treatment charts yet.')}</b>${L('예약 카드의 [차트] 또는 고객 카드의 [차트 쓰기]로 첫 차트를 남기세요.','Use [Chart] on a booking or [New chart] on a customer card.')}</div></div>`;
-  const custRows=custs.map(custCardHTML).join('') || `<div class="card pad"><div class="empty"><b>${L('고객이 없어요.','No customers.')}</b>${L('＋ 고객으로 첫 고객을 등록해 보세요.','Tap + Customer to add the first one.')}</div></div>`;
+  const recent=charts.slice(0,8).map(chartCardHTML).join('') || `<div class="card pad"><div class="empty"><b>${L('아직 시술 차트가 없어요.','No treatment charts yet.')}</b></div></div>`;
+  const custRows=custs.map(custCardHTML).join('') || `<div class="card pad"><div class="empty"><b>${L('고객이 없어요.','No customers.')}</b></div></div>`;
 
-  return `<div class="page-head"><div><h1>${L('시술 차트 · 약제 레시피 · 동의서','Treatment charts · formulas · consent')}</h1><p>${L('모발 상태·알레르기·약제 배합·방치 시간을 고객별로 남기고, 전자 서명 동의서와 A4 동의서·영수증을 인쇄하세요.','Keep hair condition, allergies, formula ratios and processing times per customer, with e-sign consent and A4 consent/receipt printing.')}</p></div>
+  return `<div class="page-head"><div><h1>${L('시술 차트 · 약제 레시피 · 동의서','Treatment charts · formulas · consent')}</h1></div>
   <div class="flexwrap"><button type="button" class="btn btn-ghost" data-act="cust-new">＋ ${L('고객','Customer')}</button><button type="button" class="btn btn-primary" data-act="chart-new">＋ ${L('시술 차트','Chart')}</button></div></div>
   <div class="status-strip">
     <div class="st-box"><b>${state.db.customers.length}</b><span>${L('고객','Customers')}</span></div>
@@ -1594,9 +1594,9 @@ function chartsHTML(){
     <div class="st-box acc-done"><b>${signedN}</b><span>${L('동의서 서명 완료','Consent signed')}</span></div>
     <div class="st-box acc-unp"><b>${allergyN}</b><span>${L('알레르기 주의','Allergy alerts')}</span></div>
   </div>
-  <div class="sec-head"><h2>🗒 ${L('최근 시술 차트','Recent treatment charts')}</h2><p>${L('약제 레시피는 다음 방문 때 [이 레시피로 새 차트]로 그대로 불러올 수 있어요.','Reuse a formula next visit with [New chart from recipe].')}</p></div>
+  <div class="sec-head"><h2>🗒 ${L('최근 시술 차트','Recent treatment charts')}</h2></div>
   ${recent}
-  <div class="sec-head"><h2>👤 ${L('고객 카드','Customer cards')}</h2><p>${L('모발 상태 배지와 알레르기·패치테스트 이력을 고객마다 관리해요.','Manage hair-condition badges, allergy and patch-test history per customer.')}</p></div>
+  <div class="sec-head"><h2>👤 ${L('고객 카드','Customer cards')}</h2></div>
   <div class="toolbar"><input class="inp search" id="custSearch" type="search" value="${esc(state.ui.custQ||'')}" placeholder="${L('이름 · 전화번호 검색','Search name or phone')}" aria-label="${L('고객 검색','Search customers')}"></div>
   <div class="cust-grid" id="custGrid">${custRows}</div>`;
 }
@@ -1655,7 +1655,7 @@ function refundCalcHTML(){
   const sel=`<select class="inp" id="refundPassSel" aria-label="${L('정액권 선택','Select pass')}">${passes.map(x=>{ const c=findCustomer(x.customerId); return `<option value="${x.id}" ${x.id===pid?'selected':''}>${esc(x.name)} · ${esc(c? c.name:L('고객','Customer'))} · ${money(x.paid)}</option>`; }).join('') || `<option value="">${L('등록된 정액권이 없어요','No pass yet')}</option>`}</select>`;
   let body;
   if(!p){
-    body=`<div class="card pad"><div class="empty"><b>${L('환불을 계산할 정액권이 없어요.','No pass to calculate.')}</b>${L('＋ 정액권으로 먼저 등록해 주세요.','Tap + Prepaid pass to add one first.')}</div></div>`;
+    body=`<div class="card pad"><div class="empty"><b>${L('환불을 계산할 정액권이 없어요.','No pass to calculate.')}</b></div></div>`;
   } else {
     const resA=calcRefund(p, culprit, started, 'actual');
     const resB=calcRefund(p, culprit, started, 'normal');
@@ -1695,8 +1695,8 @@ function passesHTML(){
   const remainTotal=list.reduce((s,p)=>s+(p.type==='count'? 0 : passRemainAmount(p)),0);
   const expN=list.filter(p=>{ const d=passDday(p); return d!=null && d<=30; }).length;
   const thisMonthUses=list.reduce((s,p)=>s+(p.uses||[]).filter(u=>String(u.date||'').slice(0,7)===todayYmd().slice(0,7)).length,0);
-  const cards=list.map(passCardHTML).join('') || `<div class="card pad"><div class="empty"><b>${L('아직 정액권이 없어요.','No prepaid passes yet.')}</b>${L('＋ 정액권으로 금액형·횟수권을 등록하면 잔액·차감 이력과 환불 계산을 쓸 수 있어요.','Tap + Prepaid pass to register amount or session passes.')}</div></div>`;
-  return `<div class="page-head"><div><h1>${L('정액권 · 선불권 · 환불 계산기','Prepaid passes & refund calculator')}</h1><p>${L('금액형·횟수권의 잔액과 차감 이력을 관리하고, 중도해지 환불을 기준에 맞춰 계산하세요.','Track amount and session passes, and calculate mid-term refunds on the right basis.')}</p></div><button type="button" class="btn btn-primary" data-act="pass-new">＋ ${L('정액권 등록','Add pass')}</button></div>
+  const cards=list.map(passCardHTML).join('') || `<div class="card pad"><div class="empty"><b>${L('아직 정액권이 없어요.','No prepaid passes yet.')}</b></div></div>`;
+  return `<div class="page-head"><div><h1>${L('정액권 · 선불권 · 환불 계산기','Prepaid passes & refund calculator')}</h1></div><button type="button" class="btn btn-primary" data-act="pass-new">＋ ${L('정액권 등록','Add pass')}</button></div>
   <div class="status-strip">
     <div class="st-box acc-sch"><b>${list.length}</b><span>${L('등록 정액권','Active passes')}</span></div>
     <div class="st-box acc-done"><b>${money(remainTotal)}</b><span>${L('금액형 잔액 합계','Amount-pass balance')}</span></div>
@@ -1755,7 +1755,7 @@ function settleHTML(){
     return `<tr><td>${esc(fmtDateShort(x.date))}</td><td class="r">${money(dd.card)}</td><td class="r">${money(dd.app)}</td><td class="r">${money(dd.bank)}</td><td class="r">${money(dd.cash)}</td><td class="r ${dd.diff===0?'':'warn-text'}">${dd.diff>0?'+':''}${money(dd.diff)}</td><td>${esc(x.memo||'')}</td></tr>`;
   }).join('') || `<tr><td colspan="7" class="muted">${L('이 달 일일 정산 기록이 없어요.','No daily settlements this month.')}</td></tr>`;
 
-  return `<div class="page-head"><div><h1>${L('디자이너 정산 · 시재','Designer settlement & cash')}</h1><p>${L('일일 카드·앱·입금·현금 시재를 적고, 월별로 디자이너 인센티브·약제비·원천징수를 자동 정산해 A4 가로 리포트로 인쇄하세요.','Record daily card/app/bank/cash, and auto-calculate monthly designer incentives, chemical deductions and withholding — print the A4 landscape report.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('디자이너 정산 · 시재','Designer settlement & cash')}</h1></div></div>
 
   <div class="sec-head" style="margin-top:0"><h2>💵 ${L('일일 결제·시재','Daily takings & cash drawer')}</h2></div>
   <div class="board-tools">
@@ -1828,7 +1828,7 @@ function msgsHTML(){
   const curPass=msgPass();
   const apptSel=`<select class="inp" id="msgApptSel" aria-label="${L('예약 선택','Select booking')}">${appts.map(a=>{ const c=findCustomer(a.customerId); return `<option value="${a.id}" ${cur&&cur.id===a.id?'selected':''}>${esc(fmtDateShort(a.date))} ${esc(a.start)} · ${esc(c? c.name:L('손님','Guest'))} · ${esc(serviceName(a))}</option>`; }).join('') || `<option value="">${L('예약이 없어요','No bookings')}</option>`}</select>`;
   const passSel=`<select class="inp" id="msgPassSel" aria-label="${L('정액권 선택','Select pass')}">${passes.map(p=>`<option value="${p.id}" ${curPass&&curPass.id===p.id?'selected':''}>${esc(p.name)} · ${esc(custName(p.customerId))}</option>`).join('') || `<option value="">${L('정액권이 없어요','No pass')}</option>`}</select>`;
-  return `<div class="page-head"><div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1><p>${L('예약 확정·시술 전 안내·노쇼/예약금 규정·시술 후 홈케어·정액권 잔액 안내를 현재 기록으로 자동으로 채워 복사해요. KO는 카카오톡·문자, EN은 WhatsApp·Email에 붙여넣으세요.','Confirmation, before-visit, no-show/deposit policy, aftercare and prepaid balance — filled from your records. Paste KO into KakaoTalk/SMS, EN into WhatsApp/Email.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1></div></div>
   <div class="card pad">
     <div class="tpl-chips">${TPL_LIST.map(t=>`<button type="button" class="tpl-chip ${kind===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}" data-tpl-chip="${t.id}">${esc(L(t.ko,t.en))}</button>`).join('')}</div>
     ${kind==='balance'? `<div class="field mb8"><label>${L('정액권','Prepaid pass')}</label>${passSel}</div>` : `<div class="field mb8"><label>${L('예약 선택','Select booking')}</label>${apptSel}</div>`}
@@ -1973,7 +1973,7 @@ function chartCalcHTML(d){
 }
 function recipeRowHTML(r, i){
   return `<div class="recipe-row" data-recipe-row="${i}">
-    <input class="inp rr-name" value="${esc(r.product||'')}" placeholder="${L('약제명 (예: 7N + 9NB)','Product (e.g. 7N + 9NB)')}" aria-label="${L('약제명','Product')}">
+    <input class="inp rr-name" value="${esc(r.product||'')}" aria-label="${L('약제명','Product')}">
     <input class="inp rr-dev" value="${esc(r.dev||'')}" placeholder="${L('산화제 6%','Dev 6%')}" aria-label="${L('산화제','Developer')}">
     <input class="inp rr-ratio" value="${esc(r.ratio||'')}" placeholder="${L('비율 1:1.5','Ratio 1:1.5')}" aria-label="${L('비율','Ratio')}">
     <input class="inp rr-time" value="${esc(r.time||'')}" placeholder="${L('방치 35분','35 min')}" aria-label="${L('방치 시간','Processing time')}">
@@ -2002,7 +2002,7 @@ function chartModalHTML(){
   <div class="tot-box mt8" id="chTotalBox">${chartCalcHTML(d)}</div>
   <div class="m-sec"><h4>${L('모발 상태 배지 · 알레르기 · 패치테스트','Hair condition badges · allergy · patch test')}</h4>
     <div class="chips">${hairChips}</div>
-    <div class="field-2 mt8"><label class="field">${L('알레르기 / 주의사항','Allergy / cautions')}<input class="inp" id="chAllergy" value="${esc(d.allergy)}" placeholder="${L('예: 염모제 PDP 의심','e.g. suspected PPD allergy')}"></label><label class="field">${L('패치테스트 확인일 (48시간 전 권장)','Patch-test date (48h before recommended)')}<input class="inp" id="chPatch" type="date" value="${esc(d.patchTest)}"></label></div>
+    <div class="field-2 mt8"><label class="field">${L('알레르기 / 주의사항','Allergy / cautions')}<input class="inp" id="chAllergy" value="${esc(d.allergy)}"></label><label class="field">${L('패치테스트 확인일 (48시간 전 권장)','Patch-test date (48h before recommended)')}<input class="inp" id="chPatch" type="date" value="${esc(d.patchTest)}"></label></div>
   </div>
   <div class="m-sec"><h4>${L('약제 레시피 (약제명 · 산화제 · 비율 · 방치 시간)','Formula (product · developer · ratio · time)')}</h4>
     ${(d.recipe||[]).map(recipeRowHTML).join('')}
@@ -2043,7 +2043,7 @@ function custModalHTML(){
   return `<div class="m-head"><div><h3>${d.isNew? L('고객 추가','Add customer') : L('고객 편집','Edit customer')}</h3><div class="sub">${L('모발 상태 배지와 알레르기·패치테스트 이력은 예약 카드와 차트에 표시돼요.','Hair badges, allergy and patch-test dates show on booking cards and charts.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="field-2"><label class="field">${L('이름','Name')}<input class="inp" id="cuName" value="${esc(d.name)}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="cuPhone" value="${esc(d.phone)}"></label></div>
   <div class="m-sec"><h4>${L('모발 상태 배지','Hair condition badges')}</h4><div class="chips">${hairChips}</div></div>
-  <div class="field-2 mt8"><label class="field">${L('알레르기 / 주의사항','Allergy / cautions')}<input class="inp" id="cuAllergy" value="${esc(d.allergy)}" placeholder="${L('예: 염모제 PDP 의심','e.g. suspected PPD allergy')}"></label><label class="field">${L('패치테스트 확인일','Patch-test date')}<input class="inp" id="cuPatch" type="date" value="${esc(d.patchTest)}"></label></div>
+  <div class="field-2 mt8"><label class="field">${L('알레르기 / 주의사항','Allergy / cautions')}<input class="inp" id="cuAllergy" value="${esc(d.allergy)}"></label><label class="field">${L('패치테스트 확인일','Patch-test date')}<input class="inp" id="cuPatch" type="date" value="${esc(d.patchTest)}"></label></div>
   <label class="field mt8">${L('메모','Memo')}<textarea class="inp" id="cuMemo" rows="2">${esc(d.memo)}</textarea></label>
   ${visits.length? `<div class="m-sec"><h4>${L('시술 이력','Visit history')}</h4><ul class="timeline">${visits.slice(0,8).map(ch=>`<li><span>${esc(fmtDate(ch.date))} · ${esc(ch.serviceName||'')} · ${esc(designerName(ch.designerId))}</span><span>${money(chartTotal(ch))}</span></li>`).join('')}</ul></div>`:''}
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="cust-save">${L('고객 저장','Save customer')}</button>${!d.isNew? `<button type="button" class="btn btn-danger" data-act="cust-del" data-id="${d.id}">${L('삭제','Delete')}</button>`:''}<button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
@@ -2069,7 +2069,7 @@ function passModalHTML(){
   const custOpts=state.db.customers.map(c=>`<option value="${c.id}" ${c.id===d.customerId?'selected':''}>${esc(c.name)} · ${esc(c.phone||'')}</option>`).join('');
   const isCount=d.type==='count';
   return `<div class="m-head"><div><h3>${d.isNew? L('정액권 등록','Add prepaid pass') : L('정액권 편집','Edit pass')}</h3><div class="sub">${L('금액 충전형은 실결제 금액과 충전금액(보너스 포함)을, 횟수권은 결제금액과 횟수를 넣어요.','Amount passes need paid and loaded amounts; session passes need paid amount and session count.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
-  <div class="field-2"><label class="field">${L('고객','Customer')}<select class="inp" id="psCust">${custOpts}</select></label><label class="field">${L('상품명','Pass name')}<input class="inp" id="psName" value="${esc(d.name)}" placeholder="${L('예: 헤어 정액권 50만','e.g. Hair pass 500k')}"></label></div>
+  <div class="field-2"><label class="field">${L('고객','Customer')}<select class="inp" id="psCust">${custOpts}</select></label><label class="field">${L('상품명','Pass name')}<input class="inp" id="psName" value="${esc(d.name)}"></label></div>
   <div class="mt8"><div class="small muted" style="font-weight:800;margin-bottom:4px">${L('유형','Type')}</div><div class="mini-seg"><button type="button" class="${!isCount?'on':''}" data-act="pass-type" data-v="amount">${L('금액형 (정액권)','Amount pass')}</button><button type="button" class="${isCount?'on':''}" data-act="pass-type" data-v="count">${L('횟수형 (횟수권)','Session pass')}</button></div></div>
   <div class="money-row mt8">
     <label class="field">${L('실결제 금액','Amount paid')}<input class="inp" id="psPaid" type="number" min="0" step="10000" value="${Number(d.paid)||0}"></label>
@@ -2213,7 +2213,7 @@ function settingsModalHTML(){
     </section>
     <section>
       <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
-      <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+      
       <p class="hint" style="margin-top:4px"><b>${L('마지막 백업: ','Last backup: ')}</b>${s.lastBackupAt? esc(fmtDateTime(s.lastBackupAt)) : L('아직 없음','none yet')}</p>
       <div class="backup-row" style="margin-top:10px">
         <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>

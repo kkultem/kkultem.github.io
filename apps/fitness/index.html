@@ -1367,7 +1367,7 @@ function todayHTML(){
   const dObj=new Date(D+'T00:00:00');
 
   let h=`<div class="page-head">
-    <div><h1>${inDay? L('오늘 수업 · 출석 보드','Today\'s classes & attendance') : fmtDate(D)+' '+weekdayLong(D)}</h1><p>${L('수업을 누르면 관리(회원 추가·대기자)가 열리고, 회원 이름을 누르면 차트·회원권이 열려요.','Tap a class to manage it (add members, waitlist); tap a member name to open their chart and passes.')}</p></div>
+    <div><h1>${inDay? L('오늘 수업 · 출석 보드','Today\'s classes & attendance') : fmtDate(D)+' '+weekdayLong(D)}</h1></div>
     <div class="quick-row">
       <button type="button" class="btn btn-ghost btn-sm" data-act="day-shift" data-v="-1" aria-label="prev">‹</button>
       <button type="button" class="btn btn-ghost btn-sm" data-act="day-shift" data-v="0">${L('오늘','Today')}</button>
@@ -1392,7 +1392,7 @@ function todayHTML(){
 
   h+=`<section class="card pad" style="margin-bottom:14px">
     <div class="list-head"><h3>${L(fmtDate(D)+' 수업 · 출석 보드','Classes & attendance · '+fmtDate(D))}</h3><span class="totline">${L(list.length+'개 수업', list.length+' class(es)')}</span></div>
-    ${list.length? list.map(c=>classSlotHTML(c)).join('') : `<div class="empty"><b>${L('이 날은 수업이 없어요','No classes on this day')}</b>${L('새 수업을 추가해 보세요.','Add a new class to get started.')}</div>`}
+    ${list.length? list.map(c=>classSlotHTML(c)).join('') : `<div class="empty"><b>${L('이 날은 수업이 없어요','No classes on this day')}</b></div>`}
   </section>`;
 
   h+=`<div class="dash-grid"><div class="dash-col">
@@ -1402,7 +1402,7 @@ function todayHTML(){
     </section>
     <section class="card pad">
       <div class="list-head"><h3>${L('노쇼 주의 회원','Repeat no-shows')}</h3><span class="totline">${nsMembers.length}${L('명','')}</span></div>
-      ${nsMembers.length? nsMembers.map(m=>{ const p=bestPassFor(m.id); const ns=memberNoshowCount(m.id); return `<div class="lrow" data-act="member-open" data-id="${m.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(m.name)}</span><span class="flag flag-noshow">${L('노쇼 '+ns+'회','No-show ×'+ns)}</span></div><div class="lrow-sub">${p? esc(passName(p))+' · '+esc(passSummary(p)) : L('이용 가능 회원권 없음','No active pass')}${m.memo?' · '+esc(m.memo):''}</div></div><div class="lrow-right"><button type="button" class="btn btn-sm btn-soft" data-act="alert-jump" data-tpl="noshow" data-mid="${m.id}">${L('안내 문구','Message')}</button></div></div>`; }).join('') : `<div class="empty"><b>${L('노쇼 주의 회원이 없어요','No repeat no-shows')}</b>${L('노쇼 2회 이상인 회원은 여기에 자동으로 모여요.','Members with 2+ no-shows collect here.')}</div>`}
+      ${nsMembers.length? nsMembers.map(m=>{ const p=bestPassFor(m.id); const ns=memberNoshowCount(m.id); return `<div class="lrow" data-act="member-open" data-id="${m.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(m.name)}</span><span class="flag flag-noshow">${L('노쇼 '+ns+'회','No-show ×'+ns)}</span></div><div class="lrow-sub">${p? esc(passName(p))+' · '+esc(passSummary(p)) : L('이용 가능 회원권 없음','No active pass')}${m.memo?' · '+esc(m.memo):''}</div></div><div class="lrow-right"><button type="button" class="btn btn-sm btn-soft" data-act="alert-jump" data-tpl="noshow" data-mid="${m.id}">${L('안내 문구','Message')}</button></div></div>`; }).join('') : `<div class="empty"><b>${L('노쇼 주의 회원이 없어요','No repeat no-shows')}</b></div>`}
     </section>
   </div><div class="dash-col">
     <section class="card pad">
@@ -1446,7 +1446,7 @@ function classesHTML(){
   // upcoming: only show next 21 days for readability
   if(f==='upcoming') list=list.filter(c=>c.date<=addDays(T,21));
   let h=`<div class="page-head">
-    <div><h1>${L('수업 시간표','Class timetable')}</h1><p>${L('1:1 PT · 듀엣 · 소그룹 기구 필라테스 · 그룹 요가 수업을 만들고 정원·대기자를 관리해요.','Create 1:1 PT, duet, small-group reformer and group yoga classes and manage capacity and waitlists.')}</p></div>
+    <div><h1>${L('수업 시간표','Class timetable')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-primary" data-act="class-new">+ ${L('새 수업','New class')}</button></div>
   </div>
   <div class="chips" style="margin-bottom:12px">
@@ -1454,7 +1454,7 @@ function classesHTML(){
     <button type="button" class="chip sm ${f==='past'?'on':''}" data-act="class-filter" data-v="past">${L('지난 수업','Past')}</button>
     <button type="button" class="chip sm ${f==='all'?'on':''}" data-act="class-filter" data-v="all">${L('전체','All')}</button>
   </div>`;
-  if(!list.length){ h+=`<div class="card pad"><div class="empty"><b>${L('수업이 없어요','No classes')}</b>${L('새 수업을 추가해 보세요.','Add a new class to get started.')}</div></div>`; return h; }
+  if(!list.length){ h+=`<div class="card pad"><div class="empty"><b>${L('수업이 없어요','No classes')}</b></div></div>`; return h; }
   let lastDate='';
   h+='<div>';
   list.forEach(c=>{
@@ -1577,13 +1577,13 @@ function memberGridHTML(){
     if(!q) return true;
     return (m.name||'').toLowerCase().indexOf(q)>=0 || (nq && normPhone(m.phone).indexOf(nq)>=0) || (m.memo||'').toLowerCase().indexOf(q)>=0 || (m.goal||'').toLowerCase().indexOf(q)>=0;
   });
-  if(!list.length) return `<div class="card pad"><div class="empty"><b>${L('회원이 없어요','No members')}</b>${L('새 회원을 등록해 보세요.','Add a new member to get started.')}</div></div>`;
+  if(!list.length) return `<div class="card pad"><div class="empty"><b>${L('회원이 없어요','No members')}</b></div></div>`;
   return `<div class="cgrid">${list.map(m=>memberCardHTML(m)).join('')}</div>`;
 }
 function membersHTML(){
   const alerts=passAlerts();
   return `<div class="page-head">
-    <div><h1>${L('회원 · 회원권','Members & passes')}</h1><p>${L('회원 차트(부상·체성분·동의서 서명)와 회원권(횟수권·기간권), 환불 계산을 한 곳에서 관리해요.','Member charts (injuries, body composition, signed consent) and passes (count / period), plus refund calculations.')}</p></div>
+    <div><h1>${L('회원 · 회원권','Members & passes')}</h1></div>
     <div class="quick-row"><button type="button" class="btn btn-primary" data-act="member-new">+ ${L('새 회원','New member')}</button></div>
   </div>
   <div class="card pad" style="margin-bottom:12px">
@@ -1659,7 +1659,7 @@ function memberEditModalHTML(id){
     <label class="field">${L('이름','Name')}<input class="inp" id="memName" value="${esc(isNew?'':m.name)}"></label>
     <label class="field">${L('연락처','Phone')}<input class="inp" id="memPhone" value="${esc(isNew?'':m.phone)}" placeholder="010-0000-0000"></label>
   </div>
-  <label class="field" style="margin-top:8px">${L('목표','Goal')}<input class="inp" id="memGoal" value="${esc(isNew?'':m.goal)}" placeholder="${L('예: 허리 코어 강화 · 체형 교정','e.g. Core strength · posture')}"></label>
+  <label class="field" style="margin-top:8px">${L('목표','Goal')}<input class="inp" id="memGoal" value="${esc(isNew?'':m.goal)}"></label>
   <label class="field" style="margin-top:8px">${L('회원 메모','Memo')}<input class="inp" id="memMemo" value="${esc(isNew?'':m.memo)}"></label>
   <div class="m-sec"><h4>${L('부상 · 주의 부위 체크','Injury / caution flags')}</h4>${injChipsHTML(d)}</div>
   <label class="field" style="margin-top:8px">${L('부상·건강 상세 메모','Injury / health detail')}<textarea class="inp" id="memInjuryNote" rows="2">${esc(isNew?'':m.injuryNote)}</textarea></label>
@@ -1773,7 +1773,7 @@ function refundModalHTML(passId){
     </div>
   </div>
   <div class="calc-note">${L('· 방문판매법상 계속거래는 언제든 해지할 수 있고, 소비자분쟁해결기준상 위약금은 이용료의 1/10입니다. 정상가 기준 공제는 계약서에 명시·설명된 경우에만 참고하며, 홀딩(휴회) 기간은 계약기간 연장으로 계산합니다.','· Under the Door-to-Door Sales Act a continuing service can be cancelled at any time, and the standard penalty is 1/10 of the price. Normal-price deduction is shown for reference only where the contract states it; hold periods extend the term.')}</div>
-  <label class="field" style="margin-top:8px">${L('환불 메모','Refund note')}<input class="inp" id="refNote" value="${esc(d.note||'')}" placeholder="${L('예: 이사로 인한 중도해지','e.g. Moving house')}"></label>
+  <label class="field" style="margin-top:8px">${L('환불 메모','Refund note')}<input class="inp" id="refNote" value="${esc(d.note||'')}"></label>
   <div class="m-actions">
     ${saved? `<button type="button" class="btn btn-ghost" data-act="ref-print" data-id="${p.id}">${L('A4 환불 확인서 인쇄 / PDF','Print A4 receipt / PDF')}</button>` : `<button type="button" class="btn btn-primary" data-act="ref-save" data-id="${p.id}">${L('환불 확정 저장','Confirm refund')} (${money(calc.refundPaid)})</button><button type="button" class="btn btn-ghost" data-act="ref-print" data-id="${p.id}">${L('환불 확인서 미리보기 인쇄','Print receipt preview')}</button>`}
     <button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button>
@@ -1798,7 +1798,7 @@ function holdModalHTML(passId){
     <label class="field">${L('종료일 (선택)','To (optional)')}<input class="inp" id="holdTo" type="date" value="${addDays(todayYmd(),6)}"></label>
   </div>
   <label class="field" style="margin-top:8px">${L('홀딩 일수 (날짜를 비우면 아래 일수 사용)','Hold days (used if dates are cleared)')}<input class="inp" id="holdDays" type="number" min="1" step="1" value="7"></label>
-  <label class="field" style="margin-top:8px">${L('사유 메모','Note')}<input class="inp" id="holdNote" placeholder="${L('예: 여행 · 부상 · 출산','e.g. Travel · injury · maternity')}"></label>
+  <label class="field" style="margin-top:8px">${L('사유 메모','Note')}<input class="inp" id="holdNote"></label>
   <div class="g-note" style="margin-top:10px">${L('홀딩 일수만큼 회원권 만료일이 자동으로 연장되고 이력이 기록돼요. (소비자원 조정례: 합의된 휴회기간은 계약기간 연장으로 봅니다)','The expiry date is extended by the hold days and logged. (KCA ruling: agreed hold periods extend the contract term.)')}</div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="hold-save" data-id="${p.id}">${L('홀딩 저장','Save hold')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
@@ -1808,7 +1808,7 @@ function transferModalHTML(passId){
   const others=state.db.members.filter(x=>x.id!==p.memberId);
   return `<div class="m-head"><div><h3>${L('회원권 양도','Transfer pass')}</h3><div class="sub">${esc(m?m.name:'-')} → ${esc(passName(p))} · ${esc(passSummary(p))}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <label class="field">${L('양도받을 회원','New owner')}<select class="inp" id="trTo">${others.map(o=>`<option value="${o.id}">${esc(o.name)} (${esc(o.phone||'')})</option>`).join('')}</select></label>
-  <label class="field" style="margin-top:8px">${L('메모','Note')}<input class="inp" id="trNote" placeholder="${L('예: 가족 양도 · 양도비 0원','e.g. Family transfer')}"></label>
+  <label class="field" style="margin-top:8px">${L('메모','Note')}<input class="inp" id="trNote"></label>
   <div class="g-note" style="margin-top:10px">${L('양도 이력(이전 회원 → 새 회원, 시각)이 회원권에 기록되고 남은 횟수·만료일은 그대로 이어집니다. 약관상 양도 가능 여부와 양도 횟수 제한을 함께 확인하세요.','The transfer (previous → new owner, time) is logged on the pass; remaining sessions and expiry carry over. Check your policy on transfer limits.')}</div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="transfer-save" data-id="${p.id}">${L('양도 저장','Save transfer')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
@@ -1890,7 +1890,7 @@ function settleHTML(){
   const S=settleData(month, pay, late);
   const en=state.lang==='en';
   let h=`<div class="page-head">
-    <div><h1>${L('정산 · 강사 수당','Settlement · instructor pay')}</h1><p>${L('완료 수업과 취소 차감 수업을 강사별로 자동 집계하고, 결제수단(카/앱/입/현)별 매출과 함께 A4 가로 리포트로 인쇄해요.','Completed and late-cancelled sessions are counted per instructor automatically, with revenue by payment method (Card · App · Transfer · Cash) — print as an A4 landscape report.')}</p></div>
+    <div><h1>${L('정산 · 강사 수당','Settlement · instructor pay')}</h1></div>
     <div class="rep-bar" style="margin:0">
       <div class="month-nav"><button type="button" data-act="settle-shift" data-v="-1" aria-label="prev">‹</button><span class="month-lbl">${fmtMonth(month)}</span><button type="button" data-act="settle-shift" data-v="1" aria-label="next">›</button></div>
     </div>
@@ -2038,7 +2038,7 @@ function alertsHTML(){
   const msg=tpl.build(ctx);
   const en=state.lang==='en';
   let h=`<div class="page-head">
-    <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1><p>${L('회원·수업을 고르면 이름·잔여 횟수·만료일·수업 시간이 자동으로 들어가요. 복사해서 카카오톡·문자(KO) 또는 WhatsApp·Email(EN)에 붙여넣으세요.','Pick a member and class — name, remaining sessions, expiry and class time fill in automatically. Copy and paste into KakaoTalk/SMS (KO) or WhatsApp/Email (EN).')}</p></div>
+    <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1></div>
   </div>
   <div class="tpl-grid" style="margin-bottom:12px">${MSG_TPL.map(t=>`<button type="button" class="tpl-btn ${t.id===tpl.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${esc(L(t.ko,t.en))}</b><span>${esc(L(t.descKo,t.descEn))}</span></button>`).join('')}</div>
   <section class="card pad">

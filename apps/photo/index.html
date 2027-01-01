@@ -1439,7 +1439,7 @@ function boardHTML(){
   const rooms=ROOM_ORDER.map(r=>roomColHTML(D,r)).join('');
   return `${backupBannerHTML()}
   <div class="page-head">
-    <div><h1>${L('촬영·룸 예약 보드','Shoot & room booking board')}</h1><p>${L('날짜별·룸(A룸·B룸·야외)·타임슬롯으로 촬영 일정을 배치하고 상태를 원탭으로 바꿔요.','Arrange shoots by date, room (A · B · outdoor) and time slot, and switch status in one tap.')}</p></div>
+    <div><h1>${L('촬영·룸 예약 보드','Shoot & room booking board')}</h1></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <button type="button" class="btn btn-sm btn-ghost" data-act="day-shift" data-v="-1">← ${L('이전','Prev')}</button>
       <input class="inp date-inp" type="date" id="boardDate" value="${D}" aria-label="${L('날짜','Date')}">
@@ -1504,7 +1504,7 @@ function ordersHTML(){
   const filters=[['upcoming',L('다가오는 촬영','Upcoming')],['today',L('오늘','Today')],['active',L('진행 중','In progress')],['unpaid',L('잔금 미수','Unpaid')],['done',L('납품완료','Delivered')],['issue',L('취소·노쇼','Cancelled · no-show')],['all',L('전체','All')]];
   const chips=[['all',L('전체 패키지','All packages')]].concat(PKG_ORDER.map(k=>[k,PKGS[k].ic+' '+pkgLabel(k)]));
   return `<div class="page-head">
-    <div><h1>${L('촬영 계약 · 옵션 · 초상권 동의서','Shoot contract · options · portrait consent')}</h1><p>${L('패키지·원본·보정 장수·추가 보정 단가·초상권 게시 동의·보관 만료일을 계약 하나에 기록하고 A4 계약서로 인쇄해요.','Package, RAW files, retouch count and rate, portrait consent scope and storage expiry in one contract, printed as an A4 sheet.')}</p></div>
+    <div><h1>${L('촬영 계약 · 옵션 · 초상권 동의서','Shoot contract · options · portrait consent')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="order-new" data-date="${state.ui.date||todayYmd()}" data-time="" data-room="a">＋ ${L('새 촬영 계약','New contract')}</button>
   </div>
   <div class="card pad" style="padding:12px 13px;margin-bottom:12px">
@@ -1512,7 +1512,7 @@ function ordersHTML(){
     <div class="chips" style="margin-bottom:8px">${chips.map(c=>`<button type="button" class="chip sm ${state.ui.pkgFilter===c[0]?'on':''}" data-act="pkg-filter" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>
     <input class="inp" id="orderSearchInput" placeholder="${L('계약번호·고객명·전화·작가·제휴처로 검색','Search by code, client, phone, staff or partner')}" value="${esc(state.ui.orderSearch||'')}">
   </div>
-  ${list.length? list.map(orderCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('조건에 맞는 촬영 계약이 없어요','No contracts match')}</b>${L('필터를 바꾸거나 새 촬영 계약을 만들어 보세요.','Change the filter or create a new contract.')}</div></div>`}`;
+  ${list.length? list.map(orderCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('조건에 맞는 촬영 계약이 없어요','No contracts match')}</b></div></div>`}`;
 }
 
 /* ============================================================
@@ -1630,9 +1630,9 @@ function orderModalHTML(){
   <section class="m-sec"><h4>${L('1 · 예약 기본','1 · Booking basics')}</h4>
     <div class="field-2"><label class="field">${L('고객 선택','Pick client')}<select class="inp" id="ordCustomer">${custOpts}</select></label>
       <label class="field">${L('패키지','Package')}<div class="chips" style="gap:5px">${pkgChips}</div></label></div>
-    <div class="field-2" style="margin-top:8px"><label class="field">${L('고객 이름','Client name')}<input class="inp" id="ordName" value="${esc(d.name||'')}" placeholder="${L('예: 김하은','e.g. Haeun Kim')}"></label>
+    <div class="field-2" style="margin-top:8px"><label class="field">${L('고객 이름','Client name')}<input class="inp" id="ordName" value="${esc(d.name||'')}"></label>
       <label class="field">${L('연락처','Phone')}<input class="inp" id="ordPhone" value="${esc(d.phone||'')}" inputmode="tel"></label></div>
-    <label class="field" style="margin-top:8px">${L('상품명','Item name')}<input class="inp" id="ordTitle" value="${esc(d.title||'')}" placeholder="${L('예: 프로필 화보 (2컨셉)','e.g. Profile session (2 looks)')}"></label>
+    <label class="field" style="margin-top:8px">${L('상품명','Item name')}<input class="inp" id="ordTitle" value="${esc(d.title||'')}"></label>
     <div class="field-3" style="margin-top:8px">
       <label class="field">${L('촬영 날짜','Shoot date')}<input class="inp" type="date" id="ordDate" value="${esc(d.date||'')}"></label>
       <label class="field">${L('시간','Time')}<select class="inp" id="ordTime">${timeOpts}</select></label>
@@ -1696,11 +1696,11 @@ function orderModalHTML(){
 
   <section class="m-sec"><h4>${L('6 · 작가 · 제휴 정산','6 · Photographer · partner settlement')}</h4>
     <div class="field-2">
-      <label class="field">${L('작가 이름','Photographer')}<input class="inp" id="ordStaff" value="${esc(d.staff||'')}" placeholder="${L('예: 작가 서진','e.g. Staff Seojin')}"></label>
+      <label class="field">${L('작가 이름','Photographer')}<input class="inp" id="ordStaff" value="${esc(d.staff||'')}"></label>
       <label class="field">${L('작가 수당 (원)','Photographer fee (KRW)')}<input class="inp" type="number" inputmode="numeric" id="ordStaffFee" value="${esc(d.staffFee)}"></label>
     </div>
     <div class="field-2" style="margin-top:8px">
-      <label class="field">${L('제휴처 (메이크업·헤어·드레스 등)','Partner (makeup · hair · dress)')}<input class="inp" id="ordPartner" value="${esc(d.partner||'')}" placeholder="${L('예: 메이크업 뷰','e.g. Makeup View')}"></label>
+      <label class="field">${L('제휴처 (메이크업·헤어·드레스 등)','Partner (makeup · hair · dress)')}<input class="inp" id="ordPartner" value="${esc(d.partner||'')}"></label>
       <label class="field">${L('제휴 수수료 (원)','Partner fee (KRW)')}<input class="inp" type="number" inputmode="numeric" id="ordPartnerFee" value="${esc(d.partnerFee)}"></label>
     </div>
   </section>
@@ -1787,14 +1787,14 @@ function pipelineTabHTML(){
   const overdue=overdueSelects();
   const soon=soonSelects();
   return `<div class="page-head">
-    <div><h1>${L('셀렉 · 보정 · 인화 파이프라인','Select · retouch · print pipeline')}</h1><p>${L('셀렉 마감 D-day, 보정 차수와 완료 장수(포함 장수 초과분 자동 계산), 앨범·액자 발주·입고·수령 체크를 한 화면에서 추적해요.','Track the selection deadline D-day, retouch round and count (extra over the included count auto-calculated), and album/frame order, receipt and handover in one place.')}</p></div>
+    <div><h1>${L('셀렉 · 보정 · 인화 파이프라인','Select · retouch · print pipeline')}</h1></div>
   </div>
   ${overdue.length? `<div class="banner red">⏳ <span class="grow">${L('셀렉 마감이 지난 촬영: <b>'+esc(overdue.map(o=>o.name+' ('+orderCode(o)+')').join(', '))+'</b> — 리마인드 문구를 보내고 보정 일정을 다시 잡으세요.','Past the selection deadline: <b>'+esc(overdue.map(o=>o.name+' ('+orderCode(o)+')').join(', '))+'</b> — send a reminder and reschedule the retouch.')}</span></div>`:''}
   ${soon.length? `<div class="banner amber">🗓 <span class="grow">${L('3일 안에 셀렉 마감: <b>'+soon.length+'건</b> — 셀렉 마감 리마인드를 보내 두세요.','Selection deadline within 3 days: <b>'+soon.length+'</b> — send a reminder now.')}</span></div>`:''}
   <div class="card pad" style="padding:12px 13px;margin-bottom:12px">
     <div class="chips">${filters.map(f=>`<button type="button" class="chip sm ${(state.ui.pipeFilter||'active')===f[0]?'on':''}" data-act="pipe-filter" data-v="${f[0]}">${f[1]}</button>`).join('')}</div>
   </div>
-  ${list.length? list.map(pipeCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('지금 파이프라인에 있는 촬영이 없어요','No shoots in the pipeline')}</b>${L('촬영 상태를 셀렉대기·보정중·인화/액자로 바꾸면 여기에 나타나요.','Set a shoot to Select due, Retouching or Print/frame on the board and it shows here.')}</div></div>`}`;
+  ${list.length? list.map(pipeCardHTML).join('') : `<div class="card pad"><div class="empty"><b>${L('지금 파이프라인에 있는 촬영이 없어요','No shoots in the pipeline')}</b></div></div>`}`;
 }
 
 /* ============================================================
@@ -1824,7 +1824,7 @@ function refundTabHTML(){
   const hist=state.db.refunds.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const histRows=hist.map(r=>`<tr><td>${esc(r.orderCode||'-')}</td><td>${esc(r.name||'-')}</td><td>${esc(fmtDateISO(r.at))}</td><td>${money(r.paid!=null? r.paid: r.amount)} → ${money(r.amount)}</td><td>${esc(payLabel(r.method))}</td><td>${esc(r.memo||bandLabel(r.band))}</td><td><button type="button" class="btn btn-sm btn-ghost" data-act="ref-print-hist" data-id="${r.id}">🖨 A4</button></td></tr>`).join('');
   return `<div class="page-head">
-    <div><h1>${L('취소 · 환불 규정 · 계약금 관리','Cancellation · refund policy · deposits')}</h1><p>${L('촬영일 기준 D-14 · D-7 · D-3 · D-1 · 당일 구간과 촬영 착수 여부로 환불액을 자동 계산해요.','Refund is calculated from the D-14 / D-7 / D-3 / D-1 / shoot-day bands and whether the shoot has started.')}</p></div>
+    <div><h1>${L('취소 · 환불 규정 · 계약금 관리','Cancellation · refund policy · deposits')}</h1></div>
   </div>
   <div class="banner info" style="align-items:flex-start"><span class="grow">📜 <b>${L('우리 스튜디오 취소·환불 규정','Our cancellation policy')}</b><br>${esc(L(state.db.settings.cancelPolicy, state.db.settings.cancelPolicyEn))}</span><button type="button" class="btn btn-sm btn-ghost" data-act="settings-open">${L('규정 수정','Edit policy')}</button></div>
 
@@ -1852,7 +1852,7 @@ function refundTabHTML(){
         <div class="calc-note">${L('스튜디오에 남는 금액: '+money(c.kept),'Kept by the studio: '+money(c.kept))}</div>
       </div>
       <div class="calc-card"><h5>${L('고지 · 확인 기록','Notice & confirmation')}</h5>
-        <label class="field">${L('메모 (고객 요청·안내 내용)','Memo (request · notice)')}<textarea class="inp" id="refNote" rows="4" placeholder="${L('예: D-5 고객 사정 취소, 환불 규정 안내 후 동의','e.g. D-5 customer cancellation, policy explained and agreed')}">${esc(d.note||'')}</textarea></label>
+        <label class="field">${L('메모 (고객 요청·안내 내용)','Memo (request · notice)')}<textarea class="inp" id="refNote" rows="4">${esc(d.note||'')}</textarea></label>
         <div class="checkline" style="align-items:flex-start"><input type="checkbox" id="refNotice" ${d.notice?'checked':''}> <span>${L('촬영 착수 후 환불 불가·취소 규정을 고객에게 고지하고 동의를 받았어요.','I told the customer about the non-refundable shoot start / cancellation terms and they agreed.')}</span></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
           <button type="button" class="btn btn-sm btn-primary" data-act="ref-save">${L('취소 처리 · 환불 저장','Save cancellation & refund')}</button>
@@ -1864,7 +1864,7 @@ function refundTabHTML(){
 
   <div class="card pad" style="margin-bottom:12px">
     <div class="list-head"><h3>💰 ${L('계약금 · 잔금 · 미수금 관리','Deposits · balances · unpaid')}</h3><span class="totline">${unpaid.length}${L('건','')} · ${money(unpaid.reduce((a,o)=>a+orderBalance(o),0))}</span></div>
-    ${unpaid.length? `<div class="mtable-wrap"><table class="mtable"><thead><tr><th>${L('촬영','Shoot')}</th><th>${L('고객','Client')}</th><th>${L('촬영일','Shoot date')}</th><th>${L('상태','Status')}</th><th class="r">${L('총액','Total')}</th><th class="r">${L('입금','Paid')}</th><th class="r">${L('잔금','Balance')}</th><th>${L('계약금','Deposit')}</th><th></th></tr></thead><tbody>${unpaidRows}</tbody></table></div>` : `<div class="empty"><b>${L('미수금이 없어요','No outstanding balances')}</b>${L('모든 촬영이 완납되었어요.','All shoots are paid in full.')}</div>`}
+    ${unpaid.length? `<div class="mtable-wrap"><table class="mtable"><thead><tr><th>${L('촬영','Shoot')}</th><th>${L('고객','Client')}</th><th>${L('촬영일','Shoot date')}</th><th>${L('상태','Status')}</th><th class="r">${L('총액','Total')}</th><th class="r">${L('입금','Paid')}</th><th class="r">${L('잔금','Balance')}</th><th>${L('계약금','Deposit')}</th><th></th></tr></thead><tbody>${unpaidRows}</tbody></table></div>` : `<div class="empty"><b>${L('미수금이 없어요','No outstanding balances')}</b></div>`}
   </div>
 
   <div class="card pad">
@@ -1934,7 +1934,7 @@ function settleHTML(){
   const staffRows=S.staff.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="r">${x.count}${L('건','')}</td><td class="r">${money(x.sales)}</td><td class="r">${money(x.fee)}</td></tr>`).join('');
   const partnerRows=S.partners.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="r">${x.count}${L('건','')}</td><td class="r">${money(x.sales)}</td><td class="r">${money(x.fee)}</td></tr>`).join('');
   return `<div class="page-head">
-    <div><h1>${L('정산 · 작가·제휴 정산','Settlement · photographer & partner pay')}</h1><p>${L('결제수단별(카/앱/입/현) 매출, 패키지 매출과 추가금(원본·보정·연장·인화), 환불·순매출·미수금, 작가·제휴 정산을 A4 가로 리포트로 인쇄해요.','Revenue by method (card/app/transfer/cash), package sales and extras (RAW/retouch/extension/print), refunds, net, unpaid, and photographer/partner settlement in an A4 landscape report.')}</p></div>
+    <div><h1>${L('정산 · 작가·제휴 정산','Settlement · photographer & partner pay')}</h1></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <button type="button" class="btn btn-sm btn-ghost" data-act="settle-shift" data-v="-1">←</button>
       <b style="font-size:15px;min-width:100px;text-align:center">${fmtMonth(month)}</b>
@@ -2056,7 +2056,7 @@ function alertsHTML(){
   if(o && state.ui.tplOrder!==o.id) state.ui.tplOrder=o.id;
   const text=templateText(tpl, o);
   return `<div class="page-head">
-    <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1><p>${L('촬영 건을 고르면 이름·일시·룸·금액·셀렉 마감·보관 만료일이 자동으로 들어가요. 복사해서 카톡·문자(KO) 또는 WhatsApp·Email(EN)에 붙여넣으세요.','Pick a shoot and the name, date, room, price, selection deadline and storage expiry fill in. Copy and paste into KakaoTalk/SMS (KO) or WhatsApp/Email (EN).')}</p></div>
+    <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1></div>
   </div>
   <div class="card pad">
     <div class="tpl-grid">${TPLS.map(t=>`<button type="button" class="tpl-btn ${tpl===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}"><b>${t.ic} ${L(t.ko,t.en)}</b><span>${L('촬영 선택','Pick a shoot')}</span></button>`).join('')}</div>

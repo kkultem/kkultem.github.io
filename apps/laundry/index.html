@@ -857,7 +857,7 @@ function dashHTML(){
   const readyList=ready.slice().sort((a,b)=>daysSince(b.readyAt)-daysSince(a.readyAt)).slice(0,5);
 
   let html=`<div class="page-head">
-    <div><h1>${L('오늘 현황','Today at a glance')}</h1><p>${L('지금 매장에서 처리할 일과 돈의 흐름을 한눈에 봐요.','What needs your hands today and where the money stands.')}</p></div>
+    <div><h1>${L('오늘 현황','Today at a glance')}</h1></div>
     <div class="quick-row" style="margin-top:0">
       <button type="button" class="btn btn-primary" data-act="tab" data-v="intake">+ ${L('새 접수','New intake')}</button>
       <button type="button" class="btn btn-ghost" data-act="tab" data-v="board">${L('작업 보드','Work board')}</button>
@@ -884,7 +884,7 @@ function dashHTML(){
     <div class="dash-col">
       <section class="card pad">
         <div class="list-head"><h3>${L('오늘 출고 예정 · 지연','Due today & overdue')}</h3><button type="button" class="more" data-act="tab" data-v="board">${L('보드 보기 →','Open board →')}</button></div>
-        ${dueList.length? dueList.map(o=>dashRowHTML(o,'due')).join('') : `<div class="empty"><b>${L('오늘 나갈 옷이 없어요','Nothing due today')}</b>${L('여유 있게 검수를 마쳐 보세요.','A good moment to catch up on inspection.')}</div>`}
+        ${dueList.length? dueList.map(o=>dashRowHTML(o,'due')).join('') : `<div class="empty"><b>${L('오늘 나갈 옷이 없어요','Nothing due today')}</b></div>`}
       </section>
       <section class="card pad">
         <div class="list-head"><h3>${L('픽업 대기','Ready for pickup')}</h3><button type="button" class="more" data-act="tab" data-v="unclaimed">${L('미수령 관리 →','Unclaimed →')}</button></div>
@@ -894,7 +894,7 @@ function dashHTML(){
     <div class="dash-col">
       <section class="card pad">
         <div class="list-head"><h3>${L('장기 미수령 경고','Long-held warning')}</h3></div>
-        ${longList.length? longList.map(o=>{const dd=daysSince(o.readyAt); return `<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${o.ticket}</span><span class="pill ${dd>=90?'st-unpaid':(dd>=30?'st-work':'')}">D+${dd}</span></div><div class="lrow-sub">${esc(o.customerName)} · ${esc(itemsSummary(o))}</div></div><div class="lrow-right"><span class="lrow-amt">${money(storageFee(o))}</span><button type="button" class="btn btn-sm btn-soft" data-act="unclaimed-msg" data-id="${o.id}">${L('독촉 문구','Remind')}</button></div></div>`;}).join('') : `<div class="empty"><b>${L('7일 넘은 미수령 옷이 없어요','No items held over 7 days')}</b>${L('보관 공간이 넉넉해요.','Your rack has room to spare.')}</div>`}
+        ${longList.length? longList.map(o=>{const dd=daysSince(o.readyAt); return `<div class="lrow" data-act="board-open" data-id="${o.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${o.ticket}</span><span class="pill ${dd>=90?'st-unpaid':(dd>=30?'st-work':'')}">D+${dd}</span></div><div class="lrow-sub">${esc(o.customerName)} · ${esc(itemsSummary(o))}</div></div><div class="lrow-right"><span class="lrow-amt">${money(storageFee(o))}</span><button type="button" class="btn btn-sm btn-soft" data-act="unclaimed-msg" data-id="${o.id}">${L('독촉 문구','Remind')}</button></div></div>`;}).join('') : `<div class="empty"><b>${L('7일 넘은 미수령 옷이 없어요','No items held over 7 days')}</b></div>`}
         <p class="hint">${L('보관료는 완료 후 7일 무료, 이후 1일 세탁요금의 3% 한도로 계산한 최댓값이에요.','Storage fee = max 3% of the service price per day after 7 free days.')}</p>
       </section>
       <section class="card pad">
@@ -935,7 +935,7 @@ function boardHTML(){
     return {st,list};
   });
   let h=`<div class="page-head">
-    <div><h1>${L('작업 · 출고 보드','Work & pickup board')}</h1><p>${L('카드를 누르면 상세·알림 문구·결제 처리가 열리고, 버튼 한 번으로 다음 단계로 넘겨요.','Tap a card for details, pickup messages and payment. One tap moves it to the next stage.')}</p></div>
+    <div><h1>${L('작업 · 출고 보드','Work & pickup board')}</h1></div>
     <button type="button" class="btn btn-primary" data-act="tab" data-v="intake">+ ${L('새 접수','New intake')}</button>
   </div>`;
   h+=`<div class="board">`;
@@ -975,7 +975,7 @@ function unclaimedHTML(){
   const bucketOf=d=> d>=90?'b90':(d>=30?'b30':(d>=7?'b7':'b0'));
   const bucketLbl=d=> d>=90?L('90일+ · 처분 검토','90d+ · disposal review'):(d>=30?L('30일+ · 장기 보관','30d+ · long-held'):(d>=7?L('7일+ · 보관료 발생','7d+ · fee applies'):L('무료 보관 중','Free storage')));
   const bucketPill=d=> d>=90?'st-unpaid':(d>=30?'st-work':(d>=7?'st-work':'st-paid'));
-  let h=`<div class="page-head"><div><h1>${L('미수령 · 장기 보관 관리','Unclaimed & long-held items')}</h1><p>${L('완료 후 7 / 30 / 90일 경과를 자동으로 나누고, 단계별 독촉 문구를 한 번에 만들어요.','Auto-sorted at 7 / 30 / 90 days after completion, with a ready-made reminder for each stage.')}</p></div></div>`;
+  let h=`<div class="page-head"><div><h1>${L('미수령 · 장기 보관 관리','Unclaimed & long-held items')}</h1></div></div>`;
   h+=`<div class="u-sum">
     <div class="kpi"><div class="k-lbl">${L('무료 보관 중','Free storage')}</div><div class="k-val">${free.length}<small>${L('건','')}</small></div><div class="k-sub">${L('완료 후 7일 이내','Within 7 days')}</div></div>
     <div class="kpi acc-amber"><div class="k-lbl">${L('7일+ 보관료 발생','7d+ fee applies')}</div><div class="k-val">${b7.length}<small>${L('건','')}</small></div><div class="k-sub">${L('보관료 최대 ','Max fee ')}${money(feeSum(b7))}</div></div>
@@ -985,7 +985,7 @@ function unclaimedHTML(){
   h+=`<div class="chips" style="margin-bottom:12px">${[['all',L('전체','All'),ready.length],['0',L('무료','Free'),free.length],['7',L('7일+','7d+'),b7.length],['30',L('30일+','30d+'),b30.length],['90',L('90일+','90d+'),b90.length]].map(([v,l,n])=>`<button type="button" class="chip ${f===v?'on':''}" data-act="unclaimed-filter" data-v="${v}">${l} <b style="font-size:11px;opacity:.7">${n}</b></button>`).join('')}</div>`;
   h+=`<div class="banner info"><span class="grow">${L('표준약관 기준: 완료 후 7일 무료 → 이후 1일 세탁요금의 3% 한도 보관료 → 완료 예정일 다음 날부터 3개월(90일) 경과 시 책임 면제·임의 처분 안내.','Laundry Standard Terms: 7 free days → storage fee up to 3% of the service price per day → after 3 months (90 days) responsibility is waived with disposal notice.')}</span></div>`;
   if(!list.length){
-    h+=`<div class="card pad"><div class="empty"><b>${L('해당하는 미수령 옷이 없어요','Nothing in this bucket')}</b>${L('픽업 대기가 쌓이면 여기에 자동으로 모여요.','Ready orders will appear here automatically.')}</div></div>`;
+    h+=`<div class="card pad"><div class="empty"><b>${L('해당하는 미수령 옷이 없어요','Nothing in this bucket')}</b></div></div>`;
   } else {
     list.forEach(({o,days})=>{
       const b=bucketOf(days);
@@ -1015,14 +1015,14 @@ function customersHTML(){
   const passCount=c=>d.passes.filter(p=>p.customerId===c.id).length;
   const spend=c=>d.orders.filter(o=>o.customerId===c.id).reduce((a,o)=>a+(o.paid||0)-(o.refund||0),0);
   const visits=c=>d.orders.filter(o=>o.customerId===c.id).length;
-  let h=`<div class="page-head"><div><h1>${L('고객 · 정액권','Customers & passes')}</h1><p>${L('단골 메모, 이용 이력, 횟수권·금액권 잔액을 한곳에서 관리해요.','Regulars\' notes, history and prepaid pass balances in one place.')}</p></div>
+  let h=`<div class="page-head"><div><h1>${L('고객 · 정액권','Customers & passes')}</h1></div>
     <div class="quick-row" style="margin-top:0"><button type="button" class="btn btn-ghost" data-act="cust-new">+ ${L('고객 추가','Add customer')}</button><button type="button" class="btn btn-primary" data-act="pass-new">+ ${L('정액권 발급','New pass')}</button></div></div>`;
-  h+=`<div class="card pad" style="margin-bottom:14px"><div class="field"><span>${L('고객 검색 (이름·전화번호·메모)','Search customers (name, phone, note)')}</span><input id="custSearch" class="inp" value="${esc(state.ui.custSearch||'')}" placeholder="${L('예: 김서연 또는 4410','e.g. Kim or 4410')}" autocomplete="off"></div></div>`;
+  h+=`<div class="card pad" style="margin-bottom:14px"><div class="field"><span>${L('고객 검색 (이름·전화번호·메모)','Search customers (name, phone, note)')}</span><input id="custSearch" class="inp" value="${esc(state.ui.custSearch||'')}" autocomplete="off"></div></div>`;
   h+=`<div id="custList">${custListHTML(custs,custs.length, d.customers.length)}</div>`;
   // passes
   const passes=d.passes.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
   h+=`<div class="list-head" style="margin:20px 0 8px"><h3>${L('정액권 (횟수권 · 금액권)','Prepaid passes')}</h3><button type="button" class="more" data-act="pass-new">+ ${L('정액권 발급','New pass')}</button></div>`;
-  if(!passes.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 정액권이 없어요','No passes yet')}</b>${L('횟수권·금액권을 발급하면 여기서 1터치로 차감할 수 있어요.','Issue a count or credit pass and deduct with one tap.')}</div></div>`;
+  if(!passes.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 정액권이 없어요','No passes yet')}</b></div></div>`;
   else {
     h+=`<div class="pgrid">`;
     passes.forEach(p=>{
@@ -1052,7 +1052,7 @@ function custListHTML(custs,shown,total){
   const passCount=c=>d.passes.filter(p=>p.customerId===c.id).length;
   const spend=c=>d.orders.filter(o=>o.customerId===c.id).reduce((a,o)=>a+(o.paid||0)-(o.refund||0),0);
   const visits=c=>d.orders.filter(o=>o.customerId===c.id).length;
-  if(!custs.length) return `<div class="card pad"><div class="empty"><b>${L('검색 결과가 없어요','No customers found')}</b>${L('오른쪽 위 ‘고객 추가’로 새 고객을 등록할 수 있어요.','Use “Add customer” above to register one.')}</div></div>`;
+  if(!custs.length) return `<div class="card pad"><div class="empty"><b>${L('검색 결과가 없어요','No customers found')}</b></div></div>`;
   return `<div class="cgrid">${custs.map(c=>`<button type="button" class="cust-card" data-act="cust-open" data-id="${c.id}">
     <span class="avatar">${esc((c.name||'?').slice(0,1))}</span>
     <span class="cust-main"><strong>${esc(c.name)}</strong><small>${esc(c.phone||'')}</small><div class="cust-memo">${esc(c.memo||L('메모 없음','No note'))}</div></span>
@@ -1078,13 +1078,13 @@ function reportData(month){
 function reportHTML(){
   const month=state.ui.reportMonth||todayYmd().slice(0,7);
   const rd=reportData(month);
-  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1><p>${L('월별 매출·결제수단·미수금·재세탁 손실을 A4 한 장으로 인쇄하거나 PDF로 저장해요.','Monthly sales, payment mix, outstanding balances and reclean loss — print on A4 or save as PDF.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('정산 리포트','Settlement report')}</h1></div></div>
   <div class="rep-bar no-print">
     <div class="month-nav"><button type="button" data-act="report-prev" aria-label="previous">‹</button><span class="month-lbl">${fmtMonth(month)}</span><button type="button" data-act="report-next" aria-label="next">›</button></div>
     <span style="flex:1"></span>
     <button type="button" class="btn btn-primary" data-act="report-print">${L('A4 인쇄 / PDF 저장','Print A4 / Save PDF')}</button>
   </div>
-  <p class="hint mobile-only no-print" style="margin:-4px 0 10px">${L('A4 미리보기는 좌우로 밀어서 볼 수 있어요. 인쇄하면 한 장에 맞게 출력돼요.','Swipe sideways to preview the A4 sheet. Printing fits it to one page.')}</p>
+  
   <div class="sheet-wrap">${reportSheetHTML(rd,false)}</div>`;
 }
 function reportSheetHTML(rd,forPrint){
@@ -1133,7 +1133,7 @@ function reportSheetHTML(rd,forPrint){
 /* ================= SETTINGS ================= */
 function settingsHTML(){
   const s=state.db.settings;
-  return `<div class="page-head"><div><h1>${L('설정 · 연동 안내','Settings & integrations')}</h1><p>${L('매장 정보, 보관 정책, 백업, 알림 방식 안내까지.','Store info, storage policy, backups and messaging guidance.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('설정 · 연동 안내','Settings & integrations')}</h1></div></div>
   <div class="set-grid">
     <div class="set-col">
       <section class="card pad">
@@ -1182,7 +1182,7 @@ function settingsHTML(){
       </div>
       <section class="card pad">
         <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
-        <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+        
         <div class="backup-row" style="margin-top:10px">
           <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>
           <label class="btn btn-ghost file-btn">${L('JSON 불러오기','Import JSON')}<input id="backupInput" type="file" accept="application/json,.json"></label>
@@ -1207,11 +1207,11 @@ function intakeHTML(){
   const sub=it.items.reduce((a,x)=>a+x.qty*x.unit,0);
   const total=Math.max(0,sub-(it.discount||0));
   const dueChips=[{v:0,l:L('오늘','Today')},{v:1,l:L('내일','Tomorrow')},{v:2,l:L('모레','+2 days')},{v:3,l:L('3일 후','+3 days')}];
-  let h=`<div class="page-head"><div><h1>${L('새 접수','New intake')}</h1><p>${L('품목을 누르고, 사전 상태 체크와 서명까지 — 카운터에서 10초면 끝나요.','Tap the items, tick the condition check, sign — about 10 seconds at the counter.')}</p></div></div>
+  let h=`<div class="page-head"><div><h1>${L('새 접수','New intake')}</h1></div></div>
   <div class="intake-grid"><div class="intake-col">`;
   h+=`<section class="card pad"><div class="sec-title"><span class="step">1</span>${L('고객','Customer')}</div>
     <div class="field-2">
-      <label class="field"><span>${L('성함','Name')}</span><input id="inName" class="inp" value="${esc(it.name)}" placeholder="${L('예: 김서연','e.g. Jane Kim')}" autocomplete="off"></label>
+      <label class="field"><span>${L('성함','Name')}</span><input id="inName" class="inp" value="${esc(it.name)}" autocomplete="off"></label>
       <label class="field"><span>${L('연락처','Phone')}</span><input id="inPhone" class="inp" inputmode="tel" value="${esc(it.phone)}" placeholder="010-0000-0000" autocomplete="off"></label>
     </div>
     <div id="custSuggest" class="suggest"></div>
@@ -1229,17 +1229,17 @@ function intakeHTML(){
   h+=`<section class="card pad"><div class="sec-title"><span class="step">4</span>${L('사전 손상 · 얼룩 체크','Pre-existing condition check')}</div>
     <p class="hint" style="margin-top:0;margin-bottom:10px">${L('접수할 때 고객과 함께 확인한 내용을 체크해요. 나중에 분쟁이 생겨도 접수 기록이 증거가 돼요.','Tick what you and the customer confirm at intake. This record is your evidence if a dispute comes later.')}</p>
     <div class="chips">${CONDITIONS.map(c=>`<button type="button" class="chip ${it.conditions.includes(c.k)?'on':''}" data-act="intake-chip" data-key="${c.k}">${L(c.ko,c.en)}</button>`).join('')}</div>
-    <label class="field mt"><span>${L('메모 (위치·상태)','Note (where & what)')}</span><textarea id="inMemo" class="inp" rows="2" placeholder="${L('예: 오른쪽 소매 기름때, 왼쪽 커프스 단추 1개 없음','e.g. oil stain on right sleeve, 1 missing cuff button')}">${esc(it.memo)}</textarea></label>
+    <label class="field mt"><span>${L('메모 (위치·상태)','Note (where & what)')}</span><textarea id="inMemo" class="inp" rows="2">${esc(it.memo)}</textarea></label>
   </section>`;
   // fit
   h+=`<section class="card pad"><div class="sec-title"><span class="step">5</span>${L('수선 치수 · 요구 메모','Alteration measurements & requests')}</div>
-    <label class="field"><span>${L('고객이 요청한 치수와 부위를 그대로 적어요','Write the exact numbers and parts the customer asked for')}</span><textarea id="inFit" class="inp" rows="2" placeholder="${L('예: 바지 기장 3cm 줄임 · 테이퍼 재부착 필수 · 허리 2cm','e.g. hem 3cm shorter, reattach taper, waist 2cm')}">${esc(it.fitMemo)}</textarea></label>
+    <label class="field"><span>${L('고객이 요청한 치수와 부위를 그대로 적어요','Write the exact numbers and parts the customer asked for')}</span><textarea id="inFit" class="inp" rows="2">${esc(it.fitMemo)}</textarea></label>
   </section>`;
   h+=`</div><div class="intake-col">`;
   // photos
   h+=`<section class="card pad"><div class="sec-title"><span class="step">6</span>${L('사진 첨부','Photos')}</div>
     <div class="photo-row">${it.photos.map((p,i)=>`<div class="photo"><img src="${p}" alt=""><button type="button" data-act="intake-photo-del" data-i="${i}" aria-label="remove">×</button></div>`).join('')}<label class="photo-add"><input id="photoInput" type="file" accept="image/*" capture="environment" multiple hidden><span class="plus">+</span><small>${L('촬영 / 첨부','Camera / file')}</small></label></div>
-    <p class="hint">${L('사진은 자동으로 줄여서(최대 720px) 이 기기에만 저장해요.','Photos are resized (max 720px) and stored on this device only.')}</p>
+    
   </section>`;
   // payment
   h+=`<section class="card pad"><div class="sec-title"><span class="step">7</span>${L('결제','Payment')}</div>
@@ -1348,7 +1348,7 @@ function orderModalHTML(id){
     h+=`</div>`;
   }
   // tags
-  h+=`<div class="m-sec"><h4>${L('재세탁 · 클레임 태그','Reclean / claim tags')}</h4><div class="tag-btns"><button type="button" class="tag-btn reclean ${(o.tags||[]).includes('reclean')?'on':''}" data-act="order-tag" data-id="${o.id}" data-tag="reclean">${L('재세탁','Reclean')}</button><button type="button" class="tag-btn claim ${(o.tags||[]).includes('claim')?'on':''}" data-act="order-tag" data-id="${o.id}" data-tag="claim">${L('클레임','Claim')}</button></div><label class="field" style="margin-top:8px"><span>${L('사유 메모','Reason note')}</span><input id="orderClaimNote" class="inp" value="${esc(o.claimNote||'')}" placeholder="${L('예: 오른쪽 소매 얼룩 미제거 — 재세탁','e.g. stain left on right sleeve — reclean')}"></label></div>`;
+  h+=`<div class="m-sec"><h4>${L('재세탁 · 클레임 태그','Reclean / claim tags')}</h4><div class="tag-btns"><button type="button" class="tag-btn reclean ${(o.tags||[]).includes('reclean')?'on':''}" data-act="order-tag" data-id="${o.id}" data-tag="reclean">${L('재세탁','Reclean')}</button><button type="button" class="tag-btn claim ${(o.tags||[]).includes('claim')?'on':''}" data-act="order-tag" data-id="${o.id}" data-tag="claim">${L('클레임','Claim')}</button></div><label class="field" style="margin-top:8px"><span>${L('사유 메모','Reason note')}</span><input id="orderClaimNote" class="inp" value="${esc(o.claimNote||'')}"></label></div>`;
   // history
   if(o.history&&o.history.length){
     h+=`<div class="m-sec"><h4>${L('진행 이력','Status history')}</h4><ul class="timeline">${o.history.slice().reverse().map(x=>`<li><span>${statusLabel(x.status)}</span><span>${fmtDateTime(x.ts)}</span></li>`).join('')}</ul></div>`;
@@ -1376,7 +1376,7 @@ function msgModalHTML(m){
     h+=`<div class="stage-tabs">${stages.map(([v,l])=>`<button type="button" class="chip ${st===v?'on':''}" data-act="msg-stage" data-v="${v}">${l}</button>`).join('')}</div>`;
   }
   h+=`<textarea id="msgText" class="msg-box" readonly>${esc(text)}</textarea>`;
-  h+=`<p class="hint">${L('복사해서 카카오톡·문자에 붙여넣으세요. (외부 유료 API 없이 0원 운영)','Copy and paste into WhatsApp, SMS or Email. (No paid API needed.)')}</p>`;
+  h+=``;
   h+=`<div class="m-actions"><button type="button" class="btn btn-primary" data-act="msg-copy">${L('문구 복사','Copy message')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
   return h;
 }
@@ -1416,7 +1416,7 @@ function passModalHTML(){
   return `<div class="m-head"><div><h3>${L('정액권 발급','Issue a pass')}</h3><div class="sub">${L('횟수권은 1회씩, 금액권은 금액으로 차감돼요.','Count passes deduct 1 use; credit passes deduct an amount.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="m-sec"><label class="field"><span>${L('고객','Customer')}</span><select id="passCust" class="inp">${d.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('')}</select></label></div>
   <div class="m-sec"><div class="seg">${[['count',L('횟수권','Count pass')],['amount',L('금액권','Credit pass')]].map(([v,l])=>`<button type="button" class="${pt===v?'on':''}" data-act="pass-type" data-v="${v}">${l}</button>`).join('')}</div></div>
-  <div class="m-sec"><label class="field"><span>${L('정액권 이름','Pass name')}</span><input id="passName" class="inp" placeholder="${pt==='count'?L('예: 와이셔츠 10회권','e.g. Dress shirt 10-pack'):L('예: 정장 케어 금액권','e.g. Suit care credit')}"></label></div>
+  <div class="m-sec"><label class="field"><span>${L('정액권 이름','Pass name')}</span><input id="passName" class="inp"></label></div>
   <div class="field-2" style="margin-top:10px"><label class="field"><span>${pt==='count'?L('총 횟수','Total uses'):L('총 금액 (원)','Total credit (KRW)')}</span><input id="passTotal" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'10':'50000'}"></label><label class="field"><span>${L('판매가 (원)','Sale price (KRW)')}</span><input id="passPrice" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'22500':'50000'}"></label></div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="pass-save">${L('발급하기','Issue pass')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
@@ -1442,9 +1442,9 @@ function custModalHTML(id){
 }
 function newCustModalHTML(){
   return `<div class="m-head"><div><h3>${L('고객 추가','Add customer')}</h3></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
-  <label class="field"><span>${L('성함','Name')}</span><input id="ncName" class="inp" placeholder="${L('예: 김서연','e.g. Jane Kim')}"></label>
+  <label class="field"><span>${L('성함','Name')}</span><input id="ncName" class="inp"></label>
   <label class="field" style="margin-top:10px"><span>${L('연락처','Phone')}</span><input id="ncPhone" class="inp" inputmode="tel" placeholder="010-0000-0000"></label>
-  <label class="field" style="margin-top:10px"><span>${L('메모','Note')}</span><textarea id="ncMemo" class="inp" rows="2" placeholder="${L('예: 풀먹임 없이, 옷걸이로','e.g. no starch, on hanger')}"></textarea></label>
+  <label class="field" style="margin-top:10px"><span>${L('메모','Note')}</span><textarea id="ncMemo" class="inp" rows="2"></textarea></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="cust-save">${L('저장','Save')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
 /* ---------- refund modal ---------- */
@@ -1452,7 +1452,7 @@ function refundModalHTML(id){
   const o=findOrder(id); if(!o) return '';
   return `<div class="m-head"><div><h3>${L('환불 처리','Record refund')}</h3><div class="sub">${o.ticket} · ${esc(o.customerName)} · ${L('결제액','Paid')} ${money(o.paid||0)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <label class="field"><span>${L('환불 금액 (원)','Refund amount (KRW)')}</span><input id="refundAmt" class="inp" type="number" inputmode="numeric" value="${o.paid||0}"></label>
-  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp" placeholder="${L('예: 얼룩 미제거 — 세탁비 환불','e.g. stain not removed — service fee refunded')}"></label>
+  <label class="field" style="margin-top:10px"><span>${L('사유','Reason')}</span><input id="refundNote" class="inp"></label>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="refund-save" data-id="${o.id}">${L('환불 저장','Save refund')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
 }
 

@@ -1561,7 +1561,7 @@ function todayHTML(){
   const lows=lowItems().length;
   const tempOkN=TEMP_DEFS.filter(def=>{ const t=(cd.temps||{})[def.id]; return t && t.val!=='' && t.val!=null && tempOk(def,t.val); }).length;
   const warnTxt=tb.map(x=>`${L(x.def.ko,x.def.en)} ${x.val}℃ (${L('기준','target')} ${L(x.def.hint,x.def.hintEn||x.def.hint)})`).join(' · ');
-  return `<div class="page-head"><div><h1>${L('오늘 · 오픈·마감·위생 체크','Today · Open, close & hygiene')}</h1><p>${L('날짜를 고르고 체크리스트·냉장/냉동 온도·단체 픽업을 확인하세요.','Pick a date to tick the checklists, log fridge/freezer temps and see group pickups.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('오늘 · 오픈·마감·위생 체크','Today · Open, close & hygiene')}</h1></div></div>
   ${backupBannerHTML()}
   <div class="datebar">
     <button type="button" class="btn btn-sm btn-ghost" data-act="day-shift" data-v="-1">◀</button>
@@ -1579,16 +1579,16 @@ function todayHTML(){
     <div class="st-box ${pickups.length?'acc-sch':''}"><b>${pickups.length}</b><span>${L('오늘 단체 픽업','Group pickups')}</span></div>
   </div>
   ${tb.length? `<div class="banner red" id="tempWarn"><span class="grow">⚠ <b>${L('온도 이탈','Temperature out of range')}</b> — ${esc(warnTxt)}. ${L('기준을 벗어난 항목은 원인을 확인하고 재측정해 다시 입력하세요.','Check the door/unit and re-measure, then re-enter the value.')}</span></div>`:''}
-  ${pickups.length? `<div class="sec-head" style="margin-top:4px"><h2>🛍 ${L('오늘 단체 픽업','Today\'s group pickups')} (${pickups.length})</h2><p>${L('픽업 시간·잔금·알레르기를 놓치지 마세요.','Mind the pickup time, balance and allergy notes.')}</p></div>${pickups.map(pickupCardHTML).join('')}`:''}
+  ${pickups.length? `<div class="sec-head" style="margin-top:4px"><h2>🛍 ${L('오늘 단체 픽업','Today\'s group pickups')} (${pickups.length})</h2></div>${pickups.map(pickupCardHTML).join('')}`:''}
   <div class="sec-head"><h2>🌡 ${L('냉장 · 냉동 · 온장 온도 기록','Fridge · freezer · warmer log')}</h2><p>${L('식품공전 보존 기준: 냉장 0~10℃ · 냉동 -18℃ 이하 · 온장 60℃ 이상','Food Code storage: fridge 0–10℃ · freezer −18℃ or below · warmer 60℃+')}</p></div>
   <div class="temp-card">${TEMP_DEFS.map(def=>tempRowHTML(def,cd)).join('')}</div>
-  <div class="sec-head"><h2>✅ ${L('오픈 · 미들 · 마감 체크','Opening · mid-day · closing check')}</h2><p>${L('항목을 누르면 담당자와 시각이 자동으로 기록돼요.','Tap an item and the staff name and time are stamped automatically.')}</p></div>
+  <div class="sec-head"><h2>✅ ${L('오픈 · 미들 · 마감 체크','Opening · mid-day · closing check')}</h2></div>
   <div class="chk-grid">${CHECK_ORDER.map(sec=>chkCardHTML(sec, cd)).join('')}</div>
   <div class="card pad mt12">
     <div class="sec-title">👤 ${L('담당자 · 메모','Staff in charge · note')}</div>
     <div class="field-2">
-      <label class="field">${L('담당자 이름','Staff name')}<input class="inp" id="chkBy" value="${esc(cd.by||'')}" placeholder="${L('예: 김하늬','e.g. Haneul')}"></label>
-      <label class="field">${L('오늘 메모','Note for the day')}<input class="inp" id="chkMemo" value="${esc(cd.memo||'')}" placeholder="${L('예: 냉동고 도어가 안 닫혀 재확인','e.g. freezer door not shut, re-checked')}"></label>
+      <label class="field">${L('담당자 이름','Staff name')}<input class="inp" id="chkBy" value="${esc(cd.by||'')}"></label>
+      <label class="field">${L('오늘 메모','Note for the day')}<input class="inp" id="chkMemo" value="${esc(cd.memo||'')}"></label>
     </div>
   </div>`;
 }
@@ -1621,7 +1621,7 @@ function menusHTML(){
       <tbody>${menus.map(m=>`<tr data-menu-row="${m.id}"><td>${esc(m.name)}</td><td>${money(m.price)}</td><td>${money(menuCost(m))}</td>${chs.map(c=>{ const r=menuNet(m,c); return `<td class="${r.net>=0?'pos':'neg'}">${money(r.net)}</td>`; }).join('')}</tr>`).join('')}</tbody>
     </table></div>
   </div>` : '';
-  return `<div class="page-head"><div><h1>${L('메뉴 원가 · 배달 마진 계산기','Menu cost & delivery margin calculator')}</h1><p>${L('재료·포장재·로스율에 채널별 수수료와 배달비를 반영해 주문당 실제 남는 마진을 봐요.','Cost each recipe with packaging and loss, then see the real margin per channel.')}</p></div><button type="button" class="btn btn-primary" data-act="menu-new">＋ ${L('메뉴 추가','Add menu')}</button></div>
+  return `<div class="page-head"><div><h1>${L('메뉴 원가 · 배달 마진 계산기','Menu cost & delivery margin calculator')}</h1></div><button type="button" class="btn btn-primary" data-act="menu-new">＋ ${L('메뉴 추가','Add menu')}</button></div>
   <div class="kpi-grid k4">
     <div class="kpi acc-brand"><div class="k-lbl">${L('메뉴 수','Menus')}</div><div class="k-val">${menus.length}</div><div class="k-sub">${L('판매 중 메뉴','active menu items')}</div></div>
     <div class="kpi acc-amber"><div class="k-lbl">${L('평균 원가율','Avg cost rate')}</div><div class="k-val">${fmtNum(avgRate,1)}<small>%</small></div><div class="k-sub">${L('재료+포장재+로스','ingredients + packaging + loss')}</div></div>
@@ -1629,7 +1629,7 @@ function menusHTML(){
     <div class="kpi acc-red"><div class="k-lbl">${L('배달 평균 마진율','Avg delivery margin')}</div><div class="k-val">${fmtNum(delAvg,1)}<small>%</small></div><div class="k-sub">${del? esc(chName(del)) : '-'}</div></div>
   </div>
   ${cmp}
-  ${menus.length? `<div class="menu-grid">${menus.map(menuCardHTML).join('')}</div>` : `<div class="card pad"><div class="empty"><b>${L('아직 메뉴가 없어요.','No menu items yet.')}</b>${L('＋ 메뉴 추가로 첫 메뉴의 원가를 계산해 보세요.','Tap Add menu to cost your first item.')}</div></div>`}
+  ${menus.length? `<div class="menu-grid">${menus.map(menuCardHTML).join('')}</div>` : `<div class="card pad"><div class="empty"><b>${L('아직 메뉴가 없어요.','No menu items yet.')}</b></div></div>`}
   <div class="calc-box mt12">💡 ${L('채널 수수료율·건당 배달비와 목표 원가율은 <b>⚙ 설정</b>에서 실제 계약 조건으로 바꿀 수 있어요. 권장 판매가는 목표 원가율과 해당 채널 수수료·배달비를 빼고 남는 금액이 0이 되는 판매가예요.','Edit channel fees, per-order delivery cost and target cost rate in <b>⚙ Settings</b>. The suggested price is the price where the target cost rate still leaves the fee and delivery cost covered.')}</div>`;
 }
 
@@ -1669,7 +1669,7 @@ function staffHTML(){
   const days=[0,1,2,3,4,5,6].map(i=>addDays(wk,i));
   const th=days.map(d=>`<th>${weekdayName(wdOf(d))}<b>${fmtDateShort(d)}</b></th>`).join('');
   const rows=staff.map(st=>`<tr data-shift-row="${st.id}"><td class="st-name">${esc(st.name)}</td>${days.map(d=>`<td>${shiftCellHTML(st,d)}</td>`).join('')}</tr>`).join('');
-  return `<div class="page-head"><div><h1>${L('알바 시프트 · 주휴수당 · 급여','Staff shifts · weekly allowance · payroll')}</h1><p>${L('주간 스케줄을 짜고 주 15시간 이상 주휴수당·야간·연장을 자동으로 계산해 A4 급여명세서로 인쇄해요.','Plan weekly shifts; weekly allowance (15h+), night and overtime pay are calculated automatically and printed on an A4 payslip.')}</p></div><button type="button" class="btn btn-primary" data-act="staff-new">＋ ${L('직원 추가','Add staff')}</button></div>
+  return `<div class="page-head"><div><h1>${L('알바 시프트 · 주휴수당 · 급여','Staff shifts · weekly allowance · payroll')}</h1></div><button type="button" class="btn btn-primary" data-act="staff-new">＋ ${L('직원 추가','Add staff')}</button></div>
   <div class="wk-nav">
     <button type="button" class="nv" data-act="week-shift" data-v="-1" aria-label="previous week">◀</button>
     <span class="wk-lbl" id="weekLabel">${fmtDate(wk,false)} – ${fmtDate(addDays(wk,6),false)}</span>
@@ -1687,8 +1687,8 @@ function staffHTML(){
     <div class="kpi acc-amber"><div class="k-lbl">${L('주휴수당 합계','Allowance total')}</div><div class="k-val">${money(totAllow)}</div><div class="k-sub">${L('이번 주 기준','for this week')}</div></div>
     <div class="kpi acc-ink"><div class="k-lbl">${L('주급 예상 합계','Est. weekly payroll')}</div><div class="k-val">${money(totPay)}</div><div class="k-sub">${L('근무+주휴+야간+연장','base + allowance + premiums')}</div></div>
   </div>
-  ${staff.length? `<div class="staff-grid">${staff.map(st=>staffCardHTML(st, wk)).join('')}</div>` : `<div class="card pad"><div class="empty"><b>${L('직원이 없어요.','No staff yet.')}</b>${L('＋ 직원 추가로 첫 알바를 등록하세요.','Tap Add staff to add your first team member.')}</div></div>`}
-  <div class="sec-head"><h2>🗓 ${L('주간 시프트 보드','Weekly shift board')}</h2><p>${L('칸을 누르면 시프트·출퇴근 시간을 입력할 수 있어요.','Tap a cell to set a shift and clock-in/out times.')}</p></div>
+  ${staff.length? `<div class="staff-grid">${staff.map(st=>staffCardHTML(st, wk)).join('')}</div>` : `<div class="card pad"><div class="empty"><b>${L('직원이 없어요.','No staff yet.')}</b></div></div>`}
+  <div class="sec-head"><h2>🗓 ${L('주간 시프트 보드','Weekly shift board')}</h2></div>
   <div class="card pad">
     <div class="shift-wrap"><table class="shift-table" id="shiftTable"><thead><tr><th></th>${th}</tr></thead><tbody>${rows}</tbody></table></div>
   </div>
@@ -1722,7 +1722,7 @@ function stockHTML(){
   const orderRows=lows.map(it=>`<div class="order-row" data-order-item="${it.id}"><div class="grow"><b>${esc(it.name)}</b> <span class="muted small">${L('재고','stock')} ${fmtNum(it.stock,1)}${esc(it.unit||'')} / ${L('안전재고','safety')} ${fmtNum(it.safety,1)}${esc(it.unit||'')}${it.supplier?' · '+esc(it.supplier):''}</span></div><span>${L('권장 발주','Order')} <b>${orderQty(it)}${esc(it.unit||'')}</b></span><span class="muted">${money(orderQty(it)*it.unitCost)}</span></div>`).join('');
   const wasteList=state.db.waste.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const wasteRows=wasteList.map(w=>`<div class="waste-row" data-waste-id="${w.id}"><div class="grow"><b>${esc(w.name)}</b> × ${fmtNum(w.qty,1)} · <span class="muted">${esc(w.reason||'')}</span> <span class="muted small">${fmtDate(w.date,false)}</span></div><span>${money(w.cost)}</span><button type="button" class="x-btn" data-act="waste-del" data-id="${w.id}" aria-label="delete">×</button></div>`).join('');
-  return `<div class="page-head"><div><h1>${L('재고 · 소비기한 · 발주','Stock · use-by dates · ordering')}</h1><p>${L('소비기한 D-day 경고, 안전재고 미만 자동 발주 목록, 폐기 로스를 한 화면에서 관리해요.','Use-by countdowns, automatic reorder list below safety stock and waste loss in one place.')}</p></div><button type="button" class="btn btn-primary" data-act="stock-new">＋ ${L('품목 추가','Add item')}</button></div>
+  return `<div class="page-head"><div><h1>${L('재고 · 소비기한 · 발주','Stock · use-by dates · ordering')}</h1></div><button type="button" class="btn btn-primary" data-act="stock-new">＋ ${L('품목 추가','Add item')}</button></div>
   <div class="kpi-grid k5">
     <div class="kpi acc-brand"><div class="k-lbl">${L('전체 품목','Items')}</div><div class="k-val">${items.length}</div><div class="k-sub">${L('원두·유제품·식자재·포장재','beans, dairy, food, packaging')}</div></div>
     <div class="kpi acc-amber"><div class="k-lbl">${L('소비기한 임박 (D-3)','Use-by soon (D-3)')}</div><div class="k-val">${soon.length}</div><div class="k-sub">${L('선입선출로 먼저 사용','use first (FIFO)')}</div></div>
@@ -1736,7 +1736,7 @@ function stockHTML(){
     ${orderRows || `<div class="empty">${L('발주가 필요한 품목이 없어요.','No items need ordering.')}</div>`}
   </div>
   <div class="sec-head"><h2>🧊 ${L('재고 품목','Stock items')}</h2><p>${L('소비기한이 지났거나 임박한 품목, 안전재고 미만 품목이 먼저 보여요.','Expired, soon-to-expire and low-stock items are shown first.')}</p></div>
-  ${order.length? `<div class="stock-grid">${order.map(stockCardHTML).join('')}</div>` : `<div class="card pad"><div class="empty"><b>${L('등록된 품목이 없어요.','No items yet.')}</b>${L('＋ 품목 추가로 원두·우유·식자재를 등록하세요.','Tap Add item to register beans, milk and ingredients.')}</div></div>`}
+  ${order.length? `<div class="stock-grid">${order.map(stockCardHTML).join('')}</div>` : `<div class="card pad"><div class="empty"><b>${L('등록된 품목이 없어요.','No items yet.')}</b></div></div>`}
   <div class="card pad mt12" id="wasteSection">
     <div class="sec-title" style="justify-content:space-between"><span>🗑 ${L('폐기 로스 기록','Waste log')} <span class="totline" style="font-weight:600">· ${L('이번 달','this month')} <b>${money(monthWaste)}</b></span></span><button type="button" class="btn btn-sm btn-soft" data-act="waste-new">＋ ${L('폐기 기록','Log waste')}</button></div>
     ${wasteRows || `<div class="empty">${L('폐기 기록이 없어요.','No waste logged.')}</div>`}
@@ -1778,7 +1778,7 @@ function settleHTML(){
     const g=Number((s.delivery||{})[c.id])||0; const fee=Math.round(g*(Number(c.feePct)||0)/100);
     return `<div class="del-row"><span>${esc(chName(c))} <small class="muted">${c.feePct}%</small></span><input class="inp" id="st_del_${c.id}" type="number" inputmode="numeric" min="0" value="${g}" data-st="del" data-ch="${c.id}"><span class="del-fee" id="st_fee_${c.id}">${L('수수료','fee')} −${money(fee)}</span></div>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${L('일일 마감 시재 · 정산','Daily cash count · settlement')}</h1><p>${L('카/앱/입/현 + 배달 채널 정산을 넣으면 예상 현금과 과부족이 자동 계산되고, A4 가로 월 리포트로 인쇄해요.','Enter card/app/transfer/cash and delivery settlements; expected cash and variance are automatic, and print the A4 landscape monthly report.')}</p></div></div>
+  return `<div class="page-head"><div><h1>${L('일일 마감 시재 · 정산','Daily cash count · settlement')}</h1></div></div>
   <div class="datebar">
     <button type="button" class="btn btn-sm btn-ghost" data-act="settle-date-shift" data-v="-1">◀</button>
     <input class="inp date-inp" id="settleDate" type="date" value="${esc(date)}" aria-label="${L('정산 날짜','Settlement date')}">
@@ -1798,7 +1798,7 @@ function settleHTML(){
         <label class="field">${L('카드 (카)','Card (카)')}<input class="inp" id="st_card" type="number" inputmode="numeric" min="0" value="${esc(s.card)}" data-st="card"></label>
         <label class="field">${L('간편결제 · 앱 (앱)','Simple pay · app (앱)')}<input class="inp" id="st_app" type="number" inputmode="numeric" min="0" value="${esc(s.app)}" data-st="app"></label>
         <label class="field">${L('계좌입금 (입)','Bank transfer (입)')}<input class="inp" id="st_bank" type="number" inputmode="numeric" min="0" value="${esc(s.bank)}" data-st="bank"></label>
-        <label class="field">${L('메모 · 차액 사유','Memo · variance reason')}<input class="inp" id="st_memo" type="text" value="${esc(s.memo||'')}" data-st="memo" placeholder="${L('예: 거스름돈 착오 2,000원','e.g. change error ₩2,000')}"></label>
+        <label class="field">${L('메모 · 차액 사유','Memo · variance reason')}<input class="inp" id="st_memo" type="text" value="${esc(s.memo||'')}" data-st="memo"></label>
       </div>
       <div class="sec-head" style="margin:14px 0 4px"><h2 style="font-size:14px">🛵 ${L('배달 채널별 정산 (주문금액)','Delivery settlements by channel (gross)')}</h2></div>
       ${delRows}
@@ -1806,7 +1806,7 @@ function settleHTML(){
     </section>
     <section class="st-sum" id="settleSummary">${settleSummaryHTML(s,d)}</section>
   </div>
-  <div class="sec-head"><h2>📈 ${L('월 정산 리포트','Monthly settlement report')}</h2><p>${L('채널별 순매출과 일별 시재 과부족을 모아 A4 가로로 인쇄해요.','Channel net sales and daily cash variance — print on A4 landscape.')}</p></div>
+  <div class="sec-head"><h2>📈 ${L('월 정산 리포트','Monthly settlement report')}</h2></div>
   <div class="wk-nav">
     <button type="button" class="nv" data-act="settle-month-shift" data-v="-1" aria-label="previous month">◀</button>
     <span class="wk-lbl" id="settleMonthLabel">${fmtMonth(ym)}</span>
@@ -1861,19 +1861,19 @@ function msgsHTML(){
   const text=templateText(tpl);
   const todayN=orders.filter(o=>o.status!=='done' && String(o.pickupAt||'').slice(0,10)===todayYmd()).length;
   const active=orders.filter(o=>o.status!=='done');
-  const activeRows=active.map(orderCardHTML).join('') || `<div class="card pad"><div class="empty"><b>${L('진행 중인 단체 주문이 없어요.','No active group orders.')}</b>${L('＋ 단체 주문으로 도시락·홀케이크·케이터링 예약을 등록하세요.','Tap Add group order to register catering, lunch boxes or whole cakes.')}</div></div>`;
+  const activeRows=active.map(orderCardHTML).join('') || `<div class="card pad"><div class="empty"><b>${L('진행 중인 단체 주문이 없어요.','No active group orders.')}</b></div></div>`;
   const doneRows=orders.filter(o=>o.status==='done').map(orderCardHTML).join('');
-  return `<div class="page-head"><div><h1>${L('단체 주문 · 알림 문구','Group orders · messages')}</h1><p>${L('단체·케이터링 선주문의 선금·잔금·알레르기·픽업을 관리하고, 안내 문구를 원클릭으로 복사해요.','Track deposits, balances, allergies and pickups for group orders, and copy messages in one tap.')}</p></div><button type="button" class="btn btn-primary" data-act="order-new">＋ ${L('단체 주문','Add group order')}</button></div>
+  return `<div class="page-head"><div><h1>${L('단체 주문 · 알림 문구','Group orders · messages')}</h1></div><button type="button" class="btn btn-primary" data-act="order-new">＋ ${L('단체 주문','Add group order')}</button></div>
   <div class="status-strip">
     <div class="st-box acc-sch"><b>${active.length}</b><span>${L('진행 중 단체 주문','Active orders')}</span></div>
     <div class="st-box ${todayN?'acc-arr':''}"><b>${todayN}</b><span>${L('오늘 픽업','Pickup today')}</span></div>
     <div class="st-box"><b>${orders.length}</b><span>${L('전체 주문','All orders')}</span></div>
     <div class="st-box acc-unp"><b>${money(active.reduce((a,o)=>a+orderBalance(o),0))}</b><span>${L('진행 주문 잔금 합계','Outstanding balance')}</span></div>
   </div>
-  <div class="sec-head" style="margin-top:4px"><h2>🛍 ${L('단체 주문 · 케이터링','Group orders · catering')}</h2><p>${L('상태를 눌러 접수 → 확정 → 준비 완료 → 픽업 완료로 넘기세요.','Tap a status to move New → Confirmed → Ready → Picked up.')}</p></div>
+  <div class="sec-head" style="margin-top:4px"><h2>🛍 ${L('단체 주문 · 케이터링','Group orders · catering')}</h2></div>
   <div class="order-grid" id="orderGrid">${activeRows}</div>
   ${doneRows? `<div class="sec-head"><h2 style="font-size:15px">✅ ${L('픽업 완료','Picked up')}</h2></div><div class="order-grid">${doneRows}</div>`:''}
-  <div class="sec-head"><h2>💬 ${L('알림 문구 원클릭 복사','One-click message templates')}</h2><p>${L('KO는 카카오톡·문자, EN은 WhatsApp·Email에 붙여넣으세요. 문구는 현재 기록으로 자동으로 채워져요.','Paste KO into KakaoTalk/SMS and EN into WhatsApp/Email. Text is filled from your current records.')}</p></div>
+  <div class="sec-head"><h2>💬 ${L('알림 문구 원클릭 복사','One-click message templates')}</h2></div>
   <div class="card pad">
     <div class="tpl-chips">${TPL_LIST.map(t=>`<button type="button" class="tpl-chip ${tpl===t.id?'on':''}" data-act="tpl-pick" data-v="${t.id}" data-tpl-chip="${t.id}">${esc(L(t.ko,t.en))}</button>`).join('')}</div>
     <textarea class="msg-preview" id="msgPreview" readonly aria-label="${L('문구 미리보기','Message preview')}">${esc(text)}</textarea>
@@ -1910,11 +1910,11 @@ function menuCalcHTML(d){
 }
 function menuModalHTML(){
   const d=state.ui.menuDraft||blankMenuDraft();
-  const ing=d.ingredients.map((x,i)=>`<div class="ing-row" data-ing-row="${i}"><input class="inp ing-name" placeholder="${L('재료명 (예: 원두 18g)','Ingredient (e.g. beans 18g)')}" value="${esc(x.name||'')}"><input class="inp ing-cost" type="number" inputmode="numeric" min="0" placeholder="${L('원가(원)','Cost')}" value="${esc(x.cost)}"><button type="button" class="x-btn" data-act="mi-del" data-i="${i}" aria-label="delete">×</button></div>`).join('');
+  const ing=d.ingredients.map((x,i)=>`<div class="ing-row" data-ing-row="${i}"><input class="inp ing-name" value="${esc(x.name||'')}"><input class="inp ing-cost" type="number" inputmode="numeric" min="0" placeholder="${L('원가(원)','Cost')}" value="${esc(x.cost)}"><button type="button" class="x-btn" data-act="mi-del" data-i="${i}" aria-label="delete">×</button></div>`).join('');
   return `<div class="m-head"><div><h3>${d.isNew? '＋ '+L('메뉴 추가','Add menu') : '🍵 '+L('메뉴 편집','Edit menu')}</h3><div class="sub">${L('재료·포장재·로스율을 넣으면 채널별 순마진과 권장 판매가가 자동으로 계산돼요.','Ingredients, packaging and loss rate give per-channel net margin and a suggested price.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="set-col" data-menu-inputs="1">
     <section>
-      <div class="field-2"><label class="field">${L('메뉴 이름','Menu name')}<input class="inp" id="mnName" value="${esc(d.name)}" placeholder="${L('예: 카페라떼','e.g. Cafe latte')}"></label><label class="field">${L('카테고리','Category')}<input class="inp" id="mnCategory" value="${esc(d.category)}" placeholder="${L('커피 · 베이커리 · 디저트','Coffee · Bakery · Dessert')}"></label></div>
+      <div class="field-2"><label class="field">${L('메뉴 이름','Menu name')}<input class="inp" id="mnName" value="${esc(d.name)}"></label><label class="field">${L('카테고리','Category')}<input class="inp" id="mnCategory" value="${esc(d.category)}" placeholder="${L('커피 · 베이커리 · 디저트','Coffee · Bakery · Dessert')}"></label></div>
       <div class="field-3 mt8"><label class="field">${L('판매가 (원)','Price (KRW)')}<input class="inp" id="mnPrice" type="number" inputmode="numeric" min="0" value="${esc(d.price)}"></label><label class="field">${L('포장재 (원)','Packaging (KRW)')}<input class="inp" id="mnPack" type="number" inputmode="numeric" min="0" value="${esc(d.packaging)}"></label><label class="field">${L('로스율 (%)','Loss rate (%)')}<input class="inp" id="mnLoss" type="number" step="0.1" inputmode="decimal" min="0" value="${esc(d.lossRate)}"></label></div>
     </section>
     <section>
@@ -1944,8 +1944,8 @@ function staffModalHTML(){
   return `<div class="m-head"><div><h3>${d.isNew? '＋ '+L('직원 추가','Add staff') : '👤 '+L('직원 편집','Edit staff')}</h3><div class="sub">${L('시급은 주휴수당·야간·연장 가산 계산의 기준이 돼요.','The hourly wage is the basis for weekly allowance, night and overtime premiums.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="set-col">
     <section>
-      <div class="field-2"><label class="field">${L('이름','Name')}<input class="inp" id="stfName" value="${esc(d.name)}" placeholder="${L('예: 김하늬','e.g. Haneul')}"></label><label class="field">${L('시급 (원/시간)','Hourly wage (KRW)')}<input class="inp" id="stfWage" type="number" inputmode="numeric" min="0" value="${esc(d.wage)}"></label></div>
-      <div class="field-2 mt8"><label class="field">${L('연락처','Phone')}<input class="inp" id="stfPhone" value="${esc(d.phone)}" placeholder="010-0000-0000"></label><label class="field">${L('메모 (담당 · 가능 시간)','Memo (role · availability)')}<input class="inp" id="stfMemo" value="${esc(d.memo)}" placeholder="${L('예: 오픈 담당 · 주말 가능','e.g. opener · weekends OK')}"></label></div>
+      <div class="field-2"><label class="field">${L('이름','Name')}<input class="inp" id="stfName" value="${esc(d.name)}"></label><label class="field">${L('시급 (원/시간)','Hourly wage (KRW)')}<input class="inp" id="stfWage" type="number" inputmode="numeric" min="0" value="${esc(d.wage)}"></label></div>
+      <div class="field-2 mt8"><label class="field">${L('연락처','Phone')}<input class="inp" id="stfPhone" value="${esc(d.phone)}" placeholder="010-0000-0000"></label><label class="field">${L('메모 (담당 · 가능 시간)','Memo (role · availability)')}<input class="inp" id="stfMemo" value="${esc(d.memo)}"></label></div>
     </section>
     <div class="m-actions"><button type="button" class="btn btn-primary" data-act="staff-save">${L('직원 저장','Save staff')}</button>${!d.isNew?`<button type="button" class="btn btn-danger" data-act="staff-del" data-id="${d.id}">${L('삭제','Delete')}</button>`:''}<button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>
   </div>`;
@@ -1991,7 +1991,7 @@ function shiftModalHTML(){
         <button type="button" class="btn btn-sm btn-soft" data-act="shift-clockout">⏱ ${L('지금 퇴근 기록','Clock out now')}</button>
       </div>
       <div class="field mt8">${L('상태','Status')}<div class="chip-row" style="margin-top:4px">${statusChips}</div></div>
-      <label class="field mt8">${L('메모','Memo')}<input class="inp" id="shfMemo" value="${esc(d.memo)}" placeholder="${L('예: 대타 · 교육 2시간','e.g. cover shift · 2h training')}"></label>
+      <label class="field mt8">${L('메모','Memo')}<input class="inp" id="shfMemo" value="${esc(d.memo)}"></label>
     </section>
     <section>
       <div id="shiftCalcBox">${shiftCalcHTML(d)}</div>
@@ -2014,10 +2014,10 @@ function stockModalHTML(){
   return `<div class="m-head"><div><h3>${d.isNew? '＋ '+L('품목 추가','Add item') : '📦 '+L('품목 편집','Edit item')}</h3><div class="sub">${L('소비기한과 안전재고를 넣으면 D-day 경고와 자동 발주 목록에 반영돼요.','Use-by date and safety stock drive the D-day warnings and reorder list.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="set-col">
     <section>
-      <div class="field-2"><label class="field">${L('품목명','Item name')}<input class="inp" id="skName" value="${esc(d.name)}" placeholder="${L('예: 우유 1L','e.g. Milk 1L')}"></label><label class="field">${L('분류','Category')}<input class="inp" id="skCat" value="${esc(d.category)}" placeholder="${L('원두 · 유제품 · 식자재 · 포장재','Beans · Dairy · Food · Packaging')}"></label></div>
+      <div class="field-2"><label class="field">${L('품목명','Item name')}<input class="inp" id="skName" value="${esc(d.name)}"></label><label class="field">${L('분류','Category')}<input class="inp" id="skCat" value="${esc(d.category)}" placeholder="${L('원두 · 유제품 · 식자재 · 포장재','Beans · Dairy · Food · Packaging')}"></label></div>
       <div class="field-3 mt8"><label class="field">${L('재고 수량','Stock qty')}<input class="inp" id="skStock" type="number" step="0.1" inputmode="decimal" min="0" value="${esc(d.stock)}"></label><label class="field">${L('안전재고','Safety stock')}<input class="inp" id="skSafety" type="number" step="0.1" inputmode="decimal" min="0" value="${esc(d.safety)}"></label><label class="field">${L('단위','Unit')}<input class="inp" id="skUnit" value="${esc(d.unit)}" placeholder="${L('개 · kg · 박스','pcs · kg · box')}"></label></div>
-      <div class="field-3 mt8"><label class="field">${L('단가 (원)','Unit cost (KRW)')}<input class="inp" id="skCost" type="number" inputmode="numeric" min="0" value="${esc(d.unitCost)}"></label><label class="field">${L('소비기한','Use-by date')}<input class="inp" id="skExpiry" type="date" value="${esc(d.expiry)}"></label><label class="field">${L('거래처','Supplier')}<input class="inp" id="skSupplier" value="${esc(d.supplier)}" placeholder="${L('예: ○○목장','e.g. ○○ dairy')}"></label></div>
-      <label class="field mt8">${L('메모','Memo')}<input class="inp" id="skMemo" value="${esc(d.memo)}" placeholder="${L('예: 냉장 2번 선반','e.g. fridge shelf 2')}"></label>
+      <div class="field-3 mt8"><label class="field">${L('단가 (원)','Unit cost (KRW)')}<input class="inp" id="skCost" type="number" inputmode="numeric" min="0" value="${esc(d.unitCost)}"></label><label class="field">${L('소비기한','Use-by date')}<input class="inp" id="skExpiry" type="date" value="${esc(d.expiry)}"></label><label class="field">${L('거래처','Supplier')}<input class="inp" id="skSupplier" value="${esc(d.supplier)}"></label></div>
+      <label class="field mt8">${L('메모','Memo')}<input class="inp" id="skMemo" value="${esc(d.memo)}"></label>
     </section>
     <div class="m-actions"><button type="button" class="btn btn-primary" data-act="stock-save">${L('품목 저장','Save item')}</button>${!d.isNew?`<button type="button" class="btn btn-danger" data-act="stock-del" data-id="${d.id}">${L('삭제','Delete')}</button>`:''}<button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>
   </div>`;
@@ -2037,7 +2037,7 @@ function wasteModalHTML(){
   return `<div class="m-head"><div><h3>🗑 ${L('폐기 로스 기록','Log waste')}</h3><div class="sub">${L('버린 품목·수량·원가·사유를 남기면 이번 달 폐기 손실이 자동으로 합산돼요.','Log item, qty, cost and reason — the month’s waste loss is totalled automatically.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="set-col">
     <section>
-      <div class="field-2"><label class="field">${L('품목명','Item')}<input class="inp" id="wsName" value="${esc(d.name)}" placeholder="${L('예: 생크림 1L','e.g. Cream 1L')}"></label><label class="field">${L('수량','Qty')}<input class="inp" id="wsQty" type="number" step="0.1" inputmode="decimal" min="0" value="${esc(d.qty)}"></label></div>
+      <div class="field-2"><label class="field">${L('품목명','Item')}<input class="inp" id="wsName" value="${esc(d.name)}"></label><label class="field">${L('수량','Qty')}<input class="inp" id="wsQty" type="number" step="0.1" inputmode="decimal" min="0" value="${esc(d.qty)}"></label></div>
       <div class="field-2 mt8"><label class="field">${L('원가 손실 (원)','Cost lost (KRW)')}<input class="inp" id="wsCost" type="number" inputmode="numeric" min="0" value="${esc(d.cost)}"></label><label class="field">${L('날짜','Date')}<input class="inp" id="wsDate" type="date" value="${esc(d.date)}"></label></div>
       <label class="field mt8">${L('사유','Reason')}<input class="inp" id="wsReason" list="wsReasonList" value="${esc(d.reason)}" placeholder="${L('사유 선택 또는 입력','pick or type a reason')}"><datalist id="wsReasonList">${reasons.map(r=>`<option value="${esc(r)}"></option>`).join('')}</datalist></label>
       <label class="field mt8">${L('메모','Memo')}<input class="inp" id="wsMemo" value="${esc(d.memo)}"></label>
@@ -2062,12 +2062,12 @@ function orderModalHTML(){
   return `<div class="m-head"><div><h3>${d.isNew? '＋ '+L('단체 주문 추가','Add group order') : '🛍 '+L('단체 주문 편집','Edit group order')}</h3><div class="sub">${L('픽업 일시·선금·알레르기를 기록해 두면 픽업 카드와 안내 문구에 자동으로 들어가요.','Pickup time, deposit and allergy notes flow into the pickup card and messages.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
   <div class="set-col">
     <section>
-      <div class="field-2"><label class="field">${L('고객 · 단체명','Customer / group')}<input class="inp" id="odCustomer" value="${esc(d.customer)}" placeholder="${L('예: 아산초 교직원','e.g. School staff')}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="odPhone" value="${esc(d.phone)}" placeholder="010-0000-0000"></label></div>
+      <div class="field-2"><label class="field">${L('고객 · 단체명','Customer / group')}<input class="inp" id="odCustomer" value="${esc(d.customer)}"></label><label class="field">${L('연락처','Phone')}<input class="inp" id="odPhone" value="${esc(d.phone)}" placeholder="010-0000-0000"></label></div>
       <div class="field-2 mt8"><label class="field">${L('픽업 날짜','Pickup date')}<input class="inp" id="odDate" type="date" value="${esc(d.pickupDate)}"></label><label class="field">${L('픽업 시각','Pickup time')}<input class="inp" id="odTime" type="time" value="${esc(d.pickupTime)}"></label></div>
-      <label class="field mt8">${L('주문 내용 (메뉴 · 수량)','Items (menu · qty)')}<input class="inp" id="odItems" value="${esc(d.items)}" placeholder="${L('예: 아메리카노 20잔 · 크루아상 10개','e.g. Americano x20 · Croissant x10')}"></label>
+      <label class="field mt8">${L('주문 내용 (메뉴 · 수량)','Items (menu · qty)')}<input class="inp" id="odItems" value="${esc(d.items)}"></label>
       <div class="field-3 mt8"><label class="field">${L('총액 (원)','Total (KRW)')}<input class="inp" id="odTotal" type="number" inputmode="numeric" min="0" value="${esc(d.total)}"></label><label class="field">${L('선금 (원)','Deposit (KRW)')}<input class="inp" id="odDeposit" type="number" inputmode="numeric" min="0" value="${esc(d.deposit)}"></label><label class="field">${L('잔금','Balance')}<input class="inp" id="odBalView" value="${moneyPlain(bal)}" readonly></label></div>
-      <label class="field mt8">${L('알레르기 · 요청사항','Allergies · requests')}<input class="inp" id="odAllergy" value="${esc(d.allergy)}" placeholder="${L('예: 견과류 제외 · 유제품 1잔 두유로','e.g. no nuts · one soy swap')}"></label>
-      <label class="field mt8">${L('메모','Memo')}<input class="inp" id="odMemo" value="${esc(d.memo)}" placeholder="${L('예: 보냉박스 2개 요청','e.g. 2 cooler boxes')}"></label>
+      <label class="field mt8">${L('알레르기 · 요청사항','Allergies · requests')}<input class="inp" id="odAllergy" value="${esc(d.allergy)}"></label>
+      <label class="field mt8">${L('메모','Memo')}<input class="inp" id="odMemo" value="${esc(d.memo)}"></label>
       <div class="field mt8">${L('상태','Status')}<div class="chip-row" style="margin-top:4px">${chips}</div></div>
     </section>
     <div class="m-actions"><button type="button" class="btn btn-primary" data-act="order-save">${L('단체 주문 저장','Save order')}</button>${!d.isNew?`<button type="button" class="btn btn-danger" data-act="order-del" data-id="${d.id}">${L('삭제','Delete')}</button>`:''}<button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>
@@ -2105,7 +2105,7 @@ function settingsModalHTML(){
     </section>
     <section>
       <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
-      <p class="hint" style="margin-top:0">${L('모든 데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 정리하기 전에 JSON으로 백업해 두세요.','All data lives in this browser (localStorage). Export a JSON backup before switching devices or clearing storage.')}</p>
+      
       <p class="hint" style="margin-top:4px"><b>${L('마지막 백업: ','Last backup: ')}</b>${s.lastBackupAt? esc(fmtDateTime(s.lastBackupAt)) : L('아직 없음','none yet')}</p>
       <div class="backup-row" style="margin-top:10px">
         <button type="button" class="btn btn-soft" data-act="backup-export">${L('JSON 내보내기','Export JSON')}</button>
