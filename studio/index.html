@@ -562,6 +562,39 @@
     .faq-item[open] .faq-caret { transform: rotate(180deg); color: var(--indigo-600); }
     .faq-a { padding: 0 15px 15px 49px; font-size: 13.5px; line-height: 1.65; color: var(--ink-3); font-weight: 600; }
 
+    /* 0원 문자 중계 매뉴얼 (진입 카드 + 모달) */
+    .sr-entry { max-width: 760px; margin: 0 auto 12px; }
+    .sr-card { width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 14px 15px; text-align: left; font-family: inherit; cursor: pointer; background: linear-gradient(135deg, #EEF0FF 0%, #FFFFFF 72%); border: 1px solid #C7D2FE; border-radius: 16px; box-shadow: var(--shadow-sm); transition: border-color .2s, box-shadow .2s; }
+    .sr-card:hover { border-color: var(--indigo-500); box-shadow: 0 1px 2px rgba(10,13,20,.04), 0 14px 30px -18px rgba(67,56,202,.45); }
+    .sr-card:focus-visible { outline: 3px solid rgba(99,102,241,.35); outline-offset: 2px; }
+    .sr-card-txt { flex: 1 1 220px; min-width: 0; }
+    .sr-card-txt b { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; color: var(--ink); }
+    .sr-card-txt small { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ink-3); }
+    .sr-card-go { flex: none; display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--indigo); white-space: nowrap; }
+    .sr-card-go .ico { width: 15px; height: 15px; }
+
+    .sr-dialog { max-width: 620px; }
+    .sr-lead { margin: 0 0 12px; font-size: 13.5px; line-height: 1.68; font-weight: 600; color: var(--ink-3); }
+    .sr-call { margin: 0 0 16px; padding: 12px 13px; border-radius: 13px; background: var(--amber-bg); border: 1px solid #FDE3A7; color: #7A3E00; font-size: 13px; font-weight: 650; line-height: 1.62; }
+    .sr-call b { font-weight: 800; }
+    .sr-sec { margin: 0 0 16px; padding: 14px 14px 13px; border-radius: 15px; background: var(--bg); border: 1px solid var(--line-soft); }
+    .sr-sec h4 { margin: 0 0 10px; font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: var(--ink); }
+    .sr-warn { margin: 0 0 10px; padding: 10px 11px; border-radius: 11px; background: #FEF3F2; border: 1px solid #FECDCA; color: #912018; font-size: 12.5px; font-weight: 700; line-height: 1.6; }
+    .sr-steps, .sr-bullets { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.62; color: var(--ink-2); font-weight: 600; }
+    .sr-steps li::marker, .sr-bullets li::marker { font-weight: 800; color: var(--indigo); }
+    .sr-steps li b, .sr-bullets li b { font-weight: 800; color: var(--ink); }
+    .sr-dialog code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; padding: 1px 5px; border-radius: 6px; background: #fff; border: 1px solid var(--line); color: var(--ink); overflow-wrap: anywhere; }
+    .sr-foot { margin: 9px 0 0; font-size: 12px; line-height: 1.6; font-weight: 600; color: var(--ink-4); }
+    .sr-foot a { color: var(--indigo); font-weight: 750; text-decoration: none; }
+    .sr-note { margin: 0 0 14px; font-size: 11.5px; line-height: 1.6; font-weight: 600; color: var(--ink-4); }
+    .sr-close-btn { width: 100%; min-height: 46px; }
+    @media (max-width: 640px) {
+      .sr-card { padding: 13px 13px; }
+      .sr-card-txt b { font-size: 13.5px; }
+      .sr-sec { padding: 12px 12px 11px; border-radius: 13px; }
+      .sr-steps, .sr-bullets { font-size: 12.5px; }
+    }
+
     /* 1:1 비공개 게시판 */
     .pq-list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 8px; }
     .pq-list-head h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
@@ -1716,6 +1749,15 @@
 
         <!-- 3) 자주 묻는 질문 -->
         <div class="sup-panel" id="supPanel-faq" data-sup-panel="faq" role="tabpanel" aria-labelledby="supTab-faq" hidden>
+          <div class="sr-entry">
+            <button type="button" class="sr-card" id="relayManualOpen" data-relay-manual-open aria-haspopup="dialog" aria-controls="relayModal">
+              <span class="sr-card-txt">
+                <b data-i18n="relay.cardT">📱 0원 문자 중계 설정·끊김 방지 매뉴얼</b>
+                <small data-i18n="relay.cardD">삼성 One UI 절전 예외 순서 · 「연결 전」일 때 체크리스트 · 아이폰(iOS) 안내</small>
+              </span>
+              <span class="sr-card-go"><span data-i18n="relay.cardGo">매뉴얼 열기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </button>
+          </div>
           <div class="faq-list">
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span data-i18n="sup.faq1q">7일 무료 체험은 정말 무료인가요? 자동 결제도 없나요?</span><svg class="ico faq-caret" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -1966,6 +2008,53 @@
         <div class="vg-now"><b id="vgNowTitle">—</b><span id="vgNowMeta"></span></div>
       </div>
       <ul class="vg-list" id="vgList"></ul>
+    </div>
+  </div>
+
+  <!-- ============ 0원 문자 중계 설정·끊김 방지 매뉴얼 모달 ============ -->
+  <div class="pq-modal" id="relayModal" hidden>
+    <div class="pq-modal-back" data-relay-close></div>
+    <div class="pq-dialog sr-dialog" role="dialog" aria-modal="true" aria-labelledby="relayTitle">
+      <button type="button" class="pq-close" id="relayClose" aria-label="닫기" data-i18n-aria="relay.closeAria" data-relay-close>×</button>
+      <p class="pq-dialog-eyebrow" data-i18n="relay.eyebrow">SMS RELAY GUIDE</p>
+      <h3 id="relayTitle" data-i18n="relay.cardT">📱 0원 문자 중계 설정·끊김 방지 매뉴얼</h3>
+      <p class="sr-lead" data-i18n="relay.lead">0원 문자 중계는 매장의 안드로이드 폰에서 MacroDroid 앱이 스튜디오가 맡긴 안내 문자를 대신 보내 주는 방식이에요. 연결이 끊겨도 앱 고장이 아닌 경우가 대부분이라, 아래 순서대로만 확인하면 바로 되살릴 수 있어요.</p>
+      <div class="sr-call" data-i18n-html="relay.note"><b>연결이 끊기면 앱 화면에 「연결 전 · 마지막 확인 N일 전」이라고 표시돼요.</b> 앱이 고장 난 게 아니니 아래 체크리스트를 위에서부터 순서대로 확인해 주세요.</div>
+
+      <section class="sr-sec">
+        <h4 data-i18n="relay.sec1t">① 최초 설정 — 삼성 One UI는 이 순서 그대로!</h4>
+        <div class="sr-warn" data-i18n-html="relay.sec1warn">⚠️ <b>순서가 제일 중요해요!</b> <code>배터리 → 제한 없음</code>을 먼저 하면 <code>절전 예외 앱</code> 목록에서 MacroDroid가 보이지 않아요. 반드시 <b>1 → 2 → 3</b> 순서로 해 주세요.</div>
+        <ol class="sr-steps" data-i18n-html="relay.sec1ol">
+          <li><code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <b>MacroDroid 추가 (먼저 하기!)</b></li>
+          <li><code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> 확인</li>
+          <li><b>MacroDroid 앱 안</b> → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li>
+        </ol>
+        <p class="sr-foot" data-i18n="relay.sec1foot">기종·안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요. (예: 디바이스 케어 → 배터리 및 디바이스 케어)</p>
+      </section>
+
+      <section class="sr-sec">
+        <h4 data-i18n="relay.sec2t">② 「연결 전」이 떴을 때 체크리스트 — 위에서부터 순서대로!</h4>
+        <ol class="sr-steps" data-i18n-html="relay.sec2ol">
+          <li><b>MacroDroid 무료 기간 만료 확인 (제일 먼저!)</b> — MacroDroid 앱을 열었을 때 <b>“무료 기간이 끝났습니다”</b> 창이 뜨면 → <code>광고 보기 (+3일 연장)</code>(0원 유지) 또는 <code>Pro 버전 구매</code>(Google Play 1회 결제 · 광고·만료 없음) 중 하나를 진행하세요. 무료로 계속 쓰려면 +3일 연장, 만료 없이 쓰려면 Pro 1회 구매예요.</li>
+          <li><b>(재연결 전 안전 체크!) 대기 목록 먼저 정리</b> — 매크로 스위치를 다시 켜기 전에 앱 안의 <code>대기</code> 목록을 먼저 확인하세요. 이미 하루 지난 안내 문자(어제 미등원 알림 등)가 뒤늦게 발송되지 않도록, 지난 건은 지우거나 취소한 뒤에 켜 주세요.</li>
+          <li><b>절전 방지 순서 다시 확인 (① → ② → ③)</b> — ① <code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <code>MacroDroid</code> 추가 → ② <code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> → ③ <code>MacroDroid</code> 앱 안 → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li>
+          <li><b>폰 상태 확인</b> — 배터리 절약 모드가 켜져 있지 않은지, MacroDroid 알림이 차단되지 않았는지, 폰이 충전 중이고 Wi‑Fi·모바일 데이터가 연결돼 있는지 확인하세요. 폰이 꺼지면 중계도 멈춰요.</li>
+          <li><b>테스트 1건</b> — 다시 켠 뒤 새 안내 문자 1건이 정상 발송되는지 확인하세요.</li>
+        </ol>
+        <p class="sr-foot" data-i18n-html="relay.sec2foot">그래도 <code>연결 전</code>이 계속되면 고객센터의 <b>1:1 비공개 게시판</b>이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로 알려 주세요. 화면에 보이는 <b>마지막 확인</b> 시간을 함께 적어 주시면 더 빨라요.</p>
+      </section>
+
+      <section class="sr-sec">
+        <h4 data-i18n="relay.sec3t">③ 아이폰(iOS) 사용자 안내</h4>
+        <ul class="sr-bullets" data-i18n-html="relay.sec3ul">
+          <li>애플 보안 정책상 아이폰은 백그라운드에서 앱이 무인으로 문자를 자동 발송할 수 없어요. 그래서 <b>무인 0원 중계는 안드로이드 폰(또는 매장 공기계 1대) 전용</b>이에요.</li>
+          <li>아이폰에서도 앱 안 <b>1탭 <code>문자 보내기(sms:)</code></b>는 그대로 정상 사용할 수 있어요 — 버튼을 누르면 아이폰 메시지 앱으로 넘어가고, <b>[전송]</b>만 누르면 발송돼요.</li>
+          <li>매장에 안드로이드 공기계가 1대 있으면, 충전기를 꽂아 두고 0원 무인 중계 전용 폰으로 쓸 수 있어요.</li>
+        </ul>
+      </section>
+
+      <p class="sr-note" data-i18n="relay.foot">이 매뉴얼은 삼성 One UI 기준으로 확인했어요 · 기종과 안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
+      <button type="button" class="btn btn-primary sr-close-btn" id="relayCloseBtn" data-relay-close data-i18n="relay.close">닫기</button>
     </div>
   </div>
 
@@ -2344,6 +2433,21 @@
         'sup.faq6q': '맞춤 제작·개선은 어디까지 되나요?', 'sup.faq6a': '고객님의 상황에 맞게 바로 맞춰드립니다 · 공통 개선은 무료 업데이트 · 큰 개발은 사전 협의·견적.',
         'sup.faq7q': '맞춤 제작은 언제 시작되나요?', 'sup.faq7a': '맞춤 제작·전용 기능 추가는 첫 달 선결제 확인 후 착수 · 7일 무료 체험은 그대로 무료.',
         'sup.faq8q': '1:1 비공개 문의는 다른 사람이 볼 수 없나요?', 'sup.faq8a': '목록엔 제목·작성일·답변 상태만 · 본문·답변은 비밀번호(4~6자리) 입력 시에만 공개.',
+        'relay.cardT': '📱 0원 문자 중계 설정·끊김 방지 매뉴얼', 'relay.cardD': '삼성 One UI 절전 예외 순서 · 「연결 전」일 때 체크리스트 · 아이폰(iOS) 안내', 'relay.cardGo': '매뉴얼 열기',
+        'relay.eyebrow': 'SMS RELAY GUIDE',
+        'relay.lead': '0원 문자 중계는 매장의 안드로이드 폰에서 MacroDroid 앱이 스튜디오가 맡긴 안내 문자를 대신 보내 주는 방식이에요. 연결이 끊겨도 앱 고장이 아닌 경우가 대부분이라, 아래 순서대로만 확인하면 바로 되살릴 수 있어요.',
+        'relay.note': '<b>연결이 끊기면 앱 화면에 「연결 전 · 마지막 확인 N일 전」이라고 표시돼요.</b> 앱이 고장 난 게 아니니 아래 체크리스트를 위에서부터 순서대로 확인해 주세요.',
+        'relay.sec1t': '① 최초 설정 — 삼성 One UI는 이 순서 그대로!',
+        'relay.sec1warn': '⚠️ <b>순서가 제일 중요해요!</b> <code>배터리 → 제한 없음</code>을 먼저 하면 <code>절전 예외 앱</code> 목록에서 MacroDroid가 보이지 않아요. 반드시 <b>1 → 2 → 3</b> 순서로 해 주세요.',
+        'relay.sec1ol': '<li><code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <b>MacroDroid 추가 (먼저 하기!)</b></li><li><code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> 확인</li><li><b>MacroDroid 앱 안</b> → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li>',
+        'relay.sec1foot': '기종·안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요. (예: 디바이스 케어 → 배터리 및 디바이스 케어)',
+        'relay.sec2t': '② 「연결 전」이 떴을 때 체크리스트 — 위에서부터 순서대로!',
+        'relay.sec2ol': '<li><b>MacroDroid 무료 기간 만료 확인 (제일 먼저!)</b> — MacroDroid 앱을 열었을 때 <b>“무료 기간이 끝났습니다”</b> 창이 뜨면 → <code>광고 보기 (+3일 연장)</code>(0원 유지) 또는 <code>Pro 버전 구매</code>(Google Play 1회 결제 · 광고·만료 없음) 중 하나를 진행하세요. 무료로 계속 쓰려면 +3일 연장, 만료 없이 쓰려면 Pro 1회 구매예요.</li><li><b>(재연결 전 안전 체크!) 대기 목록 먼저 정리</b> — 매크로 스위치를 다시 켜기 전에 앱 안의 <code>대기</code> 목록을 먼저 확인하세요. 이미 하루 지난 안내 문자(어제 미등원 알림 등)가 뒤늦게 발송되지 않도록, 지난 건은 지우거나 취소한 뒤에 켜 주세요.</li><li><b>절전 방지 순서 다시 확인 (① → ② → ③)</b> — ① <code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <code>MacroDroid</code> 추가 → ② <code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> → ③ <code>MacroDroid</code> 앱 안 → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li><li><b>폰 상태 확인</b> — 배터리 절약 모드가 켜져 있지 않은지, MacroDroid 알림이 차단되지 않았는지, 폰이 충전 중이고 Wi‑Fi·모바일 데이터가 연결돼 있는지 확인하세요. 폰이 꺼지면 중계도 멈춰요.</li><li><b>테스트 1건</b> — 다시 켠 뒤 새 안내 문자 1건이 정상 발송되는지 확인하세요.</li>',
+        'relay.sec2foot': '그래도 <code>연결 전</code>이 계속되면 고객센터의 <b>1:1 비공개 게시판</b>이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로 알려 주세요. 화면에 보이는 <b>마지막 확인</b> 시간을 함께 적어 주시면 더 빨라요.',
+        'relay.sec3t': '③ 아이폰(iOS) 사용자 안내',
+        'relay.sec3ul': '<li>애플 보안 정책상 아이폰은 백그라운드에서 앱이 무인으로 문자를 자동 발송할 수 없어요. 그래서 <b>무인 0원 중계는 안드로이드 폰(또는 매장 공기계 1대) 전용</b>이에요.</li><li>아이폰에서도 앱 안 <b>1탭 <code>문자 보내기(sms:)</code></b>는 그대로 정상 사용할 수 있어요 — 버튼을 누르면 아이폰 메시지 앱으로 넘어가고, <b>[전송]</b>만 누르면 발송돼요.</li><li>매장에 안드로이드 공기계가 1대 있으면, 충전기를 꽂아 두고 0원 무인 중계 전용 폰으로 쓸 수 있어요.</li>',
+        'relay.foot': '이 매뉴얼은 삼성 One UI 기준으로 확인했어요 · 기종과 안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요.',
+        'relay.close': '닫기', 'relay.closeAria': '닫기',
         'sup.boardPolicy': '작성자·운영자만 본문 열람 · 목록엔 제목·작성일·답변 상태만.',
         'sup.pqTitle': '제목', 'sup.pqTitleP': '예) 요금 결제 문의드립니다', 'sup.pqName': '이름 · 상호 (선택)', 'sup.pqEmail': '이메일 (선택)',
         'sup.pqPin': '조회 비밀번호 (숫자 4~6자리)', 'sup.pqMessage': '내용', 'sup.pqMessageP': '비공개로 문의할 내용을 적어 주세요.',
@@ -2541,6 +2645,21 @@
         'sup.faq6q': 'How far do custom builds and improvements go?', 'sup.faq6a': 'Tailored to fit your shop, fast · shared improvements are free updates · large builds quoted in advance.',
         'sup.faq7q': 'When does a custom build start?', 'sup.faq7a': "Custom builds and dedicated features start after the first month is prepaid · 7-day trials stay free.",
         'sup.faq8q': 'Can anyone else see my private 1:1 post?', 'sup.faq8a': 'The list shows only title, date and status · message and reply open only with your 4–6 digit password.',
+        'relay.cardT': '📱 Free SMS Relay Setup & Troubleshooting Guide', 'relay.cardD': 'Samsung One UI battery-exemption order · checklist when it says “Not connected” · iPhone (iOS) notes', 'relay.cardGo': 'Open the guide',
+        'relay.eyebrow': 'SMS RELAY GUIDE',
+        'relay.lead': 'With the free SMS relay, the MacroDroid app on your shop’s Android phone sends the notification texts the Studio queues for you. When it loses connection, the app is usually not broken — it is almost always a phone setting or battery saving. Follow the steps below and it comes right back.',
+        'relay.note': '<b>If the relay drops, the app shows “Not connected · Last checked N days ago”.</b> The app is not broken — work through the checklist below from the top, in order.',
+        'relay.sec1t': '① One-time setup — on Samsung One UI, follow this exact order',
+        'relay.sec1warn': '⚠️ <b>Order matters most!</b> If you set <code>Battery → Unrestricted</code> first, MacroDroid will not show up in the <code>Never sleeping apps</code> list. Always go <b>1 → 2 → 3</b> in this order.',
+        'relay.sec1ol': '<li>Add <b>MacroDroid</b> to <code>Settings → Device care → Battery → Background usage limits → Never sleeping apps</code> <b>(do this first!)</b></li><li>Check <code>Settings → Apps → MacroDroid → Battery → Unrestricted</code></li><li>In the <b>MacroDroid app</b> → macro switch <b>ON</b> + <b>Run on boot</b> (auto-start when the phone boots) confirmed</li>',
+        'relay.sec1foot': 'Menu names may differ slightly by phone model and Android version (for example, on English One UI: Device care → Battery → Background usage limits → Never sleeping apps).',
+        'relay.sec2t': '② Checklist when “Not connected” appears — top to bottom, in order',
+        'relay.sec2ol': '<li><b>Check whether the MacroDroid free period has ended (before anything else!)</b> — When you open the MacroDroid app and a message like <b>“Your free period has ended”</b> appears → choose <code>Watch an ad (+3 days)</code> (stays free) or <code>Buy the Pro version</code> (one-time purchase on Google Play · no ads, no expiry). To keep using it free, extend by 3 days; to use it with no expiry, buy Pro once.</li><li><b>(Safety check before reconnecting!) Clear the Pending list first</b> — Before you switch the macro back ON, look at the <code>Pending</code> list inside the app first. Make sure texts that are already a day old (such as yesterday’s absence notice) are not sent late — delete or cancel the old ones, then turn it back on.</li><li><b>Re-check the battery-saving order (① → ② → ③)</b> — ① <code>Settings → Device care → Battery → Background usage limits → Never sleeping apps</code>: add <code>MacroDroid</code> → ② <code>Settings → Apps → MacroDroid → Battery → Unrestricted</code> → ③ <code>MacroDroid</code> app → macro switch <b>ON</b> + <b>Run on boot</b> confirmed</li><li><b>Check the phone</b> — Make sure Power saving mode is off, MacroDroid notifications are not blocked, and the phone is charging with Wi‑Fi or mobile data connected. If the phone is off, the relay stops too.</li><li><b>One test message</b> — After turning it back on, check that one new notification text goes out normally.</li>',
+        'relay.sec2foot': 'If it still shows <code>Not connected</code>, tell us on the Support tab’s <b>Private 1:1 Board</b> or at <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>. Adding the <b>last checked</b> time shown on screen helps us help you faster.',
+        'relay.sec3t': '③ Using an iPhone (iOS)?',
+        'relay.sec3ul': '<li>Because of Apple’s security policy, an iPhone cannot send texts automatically in the background. So <b>unattended free relay is Android-only (or one spare Android phone at your shop)</b>.</li><li>On iPhone, the in-app <b>one-tap <code>Send SMS (sms:)</code></b> button works just the same — it opens the iPhone Messages app, and you just tap <b>Send</b>.</li><li>If you have one spare Android phone at the shop, keep it on the charger and use it as the dedicated free relay phone.</li>',
+        'relay.foot': 'This guide was verified on Samsung One UI · Menu names may differ slightly by phone model and Android version.',
+        'relay.close': 'Close', 'relay.closeAria': 'Close',
         'sup.boardPolicy': 'Only you and the operator can read the message · list shows title, date and status only.',
         'sup.pqTitle': 'Title', 'sup.pqTitleP': 'e.g. Question about billing', 'sup.pqName': 'Name / Shop (optional)', 'sup.pqEmail': 'Email (optional)',
         'sup.pqPin': 'Viewing password (4–6 digits)', 'sup.pqMessage': 'Message', 'sup.pqMessageP': 'Write your private message here.',
@@ -4087,6 +4206,38 @@
       });
     }
 
+    /* ---------- 0원 문자 중계 설정·끊김 방지 매뉴얼 모달 ---------- */
+    function openRelayManual() {
+      var modal = $('relayModal');
+      if (!modal) return;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRelayManual() {
+      var modal = $('relayModal');
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if ($('myModal') && !$('myModal').hidden) return;
+      if ($('authModal') && !$('authModal').hidden) return;
+      if ($('pqModal') && !$('pqModal').hidden) return;
+      if ($('cancelModal') && !$('cancelModal').hidden) return;
+      if ($('vgModal') && !$('vgModal').hidden) return;
+      document.body.style.overflow = '';
+    }
+
+    function initRelayManual() {
+      var modal = $('relayModal');
+      if (!modal) return;
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-relay-manual-open]')) { e.preventDefault(); openRelayManual(); return; }
+        if (!modal.hidden && e.target.closest('[data-relay-close]')) closeRelayManual();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeRelayManual();
+      });
+    }
+
     /* ---------- 비밀번호 규칙 (영문·숫자·특수기호 8자 이상) + 확인 일치 칩 ---------- */
     /* 서버(api/studio-auth.js) 와 같은 규칙: 8자 이상 · [A-Za-z] · [0-9] · [^A-Za-z0-9\s] */
     var PW_RULE_KEYS = ['length', 'letter', 'digit', 'symbol'];
@@ -5047,6 +5198,7 @@
       registerStudioSW();
       initTabs();
       initSupport();
+      initRelayManual();
       initAppDetail();
       initChat();
       initAppSearch();
