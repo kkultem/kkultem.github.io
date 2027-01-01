@@ -685,6 +685,24 @@
     .my-guide-ico, .guide-strip-ico { width: 32px; height: 32px; border-radius: 10px; background: var(--indigo-50); color: var(--indigo); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex: none; }
     .my-guide-card b { display: block; font-size: 13.5px; font-weight: 800; }
     .my-guide-card small { display: block; font-size: 11.5px; font-weight: 650; color: var(--ink-4); }
+    .my-guide-card.is-btn { width: 100%; text-align: left; font-family: inherit; cursor: pointer; border-style: solid; border-color: #C7D2FE; background: var(--indigo-50); }
+    .my-guide-card.is-btn:hover { filter: brightness(.98); }
+    .my-guide-card .my-guide-go { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--indigo); white-space: nowrap; }
+    .vg-dialog { max-width: 900px; padding-bottom: 20px; }
+    .vg-lead { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); font-weight: 600; line-height: 1.6; }
+    .vg-player-wrap { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0B1220; }
+    .vg-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0B1220; }
+    .vg-now { padding: 9px 13px; font-size: 12.5px; font-weight: 800; color: #fff; background: #1E1B4B; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .vg-now span { font-weight: 650; color: #C7D2FE; }
+    .vg-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .vg-item { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; text-align: left; font-family: inherit; }
+    .vg-item:hover { border-color: #C7D2FE; background: #FAFBFF; }
+    .vg-item.on { border-color: var(--indigo-600); background: var(--indigo-50); }
+    .vg-item img { width: 96px; height: 54px; border-radius: 8px; object-fit: cover; flex: none; background: #E2E8F0; }
+    .vg-item .vg-no { display: block; font-size: 10.5px; font-weight: 800; color: var(--indigo); letter-spacing: .02em; }
+    .vg-item b { display: block; font-size: 12.5px; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+    .vg-item small { display: block; font-size: 11px; color: var(--ink-4); font-weight: 650; margin-top: 2px; }
+    @media (max-width: 680px) { .vg-list { grid-template-columns: 1fr; } .vg-item img { width: 80px; height: 45px; } }
     .my-foot { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
     .link-btn { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 750; color: var(--indigo); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
     .link-btn:hover { color: var(--indigo-600); }
@@ -1505,7 +1523,7 @@
         <div class="guide-strip" id="guideStrip">
           <div class="guide-strip-main">
             <span class="guide-strip-ico" aria-hidden="true">▶</span>
-            <div><b data-i18n="guide.title">회원 전용 심화 세팅 동영상 가이드</b><small id="guideStripState" data-i18n="guide.guest">로그인 후 이용할 수 있어요 · 준비 중</small></div>
+            <div><b data-i18n="guide.title">회원 전용 심화 세팅 동영상 가이드</b><small id="guideStripState" data-i18n="guide.guest">로그인 후 이용할 수 있어요 · 10편</small></div>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="guideStripBtn" data-i18n="guide.login">로그인</button>
         </div>
@@ -1864,6 +1882,22 @@
     </div>
   </div>
 
+  <!-- ============ 회원 전용 동영상 가이드 모달 ============ -->
+  <div class="pq-modal" id="vgModal" hidden>
+    <div class="pq-modal-back" data-vg-close></div>
+    <div class="pq-dialog vg-dialog" role="dialog" aria-modal="true" aria-labelledby="vgTitle">
+      <button type="button" class="pq-close" id="vgClose" aria-label="닫기" data-i18n-aria="auth.closeAria" data-vg-close>×</button>
+      <p class="pq-dialog-eyebrow" data-i18n="vg.eyebrow">VIDEO GUIDE · 회원 전용</p>
+      <h3 id="vgTitle" data-i18n="vg.title">심화 세팅 동영상 가이드 (10편)</h3>
+      <p class="vg-lead" data-i18n="vg.lead">로그인한 회원에게만 공개되는 세팅 가이드예요. 아래에서 원하는 편을 골라 바로 재생해 보세요.</p>
+      <div class="vg-player-wrap">
+        <video id="vgPlayer" class="vg-player" controls playsinline preload="metadata"></video>
+        <div class="vg-now"><b id="vgNowTitle">—</b><span id="vgNowMeta"></span></div>
+      </div>
+      <ul class="vg-list" id="vgList"></ul>
+    </div>
+  </div>
+
   <!-- ============ 로그인 / 간편 가입 모달 ============ -->
   <div class="pq-modal" id="authModal" hidden>
     <div class="pq-modal-back" data-auth-close></div>
@@ -1993,10 +2027,11 @@
       </div>
       <div class="my-section">
         <h4 data-i18n="my.guideTitle">회원 전용 세팅 가이드</h4>
-        <div class="my-guide-card">
+        <button type="button" class="my-guide-card is-btn" id="myGuideOpen">
           <span class="my-guide-ico" aria-hidden="true">▶</span>
-          <div><b data-i18n="my.guideName">심화 세팅 동영상 가이드</b><small data-i18n="my.guideSoon">준비 중</small></div>
-        </div>
+          <div><b data-i18n="my.guideName">심화 세팅 동영상 가이드</b><small data-i18n="my.guideSoon">10편 · 회원 전용</small></div>
+          <span class="my-guide-go" data-i18n="guide.watch">동영상 보기 →</span>
+        </button>
       </div>
       <div class="my-foot">
         <button type="button" class="btn btn-ghost btn-sm" id="myLogout" data-i18n="my.logout">로그아웃</button>
@@ -2215,12 +2250,15 @@
         'cancel.confirm': '해지하기', 'cancel.stay': '계속 이용하기', 'cancel.canceling': '해지 중…',
         'my.inqTitle': '내 문의 · 의뢰 현황', 'my.inqEmpty': '아직 남긴 문의가 없어요.',
         'my.catCustom': '맞춤 제작 의뢰', 'my.catEdit': '기능 수정 요청', 'my.catQna': '1:1 비공개 문의', 'my.answered': '답변 완료', 'my.waiting': '답변 대기', 'my.replyLabel': '운영자 답변',
-        'my.guideTitle': '회원 전용 세팅 가이드', 'my.guideName': '심화 세팅 동영상 가이드', 'my.guideSoon': '준비 중',
+        'my.guideTitle': '회원 전용 세팅 가이드', 'my.guideName': '심화 세팅 동영상 가이드', 'my.guideSoon': '10편 · 회원 전용',
+        'vg.eyebrow': 'VIDEO GUIDE · 회원 전용', 'vg.title': '심화 세팅 동영상 가이드 (10편)',
+        'vg.lead': '로그인한 회원에게만 공개되는 세팅 가이드예요. 아래에서 원하는 편을 골라 바로 재생해 보세요. 모든 영상에 자막이 들어 있고 이메일 문의는 kkultem.studio@gmail.com 이에요.',
+        'vg.now': '지금 재생 중', 'vg.memberOnly': '회원 전용',
         'my.cloudTitle': '클라우드 동기화 현황', 'my.cloudNote': '1~6호 앱 공통 · 최근 5개 백업 자동 유지 · 로그인한 기기끼리 실시간 동기화',
         'my.cloudEmpty': '아직 클라우드에 동기화된 앱이 없어요. 앱에서 로그인하고 저장하면 여기에 표시돼요.',
         'my.cloudRev': '리비전', 'my.cloudBackups': '백업', 'my.cloudOpen': '열기', 'my.cloudNever': '아직 동기화 전',
         'my.logout': '로그아웃', 'my.loading': '불러오는 중…', 'my.loadErr': '내 정보를 불러오지 못했어요.',
-        'guide.title': '회원 전용 심화 세팅 동영상 가이드', 'guide.guest': '로그인 후 이용할 수 있어요 · 준비 중', 'guide.member': '준비 중', 'guide.login': '로그인',
+        'guide.title': '회원 전용 심화 세팅 동영상 가이드', 'guide.guest': '로그인 후 이용할 수 있어요 · 10편', 'guide.member': '10편 · 회원 전용', 'guide.login': '로그인', 'guide.watch': '동영상 보기 →',
         'sup.pqMine': '내 문의', 'sup.pqMemberNote': '회원 로그인 상태예요 · 비밀번호 없이 마이페이지에서 확인할 수 있어요.',
         'sup.pqPhone': '휴대폰 번호 (- 없이 숫자만, 답변 완료 문자 알림)', 'sup.pqErrPhone': '휴대폰 번호는 숫자만 10~11자리로 입력해 주세요.',
         'sup.pqPrivacyNew': '조회 비밀번호는 해시로만 저장돼요 · 휴대폰 번호는 답변 완료 문자에만 사용해요.',
@@ -2391,12 +2429,15 @@
         'cancel.confirm': 'Cancel subscription', 'cancel.stay': 'Keep my subscription', 'cancel.canceling': 'Canceling…',
         'my.inqTitle': 'My requests', 'my.inqEmpty': "You haven't sent anything yet.",
         'my.catCustom': 'Custom build', 'my.catEdit': 'App update request', 'my.catQna': 'Private 1:1 inquiry', 'my.answered': 'Answered', 'my.waiting': 'Awaiting reply', 'my.replyLabel': 'Reply from KKULTEM',
-        'my.guideTitle': 'Member setup guide', 'my.guideName': 'Advanced setup video guide', 'my.guideSoon': 'Coming soon',
+        'my.guideTitle': 'Member setup guide', 'my.guideName': 'Advanced setup video guide', 'my.guideSoon': '10 videos · members only',
+        'vg.eyebrow': 'VIDEO GUIDE · MEMBERS ONLY', 'vg.title': 'Advanced setup video guide (10 videos)',
+        'vg.lead': 'A setup guide for signed-in members only. Pick any episode below to play it right away. Every video has built-in subtitles — questions? kkultem.studio@gmail.com.',
+        'vg.now': 'Now playing', 'vg.memberOnly': 'Members only',
         'my.cloudTitle': 'Cloud sync status', 'my.cloudNote': 'Shared by apps 1–6 · latest 5 backups kept automatically · live sync across your logged-in devices',
         'my.cloudEmpty': 'No app has synced to the cloud yet. Log in inside an app and save to see it here.',
         'my.cloudRev': 'Revision', 'my.cloudBackups': 'Backups', 'my.cloudOpen': 'Open', 'my.cloudNever': 'Not synced yet',
         'my.logout': 'Log out', 'my.loading': 'Loading…', 'my.loadErr': 'Could not load your account.',
-        'guide.title': 'Advanced setup video guide for members', 'guide.guest': 'Log in to use · Coming soon', 'guide.member': 'Coming soon', 'guide.login': 'Log in',
+        'guide.title': 'Advanced setup video guide for members', 'guide.guest': 'Log in to watch · 10 videos', 'guide.member': '10 videos · members only', 'guide.login': 'Log in', 'guide.watch': 'Watch →',
         'sup.pqMine': 'My post', 'sup.pqMemberNote': "You're logged in · Check it on My page without a password.",
         'sup.pqPhone': 'Phone number (optional, digits only for reply SMS)', 'sup.pqErrPhone': 'Enter your phone number as digits only (10–11 digits).',
         'sup.pqPrivacyNew': 'Your password is stored only as a hash · Your phone number is used only for the reply SMS.',
@@ -2538,6 +2579,8 @@
       renderChatLog();
       applyAppSearch();
       updateAuthUI();
+      var vgm = $('vgModal');
+      if (vgm && !vgm.hidden) renderVideoGuide();
       var rxf = $('authResetForm');
       if (rxf && !rxf.hidden) { var rttl = $('authTitle'); if (rttl) rttl.textContent = t('auth.resetTitle'); }
       try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
@@ -3214,12 +3257,123 @@
       }
       var gState = $('guideStripState'), gBtn = $('guideStripBtn');
       if (gState) gState.textContent = auth.member ? t('guide.member') : t('guide.guest');
-      if (gBtn) gBtn.hidden = Boolean(auth.member);
+      if (gBtn) { gBtn.hidden = false; gBtn.textContent = auth.member ? t('guide.watch') : t('guide.login'); }
+      if (!auth.member) closeVideoGuide();
       applyMemberFormMode();
       prefillMemberFields();
       if (pqBoardItems.length) renderBoard();
       if (currentTab === 'feedback' && supSub === 'board') loadBoard();
       if (auth.member) renderMypage();
+    }
+
+    /* =====================================================================
+     * 회원 전용 동영상 가이드 (10편 KO / 10편 EN · studio/videos/)
+     * ===================================================================== */
+    var VIDEO_GUIDES = {
+      ko: [
+        { no: '01', title: '홈 화면에 앱 아이콘으로 추가하기', dur: '0:53', file: 'videos/ko/01-home-screen-icon.mp4', poster: 'videos/ko/01-home-screen-icon-thumb.jpg', desc: '안드로이드 · 아이폰·아이패드 · PC에서 앱처럼 쓰기' },
+        { no: '02', title: '처음 받았을 때 3분 세팅 순서', dur: '0:56', file: 'videos/ko/02-first-setup-3min.mp4', poster: 'videos/ko/02-first-setup-3min-thumb.jpg', desc: '샘플 둘러보기 → 설정 → 전체 초기화 → 첫 접수' },
+        { no: '03', title: '데이터 보관 · 클라우드 동기화 · 최근 5개 백업', dur: '0:58', file: 'videos/ko/03-data-cloud-backup.mp4', poster: 'videos/ko/03-data-cloud-backup-thumb.jpg', desc: '기기 저장 · 실시간 동기화 · 충돌·용량 초과 안내' },
+        { no: '04', title: '손님 카드 결제(PG) 설정 가이드', dur: '0:57', file: 'videos/ko/04-card-payment-pg.mp4', poster: 'videos/ko/04-card-payment-pg-thumb.jpg', desc: '사장님 계좌로 바로 · 결제 링크 한 줄 · 가맹점 키' },
+        { no: '05', title: '안드로이드 0원 내 폰 문자 연동 가이드', dur: '0:58', file: 'videos/ko/05-android-free-sms.mp4', poster: 'videos/ko/05-android-free-sms-thumb.jpg', desc: 'Automate 6블록으로 1:1 안내 문자 0원' },
+        { no: '06', title: '카카오 알림톡 / 문자 API · 해외 Email·WhatsApp', dur: '0:56', file: 'videos/ko/06-kakao-sms-email-whatsapp.mp4', poster: 'videos/ko/06-kakao-sms-email-whatsapp-thumb.jpg', desc: '알림톡 채널·템플릿 심사 · 문자 API · 영문 모드' },
+        { no: '07', title: '고객센터 5개 메뉴 & 맞춤 제작·AI 상담 사용법', dur: '0:59', file: 'videos/ko/07-support-custom-ai.mp4', poster: 'videos/ko/07-support-custom-ai-thumb.jpg', desc: '맞춤 제작 · 기능 수정 · FAQ · 1:1 게시판 · AI 상담' },
+        { no: '08', title: '[1호] 세탁소·수선샵 OS 실전 가이드', dur: '0:57', file: 'videos/ko/08-laundry-shop-os.mp4', poster: 'videos/ko/08-laundry-shop-os-thumb.jpg', desc: '접수·서명 → 보드 → 미수령 → 정액권 → A4 정산' },
+        { no: '09', title: '[2호] 카케어·썬팅·세차샵 OS 실전 가이드', dur: '0:58', file: 'videos/ko/09-carcare-shop-os.mp4', poster: 'videos/ko/09-carcare-shop-os-thumb.jpg', desc: '4자리 조회 → 6면 흠집 → 검수 → 전자 보증서 → A4 정산' },
+        { no: '10', title: '회원가입 · 7일 무료 체험 · 마이페이지 · 결제 현황', dur: '0:58', file: 'videos/ko/10-account-trial-mypage.mp4', poster: 'videos/ko/10-account-trial-mypage-thumb.jpg', desc: '간편 가입 · 7일 체험 · 구독 해지 · 요금 안내' }
+      ],
+      en: [
+        { no: '01', title: 'Add the app to your home screen', dur: '0:53', file: 'videos/en/01-home-screen-icon.mp4', poster: 'videos/en/01-home-screen-icon-thumb.jpg', desc: 'Android · iPhone & iPad · PC — use it like an app' },
+        { no: '02', title: 'First-time setup in 3 minutes', dur: '0:51', file: 'videos/en/02-first-setup-3min.mp4', poster: 'videos/en/02-first-setup-3min-thumb.jpg', desc: 'Browse samples → Settings → Reset → first intake' },
+        { no: '03', title: 'Data storage · live cloud sync · 5 rolling backups', dur: '0:59', file: 'videos/en/03-data-cloud-backup.mp4', poster: 'videos/en/03-data-cloud-backup-thumb.jpg', desc: 'On-device · live sync · conflict & size warnings' },
+        { no: '04', title: 'Taking card payments (PG)', dur: '0:46', file: 'videos/en/04-card-payment-pg.mp4', poster: 'videos/en/04-card-payment-pg-thumb.jpg', desc: 'Payments straight to your account · link or merchant key' },
+        { no: '05', title: 'Free SMS from your own Android phone', dur: '0:55', file: 'videos/en/05-android-free-sms.mp4', poster: 'videos/en/05-android-free-sms-thumb.jpg', desc: 'Automate 6-block flow · 1:1 notices at zero cost' },
+        { no: '06', title: 'Email · WhatsApp · SMS alerts setup', dur: '0:56', file: 'videos/en/06-kakao-sms-email-whatsapp.mp4', poster: 'videos/en/06-kakao-sms-email-whatsapp-thumb.jpg', desc: 'Copy & send in English · WhatsApp link · SMS API' },
+        { no: '07', title: 'Support: 5 menus, custom builds & AI chat', dur: '0:58', file: 'videos/en/07-support-custom-ai.mp4', poster: 'videos/en/07-support-custom-ai-thumb.jpg', desc: 'Custom Build · App Update · FAQ · Private Board · AI Chat' },
+        { no: '08', title: '[No. 1] Laundry & Alterations Shop OS', dur: '0:53', file: 'videos/en/08-laundry-shop-os.mp4', poster: 'videos/en/08-laundry-shop-os-thumb.jpg', desc: 'Intake & signature → board → unclaimed → passes → A4 report' },
+        { no: '09', title: '[No. 2] Car Care · Tinting · Wash Shop OS', dur: '0:52', file: 'videos/en/09-carcare-shop-os.mp4', poster: 'videos/en/09-carcare-shop-os-thumb.jpg', desc: 'Last 4 digits → 6-side damage map → QC → warranty → A4' },
+        { no: '10', title: 'Account · 7-day trial · My page · billing status', dur: '0:58', file: 'videos/en/10-account-trial-mypage.mp4', poster: 'videos/en/10-account-trial-mypage-thumb.jpg', desc: 'Quick sign-up · trial · cancel · pricing' }
+      ]
+    };
+    var vgCurrent = 0;
+
+    function videoGuideList() {
+      return VIDEO_GUIDES[currentLang] || VIDEO_GUIDES.ko;
+    }
+
+    function renderVideoGuide(playIdx) {
+      var list = $('vgList');
+      if (!list) return;
+      var items = videoGuideList();
+      if (typeof playIdx === 'number') vgCurrent = playIdx;
+      if (vgCurrent < 0 || vgCurrent >= items.length) vgCurrent = 0;
+      var html = '';
+      items.forEach(function (it, i) {
+        html += '<li><button type="button" class="vg-item' + (i === vgCurrent ? ' on' : '') + '" data-vg-idx="' + i + '">'
+          + '<img src="' + escHtml(it.poster) + '" alt="" loading="lazy">'
+          + '<span><span class="vg-no">' + escHtml(it.no) + ' · ' + escHtml(it.dur) + '</span>'
+          + '<b>' + escHtml(it.title) + '</b><small>' + escHtml(it.desc) + '</small></span></button></li>';
+      });
+      list.innerHTML = html;
+      var cur = items[vgCurrent];
+      var player = $('vgPlayer');
+      var nowTitle = $('vgNowTitle'), nowMeta = $('vgNowMeta');
+      if (nowTitle) nowTitle.textContent = cur.no + ' · ' + cur.title;
+      if (nowMeta) nowMeta.textContent = cur.dur + ' · ' + t('vg.memberOnly');
+      if (player) {
+        var want = cur.file;
+        if (player.getAttribute('data-src') !== want) {
+          player.setAttribute('data-src', want);
+          player.setAttribute('poster', cur.poster);
+          player.src = want;
+          try { player.load(); } catch (e) {}
+        }
+      }
+    }
+
+    function openVideoGuide() {
+      if (!auth.member) { openAuthModal('login'); return; }
+      var modal = $('vgModal');
+      if (!modal) return;
+      renderVideoGuide();
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoGuide() {
+      var modal = $('vgModal');
+      if (!modal || modal.hidden) return;
+      var player = $('vgPlayer');
+      if (player) { try { player.pause(); } catch (e) {} }
+      modal.hidden = true;
+      if ($('myModal') && !$('myModal').hidden) return;
+      if ($('authModal') && !$('authModal').hidden) return;
+      if ($('pqModal') && !$('pqModal').hidden) return;
+      if ($('cancelModal') && !$('cancelModal').hidden) return;
+      document.body.style.overflow = '';
+    }
+
+    function initVideoGuide() {
+      var modal = $('vgModal');
+      if (!modal) return;
+      modal.addEventListener('click', function (e) {
+        if (e.target.closest('[data-vg-close]')) { closeVideoGuide(); return; }
+        var item = e.target.closest('[data-vg-idx]');
+        if (item) {
+          renderVideoGuide(parseInt(item.getAttribute('data-vg-idx'), 10) || 0);
+          var player = $('vgPlayer');
+          if (player && player.play) { try { var p = player.play(); if (p && p.catch) p.catch(function () {}); } catch (e2) {} }
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || modal.hidden) return;
+        closeVideoGuide();
+      });
+      var go = $('myGuideOpen');
+      if (go) go.addEventListener('click', function () {
+        closeMypageModal();
+        setTimeout(openVideoGuide, 60);
+      });
     }
 
     /* ---------- 로그인 / 간편 가입 모달 ---------- */
@@ -3738,7 +3892,8 @@
         if (auth.member) openMypageModal(); else openAuthModal('login');
       });
       var gBtn = $('guideStripBtn');
-      if (gBtn) gBtn.addEventListener('click', function () { openAuthModal('login'); });
+      if (gBtn) gBtn.addEventListener('click', function () { if (auth.member) openVideoGuide(); else openAuthModal('login'); });
+      initVideoGuide();
       updateAuthUI();
       var token = loadAuthToken();
       if (token) {
