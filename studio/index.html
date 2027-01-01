@@ -440,6 +440,17 @@
     .inc-chips { list-style: none; margin: 14px auto 0; max-width: 820px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
     .inc-chips li { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; background: #F3F5F9; font-size: 12px; font-weight: 650; color: var(--ink-2); }
     .inc-chips .ico { width: 13px; height: 13px; color: var(--indigo-600); stroke-width: 2.6; }
+    .setup-card { margin: 22px auto 0; max-width: 820px; padding: 18px 20px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+    .setup-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+    .setup-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .setup-price { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+    .setup-price strong { font-size: 20px; font-weight: 800; letter-spacing: -.03em; color: var(--indigo); }
+    .setup-price small { font-size: 12px; font-weight: 650; color: var(--ink-4); }
+    .setup-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .setup-list li { position: relative; padding-left: 14px; font-size: 13px; font-weight: 650; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
+    .setup-list li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--indigo-500); }
+    .setup-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+    .setup-note { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink-4); }
 
     /* ===== FEEDBACK ===== */
     .fb-wrap { max-width: 760px; margin: 0 auto; }
@@ -567,6 +578,46 @@
     .pq-reply p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #2B2A72; white-space: pre-wrap; overflow-wrap: anywhere; }
     .pq-reply small { display: block; margin-top: 6px; font-size: 11px; font-weight: 650; color: var(--ink-4); }
     .pq-wait { margin: 0; padding: 12px 14px; border-radius: 13px; background: var(--amber-bg); color: var(--amber); font-size: 13px; font-weight: 700; }
+    .pq-attc { font-size: 10.5px; font-weight: 700; color: var(--ink-4); white-space: nowrap; }
+    .pq-att { margin: 0 0 12px; padding: 11px 12px; border-radius: 13px; background: var(--bg); border: 1px solid var(--line-soft); }
+    .pq-att b { display: block; font-size: 12px; font-weight: 800; color: var(--ink-2); margin-bottom: 8px; }
+    .pq-att-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pq-att-img { display: block; width: 84px; height: 84px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #F3F5F9; }
+    .pq-att-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pq-att-doc { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 12.5px; font-weight: 700; text-decoration: none; max-width: 100%; overflow-wrap: anywhere; }
+    .pq-att-doc .ico { width: 14px; height: 14px; flex: none; color: var(--indigo-600); }
+    .pq-att-doc small { font-size: 10.5px; font-weight: 600; color: var(--ink-4); white-space: nowrap; }
+    a.pq-att-doc:hover { border-color: var(--indigo-500); color: var(--indigo); }
+    .pq-att-doc.is-missing { color: var(--ink-4); font-weight: 600; }
+
+    /* 첨부파일 입력 (맞춤 제작 · 기능 수정 · 1:1 비공개) */
+    .att-box { margin: 0 0 14px; }
+    .att-btn { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 11px; border: 1px dashed #C6CDDA; background: #FBFCFE; color: var(--ink-2); font-size: 13px; font-weight: 750; letter-spacing: -.01em; cursor: pointer; transition: border-color .2s, background .2s, color .2s, box-shadow .2s; max-width: 100%; }
+    .att-btn:hover { border-color: var(--indigo-500); color: var(--indigo); background: #fff; }
+    .att-btn:focus-within { border-color: var(--indigo-500); box-shadow: 0 0 0 4px rgba(99, 102, 241, .14); }
+    .att-btn .ico { width: 16px; height: 16px; flex: none; color: var(--indigo-600); }
+    .att-btn span { min-width: 0; overflow-wrap: anywhere; }
+    .att-input { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+    .att-hint { margin: 5px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-4); line-height: 1.5; }
+    .att-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .att-item { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 11px; background: var(--bg); border: 1px solid var(--line-soft); }
+    .att-thumb { width: 36px; height: 36px; object-fit: cover; border-radius: 8px; flex: none; border: 1px solid var(--line); background: #fff; }
+    .att-ico { width: 36px; height: 36px; border-radius: 8px; background: #EEF0FF; color: var(--indigo); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .att-ico .ico { width: 16px; height: 16px; }
+    .att-name { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .att-size { flex: none; font-size: 11px; font-weight: 600; color: var(--ink-4); white-space: nowrap; }
+    .att-x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: #E9ECF3; color: var(--ink-3); font-size: 16px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .att-x:hover { background: #DDE1EA; color: var(--ink); }
+
+    /* 선택 체크 행 (첫 세팅 대행 함께 신청) */
+    .check-row { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 14px; padding: 11px 13px; border-radius: 12px; background: var(--indigo-50); border: 1px solid #DDE2FF; cursor: pointer; }
+    .check-row input { margin: 2px 0 0; width: 17px; height: 17px; flex: none; accent-color: var(--indigo-600); cursor: pointer; }
+    .check-row span { font-size: 13px; font-weight: 750; color: #2B2A72; line-height: 1.5; letter-spacing: -.01em; }
+
+    /* 토스트 안내 */
+    .toast-wrap { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 220; display: flex; flex-direction: column; align-items: center; gap: 8px; width: calc(100% - 32px); max-width: 420px; pointer-events: none; }
+    .toast { padding: 11px 15px; border-radius: 12px; background: #101827; color: #fff; font-size: 12.5px; font-weight: 650; line-height: 1.5; text-align: center; box-shadow: 0 14px 34px -12px rgba(0,0,0,.55); animation: toastIn .2s var(--ease) both; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     /* 24시간 AI 상담 카드 */
     .sup-chat-card { max-width: 520px; margin: 0 auto; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 30px 24px 22px; box-shadow: var(--shadow-md); }
@@ -804,6 +855,11 @@
       .app-visual { height: 146px; }
       .price-card { padding: 22px 18px 20px; }
       .price-amount strong { font-size: 32px; }
+      .setup-card { padding: 15px 14px 14px; border-radius: 14px; }
+      .setup-head h3 { font-size: 14.5px; }
+      .setup-price strong { font-size: 18px; }
+      .setup-list li { font-size: 12.5px; }
+      .setup-foot .btn { width: 100%; }
       .fb-card { padding: 18px 16px 18px; border-radius: 18px; }
       .fb-row { grid-template-columns: 1fr; gap: 0; }
       .fb-policy { font-size: 12.5px; }
@@ -1375,6 +1431,22 @@
         </div>
         <p class="price-foot" data-i18n-html="pricing.foot"><strong>필요한 핵심만 담았습니다.</strong> 기존 업종 SaaS는 보통 월 4만~10만 원대예요. KKULTEM은 매일 꼭 쓰는 기능만 추려 월 ₩3,900에 담았어요. 해외는 $2.9/월, 연 $29예요.</p>
 
+        <div class="setup-card" id="setupCard">
+          <div class="setup-head">
+            <h3 data-i18n="pricing.setupT">첫 세팅 대행 (선택)</h3>
+            <span class="setup-price"><strong data-i18n="pricing.setupPrice">30,000원</strong><small data-i18n="pricing.setupPer">/ 1회</small></span>
+          </div>
+          <ul class="setup-list">
+            <li data-i18n="pricing.setupF1">전국 원격 세팅: 메뉴판·가격표 사진/엑셀/PDF를 보내주시면 전용 .json 세팅 파일로 만들어 드리고, 홈 화면 설치·불러오기까지 안내해 드려요.</li>
+            <li data-i18n="pricing.setupF2">방문 세팅 (아산·천안 한정): 30,000원 · 그 외 지역은 원격 권장 또는 거리별 별도 안내</li>
+            <li data-i18n="pricing.setupF3">포함 범위: 초기 1회 세팅 + 2주 원격 사용 안내</li>
+          </ul>
+          <div class="setup-foot">
+            <p class="setup-note" data-i18n="pricing.setupNote">구독료와 별도인 선택 옵션이에요.</p>
+            <button type="button" class="btn btn-ghost btn-sm" id="setupApplyBtn" data-i18n="pricing.setupCta">첫 세팅 신청하기</button>
+          </div>
+        </div>
+
         <div class="chan-card">
           <div>
             <b data-i18n="pricing.chanT">문자·알림 발송 (선택)</b>
@@ -1458,6 +1530,19 @@
                     <input class="input" type="text" id="cbMemo" name="memo" maxlength="500" placeholder="일정 · 참고 사항">
                   </div>
                 </div>
+                <label class="check-row">
+                  <input type="checkbox" id="cbSetupAddon" name="setupAddon">
+                  <span data-i18n="sup.setupAddonLabel">첫 세팅 대행(3만 원)도 같이 신청할게요</span>
+                </label>
+                <div class="att-box">
+                  <label class="att-btn">
+                    <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
+                    <span data-i18n="sup.attLabel">파일 첨부 (선택 · 사진/엑셀/PDF, 최대 3개)</span>
+                    <input class="att-input" type="file" id="cbFiles" accept="image/*,.pdf,.xlsx,.xls,.csv,.txt,.json" multiple>
+                  </label>
+                  <p class="att-hint" data-i18n="sup.attHint">사진은 자동 압축 · 문서는 파일당 800KB, 전체 1.2MB 이하</p>
+                  <ul class="att-list" id="cbFilesList" aria-live="polite"></ul>
+                </div>
                 <div class="hp" aria-hidden="true">
                   <label for="cbWebsite">website</label>
                   <input type="text" id="cbWebsite" name="website" tabindex="-1" autocomplete="off">
@@ -1540,6 +1625,15 @@
                     <label for="feEmail" data-i18n="sup.feEmail">이메일 (선택 · 회신 원할 때)</label>
                     <input class="input" type="email" id="feEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
                   </div>
+                </div>
+                <div class="att-box">
+                  <label class="att-btn">
+                    <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
+                    <span data-i18n="sup.attLabel">파일 첨부 (선택 · 사진/엑셀/PDF, 최대 3개)</span>
+                    <input class="att-input" type="file" id="feFiles" accept="image/*,.pdf,.xlsx,.xls,.csv,.txt,.json" multiple>
+                  </label>
+                  <p class="att-hint" data-i18n="sup.attHint">사진은 자동 압축 · 문서는 파일당 800KB, 전체 1.2MB 이하</p>
+                  <ul class="att-list" id="feFilesList" aria-live="polite"></ul>
                 </div>
                 <div class="hp" aria-hidden="true">
                   <label for="feWebsite">website</label>
@@ -1639,6 +1733,19 @@
                     <span class="fb-count" id="pqCount">0 / 2000</span>
                   </div>
                   <textarea class="textarea" id="pqMessage" name="message" maxlength="2000" placeholder="비공개로 문의할 내용을 적어 주세요." data-i18n-placeholder="sup.pqMessageP"></textarea>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="pqSetupAddon" name="setupAddon">
+                  <span data-i18n="sup.setupAddonLabel">첫 세팅 대행(3만 원)도 같이 신청할게요</span>
+                </label>
+                <div class="att-box">
+                  <label class="att-btn">
+                    <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
+                    <span data-i18n="sup.attLabel">파일 첨부 (선택 · 사진/엑셀/PDF, 최대 3개)</span>
+                    <input class="att-input" type="file" id="pqFiles" accept="image/*,.pdf,.xlsx,.xls,.csv,.txt,.json" multiple>
+                  </label>
+                  <p class="att-hint" data-i18n="sup.attHint">사진은 자동 압축 · 문서는 파일당 800KB, 전체 1.2MB 이하</p>
+                  <ul class="att-list" id="pqFilesList" aria-live="polite"></ul>
                 </div>
                 <div class="hp" aria-hidden="true">
                   <label for="pqWebsite">website</label>
@@ -1778,6 +1885,7 @@
       <div id="pqReadBody" hidden>
         <p class="pq-detail-meta" id="pqDetailMeta"></p>
         <div class="pq-msg" id="pqDetailMsg"></div>
+        <div class="pq-att" id="pqDetailAtt" hidden></div>
         <div class="pq-reply" id="pqDetailReply" hidden>
           <b data-i18n="sup.pqReplyLabel">운영자 답변</b>
           <p id="pqDetailReplyText"></p>
@@ -1976,6 +2084,8 @@
     </div>
   </div>
 
+  <div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -2088,6 +2198,13 @@
         'pricing.foot': '<strong>필요한 핵심만 담았습니다.</strong> 기존 업종 SaaS는 보통 월 4만~10만 원대예요. KKULTEM은 매일 꼭 쓰는 기능만 추려 월 ₩3,900에 담았어요. 해외는 $2.9/월, 연 $29예요.',
         'pricing.chanT': '문자·알림 발송 (선택)', 'pricing.chanD': '카카오 알림톡 (건당 실비·세팅 대행) · 문자 API · 안드로이드 0원 내 폰 문자 중계', 'pricing.chanNote': '실발송 요금은 통신사 실비로 별도 안내해요.',
         'pricing.inc1': 'A4 인쇄용 정산 PDF', 'pricing.inc2': '실시간 다기기 동기화', 'pricing.inc3': '역할별 화면 (사장님·직원·키오스크)', 'pricing.inc4': '자동 문자·알림 발송',
+        'pricing.setupT': '첫 세팅 대행 (선택)', 'pricing.setupPrice': '30,000원', 'pricing.setupPer': '/ 1회',
+        'pricing.setupF1': '전국 원격 세팅: 메뉴판·가격표 사진/엑셀/PDF를 보내주시면 전용 .json 세팅 파일로 만들어 드리고, 홈 화면 설치·불러오기까지 안내해 드려요.',
+        'pricing.setupF2': '방문 세팅 (아산·천안 한정): 30,000원 · 그 외 지역은 원격 권장 또는 거리별 별도 안내',
+        'pricing.setupF3': '포함 범위: 초기 1회 세팅 + 2주 원격 사용 안내',
+        'pricing.setupNote': '구독료와 별도인 선택 옵션이에요.', 'pricing.setupCta': '첫 세팅 신청하기',
+        'pricing.setupPrefillTitle': '첫 세팅 대행 신청 (30,000원)',
+        'pricing.setupPrefillMsg': '첫 세팅 대행을 신청합니다.\n- 원하는 방식: 원격 / 방문(아산·천안)\n- 가게 업종:\n\n메뉴판·가격표 사진이나 엑셀·PDF를 아래에 첨부해 주세요.',
         'sup.eyebrow': 'SUPPORT', 'sup.h2': '무엇을 도와드릴까요?', 'sup.lead': '맞춤 제작 · 기능 수정 · FAQ · 1:1 비공개 문의 · 24시간 AI 상담',
         'sup.barAria': '고객센터 메뉴',
         'sup.tabCustom': '맞춤 제작 의뢰', 'sup.tabEdit': '기능 수정 요청', 'sup.tabFaq': '자주 묻는 질문', 'sup.tabBoard': '1:1 비공개 게시판', 'sup.tabChat': '24시간 AI 상담',
@@ -2125,6 +2242,12 @@
         'sup.pqDialogEyebrow': '1:1 비공개 문의', 'sup.pqCloseAria': '닫기', 'sup.pqReadLabel': '조회 비밀번호 (4~6자리)', 'sup.pqReadBtn': '열람',
         'sup.pqReadErr': '비밀번호가 일치하지 않아요. 다시 확인해 주세요.', 'sup.pqReadNetErr': '열람하지 못했어요. 잠시 후 다시 시도해 주세요.', 'sup.pqReplyLabel': '운영자 답변', 'sup.pqWaitingMsg': '답변을 준비하고 있어요. 답변이 등록되면 여기에서 바로 볼 수 있어요.',
         'sup.pqErrPinFormat': '숫자 4~6자리로 입력해 주세요.',
+        'sup.setupAddonLabel': '첫 세팅 대행(3만 원)도 같이 신청할게요',
+        'sup.attLabel': '파일 첨부 (선택 · 사진/엑셀/PDF, 최대 3개)', 'sup.attHint': '사진은 자동 압축 · 문서는 파일당 800KB, 전체 1.2MB 이하',
+        'sup.attRemove': '첨부 삭제', 'sup.attTooMany': '파일은 최대 3개까지 첨부할 수 있어요.',
+        'sup.attTooBig': '{name}: 문서는 파일당 800KB 이하로 첨부해 주세요.', 'sup.attTotalBig': '첨부 합계가 1.2MB를 넘어요 · {name} 파일은 넣을 수 없어요.',
+        'sup.attBadType': '{name}: 사진(JPG·PNG·WEBP)·PDF·엑셀·CSV·TXT·JSON만 첨부할 수 있어요.', 'sup.attImgErr': '{name}: 파일을 불러오지 못했어요.',
+        'sup.attListTitle': '첨부파일', 'sup.attDownload': '다운로드', 'sup.attUnavailable': '첨부파일을 불러오지 못했어요.',
         'sup.chatCardT': '24시간 AI 상담', 'sup.chatCardD': '고객님의 상황에 맞게 바로 맞춰드립니다. 무료 체험·요금·맞춤 제작·메시지, 바로 물어보세요.', 'sup.chatCardBtn': 'AI 상담 시작하기', 'sup.chatCardNote': '사람 답변은 1:1 비공개 게시판이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로.',
         'sup.errNet': '보내지 못했어요. 잠시 후 다시 시도해 주세요.', 'sup.sending': '보내는 중…', 'sup.prefillTrial': '7일 무료 체험(도입)을 신청합니다.', 'sup.prefillMessages': '알림·문자 발송 설정 상담을 받고 싶어요.', 'sup.prefillOverseas': '해외 이용 방법을 상담받고 싶어요.',
         'sup.prefillTrialMemo': '7일 무료 체험 신청 · 앱: {app}', 'sup.prefillSubscribe': '월 구독(단일 앱 올인원 · 월 ₩3,900)으로 시작하고 싶습니다. 결제 방법을 안내해 주세요.', 'sup.prefillSubscribeMemo': '월 구독 신청 · 결제 안내 요청',
@@ -2266,6 +2389,13 @@
         'pricing.foot': "<strong>Only what you actually need.</strong> Typical industry SaaS runs ₩40,000–100,000 a month. KKULTEM packs the features you use every day into ₩3,900 a month — $2.9/mo or $29 a year outside Korea.",
         'pricing.chanT': 'Messages & notifications (optional)', 'pricing.chanD': 'Email (receipts/PDF) · WhatsApp (1-tap link / API) · SMS (API / Android relay)', 'pricing.chanNote': 'Actual send fees are billed at carrier cost and explained separately.',
         'pricing.inc1': 'A4-ready settlement PDFs', 'pricing.inc2': 'Live multi-device sync', 'pricing.inc3': 'Role-based screens (owner · staff · kiosk)', 'pricing.inc4': 'Automated texts & reminders',
+        'pricing.setupT': 'First-Time Setup Add-on (Optional)', 'pricing.setupPrice': '$25', 'pricing.setupPer': 'one-time',
+        'pricing.setupF1': 'Remote setup, anywhere: send your menu and price-list photos, spreadsheet or PDF — we return a ready-to-load .json setup file and walk you through adding the app to your home screen.',
+        'pricing.setupF2': 'On-site setup (select areas in Korea only): mention it in your request and we will confirm availability; otherwise remote setup is recommended.',
+        'pricing.setupF3': 'Includes: initial one-time setup + 2 weeks of remote/email guidance.',
+        'pricing.setupNote': 'Optional add-on, separate from the subscription.', 'pricing.setupCta': 'Request first-time setup',
+        'pricing.setupPrefillTitle': 'First-Time Setup Add-on request ($25)',
+        'pricing.setupPrefillMsg': 'I would like the First-Time Setup Add-on.\n- Setup type: remote\n- Business type:\n\nPlease attach your menu and price-list photos, spreadsheet or PDF below.',
         'sup.eyebrow': 'SUPPORT', 'sup.h2': 'How can we help?', 'sup.lead': 'Custom builds · Feature edits · FAQ · Private 1:1 board · 24/7 AI chat',
         'sup.barAria': 'Support menu',
         'sup.tabCustom': 'Custom Build', 'sup.tabEdit': 'App Update', 'sup.tabFaq': 'FAQ', 'sup.tabBoard': 'Private Board', 'sup.tabChat': '24/7 AI Chat',
@@ -2303,6 +2433,12 @@
         'sup.pqDialogEyebrow': 'Private inquiry', 'sup.pqCloseAria': 'Close', 'sup.pqReadLabel': 'Viewing password (4–6 digits)', 'sup.pqReadBtn': 'Open',
         'sup.pqReadErr': 'That password does not match. Please check and try again.', 'sup.pqReadNetErr': 'Could not open the post. Please try again shortly.', 'sup.pqReplyLabel': 'Reply from KKULTEM', 'sup.pqWaitingMsg': 'Your reply is being prepared. It will appear here once posted.',
         'sup.pqErrPinFormat': 'Enter 4 to 6 digits.',
+        'sup.setupAddonLabel': 'Also add the First-Time Setup service ($25)',
+        'sup.attLabel': 'Attach files (optional · photo/sheet/PDF, up to 3)', 'sup.attHint': 'Photos are compressed automatically · documents up to 800 KB each, 1.2 MB in total',
+        'sup.attRemove': 'Remove attachment', 'sup.attTooMany': 'You can attach up to 3 files.',
+        'sup.attTooBig': '{name}: documents must be 800 KB or less.', 'sup.attTotalBig': 'Attachments would exceed 1.2 MB in total · {name} was not added.',
+        'sup.attBadType': '{name}: only photos (JPG, PNG, WEBP), PDF, Excel, CSV, TXT and JSON are allowed.', 'sup.attImgErr': '{name}: could not read the file.',
+        'sup.attListTitle': 'Attachments', 'sup.attDownload': 'Download', 'sup.attUnavailable': 'Could not load the attachment.',
         'sup.chatCardT': '24/7 AI Chat', 'sup.chatCardD': 'Tailored to fit your shop, fast. Trial, pricing, custom builds, messaging — just ask.', 'sup.chatCardBtn': 'Start AI chat', 'sup.chatCardNote': 'Need a human? Use the Private Board or <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>.',
         'sup.errNet': "Couldn't send it. Please try again in a moment.", 'sup.sending': 'Sending…', 'sup.prefillTrial': 'I would like to start the 7-day free trial.', 'sup.prefillMessages': 'I would like advice on messages and notifications.', 'sup.prefillOverseas': 'I would like advice on using it outside Korea.',
         'sup.prefillTrialMemo': '7-day trial request · App: {app}', 'sup.prefillSubscribe': 'I would like to start the monthly plan (Single-app All-in-One · ₩3,900/mo). Please send me payment instructions.', 'sup.prefillSubscribeMemo': 'Monthly plan request · payment instructions',
@@ -2522,6 +2658,17 @@
     var pqCurrent = null;
     var pqReadBusy = false;
 
+    /* 첨부파일 (최대 3개 · 사진은 canvas 자동 압축 · 문서 800KB · 합계 1.2MB) */
+    var ATT_MAX_COUNT = 3;
+    var ATT_MAX_TOTAL = 1200 * 1024;
+    var ATT_MAX_DOC = 800 * 1024;
+    var ATT_MAX_IMG = 1200 * 1024;
+    var ATT_MAX_DIM = 1400;
+    var ATT_JPEG_Q = 0.78;
+    var ATT_EXT_MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', csv: 'text/csv', txt: 'text/plain', json: 'application/json' };
+    var attState = { cb: [], fe: [], pq: [] };
+    var attSeq = 0;
+
     function setSupSub(name, opts) {
       opts = opts || {};
       if (SUP_TABS.indexOf(name) === -1) name = 'custom';
@@ -2562,6 +2709,188 @@
       });
     }
 
+    /* ---------- 토스트 안내 ---------- */
+    function showToast(msg) {
+      if (!msg) return;
+      var wrap = $('toastWrap');
+      if (!wrap) return;
+      var el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3800);
+    }
+
+    /* ---------- 첨부파일 준비 · 미리보기 · 검증 ---------- */
+    function attExtOf(name) {
+      var m = /\.([A-Za-z0-9]{1,8})$/.exec(String(name || ''));
+      return m ? m[1].toLowerCase() : '';
+    }
+
+    function attSizeLabel(n) {
+      n = Number(n) || 0;
+      if (n >= 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
+      if (n >= 1024) return Math.max(1, Math.round(n / 1024)) + ' KB';
+      return n + ' B';
+    }
+
+    function attDataSize(dataUrl) {
+      var i = String(dataUrl || '').indexOf(',');
+      if (i < 0) return 0;
+      var p = dataUrl.slice(i + 1);
+      var pad = 0;
+      if (p.charAt(p.length - 1) === '=') pad = 1;
+      if (p.charAt(p.length - 2) === '=') pad = 2;
+      return Math.floor(p.length * 3 / 4) - pad;
+    }
+
+    function attTotalOf(kind) {
+      return attState[kind].reduce(function (s, a) { return s + a.size; }, 0);
+    }
+
+    function readFileDataURL(file) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var fr = new FileReader();
+          fr.onload = function () { resolve(String(fr.result || '')); };
+          fr.onerror = function () { reject(new Error('read')); };
+          fr.readAsDataURL(file);
+        } catch (e) { reject(e); }
+      });
+    }
+
+    function compressImageFile(file) {
+      return readFileDataURL(file).then(function (dataUrl) {
+        return new Promise(function (resolve, reject) {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              if (!w || !h) { reject(new Error('img')); return; }
+              var scale = Math.min(1, ATT_MAX_DIM / Math.max(w, h));
+              var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+              var canvas = document.createElement('canvas');
+              canvas.width = cw; canvas.height = ch;
+              var ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, cw, ch);
+              ctx.drawImage(img, 0, 0, cw, ch);
+              resolve(canvas.toDataURL('image/jpeg', ATT_JPEG_Q));
+            } catch (e) { reject(e); }
+          };
+          img.onerror = function () { reject(new Error('img')); };
+          img.src = dataUrl;
+        });
+      });
+    }
+
+    function prepareAttachment(kind, file) {
+      var list = attState[kind];
+      if (!file) return Promise.resolve();
+      if (list.length >= ATT_MAX_COUNT) { showToast(t('sup.attTooMany')); return Promise.resolve(); }
+      var rawName = String(file.name || 'file');
+      var ext = attExtOf(rawName);
+      var mime = String(file.type || '');
+      var isImage = mime.indexOf('image/') === 0 || ext === 'jpg' || ext === 'jpeg' || ext === 'png' || ext === 'webp' || ext === 'gif';
+      var push = function (entry, size) {
+        if (attTotalOf(kind) + size > ATT_MAX_TOTAL) {
+          showToast(t('sup.attTotalBig').replace('{name}', entry.name));
+          return;
+        }
+        entry.size = size;
+        entry.key = 'att' + (++attSeq);
+        list.push(entry);
+      };
+      if (isImage) {
+        if (['jpg', 'jpeg', 'png', 'webp', 'gif'].indexOf(ext) === -1 && !/^image\/(jpeg|png|webp|gif)$/i.test(mime)) {
+          showToast(t('sup.attBadType').replace('{name}', rawName));
+          return Promise.resolve();
+        }
+        return compressImageFile(file).then(function (dataUrl) {
+          var size = attDataSize(dataUrl);
+          if (size <= 0) { showToast(t('sup.attImgErr').replace('{name}', rawName)); return; }
+          if (size > ATT_MAX_IMG) { showToast(t('sup.attTooBig').replace('{name}', rawName)); return; }
+          var base = rawName.replace(/\.[^.]*$/, '') || 'photo';
+          push({ name: (base + '.jpg').slice(0, 120), type: 'image/jpeg', data: dataUrl, isImage: true }, size);
+        }).catch(function () {
+          showToast(t('sup.attImgErr').replace('{name}', rawName));
+        });
+      }
+      var type = ATT_EXT_MIME[ext];
+      if (!type || type.indexOf('image/') === 0) {
+        showToast(t('sup.attBadType').replace('{name}', rawName));
+        return Promise.resolve();
+      }
+      var fsize = Number(file.size) || 0;
+      if (fsize <= 0) { showToast(t('sup.attBadType').replace('{name}', rawName)); return Promise.resolve(); }
+      if (fsize > ATT_MAX_DOC) { showToast(t('sup.attTooBig').replace('{name}', rawName)); return Promise.resolve(); }
+      if (attTotalOf(kind) + fsize > ATT_MAX_TOTAL) { showToast(t('sup.attTotalBig').replace('{name}', rawName)); return Promise.resolve(); }
+      return readFileDataURL(file).then(function (dataUrl) {
+        var comma = dataUrl.indexOf(',');
+        var b64 = comma >= 0 ? dataUrl.slice(comma + 1) : '';
+        if (!b64) { showToast(t('sup.attBadType').replace('{name}', rawName)); return; }
+        push({ name: rawName.slice(0, 120), type: type, data: 'data:' + type + ';base64,' + b64, isImage: false }, fsize);
+      }).catch(function () {
+        showToast(t('sup.attImgErr').replace('{name}', rawName));
+      });
+    }
+
+    function renderAttList(kind) {
+      var ul = $(kind + 'FilesList');
+      if (!ul) return;
+      var list = attState[kind];
+      var html = '';
+      list.forEach(function (a) {
+        var thumb = a.isImage
+          ? '<img class="att-thumb" alt="" src="' + a.data + '">'
+          : '<span class="att-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>';
+        html += '<li class="att-item">' + thumb +
+          '<span class="att-name">' + escHtml(a.name) + '</span>' +
+          '<span class="att-size">' + escHtml(attSizeLabel(a.size)) + '</span>' +
+          '<button type="button" class="att-x" data-att-remove="' + escHtml(a.key) + '" aria-label="' + escHtml(t('sup.attRemove')) + '">×</button>' +
+          '</li>';
+      });
+      ul.innerHTML = html;
+    }
+
+    function handleAttFiles(kind, input) {
+      var files = Array.prototype.slice.call((input && input.files) || []);
+      if (input) { try { input.value = ''; } catch (e) {} }
+      if (!files.length) return;
+      var chain = Promise.resolve();
+      files.forEach(function (f) {
+        chain = chain.then(function () { return prepareAttachment(kind, f); }).then(function () { renderAttList(kind); });
+      });
+    }
+
+    function attPayload(kind) {
+      return (attState[kind] || []).map(function (a) {
+        return { name: a.name, type: a.type, size: a.size, data: a.data };
+      });
+    }
+
+    function clearAtt(kind) {
+      attState[kind] = [];
+      renderAttList(kind);
+      var input = $(kind + 'Files');
+      if (input) { try { input.value = ''; } catch (e) {} }
+    }
+
+    function initAttachments() {
+      ['cb', 'fe', 'pq'].forEach(function (kind) {
+        var input = $(kind + 'Files');
+        if (input) input.addEventListener('change', function () { handleAttFiles(kind, input); });
+        var ul = $(kind + 'FilesList');
+        if (ul) ul.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-att-remove]');
+          if (!btn) return;
+          var key = btn.getAttribute('data-att-remove');
+          attState[kind] = (attState[kind] || []).filter(function (a) { return a.key !== key; });
+          renderAttList(kind);
+        });
+      });
+    }
+
     /* 고객센터 열기 — 서브탭 이동 + 필요하면 폼 미리 채우기 */
     function openSupport(opts) {
       opts = opts || {};
@@ -2586,6 +2915,14 @@
         if (typeof opts.message === 'string' && $('feMessage')) $('feMessage').value = opts.message.slice(0, 2000);
         updateFeCount();
         setStatus('feStatus', '', '');
+      } else if (opts.sub === 'board') {
+        var okpq = $('pqSuccess'); if (okpq) okpq.hidden = true;
+        var fpq = $('pqForm'); if (fpq) fpq.hidden = false;
+        if (typeof opts.title === 'string' && $('pqTitle')) $('pqTitle').value = opts.title.slice(0, 120);
+        if (typeof opts.message === 'string' && $('pqMessage')) $('pqMessage').value = opts.message.slice(0, 2000);
+        if (opts.setupAddon && $('pqSetupAddon')) $('pqSetupAddon').checked = true;
+        updatePqCount();
+        setStatus('pqStatus', '', '');
       }
       window.scrollTo(0, 0);
       window.setTimeout(function () {
@@ -2615,6 +2952,8 @@
         var name = ($('cbName') && $('cbName').value.trim()) || '';
         var memo = ($('cbMemo') && $('cbMemo').value.trim()) || '';
         var hp = ($('cbWebsite') && $('cbWebsite').value) || '';
+        var setupAddon = Boolean($('cbSetupAddon') && $('cbSetupAddon').checked);
+        var attachments = attPayload('cb');
         if (!industry) { setStatus('cbStatus', t('sup.cbErrIndustry'), 'err'); try { $('cbIndustry').focus(); } catch (e2) {} return; }
         if (feature.length < 2) { setStatus('cbStatus', t('sup.cbErrFeature'), 'err'); try { $('cbFeature').focus(); } catch (e2) {} return; }
         if (!contact && !email) { setStatus('cbStatus', t('sup.cbErrReach'), 'err'); try { $('cbContact').focus(); } catch (e2) {} return; }
@@ -2624,7 +2963,7 @@
         var label = btn ? btn.textContent : '';
         if (btn) { btn.disabled = true; btn.textContent = t('sup.sending'); }
         setStatus('cbStatus', t('sup.sending'), '');
-        postStudio({ category: 'custom_build', app: 'custom', industry: industry, message: feature, contact: contact, email: email, name: name, memo: memo, website: hp })
+        postStudio({ category: 'custom_build', app: 'custom', industry: industry, message: feature, contact: contact, email: email, name: name, memo: memo, website: hp, setupAddon: setupAddon, attachments: attachments })
           .then(function (r) {
             cbSubmitting = false;
             if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -2635,6 +2974,7 @@
             setStatus('cbStatus', '', '');
             var tk = $('cbTicket'); if (tk) tk.textContent = (r.data.saved && r.data.saved.id) || '';
             form.reset();
+            clearAtt('cb');
             form.hidden = true;
             var ok = $('cbSuccess'); if (ok) ok.hidden = false;
           }).catch(function () {
@@ -2672,6 +3012,7 @@
         var name = ($('feName') && $('feName').value.trim()) || '';
         var email = ($('feEmail') && $('feEmail').value.trim()) || '';
         var hp = ($('feWebsite') && $('feWebsite').value) || '';
+        var attachments = attPayload('fe');
         if (message.length < 2) { setStatus('feStatus', t('sup.feErrMsg'), 'err'); if (msg) msg.focus(); return; }
         if (!validEmail(email)) { setStatus('feStatus', t('sup.feErrEmail'), 'err'); try { $('feEmail').focus(); } catch (e2) {} return; }
         feSubmitting = true;
@@ -2679,7 +3020,7 @@
         var label = btn ? btn.textContent : '';
         if (btn) { btn.disabled = true; btn.textContent = t('sup.sending'); }
         setStatus('feStatus', t('sup.sending'), '');
-        postStudio({ category: 'feature_edit', app: app, message: message, name: name, email: email, website: hp })
+        postStudio({ category: 'feature_edit', app: app, message: message, name: name, email: email, website: hp, attachments: attachments })
           .then(function (r) {
             feSubmitting = false;
             if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -2690,6 +3031,7 @@
             setStatus('feStatus', '', '');
             var tk = $('feTicket'); if (tk) tk.textContent = (r.data.saved && r.data.saved.id) || '';
             form.reset();
+            clearAtt('fe');
             updateFeCount();
             form.hidden = true;
             var ok = $('feSuccess'); if (ok) ok.hidden = false;
@@ -2729,10 +3071,11 @@
         var answered = it.status === 'answered';
         var stateLabel = answered ? t('sup.pqAnswered') : t('sup.pqWaiting');
         var mineBadge = it.mine ? '<span class="pq-mine">' + escHtml(t('sup.pqMine')) + '</span>' : '';
+        var attBadge = it.attachmentCount ? '<span class="pq-attc">📎 ' + escHtml(String(it.attachmentCount)) + '</span>' : '';
         html += '<li class="pq-item"><button type="button" class="pq-open" data-pq-id="' + escHtml(it.id) + '">' +
           '<span class="pq-lock" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>' +
           '<span class="pq-title">' + escHtml(it.title || '') + '</span>' +
-          '<span class="pq-meta">' + mineBadge + '<span class="pq-state ' + (answered ? 'is-answered' : 'is-waiting') + '">' + escHtml(stateLabel) + '</span>' +
+          '<span class="pq-meta">' + mineBadge + attBadge + '<span class="pq-state ' + (answered ? 'is-answered' : 'is-waiting') + '">' + escHtml(stateLabel) + '</span>' +
           '<span class="pq-date">' + escHtml(pqDateLabel(it.createdAtKst)) + '</span></span>' +
           '</button></li>';
       });
@@ -2778,6 +3121,8 @@
         var phone = String(($('pqPhone') && $('pqPhone').value) || '').replace(/\D/g, '');
         var message = msg ? msg.value.trim() : '';
         var hp = ($('pqWebsite') && $('pqWebsite').value) || '';
+        var setupAddon = Boolean($('pqSetupAddon') && $('pqSetupAddon').checked);
+        var attachments = attPayload('pq');
         if (!title) { setStatus('pqStatus', t('sup.pqErrTitle'), 'err'); try { $('pqTitle').focus(); } catch (e2) {} return; }
         if (phone && (phone.length < 9 || phone.length > 15)) { setStatus('pqStatus', t('sup.pqErrPhone'), 'err'); try { $('pqPhone').focus(); } catch (e2) {} return; }
         if (!auth.member && !/^[0-9]{4,6}$/.test(pin)) { setStatus('pqStatus', t('sup.pqErrPin'), 'err'); try { $('pqPin').focus(); } catch (e2) {} return; }
@@ -2788,7 +3133,7 @@
         var label = btn ? btn.textContent : '';
         if (btn) { btn.disabled = true; btn.textContent = t('sup.sending'); }
         setStatus('pqStatus', t('sup.sending'), '');
-        postStudio({ category: 'private_qna', title: title, name: name, email: email, pin: auth.member ? '' : pin, phone: phone, message: message, website: hp })
+        postStudio({ category: 'private_qna', title: title, name: name, email: email, pin: auth.member ? '' : pin, phone: phone, message: message, website: hp, setupAddon: setupAddon, attachments: attachments })
           .then(function (r) {
             pqSubmitting = false;
             if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -2799,6 +3144,7 @@
             setStatus('pqStatus', '', '');
             var tk = $('pqTicket'); if (tk) tk.textContent = (r.data.saved && r.data.saved.id) || '';
             form.reset();
+            clearAtt('pq');
             updatePqCount();
             form.hidden = true;
             var ok = $('pqSuccess'); if (ok) ok.hidden = false;
@@ -2830,6 +3176,8 @@
       if (err) { err.hidden = true; err.textContent = ''; }
       var body = $('pqReadBody');
       if (body) body.hidden = true;
+      var attBox = $('pqDetailAtt');
+      if (attBox) { attBox.hidden = true; attBox.innerHTML = ''; }
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
       if (pqCurrent.mine && auth.member) {
@@ -2859,6 +3207,29 @@
       pqCurrent = null;
     }
 
+    function renderPqAttachments(list) {
+      var box = $('pqDetailAtt');
+      if (!box) return;
+      var arr = Array.isArray(list) ? list : [];
+      if (!arr.length) { box.hidden = true; box.innerHTML = ''; return; }
+      var html = '<b>' + escHtml(t('sup.attListTitle')) + '</b><div class="pq-att-grid">';
+      arr.forEach(function (a) {
+        var data = String(a.data || '');
+        var name = escHtml(a.name || 'file');
+        var isImg = String(a.type || '').indexOf('image/') === 0;
+        if (data && isImg) {
+          html += '<a class="pq-att-img" href="' + data + '" target="_blank" rel="noopener" download="' + name + '" aria-label="' + name + '"><img src="' + data + '" alt="' + name + '"></a>';
+        } else if (data) {
+          html += '<a class="pq-att-doc" href="' + data + '" download="' + name + '" aria-label="' + escHtml(t('sup.attDownload') + ' ' + (a.name || 'file')) + '"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>' + name + '</span><small>' + escHtml(attSizeLabel(a.size)) + '</small></a>';
+        } else {
+          html += '<span class="pq-att-doc is-missing">' + name + ' · ' + escHtml(t('sup.attUnavailable')) + '</span>';
+        }
+      });
+      html += '</div>';
+      box.innerHTML = html;
+      box.hidden = false;
+    }
+
     function showPqDetail(d) {
       var form = $('pqReadForm');
       if (form) form.hidden = true;
@@ -2875,6 +3246,7 @@
       }
       var msg = $('pqDetailMsg');
       if (msg) msg.textContent = d.message || '';
+      renderPqAttachments(d.attachments);
       var replyBox = $('pqDetailReply');
       var wait = $('pqDetailWait');
       if (d.reply) {
@@ -2984,6 +3356,11 @@
         btn.addEventListener('click', function () {
           handleCta(btn.getAttribute('data-cta-app'), btn.getAttribute('data-cta-type') || 'idea');
         });
+      });
+      initAttachments();
+      var setupBtn = $('setupApplyBtn');
+      if (setupBtn) setupBtn.addEventListener('click', function () {
+        openSupport({ sub: 'board', title: t('pricing.setupPrefillTitle'), message: t('pricing.setupPrefillMsg'), setupAddon: true, focus: 'pqMessage' });
       });
       setSupSub('custom', { skipBoardLoad: true });
     }
