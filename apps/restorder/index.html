@@ -318,8 +318,8 @@ textarea.inp{resize:vertical;line-height:1.5}
 @media (max-width:600px){
   .top-in{padding:8px 12px;flex-wrap:wrap;row-gap:6px}
   .brand{flex:1 1 auto}
-  .brand-name{max-width:none;font-size:14.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
-  .brand-sub{max-width:none;white-space:normal}
+  .brand-name{max-width:none;font-size:14.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;overflow:visible;text-overflow:clip}
+  .brand-sub{max-width:none;white-space:normal;overflow:visible;text-overflow:clip}
   .date-chip{display:none}
   .top-right{gap:5px}
   .guide-btn{padding:0 8px}
@@ -1176,7 +1176,7 @@ function bundleHTML(b){
     const ul=lineUnitLabel(it,l);
     const me=manualEntry(it);
     const badge = l.isManual
-      ? `<span class="pill amber">${L('수동','Manual')}${l.unit==='sell'? ' · '+esc(sellUnitLabel(it)):''}</span>`
+      ? `<span class="pill amber">${L('수동','Manual')}</span>`
       : `<span class="pill blue">${L('자동','Auto')}</span>`;
     const hint = l.isManual
       ? L('직접 끼워 넣음 · 단가 ','Added manually · ')+money(l.price)+'/'+esc(ul)
