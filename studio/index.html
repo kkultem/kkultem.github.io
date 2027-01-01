@@ -591,6 +591,21 @@
     .sr-foot a { color: var(--indigo); font-weight: 750; text-decoration: none; }
     .sr-note { margin: 0 0 14px; font-size: 11.5px; line-height: 1.6; font-weight: 600; color: var(--ink-4); }
     .sr-close-btn { width: 100%; min-height: 46px; }
+    .sr-opt-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+    .sr-opt-head h4 { margin: 0; }
+    .sr-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+    .sr-badge-a { background: #E6F7F0; color: #047857; border: 1px solid #A7E3C8; }
+    .sr-badge-b { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+    .sr-opt-lead { margin: 0 0 10px; font-size: 12.5px; line-height: 1.62; font-weight: 600; color: var(--ink-3); }
+    .sr-opt-lead b { color: var(--ink); font-weight: 800; }
+    .sr-dl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: linear-gradient(135deg, #4338CA 0%, #3730A3 100%); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.01em; text-align: center; text-decoration: none; box-shadow: 0 10px 24px -16px rgba(67,56,202,.75); transition: filter .15s; }
+    .sr-dl:hover { filter: brightness(1.08); }
+    .sr-dl:focus-visible { outline: 3px solid rgba(99,102,241,.45); outline-offset: 2px; }
+    .sr-dl:visited { color: #fff; }
+    .sr-anyphone { margin: 10px 0 0; }
+    .sr-sub { margin: 12px 0 0; padding: 12px 12px 10px; border-radius: 12px; background: #fff; border: 1px solid var(--line-soft); }
+    .sr-sub > h4:first-child { margin-top: 0; }
+    .sr-sub .sr-warn { margin-top: 0; }
     @media (max-width: 640px) {
       .sr-card { padding: 13px 13px; }
       .sr-card-txt b { font-size: 13.5px; }
@@ -1568,7 +1583,7 @@
         <div class="guide-strip" id="guideStrip">
           <div class="guide-strip-main">
             <span class="guide-strip-ico" aria-hidden="true">▶</span>
-            <div><b data-i18n="guide.title">회원 전용 심화 세팅 동영상 가이드</b><small id="guideStripState" data-i18n="guide.guest">로그인 후 이용할 수 있어요 · 10편</small></div>
+            <div><b data-i18n="guide.title">회원 전용 심화 세팅 동영상 가이드</b><small id="guideStripState" data-i18n="guide.guest">로그인 후 이용할 수 있어요 · 11편</small></div>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="guideStripBtn" data-i18n="guide.login">로그인</button>
         </div>
@@ -2005,7 +2020,7 @@
     <div class="pq-dialog vg-dialog" role="dialog" aria-modal="true" aria-labelledby="vgTitle">
       <button type="button" class="pq-close" id="vgClose" aria-label="닫기" data-i18n-aria="auth.closeAria" data-vg-close>×</button>
       <p class="pq-dialog-eyebrow" data-i18n="vg.eyebrow">VIDEO GUIDE · 회원 전용</p>
-      <h3 id="vgTitle" data-i18n="vg.title">심화 세팅 동영상 가이드 (10편)</h3>
+      <h3 id="vgTitle" data-i18n="vg.title">심화 세팅 동영상 가이드 (11편)</h3>
       <p class="vg-lead" data-i18n="vg.lead">로그인한 회원에게만 공개되는 세팅 가이드예요. 아래에서 원하는 편을 골라 바로 재생해 보세요.</p>
       <div class="vg-player-wrap">
         <video id="vgPlayer" class="vg-player" controls playsinline preload="metadata"></video>
@@ -2022,31 +2037,57 @@
       <button type="button" class="pq-close" id="relayClose" aria-label="닫기" data-i18n-aria="relay.closeAria" data-relay-close>×</button>
       <p class="pq-dialog-eyebrow" data-i18n="relay.eyebrow">SMS RELAY GUIDE</p>
       <h3 id="relayTitle" data-i18n="relay.cardT">📱 0원 문자 중계 설정·끊김 방지 매뉴얼</h3>
-      <p class="sr-lead" data-i18n="relay.lead">0원 문자 중계는 매장의 안드로이드 폰에서 MacroDroid 앱이 스튜디오가 맡긴 안내 문자를 대신 보내 주는 방식이에요. 연결이 끊겨도 앱 고장이 아닌 경우가 대부분이라, 아래 순서대로만 확인하면 바로 되살릴 수 있어요.</p>
-      <div class="sr-req" role="note" data-i18n-html="relay.req"><b>필수 조건:</b> 0원 무인 자동 문자 세팅 시 매장 전용 안드로이드폰(공기계 포함)이 필수입니다.<small>아이폰 단독은 1탭 수동 발송만 가능</small></div>
+      <p class="sr-lead" data-i18n="relay.lead">0원 문자 중계는 매장의 안드로이드 폰이 스튜디오가 맡긴 안내 문자를 대신 보내 주는 방식이에요. 편한 방법을 하나 고르세요 — ① 광고·만료 없는 전용 앱 매장 문자 중계(APK, 0원 · 추천), ② 스토어 앱 MacroDroid. 연결이 끊겨도 앱 고장이 아닌 경우가 대부분이라, 아래 순서대로만 확인하면 바로 되살릴 수 있어요.</p>
+      <div class="sr-req" role="note" data-i18n-html="relay.req"><b>필수 조건:</b> 0원 무인 자동 문자 세팅에는 안드로이드폰 1대가 필요해요 — 매장 공기계뿐 아니라 사장님 본인 폰·직원 폰 등 <b>모든 안드로이드폰</b>에 설치하고 관리할 수 있습니다.<small>한 번에 한 대만 중계 ON 권장(중복 발송 방지) · 아이폰 단독은 1탭 수동 발송만 가능</small></div>
       <div class="sr-call" data-i18n-html="relay.note"><b>연결이 끊기면 앱 화면에 「연결 전 · 마지막 확인 N일 전」이라고 표시돼요.</b> 앱이 고장 난 게 아니니 아래 체크리스트를 위에서부터 순서대로 확인해 주세요.</div>
 
+      <!-- 옵션 A: 매장 문자 중계 APK (0원 · 추천) -->
       <section class="sr-sec">
-        <h4 data-i18n="relay.sec1t">① 최초 설정 — 삼성 One UI는 이 순서 그대로!</h4>
-        <div class="sr-warn" data-i18n-html="relay.sec1warn">⚠️ <b>순서가 제일 중요해요!</b> <b>배터리 → 제한 없음</b>을 먼저 하면 <b>절전 예외 앱</b> 목록에서 MacroDroid가 보이지 않아요. 반드시 <b>1 → 2 → 3</b> 순서로 해 주세요.</div>
-        <ol class="sr-steps" data-i18n-html="relay.sec1ol">
-          <li><code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <b>MacroDroid 추가 (먼저 하기!)</b></li>
-          <li><code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> 확인</li>
-          <li><b>MacroDroid 앱 안</b> → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li>
+        <div class="sr-opt-head">
+          <span class="sr-badge sr-badge-a" data-i18n="relay.optATag">옵션 A · 0원 · 추천</span>
+          <h4 data-i18n="relay.optAt">매장 문자 중계 앱(APK) — 광고 0 · 만료 0</h4>
+        </div>
+        <p class="sr-opt-lead" data-i18n-html="relay.optAlead">우리가 만든 전용 앱 하나만 설치하면 끝. <b>광고도, 만료도, 결제도 없어요.</b> 가게 이름을 넣으면 화면 제목과 상단 알림이 <b>{가게 이름} 0원 문자 중계</b>로 자동으로 바뀝니다.</p>
+        <a class="sr-dl" href="downloads/shop-sms-relay-v1.1.apk" download="shop-sms-relay-v1.1.apk"><span data-i18n="relay.optAdl">📥 매장 문자 중계 v1.1 APK 다운로드 (약 37 KB · Android 8.0 이상)</span></a>
+        <div class="sr-warn" data-i18n-html="relay.optAapk">📦 <b>처음 설치할 때만</b> “출처를 알 수 없는 앱 허용”을 한 번 켜 주세요. 안드로이드 폰에서 위 버튼을 누르면 바로 내려받아집니다.</div>
+        <ol class="sr-steps" data-i18n-html="relay.optAol">
+          <li><b>앱 설치</b> — 위 <b>APK 다운로드</b> 버튼을 눌러 설치하세요. 처음 한 번 <b>“출처를 알 수 없는 앱 허용”</b>을 켜 주면 돼요.</li>
+          <li><b>가게 이름 · 서버 주소 · 매장 PIN 입력</b> — 가게 이름(예: <code>행복세탁소</code>)을 넣으면 화면 제목과 상단 알림이 <b>{가게 이름} 0원 문자 중계</b>로 바뀌고, 빈칸이면 <b>매장 0원 문자 중계</b>로 표시돼요. 서버 주소와 매장 PIN은 스튜디오에서 안내받은 값을 그대로 넣으세요.</li>
+          <li><b>🔑 권한 허용 (SMS · 알림)</b> — 버튼을 누르고 <b>문자 · 알림</b>을 모두 허용하세요.</li>
+          <li><b>🔋 배터리 최적화 예외 요청 ★ 필수</b> — 버튼을 누르고 <b>허용</b>하세요. 이 단계를 빼먹으면 화면이 꺼질 때 중계가 멈춰요!</li>
+          <li><b>▶ 중계 시작</b> — 상태가 <b>● 작동 중 · 연결됨</b>으로 바뀌면 끝! 폰을 재부팅해도 자동으로 다시 켜져요.</li>
         </ol>
-        <p class="sr-foot" data-i18n="relay.sec1foot">기종·안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요. (예: 디바이스 케어 → 배터리 및 디바이스 케어)</p>
+        <div class="sr-call sr-anyphone" data-i18n-html="relay.optAany"><b>어느 폰에나 설치·관리 OK:</b> 매장 전용 공기계뿐 아니라 사장님 본인 폰·직원 폰 등 <b>모든 안드로이드폰</b>에 설치하고 관리할 수 있습니다.<br>단, 여러 대에 설치했더라도 <b>한 번에 한 대만 ▶ 중계 시작 ON</b>으로 두세요. 같은 문자가 두 번 나가지 않도록 <b>중복 발송 방지</b>를 위해 꼭 지켜 주세요.</div>
       </section>
 
+      <!-- 옵션 B: MacroDroid (스토어 앱 선호) -->
       <section class="sr-sec">
-        <h4 data-i18n="relay.sec2t">② 「연결 전」이 떴을 때 체크리스트 — 위에서부터 순서대로!</h4>
-        <ol class="sr-steps" data-i18n-html="relay.sec2ol">
-          <li><b>MacroDroid 무료 기간 만료 확인 (제일 먼저!)</b> — MacroDroid 앱을 열었을 때 <b>“무료 기간이 끝났습니다”</b> 창이 뜨면 → <code>광고 보기 (+3일 연장)</code>(0원 유지) 또는 <code>Pro 버전 구매</code>(Google Play 1회 결제 · 광고·만료 없음) 중 하나를 진행하세요. 무료로 계속 쓰려면 +3일 연장, 만료 없이 쓰려면 Pro 1회 구매예요.</li>
-          <li><b>(재연결 전 안전 체크!) 대기 목록 먼저 정리</b> — 매크로 스위치를 다시 켜기 전에 앱 안의 <b>대기</b> 목록을 먼저 확인하세요. 이미 하루 지난 안내 문자(어제 미등원 알림 등)가 뒤늦게 발송되지 않도록, 지난 건은 지우거나 취소한 뒤에 켜 주세요.</li>
-          <li><b>절전 방지 순서 다시 확인 (① → ② → ③)</b> — ① <code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <b>MacroDroid</b> 추가 → ② <code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> → ③ <b>MacroDroid</b> 앱 안 → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li>
-          <li><b>폰 상태 확인</b> — 배터리 절약 모드가 켜져 있지 않은지, MacroDroid 알림이 차단되지 않았는지, 폰이 충전 중이고 Wi‑Fi·모바일 데이터가 연결돼 있는지 확인하세요. 폰이 꺼지면 중계도 멈춰요.</li>
-          <li><b>테스트 1건</b> — 다시 켠 뒤 새 안내 문자 1건이 정상 발송되는지 확인하세요.</li>
-        </ol>
-        <p class="sr-foot" data-i18n-html="relay.sec2foot">그래도 <b>「연결 전」</b>이 계속되면 고객센터의 <b>1:1 비공개 게시판</b>이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로 알려 주세요. 화면에 보이는 <b>마지막 확인</b> 시간을 함께 적어 주시면 더 빨라요.</p>
+        <div class="sr-opt-head">
+          <span class="sr-badge sr-badge-b" data-i18n="relay.optBTag">옵션 B · 스토어 앱 선호</span>
+          <h4 data-i18n="relay.optBt">MacroDroid — 기존 안내 방식</h4>
+        </div>
+        <p class="sr-opt-lead" data-i18n="relay.optBlead">스토어 앱을 선호한다면 기존 MacroDroid 방식도 그대로 쓸 수 있어요. 아래 순서만 지키면 됩니다.</p>
+        <div class="sr-sub">
+          <h4 data-i18n="relay.sec1t">① 최초 설정 — 삼성 One UI는 이 순서 그대로!</h4>
+          <div class="sr-warn" data-i18n-html="relay.sec1warn">⚠️ <b>순서가 제일 중요해요!</b> <b>배터리 → 제한 없음</b>을 먼저 하면 <b>절전 예외 앱</b> 목록에서 MacroDroid가 보이지 않아요. 반드시 <b>1 → 2 → 3</b> 순서로 해 주세요.</div>
+          <ol class="sr-steps" data-i18n-html="relay.sec1ol">
+            <li><code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <b>MacroDroid 추가 (먼저 하기!)</b></li>
+            <li><code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> 확인</li>
+            <li><b>MacroDroid 앱 안</b> → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li>
+          </ol>
+          <p class="sr-foot" data-i18n="relay.sec1foot">기종·안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요. (예: 디바이스 케어 → 배터리 및 디바이스 케어)</p>
+        </div>
+        <div class="sr-sub">
+          <h4 data-i18n="relay.sec2t">② 「연결 전」이 떴을 때 체크리스트 — 위에서부터 순서대로!</h4>
+          <ol class="sr-steps" data-i18n-html="relay.sec2ol">
+            <li><b>MacroDroid 무료 기간 만료 확인 (제일 먼저!)</b> — MacroDroid 앱을 열었을 때 <b>“무료 기간이 끝났습니다”</b> 창이 뜨면 → <code>광고 보기 (+3일 연장)</code>(0원 유지) 또는 <code>Pro 버전 구매</code>(Google Play 1회 결제 · 광고·만료 없음) 중 하나를 진행하세요. 무료로 계속 쓰려면 +3일 연장, 만료 없이 쓰려면 Pro 1회 구매예요.</li>
+            <li><b>(재연결 전 안전 체크!) 대기 목록 먼저 정리</b> — 매크로 스위치를 다시 켜기 전에 앱 안의 <b>대기</b> 목록을 먼저 확인하세요. 이미 하루 지난 안내 문자(어제 미등원 알림 등)가 뒤늦게 발송되지 않도록, 지난 건은 지우거나 취소한 뒤에 켜 주세요.</li>
+            <li><b>절전 방지 순서 다시 확인 (① → ② → ③)</b> — ① <code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <b>MacroDroid</b> 추가 → ② <code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> → ③ <b>MacroDroid</b> 앱 안 → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li>
+            <li><b>폰 상태 확인</b> — 배터리 절약 모드가 켜져 있지 않은지, MacroDroid 알림이 차단되지 않았는지, 폰이 충전 중이고 Wi‑Fi·모바일 데이터가 연결돼 있는지 확인하세요. 폰이 꺼지면 중계도 멈춰요.</li>
+            <li><b>테스트 1건</b> — 다시 켠 뒤 새 안내 문자 1건이 정상 발송되는지 확인하세요.</li>
+          </ol>
+          <p class="sr-foot" data-i18n-html="relay.sec2foot">그래도 <b>「연결 전」</b>이 계속되면 고객센터의 <b>1:1 비공개 게시판</b>이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로 알려 주세요. 화면에 보이는 <b>마지막 확인</b> 시간을 함께 적어 주시면 더 빨라요.</p>
+        </div>
       </section>
 
       <section class="sr-sec">
@@ -2054,7 +2095,7 @@
         <ul class="sr-bullets" data-i18n-html="relay.sec3ul">
           <li>애플 보안 정책상 아이폰은 백그라운드에서 앱이 무인으로 문자를 자동 발송할 수 없어요. 그래서 <b>무인 0원 중계는 안드로이드 폰(또는 매장 공기계 1대) 전용</b>이에요.</li>
           <li>아이폰에서도 앱 안 <b>1탭 문자 보내기(sms:)</b>는 그대로 정상 사용할 수 있어요 — 버튼을 누르면 아이폰 메시지 앱으로 넘어가고, <b>[전송]</b>만 누르면 발송돼요.</li>
-          <li>매장에 안드로이드 공기계가 1대 있으면, 충전기를 꽂아 두고 0원 무인 중계 전용 폰으로 쓸 수 있어요.</li>
+          <li>매장에 안드로이드 폰이 1대 있으면, 충전기를 꽂아 두고 0원 무인 중계 전용 폰으로 쓸 수 있어요 — 공기계뿐 아니라 사장님 본인 폰·직원 폰도 좋아요.</li>
         </ul>
       </section>
 
@@ -2248,7 +2289,7 @@
         <h4 data-i18n="my.guideTitle">회원 전용 세팅 가이드</h4>
         <button type="button" class="my-guide-card is-btn" id="myGuideOpen">
           <span class="my-guide-ico" aria-hidden="true">▶</span>
-          <div><b data-i18n="my.guideName">심화 세팅 동영상 가이드</b><small data-i18n="my.guideSoon">10편 · 회원 전용</small></div>
+          <div><b data-i18n="my.guideName">심화 세팅 동영상 가이드</b><small data-i18n="my.guideSoon">11편 · 회원 전용</small></div>
           <span class="my-guide-go" data-i18n="guide.watch">동영상 보기 →</span>
         </button>
       </div>
@@ -2438,11 +2479,21 @@
         'sup.faq6q': '맞춤 제작·개선은 어디까지 되나요?', 'sup.faq6a': '고객님의 상황에 맞게 바로 맞춰드립니다 · 공통 개선은 무료 업데이트 · 큰 개발은 사전 협의·견적.',
         'sup.faq7q': '맞춤 제작은 언제 시작되나요?', 'sup.faq7a': '맞춤 제작·전용 기능 추가는 첫 달 선결제 확인 후 착수 · 7일 무료 체험은 그대로 무료.',
         'sup.faq8q': '1:1 비공개 문의는 다른 사람이 볼 수 없나요?', 'sup.faq8a': '목록엔 제목·작성일·답변 상태만 · 본문·답변은 비밀번호(4~6자리) 입력 시에만 공개.',
-        'relay.cardT': '📱 0원 문자 중계 설정·끊김 방지 매뉴얼', 'relay.cardD': '삼성 One UI 절전 예외 순서 · 「연결 전」일 때 체크리스트 · 아이폰(iOS) 안내', 'relay.cardGo': '매뉴얼 열기',
+        'relay.cardT': '📱 0원 문자 중계 설정·끊김 방지 매뉴얼', 'relay.cardD': '전용 앱(APK) 0원 추천 · MacroDroid · 배터리 최적화 예외(필수) · 아이폰(iOS) 안내', 'relay.cardGo': '매뉴얼 열기',
         'relay.eyebrow': 'SMS RELAY GUIDE',
-        'relay.lead': '0원 문자 중계는 매장의 안드로이드 폰에서 MacroDroid 앱이 스튜디오가 맡긴 안내 문자를 대신 보내 주는 방식이에요. 연결이 끊겨도 앱 고장이 아닌 경우가 대부분이라, 아래 순서대로만 확인하면 바로 되살릴 수 있어요.',
-        'relay.req': '<b>필수 조건:</b> 0원 무인 자동 문자 세팅 시 매장 전용 안드로이드폰(공기계 포함)이 필수입니다.<small>아이폰 단독은 1탭 수동 발송만 가능</small>',
+        'relay.lead': '0원 문자 중계는 매장의 안드로이드 폰이 스튜디오가 맡긴 안내 문자를 대신 보내 주는 방식이에요. 편한 방법을 하나 고르세요 — ① 광고·만료 없는 전용 앱 매장 문자 중계(APK, 0원 · 추천), ② 스토어 앱 MacroDroid. 연결이 끊겨도 앱 고장이 아닌 경우가 대부분이라, 아래 순서대로만 확인하면 바로 되살릴 수 있어요.',
+        'relay.req': '<b>필수 조건:</b> 0원 무인 자동 문자 세팅에는 안드로이드폰 1대가 필요해요 — 매장 공기계뿐 아니라 사장님 본인 폰·직원 폰 등 <b>모든 안드로이드폰</b>에 설치하고 관리할 수 있습니다.<small>한 번에 한 대만 중계 ON 권장(중복 발송 방지) · 아이폰 단독은 1탭 수동 발송만 가능</small>',
         'relay.note': '<b>연결이 끊기면 앱 화면에 「연결 전 · 마지막 확인 N일 전」이라고 표시돼요.</b> 앱이 고장 난 게 아니니 아래 체크리스트를 위에서부터 순서대로 확인해 주세요.',
+        'relay.optATag': '옵션 A · 0원 · 추천',
+        'relay.optAt': '매장 문자 중계 앱(APK) — 광고 0 · 만료 0',
+        'relay.optAlead': '우리가 만든 전용 앱 하나만 설치하면 끝. <b>광고도, 만료도, 결제도 없어요.</b> 가게 이름을 넣으면 화면 제목과 상단 알림이 <b>{가게 이름} 0원 문자 중계</b>로 자동으로 바뀝니다.',
+        'relay.optAdl': '📥 매장 문자 중계 v1.1 APK 다운로드 (약 37 KB · Android 8.0 이상)',
+        'relay.optAapk': '📦 <b>처음 설치할 때만</b> “출처를 알 수 없는 앱 허용”을 한 번 켜 주세요. 안드로이드 폰에서 위 버튼을 누르면 바로 내려받아집니다.',
+        'relay.optAol': '<li><b>앱 설치</b> — 위 <b>APK 다운로드</b> 버튼을 눌러 설치하세요. 처음 한 번 <b>“출처를 알 수 없는 앱 허용”</b>을 켜 주면 돼요.</li><li><b>가게 이름 · 서버 주소 · 매장 PIN 입력</b> — 가게 이름(예: <code>행복세탁소</code>)을 넣으면 화면 제목과 상단 알림이 <b>{가게 이름} 0원 문자 중계</b>로 바뀌고, 빈칸이면 <b>매장 0원 문자 중계</b>로 표시돼요. 서버 주소와 매장 PIN은 스튜디오에서 안내받은 값을 그대로 넣으세요.</li><li><b>🔑 권한 허용 (SMS · 알림)</b> — 버튼을 누르고 <b>문자 · 알림</b>을 모두 허용하세요.</li><li><b>🔋 배터리 최적화 예외 요청 ★ 필수</b> — 버튼을 누르고 <b>허용</b>하세요. 이 단계를 빼먹으면 화면이 꺼질 때 중계가 멈춰요!</li><li><b>▶ 중계 시작</b> — 상태가 <b>● 작동 중 · 연결됨</b>으로 바뀌면 끝! 폰을 재부팅해도 자동으로 다시 켜져요.</li>',
+        'relay.optAany': '<b>어느 폰에나 설치·관리 OK:</b> 매장 전용 공기계뿐 아니라 사장님 본인 폰·직원 폰 등 <b>모든 안드로이드폰</b>에 설치하고 관리할 수 있습니다.<br>단, 여러 대에 설치했더라도 <b>한 번에 한 대만 ▶ 중계 시작 ON</b>으로 두세요. 같은 문자가 두 번 나가지 않도록 <b>중복 발송 방지</b>를 위해 꼭 지켜 주세요.',
+        'relay.optBTag': '옵션 B · 스토어 앱 선호',
+        'relay.optBt': 'MacroDroid — 기존 안내 방식',
+        'relay.optBlead': '스토어 앱을 선호한다면 기존 MacroDroid 방식도 그대로 쓸 수 있어요. 아래 순서만 지키면 됩니다.',
         'relay.sec1t': '① 최초 설정 — 삼성 One UI는 이 순서 그대로!',
         'relay.sec1warn': '⚠️ <b>순서가 제일 중요해요!</b> <b>배터리 → 제한 없음</b>을 먼저 하면 <b>절전 예외 앱</b> 목록에서 MacroDroid가 보이지 않아요. 반드시 <b>1 → 2 → 3</b> 순서로 해 주세요.',
         'relay.sec1ol': '<li><code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <b>MacroDroid 추가 (먼저 하기!)</b></li><li><code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> 확인</li><li><b>MacroDroid 앱 안</b> → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li>',
@@ -2451,7 +2502,7 @@
         'relay.sec2ol': '<li><b>MacroDroid 무료 기간 만료 확인 (제일 먼저!)</b> — MacroDroid 앱을 열었을 때 <b>“무료 기간이 끝났습니다”</b> 창이 뜨면 → <code>광고 보기 (+3일 연장)</code>(0원 유지) 또는 <code>Pro 버전 구매</code>(Google Play 1회 결제 · 광고·만료 없음) 중 하나를 진행하세요. 무료로 계속 쓰려면 +3일 연장, 만료 없이 쓰려면 Pro 1회 구매예요.</li><li><b>(재연결 전 안전 체크!) 대기 목록 먼저 정리</b> — 매크로 스위치를 다시 켜기 전에 앱 안의 <b>대기</b> 목록을 먼저 확인하세요. 이미 하루 지난 안내 문자(어제 미등원 알림 등)가 뒤늦게 발송되지 않도록, 지난 건은 지우거나 취소한 뒤에 켜 주세요.</li><li><b>절전 방지 순서 다시 확인 (① → ② → ③)</b> — ① <code>설정 → 디바이스 케어 → 배터리 → 백그라운드 사용 제한 → 절전 예외 앱</code>에 <b>MacroDroid</b> 추가 → ② <code>설정 → 앱 → MacroDroid → 배터리 → 제한 없음</code> → ③ <b>MacroDroid</b> 앱 안 → 매크로 스위치 <b>ON</b> + <b>기기 부팅 시 자동 실행</b> 확인</li><li><b>폰 상태 확인</b> — 배터리 절약 모드가 켜져 있지 않은지, MacroDroid 알림이 차단되지 않았는지, 폰이 충전 중이고 Wi‑Fi·모바일 데이터가 연결돼 있는지 확인하세요. 폰이 꺼지면 중계도 멈춰요.</li><li><b>테스트 1건</b> — 다시 켠 뒤 새 안내 문자 1건이 정상 발송되는지 확인하세요.</li>',
         'relay.sec2foot': '그래도 <b>「연결 전」</b>이 계속되면 고객센터의 <b>1:1 비공개 게시판</b>이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로 알려 주세요. 화면에 보이는 <b>마지막 확인</b> 시간을 함께 적어 주시면 더 빨라요.',
         'relay.sec3t': '③ 아이폰(iOS) 사용자 안내',
-        'relay.sec3ul': '<li>애플 보안 정책상 아이폰은 백그라운드에서 앱이 무인으로 문자를 자동 발송할 수 없어요. 그래서 <b>무인 0원 중계는 안드로이드 폰(또는 매장 공기계 1대) 전용</b>이에요.</li><li>아이폰에서도 앱 안 <b>1탭 문자 보내기(sms:)</b>는 그대로 정상 사용할 수 있어요 — 버튼을 누르면 아이폰 메시지 앱으로 넘어가고, <b>[전송]</b>만 누르면 발송돼요.</li><li>매장에 안드로이드 공기계가 1대 있으면, 충전기를 꽂아 두고 0원 무인 중계 전용 폰으로 쓸 수 있어요.</li>',
+        'relay.sec3ul': '<li>애플 보안 정책상 아이폰은 백그라운드에서 앱이 무인으로 문자를 자동 발송할 수 없어요. 그래서 <b>무인 0원 중계는 안드로이드 폰(또는 매장 공기계 1대) 전용</b>이에요.</li><li>아이폰에서도 앱 안 <b>1탭 문자 보내기(sms:)</b>는 그대로 정상 사용할 수 있어요 — 버튼을 누르면 아이폰 메시지 앱으로 넘어가고, <b>[전송]</b>만 누르면 발송돼요.</li><li>매장에 안드로이드 폰이 1대 있으면, 충전기를 꽂아 두고 0원 무인 중계 전용 폰으로 쓸 수 있어요 — 공기계뿐 아니라 사장님 본인 폰·직원 폰도 좋아요.</li>',
         'relay.foot': '이 매뉴얼은 삼성 One UI 기준으로 확인했어요 · 기종과 안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요.',
         'relay.close': '닫기', 'relay.closeAria': '닫기',
         'sup.boardPolicy': '작성자·운영자만 본문 열람 · 목록엔 제목·작성일·답변 상태만.',
@@ -2505,15 +2556,15 @@
         'cancel.confirm': '해지하기', 'cancel.stay': '계속 이용하기', 'cancel.canceling': '해지 중…',
         'my.inqTitle': '내 문의 · 의뢰 현황', 'my.inqEmpty': '아직 남긴 문의가 없어요.',
         'my.catCustom': '맞춤 제작 의뢰', 'my.catEdit': '기능 수정 요청', 'my.catQna': '1:1 비공개 문의', 'my.answered': '답변 완료', 'my.waiting': '답변 대기', 'my.replyLabel': '운영자 답변',
-        'my.guideTitle': '회원 전용 세팅 가이드', 'my.guideName': '심화 세팅 동영상 가이드', 'my.guideSoon': '10편 · 회원 전용',
-        'vg.eyebrow': 'VIDEO GUIDE · 회원 전용', 'vg.title': '심화 세팅 동영상 가이드 (10편)',
+        'my.guideTitle': '회원 전용 세팅 가이드', 'my.guideName': '심화 세팅 동영상 가이드', 'my.guideSoon': '11편 · 회원 전용',
+        'vg.eyebrow': 'VIDEO GUIDE · 회원 전용', 'vg.title': '심화 세팅 동영상 가이드 (11편)',
         'vg.lead': '로그인한 회원에게만 공개되는 세팅 가이드예요. 아래에서 원하는 편을 골라 바로 재생해 보세요. 모든 영상에 자막이 들어 있고 이메일 문의는 kkultem.studio@gmail.com 이에요.',
         'vg.now': '지금 재생 중', 'vg.memberOnly': '회원 전용',
         'my.cloudTitle': '클라우드 동기화 현황', 'my.cloudNote': '1~6호 앱 공통 · 최근 5개 백업 자동 유지 · 로그인한 기기끼리 실시간 동기화',
         'my.cloudEmpty': '아직 클라우드에 동기화된 앱이 없어요. 앱에서 로그인하고 저장하면 여기에 표시돼요.',
         'my.cloudRev': '리비전', 'my.cloudBackups': '백업', 'my.cloudOpen': '열기', 'my.cloudNever': '아직 동기화 전',
         'my.logout': '로그아웃', 'my.loading': '불러오는 중…', 'my.loadErr': '내 정보를 불러오지 못했어요.',
-        'guide.title': '회원 전용 심화 세팅 동영상 가이드', 'guide.guest': '로그인 후 이용할 수 있어요 · 10편', 'guide.member': '10편 · 회원 전용', 'guide.login': '로그인', 'guide.watch': '동영상 보기 →',
+        'guide.title': '회원 전용 심화 세팅 동영상 가이드', 'guide.guest': '로그인 후 이용할 수 있어요 · 11편', 'guide.member': '11편 · 회원 전용', 'guide.login': '로그인', 'guide.watch': '동영상 보기 →',
         'sup.pqMine': '내 문의', 'sup.pqMemberNote': '회원 로그인 상태예요 · 비밀번호 없이 마이페이지에서 확인할 수 있어요.',
         'sup.pqPhone': '휴대폰 번호 (- 없이 숫자만, 답변 완료 문자 알림)', 'sup.pqErrPhone': '휴대폰 번호는 숫자만 10~11자리로 입력해 주세요.',
         'sup.pqPrivacyNew': '조회 비밀번호는 해시로만 저장돼요 · 휴대폰 번호는 답변 완료 문자에만 사용해요.',
@@ -2651,11 +2702,21 @@
         'sup.faq6q': 'How far do custom builds and improvements go?', 'sup.faq6a': 'Tailored to fit your shop, fast · shared improvements are free updates · large builds quoted in advance.',
         'sup.faq7q': 'When does a custom build start?', 'sup.faq7a': "Custom builds and dedicated features start after the first month is prepaid · 7-day trials stay free.",
         'sup.faq8q': 'Can anyone else see my private 1:1 post?', 'sup.faq8a': 'The list shows only title, date and status · message and reply open only with your 4–6 digit password.',
-        'relay.cardT': '📱 Free SMS Relay Setup & Troubleshooting Guide', 'relay.cardD': 'Samsung One UI battery-exemption order · checklist when it says “Not connected” · iPhone (iOS) notes', 'relay.cardGo': 'Open the guide',
+        'relay.cardT': '📱 Free SMS Relay Setup & Troubleshooting Guide', 'relay.cardD': 'Dedicated APK app (free · recommended) · MacroDroid · battery optimisation exemption (required) · iPhone (iOS) notes', 'relay.cardGo': 'Open the guide',
         'relay.eyebrow': 'SMS RELAY GUIDE',
-        'relay.lead': 'With the free SMS relay, the MacroDroid app on your shop’s Android phone sends the notification texts the Studio queues for you. When it loses connection, the app is usually not broken — it is almost always a phone setting or battery saving. Follow the steps below and it comes right back.',
-        'relay.req': '<b>Required:</b> A dedicated Android phone (a spare device works) is required for unattended free SMS relay.<small>iPhone alone supports 1-tap manual sending only</small>',
+        'relay.lead': 'With the free SMS relay, an Android phone at your shop sends the notification texts the Studio queues for you. Pick the way that suits you — ① the dedicated Shop SMS Relay app (APK, zero cost, recommended) with no ads and no expiry, or ② the store app MacroDroid. When it loses connection the app is usually not broken — follow the steps below in order and it comes right back.',
+        'relay.req': '<b>Required:</b> One Android phone is needed for unattended free SMS relay — you can install and manage it on <b>any Android phone</b>: your personal phone, a staff phone, or a spare store device.<small>Keep relay ON on only one phone at a time (avoids duplicate texts) · iPhone alone supports 1-tap manual sending only</small>',
         'relay.note': '<b>If the relay drops, the app shows “Not connected · Last checked N days ago”.</b> The app is not broken — work through the checklist below from the top, in order.',
+        'relay.optATag': 'Option A · 0 cost · Recommended',
+        'relay.optAt': 'Shop SMS Relay app (APK) — no ads, no expiry',
+        'relay.optAlead': 'Install one dedicated app and you are done. <b>No ads, no expiry, no payment.</b> Enter your shop name and the screen title and top notification automatically become <b>{shop name} 0-cost SMS relay</b>.',
+        'relay.optAdl': '📥 Download Shop SMS Relay v1.1 APK (about 37 KB · Android 8.0+)',
+        'relay.optAapk': '📦 <b>Only for the first install</b>, allow “Install unknown apps” once. Tap the button above on your Android phone to download it right away.',
+        'relay.optAol': '<li><b>Install the app</b> — tap <b>Download APK</b> above and install it. On the first install, turn on <b>“Allow from this source” / “Install unknown apps”</b> once.</li><li><b>Enter shop name · server address · store PIN</b> — type your shop name (e.g. <code>Haneul Laundry</code>): the screen title and top notification become <b>{shop name} 0-cost SMS relay</b>, or the default store title if left blank. Enter the server address and store PIN you received from the Studio.</li><li><b>🔑 Allow permissions (SMS · notifications)</b> — tap the button and allow both <b>SMS</b> and <b>notifications</b>.</li><li><b>🔋 Battery optimisation exemption ★ Required</b> — tap the button and allow it. If you skip this, the relay stops when the screen turns off!</li><li><b>▶ Start relay</b> — once the status shows <b>● Running · Connected</b>, you are done. It starts again automatically after a reboot.</li>',
+        'relay.optAany': '<b>Works on any phone:</b> you can install and manage it on <b>any Android phone</b> — your personal phone, a staff phone, or a spare store device.<br>Even if you install it on several phones, keep <b>▶ Start relay ON on only one phone at a time</b> so the same message is never sent twice.',
+        'relay.optBTag': 'Option B · Prefer a store app',
+        'relay.optBt': 'MacroDroid — the original method',
+        'relay.optBlead': 'If you prefer a store app, the original MacroDroid method still works. Just follow the order below.',
         'relay.sec1t': '① One-time setup — on Samsung One UI, follow this exact order',
         'relay.sec1warn': '⚠️ <b>Order matters most!</b> If you set <b>Battery → Unrestricted</b> first, MacroDroid will not show up in the <b>Never sleeping apps</b> list. Always go <b>1 → 2 → 3</b> in this order.',
         'relay.sec1ol': '<li>Add <b>MacroDroid</b> to <code>Settings → Device care → Battery → Background usage limits → Never sleeping apps</code> <b>(do this first!)</b></li><li>Check <code>Settings → Apps → MacroDroid → Battery → Unrestricted</code></li><li>In the <b>MacroDroid app</b> → macro switch <b>ON</b> + <b>Run on boot</b> (auto-start when the phone boots) confirmed</li>',
@@ -2664,7 +2725,7 @@
         'relay.sec2ol': '<li><b>Check whether the MacroDroid free period has ended (before anything else!)</b> — When you open the MacroDroid app and a message like <b>“Your free period has ended”</b> appears → choose <code>Watch an ad (+3 days)</code> (stays free) or <code>Buy the Pro version</code> (one-time purchase on Google Play · no ads, no expiry). To keep using it free, extend by 3 days; to use it with no expiry, buy Pro once.</li><li><b>(Safety check before reconnecting!) Clear the Pending list first</b> — Before you switch the macro back ON, look at the <b>Pending</b> list inside the app first. Make sure texts that are already a day old (such as yesterday’s absence notice) are not sent late — delete or cancel the old ones, then turn it back on.</li><li><b>Re-check the battery-saving order (① → ② → ③)</b> — ① <code>Settings → Device care → Battery → Background usage limits → Never sleeping apps</code>: add <b>MacroDroid</b> → ② <code>Settings → Apps → MacroDroid → Battery → Unrestricted</code> → ③ <b>MacroDroid</b> app → macro switch <b>ON</b> + <b>Run on boot</b> confirmed</li><li><b>Check the phone</b> — Make sure Power saving mode is off, MacroDroid notifications are not blocked, and the phone is charging with Wi‑Fi or mobile data connected. If the phone is off, the relay stops too.</li><li><b>One test message</b> — After turning it back on, check that one new notification text goes out normally.</li>',
         'relay.sec2foot': 'If it still shows <b>“Not connected”</b>, tell us on the Support tab’s <b>Private 1:1 Board</b> or at <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>. Adding the <b>last checked</b> time shown on screen helps us help you faster.',
         'relay.sec3t': '③ Using an iPhone (iOS)?',
-        'relay.sec3ul': '<li>Because of Apple’s security policy, an iPhone cannot send texts automatically in the background. So <b>unattended free relay is Android-only (or one spare Android phone at your shop)</b>.</li><li>On iPhone, the in-app <b>one-tap Send SMS (sms:)</b> button works just the same — it opens the iPhone Messages app, and you just tap <b>Send</b>.</li><li>If you have one spare Android phone at the shop, keep it on the charger and use it as the dedicated free relay phone.</li>',
+        'relay.sec3ul': '<li>Because of Apple’s security policy, an iPhone cannot send texts automatically in the background. So <b>unattended free relay is Android-only (or one spare Android phone at your shop)</b>.</li><li>On iPhone, the in-app <b>one-tap Send SMS (sms:)</b> button works just the same — it opens the iPhone Messages app, and you just tap <b>Send</b>.</li><li>If you have one spare Android phone at the shop, keep it on the charger and use it as the dedicated free relay phone — a personal or staff phone works too.</li>',
         'relay.foot': 'This guide was verified on Samsung One UI · Menu names may differ slightly by phone model and Android version.',
         'relay.close': 'Close', 'relay.closeAria': 'Close',
         'sup.boardPolicy': 'Only you and the operator can read the message · list shows title, date and status only.',
@@ -2718,15 +2779,15 @@
         'cancel.confirm': 'Cancel subscription', 'cancel.stay': 'Keep my subscription', 'cancel.canceling': 'Canceling…',
         'my.inqTitle': 'My requests', 'my.inqEmpty': "You haven't sent anything yet.",
         'my.catCustom': 'Custom build', 'my.catEdit': 'App update request', 'my.catQna': 'Private 1:1 inquiry', 'my.answered': 'Answered', 'my.waiting': 'Awaiting reply', 'my.replyLabel': 'Reply from KKULTEM',
-        'my.guideTitle': 'Member setup guide', 'my.guideName': 'Advanced setup video guide', 'my.guideSoon': '10 videos · members only',
-        'vg.eyebrow': 'VIDEO GUIDE · MEMBERS ONLY', 'vg.title': 'Advanced setup video guide (10 videos)',
+        'my.guideTitle': 'Member setup guide', 'my.guideName': 'Advanced setup video guide', 'my.guideSoon': '11 videos · members only',
+        'vg.eyebrow': 'VIDEO GUIDE · MEMBERS ONLY', 'vg.title': 'Advanced setup video guide (11 videos)',
         'vg.lead': 'A setup guide for signed-in members only. Pick any episode below to play it right away. Every video has built-in subtitles — questions? kkultem.studio@gmail.com.',
         'vg.now': 'Now playing', 'vg.memberOnly': 'Members only',
         'my.cloudTitle': 'Cloud sync status', 'my.cloudNote': 'Shared by apps 1–6 · latest 5 backups kept automatically · live sync across your logged-in devices',
         'my.cloudEmpty': 'No app has synced to the cloud yet. Log in inside an app and save to see it here.',
         'my.cloudRev': 'Revision', 'my.cloudBackups': 'Backups', 'my.cloudOpen': 'Open', 'my.cloudNever': 'Not synced yet',
         'my.logout': 'Log out', 'my.loading': 'Loading…', 'my.loadErr': 'Could not load your account.',
-        'guide.title': 'Advanced setup video guide for members', 'guide.guest': 'Log in to watch · 10 videos', 'guide.member': '10 videos · members only', 'guide.login': 'Log in', 'guide.watch': 'Watch →',
+        'guide.title': 'Advanced setup video guide for members', 'guide.guest': 'Log in to watch · 11 videos', 'guide.member': '11 videos · members only', 'guide.login': 'Log in', 'guide.watch': 'Watch →',
         'sup.pqMine': 'My post', 'sup.pqMemberNote': "You're logged in · Check it on My page without a password.",
         'sup.pqPhone': 'Phone number (optional, digits only for reply SMS)', 'sup.pqErrPhone': 'Enter your phone number as digits only (10–11 digits).',
         'sup.pqPrivacyNew': 'Your password is stored only as a hash · Your phone number is used only for the reply SMS.',
@@ -4104,7 +4165,7 @@
     }
 
     /* =====================================================================
-     * 회원 전용 동영상 가이드 (10편 KO / 10편 EN · studio/videos/)
+     * 회원 전용 동영상 가이드 (11편 KO / 11편 EN · studio/videos/)
      * ===================================================================== */
     var VIDEO_GUIDES = {
       ko: [
@@ -4117,7 +4178,8 @@
         { no: '07', title: '고객센터 5개 메뉴 & 맞춤 제작·AI 상담 사용법', dur: '0:59', file: 'videos/ko/07-support-custom-ai.mp4', poster: 'videos/ko/07-support-custom-ai-thumb.jpg', desc: '맞춤 제작 · 기능 수정 · FAQ · 1:1 게시판 · AI 상담' },
         { no: '08', title: '[1호] 세탁소 OS 실전 가이드', dur: '0:57', file: 'videos/ko/08-laundry-shop-os.mp4', poster: 'videos/ko/08-laundry-shop-os-thumb.jpg', desc: '접수·서명 → 보드 → 미수령 → 정액권 → A4 정산' },
         { no: '09', title: '[2호] 카케어 OS 실전 가이드', dur: '0:58', file: 'videos/ko/09-carcare-shop-os.mp4', poster: 'videos/ko/09-carcare-shop-os-thumb.jpg', desc: '4자리 조회 → 6면 흠집 → 검수 → 전자 보증서 → A4 정산' },
-        { no: '10', title: '회원가입 · 7일 무료 체험 · 마이페이지 · 결제 현황', dur: '0:58', file: 'videos/ko/10-account-trial-mypage.mp4', poster: 'videos/ko/10-account-trial-mypage-thumb.jpg', desc: '간편 가입 · 7일 체험 · 구독 해지 · 요금 안내' }
+        { no: '10', title: '회원가입 · 7일 무료 체험 · 마이페이지 · 결제 현황', dur: '0:58', file: 'videos/ko/10-account-trial-mypage.mp4', poster: 'videos/ko/10-account-trial-mypage-thumb.jpg', desc: '간편 가입 · 7일 체험 · 구독 해지 · 요금 안내' },
+        { no: '11', title: '매장 문자 중계 앱(APK) 설치 · 0원 세팅', dur: '0:46', file: 'videos/ko/11-free-sms-relay-setup.mp4', poster: 'videos/ko/11-free-sms-relay-setup-thumb.jpg', desc: 'APK 설치 → 가게 이름·PIN → 권한·배터리 최적화 예외(필수) → 중계 시작' }
       ],
       en: [
         { no: '01', title: 'Add the app to your home screen', dur: '0:53', file: 'videos/en/01-home-screen-icon.mp4', poster: 'videos/en/01-home-screen-icon-thumb.jpg', desc: 'Android · iPhone & iPad · PC — use it like an app' },
@@ -4129,7 +4191,8 @@
         { no: '07', title: 'Support: 5 menus, custom builds & AI chat', dur: '0:58', file: 'videos/en/07-support-custom-ai.mp4', poster: 'videos/en/07-support-custom-ai-thumb.jpg', desc: 'Custom Build · App Update · FAQ · Private Board · AI Chat' },
         { no: '08', title: '[No. 1] Laundry OS', dur: '0:53', file: 'videos/en/08-laundry-shop-os.mp4', poster: 'videos/en/08-laundry-shop-os-thumb.jpg', desc: 'Intake & signature → board → unclaimed → passes → A4 report' },
         { no: '09', title: '[No. 2] Car Care OS', dur: '0:52', file: 'videos/en/09-carcare-shop-os.mp4', poster: 'videos/en/09-carcare-shop-os-thumb.jpg', desc: 'Last 4 digits → 6-side damage map → QC → warranty → A4' },
-        { no: '10', title: 'Account · 7-day trial · My page · billing status', dur: '0:58', file: 'videos/en/10-account-trial-mypage.mp4', poster: 'videos/en/10-account-trial-mypage-thumb.jpg', desc: 'Quick sign-up · trial · cancel · pricing' }
+        { no: '10', title: 'Account · 7-day trial · My page · billing status', dur: '0:58', file: 'videos/en/10-account-trial-mypage.mp4', poster: 'videos/en/10-account-trial-mypage-thumb.jpg', desc: 'Quick sign-up · trial · cancel · pricing' },
+        { no: '11', title: 'Shop SMS Relay APK setup (zero-cost SMS)', dur: '0:46', file: 'videos/en/11-free-sms-relay-setup.mp4', poster: 'videos/en/11-free-sms-relay-setup-thumb.jpg', desc: 'Install APK → shop name & PIN → permissions & battery exemption (required) → start relay' }
       ]
     };
     var vgCurrent = 0;
