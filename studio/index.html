@@ -483,6 +483,7 @@
     .fb-status.err { color: var(--red); }
     .fb-status.ok { color: var(--green); }
     .fb-privacy { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-4); }
+    .fb-hint { margin: 2px 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
     .fb-success { text-align: center; padding: 8px 4px 2px; }
     .fb-success-ico { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: var(--green-bg); color: var(--green); display: flex; align-items: center; justify-content: center; }
     .fb-success-ico .ico { width: 27px; height: 27px; stroke-width: 2.4; }
@@ -912,7 +913,7 @@
               </div>
               <ul class="hero-badges">
                 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b1">카드 등록 없는 7일 무료</span></li>
-                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b2">월 ₩3,900 ($2.9) 저렴한 이용료</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b2">월 ₩3,900 ($2.9) · 가격도 가볍게</span></li>
                 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b3">말씀하신 개선 빠르게 반영</span></li>
               </ul>
               <div class="hero-early">
@@ -947,13 +948,13 @@
                         <span class="mk-date">12. 31</span>
                       </div>
                       <div class="mk-kpis">
-                        <div class="mk-kpi main"><small data-i18n="mk.kpi1">오늘 매출</small><strong>₩1,284,000</strong><em data-i18n="mk.kpi1s">어제보다 +12.4%</em></div>
+                        <div class="mk-kpi main"><small data-i18n="mk.kpi1">오늘 매출</small><strong data-i18n="mk.kpi1v">₩1,284,000</strong><em data-i18n="mk.kpi1s">어제보다 +12.4%</em></div>
                         <div class="mk-kpi"><small data-i18n="mk.kpi2">오늘 접수</small><strong>18<small data-i18n="mk.unit">건</small></strong><em data-i18n="mk.kpi2s">완료 15건</em></div>
                         <div class="mk-kpi"><small data-i18n="mk.kpi3">정산 대기</small><strong>3<small data-i18n="mk.unit">건</small></strong><em data-i18n="mk.kpi3s">PDF 준비됨</em></div>
                       </div>
                       <div class="mk-lower">
                         <div class="mk-chart">
-                          <div class="mk-card-head"><span data-i18n="mk.chart">이번 주 매출</span><span class="mk-chip">₩7.42M</span></div>
+                          <div class="mk-card-head"><span data-i18n="mk.chart">이번 주 매출</span><span class="mk-chip" data-i18n="mk.chartv">₩7.42M</span></div>
                           <div class="bars"><i style="--h:44%"></i><i style="--h:62%"></i><i style="--h:52%"></i><i style="--h:74%"></i><i style="--h:58%"></i><i style="--h:86%"></i><i class="hi" style="--h:98%"></i></div>
                           <div class="bar-labels"><span data-i18n="mk.w1">월</span><span data-i18n="mk.w2">화</span><span data-i18n="mk.w3">수</span><span data-i18n="mk.w4">목</span><span data-i18n="mk.w5">금</span><span data-i18n="mk.w6">토</span><span data-i18n="mk.w7">일</span></div>
                         </div>
@@ -974,11 +975,11 @@
                 <span class="pm-notch"></span>
                 <div class="pm-screen">
                   <div class="pm-top"><b data-i18n="mk.phone">내 폰에서도 같은 화면</b><i class="pulse"></i></div>
-                  <div class="pm-card"><small data-i18n="mk.kpi1">오늘 매출</small><strong>₩1,284,000</strong></div>
+                  <div class="pm-card"><small data-i18n="mk.kpi1">오늘 매출</small><strong data-i18n="mk.kpi1v">₩1,284,000</strong></div>
                   <div class="pm-rows"><span></span><span></span><span></span></div>
                 </div>
               </div>
-              <div class="float-chip fc-price"><b>₩3,900</b><span data-i18n="mk.float1">/ 월 · 7일 무료 체험</span></div>
+              <div class="float-chip fc-price"><b data-i18n="mk.pricev">₩3,900</b><span data-i18n="mk.float1">/ 월 · 7일 무료 체험</span></div>
               <div class="float-chip fc-sync"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg><span data-i18n="mk.float2">PC · 스마트폰에도 즉시 반영</span></div>
             </div>
           </div>
@@ -1041,15 +1042,15 @@
 
         <div class="group-head" data-app-group="live">
           <h3 data-i18n="apps.g1">지금 운영 중</h3>
-          <span class="group-count" data-i18n="apps.g1b">2개 서비스</span>
+          <span class="group-count" data-i18n="apps.g1b">1개 서비스</span>
         </div>
         <div class="apps-grid" data-app-grid="live">
           <article class="app-card">
             <div class="app-visual tone-academy" aria-hidden="true">
               <div class="mini-ui">
                 <div class="mu-head"><b data-i18n="apps.academy.mk">12월 수강료 정산</b><span class="mu-pill green" data-i18n="apps.academy.mkp">A4 PDF</span></div>
-                <div class="mu-row"><span data-i18n="apps.academy.mr1">초6 수학반 · 8명</span><b>₩1,680,000</b></div>
-                <div class="mu-row"><span data-i18n="apps.academy.mr2">중1 과학반 · 6명</span><b>₩1,260,000</b></div>
+                <div class="mu-row"><span data-i18n="apps.academy.mr1">초6 수학반 · 8명</span><b data-i18n="apps.academy.mr1v">₩1,680,000</b></div>
+                <div class="mu-row"><span data-i18n="apps.academy.mr2">중1 과학반 · 6명</span><b data-i18n="apps.academy.mr2v">₩1,260,000</b></div>
                 <div class="mu-row"><span data-i18n="apps.academy.mr3">고1 수학반 · 5명</span><span class="mu-pill amber" data-i18n="apps.academy.mr3s">2명 미납</span></div>
               </div>
             </div>
@@ -1061,34 +1062,11 @@
               <button type="button" class="app-link" data-cta-app="academy" data-cta-type="notify"><span data-i18n="apps.academy.cta">도입 문의하기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card">
-            <div class="app-visual tone-tools" aria-hidden="true">
-              <div class="mini-ui">
-                <div class="mu-head"><b data-i18n="apps.tools.mk">무료 생활 계산기 15종</b><span class="mu-pill gray">100% FREE</span></div>
-                <div class="mu-calcs">
-                  <span class="mu-calc"><i></i><span data-i18n="apps.tools.mc1">연봉 실수령</span></span>
-                  <span class="mu-calc"><i></i><span data-i18n="apps.tools.mc2">연말정산</span></span>
-                  <span class="mu-calc"><i></i><span data-i18n="apps.tools.mc3">자동차세</span></span>
-                  <span class="mu-calc"><i></i><span data-i18n="apps.tools.mc4">알뜰폰</span></span>
-                  <span class="mu-calc"><i></i><span data-i18n="apps.tools.mc5">전기요금</span></span>
-                  <span class="mu-calc"><i></i><span data-i18n="apps.tools.mc6">직구 관세</span></span>
-                </div>
-              </div>
-            </div>
-            <div class="app-body">
-              <div class="app-meta"><span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.live">운영 중</span></span><span class="pill pill-soft" data-i18n="apps.free">무료</span></div>
-              <h4 data-i18n="apps.tools.t">꿀템 무료 웹도구 15종</h4>
-              <p data-i18n="apps.tools.d">연봉 실수령액·연말정산·자동차세까지, 일상 계산기 15종을 11개 언어로 무료.</p>
-              <ul class="chips"><li data-i18n="apps.tools.c1">무료 계산기 15종</li><li data-i18n="apps.tools.c2">11개 언어</li><li data-i18n="apps.tools.c3">100% 무료</li></ul>
-              <a class="app-link" href="/" data-i18n-href="apps.tools.href"><span data-i18n="apps.tools.cta">무료 도구 보러 가기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
         </div>
 
         <div class="group-head mt" data-app-group="squad">
-          <h3 data-i18n="apps.g2">전문앱1 · 선발대</h3>
-          <span class="group-count indigo" data-i18n="apps.g2b">22개 업종 · 22호 라이브</span>
+          <h3 data-i18n="apps.g2">업종별 관리앱</h3>
+          <span class="group-count indigo" data-i18n="apps.g2b">22개 업종 · 22개 앱</span>
         </div>
         <div class="apps-grid soon" data-app-grid="squad">
           <article class="app-card soon-card" data-app="laundry" data-app-href="https://kkultem.github.io/apps/laundry/">
@@ -1127,7 +1105,7 @@
           <article class="app-card soon-card" data-app="pet" data-app-href="https://kkultem.github.io/apps/pet/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-paw"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.pet.live">4호 라이브</span></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.pet.live">무료 체험 라이브</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.pet.t">펫케어 OS</h4>
@@ -1138,7 +1116,7 @@
           <article class="app-card soon-card" data-app="field" data-app-href="https://kkultem.github.io/apps/field/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.field.live">5호 라이브</span></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.field.live">무료 체험 라이브</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.field.t">출장설비 OS</h4>
@@ -1149,7 +1127,7 @@
           <article class="app-card soon-card" data-app="fitness" data-app-href="https://kkultem.github.io/apps/fitness/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-yoga"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.fitness.live">6호 라이브</span></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.fitness.live">무료 체험 라이브</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.fitness.t">필라테스·PT OS</h4>
@@ -1160,7 +1138,7 @@
           <article class="app-card soon-card" data-app="flower" data-app-href="https://kkultem.github.io/apps/flower/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.flower.live">7호 라이브</span></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.flower.live">무료 체험 라이브</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.flower.t">꽃집·케이크 OS</h4>
@@ -1171,7 +1149,7 @@
           <article class="app-card soon-card" data-app="photo" data-app-href="https://kkultem.github.io/apps/photo/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.photo.live">8호 라이브</span></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.photo.live">무료 체험 라이브</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.photo.t">사진관 OS</h4>
@@ -1182,7 +1160,7 @@
           <article class="app-card soon-card" data-app="stay" data-app-href="https://kkultem.github.io/apps/stay/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.stay.live">9호 라이브</span></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.stay.live">무료 체험 라이브</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.stay.t">숙소 OS</h4>
@@ -1348,7 +1326,7 @@
         <div class="page-head center">
           <p class="eyebrow" data-i18n="pricing.eyebrow">PRICING</p>
           <h2 class="h2" data-i18n="pricing.h2">가격은 가볍게, 앱은 알차게.</h2>
-          <p class="sec-lead" data-i18n="pricing.lead">저렴한 이용료 — 커피 한 잔 값이면 매일 쓰는 가게 앱 하나.</p>
+          <p class="sec-lead" data-i18n="pricing.lead">매일 쓰는 가게 앱 하나, 부담 없는 한 가지 요금.</p>
           <div class="pricing-early">
             <span class="early-pill"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="pricing.earlyBadge">초기 도입 매장 모집 중</span></span>
             <p data-i18n="pricing.earlyNote">고객님의 상황에 맞게 바로 맞춰드립니다 · 월 ₩3,900</p>
@@ -1357,7 +1335,7 @@
         <div class="price-grid">
           <div class="price-card">
             <div class="price-top"><span class="price-name" data-i18n="pricing.p1n">7일 무료 체험</span><span class="price-tag" data-i18n="pricing.p1tag">카드 등록 없음</span></div>
-            <div class="price-amount"><strong>₩0</strong><span data-i18n="pricing.p1per">/ 7일</span></div>
+            <div class="price-amount"><strong data-i18n="pricing.p1v">₩0</strong><span data-i18n="pricing.p1per">/ 7일</span></div>
             <p class="price-alt" data-i18n="pricing.p1alt">해외 $0 · 카드 등록 없음</p>
             <p class="price-desc" data-i18n="pricing.p1d">먼저 써보고 결정하세요. 마음에 들면 그때 구독하면 돼요.</p>
             <ul class="price-feats">
@@ -1369,8 +1347,8 @@
           </div>
 
           <div class="price-card featured">
-            <div class="price-top"><span class="price-name" data-i18n="pricing.p2n">월 구독 · 단일 앱 올인원</span><span class="price-tag indigo" data-i18n="pricing.p2badge">저렴한 이용료</span></div>
-            <div class="price-amount"><strong>₩3,900</strong><span data-i18n="pricing.p2per">/ 월</span></div>
+            <div class="price-top"><span class="price-name" data-i18n="pricing.p2n">월 구독 · 단일 앱 올인원</span><span class="price-tag indigo" data-i18n="pricing.p2badge">커피 한 잔 값</span></div>
+            <div class="price-amount"><strong data-i18n="pricing.p2v">₩3,900</strong><span data-i18n="pricing.p2per">/ 월</span></div>
             <p class="price-alt" data-i18n="pricing.p2alt">해외 $2.9 / 월 · 연 $29</p>
             <p class="price-desc" data-i18n="pricing.p2d">앱 하나의 모든 기능을 담은 올인원. 기존 업종 SaaS(월 4~10만 원대)와 같은 핵심을 훨씬 가볍게.</p>
             <ul class="price-feats">
@@ -1379,7 +1357,7 @@
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pricing.p2f3">언제든 해지</span></li>
             </ul>
             <span class="price-annual" data-i18n="pricing.p2annual">연 결제 ₩39,000 (2개월 무료) · 해외 $29 / 년</span>
-            <button type="button" class="btn btn-indigo btn-block" data-cta-app="general" data-cta-type="notify" data-i18n="pricing.p2c">7일 무료로 써보기</button>
+            <button type="button" class="btn btn-indigo btn-block" data-cta-type="subscribe" data-i18n="pricing.p2c">월 구독 신청하기</button>
           </div>
 
           <div class="price-card">
@@ -1395,7 +1373,7 @@
             <button type="button" class="btn btn-ghost btn-block" data-cta-app="custom" data-cta-type="custom" data-i18n="pricing.p3c">커스텀 상담 남기기</button>
           </div>
         </div>
-        <p class="price-foot" data-i18n-html="pricing.foot"><strong>저렴한 이용료, 진심입니다.</strong> 기존 업종 SaaS는 보통 월 4만~10만 원대예요. KKULTEM은 꼭 필요한 기능을 월 ₩3,900에 담았어요. 해외는 $2.9/월, 연 $29예요.</p>
+        <p class="price-foot" data-i18n-html="pricing.foot"><strong>필요한 핵심만 담았습니다.</strong> 기존 업종 SaaS는 보통 월 4만~10만 원대예요. KKULTEM은 매일 꼭 쓰는 기능만 추려 월 ₩3,900에 담았어요. 해외는 $2.9/월, 연 $29예요.</p>
 
         <div class="chan-card">
           <div>
@@ -1453,7 +1431,7 @@
               <form id="cbForm" novalidate>
                 <div class="field">
                   <label for="cbIndustry" data-i18n="sup.cbIndustry">업종</label>
-                  <input class="input" type="text" id="cbIndustry" name="industry" maxlength="80" autocomplete="organization" placeholder="예) 꽃집 · 베이커리 · 필라테스" data-i18n-placeholder="sup.cbIndustryP">
+                  <input class="input" type="text" id="cbIndustry" name="industry" maxlength="80" autocomplete="organization" placeholder="예) 철물점 · 정육점 · 키즈카페" data-i18n-placeholder="sup.cbIndustryP">
                 </div>
                 <div class="field">
                   <label for="cbFeature" data-i18n="sup.cbFeature">원하는 기능</label>
@@ -1461,18 +1439,19 @@
                 </div>
                 <div class="fb-row">
                   <div class="field">
-                    <label for="cbContact" data-i18n="sup.cbContact">연락처 (선택)</label>
-                    <input class="input" type="text" id="cbContact" name="contact" maxlength="120" autocomplete="tel" placeholder="전화번호 · 카카오톡 ID 등">
+                    <label for="cbContact" data-i18n="sup.cbContact">연락처</label>
+                    <input class="input" type="text" id="cbContact" name="contact" maxlength="120" autocomplete="tel" placeholder="전화번호 · 카카오톡 ID 등" data-i18n-placeholder="sup.cbContactP">
                   </div>
                   <div class="field">
-                    <label for="cbEmail" data-i18n="sup.cbEmail">이메일 (선택)</label>
+                    <label for="cbEmail" data-i18n="sup.cbEmail">이메일</label>
                     <input class="input" type="email" id="cbEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
                   </div>
                 </div>
+                <p class="fb-hint" data-i18n="sup.cbReachHint">연락처 또는 이메일 중 하나는 꼭 적어 주세요 — 답장드릴 곳이 필요해요.</p>
                 <div class="fb-row">
                   <div class="field">
                     <label for="cbName" data-i18n="sup.cbName">이름 · 상호 (선택)</label>
-                    <input class="input" type="text" id="cbName" name="name" maxlength="60" autocomplete="name" placeholder="예) 홍길동 · ○○꽃집">
+                    <input class="input" type="text" id="cbName" name="name" maxlength="60" autocomplete="name" placeholder="예) 홍길동 · ○○철물점" data-i18n-placeholder="sup.cbNameP">
                   </div>
                   <div class="field">
                     <label for="cbMemo" data-i18n="sup.cbMemo">메모 (선택)</label>
@@ -1524,7 +1503,23 @@
                     <option value="beauty" data-i18n="sup.feOptBeauty">뷰티샵 OS</option>
                     <option value="pet" data-i18n="sup.feOptPet">펫케어 OS</option>
                     <option value="field" data-i18n="sup.feOptField">출장설비 OS</option>
-                    <option value="martial" data-i18n="sup.feOptMartial">격투기 · PT 도장 OS</option>
+                    <option value="fitness" data-i18n="sup.feOptFitness">필라테스·PT OS</option>
+                    <option value="flower" data-i18n="sup.feOptFlower">꽃집·케이크 OS</option>
+                    <option value="photo" data-i18n="sup.feOptPhoto">사진관 OS</option>
+                    <option value="stay" data-i18n="sup.feOptStay">숙소 OS</option>
+                    <option value="tutor" data-i18n="sup.feOptTutor">교습소 OS</option>
+                    <option value="cafe" data-i18n="sup.feOptCafe">카페·식당 OS</option>
+                    <option value="hair" data-i18n="sup.feOptHair">미용실 OS</option>
+                    <option value="repair" data-i18n="sup.feOptRepair">수리점 OS</option>
+                    <option value="space" data-i18n="sup.feOptSpace">공간대여 OS</option>
+                    <option value="workshop" data-i18n="sup.feOptWorkshop">공방 OS</option>
+                    <option value="rental" data-i18n="sup.feOptRental">렌탈샵 OS</option>
+                    <option value="bike" data-i18n="sup.feOptBike">자전거샵 OS</option>
+                    <option value="dojo" data-i18n="sup.feOptDojo">도장 OS</option>
+                    <option value="property" data-i18n="sup.feOptProperty">부동산 관리 OS</option>
+                    <option value="seller" data-i18n="sup.feOptSeller">셀러 OS</option>
+                    <option value="agency" data-i18n="sup.feOptAgency">영상 에이전시 OS</option>
+                    <option value="optical" data-i18n="sup.feOptOptical">안경원·기공랩 OS</option>
                     <option value="tools" data-i18n="sup.feOptTools">꿀템 무료 웹도구</option>
                     <option value="custom" data-i18n="sup.feOptCustom">기타 · 직접 입력</option>
                   </select>
@@ -1704,11 +1699,11 @@
         </div>
         <p class="footer-tagline" data-i18n="footer.tagline">현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.</p>
       </div>
-      <nav class="footer-links" aria-label="바로가기">
+      <nav class="footer-links" aria-label="바로가기" data-i18n-aria="footer.linksAria">
         <a href="#apps" data-tab-link="apps" data-i18n="nav.tabApps">앱 목록</a>
         <a href="#pricing" data-tab-link="pricing" data-i18n="nav.tabPricing">요금</a>
         <a href="#feedback" data-tab-link="feedback" data-i18n="nav.tabFeedback">고객센터</a>
-        <a href="/" data-i18n="footer.tools">꿀템 무료 웹도구 15종</a>
+        <a href="/" data-i18n="footer.tools">꿀템 무료 웹도구</a>
         <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>
       </nav>
     </div>
@@ -1746,9 +1741,9 @@
       </button>
     </div>
     <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
-    <div class="chat-quick" id="chatQuick" aria-label="자주 묻는 질문"></div>
+    <div class="chat-quick" id="chatQuick" aria-label="자주 묻는 질문" data-i18n-aria="chat.quickAria"></div>
     <form class="chat-form" id="chatForm" autocomplete="off">
-      <input class="chat-input" id="chatInput" type="text" maxlength="300" placeholder="궁금한 점을 적어 주세요…" data-i18n-placeholder="chat.placeholder" aria-label="메시지 입력">
+      <input class="chat-input" id="chatInput" type="text" maxlength="300" placeholder="궁금한 점을 적어 주세요…" data-i18n-placeholder="chat.placeholder" aria-label="메시지 입력" data-i18n-aria="chat.inputAria">
       <button type="submit" class="chat-send" id="chatSend" aria-label="보내기" data-i18n-aria="chat.sendAria">
         <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>
       </button>
@@ -2022,16 +2017,16 @@
         'hero.sub': 'PC·스마트폰 실시간 동기화 · 7일 무료 체험 · 월 ₩3,900 ($2.9)',
         'hero.lead': '수첩·종이 접수증·엑셀 대신, 카운터 태블릿 한 대로 접수·고객·결제·정산 PDF까지. 설치 없이 링크 하나로 열려요.',
         'hero.cta1': '앱 둘러보기', 'hero.cta2': '고객센터',
-        'hero.b1': '카드 등록 없는 7일 무료', 'hero.b2': '월 ₩3,900 ($2.9) 저렴한 이용료', 'hero.b3': '말씀하신 개선 빠르게 반영',
+        'hero.b1': '카드 등록 없는 7일 무료', 'hero.b2': '월 ₩3,900 ($2.9) · 가격도 가볍게', 'hero.b3': '말씀하신 개선 빠르게 반영',
         'hero.earlyBadge': '초기 도입 매장 모집 중',
         'hero.earlyCopy': '고객님의 상황에 맞게 바로 맞춰드립니다. <strong>(대규모 전용 개발은 사전 협의 후 진행)</strong>',
         'pricing.earlyBadge': '초기 도입 매장 모집 중',
         'pricing.earlyNote': '고객님의 상황에 맞게 바로 맞춰드립니다 · 월 ₩3,900',
         'mk.tab1': '홈', 'mk.tab2': '접수', 'mk.tab3': '정산', 'mk.user': '사장', 'mk.side1': '홈', 'mk.side2': '접수', 'mk.side3': '고객', 'mk.side4': '정산',
-        'mk.title': '오늘의 매장', 'mk.sync': '태블릿 · PC · 폰 실시간 동기화', 'mk.kpi1': '오늘 매출', 'mk.kpi1s': '어제보다 +12.4%', 'mk.kpi2': '오늘 접수', 'mk.unit': '건', 'mk.kpi2s': '완료 15건', 'mk.kpi3': '정산 대기', 'mk.kpi3s': 'PDF 준비됨',
-        'mk.chart': '이번 주 매출', 'mk.w1': '월', 'mk.w2': '화', 'mk.w3': '수', 'mk.w4': '목', 'mk.w5': '금', 'mk.w6': '토', 'mk.w7': '일', 'mk.list': '최근 접수', 'mk.live': '실시간',
+        'mk.title': '오늘의 매장', 'mk.sync': '태블릿 · PC · 폰 실시간 동기화', 'mk.kpi1': '오늘 매출', 'mk.kpi1v': '₩1,284,000', 'mk.kpi1s': '어제보다 +12.4%', 'mk.kpi2': '오늘 접수', 'mk.unit': '건', 'mk.kpi2s': '완료 15건', 'mk.kpi3': '정산 대기', 'mk.kpi3s': 'PDF 준비됨',
+        'mk.chart': '이번 주 매출', 'mk.chartv': '₩7.42M', 'mk.w1': '월', 'mk.w2': '화', 'mk.w3': '수', 'mk.w4': '목', 'mk.w5': '금', 'mk.w6': '토', 'mk.w7': '일', 'mk.list': '최근 접수', 'mk.live': '실시간',
         'mk.row1': '셔츠 3벌 · 수선', 'mk.row1s': '김*연 고객', 'mk.r1s': '작업 중', 'mk.row2': '패딩 드라이', 'mk.row2s': '이*호 고객', 'mk.r2s': '완료', 'mk.row3': '와이셔츠 5벌', 'mk.row3s': '박*민 고객', 'mk.r3s': '대기',
-        'mk.phone': '내 폰에서도 같은 화면', 'mk.float1': '/ 월 · 7일 무료 체험', 'mk.float2': 'PC · 스마트폰에도 즉시 반영',
+        'mk.phone': '내 폰에서도 같은 화면', 'mk.float1': '/ 월 · 7일 무료 체험', 'mk.pricev': '₩3,900', 'mk.float2': 'PC · 스마트폰에도 즉시 반영',
         'st.eyebrow': "WHAT'S A WEB APP", 'st.h2': '웹앱은 링크 하나면 충분합니다',
         'st.p': '앱스토어 설치도, 프로그램 설치도 없이 링크만 누르면 폰·PC·태블릿에서 바로 열리는 앱이에요. 매일 밤 수첩·카톡·엑셀로 씨름하시는 현장 사장님들의 고통을 덜어드리고자, 책상이 아니라 현장에서 직접 부딪히며 만듭니다.',
         'st.o1': '수첩·카톡·엑셀', 'st.n1': '링크 하나로 통합', 'st.o2': '월 5~10만 원 SaaS', 'st.n2': '월 ₩3,900, 7일 무료', 'st.o3': '어디에 말할지 막막', 'st.n3': '고객센터에서 맞춤 제작·수정 요청',
@@ -2049,26 +2044,23 @@
         'apps.eyebrow': 'APPS', 'apps.h2': '현장에 꼭 필요한 것만 만듭니다.', 'apps.lead': '학원, 세탁·수선, 자동차 관리, 동네 가게까지 — 반복되는 귀찮은 일만 줄여요.',
         'apps.cardDetail': '자세히 보기', 'apps.modalKw': '검색 키워드', 'apps.modalClose': '닫기',
         'meta.keywords': '세탁소, 수선샵, 세탁, 수선, 카케어, 썬팅, 세차, 광택, 뷰티, 네일, 속눈썹, 피부, 반려견 미용, 애견미용, 호텔, 유치원, 출장설비, 에어컨 청소, 집수리, 필라테스, PT, 요가, 꽃집, 플라워샵, 주문케이크, 디저트, 사진관, 셀프스튜디오, 증명사진, 펜션, 게스트하우스, 독채, 풀빌라, 교습소, 공부방, 개인레슨, 카페, 베이커리, 소형식당, 미용실, 헤어샵, 바버샵, 휴대폰 수리, 노트북 수리, 가전 수리, 스터디카페, 공유오피스, 연습실, 공간대여, 공방, 원데이클래스, 체험 스튜디오, 렌탈샵, 카메라 렌탈, 캠핑, 행사, 악기, 자전거, 전기자전거, 전동킥보드, 대여, 태권도, 무술, 격투기, 도장, 부동산 관리, 임대관리, 건물 관리, 스마트스토어, 셀러, 영상 제작, 콘텐츠 제작, 에이전시, 안경원, 치과기공, 기공랩, 광학랩, laundry, alterations, car care, tinting, wash, detailing, nails, lash, pet grooming, daycare, AC cleaning, home repair, pilates, yoga, florist, cake, photo studio, self studio, pension, guesthouse, tutoring, study room, private lesson, cafe, bakery, restaurant, hair salon, barber, phone repair, laptop repair, appliance repair, study cafe, coworking, practice room, space rental, workshop, one-day class, rental, camera, camping, event, instrument, bike, e-bike, kick scooter, taekwondo, martial arts, dojo, property, rental management, smartstore, marketplace, seller, video production, agency, optical, dental lab, KKULTEM Studio, 업종별 관리 앱, 매장 관리',
-        'apps.g1': '지금 운영 중', 'apps.g1b': '2개 서비스', 'apps.g2': '전문앱1 · 선발대', 'apps.g2b': '22개 업종 · 22호 라이브',
+        'apps.g1': '지금 운영 중', 'apps.g1b': '1개 서비스', 'apps.g2': '업종별 관리앱', 'apps.g2b': '22개 업종 · 22개 앱',
         'apps.live': '운영 중', 'apps.soonBadge': '출시 준비 중', 'apps.edu': '교육', 'apps.free': '무료', 'apps.open': '앱 보기',
         'apps.cardTrial': '7일 무료 체험 · 사전 신청', 'apps.cardSuggest': '기능 수정 요청',
         'apps.note': '찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.', 'apps.noteLink': '맞춤 제작 의뢰 →',
         'apps.searchPh': '업종·기능으로 앱 검색 (예: 세탁, 예약, PDF)', 'apps.searchAria': '앱 검색', 'apps.searchClear': '검색어 지우기', 'apps.empty': '검색 결과가 없어요.', 'apps.emptyReset': '검색 초기화', 'apps.emptyCustom': '"{q}" 맞춤 제작 의뢰 →',
-        'apps.academy.mk': '12월 수강료 정산', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': '초6 수학반 · 8명', 'apps.academy.mr2': '중1 과학반 · 6명', 'apps.academy.mr3': '고1 수학반 · 5명', 'apps.academy.mr3s': '2명 미납',
+        'apps.academy.mk': '12월 수강료 정산', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': '초6 수학반 · 8명', 'apps.academy.mr1v': '₩1,680,000', 'apps.academy.mr2': '중1 과학반 · 6명', 'apps.academy.mr2v': '₩1,260,000', 'apps.academy.mr3': '고1 수학반 · 5명', 'apps.academy.mr3s': '2명 미납',
         'apps.academy.t': '학원 관리', 'apps.academy.d': '수강료·출결·교재비를 한 화면에서. 월별 정산서는 A4 PDF로 바로.',
         'apps.academy.c1': '수강료 관리', 'apps.academy.c2': '출결 체크', 'apps.academy.c3': 'A4 PDF 정산서', 'apps.academy.cta': '도입 문의하기',
-        'apps.tools.mk': '무료 생활 계산기 15종', 'apps.tools.mc1': '연봉 실수령', 'apps.tools.mc2': '연말정산', 'apps.tools.mc3': '자동차세', 'apps.tools.mc4': '알뜰폰', 'apps.tools.mc5': '전기요금', 'apps.tools.mc6': '직구 관세',
-        'apps.tools.t': '꿀템 무료 웹도구 15종', 'apps.tools.d': '연봉 실수령액·연말정산·자동차세까지, 일상 계산기 15종을 11개 언어로 무료.',
-        'apps.tools.c1': '무료 계산기 15종', 'apps.tools.c2': '11개 언어', 'apps.tools.c3': '100% 무료', 'apps.tools.cta': '무료 도구 보러 가기', 'apps.tools.href': '/',
         'apps.laundry.t': '세탁소 OS', 'apps.laundry.s': '세탁·수선샵', 'apps.laundry.kw': '세탁소 · 수선샵', 'apps.laundry.live': '무료 체험 라이브', 'apps.laundry.open': '무료 체험 바로 열기 →', 'apps.laundry.d': '사전 손상 체크·서명 접수증, 작업 보드, 미수령 독촉 문구, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.laundry.c1': '10초 접수증·서명', 'apps.laundry.c2': '작업·출고 보드', 'apps.laundry.c3': '미수령 독촉 문구', 'apps.laundry.c4': 'A4 정산 리포트',
         'apps.carcare.t': '카케어 OS', 'apps.carcare.s': '썬팅·세차·광택', 'apps.carcare.kw': '카케어 · 썬팅 · 세차샵', 'apps.carcare.live': '무료 체험 라이브', 'apps.carcare.open': '무료 체험 바로 열기 →', 'apps.carcare.d': '6면 흠집 체크·서명 입고 확인서, 시공·출고 보드, 전자 보증서·6개월/1년 점검, 다회권, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.carcare.c1': '6면 흠집 체크맵·서명', 'apps.carcare.c2': '시공·출고 보드', 'apps.carcare.c3': '전자 보증서·점검', 'apps.carcare.c4': 'A4 정산 리포트',
         'apps.beauty.t': '뷰티샵 OS', 'apps.beauty.s': '네일·속눈썹·피부', 'apps.beauty.kw': '뷰티 · 네일 · 속눈썹샵', 'apps.beauty.live': '무료 체험 라이브', 'apps.beauty.open': '무료 체험 바로 열기 →', 'apps.beauty.d': '예약금·노쇼 관리, 시술 차트·패치테스트 동의·서명, 회원권 자동 차감·환불 계산, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.beauty.c1': '예약금·노쇼 이력', 'apps.beauty.c2': '시술 차트·동의·서명', 'apps.beauty.c3': '회원권 차감·환불 계산', 'apps.beauty.c4': 'A4 정산 리포트',
-        'apps.pet.t': '펫케어 OS', 'apps.pet.s': '미용·호텔·유치원', 'apps.pet.kw': '반려견 미용·호텔·유치원', 'apps.pet.live': '4호 라이브', 'apps.pet.open': '무료 체험 바로 열기 →', 'apps.pet.d': '예방접종 만료 경고, 입소 전 피부·엉킴 체크·동의·서명, 호텔 일지·유치원 등원/하원, 이용권 차감·환불 계산, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.pet.c1': '예방접종 만료 경고', 'apps.pet.c2': '피부·엉킴 체크·동의·서명', 'apps.pet.c3': '호텔 일지·등원/하원', 'apps.pet.c4': 'A4 정산 리포트',
-        'apps.field.t': '출장설비 OS', 'apps.field.s': '에어컨·집수리', 'apps.field.kw': '에어컨 청소·수리·집수리', 'apps.field.live': '5호 라이브', 'apps.field.open': '무료 체험 바로 열기 →', 'apps.field.d': '출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수, A4 정산까지 — 현장 폰 하나로.', 'apps.field.c1': '출동·현장 상태 보드', 'apps.field.c2': '견적·추가 작업 승인 서명', 'apps.field.c3': 'AS 보증·정기계약', 'apps.field.c4': 'A4 정산 리포트',
-        'apps.fitness.t': '필라테스·PT OS', 'apps.fitness.s': '필라테스·PT·요가', 'apps.fitness.kw': '필라테스·PT·요가·헬스·요가원', 'apps.fitness.live': '6호 라이브', 'apps.fitness.open': '무료 체험 바로 열기 →', 'apps.fitness.d': '오늘 수업·출석 보드(출석·당일취소·노쇼·대기자), 수강권·회원권(횟수권·기간권) 자동 차감과 중도해지 환불 계산기(실결제 vs 정상가·위약금 10%), 부상·체성분 차트와 전자 서명 동의서, 강사(트레이너) 수당·매출 정산 A4 리포트, 알림 문구 복사까지 — 필라테스·요가·PT·헬스 스튜디오 사장님과 강사를 위한 태블릿 앱.', 'apps.fitness.c1': '수업·출석 보드·대기자', 'apps.fitness.c2': '회원권·환불 계산기', 'apps.fitness.c3': '부상 차트·동의서 서명', 'apps.fitness.c4': '강사 수당 A4 정산',
-        'apps.flower.t': '꽃집·케이크 OS', 'apps.flower.s': '꽃집·주문케이크·디저트', 'apps.flower.kw': '꽃집·플라워샵·주문제작 케이크·디저트 공방', 'apps.flower.live': '7호 라이브', 'apps.flower.open': '무료 체험 바로 열기 →', 'apps.flower.d': '픽업·퀵·택배 타임보드(슬롯 정원·마감 경고·성수기 배지), 맞춤 주문서(레터링 큰 글씨 미리보기·알레르기·금지 소재 체크·참고 시안과 완성 검수 사진·최종 확인 전자 서명), 취소·환불 계산기(D-7·D-3·당일·제작 착수)와 예약금·미수금 관리, 기념일 고객 CRM, 원가·로스 계산기, A4 제작 지시서·정산 가로 리포트, 알림 문구 복사까지 — 꽃집·플라워샵·주문제작 케이크·디저트 공방 사장님을 위한 작업대 태블릿 앱.', 'apps.flower.c1': '픽업·배송 타임보드·슬롯 정원', 'apps.flower.c2': '레터링 미리보기·알레르기 체크', 'apps.flower.c3': '취소·환불 계산기·예약금', 'apps.flower.c4': '기념일 CRM·원가/로스·A4 정산',
-        'apps.photo.t': '사진관 OS', 'apps.photo.s': '사진관·셀프스튜디오', 'apps.photo.kw': '사진관·셀프사진관·증명사진·프로필·바프·가족사진·웨딩스냅', 'apps.photo.live': '8호 라이브', 'apps.photo.open': '무료 체험 바로 열기 →', 'apps.photo.d': '촬영·룸 예약 보드(날짜별 A룸·B룸·야외 타임슬롯·슬롯 정원·상태 원탭·인원/연장/원본구매 배지), 촬영 계약·옵션·초상권 동의서(패키지·원본 가격·보정 포함 장수·추가 보정 단가·포트폴리오 게시 동의 허용/부분허용/비동의·전자 서명·원본 보관 만료 D-day·A4 계약서), 셀렉·보정·인화 파이프라인(셀렉 마감 D-day 경고·보정 차수 1차/2차/최종·초과 장수 자동 계산·앨범/액자 발주·입고·수령 체크), 취소·환불 계산기(D-14·D-7·D-3·D-1·당일·촬영 착수)와 계약금·미수금 관리, 카/앱/입/현 정산 A4 가로 리포트·작가/제휴 정산, 알림 문구 7종 원클릭 복사까지 — 사진관·셀프스튜디오 사장님을 위한 태블릿 앱.', 'apps.photo.c1': '촬영·룸 예약 보드', 'apps.photo.c2': '계약·초상권 동의 서명', 'apps.photo.c3': '셀렉·보정·인화 파이프라인', 'apps.photo.c4': '추가금·작가/제휴 정산 A4',
-        'apps.stay.t': '숙소 OS', 'apps.stay.s': '펜션·게스트하우스·독채', 'apps.stay.kw': '펜션·독채·풀빌라·게스트하우스·에어비앤비·민박·농어촌민박·바비큐펜션', 'apps.stay.live': '9호 라이브', 'apps.stay.open': '무료 체험 바로 열기 →', 'apps.stay.d': '객실·예약 보드(날짜×객실 오버부킹 경고·채널 배지·7일 현황·상태 원탭), 체크인·옵션·점검 동의서(기준 인원 초과·추가 인원 자동 요금·바베큐·불멍·미온수풀·반려견·얼리체크인·레이트체크아웃·보증금 수취/반환·입실 전/퇴실 후 점검 사진·금연·소음·기물 파손 전자 서명·A4 입실 안내서), 청소·시설 점검 보드(침구·수건·어메니티·냉장고·바베큐 그릴·보일러·잠금 체크리스트), 취소·환불 계산기(성수기/비수기·주말/평일·천재지변·숙소 귀책·A4 확인서), 카/앱/입/현 정산·플랫폼 수수료·청소비 A4 가로 리포트, 알림 문구 6종 원클릭 복사까지 — 펜션·게스트하우스·독채·풀빌라·에어비앤비 호스트 사장님을 위한 예약·체크인·객실관리 앱.', 'apps.stay.c1': '객실·예약 보드·오버부킹 경고', 'apps.stay.c2': '체크인·옵션·점검 사진·서명', 'apps.stay.c3': '청소·시설 체크리스트', 'apps.stay.c4': '환불 계산·플랫폼 수수료 정산',
+        'apps.pet.t': '펫케어 OS', 'apps.pet.s': '미용·호텔·유치원', 'apps.pet.kw': '반려견 미용·호텔·유치원', 'apps.pet.live': '무료 체험 라이브', 'apps.pet.open': '무료 체험 바로 열기 →', 'apps.pet.d': '예방접종 만료 경고, 입소 전 피부·엉킴 체크·동의·서명, 호텔 일지·유치원 등원/하원, 이용권 차감·환불 계산, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.pet.c1': '예방접종 만료 경고', 'apps.pet.c2': '피부·엉킴 체크·동의·서명', 'apps.pet.c3': '호텔 일지·등원/하원', 'apps.pet.c4': 'A4 정산 리포트',
+        'apps.field.t': '출장설비 OS', 'apps.field.s': '에어컨·집수리', 'apps.field.kw': '에어컨 청소·수리·집수리', 'apps.field.live': '무료 체험 라이브', 'apps.field.open': '무료 체험 바로 열기 →', 'apps.field.d': '출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수, A4 정산까지 — 현장 폰 하나로.', 'apps.field.c1': '출동·현장 상태 보드', 'apps.field.c2': '견적·추가 작업 승인 서명', 'apps.field.c3': 'AS 보증·정기계약', 'apps.field.c4': 'A4 정산 리포트',
+        'apps.fitness.t': '필라테스·PT OS', 'apps.fitness.s': '필라테스·PT·요가', 'apps.fitness.kw': '필라테스·PT·요가·헬스·요가원', 'apps.fitness.live': '무료 체험 라이브', 'apps.fitness.open': '무료 체험 바로 열기 →', 'apps.fitness.d': '오늘 수업·출석 보드(출석·당일취소·노쇼·대기자), 수강권·회원권(횟수권·기간권) 자동 차감과 중도해지 환불 계산기(실결제 vs 정상가·위약금 10%), 부상·체성분 차트와 전자 서명 동의서, 강사(트레이너) 수당·매출 정산 A4 리포트, 알림 문구 복사까지 — 필라테스·요가·PT·헬스 스튜디오 사장님과 강사를 위한 태블릿 앱.', 'apps.fitness.c1': '수업·출석 보드·대기자', 'apps.fitness.c2': '회원권·환불 계산기', 'apps.fitness.c3': '부상 차트·동의서 서명', 'apps.fitness.c4': '강사 수당 A4 정산',
+        'apps.flower.t': '꽃집·케이크 OS', 'apps.flower.s': '꽃집·주문케이크·디저트', 'apps.flower.kw': '꽃집·플라워샵·주문제작 케이크·디저트 공방', 'apps.flower.live': '무료 체험 라이브', 'apps.flower.open': '무료 체험 바로 열기 →', 'apps.flower.d': '픽업·퀵·택배 타임보드(슬롯 정원·마감 경고·성수기 배지), 맞춤 주문서(레터링 큰 글씨 미리보기·알레르기·금지 소재 체크·참고 시안과 완성 검수 사진·최종 확인 전자 서명), 취소·환불 계산기(D-7·D-3·당일·제작 착수)와 예약금·미수금 관리, 기념일 고객 CRM, 원가·로스 계산기, A4 제작 지시서·정산 가로 리포트, 알림 문구 복사까지 — 꽃집·플라워샵·주문제작 케이크·디저트 공방 사장님을 위한 작업대 태블릿 앱.', 'apps.flower.c1': '픽업·배송 타임보드·슬롯 정원', 'apps.flower.c2': '레터링 미리보기·알레르기 체크', 'apps.flower.c3': '취소·환불 계산기·예약금', 'apps.flower.c4': '기념일 CRM·원가/로스·A4 정산',
+        'apps.photo.t': '사진관 OS', 'apps.photo.s': '사진관·셀프스튜디오', 'apps.photo.kw': '사진관·셀프사진관·증명사진·프로필·바프·가족사진·웨딩스냅', 'apps.photo.live': '무료 체험 라이브', 'apps.photo.open': '무료 체험 바로 열기 →', 'apps.photo.d': '촬영·룸 예약 보드(날짜별 A룸·B룸·야외 타임슬롯·슬롯 정원·상태 원탭·인원/연장/원본구매 배지), 촬영 계약·옵션·초상권 동의서(패키지·원본 가격·보정 포함 장수·추가 보정 단가·포트폴리오 게시 동의 허용/부분허용/비동의·전자 서명·원본 보관 만료 D-day·A4 계약서), 셀렉·보정·인화 파이프라인(셀렉 마감 D-day 경고·보정 차수 1차/2차/최종·초과 장수 자동 계산·앨범/액자 발주·입고·수령 체크), 취소·환불 계산기(D-14·D-7·D-3·D-1·당일·촬영 착수)와 계약금·미수금 관리, 카/앱/입/현 정산 A4 가로 리포트·작가/제휴 정산, 알림 문구 7종 원클릭 복사까지 — 사진관·셀프스튜디오 사장님을 위한 태블릿 앱.', 'apps.photo.c1': '촬영·룸 예약 보드', 'apps.photo.c2': '계약·초상권 동의 서명', 'apps.photo.c3': '셀렉·보정·인화 파이프라인', 'apps.photo.c4': '추가금·작가/제휴 정산 A4',
+        'apps.stay.t': '숙소 OS', 'apps.stay.s': '펜션·게스트하우스·독채', 'apps.stay.kw': '펜션·독채·풀빌라·게스트하우스·에어비앤비·민박·농어촌민박·바비큐펜션', 'apps.stay.live': '무료 체험 라이브', 'apps.stay.open': '무료 체험 바로 열기 →', 'apps.stay.d': '객실·예약 보드(날짜×객실 오버부킹 경고·채널 배지·7일 현황·상태 원탭), 체크인·옵션·점검 동의서(기준 인원 초과·추가 인원 자동 요금·바베큐·불멍·미온수풀·반려견·얼리체크인·레이트체크아웃·보증금 수취/반환·입실 전/퇴실 후 점검 사진·금연·소음·기물 파손 전자 서명·A4 입실 안내서), 청소·시설 점검 보드(침구·수건·어메니티·냉장고·바베큐 그릴·보일러·잠금 체크리스트), 취소·환불 계산기(성수기/비수기·주말/평일·천재지변·숙소 귀책·A4 확인서), 카/앱/입/현 정산·플랫폼 수수료·청소비 A4 가로 리포트, 알림 문구 6종 원클릭 복사까지 — 펜션·게스트하우스·독채·풀빌라·에어비앤비 호스트 사장님을 위한 예약·체크인·객실관리 앱.', 'apps.stay.c1': '객실·예약 보드·오버부킹 경고', 'apps.stay.c2': '체크인·옵션·점검 사진·서명', 'apps.stay.c3': '청소·시설 체크리스트', 'apps.stay.c4': '환불 계산·플랫폼 수수료 정산',
         'apps.tutor.t': '교습소 OS', 'apps.tutor.s': '교습소·공부방·개인레슨', 'apps.tutor.kw': '교습소, 공부방, 과외, 개인레슨, 피아노, 미술, 영어, 수학, 교습비, 보강, tutor, lesson, study, academy, music, coaching', 'apps.tutor.live': '무료 체험 라이브', 'apps.tutor.open': '무료 체험 바로 열기 →', 'apps.tutor.d': '오늘 수업·출결 보드(출석·지각·당일결석·사전결석·보강완료·선생님휴강 원탭, 보강 대기 카운터·보강 잡기·회차/진도 메모), 수강생·수업일지·상담 카드(과목·레벨·학부모 연락처·주간 시간표·형제 할인·교재 목록·진도·과제·다음 시간 준비물·A4 수업 리포트·상담·체험 대기), 교습비 청구·환불 계산기(월 회비·회차권·교재비·재료비·형제 할인·미납·학원법 시행령 별표 4 교습비 반환 기준 자동 계산·A4 반환 확인서·현금영수증 10만 원 이상 발행 체크), 카/앱/입/현 정산·현금영수증 미발행 경고·A4 가로 월 리포트, 알림 문구 7종 원클릭 복사까지 — 교습소·공부방·과외·피아노·미술·영어·수학 개인레슨 선생님을 위한 수업·출결·교습비 관리 앱.', 'apps.tutor.c1': '오늘 수업·출결·보강 보드', 'apps.tutor.c2': '수강생·수업일지·A4 리포트', 'apps.tutor.c3': '교습비 청구·현금영수증 체크', 'apps.tutor.c4': '학원법 별표4 환불·정산 리포트',
         'apps.cafe.t': '카페·식당 OS', 'apps.cafe.s': '카페·베이커리·소형식당', 'apps.cafe.kw': '카페, 커피, 베이커리, 식당, 디저트, 로스터리, 배달, 알바, 주휴수당, 소비기한, 원가, 마진, cafe, coffee, bakery, restaurant, barista, delivery, payroll', 'apps.cafe.live': '무료 체험 라이브', 'apps.cafe.open': '무료 체험 바로 열기 →', 'apps.cafe.d': '오늘 체크 보드(오픈·미들·마감 위생 체크리스트, 냉장 0~10℃·냉동 -18℃ 이하·온장 60℃ 이상 온도 이탈 경고, 단체 픽업 카드), 메뉴 원가·배달 마진 계산기(재료·포장재·로스율·채널별 수수료와 배달비 반영 순마진·권장 판매가·메뉴 비교표), 알바 시프트·주휴수당·급여 계산기(주 15시간 이상 자동 판정, 야간·연장 가산, A4 급여명세서), 재고·소비기한 D-day 경고·안전재고 자동 발주·폐기 로스, 일일 마감 시재·정산(카/앱/입/현 + 배달 수수료·과부족 자동 계산·A4 가로 월 리포트), 단체 주문·알림 문구 원클릭 복사까지 — 카페·베이커리·소형식당 사장님을 위한 매장 운영 앱.', 'apps.cafe.c1': '오늘 체크·온도 이탈 경고', 'apps.cafe.c2': '메뉴 원가·배달 마진', 'apps.cafe.c3': '알바 주휴수당·A4 급여명세서', 'apps.cafe.c4': '재고 소비기한·시재 정산', 'apps.hair.t': '미용실 OS', 'apps.hair.s': '미용실·헤어·바버샵', 'apps.hair.kw': '미용실, 헤어샵, 헤어살롱, 바버샵, 이발소, 염색, 펌, 탈색, 클리닉, 디자이너, 예약, 정액권, 선불권, 환불, 인센티브, 정산, 약제, 레시피, 동의서, hair, salon, barber, stylist, color, perm, bleach, booking, prepaid, commission', 'apps.hair.live': '무료 체험 라이브', 'apps.hair.open': '무료 체험 바로 열기 →', 'apps.hair.d': '디자이너별 예약 타임보드(날짜×디자이너, 상태 원탭, 지명·기장추가·알레르기·손상모 배지, 겹침 경고), 시술 차트·약제 레시피·전자 서명 동의서(모발 상태 배지 6종, 약제명·산화제·비율·방치 시간, 기장추가·옵션 사전 견적, A4 동의서·영수증), 정액권·횟수권·중도해지 환불 계산기(실결제 환산 vs 정상가 차감·위약금 10%·A4 환불 확인서), 디자이너 인센티브·약제비·3.3% 원천징수 정산(카/앱/입/현 시재·A4 가로 월 리포트), 알림 문구 5종 원클릭 복사 — 미용실·헤어살롱·바버샵 원장님과 디자이너를 위한 운영 앱.', 'apps.hair.c1': '디자이너 예약 타임보드', 'apps.hair.c2': '차트·약제 레시피·서명 동의서', 'apps.hair.c3': '정액권·환불 계산·A4 확인서', 'apps.hair.c4': '인센티브·원천징수·A4 가로 정산', 'apps.repair.t': '수리점 OS', 'apps.repair.s': '휴대폰·노트북·가전', 'apps.repair.kw': '휴대폰, 아이폰, 갤럭시, 노트북, 컴퓨터, PC, 액정, 배터리, 충전, 침수, 가전, 수리점, AS, 보증, 견적, repair, phone, laptop, computer, screen, battery, electronics', 'apps.repair.live': '무료 체험 라이브', 'apps.repair.open': '무료 체험 바로 열기 →', 'apps.repair.d': '접수·수리 현황 보드(상태 원탭, 시리얼/IMEI 검색, 긴급·데이터주의·추가승인대기·보증재수리 배지), 수리 접수증·입고 전 12항목 체크·입고/출고 사진·데이터 손실 면책 전자 서명 동의서(A4 접수증·출고 확인서), 견적·추가 승인·부품 재고(정품/호환/리퍼·RMA), AS 보증 D-day·미수령 14/30/60/90일 경고·보관료, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 7종 원클릭 복사 — 수리점 사장님과 기사님을 위한 운영 앱.', 'apps.repair.c1': '접수·수리 보드 상태 원탭', 'apps.repair.c2': '12항목 점검·사진·서명 접수증', 'apps.repair.c3': '견적·추가 승인·부품 재고·RMA', 'apps.repair.c4': '보증 D-day·미수령 경고·A4 정산', 'apps.space.t': '공간대여 OS', 'apps.space.s': '스터디카페·공유오피스·연습실', 'apps.space.kw': '스터디카페, 독서실, 공유오피스, 회의실, 연습실, 합주실, 공간대여, 지정석, 사물함, 정기권, 시간권, 보증금, 환불, 분실물, study, coworking, office, rehearsal, meeting, space, locker', 'apps.space.live': '무료 체험 라이브', 'apps.space.open': '무료 체험 바로 열기 →', 'apps.space.d': '공간·좌석 현황 보드(예약→입실→이용중→퇴실점검→정리완료→만료임박→미납→취소·노쇼 상태 원탭, 공간유형 필터, 보증금·장비대여·민원주의·노쇼이력 배지), 예약·입퇴실 점검 8항목·사진·이용·소음·파손 배상 약관 전자 서명 동의서(A4 이용 확인서·영수증), 정기권·시간권·지정석·사물함 만료 D-day·소비자분쟁해결기준(2025-14 스터디카페업) 중도해지 환불 계산기·A4 환불 확인서, 보증금 예치/반환/차감·분실물·방치물 보관 D-day·처분 기준일 경고, 카/앱/입/현 정산(A4 가로 월 정산 리포트), 알림 문구 6종 원클릭 복사 — 스터디카페·공유오피스·연습실 운영자를 위한 공간대여 운영 앱.', 'apps.space.c1': '공간·좌석 보드 상태 원탭', 'apps.space.c2': '입퇴실 8항목 점검·서명 확인서', 'apps.space.c3': '정기권 만료·환불 계산·A4 확인서', 'apps.space.c4': '보증금·분실물 D-day·A4 정산',
         'apps.workshop.t': '공방 OS', 'apps.workshop.s': '원데이클래스·체험 스튜디오', 'apps.workshop.kw': '공방, 원데이클래스, 도자기, 가죽, 향수, 캔들, 터프팅, 베이킹, 목공, 체험, 출강, 정규반, 키즈, 기업 출강, 사진, 수령, 가마, 소성, workshop, class, pottery, ceramic, candle, craft, studio, leather, perfume, tufting, woodworking, baking', 'apps.workshop.live': '무료 체험 라이브', 'apps.workshop.open': '무료 체험 바로 열기 →', 'apps.workshop.d': '수업 보드(회차별 정원·잔여석, 예약→입금확인→참여완료→후작업중→수령대기→수령완료→취소·노쇼 상태 원탭, 알레르기·초보·미성년·단체·노쇼이력 배지), 예약·작품 수령·안전 동의서(안전·알레르기·작품 파손/미수령 동의 + 전자 서명, 작품 사진 900px, 후작업 7단계 추적, 미수령 D-day·처분 기준일 경고, A4 예약·수령 확인서), 다회권·정규반 만료 D-day·취소 시점별(D-7/D-3/D-1/당일) 위약금·재료비 공제 환불 계산기·중도해지 3안 비교·A4 환불 확인서, 클래스 원가·채널별 플랫폼 순마진·재료 안전재고 경고, 카/앱/입/현 정산(A4 가로 월 정산 리포트), 알림 문구 8종 원클릭 복사 — 공방·원데이클래스·체험 스튜디오 운영자를 위한 운영 앱.', 'apps.workshop.c1': '수업 보드 회차 정원·잔여석 원탭', 'apps.workshop.c2': '안전 서명·작품 사진·후작업 7단계', 'apps.workshop.c3': '취소 시점별·중도해지 환불 계산·A4', 'apps.workshop.c4': '채널별 순마진·재고·A4 가로 정산',
@@ -2085,15 +2077,15 @@
         'apps.optical.t': '안경원·기공랩 OS', 'apps.optical.s': '안경원·치과기공', 'apps.optical.kw': '안경원, 안경, 안경사, 검안, 시력검사, 도수, 난시, AXIS, PD, 누진, 렌즈, 프레임, 안경테, 콘택트렌즈, 원데이, 로트, 유효기간, 치과기공, 치과기공소, 기공소, 광학랩, 보철, 크라운, 브리지, 지르코니아, ZR, e.max, 쉐이드, 치식, 의뢰서, 재제작, 보증, 환불, 선금, 취소, 현금영수증, 무기명, RMA, 발주, 재고, 정산, optical, optician, eyewear, glasses, contact lens, prescription, rx, dental lab, crown, zirconia, warranty, refund, cash receipt, inventory', 'apps.optical.live': '무료 체험 라이브', 'apps.optical.open': '무료 체험 바로 열기 →', 'apps.optical.d': '동네 안경원·치과기공소·광학랩을 위한 오늘 작업 보드(접수→검안→가공/발주→검수→수령 대기→완료→보류/취소 원탭, 구분 칩 4종, 납기임박·미수금·오류확인·재제작 배지, KPI 5종), 처방·의뢰서 카드(우/좌 SPH·CYL·AXIS·ADD·PD, 이전 처방 자동 비교, 재제작·오류 체크, 검수 4항목, 치과기공 의뢰서(치식·디자인·재료·쉐이드), 캔버스 수령 전자 서명, A4 처방·의뢰서/수령 확인서), 재고·유효기간 로트(콘택트렌즈 LOT·만료 D-day·안전재고)와 공급사 발주·백오더·RMA 추적, 맞춤 제작 선금/취소·환불 계산기와 보증기간 D-day, 카드/앱/계좌/현금 매출 장부·현금영수증 의무발행 체크·A4 가로 월 정산 리포트, 알림 문구 7종 원클릭 복사.',
         'apps.optical.c1': '작업 보드 7단계 원탭·구분 칩 4종·납기임박·미수금·오류확인·재제작 배지', 'apps.optical.c2': '처방·도수·PD·치식·이전 처방 자동 비교·재제작/오류 체크·A4 처방·의뢰서', 'apps.optical.c3': '콘택트렌즈 로트 유효기간 D-day·안전재고·공급사 발주·백오더·RMA·크레딧', 'apps.optical.c4': '선금/취소·환불 계산기·보증 D-day·카/앱/입/현 장부·현금영수증 체크·A4 가로 정산',
         'apps.martial.t': '격투기 · PT 도장 OS', 'apps.martial.d': '관원 출석·관 연습 기록·수강료 납부까지, 관장님도 관원도 한눈에.', 'apps.martial.c1': '출석 체크', 'apps.martial.c2': '관·주차 기록', 'apps.martial.c3': '수강료·정산',
-        'pricing.eyebrow': 'PRICING', 'pricing.h2': '가격은 가볍게, 앱은 알차게.', 'pricing.lead': '저렴한 이용료 — 커피 한 잔 값이면 매일 쓰는 가게 앱 하나.',
-        'pricing.p1n': '7일 무료 체험', 'pricing.p1tag': '카드 등록 없음', 'pricing.p1per': '/ 7일', 'pricing.p1alt': '해외 $0 · 카드 등록 없음', 'pricing.p1d': '먼저 써보고 결정하세요. 마음에 들면 그때 구독하면 돼요.',
+        'pricing.eyebrow': 'PRICING', 'pricing.h2': '가격은 가볍게, 앱은 알차게.', 'pricing.lead': '매일 쓰는 가게 앱 하나, 부담 없는 한 가지 요금.',
+        'pricing.p1n': '7일 무료 체험', 'pricing.p1tag': '카드 등록 없음', 'pricing.p1v': '₩0', 'pricing.p1per': '/ 7일', 'pricing.p1alt': '해외 $0 · 카드 등록 없음', 'pricing.p1d': '먼저 써보고 결정하세요. 마음에 들면 그때 구독하면 돼요.',
         'pricing.p1f1': '모든 기능 그대로 사용', 'pricing.p1f2': '카드 등록 없이 시작', 'pricing.p1f3': '7일 뒤 자동 결제 없음', 'pricing.p1c': '무료 체험 신청',
-        'pricing.p2n': '월 구독 · 단일 앱 올인원', 'pricing.p2badge': '저렴한 이용료', 'pricing.p2per': '/ 월', 'pricing.p2alt': '해외 $2.9 / 월 · 연 $29',
+        'pricing.p2n': '월 구독 · 단일 앱 올인원', 'pricing.p2badge': '커피 한 잔 값', 'pricing.p2v': '₩3,900', 'pricing.p2per': '/ 월', 'pricing.p2alt': '해외 $2.9 / 월 · 연 $29',
         'pricing.p2d': '앱 하나의 모든 기능을 담은 올인원. 기존 업종 SaaS(월 4~10만 원대)와 같은 핵심을 훨씬 가볍게.',
-        'pricing.p2f1': '기능 제한 없는 올인원', 'pricing.p2f2': '공통 개선 무료 업데이트', 'pricing.p2f3': '언제든 해지', 'pricing.p2annual': '연 결제 ₩39,000 (2개월 무료) · 해외 $29 / 년', 'pricing.p2c': '7일 무료로 써보기',
+        'pricing.p2f1': '기능 제한 없는 올인원', 'pricing.p2f2': '공통 개선 무료 업데이트', 'pricing.p2f3': '언제든 해지', 'pricing.p2annual': '연 결제 ₩39,000 (2개월 무료) · 해외 $29 / 년', 'pricing.p2c': '월 구독 신청하기',
         'pricing.p3n': '맞춤형 유료 커스텀', 'pricing.p3tag': '사장님 전용', 'pricing.p3price': '별도 견적', 'pricing.p3alt': '고객님의 상황에 맞게 바로 맞춰드립니다', 'pricing.p3d': '우리 가게만의 규칙과 화면이 필요할 때. 맞춤 제작은 첫 달 이용료 선결제 확인 후 착수돼요.',
         'pricing.p3f1': '원하는 기능·화면 설계', 'pricing.p3f2': '작업 범위 정리 후 견적 안내', 'pricing.p3f3': '추가 비용은 사전 안내 후 진행', 'pricing.p3c': '커스텀 상담 남기기',
-        'pricing.foot': '<strong>저렴한 이용료, 진심입니다.</strong> 기존 업종 SaaS는 보통 월 4만~10만 원대예요. KKULTEM은 꼭 필요한 기능을 월 ₩3,900에 담았어요. 해외는 $2.9/월, 연 $29예요.',
+        'pricing.foot': '<strong>필요한 핵심만 담았습니다.</strong> 기존 업종 SaaS는 보통 월 4만~10만 원대예요. KKULTEM은 매일 꼭 쓰는 기능만 추려 월 ₩3,900에 담았어요. 해외는 $2.9/월, 연 $29예요.',
         'pricing.chanT': '문자·알림 발송 (선택)', 'pricing.chanD': '카카오 알림톡 (건당 실비·세팅 대행) · 문자 API · 안드로이드 0원 내 폰 문자 중계', 'pricing.chanNote': '실발송 요금은 통신사 실비로 별도 안내해요.',
         'pricing.inc1': 'A4 인쇄용 정산 PDF', 'pricing.inc2': '실시간 다기기 동기화', 'pricing.inc3': '역할별 화면 (사장님·직원·키오스크)', 'pricing.inc4': '자동 문자·알림 발송',
         'sup.eyebrow': 'SUPPORT', 'sup.h2': '무엇을 도와드릴까요?', 'sup.lead': '맞춤 제작 · 기능 수정 · FAQ · 1:1 비공개 문의 · 24시간 AI 상담',
@@ -2101,15 +2093,15 @@
         'sup.tabCustom': '맞춤 제작 의뢰', 'sup.tabEdit': '기능 수정 요청', 'sup.tabFaq': '자주 묻는 질문', 'sup.tabBoard': '1:1 비공개 게시판', 'sup.tabChat': '24시간 AI 상담',
         'sup.customPolicy': '고객님의 상황에 맞게 바로 맞춰드립니다. 고객 니즈에 맞게 꾸준히 맞춤 제작·개선해 드립니다. (대규모 전용 개발은 사전 협의 후 진행)',
         'sup.prepayNote': '맞춤 제작은 첫 달 이용료 선결제 확인 후 착수됩니다. (먼저 의뢰 내용을 남겨 주시면 제작 범위와 일정을 안내해 드립니다.)',
-        'sup.cbIndustry': '업종', 'sup.cbIndustryP': '예) 꽃집 · 베이커리 · 필라테스', 'sup.cbFeature': '원하는 기능', 'sup.cbFeatureP': '어떤 업무를 어떻게 처리하고 싶은지 편하게 적어 주세요.',
-        'sup.cbContact': '연락처 (선택)', 'sup.cbEmail': '이메일 (선택)', 'sup.cbName': '이름 · 상호 (선택)', 'sup.cbMemo': '메모 (선택)',
-        'sup.cbSubmit': '맞춤 제작 의뢰 보내기', 'sup.cbPrivacy': '제작 상담·회신 목적으로만 사용합니다.', 'sup.cbErrIndustry': '업종을 적어 주세요.', 'sup.cbErrFeature': '원하는 기능을 두 글자 이상 적어 주세요.',
+        'sup.cbIndustry': '업종', 'sup.cbIndustryP': '예) 철물점 · 정육점 · 키즈카페', 'sup.cbFeature': '원하는 기능', 'sup.cbFeatureP': '어떤 업무를 어떻게 처리하고 싶은지 편하게 적어 주세요.',
+        'sup.cbContact': '연락처', 'sup.cbContactP': '전화번호 · 카카오톡 ID 등', 'sup.cbEmail': '이메일', 'sup.cbReachHint': '연락처 또는 이메일 중 하나는 꼭 적어 주세요 — 답장드릴 곳이 필요해요.', 'sup.cbName': '이름 · 상호 (선택)', 'sup.cbNameP': '예) 홍길동 · ○○철물점', 'sup.cbMemo': '메모 (선택)',
+        'sup.cbSubmit': '맞춤 제작 의뢰 보내기', 'sup.cbPrivacy': '제작 상담·회신 목적으로만 사용합니다.', 'sup.cbErrIndustry': '업종을 적어 주세요.', 'sup.cbErrFeature': '원하는 기능을 두 글자 이상 적어 주세요.', 'sup.cbErrReach': '연락처 또는 이메일 중 하나는 꼭 적어 주세요.',
         'sup.cbSuccessT': '맞춤 제작 의뢰가 접수됐어요!', 'sup.cbSuccessD': '확인 후 범위·일정을 안내드려요. 첫 달 선결제 확인 후 착수.',
         'sup.ticket': '접수번호', 'sup.again': '하나 더 남기기',
         'sup.customUnder': '공통 개선 무료 업데이트 · 큰 맞춤 개발은 사전 협의 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
         'sup.editPolicy': '고객님의 상황에 맞게 바로 맞춰드립니다. 고객 니즈에 맞게 꾸준히 맞춤 제작·개선해 드립니다. (대규모 전용 개발은 사전 협의 후 진행)',
         'sup.editPrepay': '단순 체험은 카드 없는 7일 무료 그대로. 신규 맞춤 제작·전용 기능 추가는 첫 달 선결제(구독 시작) 후 진행.',
-        'sup.feApp': '어떤 앱에 대한 요청인가요?', 'sup.feOptGeneral': '공통 · 잘 모르겠어요', 'sup.feOptAcademy': '학원 관리', 'sup.feOptLaundry': '세탁소 OS', 'sup.feOptCarcare': '카케어 OS', 'sup.feOptBeauty': '뷰티샵 OS', 'sup.feOptPet': '펫케어 OS', 'sup.feOptField': '출장설비 OS', 'sup.feOptMartial': '격투기 · PT 도장 OS', 'sup.feOptTools': '꿀템 무료 웹도구', 'sup.feOptCustom': '기타 · 직접 입력',
+        'sup.feApp': '어떤 앱에 대한 요청인가요?', 'sup.feOptGeneral': '공통 · 잘 모르겠어요', 'sup.feOptAcademy': '학원 관리', 'sup.feOptLaundry': '세탁소 OS', 'sup.feOptCarcare': '카케어 OS', 'sup.feOptBeauty': '뷰티샵 OS', 'sup.feOptPet': '펫케어 OS', 'sup.feOptField': '출장설비 OS', 'sup.feOptFitness': '필라테스·PT OS', 'sup.feOptFlower': '꽃집·케이크 OS', 'sup.feOptPhoto': '사진관 OS', 'sup.feOptStay': '숙소 OS', 'sup.feOptTutor': '교습소 OS', 'sup.feOptCafe': '카페·식당 OS', 'sup.feOptHair': '미용실 OS', 'sup.feOptRepair': '수리점 OS', 'sup.feOptSpace': '공간대여 OS', 'sup.feOptWorkshop': '공방 OS', 'sup.feOptRental': '렌탈샵 OS', 'sup.feOptBike': '자전거샵 OS', 'sup.feOptDojo': '도장 OS', 'sup.feOptProperty': '부동산 관리 OS', 'sup.feOptSeller': '셀러 OS', 'sup.feOptAgency': '영상 에이전시 OS', 'sup.feOptOptical': '안경원·기공랩 OS', 'sup.feOptTools': '꿀템 무료 웹도구', 'sup.feOptCustom': '기타 · 직접 입력',
         'sup.feMsg': '요청 내용', 'sup.feMsgP': '불편한 점·고쳤으면 하는 부분을 적어 주세요.', 'sup.feName': '이름 (선택)', 'sup.feEmail': '이메일 (선택 · 회신 원할 때)',
         'sup.feSubmit': '수정 요청 보내기', 'sup.fePrivacy': '이름·이메일 선택 · 앱 개선과 회신 목적으로만 사용.', 'sup.feErrMsg': '요청 내용을 두 글자 이상 적어 주세요.', 'sup.feErrEmail': '이메일 주소를 다시 한번 확인해 주세요.',
         'sup.feSuccessT': '수정 요청이 접수됐어요!', 'sup.feSuccessD': '읽고 꼭 반영해 볼게요.',
@@ -2135,7 +2127,7 @@
         'sup.pqErrPinFormat': '숫자 4~6자리로 입력해 주세요.',
         'sup.chatCardT': '24시간 AI 상담', 'sup.chatCardD': '고객님의 상황에 맞게 바로 맞춰드립니다. 무료 체험·요금·맞춤 제작·메시지, 바로 물어보세요.', 'sup.chatCardBtn': 'AI 상담 시작하기', 'sup.chatCardNote': '사람 답변은 1:1 비공개 게시판이나 <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>으로.',
         'sup.errNet': '보내지 못했어요. 잠시 후 다시 시도해 주세요.', 'sup.sending': '보내는 중…', 'sup.prefillTrial': '7일 무료 체험(도입)을 신청합니다.', 'sup.prefillMessages': '알림·문자 발송 설정 상담을 받고 싶어요.', 'sup.prefillOverseas': '해외 이용 방법을 상담받고 싶어요.',
-        'sup.prefillTrialMemo': '7일 무료 체험 신청 · 앱: {app}',
+        'sup.prefillTrialMemo': '7일 무료 체험 신청 · 앱: {app}', 'sup.prefillSubscribe': '월 구독(단일 앱 올인원 · 월 ₩3,900)으로 시작하고 싶습니다. 결제 방법을 안내해 주세요.', 'sup.prefillSubscribeMemo': '월 구독 신청 · 결제 안내 요청',
         'nav.login': '로그인', 'nav.mypage': '마이페이지',
         'auth.eyebrow': 'KKULTEM STUDIO 회원', 'auth.title': '10초 간편 가입 · 카드 등록 없음', 'auth.closeAria': '닫기',
         'auth.tabLogin': '로그인', 'auth.tabRegister': '무료 가입',
@@ -2175,10 +2167,10 @@
         'sup.pqMine': '내 문의', 'sup.pqMemberNote': '회원 로그인 상태예요 · 비밀번호 없이 마이페이지에서 확인할 수 있어요.',
         'sup.pqPhone': '휴대폰 번호 (- 없이 숫자만, 답변 완료 문자 알림)', 'sup.pqErrPhone': '휴대폰 번호는 숫자만 10~11자리로 입력해 주세요.',
         'sup.pqPrivacyNew': '조회 비밀번호는 해시로만 저장돼요 · 휴대폰 번호는 답변 완료 문자에만 사용해요.',
-        'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구 15종', 'footer.note': '모든 기능은 계속 다듬어집니다.', 'footer.legalAria': '약관 및 정책', 'footer.terms': '이용약관', 'footer.privacy': '개인정보처리방침', 'footer.refund': '환불규정',
+        'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구', 'footer.linksAria': '바로가기', 'footer.note': '모든 기능은 계속 다듬어집니다.', 'footer.legalAria': '약관 및 정책', 'footer.terms': '이용약관', 'footer.privacy': '개인정보처리방침', 'footer.refund': '환불규정',
         'chat.openAria': '24시간 상담원 열기', 'chat.closeAria': '상담 창 닫기', 'chat.sendAria': '보내기', 'chat.fab': '24시간 상담', 'chat.title': 'KKULTEM 도우미', 'chat.sub': '24시간 · 자동 응답',
         'chat.welcome': '안녕하세요, 사장님! KKULTEM Studio 도우미예요. 아래 버튼을 누르거나 편하게 물어보세요.',
-        'chat.placeholder': '궁금한 점을 적어 주세요…',
+        'chat.placeholder': '궁금한 점을 적어 주세요…', 'chat.quickAria': '자주 묻는 질문', 'chat.inputAria': '메시지 입력',
         'chat.chipTrial': '무료 체험이 궁금해요', 'chat.chipPrice': '요금이 얼마예요?', 'chat.chipFeedback': '기능 수정은 어떻게 요청해요?', 'chat.chipMessages': '메시지·알림은 어떻게 보내나요?', 'chat.chipOverseas': '해외에서도 쓸 수 있나요?', 'chat.chipCustom': '맞춤 제작도 되나요?', 'chat.chipEmail': '이메일 문의',
         'chat.qa.trial': '7일 동안 카드 등록 없이 무료로 써보실 수 있어요. 카드 등록이나 자동 결제가 없어서, 마음에 드실 때만 구독하시면 돼요. 지금 무료 체험을 신청하시겠어요?',
         'chat.qa.price': '단일 앱 올인원 월 ₩3,900(해외 $2.9) · 연 ₩39,000($29, 2개월 무료). 7일 무료 체험은 카드 등록 없이 가능해요. 고객님의 상황에 맞게 바로 맞춰드립니다. (대규모 전용 개발은 사전 협의 후 진행)',
@@ -2188,7 +2180,7 @@
         'chat.qa.custom': '가능해요. 고객님의 상황에 맞게 바로 맞춰드립니다. 맞춤 제작·전용 기능 추가는 첫 달 이용료 선결제 확인 후 착수돼요. 7일 무료 체험은 그대로 무료예요. (대규모 전용 개발은 사전 협의 후 진행)',
         'chat.qa.email': '편하게 메일 주셔도 돼요 — kkultem.studio@gmail.com. 확인하는 대로 답장드릴게요.',
         'chat.qa.install': '설치 필요 없어요! 링크만 누르면 태블릿·PC·스마트폰 브라우저에서 바로 열리고, 같은 화면·같은 데이터가 실시간으로 동기화돼요. 즐겨찾기에 넣어 두시면 앱처럼 쓰실 수 있어요.',
-        'chat.qa.apps': '지금은 학원 관리, 꿀템 무료 웹도구 15종이 운영 중이고, 세탁소 OS·카케어 OS·뷰티샵 OS를 비롯한 22개 업종 앱이 무료 체험 라이브로 열렸어요. 앱 목록 탭에서 한눈에 보실 수 있어요.',
+        'chat.qa.apps': '지금은 학원 관리가 운영 중이고, 세탁소 OS·카케어 OS·뷰티샵 OS를 비롯한 22개 업종 앱이 무료 체험 라이브로 열렸어요. 앱 목록 탭에서 한눈에 보실 수 있어요. 무료 생활 계산기는 페이지 맨 아래 링크에서 볼 수 있어요.',
         'chat.qa.device': '네! 태블릿 하나로 가볍게 시작하시고, PC와 스마트폰에서도 같은 화면과 데이터를 실시간으로 함께 보실 수 있어요. 카운터 태블릿에서 접수하면 사장님 PC와 직원 폰에 바로 반영돼요.',
         'chat.qa.hello': '안녕하세요! 무엇을 도와드릴까요? \'무료 체험\', \'요금\', \'메시지 발송\'처럼 편하게 물어보세요.',
         'chat.qa.fallback': "여쭤보신 내용은 제가 딱 정리하기 어렵네요. 고객센터의 1:1 비공개 게시판에 남겨 주시면 사람이 직접 답장드려요. (또는 kkultem.studio@gmail.com)",
@@ -2205,19 +2197,19 @@
         'hero.sub': 'Synced live on PC & phone · 7-day free trial · $2.9/mo (₩3,900)',
         'hero.lead': 'No notebook, paper slips or spreadsheets. Take intake, customers, payments and settlement PDFs from one counter tablet — open with a single link, nothing to install.',
         'hero.cta1': 'See the apps', 'hero.cta2': 'Support',
-        'hero.b1': '7-day free trial, no card needed', 'hero.b2': 'Affordable pricing — $2.9/mo (₩3,900)', 'hero.b3': 'Your feedback, reflected quickly',
+        'hero.b1': '7-day free trial, no card needed', 'hero.b2': '$2.9/mo (₩3,900) — light on the wallet too', 'hero.b3': 'Your feedback, reflected quickly',
         'hero.earlyBadge': 'Now onboarding early shops',
         'hero.earlyCopy': "<strong>Tailored to fit your shop, fast.</strong> (Major custom builds quoted separately in advance.)",
         'pricing.earlyBadge': 'Now onboarding early shops',
         'pricing.earlyNote': 'Tailored to fit your shop, fast · $2.9/mo',
         'mk.tab1': 'Home', 'mk.tab2': 'Intake', 'mk.tab3': 'Settle', 'mk.user': 'You', 'mk.side1': 'Home', 'mk.side2': 'Intake', 'mk.side3': 'Clients', 'mk.side4': 'Settle',
-        'mk.title': "Today's shop", 'mk.sync': 'Tablet · PC · phone synced live', 'mk.kpi1': "Today's sales", 'mk.kpi1s': '+12.4% vs yesterday', 'mk.kpi2': 'Drop-offs today', 'mk.unit': '', 'mk.kpi2s': '15 done', 'mk.kpi3': 'Ready to settle', 'mk.kpi3s': 'PDF ready',
-        'mk.chart': 'This week', 'mk.w1': 'M', 'mk.w2': 'T', 'mk.w3': 'W', 'mk.w4': 'T', 'mk.w5': 'F', 'mk.w6': 'S', 'mk.w7': 'S', 'mk.list': 'Recent intake', 'mk.live': 'Live',
+        'mk.title': "Today's shop", 'mk.sync': 'Tablet · PC · phone synced live', 'mk.kpi1': "Today's sales", 'mk.kpi1v': '$940', 'mk.kpi1s': '+12.4% vs yesterday', 'mk.kpi2': 'Drop-offs today', 'mk.unit': '', 'mk.kpi2s': '15 done', 'mk.kpi3': 'Ready to settle', 'mk.kpi3s': 'PDF ready',
+        'mk.chart': 'This week', 'mk.chartv': '$5.4K', 'mk.w1': 'M', 'mk.w2': 'T', 'mk.w3': 'W', 'mk.w4': 'T', 'mk.w5': 'F', 'mk.w6': 'S', 'mk.w7': 'S', 'mk.list': 'Recent intake', 'mk.live': 'Live',
         'mk.row1': '3 shirts · alterations', 'mk.row1s': 'J. Kim', 'mk.r1s': 'In progress', 'mk.row2': 'Down jacket dry clean', 'mk.row2s': 'H. Lee', 'mk.r2s': 'Done', 'mk.row3': '5 dress shirts', 'mk.row3s': 'M. Park', 'mk.r3s': 'Waiting',
-        'mk.phone': 'Same screen on your phone', 'mk.float1': '/ mo · 7-day free trial', 'mk.float2': 'Instantly reflected on PC & phone',
+        'mk.phone': 'Same screen on your phone', 'mk.float1': '/ mo · 7-day free trial', 'mk.pricev': '$2.9', 'mk.float2': 'Instantly reflected on PC & phone',
         'st.eyebrow': "WHAT'S A WEB APP", 'st.h2': 'A web app takes just one link',
         'st.p': "Nothing to install, no app store — tap a link and it opens right on your phone, PC or tablet. We build on the shop floor, not at a desk, to ease the nightly struggle with notebooks, chats and spreadsheets.",
-        'st.o1': 'Notebook · chat · spreadsheets', 'st.n1': 'One link, all together', 'st.o2': '₩50,000–100,000/mo SaaS', 'st.n2': '₩3,900/mo, 7 days free', 'st.o3': 'No idea who to ask', 'st.n3': 'Request a custom build or edit in Support',
+        'st.o1': 'Notebook · chat · spreadsheets', 'st.n1': 'One link, all together', 'st.o2': '$40–75/mo SaaS', 'st.n2': '$2.9/mo, 7 days free', 'st.o3': 'No idea who to ask', 'st.n3': 'Request a custom build or edit in Support',
         'pro.eyebrow': 'PRO FEATURES', 'pro.h2': 'Light to use. Pro-grade underneath.',
         'pro.f1t': 'Automated texts & reminders', 'pro.f1d': 'Booking confirmations, reminders and settlement notices go out automatically.',
         'pro.f2t': 'Email · WhatsApp · SMS', 'pro.f2d': 'Receipts, waivers and notices on the channel your customers use. Send fees at cost.',
@@ -2232,26 +2224,23 @@
         'apps.eyebrow': 'APPS', 'apps.h2': 'We only build what the floor actually needs.', 'apps.lead': 'Academies, laundry, car care, neighborhood shops — we just cut the busywork you repeat.',
         'apps.cardDetail': 'Details', 'apps.modalKw': 'Search keywords', 'apps.modalClose': 'Close',
         'meta.keywords': 'laundry, alterations, dry cleaning, tailoring, car care, tinting, wash, detailing, nails, lash, skin, pet grooming, pet hotel, daycare, AC cleaning, home repair, pilates, PT, yoga, florist, custom cake, dessert, photo studio, self studio, ID photo, pension, guesthouse, whole house, pool villa, tutoring, study room, private lesson, cafe, bakery, small restaurant, hair salon, barber, phone repair, laptop repair, appliance repair, study cafe, coworking, practice room, space rental, workshop, one-day class, experience studio, rental shop, camera, camping, event AV, instrument, bike shop, e-bike, kick scooter, rental, taekwondo, martial arts, dojo, property, rental management, building, seller, smartstore, marketplace, video production, content, agency, optical, dental lab, 세탁소, 수선샵, 카케어, 썬팅, 세차, 뷰티, 네일, 속눈썹, 펫케어, 출장설비, 에어컨, 집수리, 필라테스, 요가, 꽃집, 케이크, 사진관, 셀프스튜디오, 숙소, 펜션, 교습소, 공부방, 카페, 식당, 미용실, 헤어, 수리점, 공간대여, 공방, 원데이클래스, 렌탈샵, 자전거샵, 도장, 부동산, 셀러, 영상 에이전시, 안경원, 기공랩, KKULTEM Studio, shop management apps',
-        'apps.g1': 'Live now', 'apps.g1b': '2 services', 'apps.g2': 'Pro Apps · Squad 1', 'apps.g2b': '22 trades · #22 live',
+        'apps.g1': 'Live now', 'apps.g1b': '1 service', 'apps.g2': 'Shop Management Apps', 'apps.g2b': '22 industries · 22 apps',
         'apps.live': 'Live', 'apps.soonBadge': 'In preparation', 'apps.edu': 'Education', 'apps.free': 'Free', 'apps.open': 'Open app',
         'apps.cardTrial': '7-day trial · Early access', 'apps.cardSuggest': 'Request an edit',
         'apps.note': "Don't see your trade? Leave one line about the chore that bugs you most and we'll answer honestly.", 'apps.noteLink': 'Request a custom build →',
         'apps.searchPh': 'Search apps by shop or feature (e.g. laundry, PDF)', 'apps.searchAria': 'Search apps', 'apps.searchClear': 'Clear search', 'apps.empty': 'No apps match your search.', 'apps.emptyReset': 'Reset search', 'apps.emptyCustom': 'Request "{q}" custom app →',
-        'apps.academy.mk': 'December tuition summary', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': 'Grade 6 Math · 8 students', 'apps.academy.mr2': 'Grade 7 Science · 6 students', 'apps.academy.mr3': 'Grade 10 Math · 5 students', 'apps.academy.mr3s': '2 unpaid',
+        'apps.academy.mk': 'December tuition summary', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': 'Grade 6 Math · 8 students', 'apps.academy.mr1v': '$1,230', 'apps.academy.mr2': 'Grade 7 Science · 6 students', 'apps.academy.mr2v': '$920', 'apps.academy.mr3': 'Grade 10 Math · 5 students', 'apps.academy.mr3s': '2 unpaid',
         'apps.academy.t': 'Academy Manager', 'apps.academy.d': 'Tuition, attendance and book fees on one screen. Monthly statements as A4 PDF, right away.',
         'apps.academy.c1': 'Tuition tracking', 'apps.academy.c2': 'Attendance', 'apps.academy.c3': 'A4 PDF statements', 'apps.academy.cta': 'Ask about using it at your shop',
-        'apps.tools.mk': '15 free everyday calculators', 'apps.tools.mc1': 'Take-home pay', 'apps.tools.mc2': 'Tax refund', 'apps.tools.mc3': 'Car tax', 'apps.tools.mc4': 'Phone plans', 'apps.tools.mc5': 'Electricity', 'apps.tools.mc6': 'Import duty',
-        'apps.tools.t': '15 free Kkultem web tools', 'apps.tools.d': 'Take-home pay, tax refunds and car tax — 15 everyday calculators in 11 languages, free.',
-        'apps.tools.c1': '15 free calculators', 'apps.tools.c2': '11 languages', 'apps.tools.c3': '100% free', 'apps.tools.cta': 'Browse free tools', 'apps.tools.href': '/en/',
         'apps.laundry.t': 'Laundry OS', 'apps.laundry.s': 'Laundry & Alterations', 'apps.laundry.kw': 'Laundry & Alterations Shop', 'apps.laundry.live': 'Free trial live', 'apps.laundry.open': 'Open free trial →', 'apps.laundry.d': 'Condition check & signed intake receipt, work board, pickup reminders and A4 settlement — on one counter tablet.', 'apps.laundry.c1': '10-sec signed intake', 'apps.laundry.c2': 'Work & pickup board', 'apps.laundry.c3': 'Pickup reminders', 'apps.laundry.c4': 'A4 settlement report',
         'apps.carcare.t': 'Car Care OS', 'apps.carcare.s': 'Tinting · Wash · Detailing', 'apps.carcare.kw': 'Car Care · Tinting · Wash Shop', 'apps.carcare.live': 'Free trial live', 'apps.carcare.open': 'Open free trial →', 'apps.carcare.d': '6-side damage check & signed check-in sheet, work & pickup board, digital warranties with 6/12-month check-ups, wash passes and an A4 settlement report — from one counter tablet.', 'apps.carcare.c1': '6-side damage map & signature', 'apps.carcare.c2': 'Work & pickup board', 'apps.carcare.c3': 'Digital warranties & check-ups', 'apps.carcare.c4': 'A4 settlement report',
         'apps.beauty.t': 'Beauty OS', 'apps.beauty.s': 'Nails · Lash · Skin', 'apps.beauty.kw': 'Beauty · Nail · Lash Studio', 'apps.beauty.live': 'Free trial live', 'apps.beauty.open': 'Open free trial →', 'apps.beauty.d': 'Deposits and no-show history, treatment charts with patch-test consent and e-signature, pass deduction and refund calculations, and an A4 settlement report — from one counter tablet.', 'apps.beauty.c1': 'Deposits & no-show history', 'apps.beauty.c2': 'Chart · consent · signature', 'apps.beauty.c3': 'Pass deduction & refunds', 'apps.beauty.c4': 'A4 settlement report',
-        'apps.pet.t': 'Pet Care OS', 'apps.pet.s': 'Grooming · Hotel · Daycare', 'apps.pet.kw': 'Grooming · Hotel · Daycare', 'apps.pet.live': '#4 live', 'apps.pet.open': 'Open free trial →', 'apps.pet.d': 'Vaccine expiry warnings, pre-entry skin and matting check with consent and e-signature, hotel log and daycare check-in/out, pass deduction and refunds, and an A4 settlement report — from one counter tablet.', 'apps.pet.c1': 'Vaccine expiry warnings', 'apps.pet.c2': 'Skin & matting check · consent', 'apps.pet.c3': 'Hotel log · daycare in/out', 'apps.pet.c4': 'A4 settlement report',
-        'apps.field.t': 'Field Service OS', 'apps.field.s': 'AC · Home Repair', 'apps.field.kw': 'AC Cleaning · Repair · Home repair', 'apps.field.live': '#5 live', 'apps.field.open': 'Open free trial →', 'apps.field.d': 'Visit schedule and site status board, labour/parts quote with signed approval, extra-work pre-approval, before/after photos, unit warranty D-day and maintenance contracts, and an A4 settlement report — from the phone in your hand.', 'apps.field.c1': 'Visit & site status board', 'apps.field.c2': 'Quote & extra-work e-sign', 'apps.field.c3': 'Warranty & contracts', 'apps.field.c4': 'A4 settlement report',
-        'apps.fitness.t': 'Fitness OS', 'apps.fitness.s': 'Pilates · PT · Yoga', 'apps.fitness.kw': 'Pilates · PT · Yoga Studio', 'apps.fitness.live': '#6 live', 'apps.fitness.open': 'Open free trial →', 'apps.fitness.d': 'Today\'s class and attendance board (attend · late cancel · no-show · waitlist), passes (count and period) with auto-deduction and an early-termination refund calculator (paid price vs normal price, 10% penalty), injury and body-composition charts with e-signed consent, instructor (trainer) pay and revenue A4 report, and one-click message templates — for pilates, yoga, PT and fitness studio owners and trainers.', 'apps.fitness.c1': 'Class, attendance & waitlist board', 'apps.fitness.c2': 'Passes & refund calculator', 'apps.fitness.c3': 'Injury chart & e-signed consent', 'apps.fitness.c4': 'Instructor pay A4 report',
-        'apps.flower.t': 'Flower & Cake OS', 'apps.flower.s': 'Florist · Custom Cake · Dessert', 'apps.flower.kw': 'florist, bouquet, bakery, cake studio', 'apps.flower.live': '#7 live', 'apps.flower.open': 'Open free trial →', 'apps.flower.d': 'Pickup, quick-delivery and parcel time board (slot capacity, full-slot warnings, peak-season badges), custom order sheets (large lettering preview, allergy and forbidden-item checks, reference design and finish check photos, e-signed final confirmation), cancellation and refund calculator (D-7, D-3, same-day, production started) with deposits and unpaid balances, anniversary client CRM, cost and loss calculator, A4 production sheets and a landscape settlement report, plus one-click message templates — a workbench tablet app for florists, bouquet shops, custom cake and dessert studios.', 'apps.flower.c1': 'Pickup & delivery time board', 'apps.flower.c2': 'Lettering preview & allergy checks', 'apps.flower.c3': 'Cancel & refund calculator, deposits', 'apps.flower.c4': 'Anniversary CRM, cost & A4 report',
-        'apps.photo.t': 'Photo Studio OS', 'apps.photo.s': 'Photo Studio · Self Studio', 'apps.photo.kw': 'photography studio, self studio, body profile, wedding snap, family, ID photo', 'apps.photo.live': '#8 live', 'apps.photo.open': 'Open free trial →', 'apps.photo.d': 'Shoot & room booking board (date × room A/B/outdoor × time slot with capacity, one-tap status, party/extension/RAW badges), shoot contract & options with portrait consent (package, RAW price, included retouches and extra retouch rate, portfolio/SNS posting consent Allowed/Partial/Not allowed, e-signature, RAW storage expiry D-day, A4 contract), select · retouch · print pipeline (selection deadline D-day warning, retouch round 1st/2nd/final, extra over the included count auto-calculated, album/frame order · receipt · handover checks), cancellation & refund calculator (D-14 · D-7 · D-3 · D-1 · shoot day · shoot started) with deposits and unpaid balances, card/app/transfer/cash settlement A4 landscape report with photographer/partner pay, and 7 one-click message templates — a tablet app for photo studios and self studios.', 'apps.photo.c1': 'Shoot & room booking board', 'apps.photo.c2': 'Contract & portrait consent e-sign', 'apps.photo.c3': 'Select · retouch · print pipeline', 'apps.photo.c4': 'Extras, photographer & partner A4 report',
-        'apps.stay.t': 'Stay OS', 'apps.stay.s': 'Pension · Guesthouse · Whole House', 'apps.stay.kw': 'pension, guesthouse, detached house, pool villa, Airbnb host, cabin, booking', 'apps.stay.live': '#9 live', 'apps.stay.open': 'Open free trial →', 'apps.stay.d': 'Room & booking board (date × room double-booking warning, channel badges, 7-day view, one-tap status), check-in · options · inspection consent (base/extra occupancy auto pricing, BBQ · fire pit · heated pool · pet · early check-in · late check-out, security deposit taken/returned, before/after inspection photos, e-signed no-smoking · noise · damage consent, A4 check-in guide), cleaning & facility check board (bedding · towels · amenities · fridge · BBQ grill · boiler · lock-up checklist), cancellation & refund calculator (peak/off-peak · weekday/weekend · force majeure · property fault · A4 receipt), card/app/transfer/cash settlement with platform fees & cleaning cost A4 landscape report, and 6 one-click message templates — a booking, check-in and room management app for pension, guesthouse, villa and Airbnb hosts.', 'apps.stay.c1': 'Room & booking board, double-booking alert', 'apps.stay.c2': 'Check-in, options, photos & e-sign', 'apps.stay.c3': 'Cleaning & facility checklist', 'apps.stay.c4': 'Refund calculator & platform fee report',
+        'apps.pet.t': 'Pet Care OS', 'apps.pet.s': 'Grooming · Hotel · Daycare', 'apps.pet.kw': 'Grooming · Hotel · Daycare', 'apps.pet.live': 'Free trial live', 'apps.pet.open': 'Open free trial →', 'apps.pet.d': 'Vaccine expiry warnings, pre-entry skin and matting check with consent and e-signature, hotel log and daycare check-in/out, pass deduction and refunds, and an A4 settlement report — from one counter tablet.', 'apps.pet.c1': 'Vaccine expiry warnings', 'apps.pet.c2': 'Skin & matting check · consent', 'apps.pet.c3': 'Hotel log · daycare in/out', 'apps.pet.c4': 'A4 settlement report',
+        'apps.field.t': 'Field Service OS', 'apps.field.s': 'AC · Home Repair', 'apps.field.kw': 'AC Cleaning · Repair · Home repair', 'apps.field.live': 'Free trial live', 'apps.field.open': 'Open free trial →', 'apps.field.d': 'Visit schedule and site status board, labour/parts quote with signed approval, extra-work pre-approval, before/after photos, unit warranty D-day and maintenance contracts, and an A4 settlement report — from the phone in your hand.', 'apps.field.c1': 'Visit & site status board', 'apps.field.c2': 'Quote & extra-work e-sign', 'apps.field.c3': 'Warranty & contracts', 'apps.field.c4': 'A4 settlement report',
+        'apps.fitness.t': 'Fitness OS', 'apps.fitness.s': 'Pilates · PT · Yoga', 'apps.fitness.kw': 'Pilates · PT · Yoga Studio', 'apps.fitness.live': 'Free trial live', 'apps.fitness.open': 'Open free trial →', 'apps.fitness.d': 'Today\'s class and attendance board (attend · late cancel · no-show · waitlist), passes (count and period) with auto-deduction and an early-termination refund calculator (paid price vs normal price, 10% penalty), injury and body-composition charts with e-signed consent, instructor (trainer) pay and revenue A4 report, and one-click message templates — for pilates, yoga, PT and fitness studio owners and trainers.', 'apps.fitness.c1': 'Class, attendance & waitlist board', 'apps.fitness.c2': 'Passes & refund calculator', 'apps.fitness.c3': 'Injury chart & e-signed consent', 'apps.fitness.c4': 'Instructor pay A4 report',
+        'apps.flower.t': 'Flower & Cake OS', 'apps.flower.s': 'Florist · Custom Cake · Dessert', 'apps.flower.kw': 'florist, bouquet, bakery, cake studio', 'apps.flower.live': 'Free trial live', 'apps.flower.open': 'Open free trial →', 'apps.flower.d': 'Pickup, quick-delivery and parcel time board (slot capacity, full-slot warnings, peak-season badges), custom order sheets (large lettering preview, allergy and forbidden-item checks, reference design and finish check photos, e-signed final confirmation), cancellation and refund calculator (D-7, D-3, same-day, production started) with deposits and unpaid balances, anniversary client CRM, cost and loss calculator, A4 production sheets and a landscape settlement report, plus one-click message templates — a workbench tablet app for florists, bouquet shops, custom cake and dessert studios.', 'apps.flower.c1': 'Pickup & delivery time board', 'apps.flower.c2': 'Lettering preview & allergy checks', 'apps.flower.c3': 'Cancel & refund calculator, deposits', 'apps.flower.c4': 'Anniversary CRM, cost & A4 report',
+        'apps.photo.t': 'Photo Studio OS', 'apps.photo.s': 'Photo Studio · Self Studio', 'apps.photo.kw': 'photography studio, self studio, body profile, wedding snap, family, ID photo', 'apps.photo.live': 'Free trial live', 'apps.photo.open': 'Open free trial →', 'apps.photo.d': 'Shoot & room booking board (date × room A/B/outdoor × time slot with capacity, one-tap status, party/extension/RAW badges), shoot contract & options with portrait consent (package, RAW price, included retouches and extra retouch rate, portfolio/SNS posting consent Allowed/Partial/Not allowed, e-signature, RAW storage expiry D-day, A4 contract), select · retouch · print pipeline (selection deadline D-day warning, retouch round 1st/2nd/final, extra over the included count auto-calculated, album/frame order · receipt · handover checks), cancellation & refund calculator (D-14 · D-7 · D-3 · D-1 · shoot day · shoot started) with deposits and unpaid balances, card/app/transfer/cash settlement A4 landscape report with photographer/partner pay, and 7 one-click message templates — a tablet app for photo studios and self studios.', 'apps.photo.c1': 'Shoot & room booking board', 'apps.photo.c2': 'Contract & portrait consent e-sign', 'apps.photo.c3': 'Select · retouch · print pipeline', 'apps.photo.c4': 'Extras, photographer & partner A4 report',
+        'apps.stay.t': 'Stay OS', 'apps.stay.s': 'Pension · Guesthouse · Whole House', 'apps.stay.kw': 'pension, guesthouse, detached house, pool villa, Airbnb host, cabin, booking', 'apps.stay.live': 'Free trial live', 'apps.stay.open': 'Open free trial →', 'apps.stay.d': 'Room & booking board (date × room double-booking warning, channel badges, 7-day view, one-tap status), check-in · options · inspection consent (base/extra occupancy auto pricing, BBQ · fire pit · heated pool · pet · early check-in · late check-out, security deposit taken/returned, before/after inspection photos, e-signed no-smoking · noise · damage consent, A4 check-in guide), cleaning & facility check board (bedding · towels · amenities · fridge · BBQ grill · boiler · lock-up checklist), cancellation & refund calculator (peak/off-peak · weekday/weekend · force majeure · property fault · A4 receipt), card/app/transfer/cash settlement with platform fees & cleaning cost A4 landscape report, and 6 one-click message templates — a booking, check-in and room management app for pension, guesthouse, villa and Airbnb hosts.', 'apps.stay.c1': 'Room & booking board, double-booking alert', 'apps.stay.c2': 'Check-in, options, photos & e-sign', 'apps.stay.c3': 'Cleaning & facility checklist', 'apps.stay.c4': 'Refund calculator & platform fee report',
         'apps.tutor.t': 'Tutor OS', 'apps.tutor.s': 'Tutoring · Study Room · Private Lesson', 'apps.tutor.kw': 'tutoring, study room, private lesson, academy, math, English, piano, art, tuition, make-up, lesson, coaching, music', 'apps.tutor.live': 'Free trial live', 'apps.tutor.open': 'Open free trial →', 'apps.tutor.d': 'Today\'s lessons & attendance board (one-tap Attended · Late · No-show · Advance cancel · Make-up done · Teacher off, make-up queue counter, book make-up, session notes), students · lesson logs · enquiries (subject, level, parent contact, weekly timetable, sibling discount, textbooks, progress · homework · next prep, A4 lesson report, enquiry & trial waitlist), tuition billing & refund calculator (monthly fee, lesson packs, textbooks, materials, sibling discount, balances, Hagwon Act Annex 4 refund calculator — full before start, 2/3 before 1/3, 1/2 before 1/2, none after 1/2 — A4 refund confirmation, cash receipt check from ₩100,000), card/app/transfer/cash settlement with missing cash receipt warnings and A4 landscape report, and 7 one-click message templates — a lesson, attendance and tuition app for tutoring centres, study rooms and private teachers.', 'apps.tutor.c1': 'Today, attendance & make-up board', 'apps.tutor.c2': 'Students, lesson logs & A4 reports', 'apps.tutor.c3': 'Tuition billing & cash receipt check', 'apps.tutor.c4': 'Annex 4 refunds & settlement report',
         'apps.cafe.t': 'Cafe & Bistro OS', 'apps.cafe.s': 'Cafe · Bakery · Small Restaurant', 'apps.cafe.kw': 'cafe, coffee, bakery, restaurant, dessert, roastery, delivery, barista, payroll, margin, stock, settlement', 'apps.cafe.live': 'Free trial live', 'apps.cafe.open': 'Open free trial →', 'apps.cafe.d': 'Today check board (opening/mid/closing hygiene checklist, temperature warnings outside fridge 0–10℃ · freezer −18℃ or below · warmer 60℃+, group pickup cards), menu cost & delivery margin calculator (ingredients · packaging · loss rate · per-channel fees and delivery cost → net margin, suggested price and comparison table), staff shifts · weekly allowance · payroll (auto 15h+ eligibility, night and overtime premiums, A4 payslip), stock · use-by D-day warnings · below-safety reorder list · waste loss, daily cash count & settlement (card/app/bank/cash + delivery fees · automatic variance · A4 landscape monthly report), group orders and one-click message templates — a shop operations app for cafe, bakery and small restaurant owners.', 'apps.cafe.c1': 'Today checks & temperature warnings', 'apps.cafe.c2': 'Menu cost & delivery margin', 'apps.cafe.c3': 'Weekly allowance & A4 payslips', 'apps.cafe.c4': 'Use-by stock & cash settlement', 'apps.hair.t': 'Hair Salon OS', 'apps.hair.s': 'Hair Salon · Barber', 'apps.hair.kw': 'hair salon, barber, barbershop, stylist, color, perm, bleach, clinic, booking, prepaid, refund, commission, settlement, consent, formula', 'apps.hair.live': 'Free trial live', 'apps.hair.open': 'Open free trial →', 'apps.hair.d': 'Designer booking time board (date × designer columns, one-tap Booked → In service → Done → Paid / No-show · Cancelled, regular/new · length add-on · allergy · damaged-hair badges, overlap warnings), treatment charts · formula · e-sign consent (6 hair badges, product · developer · ratio · processing time, pre-quoted length/options, A4 consent & receipt), prepaid & session passes with mid-term refund calculator (actual-paid vs normal price, 10% penalty, salon-fault 10% compensation, A4 refund statement), designer incentive · chemical deduction · 3.3% withholding settlement (card/app/bank/cash, A4 landscape monthly report), 5 one-click message templates — an operations app for hair salon and barber owners and stylists.', 'apps.hair.c1': 'Designer booking time board', 'apps.hair.c2': 'Charts, formulas & signed consent', 'apps.hair.c3': 'Prepaid passes & refund statement', 'apps.hair.c4': 'Incentive, withholding & A4 settlement', 'apps.repair.t': 'Repair Shop OS', 'apps.repair.s': 'Phone · Laptop · Appliance', 'apps.repair.kw': 'phone, iPhone, Galaxy, laptop, computer, PC, screen, battery, charging, liquid, appliance, repair shop, warranty, quote, RMA', 'apps.repair.live': 'Free trial live', 'apps.repair.open': 'Open free trial →', 'apps.repair.d': 'Repair status board (one-tap stages, serial/IMEI search, urgent · data care · approval pending · warranty rework badges), intake · 12-point pre-check · photos · signed data-loss consent (A4 intake & pickup sheet), quote · extra-work pre-approval · parts stock (genuine/compatible/refurbished · RMA), warranty D-day · unclaimed 14/30/60/90-day warnings & storage fee, card/app/bank/cash settlement (A4 landscape monthly report), 7 one-click message templates — an operations app for phone, laptop, PC and appliance repair shops.', 'apps.repair.c1': 'Repair board with one-tap stages', 'apps.repair.c2': '12-point check, photos & signed intake', 'apps.repair.c3': 'Quote, approvals, stock & RMA', 'apps.repair.c4': 'Warranty D-day, unclaimed alerts & A4 settlement', 'apps.space.t': 'Space Rental OS', 'apps.space.s': 'Study Cafe · Coworking · Practice Room', 'apps.space.kw': 'study cafe, study room, coworking, shared office, meeting room, practice room, rehearsal, space rental, assigned desk, locker, pass, deposit, refund, lost and found, booking', 'apps.space.live': 'Free trial live', 'apps.space.open': 'Open free trial →', 'apps.space.d': 'Space & seat status board (one-tap Reserved → Checked in → In use → Check-out check → Cleaned → Expiring → Unpaid → Cancelled · No-show, space-type filter, deposit · equipment · noise alert · no-show badges), booking · 8-point in/out check · photos · signed use/noise/damage consent (A4 use sheet & receipt), period/hour/desk/locker pass expiry D-day · mid-term refund calculator against the Korean Consumer Dispute Resolution Standards (2025-14 study cafe) · A4 refund statement, deposit hold/return/deduction · lost & abandoned item storage D-day & disposal date with 1st/2nd notice, card/app/bank/cash settlement (A4 landscape monthly report), 6 one-click message templates — a space rental operations app for study cafe, coworking and practice room operators.', 'apps.space.c1': 'Space & seat board, one-tap stages', 'apps.space.c2': '8-point in/out check & signed use sheet', 'apps.space.c3': 'Pass expiry, refund calc & A4 sheet', 'apps.space.c4': 'Deposit & lost D-day, A4 settlement',
         'apps.workshop.t': 'Workshop OS', 'apps.workshop.s': 'One-day Class · Experience Studio', 'apps.workshop.kw': 'workshop, one-day class, pottery, ceramic, leather, perfume, candle, tufting, baking, woodworking, craft, studio, regular course, kids, corporate workshop, firing, kiln, pickup, refund', 'apps.workshop.live': 'Free trial live', 'apps.workshop.open': 'Open free trial →', 'apps.workshop.d': 'Class board (seats and seats left per session, one-tap Reserved → Paid → Attended → In the making → Ready → Picked up → Cancelled · No-show, allergy · beginner · minor · group · no-show badges), booking · pickup · safety consent (safety · allergy · breakage/unclaimed consent + e-signature, work photos 900px, 7 making stages, unclaimed D-day & disposal date alert, A4 booking & pickup sheet), class pack · regular course expiry D-day · cancellation refund by timing (D-7/D-3/D-1/class day) with penalty and materials · three mid-term options · A4 refund sheet, class cost · channel platform margin · material safety stock alert, card/app/bank/cash settlement (A4 landscape monthly report), 8 one-click message templates — an operations app for craft workshops, one-day classes and experience studios.', 'apps.workshop.c1': 'Class board: seats & one-tap stages', 'apps.workshop.c2': 'Signed safety consent, photos, 7 making stages', 'apps.workshop.c3': 'Cancellation & mid-term refund calc, A4', 'apps.workshop.c4': 'Channel margin, stock, A4 landscape settlement',
@@ -2266,15 +2255,15 @@
         'apps.optical.t': 'Optical OS', 'apps.optical.s': 'Optical Shop · Dental Lab', 'apps.optical.kw': 'optical shop, optician, eye exam, prescription, SPH, CYL, AXIS, PD, progressive, lens, frame, eyewear, glasses, contact lens, daily, lot, expiry, dental lab, dental technician, prosthesis, crown, bridge, zirconia, ZR, e.max, shade, tooth, lab order, remake, warranty, refund, deposit, cancellation, cash receipt, RMA, order, stock, settlement, optical, optician, glasses, contact lens, rx, dental lab', 'apps.optical.live': 'Free trial live', 'apps.optical.open': 'Open free trial →', 'apps.optical.d': 'Today’s job board for neighbourhood optical shops, dental labs and optical labs (one-tap Intake → Exam → Lab/ordered → QC → Ready for pickup → Collected → Hold, 4 kind chips, due-soon · unpaid · check error · remake badges, 5 KPIs), prescription and lab order card (R/L SPH · CYL · AXIS · ADD · PD, automatic comparison with the previous prescription, remake/error check, 4 QC items, dental lab order (tooth · design · material · shade), canvas pickup signature, A4 order sheet and pickup confirmation), stock and expiry lots (contact lens LOT · expiry D-day · safety stock) with supplier order, backorder and RMA tracking, custom-order deposit / cancellation refund calculator and warranty D-days, card/app/bank/cash sales ledger with mandatory cash-receipt check and A4 landscape monthly report, and 7 one-click message templates.',
         'apps.optical.c1': 'Job board 7-stage one-tap · 4 kind chips · due-soon · unpaid · check error · remake badges', 'apps.optical.c2': 'Rx · powers · PD · tooth · previous-prescription comparison · error check · A4 order sheet', 'apps.optical.c3': 'Contact lens lot expiry D-day · safety stock · supplier order · backorder · RMA · credit', 'apps.optical.c4': 'Deposit / cancellation refund calculator · warranty D-days · card/app/bank/cash ledger · cash-receipt check · A4 landscape report',
         'apps.martial.t': 'Martial Arts & PT Gym OS', 'apps.martial.d': 'Attendance, mat logs and tuition in one view — clear for owners and members.', 'apps.martial.c1': 'Attendance check', 'apps.martial.c2': 'Mat & weekly logs', 'apps.martial.c3': 'Tuition & settlements',
-        'pricing.eyebrow': 'PRICING', 'pricing.h2': 'Light on the wallet. Heavy on value.', 'pricing.lead': 'Affordable pricing — the price of a coffee for a shop app you use daily.',
-        'pricing.p1n': '7-day free trial', 'pricing.p1tag': 'No card required', 'pricing.p1per': '/ 7 days', 'pricing.p1alt': '$0 outside Korea · no card', 'pricing.p1d': 'Try it first, decide later. Subscribe only when it clicks.',
+        'pricing.eyebrow': 'PRICING', 'pricing.h2': 'Light on the wallet. Heavy on value.', 'pricing.lead': 'One shop app you use every day, at one simple price.',
+        'pricing.p1n': '7-day free trial', 'pricing.p1tag': 'No card required', 'pricing.p1v': '$0', 'pricing.p1per': '/ 7 days', 'pricing.p1alt': '$0 · no card required', 'pricing.p1d': 'Try it first, decide later. Subscribe only when it clicks.',
         'pricing.p1f1': 'Every feature, fully open', 'pricing.p1f2': 'Start without a card', 'pricing.p1f3': 'No auto-charge after 7 days', 'pricing.p1c': 'Start free trial',
-        'pricing.p2n': 'Monthly · Single-app All-in-One', 'pricing.p2badge': 'Affordable pricing', 'pricing.p2per': '/ mo', 'pricing.p2alt': '$2.9 / mo · $29 / yr outside Korea',
+        'pricing.p2n': 'Monthly · Single-app All-in-One', 'pricing.p2badge': 'A cup of coffee', 'pricing.p2v': '$2.9', 'pricing.p2per': '/ mo', 'pricing.p2alt': 'In Korea ₩3,900 / mo · ₩39,000 / yr',
         'pricing.p2d': 'One all-in-one plan with every feature. The same essentials as ₩40,000–100,000/mo industry SaaS, far lighter.',
-        'pricing.p2f1': 'All features, no tiers', 'pricing.p2f2': 'Free improvement updates', 'pricing.p2f3': 'Cancel anytime', 'pricing.p2annual': 'Yearly ₩39,000 (2 months free) · $29 / yr outside Korea', 'pricing.p2c': 'Try free for 7 days',
+        'pricing.p2f1': 'All features, no tiers', 'pricing.p2f2': 'Free improvement updates', 'pricing.p2f3': 'Cancel anytime', 'pricing.p2annual': 'Yearly $29 (2 months free) · ₩39,000 in Korea', 'pricing.p2c': 'Subscribe monthly',
         'pricing.p3n': 'Custom build', 'pricing.p3tag': 'Made for your shop', 'pricing.p3price': 'Quote on request', 'pricing.p3alt': 'Tailored to fit your shop, fast.', 'pricing.p3d': "When your shop needs its own rules and screens. Custom builds begin after the first month's subscription is prepaid.",
         'pricing.p3f1': 'Feature & screen design', 'pricing.p3f2': 'Scoped quote before work starts', 'pricing.p3f3': 'Any extra cost explained up front', 'pricing.p3c': 'Ask about custom',
-        'pricing.foot': "<strong>Affordable pricing, taken seriously.</strong> Typical industry SaaS runs ₩40,000–100,000 a month. KKULTEM packs the essentials into ₩3,900 — $2.9/mo or $29 a year outside Korea.",
+        'pricing.foot': "<strong>Only what you actually need.</strong> Typical industry SaaS runs ₩40,000–100,000 a month. KKULTEM packs the features you use every day into ₩3,900 a month — $2.9/mo or $29 a year outside Korea.",
         'pricing.chanT': 'Messages & notifications (optional)', 'pricing.chanD': 'Email (receipts/PDF) · WhatsApp (1-tap link / API) · SMS (API / Android relay)', 'pricing.chanNote': 'Actual send fees are billed at carrier cost and explained separately.',
         'pricing.inc1': 'A4-ready settlement PDFs', 'pricing.inc2': 'Live multi-device sync', 'pricing.inc3': 'Role-based screens (owner · staff · kiosk)', 'pricing.inc4': 'Automated texts & reminders',
         'sup.eyebrow': 'SUPPORT', 'sup.h2': 'How can we help?', 'sup.lead': 'Custom builds · Feature edits · FAQ · Private 1:1 board · 24/7 AI chat',
@@ -2282,15 +2271,15 @@
         'sup.tabCustom': 'Custom Build', 'sup.tabEdit': 'App Update', 'sup.tabFaq': 'FAQ', 'sup.tabBoard': 'Private Board', 'sup.tabChat': '24/7 AI Chat',
         'sup.customPolicy': "Tailored to fit your shop, fast. We continuously tailor and improve your app to match your shop's needs. (Major custom builds quoted separately in advance.)",
         'sup.prepayNote': "Custom builds begin after the first month's subscription is prepaid. (Send your request first and we will confirm scope and timeline.)",
-        'sup.cbIndustry': 'Industry', 'sup.cbIndustryP': 'e.g. Florist · Bakery · Pilates', 'sup.cbFeature': 'What you need', 'sup.cbFeatureP': 'Tell us the job you want handled and how.',
-        'sup.cbContact': 'Phone / KakaoTalk (optional)', 'sup.cbEmail': 'Email (optional)', 'sup.cbName': 'Name / Shop (optional)', 'sup.cbMemo': 'Memo (optional)',
-        'sup.cbSubmit': 'Send custom build request', 'sup.cbPrivacy': 'Used only to reply about your build.', 'sup.cbErrIndustry': 'Please enter your industry.', 'sup.cbErrFeature': 'Please describe what you need (at least two characters).',
+        'sup.cbIndustry': 'Industry', 'sup.cbIndustryP': 'e.g. Hardware store · Butcher shop · Kids café', 'sup.cbFeature': 'What you need', 'sup.cbFeatureP': 'Tell us the job you want handled and how.',
+        'sup.cbContact': 'Phone / KakaoTalk', 'sup.cbContactP': 'Phone number or KakaoTalk ID', 'sup.cbEmail': 'Email', 'sup.cbReachHint': 'Please leave a phone/KakaoTalk ID or an email — we need somewhere to reply.', 'sup.cbName': 'Name / Shop (optional)', 'sup.cbNameP': 'e.g. Jane Doe · ○○ Hardware', 'sup.cbMemo': 'Memo (optional)',
+        'sup.cbSubmit': 'Send custom build request', 'sup.cbPrivacy': 'Used only to reply about your build.', 'sup.cbErrIndustry': 'Please enter your industry.', 'sup.cbErrFeature': 'Please describe what you need (at least two characters).', 'sup.cbErrReach': 'Please leave a phone/KakaoTalk ID or an email so we can reply.',
         'sup.cbSuccessT': 'Request received!', 'sup.cbSuccessD': 'We will confirm scope and timeline. Work starts once the first month is prepaid.',
         'sup.ticket': 'Ticket no.', 'sup.again': 'Send another',
         'sup.customUnder': 'Shared improvements are free updates · Large builds quoted in advance · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
         'sup.editPolicy': 'Tailored to fit your shop, fast. We continuously tailor and improve your app to match your needs. (Major custom builds quoted separately in advance.)',
         'sup.editPrepay': 'Simple trials stay free for 7 days, no card. New custom builds and dedicated features start after the first month is prepaid.',
-        'sup.feApp': 'Which app is this about?', 'sup.feOptGeneral': 'General · not sure', 'sup.feOptAcademy': 'Academy Manager', 'sup.feOptLaundry': 'Laundry OS', 'sup.feOptCarcare': 'Car Care OS', 'sup.feOptBeauty': 'Beauty OS', 'sup.feOptPet': 'Pet Care OS', 'sup.feOptField': 'Field Service OS', 'sup.feOptMartial': 'Martial Arts & PT Gym OS', 'sup.feOptTools': 'Kkultem free web tools', 'sup.feOptCustom': 'Other · describe it',
+        'sup.feApp': 'Which app is this about?', 'sup.feOptGeneral': 'General · not sure', 'sup.feOptAcademy': 'Academy Manager', 'sup.feOptLaundry': 'Laundry OS', 'sup.feOptCarcare': 'Car Care OS', 'sup.feOptBeauty': 'Beauty OS', 'sup.feOptPet': 'Pet Care OS', 'sup.feOptField': 'Field Service OS', 'sup.feOptFitness': 'Fitness OS', 'sup.feOptFlower': 'Flower & Cake OS', 'sup.feOptPhoto': 'Photo Studio OS', 'sup.feOptStay': 'Stay OS', 'sup.feOptTutor': 'Tutor OS', 'sup.feOptCafe': 'Cafe & Bistro OS', 'sup.feOptHair': 'Hair Salon OS', 'sup.feOptRepair': 'Repair Shop OS', 'sup.feOptSpace': 'Space Rental OS', 'sup.feOptWorkshop': 'Workshop OS', 'sup.feOptRental': 'Rental Shop OS', 'sup.feOptBike': 'Bike Shop OS', 'sup.feOptDojo': 'Dojo OS', 'sup.feOptProperty': 'Property OS', 'sup.feOptSeller': 'Seller OS', 'sup.feOptAgency': 'Agency OS', 'sup.feOptOptical': 'Optical OS', 'sup.feOptTools': 'Kkultem free web tools', 'sup.feOptCustom': 'Other · describe it',
         'sup.feMsg': 'Your request', 'sup.feMsgP': 'What bugs you, or what should we fix?', 'sup.feName': 'Name (optional)', 'sup.feEmail': 'Email (optional · if you want a reply)',
         'sup.feSubmit': 'Send request', 'sup.fePrivacy': 'Name and email optional · used only to improve the app and reply.', 'sup.feErrMsg': 'Please write at least a couple of words.', 'sup.feErrEmail': 'Please double-check your email address.',
         'sup.feSuccessT': 'Request received!', 'sup.feSuccessD': "We'll read it and get it in.",
@@ -2316,7 +2305,7 @@
         'sup.pqErrPinFormat': 'Enter 4 to 6 digits.',
         'sup.chatCardT': '24/7 AI Chat', 'sup.chatCardD': 'Tailored to fit your shop, fast. Trial, pricing, custom builds, messaging — just ask.', 'sup.chatCardBtn': 'Start AI chat', 'sup.chatCardNote': 'Need a human? Use the Private Board or <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>.',
         'sup.errNet': "Couldn't send it. Please try again in a moment.", 'sup.sending': 'Sending…', 'sup.prefillTrial': 'I would like to start the 7-day free trial.', 'sup.prefillMessages': 'I would like advice on messages and notifications.', 'sup.prefillOverseas': 'I would like advice on using it outside Korea.',
-        'sup.prefillTrialMemo': '7-day trial request · App: {app}',
+        'sup.prefillTrialMemo': '7-day trial request · App: {app}', 'sup.prefillSubscribe': 'I would like to start the monthly plan (Single-app All-in-One · ₩3,900/mo). Please send me payment instructions.', 'sup.prefillSubscribeMemo': 'Monthly plan request · payment instructions',
         'nav.login': 'Log in', 'nav.mypage': 'My page',
         'auth.eyebrow': 'KKULTEM STUDIO MEMBER', 'auth.title': '10-second sign-up · No card needed', 'auth.closeAria': 'Close',
         'auth.tabLogin': 'Log in', 'auth.tabRegister': 'Free sign-up',
@@ -2336,9 +2325,9 @@
         'my.eyebrow': 'My page', 'my.shop': 'Shop · Name', 'my.industry': 'Industry', 'my.joined': 'Joined', 'my.trialEnds': 'Trial ends', 'my.none': '—',
         'my.planTrial': '7-day free trial · D-{n}', 'my.planActive': 'Subscribed', 'my.planExpired': 'Expired', 'my.planCanceled': 'Canceled',
         'my.subTitle': 'Subscription', 'my.trialNoCard': 'No card on file, so nothing is charged automatically.',
-        'my.cancelBtn': 'Cancel subscription', 'my.canceledBadge': 'Canceled', 'my.cancelDoneText': 'Canceled on {date} · ₩0 fee',
+        'my.cancelBtn': 'Cancel subscription', 'my.canceledBadge': 'Canceled', 'my.cancelDoneText': 'Canceled on {date} · $0 fee',
         'cancel.eyebrow': 'Cancel subscription', 'cancel.title': 'Cancel your subscription?',
-        'cancel.penalty': '₩0 cancellation fee — no extra charge for the remaining days.', 'cancel.keep': 'Your inquiries and requests are kept for 30 days, then deleted.',
+        'cancel.penalty': '$0 cancellation fee — no extra charge for the remaining days.', 'cancel.keep': 'Your inquiries and requests are kept for 30 days, then deleted.',
         'cancel.reasonLabel': 'Reason (optional)', 'cancel.reason0': 'Prefer not to say', 'cancel.reason1': 'Too expensive', 'cancel.reason2': 'Not a fit for my shop',
         'cancel.reason3': 'Missing a feature I need', 'cancel.reason4': 'Using another app', 'cancel.reason5': 'Other',
         'cancel.confirm': 'Cancel subscription', 'cancel.stay': 'Keep my subscription', 'cancel.canceling': 'Canceling…',
@@ -2356,11 +2345,11 @@
         'sup.pqMine': 'My post', 'sup.pqMemberNote': "You're logged in · Check it on My page without a password.",
         'sup.pqPhone': 'Phone number (optional, digits only for reply SMS)', 'sup.pqErrPhone': 'Enter your phone number as digits only (10–11 digits).',
         'sup.pqPrivacyNew': 'Your password is stored only as a hash · Your phone number is used only for the reply SMS.',
-        'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': '15 free Kkultem web tools', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
-        'chat.qa.apps': 'Live now: Academy Manager, 15 free Kkultem web tools and 22 industry apps — Laundry OS, Car Care OS, Beauty OS and more — open as free trials. See them all in the Apps tab.',
+        'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': 'Free web tools', 'footer.linksAria': 'Quick links', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
+        'chat.qa.apps': 'Academy Manager is live now, and 22 industry apps — Laundry OS, Car Care OS, Beauty OS and more — are open as free trials. See them all in the Apps tab. The free everyday calculators are linked at the very bottom of the page.',
         'chat.openAria': 'Open 24/7 assistant', 'chat.closeAria': 'Close chat', 'chat.sendAria': 'Send', 'chat.fab': '24/7 help', 'chat.title': 'KKULTEM Assistant', 'chat.sub': '24/7 · automated replies',
         'chat.welcome': "Hi there! I'm the KKULTEM Studio assistant. Tap a button below or just ask me anything.",
-        'chat.placeholder': 'Ask us anything…',
+        'chat.placeholder': 'Ask us anything…', 'chat.quickAria': 'Frequently asked questions', 'chat.inputAria': 'Type a message',
         'chat.chipTrial': 'How does the free trial work?', 'chat.chipPrice': 'How much does it cost?', 'chat.chipFeedback': 'How do I request an edit?', 'chat.chipMessages': 'How do I send messages or reminders?', 'chat.chipOverseas': 'Can I use it outside Korea?', 'chat.chipCustom': 'Do you build custom features?', 'chat.chipEmail': 'Email us',
         'chat.qa.trial': "Try any app free for 7 days — no card required. There's no card on file and no automatic charge, so you subscribe only if you like it. Want to start the free trial now?",
         'chat.qa.price': "The single-app all-in-one plan is ₩3,900/mo ($2.9 outside Korea), or ₩39,000/yr ($29 — two months free). The 7-day trial needs no card. Tailored to fit your shop, fast; major custom builds are quoted in advance.",
@@ -2441,15 +2430,31 @@
     /* =====================================================================
      * 언어 전환 (KO / EN)
      * ===================================================================== */
+    function saveLang(lang) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+
     function detectLang() {
       try {
         var qs = new URLSearchParams(location.search).get('lang');
-        if (qs === 'ko' || qs === 'en') return qs;
+        if (qs === 'ko' || qs === 'en') { saveLang(qs); return qs; }
         var saved = localStorage.getItem(LANG_KEY);
         if (saved === 'ko' || saved === 'en') return saved;
       } catch (e) {}
-      var nav = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
-      return nav.indexOf('ko') === 0 ? 'ko' : 'en';
+      /* 자동 판별: 브라우저 언어 목록에 한국어가 있거나 한국 시간대(Asia/Seoul)면 한국어로 연다.
+         자동 판별 결과는 저장하지 않는다 — 손님이 KO/EN 버튼을 직접 누를 때만 기억한다. */
+      var langs = [];
+      try {
+        if (navigator.languages && navigator.languages.length) langs = Array.prototype.slice.call(navigator.languages);
+        else if (navigator.language || navigator.userLanguage) langs = [navigator.language || navigator.userLanguage];
+      } catch (e1) {}
+      for (var i = 0; i < langs.length; i++) {
+        if (String(langs[i] || '').toLowerCase().indexOf('ko') === 0) return 'ko';
+      }
+      var tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e2) {}
+      if (tz === 'Asia/Seoul' || tz === 'Asia/Pyongyang') return 'ko';
+      return langs.length ? 'en' : 'ko';
     }
 
     function lookupI18n(key) {
@@ -2502,7 +2507,6 @@
       if (apm && !apm.hidden) renderAppDetail();
       var rxf = $('authResetForm');
       if (rxf && !rxf.hidden) { var rttl = $('authTitle'); if (rttl) rttl.textContent = t('auth.resetTitle'); }
-      try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
     }
 
     /* =====================================================================
@@ -2613,6 +2617,7 @@
         var hp = ($('cbWebsite') && $('cbWebsite').value) || '';
         if (!industry) { setStatus('cbStatus', t('sup.cbErrIndustry'), 'err'); try { $('cbIndustry').focus(); } catch (e2) {} return; }
         if (feature.length < 2) { setStatus('cbStatus', t('sup.cbErrFeature'), 'err'); try { $('cbFeature').focus(); } catch (e2) {} return; }
+        if (!contact && !email) { setStatus('cbStatus', t('sup.cbErrReach'), 'err'); try { $('cbContact').focus(); } catch (e2) {} return; }
         if (!validEmail(email)) { setStatus('cbStatus', t('sup.feErrEmail'), 'err'); try { $('cbEmail').focus(); } catch (e2) {} return; }
         cbSubmitting = true;
         var btn = $('cbSubmit');
@@ -2930,13 +2935,22 @@
     /* ---------- 공통 CTA(Trial · 기능 요청 · 맞춤 제작) 연결 ---------- */
     var APP_LABEL_KEYS = {
       academy: 'sup.feOptAcademy', laundry: 'sup.feOptLaundry', carcare: 'sup.feOptCarcare',
-      beauty: 'sup.feOptBeauty', pet: 'sup.feOptPet', field: 'sup.feOptField', martial: 'sup.feOptMartial', tools: 'sup.feOptTools',
+      beauty: 'sup.feOptBeauty', pet: 'sup.feOptPet', field: 'sup.feOptField',
+      fitness: 'sup.feOptFitness', flower: 'sup.feOptFlower', photo: 'sup.feOptPhoto', stay: 'sup.feOptStay',
+      tutor: 'sup.feOptTutor', cafe: 'sup.feOptCafe', hair: 'sup.feOptHair', repair: 'sup.feOptRepair',
+      space: 'sup.feOptSpace', workshop: 'sup.feOptWorkshop', rental: 'sup.feOptRental', bike: 'sup.feOptBike',
+      dojo: 'sup.feOptDojo', property: 'sup.feOptProperty', seller: 'sup.feOptSeller', agency: 'sup.feOptAgency',
+      optical: 'sup.feOptOptical', tools: 'sup.feOptTools',
       general: 'sup.feOptGeneral', custom: 'sup.feOptCustom'
     };
 
     function handleCta(app, type) {
       app = app || 'general';
       if (type === 'custom') { openSupport({ sub: 'custom' }); return; }
+      if (type === 'subscribe') {
+        openSupport({ sub: 'custom', message: t('sup.prefillSubscribe'), memo: t('sup.prefillSubscribeMemo') });
+        return;
+      }
       if (type === 'notify') {
         var memo = t('sup.prefillTrialMemo').replace('{app}', t(APP_LABEL_KEYS[app] || 'sup.feOptGeneral'));
         openSupport({ sub: 'custom', message: t('sup.prefillTrial'), memo: memo });
@@ -4221,6 +4235,7 @@
           var lang = btn.getAttribute('data-lang');
           if (lang === currentLang) return;
           applyLang(lang);
+          saveLang(lang);
         });
       });
     }
