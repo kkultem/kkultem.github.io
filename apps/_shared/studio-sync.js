@@ -56,7 +56,8 @@
     property: { ko: '부동산 관리 OS', en: 'Property OS' },
     seller: { ko: '셀러 OS', en: 'Seller OS' },
     agency: { ko: '영상 에이전시 OS', en: 'Agency OS' },
-    optical: { ko: '안경원·기공랩 OS', en: 'Optical OS' }
+    optical: { ko: '안경원·기공랩 OS', en: 'Optical OS' },
+    restorder: { ko: '식당 발주·재고 OS', en: 'Restaurant Stock OS' }
   };
 
   var origSet = Storage.prototype.setItem;
@@ -130,13 +131,41 @@
     try {
       var data = JSON.parse(raw);
       if (config.validate && !config.validate(data)) return null;
+      try {
+        var kso = readKsoLocal();
+        if (kso && data && typeof data === 'object' && !Array.isArray(data)) data.__kso = kso;
+      } catch (e) {}
       return data;
     } catch (e) { return null; }
   }
 
   function localSizeBytes() {
     var raw = lsGet(config.storeKey);
-    return raw ? raw.length : 0;
+    var k = ksoKey();
+    var kraw = k ? lsGet(k) : '';
+    return (raw ? raw.length : 0) + (kraw ? kraw.length : 0);
+  }
+
+  /* ---- 공통 재고·발주 모듈(stock-order.js) 연동 ----
+   * 앱마다 독립 키 kso_v1_{app} 에 저장되는 재고·발주 기록을, 앱 데이터와 같은
+   * 클라우드 동기화 · 스냅샷 · 백업 파일에 함께 담는다(앱 데이터 구조는 그대로). */
+  function ksoKey() { return S.app ? ('kso_v1_' + S.app) : ''; }
+  function readKsoLocal() {
+    var k = ksoKey(); if (!k) return null;
+    var raw = lsGet(k); if (!raw) return null;
+    try { var v = JSON.parse(raw); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : null; } catch (e) { return null; }
+  }
+  function writeKsoLocal(v) {
+    var k = ksoKey(); if (!k) return;
+    try { if (v && typeof v === 'object' && !Array.isArray(v)) lsSetRaw(k, JSON.stringify(v)); } catch (e) {}
+  }
+  function notifyKsoReload() {
+    try { if (window.KKULTEM_STOCK && typeof window.KKULTEM_STOCK.reload === 'function') window.KKULTEM_STOCK.reload(); } catch (e) {}
+  }
+  function rawFingerprint() {
+    var raw = lsGet(config.storeKey) || '';
+    var k = ksoKey(); var kraw = k ? (lsGet(k) || '') : '';
+    return kraw ? (raw + '\u0001' + kraw) : raw;
   }
 
   function fmtTime(iso) {
@@ -254,6 +283,10 @@
     S.applying = true;
     try {
       lsSetRaw(config.storeKey, JSON.stringify(data));
+      if (data && typeof data === 'object' && !Array.isArray(data) && data.__kso && typeof data.__kso === 'object' && !Array.isArray(data.__kso)) {
+        writeKsoLocal(data.__kso);
+        notifyKsoReload();
+      }
       if (typeof config.applyRemote === 'function') config.applyRemote(data);
     } catch (e) {
       /* ignore */
@@ -864,11 +897,16 @@
     var now = new Date();
     var date = devDateStr(now);
     var id = S.app + '|' + date;
-    if (reason === 'auto' && D.lastRaw === raw && D.lastRawKey === id) return Promise.resolve(true);
+    var fp = rawFingerprint();
+    if (reason === 'auto' && D.lastRaw === fp && D.lastRawKey === id) return Promise.resolve(true);
     var data;
     try { data = JSON.parse(raw); } catch (e) { return Promise.resolve(false); }
+    try {
+      var ksoSnap = readKsoLocal();
+      if (ksoSnap && data && typeof data === 'object' && !Array.isArray(data)) data.__kso = ksoSnap;
+    } catch (e) {}
     var rec = { id: id, app: S.app, date: date, savedAt: now.getTime(), storeKey: config.storeKey, bytes: raw.length, data: data };
-    D.lastRaw = raw;
+    D.lastRaw = fp;
     D.lastRawKey = id;
     return devPut(rec).then(function (ok) {
       if (!ok) return false;
@@ -957,6 +995,10 @@
     S.applying = true;
     try {
       lsSetRaw(config.storeKey, JSON.stringify(data));
+      if (data && typeof data === 'object' && !Array.isArray(data) && data.__kso && typeof data.__kso === 'object' && !Array.isArray(data.__kso)) {
+        writeKsoLocal(data.__kso);
+        notifyKsoReload();
+      }
       if (typeof config.applyRemote === 'function') config.applyRemote(data);
     } catch (e) {
       /* ignore */
@@ -1080,7 +1122,7 @@
     var raw = lsGet(config.storeKey);
     if (raw && !S.seeded) {
       var id = S.app + '|' + devDateStr(new Date());
-      if (raw !== D.lastRaw || D.lastRawKey !== id) devTakeSnapshot('interval');
+      if (rawFingerprint() !== D.lastRaw || D.lastRawKey !== id) devTakeSnapshot('interval');
     }
     devMaybeWeekly();
   }
@@ -1492,6 +1534,12 @@
       markDirty();
       return;
     }
+    if (key === ksoKey()) {
+      if (S.applying) return;
+      try { devScheduleSnapshot(); } catch (e) {}
+      markDirty();
+      return;
+    }
     if (key === config.langKey) {
       S.lang = readLang();
       renderBadge();
@@ -1549,6 +1597,9 @@
       if (!e) return;
       if (e.key === TOKEN_KEY) onStorageWrite(TOKEN_KEY);
       else if (e.key === config.storeKey && e.newValue && e.newValue !== e.oldValue) {
+        try { devScheduleSnapshot(); } catch (err) {}
+        if (S.token && !S.applying) markDirty();
+      } else if (e.key === ksoKey() && e.newValue && e.newValue !== e.oldValue) {
         try { devScheduleSnapshot(); } catch (err) {}
         if (S.token && !S.applying) markDirty();
       } else if (e.key === config.langKey) {
