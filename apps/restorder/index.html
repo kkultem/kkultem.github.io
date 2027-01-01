@@ -469,7 +469,7 @@ function defaultSettings(){
     multSun:1.1, multMon:0.95, multTue:0.95, multWed:1.0, multThu:1.0, multFri:1.15, multSat:1.3,
     lastBackupAt:'' };
 }
-function emptyDatabase(){ return { settings:defaultSettings(), suppliers:[], items:[], orders:[], waste:[], pos:{draft:null, applied:null, history:[]}, draft:{}, log:[] }; }
+function emptyDatabase(){ return { settings:defaultSettings(), suppliers:[], items:[], orders:[], waste:[], pos:{draft:null, applied:null, history:[]}, draft:{}, manual:{}, log:[] }; }
 function normalizeSettings(s){
   const d=defaultSettings(); s=s||{};
   const out=Object.assign({}, d, s);
@@ -492,13 +492,15 @@ function normalizeSupplier(s){
 }
 function normalizeItem(it){
   it=it||{};
-  const o=Object.assign({ id:uid('it'), name:'', nameEn:'', cat:'food', sub:'', supplierId:'', sellUnit:'개', sellUnitEn:'ea', packQty:1, orderUnit:'개', orderUnitEn:'ea', stock:0, par:0, safety:0, price:0, prevPrice:0, priceDate:'', deposit:0, expiry:'', alias:'', memo:'' }, it);
+  const o=Object.assign({ id:uid('it'), name:'', nameEn:'', cat:'food', sub:'', supplierId:'', sellUnit:'개', sellUnitEn:'ea', packQty:1, orderUnit:'개', orderUnitEn:'ea', stock:0, par:0, safety:0, reorderAt:0, orderQty:0, price:0, prevPrice:0, priceDate:'', deposit:0, expiry:'', alias:'', memo:'' }, it);
   o.cat=CAT_IDS.indexOf(o.cat)>=0? o.cat:'food';
   o.sub=o.cat==='liquor'? (SUB_IDS.indexOf(o.sub)>=0? o.sub:'other') : '';
   o.packQty=Math.max(1,intOf(o.packQty,1));
   o.stock=Math.max(0,numOf(o.stock,0));
   o.par=Math.max(0,numOf(o.par,0));
   o.safety=Math.max(0,numOf(o.safety,0));
+  o.reorderAt=Math.max(0,numOf(o.reorderAt,0));
+  o.orderQty=Math.max(0,intOf(o.orderQty,0));
   o.price=Math.max(0,Math.round(numOf(o.price,0)));
   o.prevPrice=Math.max(0,Math.round(numOf(o.prevPrice,0)));
   o.deposit=Math.max(0,intOf(o.deposit,0));
@@ -509,7 +511,7 @@ function normalizeItem(it){
 }
 function normalizeLine(l){
   l=l||{};
-  return { itemId:String(l.itemId||''), name:String(l.name||''), nameEn:String(l.nameEn||l.name||''), qty:Math.max(0,numOf(l.qty,0)),
+  return { itemId:String(l.itemId||''), name:String(l.name||''), nameEn:String(l.nameEn||l.name||''), unit:(l.unit==='sell'?'sell':'order'), qty:Math.max(0,numOf(l.qty,0)),
     price:Math.max(0,Math.round(numOf(l.price,0))), receivedQty:Math.max(0,numOf(l.receivedQty,0)), receivedPrice:(l.receivedPrice==null||l.receivedPrice==='')? null : Math.max(0,Math.round(numOf(l.receivedPrice,0))) };
 }
 function normalizeOrder(o){
@@ -537,6 +539,7 @@ function normalizeDB(db){
   out.orders=(Array.isArray(db.orders)? db.orders:[]).map(normalizeOrder);
   out.waste=(Array.isArray(db.waste)? db.waste:[]).map(normalizeWaste);
   out.draft=(db.draft && typeof db.draft==='object' && !Array.isArray(db.draft))? db.draft : {};
+  out.manual=(db.manual && typeof db.manual==='object' && !Array.isArray(db.manual))? db.manual : {};
   const pos=db.pos||{};
   out.pos={ draft: pos.draft||null, applied: pos.applied||null, history: Array.isArray(pos.history)? pos.history:[] };
   out.log=Array.isArray(db.log)? db.log.slice(-100):[];
@@ -598,6 +601,16 @@ function seedDatabase(){
     I({ id:'it_foil', name:'알루미늄 호일', nameEn:'Aluminum Foil', cat:'supply', supplierId:mart, sellUnit:'롤', sellUnitEn:'roll', packQty:6, orderUnit:'박스', orderUnitEn:'case', stock:4, par:12, safety:4, price:24000, prevPrice:24000, alias:'호일,알루미늄호일,foil' }),
     I({ id:'it_bag', name:'비닐봉투', nameEn:'Plastic Bags', cat:'supply', supplierId:mart, sellUnit:'묶음', sellUnitEn:'bundle', packQty:1, orderUnit:'박스', orderUnitEn:'case', stock:3, par:5, safety:2, price:15000, prevPrice:15000, alias:'비닐봉투,봉투,비닐' })
   ];
+
+  /* 발주 기준(이하 시 자동 담김) · 기본 발주 수량(발주 단위) — 사장님이 발주 탭/품목 수정에서 바로 바꿔요 */
+  const ORDER_POLICY={
+    it_chamisul:[30,2], it_jinro:[30,2], it_saero:[30,2], it_chumchurum:[20,1],
+    it_cass:[40,2], it_terra:[40,2], it_kelly:[30,1], it_asahi:[2,2], it_jangsu:[6,1], it_ksoon:[6,1], it_jimbeam:[5,1], it_maehwa:[5,1],
+    it_coke:[30,2], it_cider:[24,2], it_tonic:[20,1], it_samdasoo:[20,1], it_pear:[10,1],
+    it_pork:[12,8], it_moksal:[8,5], it_leek:[4,5], it_onion:[3,3], it_lettuce:[5,5], it_egg:[6,3], it_rice:[20,2], it_gochujang:[1,2], it_mandu:[3,5],
+    it_napkin:[2,2], it_wipes:[2,2], it_foil:[4,1], it_bag:[2,2]
+  };
+  db.items.forEach(it=>{ const p=ORDER_POLICY[it.id]; it.reorderAt=p? p[0] : it.safety; it.orderQty=p? p[1] : 1; });
 
   /* 오늘 입고 대기 1건 (마트식자재, 배송일 오늘) + 지연 1건 (싱싱청과, 배송일 어제) */
   db.orders=[
@@ -717,13 +730,39 @@ function multFor(dateYmd){
   return [s.multSun,s.multMon,s.multTue,s.multWed,s.multThu,s.multFri,s.multSat][wd];
 }
 function suggestQty(it, dateYmd){
+  /* 발주 기준(reorderAt)이 있으면: 현재고 <= 기준일 때만 자동으로 기본 발주 수량(orderQty)을 담아요 */
+  if(Number(it.reorderAt)>0){
+    if(Number(it.stock) > Number(it.reorderAt)) return 0;
+    return Math.max(1, intOf(it.orderQty,1) || 1);
+  }
   const target=Number(it.par||0)*multFor(dateYmd||todayYmd());
   const need=target-Number(it.stock||0);
   if(need<=0.0001) return 0;
   return Math.max(1, Math.ceil(need / Math.max(1, it.packQty||1)));
 }
 function draftQty(it){ const v=state.db.draft[it.id]; return (v==null || isNaN(Number(v)))? null : Math.max(0, Math.floor(Number(v))); }
-function effQty(it){ const d=draftQty(it); return d===null? suggestQty(it): d; }
+function manualEntry(it){
+  const m=state.db.manual? state.db.manual[it.id]:null; if(!m) return null;
+  const q=Math.max(0, numOf(typeof m==='object'? m.qty : m, 0)); if(q<=0) return null;
+  return { qty:q, unit:(m && m.unit==='sell')? 'sell':'order' };
+}
+function effQty(it){ const me=manualEntry(it); if(me && me.unit==='order') return me.qty; const d=draftQty(it); return d===null? suggestQty(it): d; }
+function unitPriceOf(it, unit){
+  return unit==='sell'? Math.max(0, Math.round(unitCost(it))) : it.price;
+}
+function effLine(it){
+  const me=manualEntry(it);
+  if(me){
+    const price=unitPriceOf(it, me.unit);
+    return { item:it, qty:me.qty, unit:me.unit, price:price, subtotal:Math.round(me.qty*price*100)/100, mode:'manual', isManual:true, over:false };
+  }
+  const d=draftQty(it);
+  const qty=(d===null? suggestQty(it): d);
+  if(!(qty>0)) return null;
+  return { item:it, qty:qty, unit:'order', price:it.price, subtotal:qty*it.price, mode:'auto', isManual:false, over:false };
+}
+function lineUnitLabel(it, l){ return (l && l.unit==='sell')? sellUnitLabel(it) : orderUnitLabel(it); }
+function lineQtyText(it, l){ return (Math.round(l.qty*100)/100)+lineUnitLabel(it,l); }
 function lastOrderedQty(it){
   const list=state.db.orders.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   for(let i=0;i<list.length;i++){
@@ -733,9 +772,19 @@ function lastOrderedQty(it){
   return null;
 }
 function overBaseline(it){ const lq=lastOrderedQty(it); if(lq) return lq; const sq=suggestQty(it); return sq>0? sq: 1; }
+function overBaselineLine(line){
+  const it=line.item;
+  if(line.unit==='sell'){ return Math.max(1, overBaseline(it))*Math.max(1,it.packQty); }
+  return overBaseline(it);
+}
 function isOverOrder(it, qty){
   const base=overBaseline(it);
   return qty > 0 && qty >= Math.max(base*3, base+3);
+}
+function isOverLine(line){
+  if(!line || line.qty<=0) return false;
+  const base=overBaselineLine(line);
+  return line.qty >= Math.max(base*3, base+3);
 }
 function sentOrdersToday(supId){
   const t=todayYmd();
@@ -752,21 +801,23 @@ function buildBundles(){
   const list=[];
   const groups={};
   state.db.items.forEach(it=>{
-    const qty=effQty(it); if(qty<=0) return;
+    const line=effLine(it); if(!line) return;
+    line.over=isOverLine(line);
     const key=it.supplierId||'';
     if(!groups[key]) groups[key]={ supplierId:key, lines:[] };
-    groups[key].lines.push({ item:it, qty:qty, price:it.price, subtotal:qty*it.price });
+    groups[key].lines.push(line);
   });
   Object.keys(groups).forEach(key=>{
     const g=groups[key];
     const sup=findSupplier(key);
-    const total=g.lines.reduce((a,l)=>a+l.subtotal,0);
+    const total=Math.round(g.lines.reduce((a,l)=>a+l.subtotal,0));
     const moq=sup? sup.moq:0;
     const todayOrders=sentOrdersToday(key);
     const dupLines=g.lines.filter(l=>todayOrders.some(o=>orderHasItem(o, l.item.id)));
-    const overLines=g.lines.filter(l=>isOverOrder(l.item, l.qty));
+    const overLines=g.lines.filter(l=>l.over);
+    const autoLines=g.lines.filter(l=>!l.isManual), manualLines=g.lines.filter(l=>l.isManual);
     const info=sup? nextDeadlineInfo(sup): null;
-    list.push({ supplierId:key, supplier:sup, lines:g.lines, total:total, moq:moq, moqShort:Math.max(0, moq-total), dupLines:dupLines, todayOrders:todayOrders, overLines:overLines, deadline:info, dueDate: sup? deliveryDueFor(sup): '' });
+    list.push({ supplierId:key, supplier:sup, lines:g.lines, autoLines:autoLines, manualLines:manualLines, total:total, moq:moq, moqShort:Math.max(0, moq-total), dupLines:dupLines, todayOrders:todayOrders, overLines:overLines, deadline:info, dueDate: sup? deliveryDueFor(sup): '' });
   });
   list.sort((a,b)=>{
     if(!a.supplier) return 1; if(!b.supplier) return -1;
@@ -818,8 +869,9 @@ const ICON_LABEL={ ko:'식당 발주·재고 OS', en:'Restaurant Stock OS' };
 function storeName(){ const s=state.db.settings; return L(s.name||'내 가게', s.nameEn||s.name||'My Restaurant'); }
 function resetUI(){
   state.ui={ modal:null, stockCat:'all', stockSub:'all', stockQ:'', countMode:false, countDraft:{},
-    orderSup:'', posMapEdit:false, posText:'', itemDraft:null, supDraft:null, wasteDraft:null, recvDraft:null, settingsDraft:null,
-    guideLang:null };
+    orderSup:'', policyOpen:false, policyCat:'all', policySub:'all', pickDraft:null,
+    posMapEdit:false, posText:'', itemDraft:null, supDraft:null, wasteDraft:null, recvDraft:null, settingsDraft:null,
+    guideLang:null, depot:{soju:'', beer:''} };
 }
 function render(){
   state.lang=state.lang||'ko';
@@ -1011,7 +1063,7 @@ function itemCardHTML(it){
       <div class="row" style="gap:4px;justify-content:flex-end">${pills}</div>
     </div>
     <div class="stockrow">
-      <div class="qtybox">${cnt? '' : `<span class="qty">${it.stock}</span>`}<span class="unit">${esc(sellUnitLabel(it))}</span><span class="of">${L('목표','par')} ${it.par}${L('','')} · ${L('안전','safety')} ${it.safety}</span></div>
+      <div class="qtybox">${cnt? '' : `<span class="qty">${it.stock}</span>`}<span class="unit">${esc(sellUnitLabel(it))}</span><span class="of">${it.reorderAt>0? L('기준 ','at ≤ ')+it.reorderAt+esc(sellUnitLabel(it))+L(' 이하','')+' → '+L('자동 ','auto ')+it.orderQty+esc(orderUnitLabel(it)) : L('목표','par')+' '+it.par+' · '+L('안전','safety')+' '+it.safety}</span></div>
       ${ctl}
     </div>
     <div class="subline"><span>${L('단가','Price')} ${money(it.price)}/${esc(orderUnitLabel(it))}${it.packQty>1? ' ('+money(unitCost(it))+'/'+esc(sellUnitLabel(it))+')':''}</span>${it.cat==='liquor' && it.deposit>0 && state.lang==='ko'? `<span class="pill gray">공병 ${it.deposit}원/${esc(sellUnitLabel(it))}</span>`:''}${sq>0? `<span class="pill amber">${L('발주 추천 '+sq+orderUnitLabel(it),'Reorder '+sq+' '+orderUnitLabel(it))}</span>`:''}</div>
@@ -1064,7 +1116,7 @@ function wasteListHTML(limit){
    ============================================================ */
 function bundleMessage(b){
   const sup=b.supplier;
-  const lines=b.lines.map(l=>`- ${itemName(l.item)} ${l.qty}${orderUnitLabel(l.item)}`).join('\n');
+  const lines=b.lines.map(l=>`- ${itemName(l.item)} ${lineQtyText(l.item, l)}`).join('\n');
   if(state.lang==='en'){
     return `[${storeName()}] Order (${fmtDate(todayYmd(),true)})\n${lines}\nTotal: ${money(b.total)}\nPlease confirm. Thank you.`;
   }
@@ -1086,7 +1138,7 @@ function sendBundle(supId, opts){
   const b=buildBundles().find(x=>x.supplierId===supId);
   if(!b || !b.lines.length){ toast(L('보낼 품목이 없어요.','Nothing to order.'),'err'); return null; }
   if(b.overLines.length && !opts.skipOverConfirm){
-    const names=b.overLines.map(l=>itemName(l.item)+' '+l.qty+orderUnitLabel(l.item)).join(', ');
+    const names=b.overLines.map(l=>itemName(l.item)+' '+lineQtyText(l.item, l)).join(', ');
     if(window.confirm(L('과다 발주 확인 — '+names+'\n평소 발주량보다 3배 이상 많아요. 이 수량으로 발주할까요?','Over-order check — '+names+'\nThat is 3× the usual quantity. Order anyway?'))!==true) return null;
     opts.skipOverConfirm=true;
   }
@@ -1100,11 +1152,11 @@ function sendBundle(supId, opts){
   const order=normalizeOrder({
     id:uid('ord'), no:nextOrderNo(), supplierId:supId, date:todayYmd(), sentAt:nowISO(),
     deliveryDue:b.dueDate || deliveryDueFor(sup), status:'sent',
-    lines:b.lines.map(l=>({ itemId:l.item.id, name:l.item.name, nameEn:l.item.nameEn, qty:l.qty, price:l.price, receivedQty:0, receivedPrice:null })),
+    lines:b.lines.map(l=>({ itemId:l.item.id, name:l.item.name, nameEn:l.item.nameEn, unit:l.unit, qty:l.qty, price:l.price, receivedQty:0, receivedPrice:null })),
     total:b.total, memo: memo|| (opts.via||''), depotReturn:0
   });
   state.db.orders.push(order);
-  b.lines.forEach(l=>{ delete state.db.draft[l.item.id]; });
+  b.lines.forEach(l=>{ delete state.db.draft[l.item.id]; if(state.db.manual) delete state.db.manual[l.item.id]; });
   addLog(L('발주 확정 '+order.no+' ('+supplierName(sup)+', '+money(order.total)+') → 입고 대기, 배송예정 '+fmtDate(order.deliveryDue,false),'Order confirmed '+order.no+' → awaiting delivery '+order.deliveryDue));
   save();
   return order;
@@ -1120,18 +1172,28 @@ function bundleHTML(b){
   const info=b.deadline;
   const sentT=b.todayOrders||[];
   const linesHTML=b.lines.map(l=>{
-    const it=l.item, qty=l.qty, over=isOverOrder(it,qty);
-    const dn=draftQty(it);
+    const it=l.item, qty=l.qty, over=l.over;
+    const ul=lineUnitLabel(it,l);
+    const me=manualEntry(it);
+    const badge = l.isManual
+      ? `<span class="pill amber">${L('수동','Manual')}${l.unit==='sell'? ' · '+esc(sellUnitLabel(it)):''}</span>`
+      : `<span class="pill blue">${L('자동','Auto')}</span>`;
+    const hint = l.isManual
+      ? L('직접 끼워 넣음 · 단가 ','Added manually · ')+money(l.price)+'/'+esc(ul)
+      : (it.reorderAt>0
+          ? L('기준 '+it.reorderAt+esc(sellUnitLabel(it))+' 이하 → '+it.orderQty+esc(orderUnitLabel(it))+' 자동 담김'+(draftQty(it)!==null? ' (수량 조정)':''),
+              'auto at ≤'+it.reorderAt+' '+esc(sellUnitLabel(it))+' → '+it.orderQty+' '+esc(orderUnitLabel(it))+(draftQty(it)!==null? ' (edited)':''))
+          : L('추천 '+suggestQty(it)+' · ','suggested '+suggestQty(it)+' · ')+money(l.price)+'/'+esc(ul));
     return `<div class="oline">
-      <div class="on">${esc(itemName(it))}<div class="os">${L('추천 ','suggested ')}${suggestQty(it)}${esc(orderUnitLabel(it))}${dn!==null? ' · '+L('직접 입력','manual'):''}${l.item.packQty>1? ' · 1'+esc(orderUnitLabel(it))+'='+it.packQty+esc(sellUnitLabel(it)):''} · ${money(l.price)}/${esc(orderUnitLabel(it))}</div></div>
+      <div class="on">${esc(itemName(it))} ${badge}<div class="os">${hint}${!l.isManual && it.packQty>1? ' · 1'+esc(orderUnitLabel(it))+'='+it.packQty+esc(sellUnitLabel(it)):''}</div></div>
       <div class="qtyctl">
         <button type="button" data-act="dq" data-id="${it.id}" data-v="-1" aria-label="${L('빼기','minus')}">−</button>
-        <input type="number" min="0" step="1" inputmode="numeric" class="${over?'over':''}" data-dq="${it.id}" value="${qty}" aria-label="${esc(itemName(it))} ${L('발주 수량','order qty')}">
+        <input type="number" min="0" step="${l.unit==='sell'? '0.1':'1'}" inputmode="decimal" class="${over?'over':''}" data-dq="${it.id}" ${l.isManual? `data-mq="${l.unit}"`:''} value="${qty}" aria-label="${esc(itemName(it))} ${L('발주 수량','order qty')}">
         <button type="button" class="plus" data-act="dq" data-id="${it.id}" data-v="1" aria-label="${L('더하기','plus')}">＋</button>
       </div>
-      <span class="os" style="min-width:28px">${esc(orderUnitLabel(it))}</span>
+      <span class="os" style="min-width:28px">${esc(ul)}</span>
       <span class="ot">${money(l.subtotal)}</span>
-      ${over? `<div class="warnline" style="width:100%">⚠️ ${L('과다 발주 경고 — 평소 '+overBaseline(it)+'인데 '+qty+esc(orderUnitLabel(it))+'예요. 정말 이 수량인가요?','Over-order warning — usually '+overBaseline(it)+', now '+qty+'. Is that right?')}</div>`:''}
+      ${over? `<div class="warnline" style="width:100%">⚠️ ${L('과다 발주 경고 — 평소 '+overBaselineLine(l)+'인데 '+qty+esc(ul)+'예요. 정말 이 수량인가요?','Over-order warning — usually '+overBaselineLine(l)+', now '+qty+'. Is that right?')}</div>`:''}
     </div>`;
   }).join('');
   const msg=bundleMessage(b);
@@ -1139,13 +1201,14 @@ function bundleHTML(b){
   const dupItems = b.dupLines.length? `<div class="amberline">⚠️ ${L('오늘 이미 발주한 품목: '+b.dupLines.map(l=>itemName(l.item)).join(', '),'Already ordered today: '+b.dupLines.map(l=>itemName(l.item)).join(', '))}</div>`:'';
   const overBlock = b.overLines.length? `<div class="warnline">⚠️ ${L('과다 발주 '+b.overLines.length+'건 — 평소 발주량의 3배가 넘어요. 발주 확정 시 한 번 더 확인해요.',''+b.overLines.length+' over-order line(s) — more than 3× the usual. You will confirm again.')}</div>`:'';
   const moqBlock = b.moq>0
-    ? (b.moqShort>0? `<div class="warnline">⚠️ ${L('최소주문금액 '+money(b.moq)+' 미달 — 지금 '+money(b.total)+', '+money(b.moqShort)+' 더 담아야 해요.','Below minimum order '+money(b.moq)+' — now '+money(b.total)+', add '+money(b.moqShort)+' more.')}</div>` : `<div class="okline">✓ ${L('최소주문금액 '+money(b.moq)+' 충족','Minimum order '+money(b.moq)+' met')}</div>`)
+    ? (b.moqShort>0? `<div class="warnline">⚠️ ${L('최소주문금액 '+money(b.moq)+' 미달 — 지금 '+money(b.total)+', '+money(b.moqShort)+' 더 담아야 해요. [+ 묶음발주 추가]로 채울 수 있어요.','Below minimum order '+money(b.moq)+' — now '+money(b.total)+', add '+money(b.moqShort)+' more. Use [+ Add to bundle].')}</div>` : `<div class="okline">✓ ${L('최소주문금액 '+money(b.moq)+' 충족','Minimum order '+money(b.moq)+' met')}</div>`)
     : '';
   const msgEsc = esc(msg);
   const dueStr=b.dueDate? fmtDate(b.dueDate,true):'-';
+  const cntTxt=L('자동 '+b.autoLines.length+' · 수동 '+b.manualLines.length+' 품목 · 합계 ','auto '+b.autoLines.length+' · manual '+b.manualLines.length+' · total ')+`<b>${money(b.total)}</b>`;
   return `<div class="bundle ${sentT.length?'sent':''}" data-bundle="${sid}">
     <div class="bundle-meta"><h3>${esc(supplierName(sup))}</h3><span class="pill gray">${esc(supplierKindLabel(sup.kind))}</span>${sup.phone? `<a class="phone" href="tel:${esc(String(sup.phone).replace(/[^0-9+]/g,''))}">📞 ${esc(sup.phone)}</a>`:''}${sentT.length? `<span class="pill green">✓ ${L('오늘 발주 완료','Ordered today')}</span>`:''}</div>
-    <div class="row" style="gap:5px;margin-bottom:4px"><span class="pill ${info&&info.soon?'red':'amber'}">⏰ ${L('마감','Cutoff')} ${info? esc(info.text):'-'}${info? ' · '+esc(fmtLeft(info.ms)):''}</span><span class="pill blue">🚚 ${L('배송 예정','Delivery')} ${esc(dueStr)}</span><span class="pill gray">${L('품목 '+b.lines.length+' · 합계 ',''+b.lines.length+' items · ')}<b>${money(b.total)}</b></span></div>
+    <div class="row" style="gap:5px;margin-bottom:4px"><span class="pill ${info&&info.soon?'red':'amber'}">⏰ ${L('마감','Cutoff')} ${info? esc(info.text):'-'}${info? ' · '+esc(fmtLeft(info.ms)):''}</span><span class="pill blue">🚚 ${L('배송 예정','Delivery')} ${esc(dueStr)}</span><span class="pill gray">${cntTxt}</span></div>
     ${moqBlock}${dupBlock}${dupItems}${overBlock}
     <div>${linesHTML}</div>
     <div class="msgpre" id="msg-${sid}">${msgEsc}</div>
@@ -1153,8 +1216,39 @@ function bundleHTML(b){
       <button type="button" class="btn btn-sm btn-soft" data-act="bundle-copy" data-id="${sid}">📋 ${L(sentT.length? '문구 복사 · 추가 발주':'문구 복사 · 발주 확정','Copy · confirm order')}</button>
       <a class="btn btn-sm" data-act="bundle-sms" data-id="${sid}" href="${esc(smsHref(sup,msg))}">💬 ${L('문자 보내기','Send SMS')}</a>
       <button type="button" class="btn btn-sm btn-primary" data-act="bundle-confirm" data-id="${sid}">✅ ${L('발주 확정 → 입고 대기','Confirm → awaiting delivery')}</button>
+      <button type="button" class="btn btn-sm" data-act="pick-open" data-id="${sid}">＋ ${L('묶음발주 추가 (수동)','Add to bundle (manual)')}</button>
     </div>
     <div class="hs mt8">${L('누르면 오늘 발주로 기록되고 배송 예정일('+fmtDateShort(b.dueDate)+')이 자동 계산돼요. 문자는 사장님이 직접 보내요.','Confirming records today’s order and sets the delivery date ('+fmtDateShort(b.dueDate)+'). Messages are sent by you, never automatically.')}</div>
+  </div>`;
+}
+function policyCardHTML(){
+  const cat=state.ui.policyCat||'all', sub=state.ui.policySub||'all';
+  const cc=catCounts(), sc=subCounts();
+  const segs=[{id:'all',label:L('전체','All'),c:cc.all}].concat(CATS.map(c=>({id:c.id,label:L(c.ko,c.en),c:cc[c.id]}))).map(c=>
+    `<button type="button" class="sb ${cat===c.id?'on':''}" data-act="policy-cat" data-v="${c.id}">${esc(c.label)}</button>`).join('');
+  const subs = cat==='liquor'? `<div class="seg sub">${[{id:'all',label:L('전체','All')}].concat(SUBS.map(x=>({id:x.id,label:L(x.ko,x.en)}))).map(x=>
+    `<button type="button" class="sb ${sub===x.id?'on':''}" data-act="policy-sub" data-v="${x.id}">${esc(x.label)}</button>`).join('')}</div>`:'';
+  const items=state.db.items.filter(it=>{
+    if(cat!=='all' && it.cat!==cat) return false;
+    if(cat==='liquor' && sub!=='all' && it.sub!==sub) return false;
+    return true;
+  });
+  const rows=items.map(it=>{
+    const me=manualEntry(it);
+    return `<div class="lrow policyrow" data-policy-row="${it.id}">
+      <div class="grow"><b>${esc(itemName(it))}</b><div class="sm">${esc(supplierName(findSupplier(it.supplierId)))} · ${L('현재고 ','stock ')}${it.stock}${esc(sellUnitLabel(it))}${it.packQty>1? ' (1'+esc(orderUnitLabel(it))+'='+it.packQty+esc(sellUnitLabel(it))+')':''} ${me? `<span class="pill amber">${L('수동 묶음 중','manual')}</span>`:''}</div></div>
+      <label class="field" style="width:104px">${L('이하 시 (','at ≤ (')}${esc(sellUnitLabel(it))})
+        <input class="inp" style="min-height:34px;padding:5px 7px" data-policy="reorderAt" data-id="${it.id}" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(it.reorderAt)}">
+      </label>
+      <label class="field" style="width:112px">${L('자동 발주 (','auto order (')}${esc(orderUnitLabel(it))})
+        <input class="inp" style="min-height:34px;padding:5px 7px" data-policy="orderQty" data-id="${it.id}" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.orderQty||1)}">
+      </label>
+    </div>`;
+  }).join('');
+  return `<div class="card" style="border-color:#f3c9ae;background:#fffdf9"><div class="card-h"><h3>⚙ ${L('발주 기준 설정 — “N개 이하 시 자동 담김”','Reorder rules — “auto-add when stock is at or below N”')}</h3><span class="hs">${L('바꾸면 바로 발주서에 반영','Changes apply to bundles immediately')}</span></div>
+    <div class="seg">${segs}</div>${subs}
+    <div class="hs" style="margin-bottom:6px">${L('예: 참이슬 30병 이하 → 2박스 자동 담김. 주류는 소주·맥주·막걸리/전통주·양주/하이볼·기타 하위 칩으로 골라서 입력하세요. 기준을 0으로 두면 예전처럼 “목표재고 × 요일 배수 − 현재고” 공식으로 추천해요.','e.g. Chamisul: at or below 30 bottles → add 2 cases automatically. Use the liquor sub-chips to tune each group. Set the threshold to 0 to fall back to par × weekday multiplier − stock.')}</div>
+    <div class="list">${rows || `<div class="empty">${L('품목이 없어요.','No items.')}</div>`}</div>
   </div>`;
 }
 function orderHTML(){
@@ -1169,8 +1263,10 @@ function orderHTML(){
     const stc=o.status==='received'? `<span class="pill green">${L('입고 완료','Received')}</span>` : o.status==='partial'? `<span class="pill red">${L('일부 입고 · 미입고','Partial · short')}</span>` : orderIsLate(o)? `<span class="pill red">${L('지연','Late')}</span>` : `<span class="pill blue">${L('입고 대기','Awaiting')}</span>`;
     return `<div class="lrow"><div class="grow"><b>${esc(supplierName(sup))}</b> <span class="sm">${esc(o.no||'')} · ${fmtDateShort(o.date)} → ${L('배송','due')} ${fmtDateShort(o.deliveryDue)} · ${money(o.total)}</span></div>${stc}${o.status!=='received'? `<button type="button" class="btn btn-sm btn-soft" data-act="go-receive">${L('입고 확인','Check in')}</button>`:''}</div>`;
   }).join('') || `<div class="empty">${L('발주 이력이 없어요.','No order history yet.')}</div>`;
-  return `<div class="page-head"><div><h2>${L('발주서','Orders')}</h2><div class="sub">${L('오늘(요일 배수 '+mult.toFixed(2)+'×) 기준 — 목표재고 × 배수 − 현재고, 발주 단위 올림','Today’s multiplier '+mult.toFixed(2)+'× — par × multiplier − stock, rounded up to an order unit')}</div></div>
-    <div class="head-acts"><button type="button" class="btn" data-act="draft-reset">↩️ ${L('추천대로 되돌리기','Reset to suggestions')}</button></div></div>
+  const policyOpen=!!state.ui.policyOpen;
+  return `<div class="page-head"><div><h2>${L('발주서','Orders')}</h2><div class="sub">${L('품목별 “N개 이하 시 자동 담김” 기준으로 거래처별 발주서가 자동으로 묶여요 · 안 걸린 품목은 [+ 묶음발주 추가]로 수동 합류','Each item auto-joins when stock falls to its “at or below” level · add anything else with [+ Add to bundle]')}</div></div>
+    <div class="head-acts"><button type="button" class="btn ${policyOpen?'btn-primary':'btn-soft'}" data-act="policy-toggle">⚙ ${L('발주 기준 설정','Reorder rules')}</button><button type="button" class="btn" data-act="draft-reset">↩️ ${L('수량 조정 되돌리기','Reset edited quantities')}</button></div></div>
+  ${policyOpen? policyCardHTML():''}
   <div class="banner blue"><span class="grow">🔒 ${L('자동 발송은 하지 않아요 — 문구를 복사하거나 문자 앱을 열고, <b>보내기</b>는 사장님이 직접 눌러요. 발주 확정 시 배송 예정일이 자동으로 계산돼 <b>입고·명세</b> 탭에 들어가요.','Never auto-sent — copy the message or open your SMS app; <b>you</b> press send. Confirming adds the order to the <b>Receiving</b> tab with a delivery date.')}</span></div>
   ${overCount? `<div class="banner warn"><span class="grow">⚠️ ${L('과다 발주 의심 '+overCount+'건 — 빨간 칸을 확인해 주세요.',''+overCount+' over-order line(s) flagged in red.')}</span></div>`:''}
   ${orderBundleFilterChips(bundles)}
@@ -1194,18 +1290,19 @@ function orderStatusPill(o){
 function receiptLinesHTML(o){
   return (o.lines||[]).map(l=>{
     const it=findItem(l.itemId);
-    const short=Math.max(0, Number(l.qty)-Number(l.receivedQty||0));
-    const pct = it && l.price && it.price? (l.price-it.price)/it.price*100 : 0;
-    return `<div class="oline"><div class="on">${esc(it? itemName(it): L(l.name, l.nameEn||l.name))}
-      <div class="os">${L('발주 ','ordered ')}${l.qty}${esc(it? orderUnitLabel(it):'')} · ${money(l.price)}/${esc(it? orderUnitLabel(it):L('단위','unit'))}${l.receivedQty? ' · '+L('입고 ','received ')+l.receivedQty:''}${l.receivedPrice!=null && l.receivedPrice!==l.price? ' · '+L('입고 단가 ','received @ ')+money(l.receivedPrice):''}</div></div>
-      ${short>0? `<span class="pill red">${L('미입고 '+short+ (it? orderUnitLabel(it):''),'Short '+short)}</span>`: (it&&l.receivedQty>0? `<span class="pill green">${L('입고 완료','Received')}</span>`:'')}
+    const ul=it? lineUnitLabel(it, l) : L('개','ea');
+    const short=Math.max(0, Math.round((Number(l.qty)-Number(l.receivedQty||0))*100)/100);
+    const pct = (it && l.unit!=='sell' && l.price && it.price)? (l.price-it.price)/it.price*100 : 0;
+    return `<div class="oline"><div class="on">${esc(it? itemName(it): L(l.name, l.nameEn||l.name))}${l.unit==='sell'? ` <span class="pill amber">${L('수동 · '+esc(ul),'Manual · '+esc(ul))}</span>`:''}
+      <div class="os">${L('발주 ','ordered ')}${l.qty}${esc(ul)} · ${money(l.price)}/${esc(ul)}${l.receivedQty? ' · '+L('입고 ','received ')+l.receivedQty+esc(ul):''}${l.receivedPrice!=null && l.receivedPrice!==l.price? ' · '+L('입고 단가 ','received @ ')+money(l.receivedPrice):''}</div></div>
+      ${short>0? `<span class="pill red">${L('미입고 '+short+esc(ul),'Short '+short+' '+esc(ul))}</span>`: (it&&l.receivedQty>0? `<span class="pill green">${L('입고 완료','Received')}</span>`:'')}
       ${Math.abs(pct)>=0.05 && short>0 && pct>0? `<span class="pill ${pct>=state.db.settings.priceAlertPct?'red':'amber'}">${L('단가 ', 'Price ')}${pctText(pct)}</span>`:''}
       <span class="ot">${money(l.qty*l.price)}</span></div>`;
   }).join('');
 }
 function chaseMessage(o){
   const sup=findSupplier(o.supplierId);
-  const names=o.lines.map(l=>{ const it=findItem(l.itemId); return `${it? itemName(it):L(l.name,l.nameEn)} ${l.qty}${it? orderUnitLabel(it):''}`; }).join(', ');
+  const names=o.lines.map(l=>{ const it=findItem(l.itemId); return `${it? itemName(it):L(l.name,l.nameEn)} ${it? lineQtyText(it,l):l.qty}`; }).join(', ');
   const d=fmtDate(o.date,false);
   if(state.lang==='en') return `[${storeName()}] The order from ${d} (${names}) has not arrived yet (expected ${fmtDate(o.deliveryDue,false)}). Please check if it can be delivered today.`;
   return `[${storeName()}] ${d} 발주한 [${names}] 아직 입고되지 않았습니다. (배송 예정 ${fmtDate(o.deliveryDue,false)}) 오늘 배송 가능하신지 확인 부탁드립니다.`;
@@ -1217,7 +1314,7 @@ function shortMessage(o){
   const rows=orderShortLines(o).map(l=>{
     const it=findItem(l.itemId);
     const nm=it? itemName(it): L(l.name,l.nameEn);
-    const u=it? orderUnitLabel(it):'';
+    const u=it? lineUnitLabel(it,l):'';
     const short=Math.max(0, Number(l.qty)-Number(l.receivedQty||0));
     if(state.lang==='en') return `- ${nm}: ${short} ${u} short (ordered ${l.qty}, received ${l.receivedQty||0})`;
     return `- ${nm} ${l.qty}${u} 중 ${l.receivedQty||0}${u}만 입고됐습니다. 미입고 ${short}${u} 확인 부탁드립니다.`;
@@ -1225,11 +1322,11 @@ function shortMessage(o){
   const firstShort=orderShortLines(o)[0];
   const it=firstShort? findItem(firstShort.itemId):null;
   if(state.lang==='en'){
-    const o2=orderShortLines(o).map(l=>{ const i2=findItem(l.itemId); const nm=i2?itemName(i2):L(l.name,l.nameEn); const u=i2?orderUnitLabel(i2):''; const sh=Math.max(0,l.qty-(l.receivedQty||0)); return `${nm} ${l.qty}${u} ordered, only ${l.receivedQty||0}${u} arrived — ${sh}${u} missing`; }).join('; ');
+    const o2=orderShortLines(o).map(l=>{ const i2=findItem(l.itemId); const nm=i2?itemName(i2):L(l.name,l.nameEn); const u=i2?lineUnitLabel(i2,l):''; const sh=Math.max(0,l.qty-(l.receivedQty||0)); return `${nm} ${l.qty}${u} ordered, only ${l.receivedQty||0}${u} arrived — ${sh}${u} missing`; }).join('; ');
     return `[${storeName()}] Of the order sent ${when}: ${o2}. Please check the missing items.`;
   }
   if(orderShortLines(o).length===1 && it){
-    const u=orderUnitLabel(it);
+    const u=lineUnitLabel(it, firstShort);
     const short=Math.max(0, firstShort.qty-(firstShort.receivedQty||0));
     return `[${storeName()}] ${when} 발주한 ${itemName(it)} ${firstShort.qty}${u} 중 ${firstShort.receivedQty||0}${u}만 입고됐습니다. 미입고 ${short}${u} 확인 부탁드립니다.`;
   }
@@ -1550,6 +1647,7 @@ function renderModal(){
     case 'wastelog': inner=wasteLogModalHTML(); wide=true; break;
     case 'recv': inner=recvModalHTML(state.ui.recvDraft); wide=true; break;
     case 'msg': inner=msgModalHTML(m); break;
+    case 'pick': inner=pickModalHTML(state.ui.pickDraft); wide=true; break;
     case 'settings': inner=settingsModalHTML(); wide=true; break;
     case 'guide': inner=guideModalHTML(); break;
   }
@@ -1591,7 +1689,7 @@ function importBackup(file){
 
 /* ---------- item modal ---------- */
 function blankItemDraft(){
-  return normalizeItem({ id:uid('it'), name:'', nameEn:'', cat:state.ui.stockCat==='all'? 'food':state.ui.stockCat, sub:state.ui.stockSub!=='all'? state.ui.stockSub: (state.ui.stockCat==='liquor'?'soju':'other'), supplierId:(state.db.suppliers[0]||{}).id||'', sellUnit:'개', sellUnitEn:'ea', packQty:1, orderUnit:'개', orderUnitEn:'ea', stock:0, par:0, safety:0, price:0, prevPrice:0, deposit:0, expiry:'', alias:'' });
+  return normalizeItem({ id:uid('it'), name:'', nameEn:'', cat:state.ui.stockCat==='all'? 'food':state.ui.stockCat, sub:state.ui.stockSub!=='all'? state.ui.stockSub: (state.ui.stockCat==='liquor'?'soju':'other'), supplierId:(state.db.suppliers[0]||{}).id||'', sellUnit:'개', sellUnitEn:'ea', packQty:1, orderUnit:'개', orderUnitEn:'ea', stock:0, par:0, safety:0, reorderAt:0, orderQty:1, price:0, prevPrice:0, deposit:0, expiry:'', alias:'' });
 }
 function itemModalHTML(d){
   if(!d) return '';
@@ -1604,6 +1702,7 @@ function itemModalHTML(d){
     <div class="grid3 mt8"><label class="field">${L('판매 단위','Selling unit')}<input class="inp" id="itSellUnit" value="${esc(d.sellUnit)}" placeholder="${L('병·캔·개·kg·봉','bottle · can · ea · kg')}"></label><label class="field">${L('판매 단위 (영문)','Selling unit (EN)')}<input class="inp" id="itSellUnitEn" value="${esc(d.sellUnitEn)}" placeholder="bottle"></label><label class="field">${L('1발주단위 = 몇 판매단위?','Selling units per order unit')}<input class="inp" id="itPack" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.packQty)}"><span class="hint">${L('소주 1박스=30병 → 30','Soju 1 case = 30 bottles → 30')}</span></label></div>
     <div class="grid3 mt8"><label class="field">${L('발주 단위','Order unit')}<input class="inp" id="itOrderUnit" value="${esc(d.orderUnit)}" placeholder="${L('박스·포·단','case · sack')}"></label><label class="field">${L('발주 단위 (영문)','Order unit (EN)')}<input class="inp" id="itOrderUnitEn" value="${esc(d.orderUnitEn)}" placeholder="case"></label><label class="field">${L('공병 보증금 (원/병)','Bottle deposit (KRW/bottle)')}<input class="inp" id="itDeposit" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.deposit)}"><span class="hint">${L('소주 100 · 맥주 130','soju 100 · beer 130')}</span></label></div>
     <div class="grid3 mt8"><label class="field">${L('현재고 (판매 단위)','Stock (selling units)')}<input class="inp" id="itStock" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.stock)}"></label><label class="field">${L('목표 재고 (판매 단위)','Par stock (selling units)')}<input class="inp" id="itPar" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.par)}"><span class="hint">${L('요일 배수 × 목표 − 현재고 = 발주량','par × weekday multiplier − stock = order')}</span></label><label class="field">${L('안전재고 (부족 경고 기준)','Safety stock (low alert)')}<input class="inp" id="itSafety" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.safety)}"></label></div>
+    <div class="grid2 mt8"><label class="field">${L('발주 기준 — 이 수량 이하가 되면 자동 담김 (판매 단위)','Reorder point — auto-add when stock is at or below (selling units)')}<input class="inp" id="itReorderAt" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(d.reorderAt)}"><span class="hint">${L('예: 참이슬 30이라면 30병 이하일 때 자동으로 발주서에 담겨요. 0이면 목표재고 공식 사용','e.g. 30 → joins the order when 30 bottles or fewer remain. 0 = use par formula')}</span></label><label class="field">${L('기본 발주 수량 (발주 단위, 예: 2박스)','Default order quantity (order units, e.g. 2 cases)')}<input class="inp" id="itOrderQty" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.orderQty||1)}"><span class="hint">${L('자동 담김 때 넣을 수량이에요','Quantity added when it auto-joins')}</span></label></div>
     <div class="grid3 mt8"><label class="field">${L('단가 (발주 단위)','Price per order unit')}<input class="inp" id="itPrice" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.price)}"></label><label class="field">${L('이전 단가','Previous price')}<input class="inp" id="itPrevPrice" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.prevPrice)}"><span class="hint">${L('인상률 경고 비교용','for increase alert')}</span></label><label class="field">${L('소비기한 (선택)','Expiry date (optional)')}<input class="inp" id="itExpiry" type="date" value="${esc(d.expiry||'')}"></label></div>
     <label class="field mt8">${L('POS 매칭 검색어 (쉼표로 구분, 선택)','POS matching words (comma-separated, optional)')}<input class="inp" id="itAlias" value="${esc(d.alias||'')}" placeholder="${L('예: 콜라,코카콜라,코카콜라355','e.g. cola, coca-cola')}"><span class="hint">${L('POS 매출 CSV의 상품명과 자동 매칭할 때 써요','Used to match product names in POS sales CSV')}</span></label>
     <div class="m-foot">${d._new? '': `<button type="button" class="btn btn-danger" data-act="item-del" data-id="${d.id}">${L('삭제','Delete')}</button>`}<span class="grow"></span><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="item-save">${L('저장','Save')}</button></div>`;
@@ -1670,9 +1769,9 @@ function recvModalHTML(d){
   const o=findOrder(d.orderId); if(!o) return '';
   const sup=findSupplier(o.supplierId);
   const rows=o.lines.map((l,idx)=>{
-    const it=findItem(l.itemId); const u=it? orderUnitLabel(it):'';
-    const rem=Math.max(0, Number(l.qty)-Number(l.receivedQty||0));
-    return `<div class="m-sec"><b>${esc(it? itemName(it): L(l.name,l.nameEn||l.name))} — ${L('발주 '+l.qty+u+' · 남은 수량 '+rem+u,'ordered '+l.qty+u+' · remaining '+rem+u)}</b>
+    const it=findItem(l.itemId); const u=it? lineUnitLabel(it, l):L('개','ea');
+    const rem=Math.max(0, Math.round((Number(l.qty)-Number(l.receivedQty||0))*100)/100);
+    return `<div class="m-sec"><b>${esc(it? itemName(it): L(l.name,l.nameEn||l.name))}${l.unit==='sell'? ' <span class="pill amber">'+L('수동','Manual')+'</span>':''} — ${L('발주 '+l.qty+u+' · 남은 수량 '+rem+u,'ordered '+l.qty+u+' · remaining '+rem+u)}</b>
       <div class="grid2"><label class="field">${L('실제 받은 수량 ('+u+')','Actually received ('+u+')')}<input class="inp" data-recvin="${idx}" type="number" min="0" max="${l.qty}" step="0.1" inputmode="decimal" value="${rem}"></label><label class="field">${L('입고 단가 (원/'+u+', 다르면 수정)','Received price (per '+u+', edit if different)')}<input class="inp" data-recvprice="${idx}" type="number" min="0" step="1" inputmode="numeric" value="${l.price}"></label></div>
       ${rem>0? `<div class="hs mt8">${L('적게 받으면 차액만큼 재고에 올라가고, 부족 수량은 “미입고” 빨간 배지로 남아요.','Only what you received goes into stock; the rest stays flagged as short (red).')}</div>`:''}
     </div>`;
@@ -1691,7 +1790,13 @@ function applyReceipt(order, recvMap){
     if(qty<=0) return;
     const price = (recvMap && recvMap[idx] && recvMap[idx].price!=null)? Math.round(numOf(recvMap[idx].price, l.price)) : l.price;
     const it=findItem(l.itemId);
-    if(it){
+    if(it && l.unit==='sell'){
+      /* 수동 판매 단위(병·캔) 라인 — 받은 수량만큼 그대로 재고 증가 */
+      if(price>0 && price!==l.price){ l.receivedPrice=price; }
+      it.stock=Math.max(0, round2(Number(it.stock)+qty));
+      l.receivedQty=Math.min(l.qty, round2(Number(l.receivedQty||0)+qty));
+      receivedValue+=qty*price;
+    } else if(it){
       const oldPrice=it.price;
       if(price>0 && price!==oldPrice){
         const pct=(price-oldPrice)/oldPrice*100;
@@ -1721,6 +1826,29 @@ function msgModalHTML(m){
     <div class="banner amber" style="background:var(--amber-soft);border-color:#fde68a;color:var(--amber)"><span class="grow">🔒 ${L('자동 발송이 아니에요 — 복사해서 카톡·문자에 붙여넣거나, [문자 보내기]로 문자 앱을 연 뒤 사장님이 직접 보내요.','Not sent automatically — copy it into KakaoTalk/SMS, or open your SMS app and press send yourself.')}</span></div>
     <div class="msgpre" id="msgOut">${esc(m.text||'')}</div>
     <div class="m-foot"><button type="button" class="btn btn-soft" data-act="msg-copy">📋 ${L('복사','Copy')}</button>${m.phone? `<a class="btn btn-primary" href="${esc('sms:'+String(m.phone).replace(/[^0-9+]/g,'')+'?body='+encodeURIComponent(m.text||''))}">💬 ${L('문자 보내기','Send SMS')}</a>`:''}<button type="button" class="btn" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+
+/* ---------- manual bundle picker modal ---------- */
+function pickModalHTML(d){
+  if(!d) return '';
+  const sup=findSupplier(d.supplierId);
+  const list=state.db.items.filter(it=>(it.supplierId||'')===(d.supplierId||'') && !effLine(it));
+  const rows=list.map(it=>{
+    const conv=it.packQty>1? L('1'+orderUnitLabel(it)+' = '+it.packQty+sellUnitLabel(it),'1 '+orderUnitLabel(it)+' = '+it.packQty+' '+sellUnitLabel(it)) : '';
+    return `<div class="lrow policyrow">
+      <div class="grow"><b>${esc(itemName(it))}</b><div class="sm">${L('현재고 ','stock ')}${it.stock}${esc(sellUnitLabel(it))} · ${L('기준 ','at ≤ ')}${it.reorderAt}${esc(sellUnitLabel(it))}${conv? ' · '+esc(conv):''} · ${money(it.price)}/${esc(orderUnitLabel(it))}</div></div>
+      <input class="inp" id="pickQty_${it.id}" type="number" min="0.1" step="0.1" inputmode="decimal" value="1" style="width:78px;min-height:36px;text-align:center;font-weight:800" aria-label="${esc(itemName(it))} ${L('수량','qty')}">
+      <select class="inp" id="pickUnit_${it.id}" style="width:96px;min-height:36px;padding:5px 7px" aria-label="${L('단위','unit')}">
+        <option value="order">${esc(orderUnitLabel(it))}</option>
+        <option value="sell">${esc(sellUnitLabel(it))}</option>
+      </select>
+      <button type="button" class="btn btn-sm btn-primary" data-act="manual-add" data-id="${it.id}">＋ ${L('끼워 넣기','Add')}</button>
+    </div>`;
+  }).join('');
+  return `<div class="m-head"><div><h3>＋ ${L('묶음발주 추가 (수동)','Add to bundle (manual)')}</h3><div class="sub">${esc(supplierName(sup))} ${L('발주서에 자동 기준에 안 걸린 품목을 직접 끼워 넣어요','— add an item that the auto rule did not include')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="banner blue" style="margin-bottom:8px"><span class="grow">${L('예: 짐빔 하이볼 3<small>병</small>, 토닉워터 1팩 — 수량을 넣고 단위(박스/병)를 고른 뒤 [끼워 넣기]를 누르면 같은 거래처 발주서에 합류해요. 합계와 최소주문금액(MOQ)도 다시 계산돼요.','e.g. 3 bottles of highball or 1 pack of tonic — enter a quantity, pick the unit and tap [Add]. It joins the same supplier order and recalculates the total and minimum order.')}</span></div>
+    <div class="list">${rows || `<div class="empty">${L('이 거래처의 모든 품목이 이미 발주서에 들어 있어요.','Every item from this supplier is already in the bundle.')}</div>`}</div>
+    <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('닫기','Close')}</button></div>`;
 }
 
 /* ---------- settings modal ---------- */
@@ -1776,7 +1904,7 @@ ko:[
  {id:'gs3', short:'실전 6단계', title:'식당 발주·재고 OS 실전 순서 6단계', html:`<ul>
 <li><b>① 오늘</b> — 맨 위 <b>오늘 입고 예정 N건(미확인)</b>·<b>지연/미입고 N건</b> 배너를 누르면 입고·명세로 바로 가요. <b>거래처 발주 마감 타임라인</b>(다음 마감·남은 시간), <b>발주 필요한 거래처</b>, <b>소비기한 임박</b>, <b>입고 검수 대기</b>를 한 화면에서 봐요.</li>
 <li><b>② 재고</b> — 상단 세그먼트 <b>전체 · 주류 · 음료 · 식자재 · 소모품</b>과 배지 카운트, 주류는 <b>소주 · 맥주 · 막걸리/전통주 · 양주/하이볼 · 기타</b> 하위 칩과 <b>품목명 검색창</b>으로 찾아요. 큰 <b>−/＋</b>로 바로 조정하고, <b>실사 모드</b>에서는 숫자만 입력한 뒤 <b>[실사 반영]</b> — <b>빈칸은 0이 아니라 그대로</b> 남아요. 소비기한 D-day, 폐기 기록(유통기한·조리실수·파손), 이번 달 폐기 손실을 봐요.</li>
-<li><b>③ 발주</b> — <b>목표재고 × 요일 배수 − 현재고</b>를 발주 단위로 올림해 <b>거래처별 주문서가 자동으로 묶여요</b>. 최소주문금액(MOQ) 미달, 중복 발주 잠금, <b>과다 발주 경고</b>(평소 3배 이상 빨간 표시), 마감 임박을 알려줘요. <b>[문구 복사 · 발주 확정]</b>·<b>[문자 보내기]</b>를 누르면 <b>발주 완료 → 입고 대기</b>로 넘어가고 <b>배송 예정일이 자동 계산</b>돼요. 자동 발송은 없고 보내기는 사장님이 직접 눌러요.</li>
+<li><b>③ 발주</b> — 품목마다 <b>발주 기준(“N개 이하 시 자동 담김”, 예: 참이슬 30병·카스 40병)</b>과 <b>기본 발주 수량(예: 2박스)</b>을 <b>⚙ 발주 기준 설정</b>에서 카테고리·주류 하위 칩별로 바로 바꿔요. 기준에 걸린 품목은 <b>거래처별 주문서로 자동 묶이고</b>, 안 걸린 품목(예: 짐빔 하이볼 3병·토닉워터 1팩)은 <b>[＋ 묶음발주 추가(수동)]</b>로 같은 거래처 발주서에 끼워 넣어요. 최소주문금액(MOQ) 미달, 중복 발주 잠금, <b>과다 발주 경고</b>(평소 3배 이상 빨간 표시), 마감 임박을 알려줘요. <b>[문구 복사 · 발주 확정]</b>·<b>[문자 보내기]</b>를 누르면 <b>발주 완료 → 입고 대기</b>로 넘어가고 <b>배송 예정일이 자동 계산</b>돼요. 자동 발송은 없고 보내기는 사장님이 직접 눌러요.</li>
 <li><b>④ 입고·명세</b> — 각 발주 건에 <b>[전체 입고]</b>(발주 수량 그대로 재고 증가), <b>[일부 입고 / 누락]</b>(받은 만큼만 재고 증가 + 미입고 빨간 배지 + <b>[누락 재요청 문자]</b>), <b>[미도착(지연)]</b>(배송일 지났는데 미확인 → <b>[거래처 독촉 문자]</b>) 3버튼. 입고 때 직전 단가와 비교해 <b>단가 인상 경고</b>(+8% 이상)를 띄우고, <b>공병 회수 계산기</b>(소주 100원·맥주 130원)도 있어요.</li>
 <li><b>⑤ POS 매출</b> — 토스플레이스·페이히어·OKPOS 매출 CSV를 붙여넣거나 업로드하면 <b>헤더 자동 감지</b> + 상품명·수량·금액·일자 4칸 매핑을 거쳐 <b>주류·음료 재고 차감을 제안</b>해요. <b>[오늘 재고에 일괄 적용]</b>은 <b>하루 1회</b>만, <b>[되돌리기(Undo)]</b>로 차감 전으로 되돌려요. 취소·환불 행은 자동 제외.</li>
 <li><b>⑥ 거래처·단가</b> — 거래처 <b>추가·수정·삭제</b>(연락처·발주 마감 시각·배송일·휴무일·최소주문금액·메모)와 <b>최근 단가 변동</b>을 봐요. 오늘 탭의 <b>[A4 리포트]</b>로 발주 제안·소비기한·폐기·단가 변동을 인쇄·PDF 저장해요.</li>
@@ -1825,7 +1953,7 @@ en:[
  {id:'gs3', short:'Daily flow', title:'Restaurant Stock OS flow in 6 steps', html:`<ul>
 <li><b>1. Today</b> — Tap the <b>arrivals due today (unconfirmed)</b> or <b>late / short</b> banner at the top to jump to Receiving. See the <b>supplier cut-off timeline</b>, who needs ordering, what is expiring and what is waiting to be checked in.</li>
 <li><b>2. Stock</b> — Use the top segments <b>All · Liquor · Drinks · Ingredients · Supplies</b> with counts, liquor sub-chips (<b>Soju · Beer · Traditional · Spirits/Highball · Other</b>) and the <b>search box</b>. Adjust with the big <b>−/＋</b>, or use <b>Count mode</b> and tap <b>Apply count</b> — <b>a blank field is NOT zero</b>, it stays unchanged. Track expiry D-days, waste (expired · kitchen mistake · damaged) and this month’s waste loss.</li>
-<li><b>3. Order</b> — <b>Par × weekday multiplier − stock</b> rounded up to an order unit, <b>bundled per supplier</b>. Minimum order shortfall, duplicate-order lock, <b>over-order warning</b> (3× the usual in red) and cut-off urgency are flagged. <b>[Copy · confirm order]</b> or <b>[Send SMS]</b> records <b>ordered → awaiting delivery</b> and calculates the <b>delivery date</b> automatically. Nothing is sent automatically — you press send.</li>
+<li><b>3. Order</b> — Set each item’s <b>reorder point (“auto-add at or below N”, e.g. 30 soju bottles)</b> and <b>default order quantity (e.g. 2 cases)</b> in <b>⚙ Reorder rules</b>, per category and liquor sub-chip. Items at or below the threshold <b>bundle by supplier automatically</b>; anything else (e.g. 3 bottles of highball or 1 pack of tonic) joins the same order with <b>[+ Add to bundle (manual)]</b>. Minimum order shortfall, duplicate-order lock, <b>over-order warning</b> (3× the usual in red) and cut-off urgency are flagged. <b>[Copy · confirm order]</b> or <b>[Send SMS]</b> records <b>ordered → awaiting delivery</b> and calculates the <b>delivery date</b> automatically. Nothing is sent automatically — you press send.</li>
 <li><b>4. Receiving</b> — Three buttons per order: <b>[Receive all]</b> (adds the ordered quantity to stock), <b>[Partial / short]</b> (adds only what arrived + red short badge + <b>[Short re-request]</b> message) and <b>[Not arrived (late)]</b> (after the delivery date → <b>[Chase message]</b>). A <b>price-increase alert</b> (+8% or more vs last price) fires at check-in, plus a bottle-deposit return calculator.</li>
 <li><b>5. POS sales</b> — Paste or upload a POS sales CSV (Toss Place · Payhere · OKPOS); <b>headers are auto-detected</b> and you confirm the 4 columns (product, qty, amount, date). The app <b>suggests liquor/drink stock deductions</b>. <b>[Apply to stock today]</b> works <b>once a day</b>, with <b>[Undo]</b>. Cancelled/refunded rows are excluded.</li>
 <li><b>6. Suppliers & prices</b> — Add, edit and delete suppliers (phone, cut-off time, delivery days, closed days, minimum order, notes) and review <b>recent price changes</b>. Print or save an <b>A4 report</b> from Today.</li>
@@ -1933,6 +2061,7 @@ function saveItemFromDom(){
     sellUnit:sellU, sellUnitEn:(g('itSellUnitEn')||'').trim()||sellU, packQty:Math.max(1,intOf(g('itPack'),1)),
     orderUnit:ordU, orderUnitEn:(g('itOrderUnitEn')||'').trim()||ordU,
     stock:Math.max(0,numOf(g('itStock'),0)), par:Math.max(0,numOf(g('itPar'),0)), safety:Math.max(0,numOf(g('itSafety'),0)),
+    reorderAt:Math.max(0,numOf(g('itReorderAt'),0)), orderQty:Math.max(1,intOf(g('itOrderQty'),1)),
     price:Math.max(0,Math.round(numOf(g('itPrice'),0))), prevPrice:Math.max(0,Math.round(numOf(g('itPrevPrice'),0))),
     deposit:Math.max(0,intOf(g('itDeposit'),0)), expiry:g('itExpiry')||'', alias:g('itAlias')||''
   });
@@ -2036,8 +2165,35 @@ document.addEventListener('click', async function(e){
 
     /* order */
     case 'order-sup': state.ui.orderSup=el.dataset.v||''; render(); break;
-    case 'dq': { const it=findItem(el.dataset.id); if(!it) break; state.db.draft[it.id]=Math.max(0, effQty(it)+intOf(el.dataset.v,0)); save(); render(); break; }
-    case 'draft-reset': state.db.draft={}; save(); render(); toast(L('추천 수량으로 되돌렸어요.','Reset to suggested quantities.')); break;
+    case 'dq': {
+      const it=findItem(el.dataset.id); if(!it) break;
+      const dv=intOf(el.dataset.v,0);
+      const me=manualEntry(it);
+      if(me){
+        const nq=Math.round((me.qty+dv)*100)/100;
+        if(nq<=0) delete state.db.manual[it.id];
+        else state.db.manual[it.id]={ qty:nq, unit:me.unit };
+      } else {
+        const cur=(draftQty(it)===null? suggestQty(it): draftQty(it));
+        state.db.draft[it.id]=Math.max(0, cur+dv);
+      }
+      save(); render(); break; }
+    case 'draft-reset': state.db.draft={}; save(); render(); toast(L('수정한 수량을 되돌렸어요 — 수동으로 끼워 넣은 품목은 그대로 남아요.','Reset edited quantities — manual additions stay.')); break;
+    case 'policy-toggle': state.ui.policyOpen=!state.ui.policyOpen; render(); break;
+    case 'policy-cat': state.ui.policyCat=el.dataset.v||'all'; state.ui.policySub='all'; render(); break;
+    case 'policy-sub': state.ui.policySub=el.dataset.v||'all'; render(); break;
+    case 'pick-open': state.ui.pickDraft={ supplierId: el.dataset.id||'' }; state.ui.modal={type:'pick'}; renderModal(); break;
+    case 'manual-add': {
+      const it=findItem(el.dataset.id); if(!it) break;
+      const qEl=document.getElementById('pickQty_'+it.id), uEl=document.getElementById('pickUnit_'+it.id);
+      const qty=Math.max(0, numOf(qEl? qEl.value : 0, 0));
+      const unit=(uEl && uEl.value==='sell')? 'sell':'order';
+      if(!(qty>0)){ toast(L('수량을 0보다 크게 넣어 주세요.','Enter a quantity greater than 0.'),'err'); break; }
+      if(!state.db.manual) state.db.manual={};
+      state.db.manual[it.id]={ qty: Math.round(qty*100)/100, unit: unit };
+      save(); state.ui.modal=null; render();
+      const utxt=unit==='sell'? sellUnitLabel(it):orderUnitLabel(it);
+      toast(L(itemName(it)+' '+qty+utxt+'을 발주서에 끼워 넣었어요 — 합계·MOQ를 확인하세요.', itemName(it)+' '+qty+' '+utxt+' added to the bundle — check total and MOQ.'),'ok'); break; }
     case 'bundle-copy': {
       const sid=el.dataset.id; const b=buildBundles().find(x=>x.supplierId===sid); if(!b) break;
       const msg=bundleMessage(b); const ok=await copyText(msg);
@@ -2135,7 +2291,20 @@ document.addEventListener('change', function(e){
   const el=e.target; if(!el) return; const soon=fn=>setTimeout(fn,0);
   if(el.dataset && el.dataset.dq!=null && el.dataset.dq){
     const it=findItem(el.dataset.dq); if(!it) return;
-    state.db.draft[it.id]=Math.max(0,intOf(el.value,0)); save(); soon(render); return;
+    if(el.dataset.mq){
+      const unit=el.dataset.mq==='sell'? 'sell':'order';
+      const q=Math.max(0, numOf(el.value,0));
+      if(q<=0) delete state.db.manual[it.id]; else state.db.manual[it.id]={ qty: Math.round(q*100)/100, unit: unit };
+    } else {
+      state.db.draft[it.id]=Math.max(0,intOf(el.value,0));
+    }
+    save(); soon(render); return;
+  }
+  if(el.dataset && el.dataset.policy){
+    const it=findItem(el.dataset.id); if(!it) return;
+    if(el.dataset.policy==='reorderAt') it.reorderAt=Math.max(0,numOf(el.value,0));
+    else if(el.dataset.policy==='orderQty') it.orderQty=Math.max(1,intOf(el.value,1));
+    save(); soon(render); return;
   }
   if(el.dataset && el.dataset.pmap){
     const f=el.dataset.pmap, d=state.db.pos.draft; if(!d) return;
