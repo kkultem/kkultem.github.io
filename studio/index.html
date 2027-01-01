@@ -3694,6 +3694,9 @@
       appDetailSlug = slug;
       renderAppDetail();
       modal.hidden = false;
+      /* 다른 앱을 열 때 이전에 내려둔 스크롤 위치가 남지 않도록 맨 위부터 보여 준다 */
+      var dlg = modal.querySelector('.app-dialog');
+      if (dlg) { try { dlg.scrollTop = 0; } catch (e) {} }
     }
 
     function closeAppDetail() {
