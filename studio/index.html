@@ -719,6 +719,22 @@
     .ac-tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(10,13,20,.14); }
     .ac-form .field { margin-bottom: 12px; }
     .ac-form .fb-submit-row { margin-top: 2px; }
+    /* 비밀번호 규칙 실시간 칩 + 보기/숨기기 눈 토글 */
+    .pw-wrap { position: relative; display: block; }
+    .pw-wrap .input { padding-right: 48px; }
+    .pw-eye { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 9px; background: transparent; color: var(--ink-4); cursor: pointer; transition: background .18s, color .18s; }
+    .pw-eye:hover { background: #EEF0F6; color: var(--ink-2); }
+    .pw-eye:focus-visible { outline: 2px solid var(--indigo-500); outline-offset: 1px; }
+    .pw-eye svg { width: 19px; height: 19px; }
+    .pw-eye .pw-eye-off { display: none; }
+    .pw-eye[aria-pressed="true"] .pw-eye-on { display: none; }
+    .pw-eye[aria-pressed="true"] .pw-eye-off { display: block; }
+    .pw-rules { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 1px; }
+    .pw-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 5px; border-radius: 999px; border: 1px solid #E1E5EE; background: #F7F8FB; font-size: 11px; font-weight: 700; color: var(--ink-4); line-height: 1.45; white-space: nowrap; transition: border-color .18s, background .18s, color .18s; }
+    .pw-chip-ico { width: 14px; height: 14px; flex: none; border-radius: 50%; background: #E3E7EF; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 900; font-style: normal; line-height: 1; }
+    .pw-chip.is-on { border-color: #A6E3C3; background: #EAF9F1; color: #067647; }
+    .pw-chip.is-on .pw-chip-ico { background: var(--green); }
+    .pw-chip.is-on .pw-chip-ico::before { content: '\2713'; }
     .my-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 0 30px 12px 0; }
     .my-head h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; word-break: break-word; }
     .my-email { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); word-break: break-all; }
@@ -1963,8 +1979,25 @@
             <input class="input" type="text" id="authResetCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="000000">
           </div>
           <div class="field">
-            <label for="authResetNewPw" data-i18n="auth.resetNewPw">새 비밀번호 (6자 이상)</label>
-            <input class="input" type="password" id="authResetNewPw" maxlength="200" autocomplete="new-password" placeholder="••••••">
+            <label for="authResetNewPw" data-i18n="auth.resetNewPw">새 비밀번호 (영문·숫자·기호 포함 8자 이상)</label>
+            <div class="pw-wrap">
+              <input class="input" type="password" id="authResetNewPw" maxlength="200" autocomplete="new-password" placeholder="••••••••" aria-describedby="authResetPwRules">
+              <button type="button" class="pw-eye" data-pw-eye="authResetNewPw" aria-label="비밀번호 보기" aria-pressed="false"><svg class="pw-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><svg class="pw-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.9 3.7"/><path d="M6.3 7.3A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.3 0 2.5-.3 3.6-.7"/><path d="M10.2 10.2a2.8 2.8 0 0 0 3.6 3.6"/></svg></button>
+            </div>
+            <div class="pw-rules" id="authResetPwRules">
+              <span class="pw-chip" data-rule="length"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleLength">8자 이상</span></span>
+              <span class="pw-chip" data-rule="letter"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleLetter">영문</span></span>
+              <span class="pw-chip" data-rule="digit"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleDigit">숫자</span></span>
+              <span class="pw-chip" data-rule="symbol"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleSymbol">특수기호</span></span>
+              <span class="pw-chip" data-rule="match"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleMatch">확인 일치</span></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="authResetNewPw2" data-i18n="auth.passwordConfirm">비밀번호 확인</label>
+            <div class="pw-wrap">
+              <input class="input" type="password" id="authResetNewPw2" maxlength="200" autocomplete="new-password" placeholder="••••••••">
+              <button type="button" class="pw-eye" data-pw-eye="authResetNewPw2" aria-label="비밀번호 보기" aria-pressed="false"><svg class="pw-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><svg class="pw-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.9 3.7"/><path d="M6.3 7.3A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.3 0 2.5-.3 3.6-.7"/><path d="M10.2 10.2a2.8 2.8 0 0 0 3.6 3.6"/></svg></button>
+            </div>
           </div>
           <div class="fb-submit-row">
             <button type="submit" class="btn btn-primary" id="authResetConfirm" data-i18n="auth.resetConfirm">비밀번호 바꾸기</button>
@@ -1981,17 +2014,34 @@
           <input class="input" type="email" id="authRegEmail" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
         </div>
         <div class="field">
-          <label for="authRegPw" data-i18n="auth.passwordNew">비밀번호 (6자 이상)</label>
-          <input class="input" type="password" id="authRegPw" maxlength="200" autocomplete="new-password" placeholder="••••••">
+          <label for="authRegPw" data-i18n="auth.passwordNew">비밀번호 (영문·숫자·기호 포함 8자 이상)</label>
+          <div class="pw-wrap">
+            <input class="input" type="password" id="authRegPw" maxlength="200" autocomplete="new-password" placeholder="••••••••" aria-describedby="authRegPwRules">
+            <button type="button" class="pw-eye" data-pw-eye="authRegPw" aria-label="비밀번호 보기" aria-pressed="false"><svg class="pw-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><svg class="pw-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.9 3.7"/><path d="M6.3 7.3A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.3 0 2.5-.3 3.6-.7"/><path d="M10.2 10.2a2.8 2.8 0 0 0 3.6 3.6"/></svg></button>
+          </div>
+          <div class="pw-rules" id="authRegPwRules">
+            <span class="pw-chip" data-rule="length"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleLength">8자 이상</span></span>
+            <span class="pw-chip" data-rule="letter"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleLetter">영문</span></span>
+            <span class="pw-chip" data-rule="digit"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleDigit">숫자</span></span>
+            <span class="pw-chip" data-rule="symbol"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleSymbol">특수기호</span></span>
+            <span class="pw-chip" data-rule="match"><i class="pw-chip-ico" aria-hidden="true"></i><span data-i18n="auth.pwRuleMatch">확인 일치</span></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="authRegPw2" data-i18n="auth.passwordConfirm">비밀번호 확인</label>
+          <div class="pw-wrap">
+            <input class="input" type="password" id="authRegPw2" maxlength="200" autocomplete="new-password" placeholder="••••••••">
+            <button type="button" class="pw-eye" data-pw-eye="authRegPw2" aria-label="비밀번호 보기" aria-pressed="false"><svg class="pw-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><svg class="pw-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.9 3.7"/><path d="M6.3 7.3A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.3 0 2.5-.3 3.6-.7"/><path d="M10.2 10.2a2.8 2.8 0 0 0 3.6 3.6"/></svg></button>
+          </div>
         </div>
         <div class="fb-row">
           <div class="field">
             <label for="authRegName" data-i18n="auth.name">이름</label>
-            <input class="input" type="text" id="authRegName" maxlength="60" autocomplete="name" placeholder="예) 홍길동">
+            <input class="input" type="text" id="authRegName" maxlength="60" autocomplete="name" placeholder="예) 홍길동" data-i18n-placeholder="auth.namePh">
           </div>
           <div class="field">
-            <label for="authRegShop" data-i18n="auth.shopName">상호 (가게 이름)</label>
-            <input class="input" type="text" id="authRegShop" maxlength="80" autocomplete="organization" placeholder="예) ○○꽃집">
+            <label for="authRegShop" data-i18n="auth.shopName">상호 · 가게 이름 (선택)</label>
+            <input class="input" type="text" id="authRegShop" maxlength="80" autocomplete="organization" placeholder="예) ○○꽃집" data-i18n-placeholder="auth.shopPh">
           </div>
         </div>
         <div class="field">
@@ -2282,18 +2332,21 @@
         'nav.login': '로그인', 'nav.mypage': '마이페이지',
         'auth.eyebrow': 'KKULTEM STUDIO 회원', 'auth.title': '10초 간편 가입 · 카드 등록 없음', 'auth.closeAria': '닫기',
         'auth.tabLogin': '로그인', 'auth.tabRegister': '무료 가입',
-        'auth.email': '이메일', 'auth.password': '비밀번호', 'auth.passwordNew': '비밀번호 (6자 이상)', 'auth.name': '이름', 'auth.shopName': '상호 (가게 이름)', 'auth.industry': '업종',
+        'auth.email': '이메일', 'auth.password': '비밀번호', 'auth.passwordNew': '비밀번호 (영문·숫자·기호 포함 8자 이상)', 'auth.passwordConfirm': '비밀번호 확인', 'auth.name': '이름', 'auth.shopName': '상호 · 가게 이름 (선택)', 'auth.industry': '업종',
+        'auth.namePh': '예) 홍길동', 'auth.shopPh': '예) ○○꽃집',
+        'auth.pwRuleLength': '8자 이상', 'auth.pwRuleLetter': '영문', 'auth.pwRuleDigit': '숫자', 'auth.pwRuleSymbol': '특수기호', 'auth.pwRuleMatch': '확인 일치',
+        'auth.pwShow': '비밀번호 보기', 'auth.pwHide': '비밀번호 숨기기',
         'auth.indLaundry': '세탁소 · 수선샵', 'auth.indCarcare': '카케어 · 썬팅 · 세차샵', 'auth.indBeauty': '뷰티 · 네일 · 속눈썹샵', 'auth.indPet': '반려견 미용·호텔·유치원', 'auth.indField': '에어컨 청소·수리·집수리', 'auth.indAcademy': '학원 · 교습소', 'auth.indMartial': '격투기 · PT 도장', 'auth.indOther': '기타',
         'auth.indOtherPh': '업종 직접 입력 (예: 철물점, 정육점, 키즈카페)', 'auth.indOtherAria': '업종 직접 입력', 'auth.errIndOther': '기타 업종은 직접 입력해 주세요. (예: 철물점)',
         'auth.loginBtn': '로그인', 'auth.registerBtn': '무료 가입 · 7일 체험 시작',
         'auth.loginNote': '가입한 이메일과 비밀번호로 로그인하세요.', 'auth.regNote': '가입 즉시 7일 무료 체험이 시작돼요 · 카드 등록 없음.',
-        'auth.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'auth.errPwShort': '비밀번호는 6자 이상으로 정해 주세요.', 'auth.errPwEmpty': '비밀번호를 입력해 주세요.',
+        'auth.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'auth.errPwShort': '비밀번호는 영문·숫자·특수기호를 모두 포함해 8자 이상으로 정해 주세요.', 'auth.errPwWeak': '비밀번호는 영문·숫자·특수기호를 모두 포함해 8자 이상으로 정해 주세요.', 'auth.errPwConfirmEmpty': '비밀번호 확인 칸에 비밀번호를 한 번 더 입력해 주세요.', 'auth.errPwMismatch': '비밀번호가 서로 달라요. 두 칸을 다시 확인해 주세요.', 'auth.errPwEmpty': '비밀번호를 입력해 주세요.',
         'auth.errLogin': '이메일 또는 비밀번호가 맞지 않아요.', 'auth.errNet': '연결하지 못했어요. 잠시 후 다시 시도해 주세요.',
         'auth.loggingIn': '로그인 중…', 'auth.registering': '가입 중…', 'auth.regDone': '7일 무료 체험이 시작됐어요!',
         'auth.forgot': '비밀번호를 잊으셨나요?', 'auth.resetTitle': '비밀번호 재설정', 'auth.resetHint': '가입한 이메일로 6자리 코드를 보내드려요 · 15분 안에 입력해 주세요.',
         'auth.resetSend': '코드 받기', 'auth.resetSending': '보내는 중…',
         'auth.resetSent': '가입된 이메일이라면 6자리 코드를 보냈어요. 메일함을 확인해 주세요. (15분 유효)',
-        'auth.resetCode': '6자리 코드', 'auth.resetNewPw': '새 비밀번호 (6자 이상)',
+        'auth.resetCode': '6자리 코드', 'auth.resetNewPw': '새 비밀번호 (영문·숫자·기호 포함 8자 이상)',
         'auth.resetConfirm': '비밀번호 바꾸기', 'auth.resetConfirming': '바꾸는 중…', 'auth.resetBack': '로그인으로 돌아가기',
         'auth.resetErrCode': '6자리 코드를 다시 확인해 주세요.', 'auth.resetDone': '비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.',
         'my.eyebrow': '마이페이지', 'my.shop': '상호 · 이름', 'my.industry': '업종', 'my.joined': '가입일', 'my.trialEnds': '체험 종료일', 'my.none': '—',
@@ -2474,18 +2527,21 @@
         'nav.login': 'Log in', 'nav.mypage': 'My page',
         'auth.eyebrow': 'KKULTEM STUDIO MEMBER', 'auth.title': '10-second sign-up · No card needed', 'auth.closeAria': 'Close',
         'auth.tabLogin': 'Log in', 'auth.tabRegister': 'Free sign-up',
-        'auth.email': 'Email', 'auth.password': 'Password', 'auth.passwordNew': 'Password (6+ characters)', 'auth.name': 'Name', 'auth.shopName': 'Shop name', 'auth.industry': 'Industry',
+        'auth.email': 'Email', 'auth.password': 'Password', 'auth.passwordNew': 'Password (8+ chars with letter, number & symbol)', 'auth.passwordConfirm': 'Confirm password', 'auth.name': 'Name', 'auth.shopName': 'Shop name (optional)', 'auth.industry': 'Industry',
+        'auth.namePh': 'e.g. Jane Doe', 'auth.shopPh': 'e.g. Sunny Florist',
+        'auth.pwRuleLength': '8+ chars', 'auth.pwRuleLetter': 'Letter', 'auth.pwRuleDigit': 'Number', 'auth.pwRuleSymbol': 'Symbol', 'auth.pwRuleMatch': 'Match',
+        'auth.pwShow': 'Show password', 'auth.pwHide': 'Hide password',
         'auth.indLaundry': 'Laundry & alterations', 'auth.indCarcare': 'Car care · tinting · wash', 'auth.indBeauty': 'Beauty · nail · lash', 'auth.indPet': 'Pet grooming · hotel · daycare', 'auth.indField': 'AC cleaning · repair · home repair', 'auth.indAcademy': 'Academy · tutoring', 'auth.indMartial': 'Martial arts · PT gym', 'auth.indOther': 'Other',
         'auth.indOtherPh': 'Enter your business type', 'auth.indOtherAria': 'Enter your business type', 'auth.errIndOther': 'Please type in your business type. (e.g. Hardware store)',
         'auth.loginBtn': 'Log in', 'auth.registerBtn': 'Sign up free · Start 7-day trial',
         'auth.loginNote': 'Log in with your email and password.', 'auth.regNote': 'Your 7-day free trial starts right away · No card needed.',
-        'auth.errEmail': 'Please double-check your email address.', 'auth.errPwShort': 'Use a password of at least 6 characters.', 'auth.errPwEmpty': 'Please enter your password.',
+        'auth.errEmail': 'Please double-check your email address.', 'auth.errPwShort': 'Use at least 8 characters with letters, numbers and a symbol.', 'auth.errPwWeak': 'Use at least 8 characters with letters, numbers and a symbol.', 'auth.errPwConfirmEmpty': 'Please type your password again in the Confirm password field.', 'auth.errPwMismatch': 'The two passwords do not match. Please check both fields.', 'auth.errPwEmpty': 'Please enter your password.',
         'auth.errLogin': 'Email or password is incorrect.', 'auth.errNet': "Couldn't connect. Please try again shortly.",
         'auth.loggingIn': 'Logging in…', 'auth.registering': 'Signing up…', 'auth.regDone': 'Your 7-day free trial has started!',
         'auth.forgot': 'Forgot password?', 'auth.resetTitle': 'Reset password', 'auth.resetHint': 'We will send a 6-digit code to your email · enter it within 15 minutes.',
         'auth.resetSend': 'Send code', 'auth.resetSending': 'Sending…',
         'auth.resetSent': 'If this email is registered, we sent a 6-digit code. Please check your inbox. (Valid for 15 minutes)',
-        'auth.resetCode': '6-digit code', 'auth.resetNewPw': 'New password (6+ characters)',
+        'auth.resetCode': '6-digit code', 'auth.resetNewPw': 'New password (8+ chars with letter, number & symbol)',
         'auth.resetConfirm': 'Change password', 'auth.resetConfirming': 'Saving…', 'auth.resetBack': 'Back to log in',
         'auth.resetErrCode': 'Please check the 6-digit code and try again.', 'auth.resetDone': 'Your password has been changed. Please log in with the new password.',
         'my.eyebrow': 'My page', 'my.shop': 'Shop · Name', 'my.industry': 'Industry', 'my.joined': 'Joined', 'my.trialEnds': 'Trial ends', 'my.none': '—',
@@ -2667,6 +2723,7 @@
       renderChatLog();
       applyAppSearch();
       updateAuthUI();
+      syncPwEyeLabels();
       var vgm = $('vgModal');
       if (vgm && !vgm.hidden) renderVideoGuide();
       var apm = $('appModal');
@@ -3812,6 +3869,47 @@
       });
     }
 
+    /* ---------- 비밀번호 규칙 (영문·숫자·특수기호 8자 이상) + 확인 일치 칩 ---------- */
+    /* 서버(api/studio-auth.js) 와 같은 규칙: 8자 이상 · [A-Za-z] · [0-9] · [^A-Za-z0-9\s] */
+    var PW_RULE_KEYS = ['length', 'letter', 'digit', 'symbol'];
+    function pwRuleState(pw) {
+      var s = String(pw || '');
+      return {
+        length: s.length >= 8,
+        letter: /[A-Za-z]/.test(s),
+        digit: /[0-9]/.test(s),
+        symbol: /[^A-Za-z0-9\s]/.test(s)
+      };
+    }
+    function pwMissingRules(pw) {
+      var st = pwRuleState(pw);
+      var miss = [];
+      PW_RULE_KEYS.forEach(function (k) { if (!st[k]) miss.push(k); });
+      return miss;
+    }
+    function updatePwRules(boxId, pwId, pw2Id) {
+      var box = $(boxId);
+      if (!box) return;
+      var pw = ($(pwId) && $(pwId).value) || '';
+      var pw2 = ($(pw2Id) && $(pw2Id).value) || '';
+      var st = pwRuleState(pw);
+      st.match = pw.length > 0 && pw === pw2;
+      box.querySelectorAll('[data-rule]').forEach(function (chip) {
+        var on = Boolean(st[chip.getAttribute('data-rule')]);
+        chip.classList.toggle('is-on', on);
+      });
+    }
+    function resetPwRules() {
+      updatePwRules('authRegPwRules', 'authRegPw', 'authRegPw2');
+      updatePwRules('authResetPwRules', 'authResetNewPw', 'authResetNewPw2');
+    }
+    function syncPwEyeLabels() {
+      document.querySelectorAll('[data-pw-eye]').forEach(function (btn) {
+        var shown = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-label', t(shown ? 'auth.pwHide' : 'auth.pwShow'));
+      });
+    }
+
     /* ---------- 로그인 / 간편 가입 모달 ---------- */
     function switchAuthTab(name) {
       var login = name !== 'register';
@@ -3826,6 +3924,7 @@
       var sr = $('authResetSendRow'); if (sr) sr.hidden = false;
       var re = $('authResetEmail'); if (re) re.readOnly = false;
       syncRegIndustryOther(false);
+      resetPwRules();
     }
 
     /* ---------- 비밀번호 찾기 · 재설정 ---------- */
@@ -3839,6 +3938,7 @@
       if (rf) rf.hidden = true;
       xf.hidden = false;
       xf.reset();
+      resetPwRules();
       var ttl2 = $('authTitle'); if (ttl2) ttl2.textContent = t('auth.resetTitle');
       var s2 = $('authResetStep2'); if (s2) s2.hidden = true;
       var sr = $('authResetSendRow'); if (sr) sr.hidden = false;
@@ -3880,6 +3980,7 @@
           return;
         }
         var step2 = $('authResetStep2'); if (step2) step2.hidden = false;
+        updatePwRules('authResetPwRules', 'authResetNewPw', 'authResetNewPw2');
         var sendRow = $('authResetSendRow'); if (sendRow) sendRow.hidden = true;
         var re = $('authResetEmail'); if (re) re.readOnly = true;
         setStatus('authResetStatus', t('auth.resetSent'), 'ok');
@@ -3897,8 +3998,22 @@
       var email = ($('authResetEmail') && $('authResetEmail').value.trim()) || '';
       var code = String(($('authResetCode') && $('authResetCode').value) || '').replace(/\D/g, '').slice(0, 6);
       var newPw = ($('authResetNewPw') && $('authResetNewPw').value) || '';
+      var newPw2 = ($('authResetNewPw2') && $('authResetNewPw2').value) || '';
       if (!/^[0-9]{6}$/.test(code)) { setStatus('authResetStatus', t('auth.resetErrCode'), 'err'); try { $('authResetCode').focus(); } catch (e2) {} return; }
-      if (newPw.length < 6) { setStatus('authResetStatus', t('auth.errPwShort'), 'err'); try { $('authResetNewPw').focus(); } catch (e2) {} return; }
+      if (!newPw) { setStatus('authResetStatus', t('auth.errPwEmpty'), 'err'); try { $('authResetNewPw').focus(); } catch (e2) {} return; }
+      if (pwMissingRules(newPw).length) {
+        updatePwRules('authResetPwRules', 'authResetNewPw', 'authResetNewPw2');
+        setStatus('authResetStatus', t('auth.errPwWeak'), 'err');
+        try { $('authResetNewPw').focus(); } catch (e2) {}
+        return;
+      }
+      if (!newPw2) { setStatus('authResetStatus', t('auth.errPwConfirmEmpty'), 'err'); try { $('authResetNewPw2').focus(); } catch (e2) {} return; }
+      if (newPw !== newPw2) {
+        updatePwRules('authResetPwRules', 'authResetNewPw', 'authResetNewPw2');
+        setStatus('authResetStatus', t('auth.errPwMismatch'), 'err');
+        try { $('authResetNewPw2').focus(); } catch (e2) {}
+        return;
+      }
       auth.busy = true;
       var btn = $('authResetConfirm');
       var label = btn ? btn.textContent : '';
@@ -3994,6 +4109,35 @@
         if (resetCodeEl.value !== digits) resetCodeEl.value = digits;
       });
 
+      /* 비밀번호 입력할 때마다 규칙 칩 실시간 갱신 */
+      ['authRegPw', 'authRegPw2'].forEach(function (id) {
+        var el = $(id);
+        if (el) el.addEventListener('input', function () {
+          updatePwRules('authRegPwRules', 'authRegPw', 'authRegPw2');
+          setStatus('authRegStatus', '', '');
+        });
+      });
+      ['authResetNewPw', 'authResetNewPw2'].forEach(function (id) {
+        var el = $(id);
+        if (el) el.addEventListener('input', function () {
+          updatePwRules('authResetPwRules', 'authResetNewPw', 'authResetNewPw2');
+          setStatus('authResetStatus', '', '');
+        });
+      });
+
+      /* 비밀번호 보기/숨기기 눈 토글 */
+      document.querySelectorAll('[data-pw-eye]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var inp = $(btn.getAttribute('data-pw-eye'));
+          if (!inp) return;
+          var show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+          btn.setAttribute('aria-label', t(show ? 'auth.pwHide' : 'auth.pwShow'));
+          try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+        });
+      });
+
       var loginForm = $('authLoginForm');
       if (loginForm) loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -4030,12 +4174,26 @@
         if (auth.busy) return;
         var email = ($('authRegEmail') && $('authRegEmail').value.trim()) || '';
         var pw = ($('authRegPw') && $('authRegPw').value) || '';
+        var pw2 = ($('authRegPw2') && $('authRegPw2').value) || '';
         var name = ($('authRegName') && $('authRegName').value.trim()) || '';
         var shopName = ($('authRegShop') && $('authRegShop').value.trim()) || '';
         var industry = ($('authRegIndustry') && $('authRegIndustry').value) || 'other';
         var industryOther = ($('authRegIndustryOther') && $('authRegIndustryOther').value) || '';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus('authRegStatus', t('auth.errEmail'), 'err'); try { $('authRegEmail').focus(); } catch (e2) {} return; }
-        if (pw.length < 6) { setStatus('authRegStatus', t('auth.errPwShort'), 'err'); try { $('authRegPw').focus(); } catch (e2) {} return; }
+        if (!pw) { setStatus('authRegStatus', t('auth.errPwEmpty'), 'err'); try { $('authRegPw').focus(); } catch (e2) {} return; }
+        if (pwMissingRules(pw).length) {
+          updatePwRules('authRegPwRules', 'authRegPw', 'authRegPw2');
+          setStatus('authRegStatus', t('auth.errPwWeak'), 'err');
+          try { $('authRegPw').focus(); } catch (e2) {}
+          return;
+        }
+        if (!pw2) { setStatus('authRegStatus', t('auth.errPwConfirmEmpty'), 'err'); try { $('authRegPw2').focus(); } catch (e2) {} return; }
+        if (pw !== pw2) {
+          updatePwRules('authRegPwRules', 'authRegPw', 'authRegPw2');
+          setStatus('authRegStatus', t('auth.errPwMismatch'), 'err');
+          try { $('authRegPw2').focus(); } catch (e2) {}
+          return;
+        }
         industry = composeIndustry(industry, industryOther);
         if (!industry) { setStatus('authRegStatus', t('auth.errIndOther'), 'err'); try { $('authRegIndustryOther').focus(); } catch (e2) {} return; }
         auth.busy = true;
@@ -4053,6 +4211,7 @@
           setStatus('authRegStatus', '', '');
           regForm.reset();
           syncRegIndustryOther(false);
+          resetPwRules();
           applyAuthSuccess(r.data, true);
         }).catch(function () {
           auth.busy = false;
