@@ -5380,15 +5380,21 @@
       } catch (e) { return null; }
     }
 
+    var lcMsgsSig = '';
+
     function lcSaveMsgs() {
       try {
-        if (!lcConv) { localStorage.removeItem(LC_MSGS_KEY); return; }
+        if (!lcConv) { localStorage.removeItem(LC_MSGS_KEY); lcMsgsSig = ''; return; }
         var tail = lcMessages.slice(Math.max(0, lcMessages.length - 100));
+        /* 폴링마다 같은 내용을 다시 쓰지 않도록 방·상태·마지막 메시지가 바뀔 때만 저장 */
+        var sig = lcConv.roomId + '|' + lcRoomStatus + '|' + lcRoomUserType + '|' + tail.length + '|' + (tail.length ? String(tail[tail.length - 1].id || '') : '');
+        if (sig === lcMsgsSig) return;
+        lcMsgsSig = sig;
         localStorage.setItem(LC_MSGS_KEY, JSON.stringify({ roomId: lcConv.roomId, status: lcRoomStatus, userType: lcRoomUserType, msgs: tail, at: Date.now() }));
       } catch (e) {}
     }
 
-    function lcDropMsgsCache() { try { localStorage.removeItem(LC_MSGS_KEY); } catch (e) {} }
+    function lcDropMsgsCache() { try { localStorage.removeItem(LC_MSGS_KEY); } catch (e) {} lcMsgsSig = ''; }
 
     /* ---------- 입력 초안 (localStorage 실시간 저장 · 전송 성공 시에만 비움) ---------- */
     function lcLoadDraft() {
