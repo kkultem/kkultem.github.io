@@ -577,6 +577,9 @@
     .sr-lead { margin: 0 0 12px; font-size: 13.5px; line-height: 1.68; font-weight: 600; color: var(--ink-3); }
     .sr-call { margin: 0 0 16px; padding: 12px 13px; border-radius: 13px; background: var(--amber-bg); border: 1px solid #FDE3A7; color: #7A3E00; font-size: 13px; font-weight: 650; line-height: 1.62; }
     .sr-call b { font-weight: 800; }
+    .sr-req { margin: 0 0 16px; padding: 12px 14px; border-radius: 13px; background: linear-gradient(135deg, #C62828 0%, #9F1D1D 100%); color: #fff; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.6; box-shadow: 0 10px 24px -16px rgba(159,29,29,.75); }
+    .sr-req b { font-weight: 900; }
+    .sr-req small { display: block; margin-top: 2px; font-size: 12px; font-weight: 650; line-height: 1.55; color: #FFE4E2; }
     .sr-sec { margin: 0 0 16px; padding: 14px 14px 13px; border-radius: 15px; background: var(--bg); border: 1px solid var(--line-soft); }
     .sr-sec h4 { margin: 0 0 10px; font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: var(--ink); }
     .sr-warn { margin: 0 0 10px; padding: 10px 11px; border-radius: 11px; background: #FEF3F2; border: 1px solid #FECDCA; color: #912018; font-size: 12.5px; font-weight: 700; line-height: 1.6; }
@@ -593,6 +596,7 @@
       .sr-card-txt b { font-size: 13.5px; }
       .sr-sec { padding: 12px 12px 11px; border-radius: 13px; }
       .sr-steps, .sr-bullets { font-size: 12.5px; }
+      .sr-req { padding: 11px 12px; font-size: 13px; }
     }
 
     /* 1:1 비공개 게시판 */
@@ -2019,6 +2023,7 @@
       <p class="pq-dialog-eyebrow" data-i18n="relay.eyebrow">SMS RELAY GUIDE</p>
       <h3 id="relayTitle" data-i18n="relay.cardT">📱 0원 문자 중계 설정·끊김 방지 매뉴얼</h3>
       <p class="sr-lead" data-i18n="relay.lead">0원 문자 중계는 매장의 안드로이드 폰에서 MacroDroid 앱이 스튜디오가 맡긴 안내 문자를 대신 보내 주는 방식이에요. 연결이 끊겨도 앱 고장이 아닌 경우가 대부분이라, 아래 순서대로만 확인하면 바로 되살릴 수 있어요.</p>
+      <div class="sr-req" role="note" data-i18n-html="relay.req"><b>필수 조건:</b> 0원 무인 자동 문자 세팅 시 매장 전용 안드로이드폰(공기계 포함)이 필수입니다.<small>아이폰 단독은 1탭 수동 발송만 가능</small></div>
       <div class="sr-call" data-i18n-html="relay.note"><b>연결이 끊기면 앱 화면에 「연결 전 · 마지막 확인 N일 전」이라고 표시돼요.</b> 앱이 고장 난 게 아니니 아래 체크리스트를 위에서부터 순서대로 확인해 주세요.</div>
 
       <section class="sr-sec">
@@ -2436,6 +2441,7 @@
         'relay.cardT': '📱 0원 문자 중계 설정·끊김 방지 매뉴얼', 'relay.cardD': '삼성 One UI 절전 예외 순서 · 「연결 전」일 때 체크리스트 · 아이폰(iOS) 안내', 'relay.cardGo': '매뉴얼 열기',
         'relay.eyebrow': 'SMS RELAY GUIDE',
         'relay.lead': '0원 문자 중계는 매장의 안드로이드 폰에서 MacroDroid 앱이 스튜디오가 맡긴 안내 문자를 대신 보내 주는 방식이에요. 연결이 끊겨도 앱 고장이 아닌 경우가 대부분이라, 아래 순서대로만 확인하면 바로 되살릴 수 있어요.',
+        'relay.req': '<b>필수 조건:</b> 0원 무인 자동 문자 세팅 시 매장 전용 안드로이드폰(공기계 포함)이 필수입니다.<small>아이폰 단독은 1탭 수동 발송만 가능</small>',
         'relay.note': '<b>연결이 끊기면 앱 화면에 「연결 전 · 마지막 확인 N일 전」이라고 표시돼요.</b> 앱이 고장 난 게 아니니 아래 체크리스트를 위에서부터 순서대로 확인해 주세요.',
         'relay.sec1t': '① 최초 설정 — 삼성 One UI는 이 순서 그대로!',
         'relay.sec1warn': '⚠️ <b>순서가 제일 중요해요!</b> <b>배터리 → 제한 없음</b>을 먼저 하면 <b>절전 예외 앱</b> 목록에서 MacroDroid가 보이지 않아요. 반드시 <b>1 → 2 → 3</b> 순서로 해 주세요.',
@@ -2648,6 +2654,7 @@
         'relay.cardT': '📱 Free SMS Relay Setup & Troubleshooting Guide', 'relay.cardD': 'Samsung One UI battery-exemption order · checklist when it says “Not connected” · iPhone (iOS) notes', 'relay.cardGo': 'Open the guide',
         'relay.eyebrow': 'SMS RELAY GUIDE',
         'relay.lead': 'With the free SMS relay, the MacroDroid app on your shop’s Android phone sends the notification texts the Studio queues for you. When it loses connection, the app is usually not broken — it is almost always a phone setting or battery saving. Follow the steps below and it comes right back.',
+        'relay.req': '<b>Required:</b> A dedicated Android phone (a spare device works) is required for unattended free SMS relay.<small>iPhone alone supports 1-tap manual sending only</small>',
         'relay.note': '<b>If the relay drops, the app shows “Not connected · Last checked N days ago”.</b> The app is not broken — work through the checklist below from the top, in order.',
         'relay.sec1t': '① One-time setup — on Samsung One UI, follow this exact order',
         'relay.sec1warn': '⚠️ <b>Order matters most!</b> If you set <b>Battery → Unrestricted</b> first, MacroDroid will not show up in the <b>Never sleeping apps</b> list. Always go <b>1 → 2 → 3</b> in this order.',
