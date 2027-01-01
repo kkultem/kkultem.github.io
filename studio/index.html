@@ -772,6 +772,8 @@
       border: 1px solid var(--indigo-600); background: var(--indigo-50); color: var(--indigo); font-size: 12px; font-weight: 750; cursor: pointer;
     }
     .msg-action:hover { background: #E3E6FF; }
+    .msg-action.msg-live-send { background: var(--indigo-600); border-color: var(--indigo-600); color: #fff; font-size: 12.5px; padding: 8px 12px; }
+    .msg-action.msg-live-send:hover { background: #4338CA; }
     .msg-action .ico { width: 14px; height: 14px; stroke-width: 2.2; }
     .msg-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
     .msg-typing i { width: 6px; height: 6px; border-radius: 50%; background: #A3ABB9; animation: typing 1.1s infinite; }
@@ -803,6 +805,9 @@
     .lc-status { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1; font-size: 12px; font-weight: 750; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lc-status i { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.16); flex: none; }
     .lc-back { border: 0; background: transparent; padding: 0 2px 0 0; font-family: inherit; font-size: 12px; font-weight: 750; color: var(--indigo); cursor: pointer; flex: none; white-space: nowrap; }
+    .lc-faq-btn { display: inline-flex; align-items: center; gap: 4px; height: 27px; padding: 0 9px 0 5px; border-radius: 999px; border: 1px solid #D5DAE5; background: #fff; font-family: inherit; font-size: 11px; font-weight: 750; color: var(--ink-3); cursor: pointer; flex: none; white-space: nowrap; }
+    .lc-faq-btn:hover { border-color: var(--indigo-500); color: var(--indigo); }
+    .lc-faq-btn i { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: #EEF1F7; color: var(--indigo); font-style: normal; font-size: 10px; font-weight: 800; }
     .lc-new { border: 1px solid #D5DAE5; background: #fff; border-radius: 999px; height: 30px; padding: 0 11px; font-family: inherit; font-size: 12px; font-weight: 750; color: var(--ink-2); cursor: pointer; flex: none; white-space: nowrap; }
     .lc-new:hover { border-color: var(--indigo-500); color: var(--indigo); }
     .lc-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 12px; background: #FFF7ED; border-bottom: 1px solid #FDE3C3; font-size: 12.5px; font-weight: 650; color: #7C4A03; line-height: 1.5; flex: none; }
@@ -2070,7 +2075,7 @@
       </span>
       <div>
         <b id="chatTitle" data-i18n="chat.title">KKULTEM Studio 상담</b>
-        <small><i></i><span id="chatSub" data-i18n="chat.sub">빠른 안내 · 실시간 운영팀 상담</span></small>
+        <small><i></i><span id="chatSub" data-i18n="chat.subLive">실시간 1:1 운영팀 상담</span></small>
       </div>
       <button type="button" class="chat-close" id="chatClose" aria-label="상담 창 닫기" data-i18n-aria="chat.closeAria">
         <svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-close"/></svg>
@@ -2079,7 +2084,7 @@
     <div class="chat-guide-view" id="chatGuideView">
       <button type="button" class="lc-entry" id="lcEntryBtn">
         <span class="lc-entry-ico" aria-hidden="true">💬</span>
-        <span class="lc-entry-tx"><b data-i18n="lc.entryBtn">운영팀과 바로 상담하기</b><small data-i18n="lc.entrySub">실시간 1:1 · 사진 첨부 · 새로고침해도 이어서</small></span>
+        <span class="lc-entry-tx"><b data-i18n="lc.entryBtn">실시간 1:1 상담으로 돌아가기</b><small data-i18n="lc.entrySub">운영팀과 바로 대화 · 사진 첨부 · 새로고침해도 이어서</small></span>
         <svg class="ico lc-entry-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
       </button>
       <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
@@ -2688,8 +2693,9 @@
         'sup.pqPhone': '휴대폰 번호 (- 없이 숫자만, 답변 완료 문자 알림)', 'sup.pqErrPhone': '휴대폰 번호는 숫자만 10~11자리로 입력해 주세요.',
         'sup.pqPrivacyNew': '조회 비밀번호는 해시로만 저장돼요 · 휴대폰 번호는 답변 완료 문자에만 사용해요.',
         'footer.tagline': '현장 사장님의 하루를 조금 가볍게 만드는 소프트웨어 스튜디오입니다.', 'footer.tools': '꿀템 무료 웹도구', 'footer.linksAria': '바로가기', 'footer.note': '모든 기능은 계속 다듬어집니다.', 'footer.legalAria': '약관 및 정책', 'footer.terms': '이용약관', 'footer.privacy': '개인정보처리방침', 'footer.refund': '환불규정',
-        'chat.openAria': '상담 창 열기', 'chat.closeAria': '상담 창 닫기', 'chat.sendAria': '보내기', 'chat.fab': '운영팀 실시간 상담', 'chat.title': 'KKULTEM Studio 상담', 'chat.sub': '빠른 안내 · 실시간 운영팀 상담', 'chat.subLive': '실시간 1:1 운영팀 상담',
-        'chat.welcome': '안녕하세요, 사장님! KKULTEM Studio 상담 창이에요. 아래 빠른 안내 버튼을 누르거나, 위의 운영팀 상담으로 바로 대화할 수 있어요.',
+        'chat.openAria': '상담 창 열기', 'chat.closeAria': '상담 창 닫기', 'chat.sendAria': '보내기', 'chat.fab': '운영팀 실시간 상담', 'chat.title': 'KKULTEM Studio 상담', 'chat.sub': '자주 묻는 질문', 'chat.subLive': '실시간 1:1 운영팀 상담',
+        'chat.welcome': '안녕하세요, 사장님! 여기는 자주 묻는 질문 빠른 안내예요. 아래 버튼을 눌러 바로 답을 찾아보시고, 직접 물어보시려면 위의 실시간 1:1 상담 버튼을 눌러 주세요.',
+        'chat.sendToLive': '방금 입력하신 내용으로 운영팀에 바로 보내기 →',
         'chat.placeholder': '궁금한 점을 적어 주세요…', 'chat.quickAria': '자주 묻는 질문', 'chat.inputAria': '메시지 입력',
         'chat.chipTrial': '무료 체험이 궁금해요', 'chat.chipPrice': '요금이 얼마예요?', 'chat.chipFeedback': '기능 수정은 어떻게 요청해요?', 'chat.chipMessages': '메시지·알림은 어떻게 보내나요?', 'chat.chipOverseas': '해외에서도 쓸 수 있나요?', 'chat.chipCustom': '맞춤 제작도 되나요?', 'chat.chipEmail': '이메일 문의',
         'chat.qa.trial': '7일 동안 카드 등록 없이 무료로 써보실 수 있어요. 카드 등록이나 자동 결제가 없어서, 마음에 드실 때만 구독하시면 돼요. 지금 무료 체험을 신청하시겠어요?',
@@ -2703,13 +2709,13 @@
         'chat.qa.apps': '지금은 학원 관리가 운영 중이고, 식당 발주·재고 OS·세탁소 OS·카케어 OS·뷰티샵 OS를 비롯한 23개 업종 앱이 무료 체험 라이브로 열렸어요. 앱 목록 탭에서 한눈에 보실 수 있어요. 무료 생활 계산기는 페이지 맨 아래 링크에서 볼 수 있어요.',
         'chat.qa.device': '네! 태블릿 하나로 가볍게 시작하시고, PC와 스마트폰에서도 같은 화면과 데이터를 실시간으로 함께 보실 수 있어요. 카운터 태블릿에서 접수하면 사장님 PC와 직원 폰에 바로 반영돼요.',
         'chat.qa.hello': '안녕하세요! 무엇을 도와드릴까요? \'무료 체험\', \'요금\', \'메시지 발송\'처럼 편하게 물어보세요.',
-        'chat.qa.fallback': "여쭤보신 내용은 빠른 안내로는 딱 정리하기 어렵네요. 위의 '운영팀과 바로 상담하기'를 누르면 운영팀이 직접 답장드려요. (또는 고객센터의 1:1 비공개 게시판 · kkultem.studio@gmail.com)",
+        'chat.qa.fallback': "빠른 안내에서는 딱 맞는 답을 찾지 못했어요. 아래 버튼을 누르면 방금 쓰신 내용 그대로 운영팀 1:1 상담으로 바로 넘어가요. (또는 고객센터의 1:1 비공개 게시판 · kkultem.studio@gmail.com)",
         'chat.actTrial': '맞춤 제작·도입 문의하기', 'chat.actPrice': '도입 문의 남기기', 'chat.actFeedback': '기능 수정 요청하기', 'chat.actOverseas': '수정 요청으로 남기기', 'chat.actCustom': '맞춤 제작 의뢰하기', 'chat.actApps': '앱 목록 보기', 'chat.actMessages': '기능 수정 요청으로 남기기', 'chat.actFallback': '고객센터로 가기',
         'chat.typing': '답변을 준비하고 있어요…',
 
         /* 실시간 1:1 운영팀 상담 */
-        'lc.entryBtn': '운영팀과 바로 상담하기', 'lc.entrySub': '실시간 1:1 · 사진 첨부 · 첫 답변 최대 5분',
-        'lc.backGuide': '빠른 안내', 'lc.backAria': '빠른 안내로 돌아가기',
+        'lc.entryBtn': '실시간 1:1 상담으로 돌아가기', 'lc.entrySub': '운영팀과 바로 대화 · 사진 첨부 · 첫 답변 최대 5분',
+        'lc.backGuide': '자주 묻는 질문', 'lc.backAria': '자주 묻는 질문 보기',
         'lc.online': 'KKULTEM Studio 운영팀 · 온라인', 'lc.teamName': 'KKULTEM Studio 운영팀', 'lc.you': '나',
         'lc.newBtn': '＋ 새 상담', 'lc.newConfirm': '새 상담을 시작할까요? 지금 대화는 이 화면에서 닫혀요.', 'lc.cancel': '취소', 'lc.newOk': '새 상담 시작',
         'lc.introLead': '궁금한 내용을 남겨 주시면 KKULTEM Studio 운영팀이 답변드려요. 첫 답변은 최대 5분 정도 걸릴 수 있으며, 연결되면 계속 이어서 상담하실 수 있어요.',
@@ -2932,8 +2938,9 @@
         'sup.pqPrivacyNew': 'Your password is stored only as a hash · Your phone number is used only for the reply SMS.',
         'footer.tagline': 'A software studio making everyday work a little lighter for shop owners.', 'footer.tools': 'Free web tools', 'footer.linksAria': 'Quick links', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
         'chat.qa.apps': 'Academy Manager is live now, and 23 industry apps — Restaurant Stock OS, Laundry OS, Car Care OS, Beauty OS and more — are open as free trials. See them all in the Apps tab. The free everyday calculators are linked at the very bottom of the page.',
-        'chat.openAria': 'Open support chat', 'chat.closeAria': 'Close chat', 'chat.sendAria': 'Send', 'chat.fab': 'Team chat', 'chat.title': 'KKULTEM Studio Support', 'chat.sub': 'Quick guide · live team chat', 'chat.subLive': 'Live 1:1 with our team',
-        'chat.welcome': "Hi there! This is KKULTEM Studio support. Tap a quick answer below, or chat live with our team above.",
+        'chat.openAria': 'Open support chat', 'chat.closeAria': 'Close chat', 'chat.sendAria': 'Send', 'chat.fab': 'Team chat', 'chat.title': 'KKULTEM Studio Support', 'chat.sub': 'FAQ', 'chat.subLive': 'Live 1:1 with our team',
+        'chat.welcome': "Hi there! These are quick answers to common questions. Tap a button below for an instant answer, or tap the live 1:1 chat button above to talk to our team directly.",
+        'chat.sendToLive': 'Send what I just typed to the team →',
         'chat.placeholder': 'Ask us anything…', 'chat.quickAria': 'Frequently asked questions', 'chat.inputAria': 'Type a message',
         'chat.chipTrial': 'How does the free trial work?', 'chat.chipPrice': 'How much does it cost?', 'chat.chipFeedback': 'How do I request an edit?', 'chat.chipMessages': 'How do I send messages or reminders?', 'chat.chipOverseas': 'Can I use it outside Korea?', 'chat.chipCustom': 'Do you build custom features?', 'chat.chipEmail': 'Email us',
         'chat.qa.trial': "Try any app free for 7 days — no card required. There's no card on file and no automatic charge, so you subscribe only if you like it. Want to start the free trial now?",
@@ -2946,13 +2953,13 @@
         'chat.qa.install': 'Nothing to install! Tap the link and it opens right in the browser on your tablet, PC or phone — same screen, same data, synced live. Save it to your favorites and it works just like an app.',
         'chat.qa.device': "Yes! Start light with one tablet, and view the same screen and data live on your PC and phone too. Take an intake on the counter tablet and it appears on the owner's PC and staff phone instantly.",
         'chat.qa.hello': "Hello! What can I help with? Try 'free trial', 'pricing' or 'sending messages'.",
-        'chat.qa.fallback': "That one's hard to sum up in a quick answer. Tap 'Chat live with our team' above and our team will reply directly. (Or post on the Support tab's Private 1:1 Board, or email kkultem.studio@gmail.com.)",
+        'chat.qa.fallback': "I couldn't find a close match in the quick answers. Tap the button below and what you just typed goes straight to our team in a 1:1 chat. (Or post on the Support tab's Private 1:1 Board, or email kkultem.studio@gmail.com.)",
         'chat.actTrial': 'Ask about a custom build', 'chat.actPrice': 'Send a trial inquiry', 'chat.actFeedback': 'Request an edit', 'chat.actOverseas': 'Send as an edit request', 'chat.actCustom': 'Send a custom build request', 'chat.actApps': 'See the app lineup', 'chat.actMessages': 'Send as an edit request', 'chat.actFallback': 'Go to Support',
         'chat.typing': 'Typing…',
 
         /* Live 1:1 chat with the support team */
-        'lc.entryBtn': 'Chat live with our team', 'lc.entrySub': 'Live 1:1 · photo attach · first reply within ~5 min',
-        'lc.backGuide': 'Quick guide', 'lc.backAria': 'Back to quick guide',
+        'lc.entryBtn': 'Back to live 1:1 chat', 'lc.entrySub': 'Chat with our team · photo attach · first reply within ~5 min',
+        'lc.backGuide': 'FAQ', 'lc.backAria': 'Open frequently asked questions',
         'lc.online': 'KKULTEM Studio Team · online', 'lc.teamName': 'KKULTEM Studio Team', 'lc.you': 'You',
         'lc.newBtn': '＋ New chat', 'lc.newConfirm': 'Start a new chat? This conversation will close on this screen.', 'lc.cancel': 'Cancel', 'lc.newOk': 'Start new chat',
         'lc.introLead': 'Leave your question and the KKULTEM Studio team will reply right here. First reply may take up to ~5 minutes, and once connected you can keep chatting continuously.',
@@ -5267,7 +5274,10 @@
       }
       var answer = escHtml(t('chat.qa.' + entry.topic));
       var meta = TOPIC_META[entry.topic] || {};
-      if (meta.action) {
+      if (entry.topic === 'fallback') {
+        /* 앵무새 거절로 막다른 골목 만들지 않기 — 방금 입력한 질문을 그대로 실시간 상담으로 넘기는 1탭 버튼 */
+        answer += '<br><button type="button" class="msg-action msg-live-send" data-chat-live-send data-chat-live-text="' + escHtml(entry.q || '') + '"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>' + escHtml(t('chat.sendToLive')) + '</span></button>';
+      } else if (meta.action) {
         answer += '<br><button type="button" class="msg-action" data-chat-action="' + escHtml(entry.topic) + '"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>' + escHtml(t('chat.' + meta.action)) + '</span></button>';
       }
       if (entry.topic === 'email') {
@@ -5296,10 +5306,28 @@
       renderChatLog();
       window.setTimeout(function () {
         chatLog = chatLog.filter(function (e) { return e.role !== 'typing'; });
-        chatLog.push({ role: 'bot', topic: topic });
+        chatLog.push({ role: 'bot', topic: topic, q: userText || '' });
         renderChatLog();
         chatBusy = false;
       }, 420);
+    }
+
+    /* 빠른 안내에서 막힌 질문을 그대로 실시간 1:1 상담 첫 메시지 초안으로 넘긴다 */
+    function chatSendToLive(text) {
+      var q = String(text || '').trim().slice(0, 2000);
+      setChatMode('live');
+      if (q) lcSetDraftField(lcConv ? 'input' : 'first', q);
+      window.setTimeout(function () {
+        for (var i = 0; i < lcMounts.length; i++) {
+          var m = lcMounts[i];
+          if (!lcMountVisible(m)) continue;
+          var el = m.root.querySelector(lcConv ? '[data-lc-input]' : '[data-lc-first]');
+          if (el) {
+            try { el.focus(); var n = el.value.length; if (el.setSelectionRange) el.setSelectionRange(n, n); } catch (e2) {}
+          }
+          return;
+        }
+      }, 120);
     }
 
     function openChat() {
@@ -5310,24 +5338,12 @@
       chatOpen = true;
       fab.setAttribute('aria-expanded', 'true');
       lcPushChatHistory(); /* Android 뒤로가기 1번 = 채팅창만 닫기 (페이지 이탈·새로고침 없음) */
+      chatMode = 'live'; /* 우하단 '운영팀 실시간 상담' → 방이 있든 없든 언제나 곧바로 1:1 실시간 상담 */
       lcApplyModeDom();
-      if (!chatLog.length) {
-        chatLog.push({ role: 'bot', topic: 'welcome' });
-        renderChatLog();
-      }
-      if (chatMode === 'live') {
-        lcRenderAll();
-        if (lcConv) lcRefresh(!lcRoomGone);
-        lcHistoryStaleCheck();
-        lcFocusInput();
-        return;
-      }
-      window.setTimeout(function () {
-        var input = $('chatInput');
-        if (input && window.innerWidth > 640) { try { input.focus(); } catch (e) {} }
-        var box = $('chatMessages');
-        if (box) box.scrollTop = box.scrollHeight;
-      }, 60);
+      lcRenderAll();
+      if (lcConv) lcRefresh(!lcRoomGone);
+      lcHistoryStaleCheck();
+      lcFocusInput();
     }
 
     function closeChat() {
@@ -5363,6 +5379,13 @@
 
       if (messages) {
         messages.addEventListener('click', function (e) {
+          var liveBtn = e.target.closest('[data-chat-live-send]');
+          if (liveBtn) {
+            var lu = lastUserText();
+            var q = liveBtn.getAttribute('data-chat-live-text') || (lu ? (lu.lang === 'en' ? lu.en : lu.ko) : '');
+            chatSendToLive(q);
+            return;
+          }
           var btn = e.target.closest('[data-chat-action]');
           if (!btn) return;
           var topic = btn.getAttribute('data-chat-action');
@@ -5417,7 +5440,7 @@
     var lcAttCache = {};
     var lcRoomUserType = 'visitor';
     var lcPick = null; /* null = 자동(로그인 회원이면 이용 중 회원, 아니면 방문 문의) · 'visitor' | 'member' */
-    var chatMode = 'guide';
+    var chatMode = 'live';
     var lcRoomGone = false; /* 서버에서 방이 사라져도 [새 상담] 확인을 받기 전에는 절대 비우지 않는다 */
     var lcHistPushed = false; /* 채팅창을 열 때 history.pushState 로 쌓은 1칸 */
     var lcHistPopEvent = null;
@@ -5767,7 +5790,7 @@
 
     function lcTemplate(opts) {
       opts = opts || {};
-      var back = opts.back ? '<button type="button" class="lc-back" data-lc-back data-i18n-aria="lc.backAria" aria-label="빠른 안내로 돌아가기">← <span data-i18n="lc.backGuide">빠른 안내</span></button>' : '';
+      var back = opts.back ? '<button type="button" class="lc-faq-btn" data-lc-back data-i18n-aria="lc.backAria" aria-label="자주 묻는 질문 보기"><i aria-hidden="true">?</i><span data-i18n="lc.backGuide">자주 묻는 질문</span></button>' : '';
       return '' +
         '<div class="lc-top">' + back +
           '<span class="lc-status"><i aria-hidden="true"></i><span data-i18n="lc.online">KKULTEM Studio 운영팀 · 온라인</span></span>' +
@@ -6036,6 +6059,13 @@
         if (lcConv) lcRefresh(!lcRoomGone);
         lcHistoryStaleCheck();
         lcFocusInput();
+      } else {
+        if (!chatLog.length) chatLog.push({ role: 'bot', topic: 'welcome' });
+        renderChatLog();
+        window.setTimeout(function () {
+          var box = $('chatMessages');
+          if (box) box.scrollTop = box.scrollHeight;
+        }, 40);
       }
     }
 
@@ -6253,10 +6283,8 @@
           lcRoomStatus = cached.status === 'closed' ? 'closed' : 'open';
           lcRoomUserType = cached.userType ? String(cached.userType) : 'visitor';
         }
-        chatMode = 'live';
-      } else {
-        chatMode = 'guide';
       }
+      chatMode = 'live'; /* 기본 진입은 언제나 실시간 1:1 상담 — FAQ는 헤더의 보조 버튼으로만 */
       var entry = $('lcEntryBtn');
       if (entry) entry.addEventListener('click', function () { setChatMode('live'); });
       lcMakeMount('lcWidget', 'lcw', { back: true });
