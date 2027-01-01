@@ -84,14 +84,21 @@
     'sample-load': { t: ['샘플 데이터', 'Reload sample data'], m: ['샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.', 'Reload sample data? Current data will be replaced.'] }
   };
 
-  function tr(pair) {
+  /* 앱 코드는 IIFE 안이라 L()을 밖에서 부를 수 없다 → 앱이 render()마다 갱신하는
+     <html lang> 값을 보고 언어를 고른다 (KO/EN 토글 즉시 반영). */
+  function isEn() {
     try {
-      if (typeof L === 'function') {
-        var v = L(pair[0], pair[1]);
-        if (v != null) return String(v);
-      }
+      var dl = String((document.documentElement && document.documentElement.lang) || '').toLowerCase();
+      if (dl.indexOf('en') === 0) return true;
+      if (dl.indexOf('ko') === 0) return false;
     } catch (e) {}
-    return String(pair[0]);
+    try {
+      if (localStorage.getItem('kkultem_' + SLUG + '_lang') === 'en') return true;
+    } catch (e) {}
+    return false;
+  }
+  function tr(pair) {
+    return isEn() ? String(pair[1]) : String(pair[0]);
   }
 
   function normLabel(el) {
@@ -244,4 +251,6 @@
       close(true);
     }
   }, true);
+
+  window.__kcgReady = true;
 })();
