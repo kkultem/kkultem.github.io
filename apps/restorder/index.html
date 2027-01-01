@@ -393,9 +393,11 @@ const TABS=[
   {id:'today', ko:'오늘', en:'Today', ico:'🏠'},
   {id:'stock', ko:'재고', en:'Stock', ico:'📦'},
   {id:'order', ko:'발주', en:'Order', ico:'🧾'},
-  {id:'receive', ko:'입고·명세', en:'Receiving', ico:'🚚'},
-  {id:'pos', ko:'POS 매출', en:'POS sales', ico:'📊'},
-  {id:'suppliers', ko:'거래처·단가', en:'Suppliers', ico:'🏪'}
+  {id:'receive', ko:'입고 검수', en:'Receiving', ico:'🚚'}
+];
+const EXTRA_VIEWS=[
+  {id:'pos', titleKo:'POS 매출 CSV', titleEn:'POS sales CSV', ko:'POS 매출', en:'POS sales'},
+  {id:'suppliers', titleKo:'거래처·단가', titleEn:'Suppliers & prices', ko:'거래처·단가', en:'Suppliers'}
 ];
 
 const pad2=n=>String(n).padStart(2,'0');
@@ -418,7 +420,10 @@ function detectLang(){
   return 'en';
 }
 function L(ko,en){ return state.lang==='en'? en: ko; }
+function isStaffLocked(){ const s=state.db.settings; return !!(s && s.staffApproval && !state.ui.ownerUnlocked); }
+function canSeePrice(){ return !isStaffLocked(); }
 function money(krw){
+  if(state._maskMoney) return '🔒';
   const n=Math.round(Number(krw)||0);
   if(state.lang==='en'){ const u=Math.abs(n)/USD_RATE; const s=u>=100? Math.round(u).toLocaleString('en-US') : u.toFixed(2); return (n<0?'-':'')+'$'+s; }
   return (n<0?'-':'')+'₩'+Math.abs(n).toLocaleString('ko-KR');
@@ -467,15 +472,19 @@ function defaultSettings(){
     address:'', addressEn:'', logo:'',
     priceAlertPct:8, expiryWarnDays:3,
     multSun:1.1, multMon:0.95, multTue:0.95, multWed:1.0, multThu:1.0, multFri:1.15, multSat:1.3,
+    staffApproval:false, staffPin:'1234', groupEvent:false,
     lastBackupAt:'' };
 }
-function emptyDatabase(){ return { settings:defaultSettings(), suppliers:[], items:[], orders:[], waste:[], pos:{draft:null, applied:null, history:[]}, draft:{}, manual:{}, log:[] }; }
+function emptyDatabase(){ return { settings:defaultSettings(), suppliers:[], items:[], orders:[], waste:[], events:[], pos:{draft:null, applied:null, history:[]}, draft:{}, manual:{}, log:[] }; }
 function normalizeSettings(s){
   const d=defaultSettings(); s=s||{};
   const out=Object.assign({}, d, s);
   out.priceAlertPct=Math.max(0,Math.min(100,numOf(s.priceAlertPct,d.priceAlertPct)));
   out.expiryWarnDays=Math.max(0,Math.min(60,intOf(s.expiryWarnDays,d.expiryWarnDays)));
   ['multSun','multMon','multTue','multWed','multThu','multFri','multSat'].forEach(k=>{ out[k]=Math.max(0,Math.min(3,numOf(s[k],d[k]))); });
+  out.staffApproval=!!(s.staffApproval===true || s.staffApproval==='true' || s.staffApproval===1 || s.staffApproval==='1');
+  out.groupEvent=!!(s.groupEvent===true || s.groupEvent==='true' || s.groupEvent===1 || s.groupEvent==='1');
+  out.staffPin=/^\d{4}$/.test(String(s.staffPin||''))? String(s.staffPin) : '1234';
   return out;
 }
 function normalizeSupplier(s){
@@ -530,6 +539,14 @@ function normalizeWaste(w){
   o.qty=Math.max(0,numOf(o.qty,0)); o.cost=Math.max(0,Math.round(numOf(o.cost,0)));
   return o;
 }
+function normalizeEvent(e){
+  e=e||{};
+  const o=Object.assign({ id:uid('evt'), date:todayYmd(), headcount:0, memo:'', items:[] }, e);
+  o.date=/^\d{4}-\d{2}-\d{2}$/.test(String(o.date||''))? o.date : todayYmd();
+  o.headcount=Math.max(0,intOf(o.headcount,0));
+  o.items=(Array.isArray(o.items)? o.items:[]).map(x=>({ itemId:String(x.itemId||''), qty:Math.max(0,numOf(x.qty,0)) })).filter(x=>x.itemId && x.qty>0);
+  return o;
+}
 function normalizeDB(db){
   db=db||{};
   const out=emptyDatabase();
@@ -538,6 +555,7 @@ function normalizeDB(db){
   out.items=(Array.isArray(db.items)? db.items:[]).map(normalizeItem);
   out.orders=(Array.isArray(db.orders)? db.orders:[]).map(normalizeOrder);
   out.waste=(Array.isArray(db.waste)? db.waste:[]).map(normalizeWaste);
+  out.events=(Array.isArray(db.events)? db.events:[]).map(normalizeEvent);
   out.draft=(db.draft && typeof db.draft==='object' && !Array.isArray(db.draft))? db.draft : {};
   out.manual=(db.manual && typeof db.manual==='object' && !Array.isArray(db.manual))? db.manual : {};
   const pos=db.pos||{};
@@ -631,6 +649,11 @@ function seedDatabase(){
 
   db.waste=[
     normalizeWaste({ id:'wst_seed1', date:today, itemId:'it_lettuce', name:'양상추', nameEn:'Iceberg Lettuce', qty:1, cost:3500, reason:'expiry', memo:'잎 끝이 물러 폐기' })
+  ];
+
+  /* 단체 예약 샘플 (설정 → 고급 옵션 ‘단체 예약 수요 가산’을 켜면 오늘 탭에 나타나고 발주량에 더해져요) */
+  db.events=[
+    normalizeEvent({ id:'evt_seed1', date:addDays(today,1), headcount:20, memo:'회식 단체 예약 (내일 저녁)', items:[{ itemId:'it_pork', qty:5 }, { itemId:'it_chamisul', qty:1 }] })
   ];
 
   return db;
@@ -730,16 +753,33 @@ function multFor(dateYmd){
   return [s.multSun,s.multMon,s.multTue,s.multWed,s.multThu,s.multFri,s.multSat][wd];
 }
 function suggestQty(it, dateYmd){
+  let base=0;
   /* 발주 기준(reorderAt)이 있으면: 현재고 <= 기준일 때만 자동으로 기본 발주 수량(orderQty)을 담아요 */
   if(Number(it.reorderAt)>0){
-    if(Number(it.stock) > Number(it.reorderAt)) return 0;
-    return Math.max(1, intOf(it.orderQty,1) || 1);
+    if(Number(it.stock) <= Number(it.reorderAt)) base=Math.max(1, intOf(it.orderQty,1) || 1);
+  } else {
+    const target=Number(it.par||0)*multFor(dateYmd||todayYmd());
+    const need=target-Number(it.stock||0);
+    if(need>0.0001) base=Math.max(1, Math.ceil(need / Math.max(1, it.packQty||1)));
   }
-  const target=Number(it.par||0)*multFor(dateYmd||todayYmd());
-  const need=target-Number(it.stock||0);
-  if(need<=0.0001) return 0;
-  return Math.max(1, Math.ceil(need / Math.max(1, it.packQty||1)));
+  /* 고급 옵션: 단체 예약 수요 가산 (설정에서 ON일 때만) */
+  return base + eventBoost(it);
 }
+/* ---------- 단체 예약 (고급 옵션, 기본 OFF) ---------- */
+function eventBoost(it, dateYmd){
+  if(!state.db.settings.groupEvent) return 0;
+  const T=dateYmd||todayYmd(); const end=addDays(T,2);
+  let sum=0;
+  (state.db.events||[]).forEach(e=>{
+    if(e.date>=T && e.date<=end){ (e.items||[]).forEach(x=>{ if(x.itemId===it.id) sum+=Number(x.qty||0); }); }
+  });
+  return sum;
+}
+function upcomingEvents(days){
+  const T=todayYmd(), end=addDays(T, days==null? 2: days);
+  return (state.db.events||[]).filter(e=>e.date>=T).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+}
+function eventIsActive(e){ const T=todayYmd(); return e.date>=T && e.date<=addDays(T,2); }
 function draftQty(it){ const v=state.db.draft[it.id]; return (v==null || isNaN(Number(v)))? null : Math.max(0, Math.floor(Number(v))); }
 function manualEntry(it){
   const m=state.db.manual? state.db.manual[it.id]:null; if(!m) return null;
@@ -871,10 +911,11 @@ function resetUI(){
   state.ui={ modal:null, stockCat:'all', stockSub:'all', stockQ:'', countMode:false, countDraft:{},
     orderSup:'', policyOpen:false, policyCat:'all', policySub:'all', pickDraft:null,
     posMapEdit:false, posText:'', itemDraft:null, supDraft:null, wasteDraft:null, recvDraft:null, settingsDraft:null,
-    guideLang:null, depot:{soju:'', beer:''} };
+    guideLang:null, depot:{soju:'', beer:''}, ownerUnlocked:false, eventDraft:null, pinDraft:null };
 }
 function render(){
   state.lang=state.lang||'ko';
+  state._maskMoney=isStaffLocked();
   document.documentElement.lang=state.lang;
   document.title=L('식당 발주·재고 OS — KKULTEM Studio','Restaurant Stock OS — KKULTEM Studio');
   const app=document.getElementById('app');
@@ -939,6 +980,25 @@ function backupBannerHTML(){
   if(lb===null) return `<div class="banner info"><span class="grow">💾 ${L('아직 백업한 적이 없어요 — 재고·발주·입고 기록은 이 기기에만 저장돼요. <b>JSON 백업</b>을 한 번 받아 두세요.','No backup yet — stock, orders and receiving records live on this device only. <b>Export a JSON backup</b> now.')}</span><button type="button" class="btn btn-sm btn-primary" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
   if(lbDays>=7) return `<div class="banner info"><span class="grow">💾 ${L('마지막 백업 '+lbDays+'일 전 ('+fmtDateISO(lb)+') — 오늘 다시 백업해 두세요.','Last backup '+lbDays+' days ago ('+fmtDateISO(lb)+') — back up again today.')}</span><button type="button" class="btn btn-sm btn-soft" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
   return `<div class="banner"><span class="grow">💾 ${L('마지막 백업: '+fmtDateISO(lb)+' ('+(lbDays===0?'오늘':lbDays+'일 전')+') · 새 기기에서는 <b>⚙ 설정 → JSON 불러오기</b>로 복원해요.','Last backup: '+fmtDateISO(lb)+' ('+(lbDays===0?'today':lbDays+'d ago')+') · restore on a new device with <b>⚙ Settings → Import JSON</b>.')}</span><button type="button" class="btn btn-sm btn-soft" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
+}
+
+function staffBannerHTML(){
+  if(!state.db.settings.staffApproval) return '';
+  if(isStaffLocked()){
+    return `<div class="banner blue"><span class="grow">👥 ${L('직원 입력 모드 — 부족 수량 체크·수량 조정만 가능해요. <b>단가·발주 확정·문자</b>는 사장님 4자리 PIN이 필요해요.','Staff input mode — stock counts and quantities only. <b>Prices, order confirmation and SMS</b> need the owner 4-digit PIN.')}</span><button type="button" class="btn btn-sm btn-primary" data-act="pin-open">🔐 ${L('사장님 승인 (PIN)','Owner approval (PIN)')}</button></div>`;
+  }
+  return `<div class="banner ok"><span class="grow">🔓 ${L('사장님 승인됨 — 단가·발주 확정·문자가 열려 있어요. (이 화면에서만 유지돼요)','Owner approved — prices, order confirmation and SMS are unlocked (this screen only).')}</span><button type="button" class="btn btn-sm" data-act="pin-lock">🔒 ${L('다시 잠금','Lock again')}</button></div>`;
+}
+function groupEventCardHTML(){
+  const list=upcomingEvents(14);
+  const rows=list.map(e=>{
+    const itms=(e.items||[]).map(x=>{ const it=findItem(x.itemId); if(!it) return ''; return itemName(it)+' +'+x.qty+orderUnitLabel(it); }).filter(Boolean).join(' · ');
+    const act=eventIsActive(e);
+    return `<div class="lrow"><div class="grow"><b>${fmtDate(e.date,true)}</b> <span class="sm">${e.headcount? L(e.headcount+'명',''+e.headcount+' guests')+' · ':''}${esc(e.memo||'')}${itms? ' · '+esc(itms):''}</span></div>${act? `<span class="pill amber">${L('발주량에 가산됨','added to orders')}</span>`:''}<button type="button" class="btn btn-sm btn-danger" data-act="event-del" data-id="${e.id}">${L('삭제','Delete')}</button></div>`;
+  }).join('');
+  return `<div class="card" style="padding:11px 13px"><div class="card-h" style="margin-bottom:6px"><h3 style="font-size:13.5px">🎉 ${L('단체 예약','Group bookings')}</h3><button type="button" class="btn btn-sm btn-soft" data-act="event-new">＋ ${L('단체 예약 추가','Add booking')}</button></div>
+    <div class="hs" style="margin-bottom:6px">${L('예약일이 오늘~2일 안이면 인원과 추가 수량이 그날 발주 추천에 자동으로 더해져요.','Bookings within today to 2 days add their extra quantities to the order suggestions.')}</div>
+    <div class="list">${rows || `<div class="empty" style="padding:10px">${L('예약이 없어요. [+ 단체 예약 추가]로 인원·추가 수량을 넣어 보세요.','No bookings. Use [+ Add booking] to enter guests and extra quantities.')}</div>`}</div></div>`;
 }
 
 /* ============================================================
@@ -1006,11 +1066,14 @@ function todayHTML(){
     return `<div class="lrow"><div class="grow"><b>${esc(supplierName(sup))}</b> <span class="sm">${esc(o.no)} · ${money(o.total)} · ${L('배송 예정','due')} ${fmtDateShort(o.deliveryDue)}</span></div><span class="pill green">✓ ${L('발주 완료','Ordered')}</span></div>`;
   }).join('') || `<div class="empty">${L('아직 오늘 보낸 발주가 없어요.','No orders sent yet today.')}</div>`;
 
+  const staffBanner=staffBannerHTML();
+  const evCard = state.db.settings.groupEvent? groupEventCardHTML():'';
   return `${recvBanners}
   ${backupBannerHTML()}
+  ${staffBanner}
   <div class="page-head"><div><h2>${L('오늘 현황','Today')} · ${fmtDate(T,true)}</h2><div class="sub">${esc(storeName())} · ${L('거래처 '+state.db.suppliers.length+'곳 · 품목 '+state.db.items.length+'개',''+state.db.suppliers.length+' suppliers · '+state.db.items.length+' items')}</div></div>
-    <div class="head-acts"><button type="button" class="btn btn-soft" data-act="print-report">🖨 ${L('A4 리포트','A4 report')}</button><button type="button" class="btn btn-primary" data-act="tab" data-v="order">🧾 ${L('발주서 보기','Open orders')}</button></div></div>
-  ${kpi}
+    <div class="head-acts"><button type="button" class="btn btn-soft" data-act="print-report">🖨 ${L('A4 리포트','A4 report')}</button><button type="button" class="btn btn-primary" data-act="tab" data-v="order">🧾 ${L('발주서 보기','Open orders')}</button><button type="button" class="btn btn-sm" data-act="open-pos">📊 ${L('POS 매출 CSV','POS sales CSV')}</button><button type="button" class="btn btn-sm" data-act="open-sup">🏪 ${L('거래처·단가','Suppliers')}</button></div></div>
+  ${kpi}${evCard}
   <div class="card"><div class="card-h"><h3>⏰ ${L('거래처 발주 마감 타임라인','Supplier order cut-off timeline')}</h3><span class="hs">${L('오늘 발주 필요 '+bundles.filter(b=>b.lines.length>0).length+'곳 중 '+sentToday.length+'곳 완료',''+sentToday.length+' of '+bundles.filter(b=>b.lines.length>0).length+' needed suppliers ordered')}</span></div><div class="tl">${tl || `<div class="empty">${L('거래처를 먼저 추가해 주세요.','Add a supplier first.')}</div>`}</div></div>
   <div class="two-col mt10">
     <div class="card"><div class="card-h"><h3>🧾 ${L('발주 필요한 거래처','Suppliers to order')}</h3><span class="hs">${L('추천 수량 자동 계산','auto suggestion')}</span></div><div class="list">${needList}</div></div>
@@ -1066,7 +1129,7 @@ function itemCardHTML(it){
       <div class="qtybox">${cnt? '' : `<span class="qty">${it.stock}</span>`}<span class="unit">${esc(sellUnitLabel(it))}</span><span class="of">${it.reorderAt>0? L('기준 ','at ≤ ')+it.reorderAt+esc(sellUnitLabel(it))+L(' 이하','')+' → '+L('자동 ','auto ')+it.orderQty+esc(orderUnitLabel(it)) : L('목표','par')+' '+it.par+' · '+L('안전','safety')+' '+it.safety}</span></div>
       ${ctl}
     </div>
-    <div class="subline"><span>${L('단가','Price')} ${money(it.price)}/${esc(orderUnitLabel(it))}${it.packQty>1? ' ('+money(unitCost(it))+'/'+esc(sellUnitLabel(it))+')':''}</span>${it.cat==='liquor' && it.deposit>0 && state.lang==='ko'? `<span class="pill gray">공병 ${it.deposit}원/${esc(sellUnitLabel(it))}</span>`:''}${sq>0? `<span class="pill amber">${L('발주 추천 '+sq+orderUnitLabel(it),'Reorder '+sq+' '+orderUnitLabel(it))}</span>`:''}</div>
+    <div class="subline">${canSeePrice()? `<span>${L('단가','Price')} ${money(it.price)}/${esc(orderUnitLabel(it))}${it.packQty>1? ' ('+money(unitCost(it))+'/'+esc(sellUnitLabel(it))+')':''}</span>`:''}${it.cat==='liquor' && it.deposit>0 && state.lang==='ko' && canSeePrice()? `<span class="pill gray">공병 ${it.deposit}원/${esc(sellUnitLabel(it))}</span>`:''}${sq>0? `<span class="pill amber">${L('발주 추천 '+sq+orderUnitLabel(it)+(eventBoost(it)>0? ' (단체 +'+eventBoost(it)+')':''),'Reorder '+sq+' '+orderUnitLabel(it)+(eventBoost(it)>0? ' (group +'+eventBoost(it)+')':''))}</span>`:''}</div>
     <div class="acts"><button type="button" class="btn btn-sm btn-soft" data-act="item-open" data-id="${it.id}">${L('수정','Edit')}</button><button type="button" class="btn btn-sm" data-act="waste-new" data-id="${it.id}">${L('폐기 기록','Log waste')}</button></div>
   </div>`;
 }
@@ -1096,7 +1159,7 @@ function stockHTML(){
       <button type="button" class="btn btn-sm" data-act="count-cancel">${L('취소','Cancel')}</button></div>`:'';
   return `<div class="page-head"><div><h2>${L('재고','Stock')}</h2><div class="sub">${L('판매 단위(병·캔·개·kg·봉)로 표시 · 수량은 큰 −/＋로 바로 조정돼요','Shown in selling units (bottle · can · ea · kg · pack) · adjust with the big −/＋ buttons')}</div></div>
     <div class="head-acts"><button type="button" class="btn ${cnt?'btn-primary':'btn-soft'}" data-act="count-toggle">📋 ${cnt? L('실사 모드 종료','Exit count mode'):L('실사 모드','Count mode')}</button><button type="button" class="btn btn-primary" data-act="item-new">＋ ${L('품목 추가','Add item')}</button><button type="button" class="btn" data-act="waste-log">🗑 ${L('폐기 기록','Waste log')}</button></div></div>
-  ${kpi}${cntBanner}
+  ${staffBannerHTML()}${kpi}${cntBanner}
   <div class="seg" role="tablist" aria-label="${L('재고 카테고리','Stock categories')}">${segs}</div>
   ${subs}
   <div class="searchbar"><span>🔍</span><input id="stockQ" type="search" value="${esc(state.ui.stockQ||'')}" placeholder="${L('품목명 검색... (예: 참이슬, 대파, 소주)','Search items... (e.g. soju, beer, onion)')}" autocomplete="off">${state.ui.stockQ? `<button type="button" data-act="stock-q-clear" aria-label="${L('검색 지우기','Clear search')}">×</button>`:''}</div>
@@ -1181,8 +1244,8 @@ function bundleHTML(b){
     const hint = l.isManual
       ? L('직접 끼워 넣음 · 단가 ','Added manually · ')+money(l.price)+'/'+esc(ul)
       : (it.reorderAt>0
-          ? L('기준 '+it.reorderAt+esc(sellUnitLabel(it))+' 이하 → '+it.orderQty+esc(orderUnitLabel(it))+' 자동 담김'+(draftQty(it)!==null? ' (수량 조정)':''),
-              'auto at ≤'+it.reorderAt+' '+esc(sellUnitLabel(it))+' → '+it.orderQty+' '+esc(orderUnitLabel(it))+(draftQty(it)!==null? ' (edited)':''))
+          ? L('기준 '+it.reorderAt+esc(sellUnitLabel(it))+' 이하 → '+it.orderQty+esc(orderUnitLabel(it))+' 자동 담김'+(eventBoost(it)>0? ' + 단체 예약 +'+eventBoost(it)+esc(orderUnitLabel(it))+' = '+suggestQty(it)+esc(orderUnitLabel(it)):'')+(draftQty(it)!==null? ' (수량 조정)':''),
+              'auto at ≤'+it.reorderAt+' '+esc(sellUnitLabel(it))+' → '+it.orderQty+' '+esc(orderUnitLabel(it))+(eventBoost(it)>0? ' + group booking +'+eventBoost(it)+' = '+suggestQty(it)+' '+esc(orderUnitLabel(it)):'')+(draftQty(it)!==null? ' (edited)':''))
           : L('추천 '+suggestQty(it)+' · ','suggested '+suggestQty(it)+' · ')+money(l.price)+'/'+esc(ul));
     return `<div class="oline">
       <div class="on">${esc(itemName(it))} ${badge}<div class="os">${hint}${!l.isManual && it.packQty>1? ' · 1'+esc(orderUnitLabel(it))+'='+it.packQty+esc(sellUnitLabel(it)):''}</div></div>
@@ -1203,7 +1266,8 @@ function bundleHTML(b){
   const moqBlock = b.moq>0
     ? (b.moqShort>0? `<div class="warnline">⚠️ ${L('최소주문금액 '+money(b.moq)+' 미달 — 지금 '+money(b.total)+', '+money(b.moqShort)+' 더 담아야 해요. [+ 묶음발주 추가]로 채울 수 있어요.','Below minimum order '+money(b.moq)+' — now '+money(b.total)+', add '+money(b.moqShort)+' more. Use [+ Add to bundle].')}</div>` : `<div class="okline">✓ ${L('최소주문금액 '+money(b.moq)+' 충족','Minimum order '+money(b.moq)+' met')}</div>`)
     : '';
-  const msgEsc = esc(msg);
+  const lockedNow=isStaffLocked();
+  const msgEsc = lockedNow? esc(L('🔒 사장님 PIN 승인 후 발주 문구가 열려요.','🔒 The order message unlocks with the owner PIN.')) : esc(msg);
   const dueStr=b.dueDate? fmtDate(b.dueDate,true):'-';
   const cntTxt=L('자동 '+b.autoLines.length+' · 수동 '+b.manualLines.length+' 품목 · 합계 ','auto '+b.autoLines.length+' · manual '+b.manualLines.length+' · total ')+`<b>${money(b.total)}</b>`;
   return `<div class="bundle ${sentT.length?'sent':''}" data-bundle="${sid}">
@@ -1213,9 +1277,9 @@ function bundleHTML(b){
     <div>${linesHTML}</div>
     <div class="msgpre" id="msg-${sid}">${msgEsc}</div>
     <div class="bacts">
-      <button type="button" class="btn btn-sm btn-soft" data-act="bundle-copy" data-id="${sid}">📋 ${L(sentT.length? '문구 복사 · 추가 발주':'문구 복사 · 발주 확정','Copy · confirm order')}</button>
-      <a class="btn btn-sm" data-act="bundle-sms" data-id="${sid}" href="${esc(smsHref(sup,msg))}">💬 ${L('문자 보내기','Send SMS')}</a>
-      <button type="button" class="btn btn-sm btn-primary" data-act="bundle-confirm" data-id="${sid}">✅ ${L('발주 확정 → 입고 대기','Confirm → awaiting delivery')}</button>
+      <button type="button" class="btn btn-sm btn-soft" data-act="bundle-copy" data-id="${sid}">${lockedNow?'🔒 ':''}📋 ${L(sentT.length? '문구 복사 · 추가 발주':'문구 복사 · 발주 확정','Copy · confirm order')}</button>
+      <a class="btn btn-sm" data-act="bundle-sms" data-id="${sid}" href="${lockedNow? '#' : esc(smsHref(sup,msg))}">${lockedNow?'🔒 ':''}💬 ${L('문자 보내기','Send SMS')}</a>
+      <button type="button" class="btn btn-sm btn-primary" data-act="bundle-confirm" data-id="${sid}">${lockedNow?'🔒 ':''}✅ ${L('발주 확정 → 입고 대기','Confirm → awaiting delivery')}</button>
       <button type="button" class="btn btn-sm" data-act="pick-open" data-id="${sid}">＋ ${L('묶음발주 추가 (수동)','Add to bundle (manual)')}</button>
     </div>
     <div class="hs mt8">${L('누르면 오늘 발주로 기록되고 배송 예정일('+fmtDateShort(b.dueDate)+')이 자동 계산돼요. 문자는 사장님이 직접 보내요.','Confirming records today’s order and sets the delivery date ('+fmtDateShort(b.dueDate)+'). Messages are sent by you, never automatically.')}</div>
@@ -1265,7 +1329,8 @@ function orderHTML(){
   }).join('') || `<div class="empty">${L('발주 이력이 없어요.','No order history yet.')}</div>`;
   const policyOpen=!!state.ui.policyOpen;
   return `<div class="page-head"><div><h2>${L('발주서','Orders')}</h2><div class="sub">${L('품목별 “N개 이하 시 자동 담김” 기준으로 거래처별 발주서가 자동으로 묶여요 · 안 걸린 품목은 [+ 묶음발주 추가]로 수동 합류','Each item auto-joins when stock falls to its “at or below” level · add anything else with [+ Add to bundle]')}</div></div>
-    <div class="head-acts"><button type="button" class="btn ${policyOpen?'btn-primary':'btn-soft'}" data-act="policy-toggle">⚙ ${L('발주 기준 설정','Reorder rules')}</button><button type="button" class="btn" data-act="draft-reset">↩️ ${L('수량 조정 되돌리기','Reset edited quantities')}</button></div></div>
+    <div class="head-acts"><button type="button" class="btn ${policyOpen?'btn-primary':'btn-soft'}" data-act="policy-toggle">⚙ ${L('발주 기준 설정','Reorder rules')}</button><button type="button" class="btn" data-act="draft-reset">↩️ ${L('수량 조정 되돌리기','Reset edited quantities')}</button><button type="button" class="btn btn-sm" data-act="open-sup">🏪 ${L('거래처·단가','Suppliers')}</button></div></div>
+  ${staffBannerHTML()}
   ${policyOpen? policyCardHTML():''}
   <div class="banner blue"><span class="grow">🔒 ${L('자동 발송은 하지 않아요 — 문구를 복사하거나 문자 앱을 열고, <b>보내기</b>는 사장님이 직접 눌러요. 발주 확정 시 배송 예정일이 자동으로 계산돼 <b>입고·명세</b> 탭에 들어가요.','Never auto-sent — copy the message or open your SMS app; <b>you</b> press send. Confirming adds the order to the <b>Receiving</b> tab with a delivery date.')}</span></div>
   ${overCount? `<div class="banner warn"><span class="grow">⚠️ ${L('과다 발주 의심 '+overCount+'건 — 빨간 칸을 확인해 주세요.',''+overCount+' over-order line(s) flagged in red.')}</span></div>`:''}
@@ -1383,7 +1448,7 @@ function receiveHTML(){
   const depotOut=100*(intOf(depot.soju,0))+130*(intOf(depot.beer,0));
   return `<div class="page-head"><div><h2>${L('입고·명세','Receiving')}</h2><div class="sub">${L('발주 확정 → 배송 예정일 자동 계산 · 도착하면 전체 입고 / 일부 입고(누락) / 미도착(지연) 3버튼으로 검수','Confirming an order sets the delivery date automatically · check in with 3 buttons: receive all / partial (short) / not arrived (late)')}</div></div>
     <div class="head-acts"><button type="button" class="btn btn-soft" data-act="print-report">🖨 ${L('A4 리포트','A4 report')}</button><button type="button" class="btn" data-act="tab" data-v="order">🧾 ${L('발주서 보기','Orders')}</button></div></div>
-  ${kpi}${alertBanner}
+  ${staffBannerHTML()}${kpi}${alertBanner}
   <div class="card"><div class="card-h"><h3>🚚 ${L('입고 검수 대기','Waiting for check-in')}</h3><span class="hs">${L('오늘 입고 예정 '+due.length+' · 지연/미입고 '+late.length,'due today '+due.length+' · late/short '+late.length)}</span></div>
     ${pending.length? pending.map(receiveCardHTML).join('') : `<div class="empty">${L('입고 대기 중인 발주가 없어요. 발주 탭에서 [발주 확정]을 누르면 여기에 바로 들어와요.','No orders waiting for delivery. Confirm an order in the Order tab and it appears here.')}</div>`}
   </div>
@@ -1585,7 +1650,7 @@ function posHTML(){
   const hist=state.db.pos.history.slice().reverse().slice(0,10).map(h=>{
     return `<div class="lrow"><div class="grow"><b>${fmtDateShort(h.date)} ${fmtTimeHM(p2time(h.at))}</b> <span class="sm">${esc(h.source||'')} · ${L('품목 '+h.count+' · 총 '+h.totalQty+'개',''+h.count+' items · '+h.totalQty+' units')}</span></div><span class="pill ${h.undone?'gray':'green'}">${h.undone? L('되돌림','Undone') : L('적용됨','Applied')}</span></div>`;
   }).join('') || `<div class="empty">${L('아직 POS 매출을 반영한 적이 없어요.','No POS sales applied yet.')}</div>`;
-  return `<div class="page-head"><div><h2>${L('POS 매출 → 재고 차감','POS sales → stock')}</h2><div class="sub">${L('토스플레이스 · 페이히어 · OKPOS 매출 CSV/엑셀 붙여넣기·업로드 → 헤더 자동 감지 → 주류·음료 자동 차감 제안 → 하루 1회 일괄 적용 · 되돌리기','Paste or upload a POS sales CSV/Excel export (Toss Place · Payhere · OKPOS) → auto header detection → liquor/drink deduction suggestion → apply once a day · undo')}</div></div></div>
+  return `<div class="page-head"><div><h2>📊 ${L('POS 매출 CSV → 재고 차감 (선택 기능)','POS sales CSV → stock (optional)')}</h2><div class="sub">${L('토스플레이스 · 페이히어 · OKPOS 매출 CSV/엑셀 붙여넣기·업로드 → 헤더 자동 감지 → 주류·음료 자동 차감 제안 → 하루 1회 일괄 적용 · 되돌리기','Paste or upload a POS sales CSV/Excel export (Toss Place · Payhere · OKPOS) → auto header detection → liquor/drink deduction suggestion → apply once a day · undo')}</div></div><div class="head-acts"><button type="button" class="btn" data-act="tab" data-v="today">← ${L('오늘로','Today')}</button></div></div>
   <div class="card"><div class="card-h"><h3>① ${L('POS 매출 올리기 (파일 업로드 또는 붙여넣기)','Import POS sales (file or paste)')}</h3><span class="hs">CSV · TSV · 엑셀 복사</span></div>
     <div class="row"><input type="file" id="posFile" accept=".csv,.tsv,.txt,text/csv,text/plain" class="inp" style="padding:6px"><button type="button" class="btn btn-soft" data-act="pos-sample">🧪 ${L('예시 CSV 채우기','Fill sample CSV')}</button></div>
     <textarea class="inp mt8" id="posText" rows="6" placeholder="${L('POS에서 내려받은 매출 파일 내용을 여기에 붙여넣으세요. (예: 주문기준일자,결제상태,상품명,카테고리,수량,실판매금액)','Paste your POS sales export here. (e.g. date,status,product,category,qty,net sales)')}">${esc(state.ui.posText||'')}</textarea>
@@ -1627,8 +1692,8 @@ function suppliersHTML(){
     return `<div class="lrow"><div class="grow"><b>${esc(itemName(it))}</b> <span class="sm">${esc(supplierName(sup))} · ${L('이전 ','was ')}${money(it.prevPrice)} → ${money(it.price)} /${esc(orderUnitLabel(it))}${it.priceDate? ' · '+fmtDateShort(it.priceDate):''}</span></div><span class="pill ${al?'red':up?'amber':'green'}">${al?'⚠️ ':''}${pctText(p)}</span></div>`;
   }).join('') || `<div class="empty">${L('단가 변동 기록이 없어요. 입고 검수에서 단가를 바꾸면 자동 기록돼요.','No price changes yet. Editing a price at check-in records it here.')}</div>`;
   const totalItems=state.db.items.length;
-  return `<div class="page-head"><div><h2>${L('거래처 · 단가표','Suppliers & prices')}</h2><div class="sub">${L('거래처 '+state.db.suppliers.length+'곳 · 품목 '+totalItems+'개 — 연락처·마감시간·배송일·휴무일·최소주문금액·단가표를 직접 추가·수정·삭제',''+state.db.suppliers.length+' suppliers · '+totalItems+' items — add, edit and delete contacts, cut-off times, delivery days, closed days, minimum orders and prices')}</div></div>
-    <div class="head-acts"><button type="button" class="btn btn-primary" data-act="sup-new">＋ ${L('거래처 추가','Add supplier')}</button></div></div>
+  return `<div class="page-head"><div><h2>🏪 ${L('거래처 · 단가표','Suppliers & prices')}</h2><div class="sub">${L('거래처 '+state.db.suppliers.length+'곳 · 품목 '+totalItems+'개 — 연락처·마감시간·배송일·휴무일·최소주문금액·단가표를 직접 추가·수정·삭제',''+state.db.suppliers.length+' suppliers · '+totalItems+' items — add, edit and delete contacts, cut-off times, delivery days, closed days, minimum orders and prices')}</div></div>
+    <div class="head-acts"><button type="button" class="btn" data-act="tab" data-v="today">← ${L('오늘로','Today')}</button><button type="button" class="btn btn-primary" data-act="sup-new">＋ ${L('거래처 추가','Add supplier')}</button></div></div>
   <div class="sgrid">${cards}</div>
   <div class="card mt10"><div class="card-h"><h3>💹 ${L('최근 단가 변동','Recent price changes')}</h3><span class="hs">+${state.db.settings.priceAlertPct}% ${L('이상 빨간 경고','or more = red alert')}</span></div><div class="list">${priceRows}</div></div>`;
 }
@@ -1648,6 +1713,8 @@ function renderModal(){
     case 'recv': inner=recvModalHTML(state.ui.recvDraft); wide=true; break;
     case 'msg': inner=msgModalHTML(m); break;
     case 'pick': inner=pickModalHTML(state.ui.pickDraft); wide=true; break;
+    case 'pin': inner=pinModalHTML(); break;
+    case 'event': inner=eventModalHTML(state.ui.eventDraft); wide=true; break;
     case 'settings': inner=settingsModalHTML(); wide=true; break;
     case 'guide': inner=guideModalHTML(); break;
   }
@@ -1851,6 +1918,30 @@ function pickModalHTML(d){
     <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('닫기','Close')}</button></div>`;
 }
 
+/* ---------- owner PIN modal ---------- */
+function pinModalHTML(){
+  return `<div class="m-head"><div><h3>🔐 ${L('사장님 승인 (PIN)','Owner approval (PIN)')}</h3><div class="sub">${L('직원 입력 모드가 켜져 있어요 — 사장님 4자리 PIN을 넣으면 단가·발주 확정·문자가 열려요.','Staff input mode is on — enter the owner 4-digit PIN to unlock prices, order confirmation and SMS.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="banner blue" style="margin-bottom:8px"><span class="grow">${L('승인은 이 화면에서만 유지돼요. 잠시 자리를 비울 때는 [🔒 다시 잠금]을 눌러 주세요.','Approval lasts for this screen only. Use [🔒 Lock again] when you step away.')}</span></div>
+    <label class="field">${L('사장님 PIN (4자리 숫자)','Owner PIN (4 digits)')}<input class="inp" id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="font-size:24px;letter-spacing:.5em;text-align:center;font-weight:800"></label>
+    <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="pin-submit">🔓 ${L('승인','Unlock')}</button></div>`;
+}
+
+/* ---------- group booking modal (advanced option) ---------- */
+function eventModalHTML(d){
+  if(!d) return '';
+  const items=state.db.items.slice().sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+  const rows=items.map(it=>{
+    const v=(d.items && d.items[it.id]!=null)? d.items[it.id] : '';
+    return `<div class="lrow policyrow"><div class="grow"><b>${esc(itemName(it))}</b><div class="sm">${esc(catLabel(it.cat))} · ${L('현재고 ','stock ')}${it.stock}${esc(sellUnitLabel(it))} · ${L('단위 ','unit ')}${esc(orderUnitLabel(it))}</div></div>
+      <input class="inp" data-evtqty="${it.id}" type="number" min="0" step="1" inputmode="numeric" value="${esc(v)}" placeholder="+0" style="width:84px;min-height:34px;text-align:center;font-weight:800" aria-label="${esc(itemName(it))} ${L('추가 수량','extra qty')}">
+    </div>`;
+  }).join('');
+  return `<div class="m-head"><div><h3>🎉 ${L('단체 예약 추가','Add group booking')}</h3><div class="sub">${L('예약일·인원·추가 발주 수량을 넣으면 예약일 전 3일 안에 발주 추천에 자동으로 더해져요','Enter date, guests and extra order quantities — they add to suggestions within 3 days of the booking')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="${L('닫기','close')}">×</button></div>
+    <div class="grid3"><label class="field">${L('예약일','Booking date')}<input class="inp" id="evtDate" type="date" value="${esc(d.date)}"></label><label class="field">${L('인원 (명)','Guests')}<input class="inp" id="evtHead" type="number" min="0" step="1" inputmode="numeric" value="${esc(d.headcount||'')}"></label><label class="field">${L('메모 (예: 회식·단체)','Note (e.g. team dinner)')}<input class="inp" id="evtMemo" value="${esc(d.memo||'')}"></label></div>
+    <div class="m-sec"><b>${L('추가 발주 수량 (발주 단위, 넣을 품목만)','Extra order quantities (order units, only what you need)')}</b><div class="hs" style="margin-bottom:6px">${L('예: 삼겹살 +5kg, 참이슬 +1박스','e.g. pork belly +5kg, soju +1 case')}</div><div class="list" style="max-height:320px;overflow-y:auto">${rows}</div></div>
+    <div class="m-foot"><button type="button" class="btn" data-act="modal-close">${L('취소','Cancel')}</button><button type="button" class="btn btn-primary" data-act="event-save">${L('단체 예약 저장','Save booking')}</button></div>`;
+}
+
 /* ---------- settings modal ---------- */
 function settingsModalHTML(){
   const s=state.db.settings;
@@ -1868,6 +1959,13 @@ function settingsModalHTML(){
     </div>
     <div class="m-sec"><b>${L('경고 기준','Alert thresholds')}</b>
       <div class="grid2"><label class="field">${L('단가 인상 경고 (%)','Price increase alert (%)')}<input class="inp" id="setPriceAlert" type="number" min="0" max="100" step="1" inputmode="numeric" value="${esc(s.priceAlertPct)}"></label><label class="field">${L('소비기한 임박 (일 전)','Expiry warning (days before)')}<input class="inp" id="setExpWarn" type="number" min="0" max="60" step="1" inputmode="numeric" value="${esc(s.expiryWarnDays)}"></label></div>
+    </div>
+    <div class="m-sec" style="border-color:#f3c9ae;background:#fffdf9"><b>${L('고급 옵션 — 필요할 때만 켜세요 (기본 OFF)','Advanced options — turn on only if needed (default OFF)')}</b>
+      <div class="list">
+        <label class="daychk ${s.staffApproval?'on':''}" data-daylab="setStaffApproval" style="align-items:flex-start;padding:8px 10px"><input type="checkbox" id="setStaffApproval" ${s.staffApproval?'checked':''}><span><b>👥 ${L('직원 입력 → 사장 PIN 승인 잠금','Staff input → owner PIN approval lock')}</b><br><span class="hint">${L('켜면 직원은 부족 수량 체크·수량 조정만 하고, 단가·발주 확정·문자는 사장님 4자리 PIN 확인 후에만 열려요.','When on, staff can only check stock and adjust quantities; prices, order confirmation and SMS unlock only with the owner 4-digit PIN.')}</span></span></label>
+        <label class="daychk ${s.groupEvent?'on':''}" data-daylab="setGroupEvent" style="align-items:flex-start;padding:8px 10px"><input type="checkbox" id="setGroupEvent" ${s.groupEvent?'checked':''}><span><b>🎉 ${L('단체 예약 수요 가산','Group booking demand boost')}</b><br><span class="hint">${L('켜면 오늘 탭에 작은 [+ 단체 예약] 카드가 생겨 예약 인원·추가 수량을 그날 발주량에 더해요.','When on, a small [+ Group booking] card appears on Today and adds guest-driven extra quantities to that day’s orders.')}</span></span></label>
+      </div>
+      <label class="field mt8">${L('사장님 PIN (4자리 숫자)','Owner PIN (4 digits)')}<input class="inp" id="setStaffPin" type="text" inputmode="numeric" maxlength="4" value="${esc(s.staffPin)}" style="max-width:160px;text-align:center;letter-spacing:.3em;font-weight:800"><span class="hint">${L('직원 입력 잠금을 켤 때 꼭 4자리 숫자로 바꿔 두세요 (기본 1234).','Change this to your own 4 digits when turning the staff lock on (default 1234).')}</span></label>
     </div>
     <div class="m-sec"><b>${L('백업 · 복원 (중요)','Backup & restore (important)')}</b>
       <div class="row"><button type="button" class="btn btn-soft" data-act="backup-export">💾 ${L('JSON 내보내기','Export JSON')}</button><label class="btn" style="margin:0">📂 ${L('JSON 불러오기','Import JSON')}<input id="setImport" type="file" accept="application/json,.json" style="display:none"></label><span class="hs">${L('마지막 백업: ','Last backup: ')}${s.lastBackupAt? fmtDateISO(s.lastBackupAt):L('없음','never')}</span></div>
@@ -1932,6 +2030,7 @@ ko:[
 <li><b>이 앱이 하지 않는 일</b> — 발주 문자·카톡을 대신 보내거나, 거래처 대금을 결제·수금하지 않아요. 문자 앱을 열고 <b>보내기</b>는 사장님이 직접 눌러요.</li>
 <li><b>기본값 맞추기</b> — ⚙ 설정에서 <b>요일 배수</b>(일~토), <b>단가 인상 경고 %</b>(기본 8%), <b>소비기한 경고 일수</b>(기본 3일)를 정하면 발주 추천과 경고가 그 기준으로 계산돼요.</li>
 <li><b>POS 매출 차감</b> — POS 매출 CSV/엑셀 붙여넣기만으로 <b>주류·음료</b> 재고를 제안·차감해요. 매칭은 품목의 <b>POS 매칭 검색어</b>로 조정하고, 차감은 <b>하루 1회·되돌리기</b> 가능해요.</li>
+<li><b>고급 옵션 (기본 OFF)</b> — ⚙ 설정 안에서 필요할 때만 켜요. ① <b>직원 입력 → 사장 PIN 승인 잠금</b>: 직원은 부족 수량 체크·수량 조정만 하고 단가·발주 확정·문자는 사장님 4자리 PIN 후에만 열려요. ② <b>단체 예약 수요 가산</b>: 오늘 탭의 [+ 단체 예약] 카드에 예약일·인원·추가 수량을 넣으면 그날 발주 추천에 자동으로 더해져요.</li>
 <li><b>정식 구독</b> — 클라우드 동기화로 태블릿·PC·스마트폰이 같은 데이터를 실시간으로 보고, 가게별로 완전히 격리돼요.</li>
 </ul>
 <div class="g-note">이 앱은 대금을 대신 결제·정산하지 않아요. 거래처 대금은 기존 계좌이체·세금계산서 그대로 두고, 앱에는 <b>재고·발주·입고·폐기 기록</b>만 남기세요.</div>`},
@@ -1981,6 +2080,7 @@ The shared module keeps <b>7-day snapshots in IndexedDB</b> and reminds you abou
 <li><b>What this app does not do</b> — It does not send order messages or pay suppliers for you. Open your SMS/chat app, and <b>you</b> press send.</li>
 <li><b>Match your defaults</b> — Set <b>weekday multipliers</b> (Sun–Sat), the <b>price-alert %</b> (default 8%) and <b>expiry warning days</b> (default 3) in ⚙ Settings; suggestions and alerts use them.</li>
 <li><b>POS deduction</b> — Paste a POS sales CSV to deduct <b>liquor and drink</b> stock. Tune matching with each item’s <b>POS search words</b>; applying is <b>once a day and undoable</b>.</li>
+<li><b>Advanced options (default OFF)</b> — Turn them on in ⚙ Settings only when needed. ① <b>Staff input → owner PIN approval lock</b>: staff can only check stock and adjust quantities; prices, order confirmation and SMS unlock only with the owner 4-digit PIN. ② <b>Group booking demand boost</b>: add a booking with date, guests and extra quantities on the Today [+ Group booking] card and they are added to that day’s order suggestions.</li>
 <li><b>Subscription</b> — Cloud sync shares the same data across tablet, PC and phone in real time, fully isolated per shop.</li>
 </ul>
 <div class="g-note">This app does not take payments or settle supplier accounts. Keep paying suppliers the way you already do and use the app for <b>stock, orders, receiving and waste records</b>.</div>`},
@@ -2115,7 +2215,14 @@ function saveSettingsFromDom(){
   s.priceAlertPct=Math.max(0,Math.min(100,numOf(g('setPriceAlert'),s.priceAlertPct)));
   s.expiryWarnDays=Math.max(0,Math.min(60,intOf(g('setExpWarn'),s.expiryWarnDays)));
   ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(k=>{ s['mult'+k]=Math.max(0,Math.min(3,numOf(g('setMult'+k),s['mult'+k]))); });
-  save(); state.ui.modal=null; render(); toast(L('설정을 저장했어요.','Settings saved.'),'ok');
+  const staffEl=document.getElementById('setStaffApproval'), evEl=document.getElementById('setGroupEvent');
+  const wantStaff=!!(staffEl && staffEl.checked), wantEvent=!!(evEl && evEl.checked);
+  const pin=String(g('setStaffPin')||'').replace(/[^0-9]/g,'');
+  if(wantStaff && !/^\d{4}$/.test(pin)){ toast(L('사장님 PIN은 4자리 숫자로 넣어 주세요.','Enter a 4-digit owner PIN.'),'err'); const pe=document.getElementById('setStaffPin'); if(pe) pe.focus(); return; }
+  if(/^\d{4}$/.test(pin)) s.staffPin=pin;
+  s.staffApproval=wantStaff; s.groupEvent=wantEvent;
+  if(!wantStaff) state.ui.ownerUnlocked=false;
+  save(); state.ui.modal=null; render(); toast(L('설정을 저장했어요.'+(wantStaff?' (직원 입력 잠금 ON)':'')+(wantEvent?' (단체 예약 수요 가산 ON)':''),'Settings saved.'+(wantStaff?' (staff lock ON)':'')+(wantEvent?' (group bookings ON)':'')),'ok');
 }
 
 document.addEventListener('click', async function(e){
@@ -2125,6 +2232,9 @@ document.addEventListener('click', async function(e){
   if(act==='overlay-close'){ if(e.target===el) closeModal(); return; }
   if(act==='guide-lb-close'){ if(lb) lb.classList.add('hide'); return; }
   if(act==='guide-shot'){ const img=document.getElementById('gLbImg'), cap=document.getElementById('gLbCap'); if(img){ img.src=el.dataset.src||''; img.alt=el.dataset.cap||''; } if(cap) cap.textContent=el.dataset.cap||''; if(lb) lb.classList.remove('hide'); return; }
+  /* 고급 옵션: 직원 입력 → 사장 PIN 승인 잠금 (켜져 있고 잠긴 상태에서만) */
+  const LOCKED_ACTS=['bundle-copy','bundle-confirm','bundle-sms','item-open','item-new','open-pos','open-sup','settings-open'];
+  if(isStaffLocked() && LOCKED_ACTS.indexOf(act)>=0){ if(act==='bundle-sms') e.preventDefault(); state.ui.modal={type:'pin'}; renderModal(); return; }
   switch(act){
     case 'tab': state.tab=el.dataset.v; state.ui.modal=null; render(); break;
     case 'lang': state.lang=el.dataset.v; try{ localStorage.setItem(LANG_KEY,state.lang); }catch(_){} render(); break;
@@ -2133,6 +2243,34 @@ document.addEventListener('click', async function(e){
     case 'guide-jump': { const sec=document.getElementById(el.dataset.v); if(sec){ sec.open=true; try{ sec.scrollIntoView({block:'start',behavior:'smooth'}); }catch(_){ sec.scrollIntoView(); } } break; }
     case 'settings-open': state.ui.modal={type:'settings'}; renderModal(); break;
     case 'modal-close': closeModal(); break;
+    /* advanced: staff PIN */
+    case 'pin-open': state.ui.modal={type:'pin'}; renderModal(); break;
+    case 'pin-lock': state.ui.ownerUnlocked=false; render(); toast(L('다시 잠갔어요 — 단가·발주 확정·문자가 잠겼어요.','Locked again — prices, order confirmation and SMS are hidden.')); break;
+    case 'pin-submit': {
+      const inp=document.getElementById('pinInput'); const v=String(inp? inp.value:'').replace(/[^0-9]/g,'');
+      if(v===String(state.db.settings.staffPin)){ state.ui.ownerUnlocked=true; state.ui.modal=null; render(); toast(L('사장님 승인 완료 — 단가·발주 확정·문자가 열렸어요.','Owner approved — prices, order confirmation and SMS are unlocked.'),'ok'); }
+      else { toast(L('PIN이 일치하지 않아요.','PIN does not match.'),'err'); if(inp){ inp.value=''; inp.focus(); } }
+      break; }
+    /* optional views */
+    case 'open-pos': state.tab='pos'; render(); break;
+    case 'open-sup': state.tab='suppliers'; render(); break;
+    /* advanced: group booking */
+    case 'event-new': state.ui.eventDraft={ date:addDays(todayYmd(),1), headcount:10, memo:'', items:{} }; state.ui.modal={type:'event'}; renderModal(); break;
+    case 'event-save': {
+      const d=state.ui.eventDraft; if(!d) break;
+      const date=(document.getElementById('evtDate')||{}).value||todayYmd();
+      const head=Math.max(0,intOf((document.getElementById('evtHead')||{}).value,0));
+      const memo=((document.getElementById('evtMemo')||{}).value||'').trim();
+      const items=[];
+      document.querySelectorAll('[data-evtqty]').forEach(inp=>{ const q=Math.max(0, numOf(inp.value,0)); if(q>0) items.push({ itemId: inp.dataset.evtqty, qty: Math.round(q*100)/100 }); });
+      if(!items.length){ toast(L('추가 수량을 넣을 품목을 하나 이상 입력해 주세요.','Enter an extra quantity for at least one item.'),'err'); break; }
+      state.db.events.push(normalizeEvent({ id:uid('evt'), date:date, headcount:head, memo:memo, items:items }));
+      addLog(L('단체 예약 추가 '+date+' '+(memo||''),'Group booking added '+date));
+      save(); state.ui.modal=null; render(); toast(L('단체 예약을 저장했어요 — 예약일 전 3일 안이면 발주 추천에 더해져요.','Booking saved — it adds to suggestions within 3 days of the date.'),'ok'); break; }
+    case 'event-del': {
+      const id=el.dataset.id; const ev=(state.db.events||[]).find(x=>x.id===id); if(!ev) break;
+      if(!window.confirm(L('이 단체 예약을 삭제할까요?','Delete this group booking?'))) break;
+      state.db.events=state.db.events.filter(x=>x.id!==id); save(); render(); toast(L('단체 예약을 삭제했어요.','Booking deleted.')); break; }
 
     /* today */
     case 'go-receive': state.tab='receive'; state.ui.modal=null; render(); break;
