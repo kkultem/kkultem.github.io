@@ -575,8 +575,11 @@
     .faq-item[open] .faq-caret { transform: rotate(180deg); color: var(--indigo-600); }
     .faq-a { padding: 0 15px 15px 49px; font-size: 13.5px; line-height: 1.65; color: var(--ink-3); font-weight: 600; }
 
-    /* 0원 문자 중계 매뉴얼 (진입 카드 + 모달) */
-    .sr-entry { max-width: 760px; margin: 0 auto 12px; }
+    /* 0원 문자 중계 · 통신판매업/PG 매뉴얼 (진입 카드 + 모달) */
+    .sr-entries { max-width: 760px; margin: 0 auto 12px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .sr-entry { min-width: 0; }
+    .sr-entry .sr-card { height: 100%; }
+    @media (min-width: 641px) { .sr-entries { grid-template-columns: 1fr 1fr; } }
     .sr-card { width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 14px 15px; text-align: left; font-family: inherit; cursor: pointer; background: linear-gradient(135deg, #EEF0FF 0%, #FFFFFF 72%); border: 1px solid #C7D2FE; border-radius: 16px; box-shadow: var(--shadow-sm); transition: border-color .2s, box-shadow .2s; }
     .sr-card:hover { border-color: var(--indigo-500); box-shadow: 0 1px 2px rgba(10,13,20,.04), 0 14px 30px -18px rgba(67,56,202,.45); }
     .sr-card:focus-visible { outline: 3px solid rgba(99,102,241,.35); outline-offset: 2px; }
@@ -625,6 +628,28 @@
       .sr-sec { padding: 12px 12px 11px; border-radius: 13px; }
       .sr-steps, .sr-bullets { font-size: 12.5px; }
       .sr-req { padding: 11px 12px; font-size: 13px; }
+    }
+
+    /* 통신판매업 신고 · 온라인 결제(PG) 매뉴얼 */
+    .pg-ways { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .pg-ways .sr-sub { margin: 0; }
+    .pg-ways .sr-sub .sr-opt-lead:last-child { margin-bottom: 0; }
+    @media (min-width: 641px) { .pg-ways { grid-template-columns: 1fr 1fr; } }
+    .pg-ans { display: flex; flex-direction: column; gap: 8px; }
+    .pg-ans-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding: 10px 11px; border-radius: 12px; background: #fff; border: 1px solid var(--line-soft); font-size: 13px; line-height: 1.55; }
+    .pg-ans-k { flex: 0 0 100%; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; color: var(--indigo); }
+    .pg-ans-v { flex: 1 1 170px; min-width: 0; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .pg-ans-v b { font-weight: 800; }
+    .pg-ans-v small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 600; color: var(--ink-4); }
+    .pg-ans-v code { display: inline-block; line-height: 1.5; }
+    .pg-copy { flex: none; margin-left: auto; min-height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid #C7D2FE; background: #EEF0FF; color: var(--indigo); font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+    .pg-copy:hover { background: #E0E7FF; }
+    .pg-copy:focus-visible { outline: 3px solid rgba(99,102,241,.4); outline-offset: 2px; }
+    .pg-copy.is-copied { background: #E6F7F0; border-color: #A7E3C8; color: #047857; }
+    .pg-tip { margin: 0 0 14px; }
+    @media (max-width: 640px) {
+      .pg-ans-row { padding: 9px 10px; font-size: 12.5px; }
+      .pg-copy { min-height: 38px; padding: 0 14px; }
     }
 
     /* 1:1 비공개 게시판 */
@@ -1884,14 +1909,25 @@
 
         <!-- 3) 자주 묻는 질문 -->
         <div class="sup-panel" id="supPanel-faq" data-sup-panel="faq" role="tabpanel" aria-labelledby="supTab-faq" hidden>
-          <div class="sr-entry">
-            <button type="button" class="sr-card" id="relayManualOpen" data-relay-manual-open aria-haspopup="dialog" aria-controls="relayModal">
-              <span class="sr-card-txt">
-                <b data-i18n="relay.cardT">📱 0원 문자 중계 설정·끊김 방지 매뉴얼</b>
-                <small data-i18n="relay.cardD">삼성 One UI 절전 예외 순서 · 「연결 전」일 때 체크리스트 · 아이폰(iOS) 안내</small>
-              </span>
-              <span class="sr-card-go"><span data-i18n="relay.cardGo">매뉴얼 열기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </button>
+          <div class="sr-entries">
+            <div class="sr-entry">
+              <button type="button" class="sr-card" id="relayManualOpen" data-relay-manual-open aria-haspopup="dialog" aria-controls="relayModal">
+                <span class="sr-card-txt">
+                  <b data-i18n="relay.cardT">📱 0원 문자 중계 설정·끊김 방지 매뉴얼</b>
+                  <small data-i18n="relay.cardD">삼성 One UI 절전 예외 순서 · 「연결 전」일 때 체크리스트 · 아이폰(iOS) 안내</small>
+                </span>
+                <span class="sr-card-go"><span data-i18n="relay.cardGo">매뉴얼 열기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </button>
+            </div>
+            <div class="sr-entry">
+              <button type="button" class="sr-card" id="pgManualOpen" data-pg-manual-open aria-haspopup="dialog" aria-controls="pgModal">
+                <span class="sr-card-txt">
+                  <b data-i18n="pg.cardT">💳 통신판매업 신고 · 온라인 결제(PG) 초간단 매뉴얼</b>
+                  <small data-i18n="pg.cardD">신고 대상 확인 · 정부24 신고 방법 · 준비 서류 2장 · 헷갈리는 칸 복붙 답안 · PG 연결</small>
+                </span>
+                <span class="sr-card-go"><span data-i18n="pg.cardGo">매뉴얼 열기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </button>
+            </div>
           </div>
           <div class="faq-list">
             <details class="faq-item">
@@ -2225,6 +2261,43 @@
 
       <p class="sr-note" data-i18n="relay.foot">이 매뉴얼은 삼성 One UI 기준으로 확인했어요 · 기종과 안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
       <button type="button" class="btn btn-primary sr-close-btn" id="relayCloseBtn" data-relay-close data-i18n="relay.close">닫기</button>
+    </div>
+  </div>
+
+  <!-- ============ 통신판매업 신고 · 온라인 결제(PG) 초간단 매뉴얼 모달 ============ -->
+  <div class="pq-modal" id="pgModal" hidden>
+    <div class="pq-modal-back" data-pg-close></div>
+    <div class="pq-dialog sr-dialog pg-dialog" role="dialog" aria-modal="true" aria-labelledby="pgTitle">
+      <button type="button" class="pq-close" id="pgClose" aria-label="닫기" data-i18n-aria="pg.closeAria" data-pg-close>×</button>
+      <p class="pq-dialog-eyebrow" data-i18n="pg.eyebrow">PAYMENT SETUP GUIDE</p>
+      <h3 id="pgTitle" data-i18n="pg.title">💳 통신판매업 신고 · 온라인 결제(PG) 초간단 매뉴얼</h3>
+      <p class="sr-lead" data-i18n-html="pg.lead">온라인 카드결제(PG) 링크로 손님 결제를 받으려면 <b>통신판매업 신고</b>가 필요해요. 아래 순서대로만 따라 하면 돼요.</p>
+      <div class="sr-call" role="note" data-i18n-html="pg.target"><b>신고 대상 확인:</b> 계좌이체·현장 카드 단말기로만 받으면 <b>신고 불필요!</b> 온라인 카드결제(PG) 링크로 결제받을 때만 진행하세요.</div>
+
+      <section class="sr-sec">
+        <h4 data-i18n="pg.s1t">① 신고 방법</h4>
+        <div data-i18n-html="pg.s1b"><div class="pg-ways"><div class="sr-sub"><h4>👤 1인 사업자</h4><p class="sr-opt-lead"><b>정부24(gov.kr) 온라인</b> — 정부24에서 <b>통신판매업 신고</b>를 검색해 신청하면 돼요. 약 10분이면 끝나요.</p></div><div class="sr-sub"><h4>👥 공동사업자</h4><p class="sr-opt-lead">사업장 관할 <b>시·구청 방문</b></p><ul class="sr-bullets"><li><b>전원 방문:</b> 실물 신분증 + 사업자등록증 사본</li><li><b>1명만 방문:</b> 미방문 대표의 인감도장 · 인감증명서 · 위임장</li></ul></div></div></div>
+      </section>
+
+      <section class="sr-sec">
+        <h4 data-i18n="pg.s2t">② 준비 서류 2장</h4>
+        <div data-i18n-html="pg.s2b"><ol class="sr-steps"><li><b>사업자등록증 사본</b></li><li><b>구매안전서비스 이용확인증</b> — 학원 수강료·예약·서비스처럼 <b>택배가 없는 비실물 서비스</b>는 <b>구매안전서비스 비적용 대상 확인서</b>로 대체!</li></ol></div>
+      </section>
+
+      <section class="sr-sec">
+        <h4 data-i18n="pg.s3t">③ 헷갈리는 칸 — 복붙 답안</h4>
+        <div data-i18n-html="pg.s3b"><div class="pg-ans"><div class="pg-ans-row"><span class="pg-ans-k">취급 품목</span><span class="pg-ans-v">교육서비스<small>업종별 서비스명</small></span><button type="button" class="pg-copy" data-pg-copy="교육서비스">복사</button></div><div class="pg-ans-row"><span class="pg-ans-k">인터넷 도메인</span><span class="pg-ans-v">스튜디오에서 발급된 <b>전용 앱 링크</b>를 그대로 붙여넣으세요.</span></div><div class="pg-ans-row"><span class="pg-ans-k">호스트서버 소재지</span><span class="pg-ans-v"><code>Vercel Inc., 201 Mission St FL 3, San Francisco, CA 94105, USA</code></span><button type="button" class="pg-copy" data-pg-copy="Vercel Inc., 201 Mission St FL 3, San Francisco, CA 94105, USA">복사</button></div></div><p class="sr-foot">정부24 온라인에서 국내 주소만 검색될 때는 관할 구청에 1회 문의하거나 방문 신고하세요.</p></div>
+      </section>
+
+      <section class="sr-sec">
+        <h4 data-i18n="pg.s4t">④ 완료 후 PG 연결</h4>
+        <div data-i18n-html="pg.s4b"><ol class="sr-steps"><li><b>신고 처리</b> — 약 3영업일 걸려요.</li><li><b>등록면허세 납부</b> → <b>신고증 발급</b></li><li><b>PG 신청</b> — 토스페이먼츠·포트원 등에 신청할 때 신고증을 함께 업로드하세요.</li><li><b>연동 키 전달</b> — 받은 연동 키를 운영팀에 주시면 연결해 드려요!</li></ol></div>
+      </section>
+
+      <div class="sr-call pg-tip" role="note" data-i18n-html="pg.tip"><b>💡 팁:</b> <b>0원 문자 중계</b> 앱이나 기술 설명은 통신판매업과 무관하니 적거나 설명하실 필요 없어요.</div>
+
+      <p class="sr-note" data-i18n="pg.foot">일반 안내예요 · 세부 요건과 처리 기간은 관할 구청·정부24 안내에 따라 달라질 수 있어요.</p>
+      <button type="button" class="btn btn-primary sr-close-btn" id="pgCloseBtn" data-pg-close data-i18n="pg.close">닫기</button>
     </div>
   </div>
 
@@ -2629,6 +2702,22 @@
         'relay.sec3ul': '<li>애플 보안 정책상 아이폰은 백그라운드에서 앱이 무인으로 문자를 자동 발송할 수 없어요. 그래서 <b>무인 0원 중계는 안드로이드 폰(또는 매장 공기계 1대) 전용</b>이에요.</li><li>아이폰에서도 앱 안 <b>1탭 문자 보내기(sms:)</b>는 그대로 정상 사용할 수 있어요 — 버튼을 누르면 아이폰 메시지 앱으로 넘어가고, <b>[전송]</b>만 누르면 발송돼요.</li><li>매장에 안드로이드 폰이 1대 있으면, 충전기를 꽂아 두고 0원 무인 중계 전용 폰으로 쓸 수 있어요 — 공기계뿐 아니라 사장님 본인 폰·직원 폰도 좋아요.</li>',
         'relay.foot': '이 매뉴얼은 삼성 One UI 기준으로 확인했어요 · 기종과 안드로이드 버전에 따라 메뉴 이름이 조금 다를 수 있어요.',
         'relay.close': '닫기', 'relay.closeAria': '닫기',
+        'pg.cardT': '💳 통신판매업 신고 · 온라인 결제(PG) 초간단 매뉴얼', 'pg.cardD': '신고 대상 확인 · 정부24 신고 방법 · 준비 서류 2장 · 헷갈리는 칸 복붙 답안 · PG 연결', 'pg.cardGo': '매뉴얼 열기',
+        'pg.eyebrow': 'PAYMENT SETUP GUIDE',
+        'pg.title': '💳 통신판매업 신고 · 온라인 결제(PG) 초간단 매뉴얼',
+        'pg.lead': '온라인 카드결제(PG) 링크로 손님 결제를 받으려면 <b>통신판매업 신고</b>가 필요해요. 아래 순서대로만 따라 하면 돼요.',
+        'pg.target': '<b>신고 대상 확인:</b> 계좌이체·현장 카드 단말기로만 받으면 <b>신고 불필요!</b> 온라인 카드결제(PG) 링크로 결제받을 때만 진행하세요.',
+        'pg.s1t': '① 신고 방법',
+        'pg.s1b': '<div class="pg-ways"><div class="sr-sub"><h4>👤 1인 사업자</h4><p class="sr-opt-lead"><b>정부24(gov.kr) 온라인</b> — 정부24에서 <b>통신판매업 신고</b>를 검색해 신청하면 돼요. 약 10분이면 끝나요.</p></div><div class="sr-sub"><h4>👥 공동사업자</h4><p class="sr-opt-lead">사업장 관할 <b>시·구청 방문</b></p><ul class="sr-bullets"><li><b>전원 방문:</b> 실물 신분증 + 사업자등록증 사본</li><li><b>1명만 방문:</b> 미방문 대표의 인감도장 · 인감증명서 · 위임장</li></ul></div></div>',
+        'pg.s2t': '② 준비 서류 2장',
+        'pg.s2b': '<ol class="sr-steps"><li><b>사업자등록증 사본</b></li><li><b>구매안전서비스 이용확인증</b> — 학원 수강료·예약·서비스처럼 <b>택배가 없는 비실물 서비스</b>는 <b>구매안전서비스 비적용 대상 확인서</b>로 대체!</li></ol>',
+        'pg.s3t': '③ 헷갈리는 칸 — 복붙 답안',
+        'pg.s3b': '<div class="pg-ans"><div class="pg-ans-row"><span class="pg-ans-k">취급 품목</span><span class="pg-ans-v">교육서비스<small>업종별 서비스명</small></span><button type="button" class="pg-copy" data-pg-copy="교육서비스">복사</button></div><div class="pg-ans-row"><span class="pg-ans-k">인터넷 도메인</span><span class="pg-ans-v">스튜디오에서 발급된 <b>전용 앱 링크</b>를 그대로 붙여넣으세요.</span></div><div class="pg-ans-row"><span class="pg-ans-k">호스트서버 소재지</span><span class="pg-ans-v"><code>Vercel Inc., 201 Mission St FL 3, San Francisco, CA 94105, USA</code></span><button type="button" class="pg-copy" data-pg-copy="Vercel Inc., 201 Mission St FL 3, San Francisco, CA 94105, USA">복사</button></div></div><p class="sr-foot">정부24 온라인에서 국내 주소만 검색될 때는 관할 구청에 1회 문의하거나 방문 신고하세요.</p>',
+        'pg.s4t': '④ 완료 후 PG 연결',
+        'pg.s4b': '<ol class="sr-steps"><li><b>신고 처리</b> — 약 3영업일 걸려요.</li><li><b>등록면허세 납부</b> → <b>신고증 발급</b></li><li><b>PG 신청</b> — 토스페이먼츠·포트원 등에 신청할 때 신고증을 함께 업로드하세요.</li><li><b>연동 키 전달</b> — 받은 연동 키를 운영팀에 주시면 연결해 드려요!</li></ol>',
+        'pg.tip': '<b>💡 팁:</b> <b>0원 문자 중계</b> 앱이나 기술 설명은 통신판매업과 무관하니 적거나 설명하실 필요 없어요.',
+        'pg.foot': '일반 안내예요 · 세부 요건과 처리 기간은 관할 구청·정부24 안내에 따라 달라질 수 있어요.',
+        'pg.close': '닫기', 'pg.closeAria': '닫기', 'pg.copied': '복사됨 ✓',
         'sup.boardPolicy': '작성자·운영자만 본문 열람 · 목록엔 제목·작성일·답변 상태만.',
         'sup.pqTitle': '제목', 'sup.pqTitleP': '예) 요금 결제 문의드립니다', 'sup.pqName': '이름 · 상호 (선택)', 'sup.pqEmail': '이메일 (선택)',
         'sup.pqPin': '조회 비밀번호 (숫자 4~6자리)', 'sup.pqMessage': '내용', 'sup.pqMessageP': '비공개로 문의할 내용을 적어 주세요.',
@@ -2873,6 +2962,22 @@
         'relay.sec3ul': '<li>Because of Apple’s security policy, an iPhone cannot send texts automatically in the background. So <b>unattended free relay is Android-only (or one spare Android phone at your shop)</b>.</li><li>On iPhone, the in-app <b>one-tap Send SMS (sms:)</b> button works just the same — it opens the iPhone Messages app, and you just tap <b>Send</b>.</li><li>If you have one spare Android phone at the shop, keep it on the charger and use it as the dedicated free relay phone — a personal or staff phone works too.</li>',
         'relay.foot': 'This guide was verified on Samsung One UI · Menu names may differ slightly by phone model and Android version.',
         'relay.close': 'Close', 'relay.closeAria': 'Close',
+        'pg.cardT': '💳 Online Payment Setup (Global)', 'pg.cardD': 'Connect your own payment provider (Stripe or your local PG) · what you need · 4 quick steps', 'pg.cardGo': 'Open the guide',
+        'pg.eyebrow': 'PAYMENT SETUP GUIDE',
+        'pg.title': '💳 Online Payment Setup (Global)',
+        'pg.lead': 'Taking card payments online? Connect your own payment provider — Stripe or your local PG — and we link it to your Studio app. Payments go straight to your account; the Studio never holds your money.',
+        'pg.target': '<b>Before you start:</b> you need an active business account with a payment provider (for example Stripe, or a local provider in your country) and your payout bank account ready.',
+        'pg.s1t': '① Create your payment provider account',
+        'pg.s1b': '<ol class="sr-steps"><li><b>Sign up</b> with Stripe or your local payment provider.</li><li><b>Complete the business verification</b> the provider asks for.</li><li><b>Add your payout bank account</b> so payments land with you.</li></ol>',
+        'pg.s2t': '② Get your connection keys',
+        'pg.s2b': '<ol class="sr-steps"><li>Open your provider dashboard → <b>Developers / API keys</b>.</li><li>Copy your <b>publishable key</b> and <b>secret key</b> (or create a payment link).</li></ol>',
+        'pg.s3t': '③ Send the keys to the Studio team',
+        'pg.s3b': '<ol class="sr-steps"><li>Post them on the <b>Private 1:1 Board</b> or email <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>.</li><li>We connect the keys to your app and confirm when it is live.</li></ol>',
+        'pg.s4t': '④ Make one test payment',
+        'pg.s4b': '<ol class="sr-steps"><li>Open your payment link in your app and pay a small amount to yourself.</li><li>Once it shows in your provider dashboard, you are ready to take payments.</li></ol>',
+        'pg.tip': '<b>Good to know:</b> business registration and online-sales reporting rules differ by country — check with your local authority or your payment provider. This guide is general information, not legal advice.',
+        'pg.foot': 'Setup time and fees depend on your payment provider · Card data is handled by your provider, never by the Studio.',
+        'pg.close': 'Close', 'pg.closeAria': 'Close', 'pg.copied': 'Copied',
         'sup.boardPolicy': 'Only you and the operator can read the message · list shows title, date and status only.',
         'sup.pqTitle': 'Title', 'sup.pqTitleP': 'e.g. Question about billing', 'sup.pqName': 'Name / Shop (optional)', 'sup.pqEmail': 'Email (optional)',
         'sup.pqPin': 'Viewing password (4–6 digits)', 'sup.pqMessage': 'Message', 'sup.pqMessageP': 'Write your private message here.',
@@ -4535,6 +4640,7 @@
       if ($('pqModal') && !$('pqModal').hidden) return;
       if ($('cancelModal') && !$('cancelModal').hidden) return;
       if ($('vgModal') && !$('vgModal').hidden) return;
+      if ($('pgModal') && !$('pgModal').hidden) return;
       document.body.style.overflow = '';
     }
 
@@ -4547,6 +4653,79 @@
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !modal.hidden) closeRelayManual();
+      });
+    }
+
+    /* ---------- 통신판매업 신고 · 온라인 결제(PG) 초간단 매뉴얼 모달 ---------- */
+    function openPgManual() {
+      var modal = $('pgModal');
+      if (!modal) return;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePgManual() {
+      var modal = $('pgModal');
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if ($('relayModal') && !$('relayModal').hidden) return;
+      if ($('myModal') && !$('myModal').hidden) return;
+      if ($('authModal') && !$('authModal').hidden) return;
+      if ($('pqModal') && !$('pqModal').hidden) return;
+      if ($('cancelModal') && !$('cancelModal').hidden) return;
+      if ($('vgModal') && !$('vgModal').hidden) return;
+      document.body.style.overflow = '';
+    }
+
+    function pgCopyFallback(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function pgCopyText(text, done) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(pgCopyFallback(text)); });
+      } else {
+        done(pgCopyFallback(text));
+      }
+    }
+
+    function initPgManual() {
+      var modal = $('pgModal');
+      if (!modal) return;
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-pg-manual-open]')) { e.preventDefault(); openPgManual(); return; }
+        if (!modal.hidden && e.target.closest('[data-pg-close]')) { closePgManual(); return; }
+        var copyBtn = e.target.closest('[data-pg-copy]');
+        if (copyBtn) {
+          e.preventDefault();
+          var text = copyBtn.getAttribute('data-pg-copy') || '';
+          if (!text) return;
+          pgCopyText(text, function (ok) {
+            if (!ok) return;
+            if (!copyBtn.getAttribute('data-pg-orig')) copyBtn.setAttribute('data-pg-orig', copyBtn.textContent);
+            copyBtn.classList.add('is-copied');
+            copyBtn.textContent = t('pg.copied');
+            clearTimeout(copyBtn._pgT);
+            copyBtn._pgT = setTimeout(function () {
+              copyBtn.classList.remove('is-copied');
+              copyBtn.textContent = copyBtn.getAttribute('data-pg-orig') || '';
+            }, 1600);
+          });
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closePgManual();
       });
     }
 
@@ -6409,6 +6588,7 @@
       initTabs();
       initSupport();
       initRelayManual();
+      initPgManual();
       initAppDetail();
       initChat();
       initLiveChat();
