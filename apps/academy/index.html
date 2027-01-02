@@ -2874,7 +2874,7 @@
   .ord-danger-btn { background: #b93a35 !important; color: #fffafb !important; }
 
   /* ══════════════════════════════════════════════════════════════════
-     v6 — 첫 화면 초간단 숫자 2알약(미등원·미납) · 학원폰 중계 끊김 1줄 경고 · 체험 모드 안내 1줄
+     v6 — 첫 화면 초간단 숫자 2알약(미등원·미납) · 학원폰 중계 끊김 1줄 경고 · 데모 모드 안내 1줄
      ══════════════════════════════════════════════════════════════════ */
   #appWrap .demo-banner {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -3033,9 +3033,9 @@
 </div>
 
 <div class="wrap hidden" id="appWrap">
-  <!-- 체험(샘플 데모) 모드 안내 1줄 — /app?demo=1 일 때만 보인다 -->
+  <!-- 데모(샘플 데모) 모드 안내 1줄 — /app?demo=1 일 때만 보인다 -->
   <div id="demoBanner" class="demo-banner hidden" role="note">
-    <span class="demo-banner-text">체험 모드 · 변경 내용은 저장되지 않습니다</span>
+    <span class="demo-banner-text">데모 모드 · 변경 내용은 저장되지 않습니다</span>
     <button type="button" class="demo-banner-reset" id="demoResetBtn">처음으로</button>
   </div>
   <header class="header" id="appHeader">
@@ -4181,13 +4181,13 @@
 <script>
 (() => {
   /* =====================================================================
-     체험(샘플 데모) 모드 — /app?demo=1
-     - 로그인 PIN 없이 바로 체험 · 모든 데이터는 이 브라우저 메모리 안의 가짜 데이터
+     데모(샘플 데모) 모드 — /app?demo=1
+     - 로그인 PIN 없이 바로 데모 · 모든 데이터는 이 브라우저 메모리 안의 가짜 데이터
      - 서버(/api) 읽기·쓰기 · 문자 발송 완전 차단 (실데이터·실문자 0건)
-     - 화면 문구의 학원 이름·전화번호는 체험용 이름으로 바꿔 실제 학원 정보를 드러내지 않는다
+     - 화면 문구의 학원 이름·전화번호는 데모용 이름으로 바꿔 실제 학원 정보를 드러내지 않는다
      ===================================================================== */
   const DEMO_MODE = (() => { try { return new URLSearchParams(location.search).get("demo") === "1"; } catch (e) { return false; } })();
-  const DEMO_SMS_BLOCK_MSG = "체험 모드에서는 문자가 실제 발송되지 않습니다";
+  const DEMO_SMS_BLOCK_MSG = "데모 모드에서는 문자가 실제 발송되지 않습니다";
   /* ── 모든 안내 문자 끝에 삭제 불가로 고정되는 꼬리말 (A안) ── */
   const SMS_FOOTER = "발송: 만능실장";
   function smsWithFooter(text) {
@@ -4218,7 +4218,7 @@
   let ACADEMY = "", BRAND = "", ACADEMY_SHORT = "", ACADEMY_ORDER = "", ACADEMY_PHONE = "", ADMIN_PIN = "", BILLING_GREETING = "";
   function applyAcademySettings() {
     if (DEMO_MODE) {
-      ACADEMY = "샘플 학원 (체험용)"; BRAND = "샘플학원"; ACADEMY_SHORT = "샘플학원"; ACADEMY_ORDER = "샘플학원";
+      ACADEMY = "샘플 학원 (데모용)"; BRAND = "샘플학원"; ACADEMY_SHORT = "샘플학원"; ACADEMY_ORDER = "샘플학원";
       ACADEMY_PHONE = "010-0000-0000"; ADMIN_PIN = "0000";
     } else {
       const name = String(ACADEMY_SETTINGS.name || "").trim() || DEFAULT_ACADEMY_NAME;
@@ -4245,14 +4245,14 @@
       if (note) note.placeholder = ACADEMY_PHONE ? `예: 등·하원 및 보강 문의는 학원폰(${ACADEMY_PHONE})으로 편하게 연락 주세요.` : "예: 등·하원 및 보강 문의는 학원 연락처로 편하게 연락 주세요.";
     } catch (e) {}
   }
-  /* 체험 모드 안전망: /api 로 나가는 어떤 요청도 네트워크로 보내지 않는다 (실데이터·실문자 0건) */
+  /* 데모 모드 안전망: /api 로 나가는 어떤 요청도 네트워크로 보내지 않는다 (실데이터·실문자 0건) */
   if (DEMO_MODE) {
     try {
       const demoNativeFetch = window.fetch ? window.fetch.bind(window) : null;
       window.fetch = (input, init) => {
         const demoUrl = typeof input === "string" ? input : ((input && input.url) || "");
         if (demoUrl.indexOf("/api/") !== -1) {
-          return Promise.resolve(new Response(JSON.stringify({ ok: false, error: { code: "DEMO_MODE", message: "체험 모드에서는 서버에 연결하지 않습니다." } }), { status: 200, headers: { "Content-Type": "application/json" } }));
+          return Promise.resolve(new Response(JSON.stringify({ ok: false, error: { code: "DEMO_MODE", message: "데모 모드에서는 서버에 연결하지 않습니다." } }), { status: 200, headers: { "Content-Type": "application/json" } }));
         }
         if (demoNativeFetch) return demoNativeFetch(input, init);
         return Promise.reject(new Error("fetch unavailable"));
@@ -4325,11 +4325,11 @@
     schedulePush();
   }
   function saveStateCache() {
-    if (DEMO_MODE) return; /* 체험 모드: 실제 기기 캐시(localStorage)를 건드리지 않는다 */
+    if (DEMO_MODE) return; /* 데모 모드: 실제 기기 캐시(localStorage)를 건드리지 않는다 */
     try { LS.setItem(STATE_CACHE_KEY, JSON.stringify(store.data)); } catch (e) {}
   }
   function loadStateCache() {
-    if (DEMO_MODE) return; /* 체험 모드: 실제 캐시를 읽지 않는다 — 가짜 데이터만 사용 */
+    if (DEMO_MODE) return; /* 데모 모드: 실제 캐시를 읽지 않는다 — 가짜 데이터만 사용 */
     try {
       const raw = LS.getItem(STATE_CACHE_KEY);
       if (!raw) return;
@@ -4371,7 +4371,7 @@
   function updateSyncStatus(state) {
     const el = document.getElementById("stateSyncLine");
     if (!el) return;
-    if (DEMO_MODE) { el.textContent = "체험 모드 · 변경 내용은 저장되지 않습니다"; el.className = "sync-line"; return; }
+    if (DEMO_MODE) { el.textContent = "데모 모드 · 변경 내용은 저장되지 않습니다"; el.className = "sync-line"; return; }
     const t = timeStr();
     if (state === "loading") { el.textContent = "불러오는 중…"; el.className = "sync-line"; return; }
     el.textContent = "이 기기에 저장됨 · " + t;
@@ -5055,7 +5055,7 @@
   }
 
   function postSmsQueue(payload) {
-    if (DEMO_MODE) { /* 체험 모드: 문자 발송 대기열에 올리지 않는다 */
+    if (DEMO_MODE) { /* 데모 모드: 문자 발송 대기열에 올리지 않는다 */
       showSyncNotice(DEMO_SMS_BLOCK_MSG, false);
       const demoErr = new Error("DEMO_BLOCKED");
       demoErr.code = "DEMO_BLOCKED";
@@ -5073,7 +5073,7 @@
     if (!opts) return Promise.reject(new Error("NO_PHONE"));
     const phone = digitsOnly(opts.to);
     if (!phone) return Promise.reject(new Error("NO_PHONE"));
-    if (DEMO_MODE) { /* 체험 모드: 문자 대기열에 올리지 않는다 */
+    if (DEMO_MODE) { /* 데모 모드: 문자 대기열에 올리지 않는다 */
       showSyncNotice(DEMO_SMS_BLOCK_MSG, false);
       const demoErr = new Error("DEMO_BLOCKED");
       demoErr.code = "DEMO_BLOCKED";
@@ -6409,7 +6409,7 @@
     return set;
   }
 
-  /* 오늘 요일 키 — 체험 모드에서는 일요일에도 가짜 학생이 보이도록 mon 으로 대신한다 */
+  /* 오늘 요일 키 — 데모 모드에서는 일요일에도 가짜 학생이 보이도록 mon 으로 대신한다 */
   function lateDayKeyNow(p) {
     if (p.dow === 0 && DEMO_MODE) return "mon";
     return KST_DAY_KEYS[p.dow] || "";
@@ -6581,7 +6581,7 @@
       if (phone) sendable.push({ it: it, phone: phone });
       else noPhone++;
     });
-    if (DEMO_MODE) { /* 체험 모드: 실제 /api 호출 없이 보낸 것으로만 표시 */
+    if (DEMO_MODE) { /* 데모 모드: 실제 /api 호출 없이 보낸 것으로만 표시 */
       sendable.forEach(x => { lateSentLocal[x.it.id] = ymd; delete lateCheckedIds[x.it.id]; });
       renderLateAbsentModal();
       lateSetMsg(DEMO_SMS_BLOCK_MSG);
@@ -6961,8 +6961,8 @@
     }
     const smsText = smsWithFooter(`${ACADEMY_SHORT} 출결 AI 비서입니다. ${student.name} 학생 ${label} 완료하였습니다. (${t})`);
     const seq = ++attendanceRelaySeq;
-    if (DEMO_MODE) { /* 체험 모드: 문자 대기열에 올리지 않는다 */
-      attendanceRelayFeedback(entry.id, "체험 모드 · 문자가 실제 발송되지 않습니다", false);
+    if (DEMO_MODE) { /* 데모 모드: 문자 대기열에 올리지 않는다 */
+      attendanceRelayFeedback(entry.id, "데모 모드 · 문자가 실제 발송되지 않습니다", false);
       return;
     }
     attendanceRelayFeedback(entry.id, `📱 학원폰(${ACADEMY_PHONE}) 발송 요청 중…`, false);
@@ -7681,7 +7681,7 @@
                 return;
               }
               if (err && err.code === "DEMO_BLOCKED") {
-                setRelayRowMsg(endRow, "체험 모드 · 문자가 실제 발송되지 않습니다", false);
+                setRelayRowMsg(endRow, "데모 모드 · 문자가 실제 발송되지 않습니다", false);
                 return;
               }
               const msg = relayFailureNotice(false);
@@ -8435,7 +8435,7 @@
                 return;
               }
               if (err && err.code === "DEMO_BLOCKED") {
-                setRelayRowMsg(findBookRow() || rowNow, "체험 모드 · 문자가 실제 발송되지 않습니다", false);
+                setRelayRowMsg(findBookRow() || rowNow, "데모 모드 · 문자가 실제 발송되지 않습니다", false);
                 return;
               }
               const msg = relayFailureNotice();
@@ -12058,7 +12058,7 @@
     lockScreen.classList.remove("hidden");
   }
   function lockApp() {
-    if (DEMO_MODE) { showSyncNotice("체험 모드에서는 잠그지 않습니다. 처음부터 다시 보려면 [처음으로]를 누르세요.", false); return; }
+    if (DEMO_MODE) { showSyncNotice("데모 모드에서는 잠그지 않습니다. 처음부터 다시 보려면 [처음으로]를 누르세요.", false); return; }
     if (!ADMIN_PIN) { showSyncNotice("먼저 [⚙ 설정]에서 잠금 비밀번호(숫자 4자리)를 정해 주세요.", false); return; }
     try { LS.removeItem(APP_AUTH_KEY); } catch (e) {}
     /* 학생용 모드 · 관리자 인증 해제 */
@@ -12190,8 +12190,8 @@
   }
 
   /* =====================================================================
-     체험(샘플 데모) 모드 — /app?demo=1
-     1) 정적 문구·잠금 화면의 실제 학원 이름을 체험용 이름으로 바꾸고 잠금 화면을 없엠
+     데모(샘플 데모) 모드 — /app?demo=1
+     1) 정적 문구·잠금 화면의 실제 학원 이름을 데모용 이름으로 바꾸고 잠금 화면을 없엠
      2) 브라우저 메모리에만 있는 가짜 데이터 12명(초·중·고) · 예약자 2명 · 미납 2명 · 미등원 1명
      3) PIN 없이 관리자 첫 화면으로 바로 시작 (서버 요청·문자 발송은 DEMO_MODE 로 막혀 있다)
      ===================================================================== */
@@ -12284,7 +12284,7 @@
       }
     });
 
-    /* v7 — 미등원 체크·선택 발송 체험용 가짜 학생 3명 (지금 KST 시각 기준 수업 시작 0~+40분 사이)
+    /* v7 — 미등원 체크·선택 발송 데모용 가짜 학생 3명 (지금 KST 시각 기준 수업 시작 0~+40분 사이)
        한지우(+6분) · 서준호(+22분 · 이미 발송됨 배지) · 김도현(+37분) — 수강료는 완납 처리 */
     (function addDemoLateStudents() {
       const dp = kstNowParts();
@@ -12334,10 +12334,10 @@
   }
 
   function startDemoMode() {
-    /* 1) 정적 문구 → 체험용 이름 (실제 학원 이름·전화번호를 숨김) + 잠금 화면 제거 */
+    /* 1) 정적 문구 → 데모용 이름 (실제 학원 이름·전화번호를 숨김) + 잠금 화면 제거 */
     try { document.title = `${ACADEMY} · 학원 관리`; } catch (e) {}
     const md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", `${ACADEMY} 출결·수강료·교재비·원생 관리 앱 (체험용)`);
+    if (md) md.setAttribute("content", `${ACADEMY} 출결·수강료·교재비·원생 관리 앱 (데모용)`);
     const apt = document.querySelector('meta[name="apple-mobile-web-app-title"]');
     if (apt) apt.setAttribute("content", "샘플 학원");
     demoScrubDom(document.body);
@@ -12362,7 +12362,7 @@
      ⚙ 학원 설정 · ? 사용 가이드 · 📲 홈 화면에 추가
      ===================================================================== */
   function openAcademySettings() {
-    if (DEMO_MODE) { showSyncNotice("체험 모드에서는 설정을 저장하지 않습니다.", false); return; }
+    if (DEMO_MODE) { showSyncNotice("데모 모드에서는 설정을 저장하지 않습니다.", false); return; }
     document.getElementById("acadSetName").value = ACADEMY_SETTINGS.name || "";
     document.getElementById("acadSetPhone").value = ACADEMY_SETTINGS.phone || "";
     document.getElementById("acadSetPin").value = ACADEMY_SETTINGS.pin || "";
@@ -12981,7 +12981,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     체험 모드 교재발주 — 서버(/api/state?route=books) 대신 브라우저 메모리 안에서만
+     데모 모드 교재발주 — 서버(/api/state?route=books) 대신 브라우저 메모리 안에서만
      동작하는 가짜 발주 저장소 (샘플출판사 → 개념원리 · RPM)
      · 실데이터 읽기·쓰기 0건 · 문자 발송 0건
      ══════════════════════════════════════════════════════════════════ */
@@ -14175,7 +14175,7 @@
     /* 비상용 — 내 폰 문자 앱으로 열기 (sms: 는 사용자 손가락(제스처) 안에서 바로 호출) + 발주 확정 */
     if (ownBtn) ownBtn.onclick = () => {
       if (busy) return;
-      if (DEMO_MODE) { showSyncNotice(DEMO_SMS_BLOCK_MSG, false); return; } /* 체험 모드: 실제 문자 앱 열기·발주 확정 없음 */
+      if (DEMO_MODE) { showSyncNotice(DEMO_SMS_BLOCK_MSG, false); return; } /* 데모 모드: 실제 문자 앱 열기·발주 확정 없음 */
       const text = String(ta.value || "").trim();
       if (!text) { msgEl.textContent = "보낼 문구가 비어 있어요."; ta.focus(); return; }
       setBusy(true);
@@ -14188,7 +14188,7 @@
     };
     sendBtn.onclick = async () => {
       if (busy) return;
-      if (DEMO_MODE) { /* 체험 모드: 확인창·대기열 등록 없이 안내 토스트만 */
+      if (DEMO_MODE) { /* 데모 모드: 확인창·대기열 등록 없이 안내 토스트만 */
         showSyncNotice(DEMO_SMS_BLOCK_MSG, false);
         return;
       }
@@ -14537,7 +14537,7 @@
     });
   }
 
-  /* PWA: 서비스 워커 등록 (앱 껍데기 오프라인 캐시 · 설치 지원) — 체험 모드에서는 등록하지 않는다 */
+  /* PWA: 서비스 워커 등록 (앱 껍데기 오프라인 캐시 · 설치 지원) — 데모 모드에서는 등록하지 않는다 */
   if ("serviceWorker" in navigator && !DEMO_MODE) {
     window.addEventListener("load", () => {
       try { navigator.serviceWorker.register("/sw.js").catch(() => {}); } catch (e) {}
