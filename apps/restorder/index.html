@@ -421,6 +421,7 @@ textarea.inp{resize:vertical;line-height:1.5}
 </style>
 </head>
 <body>
+<script src="../shared/studio-gate.js"></script>
 <script>
 /* ============================================================
    ?demo=1 체험 모드 — 샘플 데이터만 메모리에 두고
@@ -2846,6 +2847,15 @@ document.addEventListener('keydown', function(e){
 
 /* ---------- boot ---------- */
 function boot(){
+  /* 회원 전용 게이트: 로그인된 Studio 회원 세션이 확인된 뒤에만 앱을 연다 */
+  if(window.KK_STUDIO_GATE){ window.KK_STUDIO_GATE.whenOpen(bootNow); return; }
+  bootGateMissing();
+}
+function bootGateMissing(){
+  var a=document.getElementById('app');
+  if(a) a.innerHTML='<div style="padding:40px 18px;text-align:center;font:700 14px system-ui,sans-serif;color:#57534e">회원 확인을 불러오지 못했어요. <a href="https://kkultem.github.io/studio/" style="color:#4f46e5">Studio로 이동</a></div>';
+}
+function bootNow(){
   state.lang=detectLang();
   if(DEMO_MODE){ state.db=normalizeDB(demoSeedDB(state.lang)); resetUI(); render(); return; } /* 체험 모드: 메모리 샘플만, 서버 동기화 없음 */
   let db=loadDB(); let seeded=false;

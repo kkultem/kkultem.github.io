@@ -2067,7 +2067,12 @@
   };
 
   if (APP) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-    else mount();
+    /* 회원 전용 게이트(studio-gate.js)가 있는 앱은 게이트가 열린 뒤에만 마운트한다 (비로그인 시 localStorage 초기화·UI 노출 0) */
+    var ksoStart = function () {
+      if (window.KK_STUDIO_GATE) { window.KK_STUDIO_GATE.whenOpen(mount); return; }
+      mount();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ksoStart);
+    else ksoStart();
   }
 })();
