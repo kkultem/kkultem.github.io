@@ -2545,14 +2545,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "KKULTEM Studio",
-    "url": "https://kkultem.github.io/studio/",
-    "email": "kkultem.studio@gmail.com",
-    "description": "현장 사장님을 위한 초간단 관리앱 스튜디오. 태블릿 하나로 매장의 모든 것을 쉽게 — 접수·고객·결제·정산 PDF, PC·스마트폰 실시간 동기화.",
-    "makesOffer": [
-      { "@type": "Offer", "name": "7일 무료 체험", "price": "0", "priceCurrency": "KRW" },
-      { "@type": "Offer", "name": "월 구독 단일 앱 올인원", "price": "3900", "priceCurrency": "KRW" }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kkultem.github.io/studio/#organization",
+        "name": "KKULTEM Studio",
+        "url": "https://kkultem.github.io/studio/",
+        "email": "kkultem.studio@gmail.com",
+        "logo": "https://kkultem.github.io/icon-512.png",
+        "description": "현장 사장님을 위한 초간단 관리앱 스튜디오. 태블릿 하나로 매장의 모든 것을 쉽게 — 접수·고객·결제·정산 PDF, PC·스마트폰 실시간 동기화.",
+        "sameAs": [
+          "https://github.com/kkultem",
+          "https://kkultem.substack.com/",
+          "https://sites.google.com/view/kkultem-studio",
+          "https://kr.pinterest.com/kkultemtools/",
+          "https://www.youtube.com/@kkultem_picks_kr",
+          "https://buymeacoffee.com/kkultem",
+          "https://ko-fi.com/kkultem",
+          "https://kkultem.itch.io/",
+          "https://apprater.net/a/kkultem-picks",
+          "https://ilirhunt.com/products/kkultem-picks-free-calculators",
+          "https://firstindexed.com/site/kkultem.github.io",
+          "https://otra.city/s/kkultem-calculators"
+        ],
+        "makesOffer": [
+          { "@type": "Offer", "name": "7일 무료 체험", "price": "0", "priceCurrency": "KRW" },
+          { "@type": "Offer", "name": "월 구독 단일 앱 올인원", "price": "3900", "priceCurrency": "KRW" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://kkultem.github.io/studio/#software",
+        "name": "KKULTEM Studio",
+        "url": "https://kkultem.github.io/studio/",
+        "description": "현장 사장님을 위한 초간단 매장 관리앱. 접수·고객·결제·정산 PDF부터 재고·발주까지 태블릿 하나로 — PC·스마트폰 실시간 동기화.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "inLanguage": ["ko", "en"],
+        "offers": [
+          { "@type": "Offer", "name": "7-day free trial", "price": "0", "priceCurrency": "USD", "url": "https://kkultem.github.io/studio/" },
+          { "@type": "Offer", "name": "Monthly subscription (per month)", "price": "2.9", "priceCurrency": "USD", "url": "https://kkultem.github.io/studio/" }
+        ],
+        "publisher": { "@id": "https://kkultem.github.io/studio/#organization" }
+      }
     ]
   }
   </script>
