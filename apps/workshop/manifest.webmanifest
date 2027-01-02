@@ -1,5 +1,5 @@
 {
-  "name": "공방 OS — KKULTEM Studio",
+  "name": "공방 OS — 만능실장",
   "short_name": "공방 OS",
   "description": "도자기·가죽·향수·캔들·터프팅·베이킹·목공 공방과 원데이클래스·정규반·키즈·기업 출강 운영자를 위한 수업 보드(회차별 정원·잔여석, 예약 상태 원탭), 예약·작품 수령·안전 동의서(전자 서명, 작품 사진, 후작업 7단계, 미수령 D-day, A4 확인서), 다회권·정규반·취소 환불 계산기, 클래스 원가·플랫폼 순마진·재료 재고, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 8종 원클릭 복사.",
   "lang": "ko",
@@ -11,13 +11,19 @@
   "theme_color": "#c2410c",
   "icons": [
     {
-      "src": "../../apple-touch-icon.png",
+      "src": "../../studio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../studio/icon-180.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../../icon-512.png",
+      "src": "../../studio/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

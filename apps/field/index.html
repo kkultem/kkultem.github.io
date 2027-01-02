@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../studio/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../studio/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../studio/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="출장설비 OS">
-<title>출장설비 OS — KKULTEM Studio</title>
-<meta name="description" content="출장설비 OS(에어컨·집수리) — 재고관리·거래처별 자동 발주·입고 검수 공통 탑재, 에어컨 청소·수리·집수리 출장 사장님을 위한 출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수 다회권, 카·앱·입·현 수납, A4 정산 리포트. KKULTEM Studio 무료 체험.">
-<meta name="keywords" content="재고관리, 자동 발주, 거래처 발주, 입고 검수, 재고·발주, inventory, auto order, supplier order, receiving, 출장설비 OS, 에어컨·집수리, 에어컨 청소·수리·집수리, Field Service OS, AC · Home Repair, AC Cleaning · Repair · Home repair, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
-<meta property="og:title" content="출장설비 OS — KKULTEM Studio">
-<meta property="og:description" content="출장설비 OS(에어컨·집수리) — 재고관리·거래처별 자동 발주·입고 검수 공통 탑재, 에어컨 청소·수리·집수리 출장 사장님을 위한 출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수 다회권, 카·앱·입·현 수납, A4 정산 리포트. KKULTEM Studio 무료 체험.">
+<title>출장설비 OS — 만능실장</title>
+<meta name="description" content="출장설비 OS(에어컨·집수리) — 재고관리·거래처별 자동 발주·입고 검수 공통 탑재, 에어컨 청소·수리·집수리 출장 사장님을 위한 출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수 다회권, 카·앱·입·현 수납, A4 정산 리포트. 만능실장 무료 체험.">
+<meta name="keywords" content="재고관리, 자동 발주, 거래처 발주, 입고 검수, 재고·발주, inventory, auto order, supplier order, receiving, 출장설비 OS, 에어컨·집수리, 에어컨 청소·수리·집수리, Field Service OS, AC · Home Repair, AC Cleaning · Repair · Home repair, 만능실장, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="출장설비 OS — 만능실장">
+<meta property="og:description" content="출장설비 OS(에어컨·집수리) — 재고관리·거래처별 자동 발주·입고 검수 공통 탑재, 에어컨 청소·수리·집수리 출장 사장님을 위한 출동 스케줄·현장 상태 보드, 공임·부품 견적서와 작업 승인 전자 서명, 추가 작업 사전 승인, 작업 전/후 사진, 기기 AS 보증 D-day·정기 유지보수 다회권, 카·앱·입·현 수납, A4 정산 리포트. 만능실장 무료 체험.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkultem.github.io/apps/field/">
-<meta property="og:site_name" content="KKULTEM Studio">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="만능실장">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -585,7 +586,7 @@ body.modal-open{overflow:hidden}
 'use strict';
 
 /* ============================================================
-   KKULTEM Studio — 출장설비 OS
+   만능실장 — 출장설비 OS
    Local-first (localStorage) · no external API · KO/EN auto
    ============================================================ */
 const STORE_KEY='kkultem_field_os_v1';
@@ -1242,7 +1243,7 @@ function shellHTML(){
   const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">K</span>`;
   return `<div class="sticky-top">
     <header class="top"><div class="top-in">
-      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${L("출장설비 OS","Field Service OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
+      <div class="brand"><a class="brand-home" href="../../studio/" title="만능실장">${logo}<span class="brand-txt"><span class="brand-sup">만능실장</span><span class="brand-name">${L("출장설비 OS","Field Service OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
       <div class="top-right">
         <span class="date-chip">${fmtDate(T)}</span>
         <div class="lang-seg" role="group" aria-label="Language">
@@ -1256,7 +1257,7 @@ function shellHTML(){
     <nav class="tabs" aria-label="${L('메뉴','Menu')}"><div class="tabs-in">${tabs}</div></nav>
   </div>
   <main class="wrap" id="view">${viewHTML()}</main>
-  <footer class="foot"><span>${L('데이터는 이 브라우저 기기에만 저장돼요 · 외부 전송 없음','Data stays in this browser only · nothing is sent outside')}</span><span><button type="button" class="more" data-act="settings-open" style="border:0;background:none;color:var(--brand-ink);font-weight:700;font-size:12px">${L('설정 · 백업','Settings · backup')}</button> · <a href="../../studio/">← KKULTEM Studio</a></span></footer>`;
+  <footer class="foot"><span>${L('데이터는 이 브라우저 기기에만 저장돼요 · 외부 전송 없음','Data stays in this browser only · nothing is sent outside')}</span><span><button type="button" class="more" data-act="settings-open" style="border:0;background:none;color:var(--brand-ink);font-weight:700;font-size:12px">${L('설정 · 백업','Settings · backup')}</button> · <a href="../../studio/">← 만능실장</a></span></footer>`;
 }
 function viewHTML(){
   switch(state.tab){
@@ -1780,7 +1781,7 @@ function reportSheetHTML(rd,forPrint){
     rd.refundJ.forEach(j=>{ h+=`<tr><td>${fmtDate(j.date,false)}</td><td>${esc(j.customerName)}</td><td>${esc(j.refundNote||'-')}</td><td class="r">${money(j.refund)}</td><td>${fmtDateISO(j.refundedAt)}</td></tr>`; });
     h+=`<tr class="total"><td colspan="3">${L('환불 합계','Total refunds')}</td><td class="r">${money(rd.refundTotal)}</td><td></td></tr></tbody></table>`;
   }
-  h+=`<div class="sh-foot"><span>${L('KKULTEM Studio 출장설비 OS · 이 기기에 저장된 기록 기준','KKULTEM Studio Field Service OS · based on records stored on this device')}</span><span>${L('출력일','Printed')} ${fmtDate(todayYmd())}</span></div>
+  h+=`<div class="sh-foot"><span>${L('만능실장 출장설비 OS · 이 기기에 저장된 기록 기준','만능실장 Field Service OS · based on records stored on this device')}</span><span>${L('출력일','Printed')} ${fmtDate(todayYmd())}</span></div>
   </div>`;
   return h;
 }
@@ -1969,12 +1970,13 @@ function msgModalHTML(mo){
   const m=mo.machineId? findMachine(mo.machineId):null;
   const st=mo.stage||'confirm';
   const stages=mo.stages||['confirm','remind','arrive','done','after','rebook'];
-  const text=buildMessage(st, j, m);
+  const text=mmStamp(buildMessage(st, j, m));
   const t=MSG_TITLES[st]||['',''];
   const sub = j? `${j.no} · ${esc(j.customerName)} · ${fmtDate(j.date,false)} ${fmtTimeLabel(j.time)}` : (m? `${esc((findCustomer(m.customerId)||{}).name||'')} · ${esc(mkLabel(m.kind))}${m.model?' · '+esc(m.model):''}`:'');
   let h=`<div class="m-head"><div><h3>${L(t[0],t[1])}</h3><div class="sub">${sub}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>`;
   h+=`<div class="stage-tabs">${stages.map(v=>`<button type="button" class="chip sm ${st===v?'on':''}" data-act="msg-stage" data-v="${v}">${L(MSG_TITLES[v][0],MSG_TITLES[v][1])}</button>`).join('')}</div>`;
-  h+=`<textarea id="msgText" class="msg-box" readonly>${esc(text)}</textarea>`;
+  h+=`<textarea id="msgText" class="msg-box" readonly>${esc(text)}</textarea>
+<div class="mm-fixed" style="margin-top:6px;font-size:12px;font-weight:800;color:#64748b;text-align:right">${L('발송: 만능실장 (고정 · 삭제 불가)','Sent via Manneung Manager (locked)')}</div>`;
   h+=``;
   h+=`<div class="m-actions"><button type="button" class="btn btn-primary" data-act="msg-copy">${L('문구 복사','Copy message')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
   return h;
@@ -2227,7 +2229,7 @@ function settingsModalHTML(){
       <div class="info-card">
         <h4>${L('구독자 맞춤 개선','Subscriber custom improvements')}</h4>
         <p>${L('구독 중이면 사업장에 맞춘 수정·개선 요청을 상시 접수해요. 모든 사업장에 좋은 공통 개선은 무료로 반영되고, 큰 전용 커스텀은 사전 안내 후 별도 비용으로 진행해요.','Subscribers can send business-specific tweaks and improvements any time. Shared improvements for everyone are free; larger bespoke work is quoted in advance.')}</p>
-        <p style="margin-top:6px"><a href="../../studio/#feedback" style="color:var(--brand-ink);font-weight:800">${L('스튜디오 건의함 남기기 →','Leave a request in the Studio inbox →')}</a></p>
+        <p style="margin-top:6px"><a href="../../studio/#feedback" style="color:var(--brand-ink);font-weight:800">${L('만능실장 건의함 남기기 →','Leave a request in the Manneung Manager inbox →')}</a></p>
       </div>
       <div class="info-card">
         <h4>${L('알림 방식 안내','Messaging options')}</h4>
@@ -2250,9 +2252,9 @@ function settingsModalHTML(){
       </section>
       <section class="card pad">
         <div class="sec-title">${L('앱 정보','About')}</div>
-        <p class="hint" style="margin-top:0">${L('출장설비 OS v1.0 · KKULTEM Studio','Field Service OS v1.0 · KKULTEM Studio')}</p>
+        <p class="hint" style="margin-top:0">${L('출장설비 OS v1.0 · 만능실장','Field Service OS v1.0 · Manneung Manager')}</p>
         <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
-        <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← KKULTEM Studio</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
+        <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← 만능실장</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
       </section>
     </div>
   </div>`;
@@ -2381,7 +2383,7 @@ function guideModalHTML(){
     </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
   <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
   <div class="g-body">${secs}</div>
-  <div class="g-foot"><span>${en?'Field Service OS v1.0 · KKULTEM Studio':'출장설비 OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
+  <div class="g-foot"><span>${en?'Field Service OS v1.0 · Manneung Manager':'출장설비 OS v1.0 · 만능실장'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Manneung Manager request box ↗':'만능실장 건의함 ↗'}</a></div>
   <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
 }
 function renderModal(){
@@ -2531,7 +2533,34 @@ function updateCustList(){
   box.innerHTML=custListHTML(state.db.customers.filter(c=>matchCustomer(c,q)), state.db.customers.length);
 }
 
+/* 만능실장 — 발송 문구 머리말([가게이름] 안내) · 꼬리말(발송: 만능실장) 자동 고정 */
+function mmStamp(t){
+  t=String(t==null?'':t);
+  if(!t.trim()) return t;
+  var ko=/[\uac00-\ud7a3]/.test(t);
+  var f=ko?'발송: 만능실장':'Sent via Manneung Manager';
+  var s=(state.db&&state.db.settings)||{};
+  var store=String(ko?(s.name||''):(s.nameEn||s.name||'')).trim()||(ko?'가게':'Shop');
+  var lines=t.replace(/\s+$/,'').split('\n');
+  while(lines.length){
+    var last=(lines[lines.length-1]||'').trim();
+    if(last==='발송: 만능실장'||last==='Sent via Manneung Manager'||last===''){ lines.pop(); continue; }
+    break;
+  }
+  if(!lines.length) return t;
+  var m=lines[0].match(/^\[([^\]]+)\]\s*(.*)$/);
+  if(!m){
+    lines.unshift('['+store+'] '+(ko?'안내':'Notice'),'');
+  } else if(ko && m[2].indexOf('안내')<0){
+    var br=m[1].trim();
+    var isStore = br===store || br.indexOf(store)>=0 || store.indexOf(br)>=0;
+    if(isStore){ lines[0]='['+m[1]+'] 안내'; if(m[2]) lines.splice(1,0,m[2]); }
+    else { lines.unshift('['+store+'] 안내',''); }
+  }
+  return lines.join('\n')+'\n\n'+f;
+}
 async function copyText(text, silent){
+  text=mmStamp(text);
   let ok=false;
   try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); ok=true; } }catch(e){}
   if(!ok){

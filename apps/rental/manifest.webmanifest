@@ -1,5 +1,5 @@
 {
-  "name": "렌탈샵 OS — KKULTEM Studio",
+  "name": "렌탈샵 OS — 만능실장",
   "short_name": "렌탈샵 OS",
   "description": "카메라·렌즈, 캠핑용품, 행사음향·조명, 악기 장비 렌탈샵을 위한 대여 보드(7단계 상태 원탭, 연체·보증금·파손·정비 배지), 대여 계약·구성품 체크리스트·출고/반납 사진·전자 서명·A4 계약서·반납 확인서, 보증금·연체료·파손 차감·취소/우천 환불 계산기·A4 환불/차감 내역서, 장비 마스터·정비 이력·가동률·점검 D-day, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 8종 원클릭 복사.",
   "lang": "ko",
@@ -11,13 +11,19 @@
   "theme_color": "#4d7c0f",
   "icons": [
     {
-      "src": "../../apple-touch-icon.png",
+      "src": "../../studio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../studio/icon-180.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../../icon-512.png",
+      "src": "../../studio/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

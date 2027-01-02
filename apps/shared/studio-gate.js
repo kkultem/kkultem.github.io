@@ -1,5 +1,5 @@
 /* ============================================================
-   KKULTEM Studio — 회원 전용 게이트 (studio-gate.js)
+   만능실장 — 회원 전용 게이트 (studio-gate.js)
    · 로그인된 Studio 회원 세션(localStorage 'kkultem.studio.auth')이 있을 때만
      앱 화면과 ?demo=1 샘플 체험을 연다.
    · 토큰이 없거나 서버 확인(studio-auth ?action=me)이 실패하면
@@ -77,10 +77,10 @@
   function showLocked(canRetry) {
     var o = ensureOverlay(); if (!o) return;
     var en = isEn();
-    var title = en ? 'KKULTEM Studio members only' : 'KKULTEM Studio 회원 전용';
-    var text = en ? 'Please sign in to KKULTEM Studio to open and try this app.' : '로그인한 Studio 회원만 앱을 열고 체험할 수 있어요.';
-    var btn = en ? 'Go to Studio sign-in →' : 'Studio 로그인하러 가기 →';
-    var note = en ? 'Sign in, then open the app again from Studio.' : '로그인한 뒤 Studio에서 앱을 다시 열어 주세요.';
+    var title = en ? 'Manneung Manager members only' : '만능실장 회원 전용';
+    var text = en ? 'Please sign in to Manneung Manager to open and try this app.' : '로그인한 만능실장 회원만 앱을 열고 체험할 수 있어요.';
+    var btn = en ? 'Go to Manneung Manager sign-in →' : '만능실장 로그인하러 가기 →';
+    var note = en ? 'Sign in, then open the app again from Manneung Manager.' : '로그인한 뒤 만능실장에서 앱을 다시 열어 주세요.';
     var retry = canRetry ? ('<button type="button" class="kg-retry" id="kgRetryBtn">' + (en ? 'Check again' : '다시 확인') + '</button>') : '';
     o.innerHTML = '<div class="kg-card"><div class="kg-logo">K</div>'
       + '<h1 class="kg-title">' + title + '</h1>'

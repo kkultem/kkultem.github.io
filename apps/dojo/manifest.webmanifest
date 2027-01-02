@@ -1,5 +1,5 @@
 {
-  "name": "도장 OS — KKULTEM Studio",
+  "name": "도장 OS — 만능실장",
   "short_name": "도장 OS",
   "description": "태권도·주짓수·복싱·합기도·유도·킥복싱·MMA 도장을 위한 오늘 출결·셔틀·부별 보드(출석·지각·결석·휴원 원탭, 탑승·하차 확인, 부상주의·승급임박·미납·체험생 배지), 수련생 카드·안전·스파링·셔틀·초상권 전자 서명 동의서·A4 입관 등록서, 승급·승단 심사·띠/그랄 이력·심사비 4분리·A4 승급 확인서, 수련비·휴원·중도해지 환불 계산기(실결제 환산·정상가 차감·업체 귀책 3안 비교)·A4 환불 확인서, 도복·용품 사이즈별 재고·안전재고 경고·카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 9종 원클릭 복사.",
   "lang": "ko",
@@ -11,13 +11,19 @@
   "theme_color": "#1e3a8a",
   "icons": [
     {
-      "src": "../../apple-touch-icon.png",
+      "src": "../../studio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../studio/icon-180.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../../icon-512.png",
+      "src": "../../studio/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

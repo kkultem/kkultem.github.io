@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d9488">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../studio/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../studio/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../studio/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="필라테스·PT OS">
-<title>필라테스·PT OS — KKULTEM Studio</title>
-<meta name="description" content="필라테스·PT OS(필라테스·PT·요가) — 재고관리·거래처별 자동 발주·입고 검수 공통 탑재, 필라테스·PT·요가 스튜디오 사장님·강사를 위한 오늘 수업·출석 보드, 회원권·중도해지 환불 계산기(실결제 vs 정상가·위약금 10%), 부상·체성분 차트와 전자 서명 동의서, 강사 수당 정산(A4 가로 PDF), 대기자·만료 D-day 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
-<meta name="keywords" content="재고관리, 자동 발주, 거래처 발주, 입고 검수, 재고·발주, inventory, auto order, supplier order, receiving, 필라테스·PT OS, 필라테스·PT·요가, 필라테스·PT·요가·헬스·요가원, Fitness OS, Pilates · PT · Yoga, Pilates · PT · Yoga Studio, KKULTEM Studio, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
-<meta property="og:title" content="필라테스·PT OS — KKULTEM Studio">
-<meta property="og:description" content="필라테스·PT OS(필라테스·PT·요가) — 재고관리·거래처별 자동 발주·입고 검수 공통 탑재, 필라테스·PT·요가 스튜디오 사장님·강사를 위한 오늘 수업·출석 보드, 회원권·중도해지 환불 계산기(실결제 vs 정상가·위약금 10%), 부상·체성분 차트와 전자 서명 동의서, 강사 수당 정산(A4 가로 PDF), 대기자·만료 D-day 알림 문구 원클릭 복사. KKULTEM Studio 무료 체험.">
+<title>필라테스·PT OS — 만능실장</title>
+<meta name="description" content="필라테스·PT OS(필라테스·PT·요가) — 재고관리·거래처별 자동 발주·입고 검수 공통 탑재, 필라테스·PT·요가 스튜디오 사장님·강사를 위한 오늘 수업·출석 보드, 회원권·중도해지 환불 계산기(실결제 vs 정상가·위약금 10%), 부상·체성분 차트와 전자 서명 동의서, 강사 수당 정산(A4 가로 PDF), 대기자·만료 D-day 알림 문구 원클릭 복사. 만능실장 무료 체험.">
+<meta name="keywords" content="재고관리, 자동 발주, 거래처 발주, 입고 검수, 재고·발주, inventory, auto order, supplier order, receiving, 필라테스·PT OS, 필라테스·PT·요가, 필라테스·PT·요가·헬스·요가원, Fitness OS, Pilates · PT · Yoga, Pilates · PT · Yoga Studio, 만능실장, 무료 체험, 7일 무료 체험, 매장 관리 앱, shop management app">
+<meta property="og:title" content="필라테스·PT OS — 만능실장">
+<meta property="og:description" content="필라테스·PT OS(필라테스·PT·요가) — 재고관리·거래처별 자동 발주·입고 검수 공통 탑재, 필라테스·PT·요가 스튜디오 사장님·강사를 위한 오늘 수업·출석 보드, 회원권·중도해지 환불 계산기(실결제 vs 정상가·위약금 10%), 부상·체성분 차트와 전자 서명 동의서, 강사 수당 정산(A4 가로 PDF), 대기자·만료 D-day 알림 문구 원클릭 복사. 만능실장 무료 체험.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkultem.github.io/apps/fitness/">
-<meta property="og:site_name" content="KKULTEM Studio">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' font-family='Arial' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="만능실장">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -734,7 +735,7 @@ body.modal-open{overflow:hidden}
 'use strict';
 
 /* ============================================================
-   KKULTEM Studio — 필라테스·PT OS
+   만능실장 — 필라테스·PT OS
    Local-first (localStorage) · no external API · KO/EN auto
    ============================================================ */
 const STORE_KEY='kkultem_fitness_os_v1';
@@ -1233,7 +1234,7 @@ function shellHTML(){
   const logo=s.logo? `<span class="logo"><img src="${s.logo}" alt=""></span>` : `<span class="logo">K</span>`;
   return `<div class="sticky-top">
     <header class="top"><div class="top-in">
-      <div class="brand"><a class="brand-home" href="../../studio/" title="KKULTEM Studio">${logo}<span class="brand-txt"><span class="brand-sup">KKULTEM Studio</span><span class="brand-name">${L("필라테스·PT OS","Fitness OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
+      <div class="brand"><a class="brand-home" href="../../studio/" title="만능실장">${logo}<span class="brand-txt"><span class="brand-sup">만능실장</span><span class="brand-name">${L("필라테스·PT OS","Fitness OS")}</span><span class="brand-sub">${esc(storeName)}</span></span></a></div>
       <div class="top-right">
         <span class="date-chip">${fmtDate(T)}</span>
         <div class="lang-seg" role="group" aria-label="Language">
@@ -1247,7 +1248,7 @@ function shellHTML(){
     <nav class="tabs" aria-label="${L('메뉴','Menu')}"><div class="tabs-in">${tabs}</div></nav>
   </div>
   <main class="wrap" id="view">${viewHTML()}</main>
-  <footer class="foot"><span>${L('데이터는 이 브라우저 기기에만 저장돼요 · 외부 전송 없음','Data stays in this browser only · nothing is sent outside')}</span><span><button type="button" class="more" data-act="settings-open" style="border:0;background:none;color:var(--brand-ink);font-weight:700;font-size:12px">${L('설정 · 백업','Settings · backup')}</button> · <a href="../../studio/">← KKULTEM Studio</a></span></footer>`;
+  <footer class="foot"><span>${L('데이터는 이 브라우저 기기에만 저장돼요 · 외부 전송 없음','Data stays in this browser only · nothing is sent outside')}</span><span><button type="button" class="more" data-act="settings-open" style="border:0;background:none;color:var(--brand-ink);font-weight:700;font-size:12px">${L('설정 · 백업','Settings · backup')}</button> · <a href="../../studio/">← 만능실장</a></span></footer>`;
 }
 function viewHTML(){
   switch(state.tab){
@@ -1976,7 +1977,7 @@ function settleSheetHTML(S){
         <table><thead><tr><th>${L('날짜','Date')}</th><th>${L('수업 · 강사','Class · instructor')}</th><th class="r">${L('출석','Att')}</th><th class="r">${L('취소차감','Late')}</th><th class="r">${L('수당','Pay')}</th></tr></thead>
         <tbody>${S.rows.map(r=>`<tr><td>${r.c.date.slice(5)} ${esc(r.c.time)}</td><td>${esc(classTitle(r.c))}${r.c.cancelled?' ('+L('폐강','cancelled')+')':''} · ${esc(L(r.inst?r.inst.name:'-', r.inst?(r.inst.nameEn||r.inst.name):'-'))}</td><td class="r">${r.att}</td><td class="r">${r.late}</td><td class="r">${r.pay? money(r.pay):'—'}</td></tr>`).join('')||`<tr><td colspan="5" class="muted">${L('기록 없음','No records')}</td></tr>`}</tbody></table></div>
     </div>
-    <div class="sh-foot"><span>${L('지급 기준: 완료(출석) 수업'+(S.includeLate?' + 당일취소(차감)·노쇼 수업':''), 'Pay basis: attended classes'+(S.includeLate?' + late-cancel (deducted) / no-show classes':''))} · ${L('결제수단 필터: ','payment filter: ')}${S.pay==='all'? L('전체','all') : payLabel(S.pay)}</span><span>${esc(L(s.name,s.nameEn))} · ${L('발행일','Issued')} ${todayYmd()} · KKULTEM Studio</span></div>
+    <div class="sh-foot"><span>${L('지급 기준: 완료(출석) 수업'+(S.includeLate?' + 당일취소(차감)·노쇼 수업':''), 'Pay basis: attended classes'+(S.includeLate?' + late-cancel (deducted) / no-show classes':''))} · ${L('결제수단 필터: ','payment filter: ')}${S.pay==='all'? L('전체','all') : payLabel(S.pay)}</span><span>${esc(L(s.name,s.nameEn))} · ${L('발행일','Issued')} ${todayYmd()} · 만능실장</span></div>
   </div>`;
 }
 
@@ -2036,7 +2037,7 @@ function alertsHTML(){
   const classes=state.db.classes.filter(c=>c.date>=todayYmd()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const cid=state.ui.alertClass||'';
   const ctx=msgContext(tpl.id, mid, cid);
-  const msg=tpl.build(ctx);
+  const msg=mmStamp(tpl.build(ctx));
   const en=state.lang==='en';
   let h=`<div class="page-head">
     <div><h1>${L('알림 문구 원클릭 복사','One-click message templates')}</h1></div>
@@ -2049,6 +2050,7 @@ function alertsHTML(){
     </div>
     <div class="totline" style="margin-bottom:8px">${L('미리보기 기준: ', 'Preview context: ')}${esc(ctx.name)} · ${esc(ctx.passName)}${ctx.remaining!=null? ' · '+L('잔여 '+ctx.remaining+'회',''+ctx.remaining+' left'):''}${ctx.expireDate? ' · '+L('만료 ', 'expires ')+ctx.expireDate:''} · ${esc(ctx.when)} ${esc(ctx.classTitle)}</div>
     <textarea class="msg-preview" id="msgPreview" aria-label="${L('알림 문구','Message text')}">${esc(msg)}</textarea>
+<div class="mm-fixed" style="margin-top:6px;font-size:12px;font-weight:800;color:#64748b;text-align:right">${L('발송: 만능실장 (고정 · 삭제 불가)','Sent via Manneung Manager (locked)')}</div>
     <div class="m-actions"><button type="button" class="btn btn-primary" data-act="msg-copy">${L('문구 복사','Copy message')}</button><button type="button" class="btn btn-ghost" data-act="tpl-reset" data-v="${tpl.id}">${L('문구 초기화','Reset text')}</button></div>
     <div class="g-note blue" style="margin-top:10px">${en? 'KO templates suit KakaoTalk / SMS (Korea). Switch the language to EN for WhatsApp / Email wording. Every template is plain text you can edit before copying.' : 'KO 문구는 카카오톡·문자용, EN 문구는 WhatsApp·Email용이에요. 오른쪽 위 <b>KO | EN</b>을 바꾸면 같은 템플릿의 영어 문구가 나와요. 복사 전에 자유롭게 수정할 수 있어요.'}</div>
   </section>`;
@@ -2243,7 +2245,7 @@ function guideModalHTML(){
     </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
   <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
   <div class="g-body">${secs}</div>
-  <div class="g-foot"><span>${en?'Fitness OS v1.0 · KKULTEM Studio':'필라테스·PT OS v1.0 · KKULTEM Studio'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Studio request box ↗':'스튜디오 건의함 ↗'}</a></div>
+  <div class="g-foot"><span>${en?'Fitness OS v1.0 · Manneung Manager':'필라테스·PT OS v1.0 · 만능실장'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Manneung Manager request box ↗':'만능실장 건의함 ↗'}</a></div>
   <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
 }
 
@@ -2296,9 +2298,9 @@ function settingsModalHTML(){
     </section>
     <section class="card pad">
       <div class="sec-title">${L('앱 정보','About')}</div>
-      <p class="hint" style="margin-top:0">${L('필라테스·PT OS v1.0 · KKULTEM Studio','Fitness OS v1.0 · KKULTEM Studio')}</p>
+      <p class="hint" style="margin-top:0">${L('필라테스·PT OS v1.0 · 만능실장','Fitness OS v1.0 · Manneung Manager')}</p>
       <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
-      <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← KKULTEM Studio</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
+      <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← 만능실장</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
     </section>
   </div>`;
   return h;
@@ -2337,7 +2339,34 @@ function toast(msg,kind){
   while(root.children.length>2) root.firstElementChild.remove();
   setTimeout(()=>{ el.style.transition='opacity .3s'; el.style.opacity='0'; setTimeout(()=>el.remove(),320); }, 2600);
 }
+/* 만능실장 — 발송 문구 머리말([가게이름] 안내) · 꼬리말(발송: 만능실장) 자동 고정 */
+function mmStamp(t){
+  t=String(t==null?'':t);
+  if(!t.trim()) return t;
+  var ko=/[\uac00-\ud7a3]/.test(t);
+  var f=ko?'발송: 만능실장':'Sent via Manneung Manager';
+  var s=(state.db&&state.db.settings)||{};
+  var store=String(ko?(s.name||''):(s.nameEn||s.name||'')).trim()||(ko?'가게':'Shop');
+  var lines=t.replace(/\s+$/,'').split('\n');
+  while(lines.length){
+    var last=(lines[lines.length-1]||'').trim();
+    if(last==='발송: 만능실장'||last==='Sent via Manneung Manager'||last===''){ lines.pop(); continue; }
+    break;
+  }
+  if(!lines.length) return t;
+  var m=lines[0].match(/^\[([^\]]+)\]\s*(.*)$/);
+  if(!m){
+    lines.unshift('['+store+'] '+(ko?'안내':'Notice'),'');
+  } else if(ko && m[2].indexOf('안내')<0){
+    var br=m[1].trim();
+    var isStore = br===store || br.indexOf(store)>=0 || store.indexOf(br)>=0;
+    if(isStore){ lines[0]='['+m[1]+'] 안내'; if(m[2]) lines.splice(1,0,m[2]); }
+    else { lines.unshift('['+store+'] 안내',''); }
+  }
+  return lines.join('\n')+'\n\n'+f;
+}
 async function copyText(text){
+  text=mmStamp(text);
   let ok=false;
   try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); ok=true; } }catch(e){}
   if(!ok){

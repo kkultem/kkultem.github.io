@@ -1,7 +1,7 @@
 /*!
- * KKULTEM Studio — 1~5호 공통 클라우드 동기화 · 자동 백업 클라이언트 (studio-sync.js)
+ * 만능실장 — 1~5호 공통 클라우드 동기화 · 자동 백업 클라이언트 (studio-sync.js)
  * ---------------------------------------------------------------------------
- * · 로그인(KKULTEM Studio 세션: localStorage 'kkultem.studio.auth')하면
+ * · 로그인(만능실장 세션: localStorage 'kkultem.studio.auth')하면
  *   태블릿·폰·PC 실시간 동기화 + 최근 5개 롤링 백업을 자동으로 유지한다.
  * · 비로그인(무료 체험) 사용자는 기존과 100% 동일하게 localStorage 단독으로 동작한다.
  * · 앱에는 <script src="../_shared/studio-sync.js"></script> 한 줄 + boot() 끝의
@@ -1397,14 +1397,14 @@
       h += '<p class="ks-lead" style="font-weight:600;color:#475569">' + L('지금은 이 기기(브라우저)에만 저장되고 있어요. 로그인해도 기존 기록은 그대로 남아요.', 'Right now data is saved on this device only. Your existing records stay as they are after logging in.') + '</p>';
       if (S.authError) h += '<p class="ks-warn">' + esc(S.authError) + '</p>';
       h += '<form data-ks-form="login" autocomplete="on">'
-        + '<label class="ks-label" for="ksLoginEmail">' + L('KKULTEM Studio 이메일', 'KKULTEM Studio email') + '</label>'
+        + '<label class="ks-label" for="ksLoginEmail">' + L('만능실장 이메일', 'Manneung Manager email') + '</label>'
         + '<input class="ks-input" id="ksLoginEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com" value="' + esc(S.loginEmail || '') + '" required>'
         + '<label class="ks-label" for="ksLoginPw">' + L('비밀번호', 'Password') + '</label>'
         + '<input class="ks-input" id="ksLoginPw" name="password" type="password" autocomplete="current-password" placeholder="••••••" required>'
-        + '<div class="ks-actions" style="margin-bottom:6px"><button type="submit" class="ks-btn ks-primary" ' + (S.authBusy ? 'disabled' : '') + '>' + (S.authBusy ? L('로그인 중…', 'Logging in…') : L('KKULTEM Studio 로그인', 'Log in')) + '</button>'
+        + '<div class="ks-actions" style="margin-bottom:6px"><button type="submit" class="ks-btn ks-primary" ' + (S.authBusy ? 'disabled' : '') + '>' + (S.authBusy ? L('로그인 중…', 'Logging in…') : L('만능실장 로그인', 'Log in')) + '</button>'
         + '<button type="button" class="ks-btn" data-ks="close">' + L('기기 저장만 사용', 'Keep on this device only') + '</button></div>'
         + '</form>'
-        + '<div class="ks-row"><a class="ks-link" href="../../studio/" target="_blank" rel="noopener">' + L('계정이 없어요? KKULTEM Studio에서 무료로 시작 →', 'No account yet? Start free on KKULTEM Studio →') + '</a></div>'
+        + '<div class="ks-row"><a class="ks-link" href="../../studio/" target="_blank" rel="noopener">' + L('계정이 없어요? 만능실장에서 무료로 시작 →', 'No account yet? Start free on Manneung Manager →') + '</a></div>'
         + '<p class="ks-fine">' + L('무료 체험·베타 구간은 공용 클라우드 저장 용량 한도 내에서 텍스트·예약·정산 데이터 위주로 동기화됩니다. 큰 원본 사진이 많은 경우 기기 저장/JSON 백업을 함께 이용해 주세요.', 'During the free trial and beta, text, booking and settlement data sync within the shared cloud storage limit. If you store many large photos, use local storage and JSON backups as well.') + '</p>';
       h += devSummaryHTML();
       return h;

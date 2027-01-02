@@ -1,5 +1,5 @@
 {
-  "name": "안경원·기공랩 OS — KKULTEM Studio",
+  "name": "안경원·기공랩 OS — 만능실장",
   "short_name": "안경원·기공랩 OS",
   "description": "동네 안경원·치과기공소·광학랩을 위한 오늘 작업 보드(접수→검안→가공/발주→검수→수령 대기→완료→보류/취소 원탭, 구분 칩 4종, 납기임박·미수금·오류확인·재제작 배지, KPI 5종), 처방·의뢰서 카드(우/좌 SPH·CYL·AXIS·ADD·PD, 이전 처방 자동 비교, 재제작·오류 체크, 검수 4항목, 치과기공 의뢰서(치식·디자인·재료·쉐이드), 캔버스 수령 전자 서명, A4 처방·의뢰서/수령 확인서), 재고·유효기간 로트(콘택트렌즈 LOT·만료 D-day·안전재고)와 공급사 발주·백오더·RMA 추적, 맞춤 제작 선금/취소·환불 계산기와 보증기간 D-day, 카드/앱/계좌/현금 매출 장부·현금영수증 의무발행 체크·A4 가로 월 정산 리포트, 알림 문구 7종 원클릭 복사.",
   "lang": "ko",
@@ -10,7 +10,7 @@
   "background_color": "#f1f7f9",
   "theme_color": "#0e7490",
   "icons": [
-    { "src": "../../apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "../../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "../../studio/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../studio/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

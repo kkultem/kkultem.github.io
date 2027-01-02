@@ -1,5 +1,5 @@
 {
-  "name": "카케어 OS — KKULTEM Studio",
+  "name": "카케어 OS — 만능실장",
   "short_name": "카케어 OS",
   "description": "썬팅·PPF·유리막·디테일링·세차샵 사장님을 위한 6면 흠집 체크 입고 확인서, 시공·출고 보드, 전자 보증서·점검 관리, 다회권, A4 정산 리포트.",
   "lang": "ko",
@@ -10,7 +10,7 @@
   "background_color": "#f3f5fa",
   "theme_color": "#4f46e5",
   "icons": [
-    { "src": "../../apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "../../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "../../studio/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../studio/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
