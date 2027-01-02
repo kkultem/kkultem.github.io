@@ -1684,3 +1684,263 @@
   window.KKULTEM_SYNC.close = closeModal;
   window.KKULTEM_SYNC.state = function () { return window.KKULTEM_SYNC.__state ? window.KKULTEM_SYNC.__state() : null; };
 })();
+
+
+/* ===========================================================================
+ * KKULTEM Studio 회원 전용 잠금 게이트 (비로그인 · 링크만 받은 다른 도구 차단)
+ * ---------------------------------------------------------------------------
+ * · /apps/<slug>/ 앱 페이지가 열리면 가장 먼저 회원 로그인 여부를 확인한다.
+ * · 회원 세션 토큰(localStorage 'kkultem.studio.auth', 64자리 hex)이 있고
+ *   https://mathon-web.vercel.app/api/studio-auth?action=me 로 유효함이 확인되면
+ *   아무것도 하지 않고 앱을 그대로 연다. (로그인한 정식·체험 회원 100% 정상 이용)
+ * · 토큰이 없거나 · 틀렸거나 · 만료됐으면 앱 화면 대신 로그인 잠금 오버레이를 띄운다.
+ * · 로컬(file:// · localhost) 개발 환경에서도 잠그지 않는다.
+ * · 앱이 자체 게이트(apps/shared/studio-gate.js · KK_STUDIO_GATE)를 이미 쓰는 경우
+ *   (식당·뷰티·세탁 3종)에는 겹치지 않도록 이 게이트는 아무것도 하지 않는다.
+ * · 정적 사이트(GitHub Pages) 특성상 소스 자체는 공개 — 이 게이트는 링크만 받은
+ *   방문자 · 다른 도구가 앱 화면을 그대로 둘러보는 것을 막는 1차 잠금이다.
+ * =========================================================================== */
+(function () {
+  'use strict';
+  try {
+    var TOKEN_KEY = 'kkultem.studio.auth';
+    var VERIFY_KEY = 'kkultem.studio.lock.v1';
+    var AUTH_ME_URL = 'https://mathon-web.vercel.app/api/studio-auth?action=me';
+    var STUDIO_ROOT = 'https://kkultem.github.io/studio/';
+    var TOKEN_RE = /^[0-9a-fA-F]{64}$/;
+    var CACHE_FRESH_MS = 12 * 60 * 60 * 1000; /* 12시간 — 이 안이면 오프라인도 통과 */
+    var ROOT_ID = 'kkultem-lock-root';
+    var STYLE_ID = 'kkultem-lock-style';
+
+    var phase = 'idle'; /* idle(앱 열림) | checking(확인 중) | locked(잠금) */
+    var tokenFp = '';
+    var verifying = false;
+    var rootEl = null;
+    var observer = null;
+
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function isLocal() {
+      try {
+        var h = location.hostname;
+        return location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '';
+      } catch (e) { return false; }
+    }
+    function detectLang() {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'en' || q === 'ko') return q;
+        var m = /^\/apps\/([a-z0-9-]+)/i.exec(location.pathname || '');
+        var slug = m ? m[1].toLowerCase() : '';
+        if (slug) {
+          var v = lsGet('kkultem_' + slug + '_lang');
+          if (v === 'en' || v === 'ko') return v;
+        }
+        var d = String(document.documentElement.getAttribute('lang') || '').toLowerCase();
+        if (d.indexOf('en') === 0) return 'en';
+      } catch (e) {}
+      return 'ko';
+    }
+
+    function readToken() {
+      var t = lsGet(TOKEN_KEY) || '';
+      return TOKEN_RE.test(t) ? t : '';
+    }
+    /* 토큰을 그대로 저장하지 않기 위한 짧은 지문 (FNV-1a 32bit + 길이) */
+    function fingerprint(tok) {
+      var h = 0x811c9dc5;
+      for (var i = 0; i < tok.length; i++) {
+        h ^= tok.charCodeAt(i);
+        h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+      }
+      return ('00000000' + h.toString(16)).slice(-8) + '-' + tok.length;
+    }
+    function readCache(fp) {
+      try {
+        var raw = lsGet(VERIFY_KEY);
+        if (!raw) return null;
+        var c = JSON.parse(raw);
+        if (!c || c.fp !== fp) return null;
+        return c;
+      } catch (e) { return null; }
+    }
+    function writeCache(fp) { lsSet(VERIFY_KEY, JSON.stringify({ fp: fp, at: Date.now() })); }
+
+    function verifyToken(token) {
+      return new Promise(function (resolve) {
+        var done = false;
+        var timer = setTimeout(function () { if (!done) { done = true; resolve('error'); } }, 6000);
+        try {
+          fetch(AUTH_ME_URL, {
+            method: 'GET',
+            cache: 'no-store',
+            headers: { 'Accept': 'application/json', 'Authorization': 'Bearer ' + token }
+          }).then(function (res) {
+            return res.json().catch(function () { return null; }).then(function (json) {
+              if (done) return;
+              done = true; clearTimeout(timer);
+              if (res.status === 200 && json && json.ok === true) resolve('ok');
+              else if (res.status === 401 || res.status === 403) resolve('invalid');
+              else resolve('error');
+            });
+          }).catch(function () {
+            if (!done) { done = true; clearTimeout(timer); resolve('error'); }
+          });
+        } catch (e) {
+          if (!done) { done = true; clearTimeout(timer); resolve('error'); }
+        }
+      });
+    }
+
+    var LOCK_TXT = {
+      ko: {
+        checkingTitle: '로그인 확인 중…',
+        checkingSub: '잠시만 기다려 주세요.',
+        title: 'KKULTEM Studio 회원 로그인 후 이용 가능',
+        sub: '이 앱은 KKULTEM Studio 회원 전용이에요. 계정이 없으면 7일 무료 체험으로 시작할 수 있어요.',
+        login: 'KKULTEM Studio 로그인',
+        retry: '다시 시도'
+      },
+      en: {
+        checkingTitle: 'Checking your login…',
+        checkingSub: 'One moment, please.',
+        title: 'Log in to KKULTEM Studio to use this app',
+        sub: 'This app is for KKULTEM Studio members. New here? Start a 7-day free trial.',
+        login: 'Log in to KKULTEM Studio',
+        retry: 'Try again'
+      }
+    };
+
+    function ensureStyle() {
+      if (document.getElementById(STYLE_ID)) return;
+      var st = document.createElement('style');
+      st.id = STYLE_ID;
+      st.textContent = [
+        'html.kkultem-lock,html.kkultem-lock body{overflow:hidden!important;height:100%!important}',
+        'html.kkultem-lock body > *:not(#' + ROOT_ID + '){display:none!important}',
+        '#' + ROOT_ID + '{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#f6f7fb;color:#111827;font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}',
+        '#' + ROOT_ID + ' *{box-sizing:border-box}',
+        '#' + ROOT_ID + ' .klock-card{width:100%;max-width:380px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:30px 24px 24px;text-align:center;box-shadow:0 18px 50px -28px rgba(15,23,42,.35)}',
+        '#' + ROOT_ID + ' .klock-badge{width:52px;height:52px;margin:0 auto 10px;border-radius:15px;background:#0f172a;color:#fff;font-weight:800;font-size:24px;line-height:52px}',
+        '#' + ROOT_ID + ' .klock-brand{font-size:13px;font-weight:700;letter-spacing:.02em;color:#64748b;margin-bottom:14px}',
+        '#' + ROOT_ID + ' .klock-lock{font-size:32px;line-height:1;margin-bottom:10px}',
+        '#' + ROOT_ID + ' h1{margin:0 0 8px;font-size:19px;line-height:1.4;font-weight:800;color:#0f172a}',
+        '#' + ROOT_ID + ' .klock-sub{margin:0 0 18px;font-size:13.5px;line-height:1.55;color:#475569}',
+        '#' + ROOT_ID + ' .klock-btn{display:block;width:100%;padding:14px 16px;border-radius:14px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:0;font-family:inherit;line-height:1.3}',
+        '#' + ROOT_ID + ' .klock-primary{background:#0f172a;color:#fff}',
+        '#' + ROOT_ID + ' .klock-ghost{margin-top:9px;background:#f1f5f9;color:#334155}'
+      ].join('');
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    function render() {
+      if (phase === 'idle') return;
+      ensureStyle();
+      var lang = detectLang();
+      var t = LOCK_TXT[lang] || LOCK_TXT.ko;
+      var body = document.body || document.documentElement;
+      if (!rootEl) {
+        rootEl = document.createElement('div');
+        rootEl.id = ROOT_ID;
+        rootEl.setAttribute('role', 'dialog');
+        rootEl.setAttribute('aria-modal', 'true');
+      }
+      if (rootEl.parentNode !== body) body.appendChild(rootEl);
+      var html;
+      if (phase === 'checking') {
+        html = '<div class="klock-card"><div class="klock-badge">K</div><div class="klock-brand">KKULTEM Studio</div><div class="klock-lock" aria-hidden="true">🔒</div><h1>' + t.checkingTitle + '</h1><p class="klock-sub">' + t.checkingSub + '</p></div>';
+      } else {
+        html = '<div class="klock-card"><div class="klock-badge">K</div><div class="klock-brand">KKULTEM Studio</div><div class="klock-lock" aria-hidden="true">🔒</div><h1>' + t.title + '</h1><p class="klock-sub">' + t.sub + '</p><a class="klock-btn klock-primary" href="' + STUDIO_ROOT + '?lang=' + lang + '" target="_blank" rel="noopener">' + t.login + '</a><button type="button" class="klock-btn klock-ghost" data-klock-retry="1">' + t.retry + '</button></div>';
+      }
+      if (rootEl.getAttribute('data-phase') !== phase) {
+        rootEl.innerHTML = html;
+        rootEl.setAttribute('data-phase', phase);
+        var retry = rootEl.querySelector('[data-klock-retry]');
+        if (retry) retry.addEventListener('click', function () { evaluate(); });
+      }
+    }
+
+    function enterLock(nextPhase) {
+      phase = nextPhase;
+      try { document.documentElement.classList.add('kkultem-lock'); } catch (e) {}
+      render();
+      if (!observer && typeof MutationObserver === 'function' && document.body) {
+        observer = new MutationObserver(function () {
+          if (phase === 'idle') return;
+          if (rootEl && rootEl.parentNode !== document.body) {
+            try { document.body.appendChild(rootEl); } catch (e) {}
+          }
+        });
+        try { observer.observe(document.body, { childList: true }); } catch (e) {}
+      }
+    }
+    function leaveLock() {
+      phase = 'idle';
+      try { document.documentElement.classList.remove('kkultem-lock'); } catch (e) {}
+      if (observer) { try { observer.disconnect(); } catch (e) {} observer = null; }
+      if (rootEl && rootEl.parentNode) { try { rootEl.parentNode.removeChild(rootEl); } catch (e) {} }
+      rootEl = null;
+    }
+
+    function revalidate(token, f) {
+      if (verifying) return;
+      verifying = true;
+      verifyToken(token).then(function (r) {
+        verifying = false;
+        if (tokenFp !== f) return;
+        if (r === 'ok') { writeCache(f); return; }
+        if (r === 'invalid') enterLock('locked');
+      });
+    }
+
+    function evaluate() {
+      var token = readToken();
+      if (!token) {
+        tokenFp = '';
+        enterLock('locked');
+        return Promise.resolve();
+      }
+      var f = fingerprint(token);
+      tokenFp = f;
+      var cached = readCache(f);
+      if (cached && (Date.now() - Number(cached.at || 0)) < CACHE_FRESH_MS) {
+        leaveLock();
+        revalidate(token, f);
+        return Promise.resolve();
+      }
+      enterLock('checking');
+      return verifyToken(token).then(function (r) {
+        if (tokenFp !== f) return;
+        if (r === 'ok') { writeCache(f); leaveLock(); return; }
+        if (r === 'invalid') { enterLock('locked'); return; }
+        if (cached) { leaveLock(); return; } /* 네트워크 오류 — 전에 확인된 기기라면 오프라인 허용 */
+        enterLock('locked');
+      });
+    }
+
+    function start() {
+      /* 앱에 자체 회원 게이트(studio-gate.js)가 이미 있으면 겹치지 않게 맡긴다 */
+      if (window.KK_STUDIO_GATE || isLocal()) { leaveLock(); return; }
+      window.addEventListener('storage', function (e) {
+        if (e && e.key && e.key !== TOKEN_KEY) return;
+        evaluate();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && phase !== 'idle') evaluate();
+      });
+      window.addEventListener('focus', function () { if (phase !== 'idle') evaluate(); });
+      evaluate();
+    }
+
+    window.KKULTEM_LOCK = {
+      phase: function () { return phase; },
+      evaluate: function () { return evaluate(); }
+    };
+
+    if (document.body) start();
+    else document.addEventListener('DOMContentLoaded', start);
+  } catch (e) {
+    /* 잠금 게이트 오류가 앱 동작을 막지 않는다 */
+  }
+})();
