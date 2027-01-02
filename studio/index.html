@@ -377,7 +377,7 @@
     .soon-body h4 { margin: 0 0 4px; font-size: 16.5px; font-weight: 800; letter-spacing: -.03em; }
     .soon-body .app-more { align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; padding: 2px 0; font-size: 13px; font-weight: 750; letter-spacing: -.01em; color: var(--indigo-600); cursor: pointer; }
     .soon-body .app-more .ico { width: 14px; height: 14px; transition: transform .2s; }
-    /* 2027-01-02 — 오픈 완료 7종 카드 + 오픈 준비중 16개(차분한 톤) */
+    /* 2027-01-03 — 오픈 완료 8종 카드 + 오픈 준비중 15개(차분한 톤) */
     .apps-grid.open-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .open-card { border-color: #DCE2FF; background: linear-gradient(180deg, #FFFFFF 0%, #F6F7FF 100%); }
     .open-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 16px 14px 0; }
@@ -1423,7 +1423,7 @@
 
         <div class="group-head" data-app-group="open">
           <h3 data-i18n="apps.gOpen">오픈 완료</h3>
-          <span class="group-count indigo" data-i18n="apps.gOpenB">7개 앱</span>
+          <span class="group-count indigo" data-i18n="apps.gOpenB">8개 앱</span>
         </div>
         <div class="apps-grid open-grid" data-app-grid="open">
           <article class="app-card open-card" data-app="academy" data-app-href="https://kkultem.github.io/apps/academy/">
@@ -1529,27 +1529,28 @@
               </div>
             </div>
           </article>
+
+          <article class="app-card open-card" data-app="restorder" data-app-href="https://kkultem.github.io/apps/restorder/">
+            <div class="open-top">
+              <span class="soon-icon open-icon"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.openBadge">오픈 · 월 3,900원</span></span>
+            </div>
+            <div class="open-body">
+              <h4 data-i18n="apps.restorder.t">식당 발주·재고 OS</h4>
+              <p class="open-sub" data-i18n="apps.restorder.s">식당·주점 발주·재고 · 오늘 발주·입고 검수·단가 감시·외상 정산·원가</p>
+              <div class="open-actions">
+                <button type="button" class="btn btn-primary open-cta" data-app-start="restorder" data-app-href="https://kkultem.github.io/apps/restorder/" data-open-cta="restorder" data-i18n="apps.startTrial">로그인 후 구독하기</button>
+                <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+          </article>
         </div>
 
         <div class="group-head mt" data-app-group="soon">
           <h3 data-i18n="apps.g2">오픈 준비중</h3>
-          <span class="group-count" data-i18n="apps.g2b">16개 업종 · 준비중</span>
+          <span class="group-count" data-i18n="apps.g2b">15개 업종 · 준비중</span>
         </div>
         <div class="apps-grid soon" data-app-grid="soon">
-          <article class="app-card soon-card is-coming" data-app="restorder" data-app-href="https://kkultem.github.io/apps/restorder/">
-            <div class="soon-top">
-              <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span>
-              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
-            </div>
-            <div class="soon-body">
-              <h4 data-i18n="apps.restorder.t">식당 발주·재고 OS</h4>
-              <div class="soon-actions">
-                <button type="button" class="soon-info-btn" data-soon-chat="restorder"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
-                <button type="button" class="soon-test-btn" data-test-open="restorder" data-test-href="https://kkultem.github.io/apps/restorder/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
-              </div>
-              <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            </div>
-          </article>
           <article class="app-card soon-card is-coming" data-app="carcare" data-app-href="https://kkultem.github.io/apps/carcare/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -2578,7 +2579,7 @@
         'apps.cardDetail': '자세히 보기', 'apps.modalKw': '검색 키워드', 'apps.modalClose': '닫기',
         'apps.academy.s': '학원·교습소·공부방 · 출결·수강료·3단계 교재발주', 'apps.prosTitle': '이 앱의 장점', 'apps.prosCtaLead': '원하시는 기능이 더 있으신가요? 매장에 맞게 맞춤으로 추가해 드립니다.', 'apps.prosCtaBtn': '이 업종 맞춤 기능 요청하기',
         'meta.keywords': '식당 발주, 식당 재고, 자동 발주, 거래처 발주, 입고 검수, 세탁소, 수선샵, 세탁, 수선, 카케어, 썬팅, 세차, 광택, 뷰티, 네일, 속눈썹, 피부, 반려견 미용, 애견미용, 호텔, 유치원, 출장설비, 에어컨 청소, 집수리, 필라테스, PT, 요가, 꽃집, 플라워샵, 주문케이크, 디저트, 사진관, 셀프스튜디오, 증명사진, 펜션, 게스트하우스, 독채, 풀빌라, 교습소, 공부방, 개인레슨, 카페, 베이커리, 소형식당, 미용실, 헤어샵, 바버샵, 휴대폰 수리, 노트북 수리, 가전 수리, 스터디카페, 공유오피스, 연습실, 공간대여, 공방, 원데이클래스, 체험 스튜디오, 렌탈샵, 카메라 렌탈, 캠핑, 행사, 악기, 자전거, 전기자전거, 전동킥보드, 대여, 태권도, 무술, 격투기, 도장, 부동산 관리, 임대관리, 건물 관리, 스마트스토어, 셀러, 영상 제작, 콘텐츠 제작, 에이전시, 안경원, 치과기공, 기공랩, 광학랩, laundry, alterations, car care, tinting, wash, detailing, nails, lash, pet grooming, daycare, AC cleaning, home repair, pilates, yoga, florist, cake, photo studio, self studio, pension, guesthouse, tutoring, study room, private lesson, cafe, bakery, restaurant, hair salon, barber, phone repair, laptop repair, appliance repair, study cafe, coworking, practice room, space rental, workshop, one-day class, rental, camera, camping, event, instrument, bike, e-bike, kick scooter, taekwondo, martial arts, dojo, property, rental management, smartstore, marketplace, seller, video production, agency, optical, dental lab, 만능실장, 업종별 관리 앱, 매장 관리',
-        'apps.g1': '실제 현장 운영 중', 'apps.g1b': '1개 서비스', 'apps.gOpen': '오픈 완료', 'apps.gOpenB': '7개 앱', 'apps.g2': '오픈 준비중', 'apps.g2b': '16개 업종 · 준비중',
+        'apps.g1': '실제 현장 운영 중', 'apps.g1b': '1개 서비스', 'apps.gOpen': '오픈 완료', 'apps.gOpenB': '8개 앱', 'apps.g2': '오픈 준비중', 'apps.g2b': '15개 업종 · 준비중',
         'apps.live': '운영 중', 'apps.soonBadge': '오픈 준비중', 'apps.edu': '교육', 'apps.free': '무료', 'apps.open': '앱 보기',
         'apps.openBadge': '오픈 · 월 3,900원', 'apps.startTrial': '로그인 후 구독하기', 'apps.loginToSubscribe': '로그인 후 구독하기', 'apps.subscribeGuide': '월 3,900원 구독 안내', 'apps.subscribeNotice': '결제 준비 중이에요 · 24시간 실시간 상담에서 \'{app}\' 구독을 안내해 드려요.', 'apps.openNow': '앱 열기 →', 'apps.soonInquiry': '오픈 준비중 · 맞춤 문의 가능', 'apps.testOpen': '테스트 열기 →', 'apps.modalSoonNote': '아직 오픈 준비중인 앱이에요. 원하시는 기능을 남겨 주시면 매장에 맞게 준비할게요.',
         'apps.trialConfirm': '\'{app}\' 구독은 월 3,900원 · 약정 없음 · 언제든 해지 가능해요. 24시간 실시간 상담으로 시작을 도와드려요.', 'apps.trialErr': '구독 안내를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
@@ -2588,7 +2589,7 @@
         'apps.academy.mk': '12월 수강료 정산', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': '초6 수학반 · 8명', 'apps.academy.mr1v': '₩1,680,000', 'apps.academy.mr2': '중1 과학반 · 6명', 'apps.academy.mr2v': '₩1,260,000', 'apps.academy.mr3': '고1 수학반 · 5명', 'apps.academy.mr3s': '2명 미납',
         'apps.academy.t': '학원·교습소·공부방 OS', 'apps.academy.d': '원장님을 위한 학원 관리 OS — 출결, 수강료·교재비, 시간표, 예약자 관리(미납/선결제완료), 3단계 교재발주(음성 담기·장바구니), 학사일정표, A4 PDF. 4×2 초심플 메뉴판과 제대로 된 뒤로가기까지.',
         'apps.academy.c1': '수강료·교재비·미납자 일괄 문자', 'apps.academy.c2': '출결·시간표·예약자 관리', 'apps.academy.c3': '3단계 교재발주·음성 담기', 'apps.academy.c4': '학사일정표·A4 PDF 저장', 'apps.academy.kw': '학원 관리, 교습소, 공부방, 개인레슨, 학원비, 수강료, 출결, 시간표, 예약자 관리, 교재발주, 교재비, 학사일정표, A4 PDF, 학원·교습소·공부방 OS, 만능실장, 월 3,900원 구독', 'apps.academy.cta': '도입 문의하기',
-        'apps.restorder.t': '식당 발주·재고 OS', 'apps.restorder.s': '식당·주점 재고·발주', 'apps.restorder.kw': '식당 발주, 식당 재고, 주점 재고, 이자카야, 자동 발주, 거래처 발주, 입고 검수, 발주서, 재고관리, 주류 재고, 최소주문금액, 문자 발주', 'apps.restorder.live': '월 3,900원 구독', 'apps.restorder.open': '앱 열기 →', 'apps.restorder.d': '거래처별 자동·수동 발주 묶음, 발주서 문구 복사·문자 보내기, 입고 검수와 누락 재요청, 단가 인상 경고까지 — 사장님 혼자 쓰는 발주·재고 태블릿 OS.', 'apps.restorder.c1': '거래처별 자동·수동 발주', 'apps.restorder.c2': '발주서 문구 복사·문자', 'apps.restorder.c3': '입고 검수·누락 재요청', 'apps.restorder.c4': '단가 인상 경고',
+        'apps.restorder.t': '식당 발주·재고 OS', 'apps.restorder.s': '식당·주점 발주·재고 · 오늘 발주·입고 검수·단가 감시·외상 정산·원가', 'apps.restorder.kw': '식당 발주, 식당 재고, 주점 재고, 이자카야, 자동 발주, 거래처 발주, 입고 검수, 발주서, 재고관리, 주류 재고, 최소주문금액, 문자 발주', 'apps.restorder.live': '월 3,900원 구독', 'apps.restorder.open': '앱 열기 →', 'apps.restorder.d': '거래처별 자동·수동 발주 묶음, 발주서 문구 복사·문자 보내기, 입고 검수와 누락 재요청, 단가 인상 경고까지 — 사장님 혼자 쓰는 발주·재고 태블릿 OS.', 'apps.restorder.c1': '거래처별 자동·수동 발주', 'apps.restorder.c2': '발주서 문구 복사·문자', 'apps.restorder.c3': '입고 검수·누락 재요청', 'apps.restorder.c4': '단가 인상 경고',
         'apps.commonStock': '재고관리 · 거래처별 자동 발주 · 입고·단가 검수',         'apps.laundry.t': '세탁소·수선샵 OS', 'apps.laundry.s': '세탁소·수선샵 · 오늘 보드·사진 접수표·미수령 보관료·정액권·수거배달·정산', 'apps.laundry.kw': '세탁소 관리 프로그램, 세탁소 앱, 수선샵 관리, 드라이클리닝 POS, 세탁 접수표, 얼룩 사진, 미수령 보관료, 정액권, 선불권, 외상, 미수금, 수거 배달, 세탁 알림 문자, 일마감, 월 정산, A4 리포트, 재고 발주, 재고관리, 자동 발주, 거래처 발주, 입고 검수', 'apps.laundry.live': '월 3,900원 구독', 'apps.laundry.open': '앱 열기 →', 'apps.laundry.d': '재고관리·거래처별 자동 발주·입고 검수 공통 탑재 — 초심플 홈 메뉴판, 오늘 접수·출고 보드(접수→작업중→완료 보관→수령완료·부분 수령), 빠른 접수표(품목 원탭·얼룩/찢김/단추 탈락 사진·출고일 자동·접수표 인쇄/문자), 미수령 7/30/90일 배지·보관료 계산·처분 고지, 단골·외상·정액권, 수거·배달 체크리스트, 일마감·월 정산 A4 리포트, 알림 문자 10종·발송 대기 큐.', 'apps.laundry.c1': '빠른 접수표·얼룩 사진', 'apps.laundry.c2': '오늘 접수·출고 보드', 'apps.laundry.c3': '미수령 7/30/90일·보관료', 'apps.laundry.c4': '정액권·외상·A4 정산',
         'apps.carcare.t': '카케어 OS', 'apps.carcare.s': '썬팅·세차·광택 · 재고·자동 발주', 'apps.carcare.kw': '재고관리, 자동 발주, 거래처 발주, 입고 검수, 카케어 · 썬팅 · 세차샵', 'apps.carcare.live': '월 3,900원 구독', 'apps.carcare.open': '앱 열기 →', 'apps.carcare.d': '재고관리·거래처별 자동 발주·입고 검수 공통 탑재 — 6면 흠집 체크·서명 입고 확인서, 시공·출고 보드, 전자 보증서·6개월/1년 점검, 다회권, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.carcare.c1': '6면 흠집 체크맵·서명', 'apps.carcare.c2': '시공·출고 보드', 'apps.carcare.c3': '전자 보증서·점검', 'apps.carcare.c4': 'A4 정산 리포트',
         'apps.beauty.t': '뷰티샵 OS', 'apps.beauty.s': '네일·속눈썹·피부 · 재고·자동 발주', 'apps.beauty.kw': '재고관리, 자동 발주, 거래처 발주, 입고 검수, 뷰티 · 네일 · 속눈썹샵', 'apps.beauty.live': '월 3,900원 구독', 'apps.beauty.open': '앱 열기 →', 'apps.beauty.d': '재고관리·거래처별 자동 발주·입고 검수 공통 탑재 — 예약금·노쇼 관리, 시술 차트·패치테스트 동의·서명, 회원권 자동 차감·환불 계산, A4 정산까지 — 카운터 태블릿 하나로.', 'apps.beauty.c1': '예약금·노쇼 이력', 'apps.beauty.c2': '시술 차트·동의·서명', 'apps.beauty.c3': '회원권 차감·환불 계산', 'apps.beauty.c4': 'A4 정산 리포트',
@@ -2777,7 +2778,7 @@
         'chat.qa.custom': '가능해요. 고객님의 상황에 맞게 바로 맞춰드립니다. 맞춤 제작·전용 기능 추가는 첫 달 이용료 선결제 확인 후 착수돼요. (대규모 전용 개발은 사전 협의 후 진행)',
         'chat.qa.email': '편하게 메일 주셔도 돼요 — kkultem.studio@gmail.com. 확인하는 대로 답장드릴게요.',
         'chat.qa.install': '설치 필요 없어요! 링크만 누르면 태블릿·PC·스마트폰 브라우저에서 바로 열리고, 같은 화면·같은 데이터가 실시간으로 동기화돼요. 즐겨찾기에 넣어 두시면 앱처럼 쓰실 수 있어요.',
-        'chat.qa.apps': '지금은 학원·교습소·공부방 OS, 뷰티샵 OS, 미용실·바버샵 OS, 헬스·PT·필라테스 OS, 태권도·체육관·도장 OS, 애견미용·펫호텔·유치원 OS, 세탁소·수선샵 OS 7개 앱이 오픈되어 월 3,900원으로 바로 구독할 수 있어요. 나머지 16개 업종 앱은 오픈 준비중이고, 앱 목록 탭에서 한눈에 보실 수 있어요. 무료 생활 계산기는 페이지 맨 아래 링크에서 볼 수 있어요.',
+        'chat.qa.apps': '지금은 학원·교습소·공부방 OS, 뷰티샵 OS, 미용실·바버샵 OS, 헬스·PT·필라테스 OS, 태권도·체육관·도장 OS, 애견미용·펫호텔·유치원 OS, 세탁소·수선샵 OS, 식당 발주·재고 OS 8개 앱이 오픈되어 월 3,900원으로 바로 구독할 수 있어요. 나머지 15개 업종 앱은 오픈 준비중이고, 앱 목록 탭에서 한눈에 보실 수 있어요. 무료 생활 계산기는 페이지 맨 아래 링크에서 볼 수 있어요.',
         'chat.qa.device': '네! 태블릿 하나로 가볍게 시작하시고, PC와 스마트폰에서도 같은 화면과 데이터를 실시간으로 함께 보실 수 있어요. 카운터 태블릿에서 접수하면 사장님 PC와 직원 폰에 바로 반영돼요.',
         'chat.qa.hello': '안녕하세요! 무엇을 도와드릴까요? \\\'요금\\\', \\\'구독\\\', \\\'메시지 발송\\\'처럼 편하게 물어보세요.',
         'chat.qa.fallback': "빠른 안내에서는 딱 맞는 답을 찾지 못했어요. 아래 버튼을 누르면 방금 쓰신 내용 그대로 운영팀 1:1 상담으로 바로 넘어가요. (또는 고객센터의 24시간 실시간 상담 · kkultem.studio@gmail.com)",
@@ -2875,7 +2876,7 @@
         'apps.cardDetail': 'Details', 'apps.modalKw': 'Search keywords', 'apps.modalClose': 'Close',
         'apps.academy.s': 'Academy · Tutoring · Study Room · Attendance, tuition, 3-step book ordering', 'apps.prosTitle': 'Key advantages', 'apps.prosCtaLead': 'Need one more feature for your shop? We customize it to fit your workflow.', 'apps.prosCtaBtn': 'Request custom feature',
         'meta.keywords': 'restaurant stock, restaurant ordering, supplier order, auto order, receiving, laundry, alterations, dry cleaning, tailoring, car care, tinting, wash, detailing, nails, lash, skin, pet grooming, pet hotel, daycare, AC cleaning, home repair, pilates, PT, yoga, florist, custom cake, dessert, photo studio, self studio, ID photo, pension, guesthouse, whole house, pool villa, tutoring, study room, private lesson, cafe, bakery, small restaurant, hair salon, barber, phone repair, laptop repair, appliance repair, study cafe, coworking, practice room, space rental, workshop, one-day class, experience studio, rental shop, camera, camping, event AV, instrument, bike shop, e-bike, kick scooter, rental, taekwondo, martial arts, dojo, property, rental management, building, seller, smartstore, marketplace, video production, content, agency, optical, dental lab, Manneung Manager, shop management apps',
-        'apps.g1': 'In Real-World Operation', 'apps.g1b': '1 service', 'apps.gOpen': 'Open now', 'apps.gOpenB': '7 apps', 'apps.g2': 'Coming soon', 'apps.g2b': '16 industries · in preparation',
+        'apps.g1': 'In Real-World Operation', 'apps.g1b': '1 service', 'apps.gOpen': 'Open now', 'apps.gOpenB': '8 apps', 'apps.g2': 'Coming soon', 'apps.g2b': '15 industries · in preparation',
         'apps.live': 'Live', 'apps.soonBadge': 'Coming soon', 'apps.edu': 'Education', 'apps.free': 'Free', 'apps.open': 'Open app',
         'apps.openBadge': 'Live · $2.9/mo', 'apps.startTrial': 'Sign in to subscribe', 'apps.loginToSubscribe': 'Sign in to subscribe', 'apps.subscribeGuide': 'See the $2.9/mo plan', 'apps.subscribeNotice': 'Checkout is coming soon · our 24/7 live chat will help you subscribe to \'{app}\'.', 'apps.openNow': 'Open app →', 'apps.soonInquiry': 'Coming soon · Custom requests welcome', 'apps.testOpen': 'Test open →', 'apps.modalSoonNote': 'This app is still in preparation. Tell us what you need and we will prepare it for your shop.',
         'apps.trialConfirm': '\'{app}\' is $2.9/mo — no contract, cancel anytime. Our 24/7 live chat helps you get started.', 'apps.trialErr': 'Could not load the subscription info. Please try again in a moment.',
@@ -2885,7 +2886,7 @@
         'apps.academy.mk': 'December tuition summary', 'apps.academy.mkp': 'A4 PDF', 'apps.academy.mr1': 'Grade 6 Math · 8 students', 'apps.academy.mr1v': '$1,230', 'apps.academy.mr2': 'Grade 7 Science · 6 students', 'apps.academy.mr2v': '$920', 'apps.academy.mr3': 'Grade 10 Math · 5 students', 'apps.academy.mr3s': '2 unpaid',
         'apps.academy.t': 'Academy OS (Academy · Tutoring · Study Room)', 'apps.academy.d': 'An academy management OS for owners — attendance, tuition and book fees, timetable, reservations (unpaid / prepaid done), 3-step book ordering (voice add, cart), school calendar and A4 PDFs, with a super-simple 4×2 menu and a back button that works.',
         'apps.academy.c1': 'Tuition, book fees & bulk unpaid texts', 'apps.academy.c2': 'Attendance, timetable & reservations', 'apps.academy.c3': '3-step book ordering & voice add', 'apps.academy.c4': 'School calendar & A4 PDFs', 'apps.academy.kw': 'academy management, tutoring centre, study room, private lesson, tuition, attendance, timetable, reservations, book ordering, school calendar, A4 PDF, Academy OS, Manneung Manager, $2.9/mo', 'apps.academy.cta': 'Ask about using it at your shop',
-        'apps.restorder.t': 'Restaurant Stock OS', 'apps.restorder.s': 'Restaurant Stock & Ordering', 'apps.restorder.kw': 'restaurant stock, restaurant ordering, bar stock, izakaya, auto order, supplier order, receiving, order sheet, inventory, liquor stock, minimum order, SMS order', 'apps.restorder.live': '$2.9/mo', 'apps.restorder.open': 'Open app →', 'apps.restorder.d': 'Auto and manual orders grouped by supplier, copy or text the order sheet, receiving checks with short-delivery re-requests and price-rise alerts — a stock and ordering tablet OS for one owner.', 'apps.restorder.c1': 'Auto / manual orders by supplier', 'apps.restorder.c2': 'Copy · text order sheet', 'apps.restorder.c3': 'Receiving & short re-request', 'apps.restorder.c4': 'Price-rise alerts',
+        'apps.restorder.t': 'Restaurant Stock OS', 'apps.restorder.s': 'Restaurant stock & ordering · today order · receiving · price watch · credit settlement · cost calc', 'apps.restorder.kw': 'restaurant stock, restaurant ordering, bar stock, izakaya, auto order, supplier order, receiving, order sheet, inventory, liquor stock, minimum order, SMS order', 'apps.restorder.live': '$2.9/mo', 'apps.restorder.open': 'Open app →', 'apps.restorder.d': 'Auto and manual orders grouped by supplier, copy or text the order sheet, receiving checks with short-delivery re-requests and price-rise alerts — a stock and ordering tablet OS for one owner.', 'apps.restorder.c1': 'Auto / manual orders by supplier', 'apps.restorder.c2': 'Copy · text order sheet', 'apps.restorder.c3': 'Receiving & short re-request', 'apps.restorder.c4': 'Price-rise alerts',
         'apps.commonStock': 'Inventory & supplier auto-ordering · receiving & price checks',         'apps.laundry.t': 'Laundry & Alterations OS', 'apps.laundry.s': 'Laundry & alterations · Today board · photo intake · unclaimed & storage fee · passes · pickup & delivery · settlement', 'apps.laundry.kw': 'laundry shop software, dry cleaning POS, alterations shop, laundry intake, stain photo, unclaimed garments, storage fee, prepaid pass, credit, unpaid, pickup and delivery, laundry SMS, daily close, monthly settlement, inventory, auto order, supplier order, receiving', 'apps.laundry.live': '$2.9/mo', 'apps.laundry.open': 'Open app →', 'apps.laundry.d': 'Inventory & supplier auto-ordering built in — simple home menu, today’s intake & pickup board (received → in progress → ready · stored → picked up · part pickup), quick intake (tap items, stain/tear/button photos, auto due date, receipt print/text), unclaimed 7/30/90-day badges with storage fee and disposal notice, customers, credit and passes, pickup & delivery checklist, daily close and monthly A4 settlement, 10 message templates and a sending queue.', 'apps.laundry.c1': 'Quick intake · stain photos', 'apps.laundry.c2': 'Today intake & pickup board', 'apps.laundry.c3': 'Unclaimed 7/30/90d · storage fee', 'apps.laundry.c4': 'Passes · credit · A4 settlement',
         'apps.carcare.t': 'Car Care OS', 'apps.carcare.s': 'Tinting · Wash · Detailing · Stock & Order', 'apps.carcare.kw': 'inventory, auto order, supplier order, receiving, Car Care · Tinting · Wash Shop', 'apps.carcare.live': '$2.9/mo', 'apps.carcare.open': 'Open app →', 'apps.carcare.d': 'Inventory & supplier auto-ordering built in — 6-side damage check & signed check-in sheet, work & pickup board, digital warranties with 6/12-month check-ups, wash passes and an A4 settlement report — from one counter tablet.', 'apps.carcare.c1': '6-side damage map & signature', 'apps.carcare.c2': 'Work & pickup board', 'apps.carcare.c3': 'Digital warranties & check-ups', 'apps.carcare.c4': 'A4 settlement report',
         'apps.beauty.t': 'Beauty OS', 'apps.beauty.s': 'Nails · Lash · Skin · Stock & Order', 'apps.beauty.kw': 'inventory, auto order, supplier order, receiving, Beauty · Nail · Lash Studio', 'apps.beauty.live': '$2.9/mo', 'apps.beauty.open': 'Open app →', 'apps.beauty.d': 'Inventory & supplier auto-ordering built in — Deposits and no-show history, treatment charts with patch-test consent and e-signature, pass deduction and refund calculations, and an A4 settlement report — from one counter tablet.', 'apps.beauty.c1': 'Deposits & no-show history', 'apps.beauty.c2': 'Chart · consent · signature', 'apps.beauty.c3': 'Pass deduction & refunds', 'apps.beauty.c4': 'A4 settlement report',
@@ -3059,7 +3060,7 @@
         'sup.pqPhone': 'Phone number (optional, digits only for reply SMS)', 'sup.pqErrPhone': 'Enter your phone number as digits only (10–11 digits).',
         'sup.pqPrivacyNew': 'Your password is stored only as a hash · Your phone number is used only for the reply SMS.',
         'footer.tagline': 'Manneung Manager — shop-management apps that make everyday work a little lighter for shop owners.', 'footer.copy': '© 2026 Manneung Manager', 'footer.tools': 'Free web tools', 'footer.linksAria': 'Quick links', 'footer.note': 'Every feature keeps getting better.', 'footer.legalAria': 'Terms and policies', 'footer.terms': 'Terms', 'footer.privacy': 'Privacy', 'footer.refund': 'Refund',
-        'chat.qa.apps': 'Academy OS (academies, tutoring centres, study rooms), Beauty OS, Hair Salon & Barber OS, Gym · PT · Pilates OS, Taekwondo & Dojo OS, Grooming · Pet Hotel · Daycare OS and Laundry & Alterations OS are open now for $2.9/mo. The other 16 industry apps are in preparation — see them all in the Apps tab. The free everyday calculators are linked at the bottom of the page.',
+        'chat.qa.apps': 'Academy OS (academies, tutoring centres, study rooms), Beauty OS, Hair Salon & Barber OS, Gym · PT · Pilates OS, Taekwondo & Dojo OS, Grooming · Pet Hotel · Daycare OS, Laundry & Alterations OS and Restaurant Stock OS are open now for $2.9/mo. The other 15 industry apps are in preparation — see them all in the Apps tab. The free everyday calculators are linked at the bottom of the page.',
         'chat.openAria': 'Open support chat', 'chat.closeAria': 'Close chat', 'chat.sendAria': 'Send', 'chat.fab': 'Team chat', 'chat.title': 'Manneung Manager Support', 'chat.sub': 'FAQ', 'chat.subLive': 'Live 1:1 with our team',
         'chat.welcome': "Hi there! These are quick answers to common questions. Tap a button below for an instant answer, or tap the live 1:1 chat button above to talk to our team directly.",
         'chat.sendToLive': 'Send what I just typed to the team →',
@@ -4055,8 +4056,8 @@
     };
     var APP_PROS = {
       restorder: {
-        ko: ["거래처별 보기 기본 — 거래처 칩으로 골라 보고, 거래처 안에서 ⚡ 자동 발주와 ✋ 수동 발주 두 그룹으로 나눠 관리", "⚡ 자동 발주 — 품목마다 기준 수량(예: 소주 6병 이하)을 정하면 기준 이하로 떨어질 때 기본 발주 수량이 자동으로 담김", "기준·기본 수량 인라인 수정 — 재고 화면에서 기준 수량과 자동 발주 수량을 바로 고침", "✋ 수동 발주 — 희귀 주류·비정기 소모품은 [＋ 발주에 담기] 한 번으로 묶음에 끼워 넣고 [담김 ✓]로 해제", "큰 +/− 재고 실사 — 버튼과 직접 입력으로 현재고를 바로 조정하고, 부족·입고 대기 상태를 배지로 표시", "품목·거래처 관리 — 단위, 박스 환산 수량(1박스 = 30병), 단가, 최소주문금액(MOQ), 거래처 연락처·메모까지", "발주서 자동 묶음 — 거래처별로 자동/수동 품목을 나눠 합산하고 최소주문금액(MOQ) 미달을 경고", "발주 문구 복사·문자 보내기 — 거래처별 발주서 문구를 그대로 복사하거나 거래처 번호로 문자 앱 열기(sms:)", "발주 확정 → 입고 대기 — 확정하면 오늘 발주로 기록되고 배송 예정일이 자동 계산, 입고될 때까지 같은 품목 중복 담김 방지", "입고 대기 취소 — 확정한 발주를 취소하면 품목이 발주서로 되돌아와 다시 수량을 조정할 수 있어요", "입고 검수 3가지 — 전체 입고 / 일부 입고(받은 수량만 재고 반영) / 미도착(지연) 독촉 문자", "누락 재요청 문자 — 덜 들어온 품목만 모아 거래처에 재요청 문구를 바로 복사·발송", "단가 인상 경고 — 입고 단가가 오르면 +N% 경고와 함께 이전 단가를 이력으로 남김", "선택 기능 — 주류 공병 정산, 단체 예약 수요 가산, 직원 입력은 사장 4자리 PIN 승인 잠금", "POS 매출 CSV 연동(선택) — 판매 데이터를 올리면 재고를 자동 차감"],
-        en: ["By-supplier view by default — pick a supplier chip and manage ⚡ auto and ✋ manual order items in two groups", "⚡ Auto ordering — set a reorder point per item (e.g. soju at 6 bottles or less) and the default order quantity is added automatically when stock drops to it", "Inline threshold and quantity edits — change the reorder point and auto order quantity right on the stock screen", "✋ Manual ordering — add rare spirits or occasional supplies to the bundle with one tap on [+ Add to order], undo with [Added ✓]", "Big +/− stock counting — adjust stock with buttons or by typing, with low-stock and awaiting-delivery badges", "Items and suppliers — units, case quantities (1 case = 30 bottles), prices, minimum order (MOQ), supplier phone and notes", "Automatic order bundles — auto and manual items are summed per supplier, with a warning when below the minimum order (MOQ)", "Copy or text the order sheet — copy the supplier order message as-is, or open your SMS app to the supplier number (sms:)", "Confirm → awaiting delivery — confirming records today’s order and sets the delivery date, and stops the same item being added again until it arrives", "Cancel an awaiting order — cancelling puts the items back on the order sheet so quantities can be adjusted again", "Three receiving checks — receive all / receive partially (only received quantities go to stock) / not arrived (late) chase message", "Short-delivery re-request — gather only the missing items and copy or send a re-request message to the supplier", "Price-rise alert — when a received unit price goes up, a +N% warning is shown and the old price kept as history", "Optional extras — bottle deposit settlement, group-booking demand boost and a 4-digit owner PIN lock for staff input", "Optional POS sales CSV — upload sales data to deduct stock automatically"]
+        ko: ["초심플 홈 메뉴판 — 큰 타일 [오늘 발주]·[입고 검수]가 맨 위, 재고·유통기한·단가 감시·정산·원가·문자·거래처·POS·오늘 현황", "오늘 발주 — 거래처별 자동 묶음 문자 + [어제/지난주 그대로 담기] + [🎤 말로 담기]로 밤 발주 5분 끝", "입고 검수 — 주문 수량 vs 실제 입고 수량 원탭 대조, 누락·파손·오배송·반품 사유와 거래명세서 사진 첨부, 재발송/차감 요청 문자", "단가 감시 — 이전 단가 대비 5% 주황·10%+ 빨간 경고 배지, 입고 때 즉시 경고 + 월별 식재료 지출 추이", "정산·외상 — 입고금액−지급액=거래처별 미지급금 자동 계산, 송금 완료 기록, A4 가로 월 매입·거래처별 정산 리포트", "원가 계산 — 메뉴 식재료비 합산으로 원가율·마진·권장 판매가, 알림 문자 8종·발송 대기 큐(발송: 만능실장 고정)"],
+        en: ["Simple home menu — big tiles for Today order and Receiving on top, then Stock · Expiry · Prices · Settlement · Cost calc · Messages · Suppliers · POS sales · Today", "Today order — auto-bundled messages per supplier, copy yesterday / last week in one tap, and add by voice", "Receiving — match ordered vs received quantities, record missing / damaged / wrong / return reasons with a delivery note photo, and send a resend or credit request", "Price watch — amber at 5%+ and red at 10%+ versus the last price, alerts at check-in, and a 6-month ingredient spend trend", "Settlement & credit — unpaid balance per supplier = received purchases minus payments, mark paid, and print an A4 landscape monthly report", "Cost calc — menu food cost, cost ratio, margin and suggested price, 8 message templates with a sending queue (locked Manneung Manager footer)"],
       },
       academy: {
         ko: [
@@ -4437,9 +4438,9 @@
      * ===================================================================== */
     var auth = { token: '', member: null, items: [], busy: false, loaded: false };
 
-    /* 2027-01-02 — 홈페이지 앱 목록: 오픈 완료 7종(1호 학원·교습소·공부방 OS = academy, 2호 뷰티샵 OS = beauty, 3호 미용실·바버샵 OS = hair, 4호 헬스·PT·필라테스 OS = fitness, 5호 태권도·체육관·도장 OS = dojo, 6호 애견미용·펫호텔·유치원 OS = pet, 7호 세탁소·수선샵 OS = laundry), 나머지 16개는 오픈 준비중.
+    /* 2027-01-03 — 홈페이지 앱 목록: 오픈 완료 8종(1호 학원·교습소·공부방 OS = academy, 2호 뷰티샵 OS = beauty, 3호 미용실·바버샵 OS = hair, 4호 헬스·PT·필라테스 OS = fitness, 5호 태권도·체육관·도장 OS = dojo, 6호 애견미용·펫호텔·유치원 OS = pet, 7호 세탁소·수선샵 OS = laundry, 8호 식당 발주·재고 OS = restorder), 나머지 15개는 오픈 준비중.
        운영자·테스트 계정에만 준비중 카드에 [테스트 열기 →] 버튼을 보여 준다 (게이트와 같은 이메일 목록). */
-    var OPEN_SLUGS = ['academy', 'beauty', 'hair', 'fitness', 'dojo', 'pet', 'laundry'];
+    var OPEN_SLUGS = ['academy', 'beauty', 'hair', 'fitness', 'dojo', 'pet', 'laundry', 'restorder'];
     var OPERATOR_EMAILS = ['wjdeo8888@naver.com', 'wjdeo8288@gmail.com', 'wls0230@naver.com'];
     function isOpenApp(slug) { return OPEN_SLUGS.indexOf(slug) !== -1; }
     function isOperatorEmail(email) { return OPERATOR_EMAILS.indexOf(String(email || '').trim().toLowerCase()) !== -1; }
