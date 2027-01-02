@@ -26,7 +26,7 @@
     bike: { save: ['job-save', 'job-save-print', 'part-save', 'dep-save', 'settings-save', 'appr-add'], del: ['appr-del', 'set-logo-clear'] },
     cafe: { save: ['menu-save', 'staff-save', 'shift-save', 'stock-save', 'waste-save', 'settle-save', 'order-save', 'settings-save'], del: ['shift-del', 'waste-del'], wipe: ['sample-load'] },
     carcare: { save: ['intake-save', 'refund-save', 'warranty-issue-save', 'cust-save', 'cust-memo-save', 'pass-save', 'settings-save'], del: ['settings-logo-del'] },
-    dojo: { save: ['member-save', 'member-save-print', 'promo-save', 'exam-save', 'goods-save', 'settings-save'], add: ['bill-add', 'hold-add'], del: ['set-logo-clear'] },
+    dojo: { save: ['student-save', 'exam-save', 'exam-pass', 'exam-fail', 'belt-quick', 'pay-save', 'refund-save', 'vehicle-save', 'settings-save'], del: ['settings-logo-del'] },
     field: { save: ['draft-save', 'approval-save', 'extra-save', 'refund-save', 'contract-save', 'cust-save', 'cust-save-new', 'machine-save', 'machine-save-new', 'settings-save'], del: ['job-photo-del', 'settings-logo-del'] },
     fitness: { save: ['member-save', 'pass-save', 'hold-save', 'transfer-save', 'upgrade-save', 'passuse-save', 'session-save', 'inbody-save', 'locker-save', 'locker-return', 'trainer-save', 'settings-save', 'refund-apply'], del: ['settings-logo-del'], wipe: ['sample-load'] },
     flower: { save: ['ord-save', 'ref-save', 'cust-save', 'cost-save', 'settings-save'], add: ['loss-add'], del: ['loss-del'] },
@@ -87,7 +87,11 @@
     'sign-save': { t: ['서명 저장 확인', 'Save signature'], m: ['동의서 서명을 차트에 저장할까요?', 'Save the consent signature to the chart?'] },
     'naver-url-save': { t: ['저장 확인', 'Confirm save'], m: ['네이버 예약 주소를 저장할까요?', 'Save this Naver booking link?'] },
     'pass-use-count': { t: ['차감 확인', 'Confirm deduction'], m: ['회원권을 1회 차감할까요?', 'Deduct 1 use from this pass?'] },
-    'pass-use-amount': { t: ['차감 확인', 'Confirm deduction'], m: ['입력한 금액을 회원권에서 차감할까요?', 'Deduct this amount from the pass?'] }
+    'pass-use-amount': { t: ['차감 확인', 'Confirm deduction'], m: ['입력한 금액을 회원권에서 차감할까요?', 'Deduct this amount from the pass?'] },
+    'exam-pass': { t: ['합격 처리 확인', 'Confirm pass'], m: ['합격으로 처리하고 띠를 승급할까요? 이력이 남아요.', 'Mark as passed and promote the belt? History is recorded.'] },
+    'belt-quick': { t: ['승급 확인', 'Confirm promotion'], m: ['이 수련생을 다음 띠로 승급할까요? 오늘 날짜로 이력이 남아요.', 'Promote this student to the next belt? History is recorded with today\'s date.'] },
+    'refund-save': { t: ['환불 기록 저장', 'Save refund record'], m: ['환불 기록을 저장할까요? 수련생은 퇴관 처리돼요.', 'Save the refund record? The student is marked as ended.'] },
+    'exam-fail': { t: ['불합격 처리 확인', 'Confirm not passed'], m: ['불합격으로 기록할까요? 띠는 그대로예요.', 'Mark as not passed? The belt stays the same.'] }
   };
 
   /* 앱 코드는 IIFE 안이라 L()을 밖에서 부를 수 없다 → 앱이 render()마다 갱신하는

@@ -52,7 +52,7 @@
     workshop: { ko: '공방 OS', en: 'Workshop OS' },
     rental: { ko: '렌탈샵 OS', en: 'Rental Shop OS' },
     bike: { ko: '자전거샵 OS', en: 'Bike Shop OS' },
-    dojo: { ko: '도장 OS', en: 'Dojo OS' },
+    dojo: { ko: '태권도·도장 OS', en: 'Taekwondo & Dojo OS' },
     property: { ko: '부동산 관리 OS', en: 'Property OS' },
     seller: { ko: '셀러 OS', en: 'Seller OS' },
     agency: { ko: '영상 에이전시 OS', en: 'Agency OS' },
