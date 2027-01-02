@@ -1084,6 +1084,11 @@ body.modal-open{overflow:hidden}
 /* ---- 도장: 모바일에서는 등하원 카드 1열 ---- */
 .att-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media(min-width:900px){.att-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* ---- 도장: 환불 계산 결과 행(공용 .ref-result .rr-rows 사용, 보강) ---- */
+.ref-result .rr-rows b{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ref-result .tot-row.big span:last-child{font-variant-numeric:tabular-nums}
 </style>
 </head>
 
@@ -2706,7 +2711,7 @@ function tuitionHTML(){
       <div class="field"><label>${L('이용 종료일','End')}</label><input class="inp" id="refEnd" type="date" value="${esc(r.endDate)}"></div>
       <div class="field"><label>${L('해지일','Cancel date')}</label><input class="inp" id="refCancel" type="date" value="${esc(r.cancelDate)}"></div>
     </div>
-    <div class="tot-box mt8" id="refBox">${refundResultHTML(r, res)}</div>
+    <div class="tot-box ref-result mt8" id="refBox">${refundResultHTML(r, res)}</div>
     <div class="flexwrap mt8">
       <button type="button" class="btn btn-primary" data-act="refund-save">${L('환불 기록 저장','Save refund record')}</button>
       <button type="button" class="btn btn-soft" data-act="refund-print">🖨 ${L('A4 환불 확인서','A4 statement')}</button>
