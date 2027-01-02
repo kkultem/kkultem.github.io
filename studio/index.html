@@ -63,6 +63,11 @@
     a { color: inherit; }
     button { font-family: inherit; }
     [hidden] { display: none !important; }
+    .install-guide { position: fixed; inset: 0; z-index: 9999; background: rgba(10,13,20,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .install-guide-card { background: #fff; border-radius: 18px; max-width: 360px; width: 100%; padding: 22px 20px 18px; box-shadow: var(--shadow-lg); }
+    .install-guide-card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+    .install-guide-card p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+    .install-guide-card .btn { width: 100%; margin-top: 8px; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .skip-link { position: absolute; left: -999px; top: 8px; z-index: 200; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
     .skip-link:focus { left: 12px; }
@@ -1242,6 +1247,7 @@
               <div class="hero-cta">
                 <a class="btn btn-primary" href="#apps" data-tab-link="apps" data-i18n="hero.cta1">앱 둘러보기</a>
                 <a class="btn btn-ghost" href="#feedback" data-tab-link="feedback" data-i18n="hero.cta2">고객센터</a>
+                <button type="button" class="btn btn-ghost" id="installBtn" aria-label="홈화면에 추가" data-i18n-aria="install.aria"><span data-i18n="install.btn">📲 홈화면에 추가</span></button>
               </div>
               <ul class="hero-badges">
                 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b1">카드 등록 없는 7일 무료</span></li>
@@ -2359,6 +2365,17 @@
     </div>
   </div>
 
+  <!-- 📲 홈화면에 추가 안내 (beforeinstallprompt 미지원 환경) -->
+  <div class="install-guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle" hidden>
+    <div class="install-guide-card">
+      <h3 id="installGuideTitle" data-i18n="install.title">📲 홈 화면에 추가</h3>
+      <p data-i18n="install.ios">아이폰 사파리: 아래 공유 버튼(□↑) → 「홈 화면에 추가」를 누르면 끝!</p>
+      <p data-i18n="install.inapp">카카오톡·인스타 등 앱 안이라면: 오른쪽 위 ⋮(또는 ⋯) → 「외부 브라우저로 열기」 후 다시 눌러 주세요.</p>
+      <p data-i18n="install.android">안드로이드 크롬: 주소창 오른쪽 ⋮ → 「홈 화면에 추가」 또는 「앱 설치」.</p>
+      <button type="button" class="btn btn-primary" id="installGuideClose" data-i18n="install.close">확인</button>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
 
   <script type="application/ld+json">
@@ -2438,6 +2455,11 @@
         'hero.sub': 'PC·스마트폰 실시간 동기화 · 7일 무료 체험 · 월 ₩3,900 ($2.9)',
         'hero.lead': '수첩·종이 접수증·엑셀 대신, 카운터 태블릿 한 대로 접수·고객·결제·정산 PDF까지. 설치 없이 링크 하나로 열려요.',
         'hero.cta1': '앱 둘러보기', 'hero.cta2': '고객센터',
+        'install.btn': '📲 홈화면에 추가', 'install.aria': '홈화면에 추가', 'install.title': '📲 홈 화면에 추가',
+        'install.ios': '아이폰 사파리: 아래 공유 버튼(□↑) → 「홈 화면에 추가」를 누르면 끝!',
+        'install.inapp': '카카오톡·인스타 등 앱 안이라면: 오른쪽 위 ⋮(또는 ⋯) → 「외부 브라우저로 열기」 후 다시 눌러 주세요.',
+        'install.android': '안드로이드 크롬: 주소창 오른쪽 ⋮ → 「홈 화면에 추가」 또는 「앱 설치」.',
+        'install.close': '확인',
         'hero.b1': '카드 등록 없는 7일 무료', 'hero.b2': '월 ₩3,900 ($2.9) · 가격도 가볍게', 'hero.b3': '말씀하신 개선 빠르게 반영',
         'hero.earlyBadge': '초기 도입 매장 모집 중',
         'hero.earlyCopy': '고객님의 상황에 맞게 바로 맞춰드립니다. <strong>(대규모 전용 개발은 사전 협의 후 진행)</strong>',
@@ -2727,6 +2749,11 @@
         'hero.sub': 'Synced live on PC & phone · 7-day free trial · $2.9/mo',
         'hero.lead': 'No notebook, paper slips or spreadsheets. Take intake, customers, payments and settlement PDFs from one counter tablet — open with a single link, nothing to install.',
         'hero.cta1': 'See the apps', 'hero.cta2': 'Support',
+        'install.btn': '📲 Add to Home Screen', 'install.aria': 'Add to Home Screen', 'install.title': '📲 Add to Home Screen',
+        'install.ios': 'iPhone Safari: tap the Share button (□↑) → “Add to Home Screen”.',
+        'install.inapp': 'In KakaoTalk or Instagram: tap ⋮ (or ⋯) → “Open in browser”, then tap this button again.',
+        'install.android': 'Android Chrome: tap ⋮ → “Add to Home screen” or “Install app”.',
+        'install.close': 'Got it',
         'hero.b1': '7-day free trial, no card needed', 'hero.b2': '$2.9/mo — light on the wallet too', 'hero.b3': 'Your feedback, reflected quickly',
         'hero.earlyBadge': 'Now onboarding early shops',
         'hero.earlyCopy': "<strong>Tailored to fit your shop, fast.</strong> (Major custom builds quoted separately in advance.)",
@@ -7120,9 +7147,48 @@
       } catch (e) { /* ignore */ }
     }
 
+    function initInstall() {
+      var btn = $('installBtn');
+      var guide = $('installGuide');
+      var deferred = null;
+      function standalone() {
+        try {
+          if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+          if (window.navigator.standalone === true) return true;
+        } catch (e) {}
+        return false;
+      }
+      function syncBtn() { if (btn) btn.hidden = standalone(); }
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        syncBtn();
+      });
+      window.addEventListener('appinstalled', function () {
+        deferred = null;
+        if (btn) btn.hidden = true;
+      });
+      if (btn) btn.addEventListener('click', function () {
+        if (standalone()) return;
+        if (deferred && typeof deferred.prompt === 'function') {
+          var p = deferred; deferred = null;
+          try { p.prompt(); } catch (e) {}
+          if (p.userChoice && p.userChoice.then) p.userChoice.then(function () { syncBtn(); });
+          return;
+        }
+        if (guide) guide.hidden = false;
+      });
+      if (guide) guide.addEventListener('click', function (e) { if (e.target === guide) guide.hidden = true; });
+      var gc = $('installGuideClose');
+      if (gc) gc.addEventListener('click', function () { if (guide) guide.hidden = true; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && guide && !guide.hidden) guide.hidden = true; });
+      syncBtn();
+    }
+
     function init() {
       currentLang = detectLang();
       registerStudioSW();
+      initInstall();
       initTabs();
       initSupport();
       initRelayManual();
