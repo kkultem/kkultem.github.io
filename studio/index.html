@@ -1053,6 +1053,8 @@
     .fb-forgot { margin: 10px 0 0; font-size: 12.5px; }
     #authResetHint { margin: 0 0 10px; }
     .my-plan.is-canceled { background: #F2F4F7; color: #344054; }
+    .my-plan.is-member { background: #F1F3F8; color: var(--ink-2); }
+    .my-join-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid #C7D2FE; background: var(--indigo-50); font-size: 12.5px; font-weight: 750; line-height: 1.55; color: #2B2A72; }
     .my-sub { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
     .my-trial-note { margin: 0; font-size: 12.5px; font-weight: 650; line-height: 1.5; color: var(--ink-3); }
     .my-cancel-done { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 650; color: var(--ink-2); line-height: 1.5; }
@@ -2287,10 +2289,10 @@
           </div>
         </div>
         <div class="fb-submit-row">
-          <button type="submit" class="btn btn-primary" id="authRegSubmit" data-i18n="auth.registerBtn">무료 가입 · 7일 체험 시작</button>
+          <button type="submit" class="btn btn-primary" id="authRegSubmit" data-i18n="auth.registerBtn">무료 회원가입</button>
           <span class="fb-status" id="authRegStatus" role="status" aria-live="polite"></span>
         </div>
-        <p class="fb-privacy" data-i18n="auth.regNote">가입 즉시 7일 무료 체험이 시작돼요 · 카드 등록 없음.</p>
+        <p class="fb-privacy" data-i18n="auth.regNote">가입은 무료예요 · 원하는 앱에서 7일 무료체험을 시작해요 · 카드 등록 없음.</p>
       </form>
     </div>
   </div>
@@ -2308,6 +2310,7 @@
         </div>
         <span class="my-plan" id="myPlan">—</span>
       </div>
+      <p class="my-join-note" id="myJoinNote" hidden data-i18n="auth.joinNote">가입이 완료됐어요! 아래 앱을 둘러보고 원하는 앱에서 7일 무료체험을 시작해 보세요.</p>
       <dl class="my-info" id="myInfo"></dl>
       <div class="my-section" id="myCloudSection">
         <h4 data-i18n="my.cloudTitle">클라우드 동기화 현황</h4>
@@ -2316,6 +2319,7 @@
       <div class="my-section my-sub" id="mySubSection">
         <h4 data-i18n="my.subTitle">구독 관리</h4>
         <p class="my-trial-note" id="myTrialNote" hidden data-i18n="my.trialNoCard">카드 등록이 없어 자동 결제되지 않아요.</p>
+        <p class="my-trial-note" id="myMemberNote" hidden data-i18n="my.memberNote">카드 등록 없이 원하는 앱에서 7일 무료체험을 시작할 수 있어요.</p>
         <div class="my-cancel-done" id="myCancelDone" hidden>
           <span class="my-cancel-badge" data-i18n="my.canceledBadge">해지 완료</span>
           <span id="myCancelDoneText"></span>
@@ -2497,6 +2501,7 @@
         'meta.keywords': '식당 발주, 식당 재고, 자동 발주, 거래처 발주, 입고 검수, 세탁소, 수선샵, 세탁, 수선, 카케어, 썬팅, 세차, 광택, 뷰티, 네일, 속눈썹, 피부, 반려견 미용, 애견미용, 호텔, 유치원, 출장설비, 에어컨 청소, 집수리, 필라테스, PT, 요가, 꽃집, 플라워샵, 주문케이크, 디저트, 사진관, 셀프스튜디오, 증명사진, 펜션, 게스트하우스, 독채, 풀빌라, 교습소, 공부방, 개인레슨, 카페, 베이커리, 소형식당, 미용실, 헤어샵, 바버샵, 휴대폰 수리, 노트북 수리, 가전 수리, 스터디카페, 공유오피스, 연습실, 공간대여, 공방, 원데이클래스, 체험 스튜디오, 렌탈샵, 카메라 렌탈, 캠핑, 행사, 악기, 자전거, 전기자전거, 전동킥보드, 대여, 태권도, 무술, 격투기, 도장, 부동산 관리, 임대관리, 건물 관리, 스마트스토어, 셀러, 영상 제작, 콘텐츠 제작, 에이전시, 안경원, 치과기공, 기공랩, 광학랩, laundry, alterations, car care, tinting, wash, detailing, nails, lash, pet grooming, daycare, AC cleaning, home repair, pilates, yoga, florist, cake, photo studio, self studio, pension, guesthouse, tutoring, study room, private lesson, cafe, bakery, restaurant, hair salon, barber, phone repair, laptop repair, appliance repair, study cafe, coworking, practice room, space rental, workshop, one-day class, rental, camera, camping, event, instrument, bike, e-bike, kick scooter, taekwondo, martial arts, dojo, property, rental management, smartstore, marketplace, seller, video production, agency, optical, dental lab, 만능실장, 업종별 관리 앱, 매장 관리',
         'apps.g1': '실제 현장 운영 중', 'apps.g1b': '1개 서비스', 'apps.g2': '업종별 관리앱', 'apps.g2b': '23개 업종 · 23개 앱',
         'apps.live': '운영 중', 'apps.soonBadge': '출시 준비 중', 'apps.edu': '교육', 'apps.free': '무료', 'apps.open': '앱 보기',
+        'apps.trialConfirm': "'{app}' 7일 무료체험을 시작할까요? 카드 등록 없이 7일 후 자동 결제되지 않아요.", 'apps.trialErr': '무료체험을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.',
         'apps.cardTrial': '7일 무료 체험 · 사전 신청', 'apps.cardSuggest': '기능 수정 요청',
         'apps.note': '찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.', 'apps.noteLink': '맞춤 제작 의뢰 →',
         'apps.searchPh': '업종·기능으로 앱 검색 (예: 세탁, 예약, PDF)', 'apps.searchAria': '앱 검색', 'apps.searchClear': '검색어 지우기', 'apps.empty': '검색 결과가 없어요.', 'apps.emptyReset': '검색 초기화', 'apps.emptyCustom': '"{q}" 맞춤 제작 의뢰 →',
@@ -2644,11 +2649,11 @@
         'auth.pwShow': '비밀번호 보기', 'auth.pwHide': '비밀번호 숨기기',
         'auth.indLaundry': '세탁소 · 수선샵', 'auth.indCarcare': '카케어 · 썬팅 · 세차샵', 'auth.indBeauty': '뷰티 · 네일 · 속눈썹샵', 'auth.indPet': '반려견 미용·호텔·유치원', 'auth.indField': '에어컨 청소·수리·집수리', 'auth.indAcademy': '학원 · 교습소', 'auth.indMartial': '격투기 · PT 도장', 'auth.indOther': '기타',
         'auth.indOtherPh': '업종 직접 입력 (예: 철물점, 정육점, 키즈카페)', 'auth.indOtherAria': '업종 직접 입력', 'auth.errIndOther': '기타 업종은 직접 입력해 주세요. (예: 철물점)',
-        'auth.loginBtn': '로그인', 'auth.registerBtn': '무료 가입 · 7일 체험 시작',
-        'auth.loginNote': '가입한 이메일과 비밀번호로 로그인하세요.', 'auth.regNote': '가입 즉시 7일 무료 체험이 시작돼요 · 카드 등록 없음.',
+        'auth.loginBtn': '로그인', 'auth.registerBtn': '무료 회원가입',
+        'auth.loginNote': '가입한 이메일과 비밀번호로 로그인하세요.', 'auth.regNote': '가입은 무료예요 · 원하는 앱에서 7일 무료체험을 시작해요 · 카드 등록 없음.',
         'auth.errEmail': '이메일 주소를 다시 한번 확인해 주세요.', 'auth.errPwShort': '비밀번호는 영문·숫자·특수기호를 모두 포함해 8자 이상으로 정해 주세요.', 'auth.errPwWeak': '비밀번호는 영문·숫자·특수기호를 모두 포함해 8자 이상으로 정해 주세요.', 'auth.errPwConfirmEmpty': '비밀번호 확인 칸에 비밀번호를 한 번 더 입력해 주세요.', 'auth.errPwMismatch': '비밀번호가 서로 달라요. 두 칸을 다시 확인해 주세요.', 'auth.errPwEmpty': '비밀번호를 입력해 주세요.',
         'auth.errLogin': '이메일 또는 비밀번호가 맞지 않아요.', 'auth.errNet': '연결하지 못했어요. 잠시 후 다시 시도해 주세요.',
-        'auth.loggingIn': '로그인 중…', 'auth.registering': '가입 중…', 'auth.regDone': '7일 무료 체험이 시작됐어요!',
+        'auth.loggingIn': '로그인 중…', 'auth.registering': '가입 중…', 'auth.regDone': '가입이 완료됐어요! 아래 앱을 둘러보고 원하는 앱에서 7일 무료체험을 시작해 보세요.', 'auth.joinNote': '가입이 완료됐어요! 아래 앱을 둘러보고 원하는 앱에서 7일 무료체험을 시작해 보세요.',
         'auth.forgot': '비밀번호를 잊으셨나요?', 'auth.resetTitle': '비밀번호 재설정', 'auth.resetHint': '가입한 이메일로 6자리 코드를 보내드려요 · 15분 안에 입력해 주세요.',
         'auth.resetSend': '코드 받기', 'auth.resetSending': '보내는 중…',
         'auth.resetSent': '가입된 이메일이라면 6자리 코드를 보냈어요. 메일함을 확인해 주세요. (15분 유효)',
@@ -2656,8 +2661,8 @@
         'auth.resetConfirm': '비밀번호 바꾸기', 'auth.resetConfirming': '바꾸는 중…', 'auth.resetBack': '로그인으로 돌아가기',
         'auth.resetErrCode': '6자리 코드를 다시 확인해 주세요.', 'auth.resetDone': '비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.',
         'my.eyebrow': '마이페이지', 'my.shop': '상호 · 이름', 'my.industry': '업종', 'my.joined': '가입일', 'my.trialEnds': '체험 종료일', 'my.none': '—',
-        'my.planTrial': '7일 무료 체험 · D-{n}', 'my.planActive': '구독 중', 'my.planExpired': '만료', 'my.planCanceled': '해지됨',
-        'my.subTitle': '구독 관리', 'my.trialNoCard': '카드 등록이 없어 자동 결제되지 않아요.',
+        'my.planTrial': '7일 무료 체험 · D-{n}', 'my.planActive': '구독 중', 'my.planExpired': '만료', 'my.planCanceled': '해지됨', 'my.planMember': '일반회원 (체험 전)', 'my.trialBefore': '체험 시작 전',
+        'my.subTitle': '구독 관리', 'my.trialNoCard': '카드 등록이 없어 자동 결제되지 않아요.', 'my.memberNote': '카드 등록 없이 원하는 앱에서 7일 무료체험을 시작할 수 있어요.',
         'my.cancelBtn': '구독 해지', 'my.canceledBadge': '해지 완료', 'my.cancelDoneText': '{date} 해지 · 위약금 0원',
         'cancel.eyebrow': '구독 해지', 'cancel.title': '구독을 해지할까요?',
         'cancel.penalty': '위약금 0원 — 남은 기간 이용료를 추가로 내지 않아요.', 'cancel.keep': '문의·의뢰 내역은 30일 동안 보관된 뒤 삭제돼요.',
@@ -2792,6 +2797,7 @@
         'meta.keywords': 'restaurant stock, restaurant ordering, supplier order, auto order, receiving, laundry, alterations, dry cleaning, tailoring, car care, tinting, wash, detailing, nails, lash, skin, pet grooming, pet hotel, daycare, AC cleaning, home repair, pilates, PT, yoga, florist, custom cake, dessert, photo studio, self studio, ID photo, pension, guesthouse, whole house, pool villa, tutoring, study room, private lesson, cafe, bakery, small restaurant, hair salon, barber, phone repair, laptop repair, appliance repair, study cafe, coworking, practice room, space rental, workshop, one-day class, experience studio, rental shop, camera, camping, event AV, instrument, bike shop, e-bike, kick scooter, rental, taekwondo, martial arts, dojo, property, rental management, building, seller, smartstore, marketplace, video production, content, agency, optical, dental lab, Manneung Manager, shop management apps',
         'apps.g1': 'In Real-World Operation', 'apps.g1b': '1 service', 'apps.g2': 'Shop Management Apps', 'apps.g2b': '23 industries · 23 apps',
         'apps.live': 'Live', 'apps.soonBadge': 'In preparation', 'apps.edu': 'Education', 'apps.free': 'Free', 'apps.open': 'Open app',
+        'apps.trialConfirm': "Start a 7-day free trial of '{app}'? No card needed and nothing is charged automatically after 7 days.", 'apps.trialErr': 'Could not start the free trial. Please try again in a moment.',
         'apps.cardTrial': '7-day trial · Early access', 'apps.cardSuggest': 'Request an edit',
         'apps.note': "Don't see your trade? Leave one line about the chore that bugs you most and we'll answer honestly.", 'apps.noteLink': 'Request a custom build →',
         'apps.searchPh': 'Search apps by shop or feature (e.g. laundry, PDF)', 'apps.searchAria': 'Search apps', 'apps.searchClear': 'Clear search', 'apps.empty': 'No apps match your search.', 'apps.emptyReset': 'Reset search', 'apps.emptyCustom': 'Request "{q}" custom app →',
@@ -2937,11 +2943,11 @@
         'auth.pwShow': 'Show password', 'auth.pwHide': 'Hide password',
         'auth.indLaundry': 'Laundry & alterations', 'auth.indCarcare': 'Car care · tinting · wash', 'auth.indBeauty': 'Beauty · nail · lash', 'auth.indPet': 'Pet grooming · hotel · daycare', 'auth.indField': 'AC cleaning · repair · home repair', 'auth.indAcademy': 'Academy · tutoring', 'auth.indMartial': 'Martial arts · PT gym', 'auth.indOther': 'Other',
         'auth.indOtherPh': 'Enter your business type', 'auth.indOtherAria': 'Enter your business type', 'auth.errIndOther': 'Please type in your business type. (e.g. Hardware store)',
-        'auth.loginBtn': 'Log in', 'auth.registerBtn': 'Sign up free · Start 7-day trial',
-        'auth.loginNote': 'Log in with your email and password.', 'auth.regNote': 'Your 7-day free trial starts right away · No card needed.',
+        'auth.loginBtn': 'Log in', 'auth.registerBtn': 'Create free account',
+        'auth.loginNote': 'Log in with your email and password.', 'auth.regNote': 'Sign-up is free · Start a 7-day free trial in any app you like · No card needed.',
         'auth.errEmail': 'Please double-check your email address.', 'auth.errPwShort': 'Use at least 8 characters with letters, numbers and a symbol.', 'auth.errPwWeak': 'Use at least 8 characters with letters, numbers and a symbol.', 'auth.errPwConfirmEmpty': 'Please type your password again in the Confirm password field.', 'auth.errPwMismatch': 'The two passwords do not match. Please check both fields.', 'auth.errPwEmpty': 'Please enter your password.',
         'auth.errLogin': 'Email or password is incorrect.', 'auth.errNet': "Couldn't connect. Please try again shortly.",
-        'auth.loggingIn': 'Logging in…', 'auth.registering': 'Signing up…', 'auth.regDone': 'Your 7-day free trial has started!',
+        'auth.loggingIn': 'Logging in…', 'auth.registering': 'Signing up…', 'auth.regDone': 'Your account is ready! Browse the apps below and start a 7-day free trial in the app you want.', 'auth.joinNote': 'Your account is ready! Browse the apps below and start a 7-day free trial in the app you want.',
         'auth.forgot': 'Forgot password?', 'auth.resetTitle': 'Reset password', 'auth.resetHint': 'We will send a 6-digit code to your email · enter it within 15 minutes.',
         'auth.resetSend': 'Send code', 'auth.resetSending': 'Sending…',
         'auth.resetSent': 'If this email is registered, we sent a 6-digit code. Please check your inbox. (Valid for 15 minutes)',
@@ -2949,8 +2955,8 @@
         'auth.resetConfirm': 'Change password', 'auth.resetConfirming': 'Saving…', 'auth.resetBack': 'Back to log in',
         'auth.resetErrCode': 'Please check the 6-digit code and try again.', 'auth.resetDone': 'Your password has been changed. Please log in with the new password.',
         'my.eyebrow': 'My page', 'my.shop': 'Shop · Name', 'my.industry': 'Industry', 'my.joined': 'Joined', 'my.trialEnds': 'Trial ends', 'my.none': '—',
-        'my.planTrial': '7-day free trial · D-{n}', 'my.planActive': 'Subscribed', 'my.planExpired': 'Expired', 'my.planCanceled': 'Canceled',
-        'my.subTitle': 'Subscription', 'my.trialNoCard': 'No card on file, so nothing is charged automatically.',
+        'my.planTrial': '7-day free trial · D-{n}', 'my.planActive': 'Subscribed', 'my.planExpired': 'Expired', 'my.planCanceled': 'Canceled', 'my.planMember': 'Member (trial not started)', 'my.trialBefore': 'Trial not started',
+        'my.subTitle': 'Subscription', 'my.trialNoCard': 'No card on file, so nothing is charged automatically.', 'my.memberNote': 'Start a 7-day free trial in any app you like — no card needed.',
         'my.cancelBtn': 'Cancel subscription', 'my.canceledBadge': 'Canceled', 'my.cancelDoneText': 'Canceled on {date} · $0 fee',
         'cancel.eyebrow': 'Cancel subscription', 'cancel.title': 'Cancel your subscription?',
         'cancel.penalty': '$0 cancellation fee — no extra charge for the remaining days.', 'cancel.keep': 'Your inquiries and requests are kept for 30 days, then deleted.',
@@ -4186,7 +4192,7 @@
         '</section>';
       }
       var actions = '';
-      if (href) actions += '<a class="btn btn-indigo" href="' + escHtml(href) + '" target="_blank" rel="noopener">' + escHtml(t('apps.' + slug + '.open')) + '</a>';
+      if (href) actions += '<button type="button" class="btn btn-indigo" data-app-start="' + escHtml(slug) + '" data-app-href="' + escHtml(href) + '">' + escHtml(t('apps.' + slug + '.open')) + '</button>';
       if (isAcademy) actions += '<button type="button" class="btn btn-ghost" data-app-cta="academy">' + escHtml(t('apps.academy.cta')) + '</button>';
       return '' +
         '<p class="pq-dialog-eyebrow" id="appDialogEyebrow">' + escHtml(t('apps.' + slug + '.s')) + '</p>' +
@@ -4388,6 +4394,7 @@
       if (plan === 'active') return t('my.planActive');
       if (plan === 'expired') return t('my.planExpired');
       if (plan === 'canceled') return t('my.planCanceled');
+      if (plan === 'member') return t('my.planMember');
       return t('my.planTrial').replace('{n}', String(member && typeof member.daysLeft === 'number' ? member.daysLeft : 0));
     }
 
@@ -4396,6 +4403,7 @@
       if (plan === 'active') return 'active';
       if (plan === 'expired') return 'expired';
       if (plan === 'canceled') return 'canceled';
+      if (plan === 'member') return 'member';
       return 'trial';
     }
 
@@ -5055,7 +5063,7 @@
           [t('my.shop'), shopLine],
           [t('my.industry'), industryLabel(m.industry)],
           [t('my.joined'), dateOnly(m.createdAtKst) || t('my.none')],
-          [t('my.trialEnds'), dateOnly(m.trialEndsAt) || t('my.none')]
+          [t('my.trialEnds'), (m.plan === 'member' || m.isTrialStarted === false) ? t('my.trialBefore') : (dateOnly(m.trialEndsAt) || t('my.none'))]
         ];
         var h = '';
         cells.forEach(function (c) { h += '<div><dt>' + escHtml(c[0]) + '</dt><dd>' + escHtml(c[1]) + '</dd></div>'; });
@@ -5145,7 +5153,7 @@
           meta = t('my.cloudNever');
         }
         h += '<li><div class="my-cloud-main"><b>' + escHtml(name) + '</b><span>' + escHtml(meta) + '</span></div>'
-          + '<a class="my-cloud-open" href="' + d[3] + '" target="_blank" rel="noopener">' + escHtml(t('my.cloudOpen')) + ' →</a></li>';
+          + '<a class="my-cloud-open" href="' + d[3] + '" target="_blank" rel="noopener" data-app-start="' + escHtml(d[0]) + '" data-app-href="https://kkultem.github.io' + d[3] + '">' + escHtml(t('my.cloudOpen')) + ' →</a></li>';
       });
       h += '</ul>';
       box.innerHTML = h;
@@ -5154,10 +5162,11 @@
 
     /* ---------- 구독 관리 · 구독 해지 ---------- */
     function renderSubscriptionBox(m) {
-      var btn = $('myCancelBtn'), note = $('myTrialNote'), done = $('myCancelDone'), text = $('myCancelDoneText');
+      var btn = $('myCancelBtn'), note = $('myTrialNote'), memberNote = $('myMemberNote'), done = $('myCancelDone'), text = $('myCancelDoneText');
       var plan = (m && m.plan) || 'trial';
       if (btn) btn.hidden = plan !== 'active';
       if (note) note.hidden = !(plan === 'trial' || plan === 'expired');
+      if (memberNote) memberNote.hidden = plan !== 'member';
       if (done) done.hidden = plan !== 'canceled';
       if (text && plan === 'canceled') {
         var when = dateOnly(m.cancelRequestedAtKst) || dateOnly(m.updatedAtKst) || t('my.none');
@@ -5259,7 +5268,9 @@
       if (!modal) return;
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
-      setStatus('myStatus', opts.justRegistered ? t('auth.regDone') : '', opts.justRegistered ? 'ok' : '');
+      var joinNote = $('myJoinNote');
+      if (joinNote) joinNote.hidden = !opts.justRegistered;
+      setStatus('myStatus', '', '');
       loadMe(false);
     }
 
@@ -5295,10 +5306,68 @@
       if (cBtn) cBtn.addEventListener('click', openCancelModal);
     }
 
+    function openAppInNewTab(href) {
+      if (!href) return;
+      var w = null;
+      try { w = window.open(href, '_blank'); } catch (e) { w = null; }
+      if (w) { try { w.opener = null; } catch (e2) {} }
+      else { try { location.href = href; } catch (e3) {} }
+    }
+
+    /* 앱 열기 · 무료체험 열기 버튼 — 2027-01-02 가입과 체험 분리
+       · 비로그인 → 로그인/가입 모달
+       · 로그인 + plan 'member'(체험 전) → 확인창 → start-trial → 해당 앱 열기
+       · 로그인 + trial / active → 기존처럼 바로 열기 */
+    function startTrialForApp(slug, href) {
+      if (!auth.member) {
+        closeAppDetail();
+        openAuthModal('login');
+        return;
+      }
+      var plan = auth.member.plan || '';
+      if (plan !== 'member') { openAppInNewTab(href); return; }
+      var appName = t('apps.' + slug + '.t') || slug;
+      var msg = t('apps.trialConfirm').replace('{app}', appName);
+      var ok = false;
+      try { ok = window.confirm(msg); } catch (e) { ok = false; }
+      if (!ok) return;
+      if (auth.busy) return;
+      auth.busy = true;
+      authRequest('', { action: 'start-trial', app: slug }).then(function (r) {
+        auth.busy = false;
+        if (!r.ok || !r.data || r.data.ok !== true || !r.data.member) {
+          if (r.status === 401) {
+            clearAuthLocal();
+            closeAppDetail();
+            openAuthModal('login');
+            return;
+          }
+          showToast((r.data && r.data.error && r.data.error.message) || t('apps.trialErr'));
+          return;
+        }
+        auth.member = r.data.member;
+        updateAuthUI();
+        renderMypage();
+        closeAppDetail();
+        showToast(r.data.message || t('auth.regDone'));
+        openAppInNewTab(href);
+      }).catch(function () {
+        auth.busy = false;
+        showToast(t('apps.trialErr'));
+      });
+    }
+
     function initAuth() {
       initAuthModal();
       initMypageModal();
       initCancelModal();
+      document.addEventListener('click', function (e) {
+        if (!e.target || !e.target.closest) return;
+        var el = e.target.closest('[data-app-start]');
+        if (!el) return;
+        e.preventDefault();
+        startTrialForApp(el.getAttribute('data-app-start'), el.getAttribute('data-app-href') || '');
+      });
       var nav = $('authNavBtn');
       if (nav) nav.addEventListener('click', function () {
         if (auth.member) openMypageModal(); else openAuthModal('login');
@@ -6609,7 +6678,8 @@
       }
     }
 
-    /* 방이 사라졌어도(403·404) conv 는 절대 지우지 않는다 — [새 상담] 확인을 받을 때만 비움 */
+    /* 방에 접근할 수 없을 때(403 등) conv 는 지우지 않는다 — [새 상담] 확인을 받을 때만 비움.
+       404(삭제된 방)는 lcRefresh 에서 저장된 방 정보를 정리하고 새 상담 상태로 돌아간다. */
     function lcMarkRoomGone() {
       lcRoomGone = true;
       lcSetAllStatus(t('lc.errRoomGone'));
@@ -6626,7 +6696,27 @@
           lcRenderAll();
           return;
         }
-        if (r.status === 403 || r.status === 404) {
+        if (r.status === 404) {
+          /* 삭제된 방(테스트 방 정리 · 30일 자동 삭제) — 저장된 방 정보를 정리하고
+             폴링을 바로 멈춘 뒤 조용히 새 상담을 시작할 수 있는 상태로 되돌린다 */
+          var goneId = conv.roomId;
+          lcConv = null;
+          lcMessages = [];
+          lcRoomStatus = 'open';
+          lcRoomGone = false;
+          lcRestoredFromUrl = false;
+          lcAttCache = {};
+          lcPendingSend = null;
+          lcSending = false;
+          lcResetNotifyState();
+          lcSaveConv();
+          lcDropMsgsCache();
+          lcHistory.list = (lcHistory.list || []).filter(function (x) { return x && x.id !== goneId; });
+          lcSetAllStatus('');
+          lcRenderAll();
+          return;
+        }
+        if (r.status === 403) {
           if (lcRestoredFromUrl) {
             /* 링크로 새로 들어온 방이 서버에서 열리지 않음(틀린 열쇠·만료) — 빈 껍데기를 남기지 않고 첫 상담 폼으로 */
             lcRestoredFromUrl = false;

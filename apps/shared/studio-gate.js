@@ -4,6 +4,10 @@
      앱 화면과 ?demo=1 샘플 체험을 연다.
    · 토큰이 없거나 서버 확인(studio-auth ?action=me)이 실패하면
      앱 UI·샘플 데이터를 숨기고 Studio 로그인 안내 화면만 보여준다.
+   · 2027-01-02 가입·무료체험 분리 — plan 'member'(체험 전) 일반회원은
+     만능실장으로 돌아가 해당 앱의 무료체험을 시작하라는 안내 화면을 보여준다.
+     단, 운영자·테스트 이메일(wjdeo8888@naver.com · wjdeo8288@gmail.com · wls0230@naver.com)은
+     체험 시작 전이어도 모든 앱을 항상 열 수 있다.
    · 앱은 window.KK_STUDIO_GATE.whenOpen(fn) 으로 첫 렌더를 미룬다.
    · 이 스크립트는 다른 shared 스크립트보다 먼저, body 맨 앞에서 실행한다.
    ============================================================ */
@@ -15,6 +19,8 @@
   var TOKEN_KEY = 'kkultem.studio.auth';
   var STUDIO_URL = 'https://kkultem.github.io/studio/';
   var VERIFY_TIMEOUT_MS = 12000;
+  /* 2027-01-02 회원가입·무료체험 분리 — 운영자·테스트 계정은 체험 시작 전(member)이어도 23개 앱을 항상 연다 */
+  var OPERATOR_EMAILS = ['wjdeo8888@naver.com', 'wjdeo8288@gmail.com', 'wls0230@naver.com'];
 
   var state = 'checking'; /* checking | open | locked */
   var callbacks = [];
@@ -96,6 +102,25 @@
     }
   }
 
+  /* 로그인은 됐지만 아직 무료체험을 시작하지 않은 일반회원(member) — 만능실장에서 앱을 골라 체험을 시작하라고 안내 */
+  function showTrialNeeded() {
+    var o = ensureOverlay(); if (!o) return;
+    var en = isEn();
+    var title = en ? 'Start your free trial first' : '무료체험을 먼저 시작해 주세요';
+    var text = en
+      ? 'Go back to Manneung Manager and start the 7-day free trial for this app.'
+      : '만능실장으로 돌아가 해당 앱의 무료체험을 시작해 주세요.';
+    var btn = en ? 'Start the free trial in Manneung Manager →' : '만능실장에서 무료체험 시작하기 →';
+    var note = en
+      ? 'Once the trial has started, open the app again from Manneung Manager. No card needed.'
+      : '무료체험을 시작한 뒤 만능실장에서 앱을 다시 열어 주세요. 카드 등록 없이 7일 무료예요.';
+    o.innerHTML = '<div class="kg-card"><div class="kg-logo" style="font-size:16px">만능</div>'
+      + '<h1 class="kg-title">' + title + '</h1>'
+      + '<p class="kg-text">' + text + '</p>'
+      + '<a class="kg-btn" href="' + STUDIO_URL + '">' + btn + '</a>'
+      + '<div class="kg-note">' + note + '</div></div>';
+  }
+
   function open() {
     if (state === 'open') return;
     state = 'open';
@@ -115,11 +140,18 @@
     showLocked(!!canRetry);
   }
 
+  function lockTrial() {
+    state = 'locked';
+    try { root.classList.add('kk-gate-on'); } catch (e) {}
+    callbacks = [];
+    showTrialNeeded();
+  }
+
   function verify(token) {
     var done = false;
-    var finish = function (ok, canRetry) {
+    var finish = function (ok, canRetry, trialNeeded) {
       if (done) return; done = true;
-      if (ok) open(); else lock(canRetry);
+      if (ok) open(); else if (trialNeeded) lockTrial(); else lock(canRetry);
     };
     try {
       fetch(AUTH_API, { method: 'GET', cache: 'no-store', headers: { 'Accept': 'application/json', 'Authorization': 'Bearer ' + token } })
@@ -127,7 +159,13 @@
           return res.json().catch(function () { return null; }).then(function (data) { return { ok: res.ok, status: res.status, data: data }; });
         })
         .then(function (r) {
-          if (r.ok && r.data && r.data.ok === true && r.data.member) finish(true, false);
+          if (r.ok && r.data && r.data.ok === true && r.data.member) {
+            var m = r.data.member;
+            var email = String(m.email || '').toLowerCase();
+            var plan = String(m.plan || '');
+            if (plan === 'member' && OPERATOR_EMAILS.indexOf(email) === -1) finish(false, false, true);
+            else finish(true, false);
+          }
           else if (r.status === 401 || r.status === 403) finish(false, false);
           else finish(false, true); /* 일시 오류 — 다시 확인 버튼 */
         })
