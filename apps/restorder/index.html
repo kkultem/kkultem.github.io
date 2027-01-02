@@ -421,6 +421,62 @@ textarea.inp{resize:vertical;line-height:1.5}
 </style>
 </head>
 <body>
+<script>
+/* ============================================================
+   ?demo=1 체험 모드 — 샘플 데이터만 메모리에 두고
+   localStorage · 서버(/api) · 문자/전화 링크를 절대 건드리지 않는다
+   ============================================================ */
+(function(){
+  var demo=false;
+  try{ demo=(new URLSearchParams(location.search).get('demo')==='1'); }catch(e){}
+  if(!demo) return;
+  window.__KK_DEMO__=true;
+  try{ document.documentElement.classList.add('kk-demo'); }catch(e){}
+  /* 1) localStorage / sessionStorage 완전 차단 (실사용 데이터 읽기·덮어쓰기 0) */
+  try{
+    var P=window.Storage && window.Storage.prototype;
+    if(P){
+      P.getItem=function(){ return null; };
+      P.setItem=function(){};
+      P.removeItem=function(){};
+      P.clear=function(){};
+      P.key=function(){ return null; };
+      try{ Object.defineProperty(P,'length',{get:function(){ return 0; },configurable:true}); }catch(e){}
+    }
+  }catch(e){}
+  /* 2) /api 호출 완전 차단 */
+  try{
+    var nativeFetch=window.fetch? window.fetch.bind(window) : null;
+    window.fetch=function(input,init){
+      var u=typeof input==='string'? input : ((input&&input.url)||'');
+      if(u.indexOf('/api')!==-1 || u.indexOf('vercel.app')!==-1){
+        return Promise.resolve(new Response(JSON.stringify({ok:false,error:{code:'DEMO_MODE',message:'Demo mode does not call the server.'}}),{status:200,headers:{'Content-Type':'application/json'}}));
+      }
+      return nativeFetch? nativeFetch(input,init) : Promise.reject(new Error('fetch unavailable'));
+    };
+    if(window.XMLHttpRequest){ window.XMLHttpRequest.prototype.send=function(){}; }
+  }catch(e){}
+  /* 3) 문자·전화 링크는 열지 않는다 */
+  document.addEventListener('click', function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href^="sms:"],a[href^="tel:"]') : null;
+    if(a) e.preventDefault();
+  }, false);
+  /* 4) 화면 상단 1줄 배지 */
+  try{
+    var css=''
+      +'#kkDemoBar{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 10px;box-sizing:border-box;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.01em;line-height:1;color:#3730a3;background:#eef2ff;border-bottom:1px solid #c7d2fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+      +'#kkDemoBar .kk-en{display:none}'
+      +'html[lang="en"] #kkDemoBar .kk-ko{display:none}'
+      +'html[lang="en"] #kkDemoBar .kk-en{display:inline}'
+      +'html.kk-demo .sticky-top{top:30px}';
+    var st=document.createElement('style'); st.id='kkDemoStyle'; st.textContent=css;
+    document.head.appendChild(st);
+    var bar=document.createElement('div'); bar.id='kkDemoBar'; bar.setAttribute('role','note');
+    bar.innerHTML='<span class="kk-ko">체험 모드 · 샘플 데이터</span><span class="kk-en">Demo mode · Sample data</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }catch(e){}
+})();
+</script>
 <div id="app"></div>
 <div id="modalRoot"></div>
 <div id="toastRoot"></div>
@@ -441,6 +497,7 @@ const DAY_KO=['일','월','화','수','목','금','토'];
 const DAY_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const USD_RATE=1380;
+const DEMO_MODE=!!window.__KK_DEMO__; /* ?demo=1 즉시 체험 모드 */
 
 const CATS=[
   {id:'liquor', ko:'주류', en:'Liquor', def:'주류', defEn:'Liquor'},
@@ -649,8 +706,8 @@ function normalizeDB(db){
   out.log=Array.isArray(db.log)? db.log.slice(-100):[];
   return out;
 }
-function loadDB(){ try{ const raw=localStorage.getItem(STORE_KEY); if(!raw) return null; return normalizeDB(JSON.parse(raw)); }catch(e){ return null; } }
-function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.db)); }catch(e){} }
+function loadDB(){ if(DEMO_MODE) return null; try{ const raw=localStorage.getItem(STORE_KEY); if(!raw) return null; return normalizeDB(JSON.parse(raw)); }catch(e){ return null; } }
+function save(){ if(DEMO_MODE) return; try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.db)); }catch(e){} }
 function addLog(text){ try{ state.db.log.push({ at:nowISO(), text:String(text) }); if(state.db.log.length>100) state.db.log=state.db.log.slice(-100); }catch(e){} }
 
 /* ---------- seed data ---------- */
@@ -744,6 +801,31 @@ function seedDatabase(){
   ];
 
   return db;
+}
+
+/* ---------- ?demo=1 체험 모드: 샘플 데이터(메모리 전용) + EN 표기 ---------- */
+const DEMO_EN={
+  "김주류 실장": "Manager Kim",
+  "박청과 사장": "Mr. Park",
+  "이정육 대표": "Mr. Lee",
+  "최마트 담당": "Mr. Choi",
+  "오전 배송 요청": "Please deliver in the morning",
+  "잎 끝이 물러 폐기": "Wilted leaf tips — discarded",
+  "회식 단체 예약 (내일 저녁)": "Group dinner booking (tomorrow evening)"
+};
+function demoLocalize(v){
+  if(typeof v==='string') return Object.prototype.hasOwnProperty.call(DEMO_EN,v)? DEMO_EN[v] : v;
+  if(Array.isArray(v)) return v.map(demoLocalize);
+  if(v && typeof v==='object'){ const o={}; Object.keys(v).forEach(k=>{ o[k]=demoLocalize(v[k]); }); return o; }
+  return v;
+}
+function demoSeedDB(lang){
+  let db=seedDatabase();
+  return lang==='en'? demoLocalize(db) : db;
+}
+function demoSwitchLang(lang){
+  state.lang=lang;
+  state.db=normalizeDB(demoSeedDB(lang));
 }
 
 /* ---------- lookups ---------- */
@@ -2506,9 +2588,9 @@ document.addEventListener('click', async function(e){
   if(isStaffLocked() && LOCKED_ACTS.indexOf(act)>=0){ if(act==='bundle-sms') e.preventDefault(); state.ui.modal={type:'pin'}; renderModal(); return; }
   switch(act){
     case 'tab': state.tab=el.dataset.v; state.ui.modal=null; render(); break;
-    case 'lang': state.lang=el.dataset.v; try{ localStorage.setItem(LANG_KEY,state.lang); }catch(_){} render(); break;
+    case 'lang': if(DEMO_MODE){ demoSwitchLang(el.dataset.v); } else { state.lang=el.dataset.v; try{ localStorage.setItem(LANG_KEY,state.lang); }catch(_){} } render(); break;
     case 'guide-open': state.ui.modal={type:'guide'}; renderModal(); break;
-    case 'guide-lang': state.lang=el.dataset.v; try{ localStorage.setItem(LANG_KEY,state.lang); }catch(_){} render(); break;
+    case 'guide-lang': if(DEMO_MODE){ demoSwitchLang(el.dataset.v); } else { state.lang=el.dataset.v; try{ localStorage.setItem(LANG_KEY,state.lang); }catch(_){} } render(); break;
     case 'guide-jump': { const sec=document.getElementById(el.dataset.v); if(sec){ sec.open=true; try{ sec.scrollIntoView({block:'start',behavior:'smooth'}); }catch(_){ sec.scrollIntoView(); } } break; }
     case 'settings-open': state.ui.modal={type:'settings'}; renderModal(); break;
     case 'modal-close': state.ui.supFromStock=false; closeModal(); break;
@@ -2680,7 +2762,7 @@ document.addEventListener('click', async function(e){
     case 'settings-save': saveSettingsFromDom(); break;
     case 'reset-sample': {
       if(!window.confirm(L('샘플 데이터를 다시 채울까요? 지금 기록은 사라져요.','Reload sample data? Current records will be replaced.'))) break;
-      state.db=seedDatabase(); save(); resetUI(); state.tab='today'; render(); toast(L('샘플 데이터를 다시 채웠어요.','Sample data reloaded.'),'ok'); break; }
+      state.db=DEMO_MODE? normalizeDB(demoSeedDB(state.lang)) : seedDatabase(); save(); resetUI(); state.tab='today'; render(); toast(L('샘플 데이터를 다시 채웠어요.','Sample data reloaded.'),'ok'); break; }
     case 'reset-all': {
       if(!window.confirm(L('전체 초기화 — 재고·발주·입고·거래처 기록이 모두 지워져요. 계속할까요?','Reset everything — all stock, order, receiving and supplier records will be erased. Continue?'))) break;
       const keep=state.db.settings;
@@ -2765,6 +2847,7 @@ document.addEventListener('keydown', function(e){
 /* ---------- boot ---------- */
 function boot(){
   state.lang=detectLang();
+  if(DEMO_MODE){ state.db=normalizeDB(demoSeedDB(state.lang)); resetUI(); render(); return; } /* 체험 모드: 메모리 샘플만, 서버 동기화 없음 */
   let db=loadDB(); let seeded=false;
   if(!db){ db=seedDatabase(); state.db=normalizeDB(db); save(); seeded=true; } else state.db=db;
   resetUI();
