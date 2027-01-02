@@ -35,7 +35,7 @@
   var POLL_MS = 15000;
   var DEBOUNCE_MS = 1200;
   var APP_LABEL = {
-    laundry: { ko: '세탁소 OS', en: 'Laundry OS' },
+    laundry: { ko: '세탁소·수선샵 OS', en: 'Laundry & Alterations OS' },
     carcare: { ko: '카케어 OS', en: 'Car Care OS' },
     beauty: { ko: '뷰티샵 OS', en: 'Beauty OS' },
     pet: { ko: '애견미용·펫호텔·유치원 OS', en: 'Grooming · Pet Hotel · Daycare OS' },

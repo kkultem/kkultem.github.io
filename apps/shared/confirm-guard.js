@@ -31,7 +31,7 @@
     fitness: { save: ['member-save', 'pass-save', 'hold-save', 'transfer-save', 'upgrade-save', 'passuse-save', 'session-save', 'inbody-save', 'locker-save', 'locker-return', 'trainer-save', 'settings-save', 'refund-apply'], del: ['settings-logo-del'], wipe: ['sample-load'] },
     flower: { save: ['ord-save', 'ref-save', 'cust-save', 'cost-save', 'settings-save'], add: ['loss-add'], del: ['loss-del'] },
     hair: { save: ['appt-save', 'designer-save', 'cust-save', 'chart-save', 'chart-save-consent', 'chart-save-receipt', 'pass-save', 'passuse-save', 'passtopup-save', 'settle-save', 'settings-save'], wipe: ['sample-load'] },
-    laundry: { save: ['intake-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], del: ['settings-logo-del'] },
+    laundry: { save: ['intake-save', 'refund-save', 'order-save', 'order-update', 'cust-save', 'cust-memo-save', 'pass-save', 'passtopup-save', 'passuse-save', 'collect-save', 'delivery-save', 'partial-save', 'settings-save', 'pin-save'], del: ['order-del', 'cust-del', 'pass-del', 'delivery-del', 'outbox-del', 'settings-logo-del'], wipe: ['sample-load', 'reset-all'] },
     optical: { save: ['jb-save', 'lot-save', 'sup-save', 'settle-save', 'settings-save', 'settle-pull'], del: ['set-logo-clear', 'rx-sig-clear'] },
     pet: { save: ['pet-save', 'booking-save', 'complete-save', 'pass-save', 'passdeduct-save', 'consent-save', 'pay-save', 'log-save', 'settings-save', 'paste-save', 'passrefund-save'], del: ['pet-del', 'booking-del', 'consent-del', 'pass-del', 'settings-logo-del'] },
     photo: { save: ['ord-save', 'ref-save', 'settings-save'] },
@@ -100,7 +100,17 @@
     'booking-del': { t: ['예약 삭제', 'Delete booking'], m: ['이 예약을 삭제할까요? 연결된 수납 기록도 함께 지워져요.', 'Delete this booking? Its payment record goes too.'] },
     'pet-del': { t: ['반려견 삭제', 'Delete pet'], m: ['이 반려견 프로필을 삭제할까요? 예약·정액권 기록은 남아요.', 'Delete this pet profile? Bookings and passes stay.'] },
     'consent-del': { t: ['동의서 삭제', 'Delete consent'], m: ['이 동의서를 삭제할까요? 되돌릴 수 없어요.', 'Delete this consent form? This cannot be undone.'] },
-    'pass-del': { t: ['정액권 삭제', 'Delete pass'], m: ['이 정액권을 삭제할까요? 잔액 이력도 사라져요.', 'Delete this pass? Its history goes too.'] }
+    'pass-del': { t: ['정액권 삭제', 'Delete pass'], m: ['이 정액권을 삭제할까요? 잔액 이력도 사라져요.', 'Delete this pass? Its history goes too.'] },
+    'order-save': { t: ['접수 저장', 'Save intake'], m: ['이 내용으로 접수를 저장할까요?', 'Save this intake?'] },
+    'order-update': { t: ['수정 저장', 'Save changes'], m: ['수정한 내용으로 저장할까요?', 'Save these changes?'] },
+    'passtopup-save': { t: ['충전 확인', 'Confirm top-up'], m: ['입력한 금액을 정액권에 충전할까요?', 'Top up the pass by this amount?'] },
+    'passuse-save': { t: ['차감 확인', 'Confirm deduction'], m: ['입력한 금액을 정액권에서 차감할까요?', 'Deduct this amount from the pass?'] },
+    'collect-save': { t: ['수납 확인', 'Confirm payment'], m: ['수납을 저장할까요?', 'Save this payment?'] },
+    'delivery-save': { t: ['저장 확인', 'Confirm save'], m: ['수거·배달 일정을 저장할까요?', 'Save this pickup/delivery?'] },
+    'partial-save': { t: ['부분 수령 확인', 'Confirm part pickup'], m: ['이번에 찾아가는 수량으로 부분 수령 처리할까요?', 'Record this part pickup?'] },
+    'delivery-del': { t: ['삭제 확인', 'Confirm delete'], m: ['이 수거·배달 일정을 삭제할까요?', 'Delete this pickup/delivery?'] },
+    'order-del': { t: ['접수 삭제', 'Delete order'], m: ['이 접수와 수납 기록을 삭제할까요? 되돌릴 수 없어요.', 'Delete this order and its payments? This cannot be undone.'] },
+    'reset-all': { t: ['초기화 확인', 'Confirm reset'], m: ['모든 기록을 지우고 빈 가게로 시작할까요? 되돌릴 수 없어요.', 'Erase everything and start with an empty shop? This cannot be undone.'] }
   };
 
   /* 앱 코드는 IIFE 안이라 L()을 밖에서 부를 수 없다 → 앱이 render()마다 갱신하는
