@@ -2537,7 +2537,7 @@ function updateCustList(){
 function mmStamp(t){
   t=String(t==null?'':t);
   if(!t.trim()) return t;
-  var ko=/[\uac00-\ud7a3]/.test(t);
+  var ko=state.lang!=='en';
   var f=ko?'발송: 만능실장':'Sent via Manneung Manager';
   var s=(state.db&&state.db.settings)||{};
   var store=String(ko?(s.name||''):(s.nameEn||s.name||'')).trim()||(ko?'가게':'Shop');
