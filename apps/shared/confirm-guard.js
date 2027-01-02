@@ -25,7 +25,7 @@
     beauty: { save: ['draft-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], apply: ['pass-use-count', 'pass-use-amount', 'booking-dep', 'booking-pay', 'booking-pay-partial', 'done-confirm', 'naver-register', 'sign-save', 'naver-url-save'], del: ['booking-photo-del', 'settings-logo-del'] },
     bike: { save: ['job-save', 'job-save-print', 'part-save', 'dep-save', 'settings-save', 'appr-add'], del: ['appr-del', 'set-logo-clear'] },
     cafe: { save: ['pickup-save', 'cust-save', 'pp-save', 'item-save', 'waste-save', 'calc-save', 'sup-save', 'close-save', 'settings-save'], apply: ['stamp-coupon', 'count-apply', 'bundle-confirm', 'order-receive', 'pp-submit-charge', 'pp-submit-use'], del: ['pk-noshow', 'pk-cancel', 'pk-del', 'cust-del', 'pp-del', 'item-del', 'waste-del', 'calc-del', 'close-del', 'sup-del'], wipe: ['draft-reset', 'sample-load', 'reset-all'] },
-    carcare: { save: ['intake-save', 'refund-save', 'warranty-issue-save', 'cust-save', 'cust-memo-save', 'pass-save', 'settings-save'], del: ['settings-logo-del'] },
+    carcare: { save: ['job-save', 'job-warranty-issue', 'vehicle-save', 'pass-save', 'pass-charge-save', 'cc-refund-save', 'pay-save', 'dayclose-save', 'settings-save', 'sig-save'], add: ['paste-save'], apply: ['pass-use-save', 'job-done'], del: ['job-del', 'job-noshow', 'job-cancel', 'pass-del', 'photo-del', 'outbox-del', 'settings-logo-del'], wipe: ['sample-load', 'reset-all'] },
     dojo: { save: ['student-save', 'exam-save', 'exam-pass', 'exam-fail', 'belt-quick', 'pay-save', 'refund-save', 'vehicle-save', 'settings-save'], del: ['settings-logo-del'] },
     field: { save: ['draft-save', 'approval-save', 'extra-save', 'refund-save', 'contract-save', 'cust-save', 'cust-save-new', 'machine-save', 'machine-save-new', 'settings-save'], del: ['job-photo-del', 'settings-logo-del'] },
     fitness: { save: ['member-save', 'pass-save', 'hold-save', 'transfer-save', 'upgrade-save', 'passuse-save', 'session-save', 'inbody-save', 'locker-save', 'locker-return', 'trainer-save', 'settings-save', 'refund-apply'], del: ['settings-logo-del'], wipe: ['sample-load'] },
@@ -135,7 +135,23 @@
     'close-del': { t: ['삭제 확인', 'Confirm delete'], m: ['이 일마감 기록을 삭제할까요?', 'Delete this daily close?'] },
     'sup-del': { t: ['거래처 삭제 확인', 'Delete supplier'], m: ['이 거래처를 삭제할까요? 품목은 거래처 미지정으로 남아요.', 'Delete this supplier? Its items stay with no supplier.'] },
     'draft-reset': { t: ['되돌리기 확인', 'Confirm reset'], m: ['수정한 발주 수량을 모두 되돌릴까요?', 'Reset all edited order quantities?'] },
-    'reset-all': { t: ['초기화 확인', 'Confirm reset'], m: ['모든 기록을 지우고 빈 가게로 시작할까요? 되돌릴 수 없어요.', 'Erase everything and start with an empty shop? This cannot be undone.'] }
+    'reset-all': { t: ['초기화 확인', 'Confirm reset'], m: ['모든 기록을 지우고 빈 가게로 시작할까요? 되돌릴 수 없어요.', 'Erase everything and start with an empty shop? This cannot be undone.'] },
+    'job-save': { t: ['접수 저장 확인', 'Save job'], m: ['이 접수·견적·흠집·사진·결제 내용을 저장할까요?', 'Save this job, quote, damage check, photos and payment?'] },
+    'job-warranty-issue': { t: ['보증서 발급 확인', 'Issue warranty'], m: ['접수를 저장하고 시공 보증서를 발급·인쇄할까요?', 'Save the job and issue & print the warranty?'] },
+    'vehicle-save': { t: ['차량 저장 확인', 'Save vehicle'], m: ['차량·고객 정보를 저장할까요?', 'Save this vehicle and customer?'] },
+    'pass-charge-save': { t: ['충전 확인', 'Confirm charge'], m: ['입력한 금액(횟수)을 정액권에 충전할까요?', 'Charge this pass by the amount entered?'] },
+    'pass-use-save': { t: ['차감 확인', 'Confirm deduction'], m: ['정액권을 차감할까요? 잔액·횟수가 부족하면 차감되지 않아요.', 'Deduct from this pass? It is blocked if the balance is short.'] },
+    'job-done': { t: ['출고 완료 확인', 'Confirm pickup'], m: ['출고 완료로 처리할까요? 정액권 결제면 자동 차감되고, 받지 못한 금액은 미수금으로 정산에 남아요.', 'Mark as picked up? Pass payment is auto-deducted; any unpaid amount stays in Settlement.'] },
+    'cc-refund-save': { t: ['환불 저장 확인', 'Confirm refund'], m: ['환불을 기록하고 이 정액권을 환불 처리할까요? 되돌릴 수 없어요.', 'Record the refund and close this pass? This cannot be undone.'] },
+    'pay-save': { t: ['수납 저장 확인', 'Confirm payment'], m: ['입력한 금액을 수납으로 기록할까요?', 'Record this payment?'] },
+    'dayclose-save': { t: ['일마감 저장 확인', 'Confirm daily close'], m: ['오늘 일마감을 저장할까요?', 'Save today’s daily close?'] },
+    'sig-save': { t: ['서명 저장 확인', 'Save signature'], m: ['이 서명을 동의서에 저장할까요?', 'Save this signature to the consent form?'] },
+    'paste-save': { t: ['예약 일괄 등록', 'Book all'], m: ['읽은 예약을 전부 등록할까요?', 'Book every recognised row?'] },
+    'job-del': { t: ['접수 삭제 확인', 'Delete job'], m: ['이 접수와 작업·사진 기록을 삭제할까요? 되돌릴 수 없어요.', 'Delete this job with its work and photos? This cannot be undone.'] },
+    'job-noshow': { t: ['노쇼 처리 확인', 'Confirm no-show'], m: ['이 예약을 노쇼로 처리할까요?', 'Mark this booking as a no-show?'] },
+    'job-cancel': { t: ['취소 처리 확인', 'Cancel booking'], m: ['이 예약을 취소로 처리할까요?', 'Mark this booking as cancelled?'] },
+    'photo-del': { t: ['사진 삭제 확인', 'Delete photo'], m: ['이 사진을 삭제할까요? 되돌릴 수 없어요.', 'Delete this photo? This cannot be undone.'] },
+    'outbox-del': { t: ['삭제 확인', 'Confirm delete'], m: ['이 발송 대기 문자를 삭제할까요?', 'Remove this message from the outbox?'] }
   };
 
   /* 앱 코드는 IIFE 안이라 L()을 밖에서 부를 수 없다 → 앱이 render()마다 갱신하는
