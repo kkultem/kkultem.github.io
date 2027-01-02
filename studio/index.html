@@ -924,6 +924,13 @@
     .lc-ack .msg-bubble { background: #F2F4FF; border-color: #DDE2FF; color: #2B2A72; }
     .lc-ack-t { font-weight: 800; font-size: 13px; }
     .lc-ack-p { margin-top: 4px; font-size: 12.5px; line-height: 1.6; font-weight: 550; color: #43467A; }
+    /* 운영팀 입력 중 말풍선 — 손님 메시지 전송 직후 답변이 오기 전까지 최대 7초만 잠깐 보인다 */
+    .lc-typing .msg-bubble { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 10px 14px; }
+    .lc-typing-dot { width: 6px; height: 6px; border-radius: 50%; background: #9AA3B2; display: inline-block; animation: lcTypeDot 1.2s infinite ease-in-out both; }
+    .lc-typing-dot:nth-child(2) { animation-delay: .18s; }
+    .lc-typing-dot:nth-child(3) { animation-delay: .36s; }
+    @keyframes lcTypeDot { 0%, 60%, 100% { opacity: .28; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+    @media (prefers-reduced-motion: reduce) { .lc-typing-dot { animation: none; opacity: .55; } }
     .lc-notify-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--indigo-600); background: #fff; color: var(--indigo); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .lc-notify-btn:hover { background: var(--indigo-50); }
     .lc-notify-btn.is-on { border-color: #BBF7D0; background: #F0FDF4; color: #15803D; cursor: default; }
@@ -2696,6 +2703,7 @@
         'lc.entryBtn': '24시간 실시간 상담으로 돌아가기', 'lc.entrySub': '운영팀과 바로 대화 · 사진 첨부 · 첫 답변 최대 5분',
         'lc.backGuide': '자주 묻는 질문', 'lc.backAria': '자주 묻는 질문 보기',
         'lc.online': '만능실장 운영팀 · 온라인', 'lc.teamName': '만능실장 운영팀', 'lc.you': '나',
+        'lc.typingAria': '만능실장 운영팀이 입력 중',
         'lc.newBtn': '＋ 새 상담', 'lc.newConfirm': '새 상담을 시작할까요? 지금 대화는 이 화면에서 닫혀요.', 'lc.cancel': '취소', 'lc.newOk': '새 상담 시작',
         'lc.introLead': '궁금한 내용을 남겨 주시면 만능실장 운영팀이 답변드려요. 첫 답변은 최대 5분 정도 걸릴 수 있으며, 연결되면 계속 이어서 상담하실 수 있어요.',
         'lc.nameLabel': '이름 (선택)', 'lc.namePh': '예) 홍길동 · ○○샵',
@@ -2988,6 +2996,7 @@
         'lc.entryBtn': 'Back to live 1:1 chat', 'lc.entrySub': 'Chat with our team · photo attach · first reply within ~5 min',
         'lc.backGuide': 'FAQ', 'lc.backAria': 'Open frequently asked questions',
         'lc.online': 'Manneung Manager Team · online', 'lc.teamName': 'Manneung Manager Team', 'lc.you': 'You',
+        'lc.typingAria': 'Manneung Manager Team is typing',
         'lc.newBtn': '＋ New chat', 'lc.newConfirm': 'Start a new chat? This conversation will close on this screen.', 'lc.cancel': 'Cancel', 'lc.newOk': 'Start new chat',
         'lc.introLead': 'Leave your question and the Manneung Manager team will reply right here. First reply may take up to ~5 minutes, and once connected you can keep chatting continuously.',
         'lc.nameLabel': 'Name (optional)', 'lc.namePh': 'e.g. Alex · ○○ Shop',
@@ -5562,6 +5571,10 @@
     var lcHistPopEvent = null;
     var lcDraft = { name: '', email: '', pin: '', first: '', input: '' };
     var lcStartPending = null; /* 상담 시작 요청 중 — 응답 전에도 내 메시지 + 접수 안내 말풍선을 즉시 그린다 */
+    var LC_TYPE_MAX_MS = 7000; /* 운영팀 '입력 중' 말풍선 최대 표시 시간 — 답이 없으면 7초 뒤 자연스럽게 사라짐 */
+    var lcPendingSend = null; /* 전송 요청 중인 내 메시지 { text } — 응답 전에도 말풍선으로 먼저 보여 준다 */
+    var lcTypeUntil = 0;      /* '입력 중' 말풍선 표시 만료 시각(ms) */
+    var lcTypeTimer = null;
     var lcPrimed = false;
     var lcKnownTeam = {};
     var lcUnread = 0;
@@ -6207,6 +6220,31 @@
       }, 30);
     }
 
+    /* 운영팀 '입력 중' 말풍선 — 전송 직후 답변이 도착하기 전(최대 7초)까지만 보인다 */
+    function lcTypingOn() { return lcTypeUntil > 0 && Date.now() < lcTypeUntil; }
+    function lcTypingStart() {
+      lcTypeUntil = Date.now() + LC_TYPE_MAX_MS;
+      if (lcTypeTimer) { try { clearTimeout(lcTypeTimer); } catch (e) {} }
+      lcTypeTimer = window.setTimeout(function () {
+        lcTypeTimer = null;
+        lcTypeUntil = 0;
+        lcRenderAll();
+      }, LC_TYPE_MAX_MS + 30);
+    }
+    function lcTypingStop() {
+      if (lcTypeTimer) { try { clearTimeout(lcTypeTimer); } catch (e) {} lcTypeTimer = null; }
+      lcTypeUntil = 0;
+    }
+    function lcTypingHtml() {
+      return '<div class="msg bot lc-typing" data-lc-typing="1" role="status" aria-live="polite" aria-label="' + escHtml(t('lc.typingAria')) + '">' +
+        '<span class="who" aria-hidden="true">K</span>' +
+        '<div class="lc-body">' +
+          '<div class="lc-name">' + escHtml(t('lc.teamName')) + '</div>' +
+          '<div class="msg-bubble"><span class="lc-typing-dot"></span><span class="lc-typing-dot"></span><span class="lc-typing-dot"></span></div>' +
+        '</div>' +
+      '</div>';
+    }
+
     function lcGreetHtml() {
       return '<div class="msg bot lc-greet" data-lc-greet="1">' +
         '<span class="who" aria-hidden="true">K</span>' +
@@ -6491,8 +6529,13 @@
         html += lcMsgHtml({ id: '', from: 'user', text: lcStartPending.text, attachments: [], createdAtKst: '' });
       }
       lcMessages.forEach(function (msg) { html += lcMsgHtml(msg); });
+      /* 전송 요청 중인 내 메시지 — 서버 응답 전에도 말풍선으로 먼저 보여 준다 */
+      if (!pendingStart && lcPendingSend && lcPendingSend.text) {
+        html += lcMsgHtml({ id: '', from: 'user', text: lcPendingSend.text, attachments: [], createdAtKst: '' });
+      }
       /* 빈 상담방 — 첫 메시지 전에는 인사말 한 줄만 (정상 접수 안내는 첫 메시지를 보낸 뒤에 뜬다) */
-      if (!lcMessages.length && !pendingStart) html += lcGreetHtml();
+      if (!lcMessages.length && !pendingStart && !(lcPendingSend && lcPendingSend.text)) html += lcGreetHtml();
+      if (!pendingStart && lcTypingOn()) html += lcTypingHtml();
       if (lcShouldShowAck()) html += lcAckHtml();
       if (msgsBox && msgsBox._html !== html) {
         msgsBox.innerHTML = html;
@@ -6828,13 +6871,18 @@
       if (!text && !pending.length) return;
       if (text.length > 2000) text = text.slice(0, 2000);
       lcSending = true;
+      lcPendingSend = text ? { text: text } : null;
+      lcTypingStart();
       lcSetAllStatus('');
+      lcRenderAll();
       var payload = { action: 'chat-send', roomId: lcConv.roomId, token: lcConv.token, text: text };
       if (pending.length) payload.attachments = pending.map(function (a) { return { name: a.name, type: a.type, size: a.size, data: a.data }; });
       var btn = m.root.querySelector('[data-lc-send]');
       if (btn) btn.disabled = true;
       lcApi('', payload).then(function (r) {
         lcSending = false;
+        lcPendingSend = null;
+        lcTypingStop();
         if (btn) btn.disabled = false;
         if (r.ok && r.data && r.data.ok) {
           if (r.data.room) lcApplyRoom(r.data.room);
@@ -6855,8 +6903,11 @@
         }
       }).catch(function () {
         lcSending = false;
+        lcPendingSend = null;
+        lcTypingStop();
         if (btn) btn.disabled = false;
         lcSetStatus(m, t('lc.errNet'));
+        lcRenderAll();
       });
     }
 
@@ -6869,6 +6920,8 @@
     }
 
     function lcDoNew() {
+      lcPendingSend = null;
+      lcTypingStop();
       lcConv = null;
       lcMessages = [];
       lcRoomStatus = 'open';
