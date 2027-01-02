@@ -520,6 +520,125 @@ body.modal-open{overflow:hidden}
 }
 </style>
 <style>
+/* ============ V2 — 홈 메뉴판 · 캘린더 타임라인 · 네이버 · 서명 ============ */
+.back-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:11px;border:1.2px solid #d7dde8;background:#fff;color:var(--ink2);font-size:13px;font-weight:800;white-space:nowrap}
+.back-btn:hover{background:var(--slate-soft)}
+.home-strip{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.home-strip span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.home-strip b{color:var(--ink);font-weight:800}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:112px;padding:15px 15px 14px;border-radius:20px;border:1.2px solid var(--line);background:#fff;box-shadow:var(--shadow);text-align:left;transition:transform .06s,border-color .15s,background .15s}
+.tile:hover{border-color:#c7d0e2}
+.tile:active{transform:scale(.985)}
+.tile .t-ico{font-size:30px;line-height:1;display:block}
+.tile .t-lbl{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.tile .t-badge{position:absolute;top:11px;right:11px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.tile .t-badge.warn{background:#fee2e2;color:#b91c1c}
+.tile.primary{background:linear-gradient(140deg,#4f46e5,#4338ca);border-color:transparent;color:#fff;box-shadow:0 12px 24px -14px rgba(79,70,229,.8)}
+.tile.primary .t-lbl{color:#fff}
+.tile.primary .t-badge{background:rgba(255,255,255,.24);color:#fff}
+@media(min-width:700px){
+  .home-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+  .tile{min-height:128px;padding:18px}
+  .tile .t-ico{font-size:32px}
+  .tile .t-lbl{font-size:17px}
+}
+@media(max-width:640px){
+  .home-grid{gap:9px}
+  .tile{min-height:94px;padding:12px 13px;gap:6px;border-radius:18px}
+  .tile .t-ico{font-size:25px}
+  .tile .t-lbl{font-size:15.5px}
+  .wrap{padding-bottom:96px}
+}
+@media(max-width:360px){.tile{min-height:88px;padding:11px}.tile .t-lbl{font-size:15px}}
+
+/* calendar */
+.cal-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.cal-arrow{width:44px;height:44px;border-radius:13px;border:1.2px solid #d7dde8;background:#fff;font-size:21px;font-weight:800;color:var(--ink2);line-height:1}
+.cal-arrow:hover{background:var(--slate-soft)}
+.cal-date{flex:1;min-width:150px;max-width:230px;min-height:44px}
+.wk-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.wk-day{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 6px;border-radius:13px;border:1.2px solid var(--line);background:#fff;min-height:62px}
+.wk-day .wk-w{font-size:10.5px;font-weight:700;color:var(--muted)}
+.wk-day .wk-d{font-size:16px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wk-day .wk-n{font-style:normal;font-size:10px;font-weight:800;color:var(--brand-ink);min-height:13px;line-height:13px}
+.wk-day .wk-n.zero{color:#cbd5e1}
+.wk-day.today{border-color:#c7d2fe;background:var(--brand-soft)}
+.wk-day.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.wk-day.on .wk-w,.wk-day.on .wk-n{color:rgba(255,255,255,.85)}
+.cal-sum{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink2);margin:0 2px 10px}
+.cal-sum b{font-weight:800;color:var(--ink)}
+.cal-sum .warn{color:#b45309;font-weight:700}
+.cal-sum .warn b{color:#b45309}
+.tl-list{display:flex;flex-direction:column;gap:7px}
+.tl-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:11px 11px 11px 8px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:1px 1px 2px rgba(15,23,42,.03)}
+.tl-time{text-align:center;font-weight:800;font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:46px}
+.tl-main{min-width:0;cursor:pointer;border-left:3px solid var(--brand);padding-left:9px;border-radius:2px}
+.tl-row.pending .tl-main{border-left-color:#8b5cf6}
+.tl-row.arrived .tl-main{border-left-color:#f59e0b}
+.tl-row.done .tl-main{border-left-color:#cbd5e1}
+.tl-row.done{background:#fafbfc}
+.tl-row.noshow .tl-main,.tl-row.cancelled .tl-main{border-left-color:#fca5a5}
+.tl-top{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.tl-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45;word-break:keep-all}
+.tl-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.tl-next{min-height:38px;padding:0 12px}
+.tl-more{width:34px;height:30px;border-radius:9px;border:1.2px solid #d7dde8;background:#fff;color:var(--muted);font-size:16px;line-height:1;font-weight:800}
+.tl-extra{display:flex;gap:6px;flex-wrap:wrap;padding:2px 4px 6px 64px;margin-top:-3px}
+.tl-extra .chip.sm{padding:6px 10px;min-height:34px}
+@media(max-width:420px){
+  .tl-row{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:10px 8px 10px 6px}
+  .tl-time{font-size:12.5px;min-width:42px}
+  .tl-extra{padding-left:52px}
+}
+
+/* remind */
+.rem-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media(max-width:900px){.rem-grid{grid-template-columns:1fr}}
+.rem-row{display:flex;gap:9px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.rem-row:last-child{border-bottom:0}
+.rem-main{flex:1;min-width:150px}
+.rem-acts{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.rem-sent{font-size:11px;font-weight:800;color:var(--green);white-space:nowrap}
+
+/* naver */
+.nv-card{display:flex;flex-direction:column;gap:9px}
+.nv-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.nv-row .inp{flex:1;min-width:180px}
+.nv-raw{width:100%;min-height:170px;border-radius:14px;border:1.3px solid #d8dee9;padding:12px;font-size:13.5px;line-height:1.6;font-weight:600;background:#fbfcff;resize:vertical}
+.nv-sample{font-size:12px;color:var(--muted);line-height:1.55;white-space:pre-line;background:#f8fafc;border:1px dashed #d8dee9;border-radius:11px;padding:9px 11px}
+.nv-link{font-size:12.5px;font-weight:700;color:var(--brand-ink);word-break:break-all}
+.nv-hist{display:flex;flex-direction:column;gap:0}
+.np-raw{font-size:12px;color:var(--ink2);background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:9px 11px;white-space:pre-wrap;word-break:break-word;max-height:150px;overflow:auto;line-height:1.55}
+.np-warn{font-size:12px;font-weight:800;color:#b45309;background:var(--amber-soft);border:1px solid #fde68a;border-radius:10px;padding:7px 10px}
+
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:330px){.np-grid{grid-template-columns:1fr}}
+body.modal-open #ksoFab{display:none !important}
+
+/* done / sign */
+.done-box{background:#f8fafc;border-radius:14px;padding:12px 13px;font-size:13.5px;line-height:1.6}
+.sign-terms{font-size:12.5px;line-height:1.6;color:var(--ink2);background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 12px;white-space:pre-line;max-height:170px;overflow:auto}
+.sign-pad{position:relative;border:1.5px dashed #c3cbd9;border-radius:14px;background:#fcfdff;overflow:hidden;margin-top:10px}
+.sign-pad canvas{display:block;width:100%;height:170px;touch-action:none;cursor:crosshair}
+.sign-pad .sig-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;color:#94a3b8;font-weight:600;pointer-events:none}
+.sign-pad .sig-clear{position:absolute;top:7px;right:7px;border:0;background:#eef1f6;color:var(--ink2);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px}
+.sign-code{width:100%;min-height:92px;border-radius:12px;border:1.3px solid #d8dee9;padding:9px 11px;font-size:12px;line-height:1.5;background:#fbfcff;resize:vertical;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* customer compare & records */
+.cmp{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.cmp:last-child{border-bottom:0}
+.cmp-side{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cmp-side small{font-size:10.5px;font-weight:800;color:var(--muted)}
+.cmp-side .photo-mini img{width:56px;height:56px}
+.cmp-arrow{color:var(--muted);font-weight:800;font-size:15px}
+.cmp-meta{flex:1;min-width:110px;font-size:12px;color:var(--muted);text-align:right}
+.rec-list{display:flex;flex-direction:column;gap:0}
+.rec-item{display:flex;gap:8px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line2);font-size:12.5px;color:var(--ink2)}
+.rec-item span:last-child{font-size:11px;color:var(--muted);white-space:nowrap}
+
+</style>
+<style>
 /* 모바일 헤더: 짧은 앱 제목이 잘리지 않도록 브랜드 줄과 버튼 줄을 나눈다 */
 @media(max-width:600px){
   .top-in{flex-wrap:wrap;row-gap:7px}
@@ -634,7 +753,8 @@ const KIND_LBL={nail:{ko:'네일',en:'Nails'},lash:{ko:'속눈썹',en:'Lashes'},
 
 const FLOW=['booked','arrived','done'];
 const STATUS={
- booked:{ko:'예약',en:'Booked',cls:'st-rcv'},
+ pending:{ko:'예약대기',en:'Pending',cls:'st-insp'},
+ booked:{ko:'확정',en:'Confirmed',cls:'st-rcv'},
  arrived:{ko:'시술 중',en:'In service',cls:'st-work'},
  done:{ko:'완료',en:'Done',cls:'st-done'},
  noshow:{ko:'노쇼',en:'No-show',cls:'st-unpaid'},
@@ -694,7 +814,7 @@ function detectLang(){
   const nav=(navigator.language||navigator.userLanguage||'ko');
   return String(nav).toLowerCase().indexOf('ko')===0 ? 'ko' : 'en';
 }
-let state={lang:detectLang(),tab:'today',db:null,ui:{}};
+let state={lang:detectLang(),tab:'home',db:null,ui:{}};
 function L(ko,en){ return state.lang==='en'? en: ko; }
 function itemName(x){ return state.lang==='en' ? (x.en || x.ko || x.name || '') : (x.ko || x.en || x.name || ''); }
 function money(krw){
@@ -734,13 +854,19 @@ function defaultSettings(){
     terms:'본인은 시술 전 시술 내용·가격·예상 유지 기간과 아래 주의사항을 안내받았습니다. 피부·두피 상태, 알레르기, 패치테스트 결과, 임신·수유 여부, 복용 중인 약을 사실대로 알렸으며, 시술 후 자극·붉어짐·부기 등 이상이 생기면 즉시 매장과 병원에 알리기로 했습니다. 시술 부위에 염증·상처·피부질환이 있거나 시술이 부적합하다고 판단되면 시술이 보류될 수 있습니다. 시술 전·후 사진은 시술 기록과 분쟁 대응 목적으로만 보관하며 요청 시 삭제합니다.',
     termsEn:'I have been informed of the treatment, price, expected wear and the cautions below. I truthfully disclosed my skin/scalp condition, allergies, patch test result, pregnancy or breastfeeding, and current medications. If irritation, redness or swelling occurs after the service, I will contact the shop and a doctor promptly. The service may be postponed if the area is inflamed, broken or unsuitable. Before/after photos are kept only for treatment records and dispute response, and are deleted on request.',
     aftercare:'속눈썹: 시술 후 24~48시간 물·사우나·찜질방·오일 제품을 피하고, 속눈썹 전용 브러시로 하루 두 번 부드럽게 세정해 주세요. 2~3주 후 리터치를 권장합니다. 네일: 손톱을 임의로 뜯지 말고, 젤 제거는 매장에서 받아 주세요. 피부관리: 당일 세안·사우나는 피하고 자외선 차단제를 발라 주세요. 이상 증상이 있으면 즉시 매장으로 연락해 주세요.',
-    aftercareEn:'Lashes: avoid water, sauna, steam rooms and oil products for 24–48 hours; cleanse the lash line gently twice a day with a lash brush. A refill is recommended in 2–3 weeks. Nails: do not pick or peel the gel and have removal done at the shop. Facial: skip washing/sauna on the day and wear sunscreen. Contact the shop right away if you notice any reaction.'
+    aftercareEn:'Lashes: avoid water, sauna, steam rooms and oil products for 24–48 hours; cleanse the lash line gently twice a day with a lash brush. A refill is recommended in 2–3 weeks. Nails: do not pick or peel the gel and have removal done at the shop. Facial: skip washing/sauna on the day and wear sunscreen. Contact the shop right away if you notice any reaction.',
+    naverBookingUrl:'',
+    revisitDays:{lash:21, nail:28, brow:28, skin:28}
   };
 }
 function emptyChart(){ return {kind:'', area:[], system:'', shape:'', length:'', color:'', brand:'', style:'', curl:'', lashLen:'', thick:'', glue:'', mapping:'', browPart:[], shade:'', skinType:[], product:'', device:'', strength:'', memo:''}; }
 function emptyHealth(){ return {allergies:'', patch:'na', patchDate:'', pregnant:false, meds:'', skinNote:'', consent:false}; }
 function emptyDatabase(){ return {settings:defaultSettings(), customers:[], bookings:[], passes:[]}; }
 function normalizeBooking(b){
+  b.source=b.source||'manual';
+  b.reminders=Object.assign({dayBefore:null, sameDay:null}, b.reminders||{});
+  b.consent=Object.assign({signedAt:null, via:null}, b.consent||{});
+  b.passId=b.passId||null; b.passUse=b.passUse||null; b.naver=b.naver||null;
   b.items=Array.isArray(b.items)?b.items:[];
   b.chart=Object.assign(emptyChart(), b.chart||{});
   ['area','browPart','skinType'].forEach(k=>{ if(!Array.isArray(b.chart[k])) b.chart[k]=[]; });
@@ -754,6 +880,7 @@ function normalizeBooking(b){
   return b;
 }
 function normalizePass(p){
+  p.kind=p.kind||'';
   p.history=Array.isArray(p.history)?p.history:[];
   if(p.type==='count'){ p.totalCount=p.totalCount||0; p.remaining=Math.max(0, p.remaining==null?p.totalCount:p.remaining); }
   else { p.amount=p.amount||0; p.remainingAmount=Math.max(0, p.remainingAmount==null?p.amount:p.remainingAmount); }
@@ -763,6 +890,7 @@ function normalizePass(p){
 function normalizeDB(db){
   db.settings=Object.assign(defaultSettings(), db.settings||{});
   db.customers=db.customers||[]; db.passes=db.passes||[]; db.bookings=db.bookings||[];
+  db.customers.forEach(c=>{ c.records=Array.isArray(c.records)?c.records:[]; });
   db.passes.forEach(normalizePass); db.bookings.forEach(normalizeBooking);
   return db;
 }
@@ -966,6 +1094,7 @@ function seedDatabase(){
       deposit:dep, chart:Object.assign(emptyChart(), o.chart||{}), health:Object.assign(emptyHealth(), {consent:true}, o.health||{}),
       memo:o.memo||'', beforePhotos:(o.beforePhotos||[]).filter(Boolean), afterPhotos:(o.afterPhotos||[]).filter(Boolean),
       signature:o.signature||null, createdAt:created, startedAt:o.startedAt||null, doneAt:o.doneAt||null,
+      source:o.source||'manual', reminders:o.reminders||{dayBefore:null,sameDay:null}, consent:o.consent||{signedAt:null,via:null}, passId:null, passUse:null, naver:o.naver||null,
       history:o.history||[{ts:created, status:o.status||'booked'}]
     };
     db.bookings.push(b); return b;
@@ -1005,6 +1134,12 @@ function seedDatabase(){
     chart:{kind:'nail', area:['손'], system:'젤', shape:'스퀘어', length:'길게', color:'버건디 + 골드 라인', brand:'다이소 젤 D-12'},
     health:{patch:'na'}, signature:generateSignature(11), memo:'예약금 입금 대기 — 입금 확인 후 확정',
     history:[{ts:isoAt(0,10,5),status:'booked'}]});
+  // ----- naver pending -----
+  mk({cust:'c6', date:T, time:'15:00', status:'pending', source:'naver', createdAt:isoAt(0,10,20),
+    items:[I('lashExt')], deposit:{required:true, amount:20000, paid:false, method:'app'},
+    chart:{kind:'lash'}, health:{patch:'needed'}, signature:null, consent:{signedAt:null,via:null},
+    memo:'네이버 예약 접수 — 확정 대기', naver:{raw:'[네이버 예약] 강민지 님, 예약이 접수되었습니다.', parsedAt:isoAt(0,10,20), confidence:5},
+    history:[{ts:isoAt(0,10,20),status:'pending'}]});
   // ----- tomorrow -----
   mk({cust:'c1', date:addDays(T,1), time:'11:00', status:'booked', createdAt:isoAt(0,12,0),
     items:[I('lashFill')], deposit:{required:true, amount:20000, paid:true, paidAt:isoAt(0,12,5), method:'bank'}, paid:20000,
@@ -1173,6 +1308,7 @@ const DEMO_EN={
   "속눈썹 연장 10회권": "Lash extensions 10-pass",
   "회원권 발급": "Pass issued",
   "속눈썹 리터치 1회": "Lash refill ×1",
+  "네이버 예약 접수 — 확정 대기": "Naver booking received — awaiting confirmation",
   "젤네일 10회권": "Gel nails 10-pass",
   "젤네일 1회": "Gel nails ×1",
   "피부관리 금액권": "Facial credit pass",
@@ -1205,14 +1341,19 @@ const ICONS={
  today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.4"/><path d="M3 9h18M8 2.8v3.4M16 2.8v3.4"/><circle cx="8.2" cy="13.5" r="1.1"/><circle cx="12" cy="13.5" r="1.1"/><circle cx="15.8" cy="13.5" r="1.1"/></svg>',
  bookings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1.6 1.6 0 0 1 1.6 1.6v14.8H5a1.6 1.6 0 0 1-1.6-1.6V5.6A1.6 1.6 0 0 1 5 4z"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5"/></svg>',
  passes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.4"/><path d="M3 10.5h18M9 14.5h4"/></svg>',
- report:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4M9 12h6M9 15.5h6M9 8.8h2.5"/></svg>'
+ report:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4M9 12h6M9 15.5h6M9 8.8h2.5"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg>',
+ calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.4"/><path d="M3 9h18M8 2.8v3.4M16 2.8v3.4"/><path d="M8 13h3M8 16.5h6"/></svg>',
+ customers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 6M17.5 14.8c1.7.5 2.8 2 3.2 4.2"/></svg>'
 };
 const TABS=[
- {id:'today',ko:'오늘',en:'Today'},
- {id:'bookings',ko:'예약·차트',en:'Bookings'},
- {id:'passes',ko:'회원권·고객',en:'Passes'},
+ {id:'home',ko:'홈',en:'Home'},
+ {id:'calendar',ko:'캘린더',en:'Calendar'},
+ {id:'customers',ko:'고객',en:'Customers'},
+ {id:'passes',ko:'회원권',en:'Passes'},
  {id:'report',ko:'정산',en:'Settlement'}
 ];
+
 
 function render(){
   document.documentElement.lang=state.lang;
@@ -1225,11 +1366,11 @@ function shellHTML(){
   const s=state.db.settings;
   const storeName=L(s.name, s.nameEn||s.name);
   const T=todayYmd();
-  const todayActive=state.db.bookings.filter(b=>b.date===T && ['booked','arrived'].includes(b.status)).length;
+  const todayActive=state.db.bookings.filter(b=>b.date===T && ['pending','booked','arrived'].includes(b.status)).length;
   const soonPass=state.db.passes.filter(p=>['soon','expired'].includes(passStatus(p))).length;
   const tabs=TABS.map(t=>{
     let badge='';
-    if(t.id==='bookings' && todayActive) badge=`<span class="tbadge">${todayActive}</span>`;
+    if(t.id==='calendar' && todayActive) badge=`<span class="tbadge">${todayActive}</span>`;
     if(t.id==='passes' && soonPass) badge=`<span class="tbadge warn">${soonPass}</span>`;
     return `<button type="button" class="tab ${state.tab===t.id?'on':''}" data-act="tab" data-v="${t.id}" role="tab" aria-selected="${state.tab===t.id}">${ICONS[t.id]}<span>${L(t.ko,t.en)}</span>${badge}</button>`;
   }).join('');
@@ -1254,11 +1395,15 @@ function shellHTML(){
 }
 function viewHTML(){
   switch(state.tab){
-    case 'today': return todayHTML();
+    case 'home': return homeHTML();
+    case 'calendar': return calendarHTML();
+    case 'customers': return customersHTML();
+    case 'remind': return remindHTML();
+    case 'naver': return naverHTML();
     case 'bookings': return state.ui.bookingNew ? bookingFormHTML() : bookingsHTML();
     case 'passes': return passesHTML();
     case 'report': return reportHTML();
-    default: return todayHTML();
+    default: return homeHTML();
   }
 }
 
@@ -1822,6 +1967,7 @@ function bookingModalHTML(id){
   const dep=b.deposit||{};
   const stats=noShowStats(b);
   let h=`<div class="m-head"><div><h3><span class="tno">${b.no}</span> ${statusPill(b.status)}</h3><div class="sub">${esc(b.customerName)} · ${esc(b.customerPhone||'')} · ${fmtDate(b.date)} ${fmtTimeLabel(b.time)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>`;
+  if(b.source==='naver') h+=`<div class="chips" style="margin-bottom:8px"><span class="pill st-rcv">${L('네이버 예약에서 등록','Added from Naver Booking')}</span></div>`;
   if(stats.noshow||stats.daycancel){ h+=`<div class="chips" style="margin-bottom:8px">${noShowBadges(stats)}<span class="totline">${L('이 고객의 이전 이력이에요. 다음 예약은 예약금 선결제를 권장해요.','This customer\'s history — consider requiring a deposit for the next booking.')}</span></div>`; }
   h+=`<div class="kv">
     <div><small>${L('예약 일시','Appointment')}</small><b>${fmtDate(b.date)} ${fmtTimeLabel(b.time)}</b></div>
@@ -1855,6 +2001,8 @@ function bookingModalHTML(id){
     <div class="chips" style="margin-bottom:6px">${patchBadge(b.health)}${b.health.pregnant?`<span class="pill st-unpaid">${L('임신·수유 중','Pregnant / breastfeeding')}</span>`:''}${b.health.consent?`<span class="pill st-ready">${L('동의 확인','Consent given')}</span>`:`<span class="pill st-unpaid">${L('동의 미확인','No consent')}</span>`}</div>
     <div class="tot-box" style="font-size:12.5px;line-height:1.6">${healthSummary(b.health).map(x=>`<div>· ${esc(x)}</div>`).join('')}</div>
     ${b.signature?`<div style="margin-top:7px"><img class="sig-img" src="${b.signature}" alt="signature"></div>`:''}
+    ${b.consent&&b.consent.signedAt?`<p class="hint" style="margin-top:6px">${L('서명 완료','Signed')} · ${fmtDateTime(b.consent.signedAt)} · ${b.consent.via==='phone'?L('손님 폰','customer phone'):L('매장 화면','shop screen')}</p>`:''}
+    <div class="m-actions" style="margin-top:8px"><button type="button" class="btn btn-soft btn-sm" data-act="sign-open" data-id="${b.id}">${L(b.signature?'동의서 다시 서명':'손님에게 동의서 서명받기', b.signature?'Re-sign consent':'Customer signs consent')}</button><button type="button" class="btn btn-ghost btn-sm" data-act="sign-link" data-id="${b.id}">${L('손님 폰 서명 링크','Send to customer\'s phone')}</button></div>
   </div>`;
 
   // photos
@@ -1871,13 +2019,14 @@ function bookingModalHTML(id){
   }
 
   h+=`<div class="m-actions">`;
+  if(b.status==='pending') h+=`<button type="button" class="btn btn-primary" data-act="booking-confirm" data-id="${b.id}">${L('예약 확정','Confirm booking')}</button>`;
   if(b.status==='booked') h+=`<button type="button" class="btn btn-primary" data-act="booking-arrive" data-id="${b.id}">${L('시술 시작','Start service')}</button>`;
   if(b.status==='arrived') h+=`<button type="button" class="btn btn-primary" data-act="booking-done" data-id="${b.id}">${L('시술 완료','Mark done')}</button>`;
   h+=`<button type="button" class="btn btn-soft" data-act="booking-msg" data-id="${b.id}" data-stage="${b.status==='done'?'after':(b.status==='booked'?'remind':'remind')}">${L('안내 문구','Message')}</button>`;
   h+=`<button type="button" class="btn btn-ghost" data-act="booking-sheet" data-id="${b.id}">${L('확인서·동의서','Consent sheet')}</button>`;
   if((b.paid||0)>0 && !b.refund) h+=`<button type="button" class="btn btn-ghost" data-act="booking-refund" data-id="${b.id}">${L('환불 처리','Refund')}</button>`;
   h+=`</div>`;
-  if(['booked','arrived'].includes(b.status)){
+  if(['pending','booked','arrived'].includes(b.status)){
     h+=`<div class="m-sec"><h4>${L('취소 · 노쇼 처리','Cancel / no-show')}</h4><div class="m-actions" style="margin-top:0">
       <button type="button" class="btn btn-ghost btn-sm" data-act="booking-noshow" data-id="${b.id}">${L('노쇼', 'No-show')}</button>
       <button type="button" class="btn btn-ghost btn-sm" data-act="booking-daycancel" data-id="${b.id}">${L('당일취소','Same-day cancel')}</button>
@@ -1958,6 +2107,7 @@ function passModalHTML(){
   <div class="m-sec" style="margin-top:0"><label class="field"><span>${L('고객','Customer')}</span><select id="passCust" class="inp">${d.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('')}</select></label></div>
   <div class="m-sec"><div class="seg">${[['count',L('횟수권','Count pass')],['amount',L('금액권','Credit pass')]].map(([v,l])=>`<button type="button" class="${pt===v?'on':''}" data-act="pass-type" data-v="${v}">${l}</button>`).join('')}</div></div>
   <div class="m-sec"><label class="field"><span>${L('회원권 이름','Pass name')}</span><input id="passName" class="inp"></label></div>
+  <div class="m-sec"><label class="field"><span>${L('자동 차감 대상 시술','Auto-deduct for')}</span><select id="passKind" class="inp"><option value="any">${L('공용 (직접 차감)','Any (manual)')}</option><option value="nail">${L('네일','Nails')}</option><option value="lash">${L('속눈썹','Lashes')}</option><option value="brow">${L('눈썹·왁싱','Brow & wax')}</option><option value="skin">${L('피부관리','Facial')}</option></select></label></div>
   <div class="field-2" style="margin-top:10px"><label class="field"><span>${pt==='count'?L('총 횟수','Total uses'):L('총 금액 (원)','Total credit (KRW)')}</span><input id="passTotal" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'10':'300000'}"></label><label class="field"><span>${L('판매가 (원)','Sale price (KRW)')}</span><input id="passPrice" class="inp" type="number" inputmode="numeric" placeholder="${pt==='count'?'450000':'300000'}"></label></div>
   <div class="field-2" style="margin-top:10px"><label class="field"><span>${L('시작일','Start date')}</span><input id="passStart" type="date" class="inp" value="${T}"></label><label class="field"><span>${L('유효기간','Valid for')}</span><select id="passMonths" class="inp"><option value="6">${L('6개월','6 months')}</option><option value="12" selected>${L('12개월','12 months')}</option><option value="24">${L('24개월','24 months')}</option></select></label></div>
   <div class="m-actions"><button type="button" class="btn btn-primary" data-act="pass-save">${L('발급하기','Issue pass')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
@@ -2037,6 +2187,7 @@ function settingsModalHTML(){
         <div class="sec-title">${L('예약금 · 취소 규정 · 동의서 · 홈케어','Deposit, policy, consent & aftercare')}</div>
         <div class="field-2">
           <label class="field"><span>${L('취소·변경 마감 (시간 전)','Cancellation window (hours before)')}</span><input id="setCancelHrs" class="inp" type="number" min="1" value="${s.cancelWindowHrs}"></label>
+          <label class="field"><span>${L('네이버 예약 주소 (URL)','Naver booking URL')}</span><input id="setNaverUrl" class="inp" inputmode="url" value="${esc(s.naverBookingUrl||'')}" placeholder="https://booking.naver.com/..."></label>
         </div>
         <label class="field" style="margin-top:10px"><span>${L('예약금·취소 규정 (한국어)','Deposit & cancellation policy (Korean)')}</span><textarea id="setPolicy" class="inp" rows="3">${esc(s.policy)}</textarea></label>
         <label class="field" style="margin-top:10px"><span>${L('예약금·취소 규정 (영어)','Deposit & cancellation policy (English)')}</span><textarea id="setPolicyEn" class="inp" rows="3">${esc(s.policyEn||'')}</textarea></label>
@@ -2056,8 +2207,8 @@ function settingsModalHTML(){
       <div class="info-card">
         <h4>${L('알림 방식 안내','Messaging options')}</h4>
         ${state.lang==='ko'?
-          `<ul><li><b>카카오 알림톡</b> — 건당 실비, 세팅 대행 가능</li><li><b>문자 API</b> — 발송 실비 별도</li><li><b>0원 문자</b> — 이 앱의 문구를 복사해 내 폰 문자로 바로 전송</li></ul><p style="margin-top:6px">예약 확정·리마인드·시술 완료·재방문 안내 문구를 버튼 한 번으로 복사해 카카오톡·문자에 붙여넣으세요.</p>`:
-          `<ul><li><b>Email</b> — copy the message into your mail</li><li><b>WhatsApp</b> — paste into a chat</li><li><b>SMS</b> — text it from your phone</li></ul><p style="margin-top:6px">Copy confirmation, reminder, aftercare and refill messages with one tap and paste them into your messaging app.</p>`}
+          `<ul><li><b>카카오 알림톡</b> — 건당 실비, 세팅 대행 가능</li><li><b>문자 API</b> — 발송 실비 별도</li><li><b>0원 문자 중계</b> — 안드로이드폰 전용(아이폰은 유료 문자 가능) · 이 앱의 문구를 내 폰 문자로 바로 전송</li></ul><p style="margin-top:6px">예약 확정·리마인드·시술 완료·재방문 안내 문구를 버튼 한 번으로 복사해 카카오톡·문자에 붙여넣으세요.</p>`:
+          `<ul><li><b>Email</b> — copy the message into your mail</li><li><b>WhatsApp</b> — paste into a chat</li><li><b>SMS</b> — text it from your phone</li><li><b>Free SMS relay</b> — Android phones only (iPhone needs paid SMS)</li></ul><p style="margin-top:6px">Copy confirmation, reminder, aftercare and refill messages with one tap and paste them into your messaging app.</p>`}
       </div>
       <section class="card pad">
         <div class="sec-title">${L('데이터 백업 · 복원','Backup & restore')}</div>
@@ -2074,7 +2225,7 @@ function settingsModalHTML(){
       </section>
       <section class="card pad">
         <div class="sec-title">${L('앱 정보','About')}</div>
-        <p class="hint" style="margin-top:0">${L('뷰티샵 OS v1.0 · 만능실장','Beauty OS v1.0 · Manneung Manager')}</p>
+        <p class="hint" style="margin-top:0">${L('뷰티샵 OS v2.0 · 만능실장','Beauty OS v2.0 · Manneung Manager')}</p>
         <p class="hint">${L('외부 유료 API·CDN 없이 0원으로 동작해요.','Runs at zero cost with no paid APIs or CDNs.')}</p>
         <div class="set-actions"><a class="btn btn-ghost btn-sm" href="../../studio/">← 만능실장</a><a class="btn btn-ghost btn-sm" href="../../privacy.html">${L('개인정보 처리방침','Privacy')}</a></div>
       </section>
@@ -2087,8 +2238,8 @@ function settingsModalHTML(){
    ============================================================ */
 const GUIDE_STEPS=[
  {img:'step1.jpg', imgEn:'step1.jpg',
-  ko:{t:'① 앱 열기', b:'<b>오늘</b> 화면에 샘플 예약·회원권이 미리 들어 있어요. <b>예약·차트</b>·<b>회원권·고객</b>·<b>정산</b>까지 눌러 보며 화면을 익히세요.'},
-  en:{t:'1. Open the app', b:'<b>Today</b> already has sample bookings and passes. Browse <b>Bookings</b>, <b>Passes</b> and <b>Settlement</b> to learn the screens.'}},
+  ko:{t:'① 앱 열기', b:'첫 화면은 <b>큰 버튼 메뉴판</b>이에요. <b>오늘 캘린더</b>·<b>새 예약</b>·<b>네이버 예약</b>·<b>고객</b>·<b>회원권</b>·<b>리마인드</b>·<b>예약 목록</b>·<b>정산</b> 버튼만 있어요. 샘플 예약·회원권이 미리 들어 있어 눌러 보며 익히면 돼요.'},
+  en:{t:'1. Open the app', b:'The first screen is a <b>big-button menu</b>: <b>Calendar</b>, <b>New booking</b>, <b>Naver booking</b>, <b>Customers</b>, <b>Passes</b>, <b>Reminders</b>, <b>Bookings</b> and <b>Settlement</b>. Sample bookings and passes are already loaded — tap around to learn.'}},
  {img:'step2.jpg', imgEn:'step2-en.jpg',
   ko:{t:'② 홈 화면에 추가', b:'브라우저 메뉴에서 <b>홈 화면에 추가</b>(아래 2번 섹션 참고). 홈 화면 아이콘을 누르면 <b>전체화면 앱</b>처럼 열려요.'},
   en:{t:'2. Add to home screen', b:'In your browser menu tap <b>Add to Home screen</b> (see section 2). The icon opens like a <b>full-screen app</b>.'}},
@@ -2116,11 +2267,11 @@ ko:[
 </ul>
 <div class="g-note blue">앱스토어 설치 없이 <b>10초</b>면 끝 — 홈 화면 아이콘을 누르면 <b>전체화면 앱</b>처럼 열려요. (앱 이름·아이콘은 브라우저가 자동으로 잡아요)</div>${guideHomeShot(false)}`},
  {id:'gs3', short:'실전 5단계', title:'업종별 실전 순서 5단계', html:`<ul>
-<li><b>① 예약 접수</b> — <b>예약·차트 → 새 예약</b>. 고객 이름·연락처 → 날짜·시간 → 시술 항목 → <b>예약금 입금 확인</b>. 노쇼·당일취소 이력은 배지로 자동 표시되고, 미입금 예약은 오늘 화면에 모여요.</li>
-<li><b>② 시술 차트 · 사전 동의·서명</b> — 네일은 부위·시스템·쉐이프·컬러·브랜드, 속눈썹은 스타일·컬·길이·두께·글루·매핑, 피부·왁싱은 관리·제품·기기·농도를 기록. <b>알레르기·패치테스트·임신·복용약</b> 체크와 <b>동의 체크 + 전자 서명</b>, 시술 전/후 사진 첨부까지.</li>
-<li><b>③ 회원권 자동 차감</b> — <b>회원권·고객</b>에서 횟수권은 <b>1회 차감</b>, 금액권은 금액 차감. 잔여·유효기간 D-day가 색으로 구분되고, <b>환불 계산</b>은 소비자분쟁해결기준(이용분 + 총 이용금액의 10%)으로 자동 산출돼요.</li>
-<li><b>④ 시술 확인서·동의서 & 안내 문구</b> — 예약 상세에서 <b>확인서·동의서</b>를 A4로 인쇄하거나 PDF 저장. <b>확정·리마인드·완료 후 홈케어·재방문 안내 문구</b>는 버튼 한 번으로 복사해 카카오톡·문자·WhatsApp에 붙여넣어요. 리터치 도래 고객은 오늘 화면에 자동으로 모여요.</li>
-<li><b>⑤ 정산 리포트</b> — 월을 고르고 <b>A4 인쇄 / PDF 저장</b> → <b>카·앱·입·현</b> 수납 합계, 시술 유형별 매출, 일별 수납, 노쇼·당일취소 손실, 미수금·환불·회원권 현황까지 A4 가로 한 장에 정리됩니다.</li>
+<li><b>① 예약 캘린더</b> — <b>홈 → 오늘 캘린더</b>. 날짜·주간 스트립을 눌러 그날 타임라인을 보고, 카드의 버튼 하나로 <b>예약대기 → 확정 → 시술중 → 완료</b>를 바꿔요. <b>⋯</b>를 누르면 <b>노쇼·당일취소·사전취소</b>가 바로 있어요.</li>
+<li><b>② 새 예약 · 시술 차트</b> — <b>새 예약</b>에서 고객·날짜·시술을 담고, 네일은 부위·시스템·쉐이프·컬러·브랜드, 속눈썹은 스타일·컬·길이·두께·글루·매핑, 피부·왁싱은 관리·제품·기기·농도를 기록. <b>알레르기·패치테스트·임신·복용약</b>과 <b>시술 전/후 사진</b>까지.</li>
+<li><b>③ 동의서 서명 · 완료 처리</b> — 예약 상세에서 <b>손님에게 동의서 서명받기</b>(매장 화면) 또는 <b>손님 폰 서명 링크</b>로 서명을 받아 차트에 저장. <b>완료</b>를 누르면 해당 회원권(횟수권 1회·금액권 금액)을 확인창에서 <b>자동 차감</b>해요.</li>
+<li><b>④ 고객 · 회원권 · 네이버 예약</b> — <b>고객</b>에서 전/후 사진 비교·시술 기록 메모·노쇼 이력을 확인. <b>회원권</b>은 잔여·만료 D-day를 색으로 구분하고 <b>환불 계산</b>은 소비자분쟁해결기준(이용분 + 총 이용금액의 10%)으로 산출. <b>네이버 예약</b>은 예약 문자를 붙여넣으면 이름·연락처·날짜·시간·시술을 자동으로 읽어 확인창 거쳐 달력에 등록해요.</li>
+<li><b>⑤ 리마인드 · 정산</b> — <b>리마인드</b>에서 전날/당일 <b>문구 복사</b>·<b>보냄 ✓</b>와 리터치·재방문 D-day, 예약금 미입금·패치테스트를 한눈에. <b>정산</b>은 월을 골라 <b>A4 인쇄 / PDF 저장</b>(카·앱·입·현, 유형별 매출, 일별 수납, 노쇼 손실, 미수금·환불·회원권). 재고·발주는 오른쪽 아래 <b>📦 재고·발주</b> 버튼으로 열어요.</li>
 </ul>`},
  {id:'gs4', short:'데이터 보관', title:'데이터 보관 안내 (중요)', html:`<div class="g-duo">
 <div class="g-card"><b>무료 체험판 (지금)</b>모든 기록은 <b>사장님 기기 브라우저(localStorage)에만</b> 저장돼요. 외부로 전송하지 않아 유출 걱정이 없어요. 단, 브라우저 캐시 삭제·시크릿 모드·기기 변경 시 사라질 수 있으니 <b>⚙ 설정 → JSON 내보내기</b>로 백업해 두세요.</div>
@@ -2134,10 +2285,10 @@ ko:[
  {id:'gs5', short:'알림 설정', title:'알림 · 문자 발송 설정', html:`<ul>
 <li><b>카카오 알림톡</b> — 건당 실비 · 채널/템플릿 세팅 대행 지원 · 손님 신뢰도 최고</li>
 <li><b>문자 API</b> — 아이폰·대량 발송 OK · 건당 실비</li>
-<li><b>안드로이드 0원 내 폰 문자 연동</b> — 평생 무료 앱 Automate 6블록을 1회 설정하면 이 앱의 문구가 내 번호로 1:1 발송(1:1 안내용)</li>
+<li><b>0원 문자 중계 — 안드로이드폰 전용</b>(아이폰은 유료 문자 가능) — 평생 무료 앱 Automate 6블록을 1회 설정하면 이 앱의 문구가 내 번호로 1:1 발송(1:1 안내용)</li>
 </ul>
 <div class="g-note blue">모든 문구는 <b>문구 복사</b> 버튼으로 복사해 카카오톡·문자·WhatsApp에 바로 붙여넣을 수도 있어요.</div>
-<div class="g-note">카드 PG·0원 문자·카카오 알림톡 연동 같은 <b>심화 세팅 영상</b>은 <b>유튜브 일부공개(Unlisted)</b> 링크로, <b>가입·구독 회원 로그인 전용</b>에게만 안내돼요.</div>`},
+<div class="g-note">카드 PG·0원 문자(안드로이드폰 전용·아이폰은 유료 문자 가능)·카카오 알림톡 연동 같은 <b>심화 세팅 영상</b>은 <b>유튜브 일부공개(Unlisted)</b> 링크로, <b>가입·구독 회원 로그인 전용</b>에게만 안내돼요.</div>`},
  {id:'gs6', short:'결제 연결', title:'손님 앱 · 카드 결제 연결', html:`<ul>
 <li><b>무료 체험판</b> — 수납은 기존 카드 단말기·계좌이체로 받고, 이 앱에는 <b>수납 기록(카/앱/입/현)</b>만 남기세요.</li>
 <li><b>실제 카드 결제</b> — 사장님 <b>본인 사업자 PG 가맹</b>(국내 <b>토스페이먼츠·포트원</b>, 해외 <b>Stripe</b>)을 연결해요. <b>결제 링크 1줄</b> 또는 <b>가맹점 키</b>를 입력하면 매출이 <b>사장님 계좌로 직행</b>해요.</li>
@@ -2147,7 +2298,14 @@ ko:[
 <li><b>구독자 맞춤 개선</b> — 구독 중이면 매장에 맞춘 수정·개선 요청을 상시 접수해요. 모든 가게에 좋은 <b>공통 개선은 항상 무료</b>, 큰 전용 커스텀은 사전 안내 후 별도 비용이에요.</li>
 <li><b>이메일</b> — <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></li>
 <li><b>건의함</b> — <a href="https://kkultem.github.io/studio/#feedback" target="_blank" rel="noopener">https://kkultem.github.io/studio/</a> (⚙ 설정 화면에도 링크)</li>
-</ul>`}
+</ul>`},
+ {id:'gs8', short:'네이버 예약', title:'네이버 예약 붙여넣기 · 주소 연결', html:`<ul>
+<li><b>① 내 예약 주소</b> — 스마트플레이스 &gt; 내 업체 &gt; 예약/주문에서 예약 주소(URL)를 복사해 <b>홈 → 네이버 예약</b>의 <b>내 네이버 예약 주소</b>에 붙여넣고 <b>저장</b>. 손님께 보내는 링크로도 써요. (⚙ 설정에도 같은 칸이 있어요)</li>
+<li><b>② 예약 문자 붙여넣기</b> — 네이버 앱/스마트플레이스의 새 예약 알림이나 예약 상세를 복사해 <b>네이버 예약 붙여넣기</b> 칸에 넣고 <b>📥 네이버 예약 붙여넣기</b>를 눌러요.</li>
+<li><b>③ 확인창</b> — 이름·연락처·날짜·시간·시술·예약금·상태가 자동으로 채워져요. 빠진 칸을 고치고 <b>예약 등록</b>을 누르면 달력에 <b>예약대기</b>(또는 확정)로 들어와요.</li>
+<li><b>④ 향후 자동 가져오기(안드로이드)</b> — 이 파서는 앱 밖에서도 <code>window.MMBEAUTY_NAVER.parse(알림텍스트 또는 JSON)</code>로 부를 수 있게 열어 두었어요. 안드로이드 <b>NotificationListenerService</b>가 네이버 예약 알림을 잡아 이 파서로 넘기면 같은 확인창이 자동으로 떠요. (안드로이드폰 전용 기능 · 아이폰은 수동 붙여넣기)</li>
+</ul>
+<div class="g-note blue">네이버 예약 알림의 형식은 네이버가 바꿀 수 있어요. 문구가 바뀌어 읽지 못하면 원문을 그대로 붙여넣은 뒤 확인창에서 칸을 고쳐 주세요.</div>`}
 ],
 en:[
  {id:'gs1', short:'4-step setup', title:'First-time setup in 4 steps', html:`${guideStepsHTML(true)}
@@ -2159,11 +2317,11 @@ en:[
 </ul>
 <div class="g-note blue">No app store needed — it takes <b>10 seconds</b>. Tap the home-screen icon and it opens like a <b>full-screen app</b>. (Name and icon are picked up automatically.)</div>${guideHomeShot(true)}`},
  {id:'gs3', short:'Daily flow', title:'Daily flow in 5 steps', html:`<ul>
-<li><b>1. Take a booking</b> — <b>Bookings → New booking</b>. Customer name and phone → date &amp; time → services → <b>confirm the deposit</b>. No-show / same-day-cancel history shows as badges, and unpaid deposits collect in Today.</li>
-<li><b>2. Treatment chart · consent · signature</b> — Nails: area, system, shape, colour, brand. Lashes: style, curl, length, thickness, glue, mapping. Facial/wax: treatment, product, device, strength. Add the <b>allergy · patch test · pregnancy · medication</b> check, <b>consent tick + e-signature</b>, and before/after photos.</li>
-<li><b>3. Pass deduction</b> — In <b>Passes</b>, tap <b>Use 1</b> for count passes or deduct an amount for credit passes. Remaining uses and expiry D-day are colour-coded, and <b>Refund</b> calculates the Korean consumer dispute standard (used value + 10% of total).</li>
-<li><b>4. Confirmation &amp; consent sheet, messages</b> — Print or save the <b>Confirmation &amp; consent sheet</b> as A4 PDF from a booking. Copy <b>confirmation, reminder, aftercare and refill messages</b> in one tap into KakaoTalk, SMS or WhatsApp. Revisit-due clients appear on Today automatically.</li>
-<li><b>5. Settlement</b> — Pick a month and tap <b>Print A4 / Save PDF</b>: <b>Card · App · Transfer · Cash</b> totals, revenue by service type, daily collections, no-show / day-cancel loss, outstanding, refunds and passes on one A4 landscape sheet.</li>
+<li><b>1. Booking calendar</b> — <b>Home → Calendar</b>. Tap a date or the week strip to see the day's timeline, and switch <b>Pending → Confirmed → In service → Done</b> with one button on each card. Tap <b>⋯</b> for <b>No-show · Same-day cancel · Pre-cancel</b>.</li>
+<li><b>2. New booking & chart</b> — In <b>New booking</b>, add customer, date and services, then record the chart: nails (area, system, shape, colour, brand), lashes (style, curl, length, thickness, glue, mapping), facial/wax (treatment, product, device, strength). Add the <b>allergy · patch test · pregnancy · medication</b> check and <b>before/after photos</b>.</li>
+<li><b>3. Consent signature & completion</b> — In a booking, tap <b>Customer signs consent</b> (shop screen) or <b>Send to customer's phone</b> to collect a signature into the chart. Tap <b>Done</b> and the matching pass (1 use or the amount) is <b>auto-deducted</b> from a confirmation sheet.</li>
+<li><b>4. Customers · Passes · Naver booking</b> — <b>Customers</b> shows before/after photo comparison, record notes and no-show history. <b>Passes</b> colour-codes remaining uses and expiry D-day, with the Korean consumer-dispute <b>refund calculator</b>. <b>Naver booking</b> reads a pasted booking message (name, phone, date, time, service) and, after you confirm, adds it to the calendar.</li>
+<li><b>5. Reminders & settlement</b> — <b>Reminders</b> lists day-before/same-day <b>Message</b> · <b>Mark sent ✓</b>, refill/revisit D-day, unpaid deposits and patch tests. <b>Settlement</b> prints A4 / PDF (Card · App · Transfer · Cash, by service type, daily, no-show loss, outstanding, refunds, passes). Open stock & ordering from the <b>📦 Stock & Order</b> button at the bottom right.</li>
 </ul>`},
  {id:'gs4', short:'Data & storage', title:'Where your data lives (important)', html:`<div class="g-duo">
 <div class="g-card"><b>Free trial (now)</b>Every record is stored <b>only in this device's browser (localStorage)</b>. Nothing is sent out, so there is no leak risk. But clearing browser cache, private browsing or a new device can erase it — back up with <b>⚙ Settings → Export JSON</b>.</div>
@@ -2177,7 +2335,7 @@ en:[
  {id:'gs5', short:'Messaging', title:'Message & notification setup', html:`<ul>
 <li><b>Email</b> — receipts and PDFs · near-zero cost</li>
 <li><b>WhatsApp</b> — 1-tap free link, or Business API billed per message</li>
-<li><b>SMS</b> — send via API, or relay from an Android phone with Automate (free)</li>
+<li><b>Free SMS relay — Android phones only</b> (iPhone can only use paid SMS): relay from an Android phone with Automate (free)</li>
 </ul>
 <div class="g-note blue">Every message in the app has a <b>Copy</b> button — paste it into your mail, WhatsApp or SMS app.</div>
 <div class="g-note"><b>Advanced setup videos</b> (card PG, free SMS relay, KakaoTalk Alimtalk) are shared as <b>YouTube Unlisted</b> links for <b>signed-up / subscribed members only</b>.</div>`},
@@ -2190,7 +2348,14 @@ en:[
 <li><b>Subscriber custom improvements</b> — subscribers can request shop-specific tweaks any time. <b>Shared improvements are always free</b> for every shop; larger bespoke work is quoted in advance.</li>
 <li><b>Email</b> — <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a></li>
 <li><b>Request box</b> — <a href="https://kkultem.github.io/studio/#feedback" target="_blank" rel="noopener">https://kkultem.github.io/studio/</a> (also linked in ⚙ Settings)</li>
-</ul>`}
+</ul>`},
+ {id:'gs8', short:'Naver booking', title:'Naver booking paste & link', html:`<ul>
+<li><b>1. Booking link</b> — Copy your booking URL in Smart Place → your shop → Booking, paste it into <b>Home → Naver booking → My Naver booking link</b> and tap <b>Save</b>. Share the same link with customers. (Also in ⚙ Settings)</li>
+<li><b>2. Paste the message</b> — Copy a new-booking notification or booking detail from the Naver or Smart Place app, paste it into the box and tap <b>📥 Parse Naver booking</b>.</li>
+<li><b>3. Confirmation</b> — Name, phone, date, time, service, deposit and status are filled in automatically. Fix anything missing and tap <b>Register booking</b> — it lands on the calendar as <b>Pending</b> (or Confirmed).</li>
+<li><b>4. Future auto-import (Android)</b> — The same parser is exposed as <code>window.MMBEAUTY_NAVER.parse(text or JSON)</code>, so an Android <b>NotificationListenerService</b> can pass Naver notifications directly and open the same confirmation screen. (Android only · iPhone uses manual paste)</li>
+</ul>
+<div class="g-note blue">Naver may change its notification wording. If a message cannot be read, paste the full text and fix the fields in the confirmation screen.</div>`}
 ]
 };
 function guideModalHTML(){
@@ -2198,14 +2363,14 @@ function guideModalHTML(){
   const list=GUIDE[en?'en':'ko'];
   const nav=list.map((g,i)=>`<button type="button" data-act="guide-jump" data-v="${g.id}">${i+1} ${g.short}</button>`).join('');
   const secs=list.map((g,i)=>`<details class="g-sec" id="${g.id}" open><summary><span class="gnum">${i+1}</span><span class="gt">${g.title}</span><span class="gchev">▾</span></summary><div class="g-in">${g.html}</div></details>`).join('');
-  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 7 essentials of Beauty OS (Nails · Lash · Skin)':'뷰티샵 OS (네일·속눈썹·피부) 핵심 7가지'}</div></div>
+  return `<div class="g-head"><div><h3>${en?'? User Guide':'? 사용 가이드'}</h3><div class="sub">${en?'3 minutes · the 8 essentials of Beauty OS (Nails · Lash · Skin)':'뷰티샵 OS (네일·속눈썹·피부) 핵심 8가지'}</div></div>
     <div class="g-tools"><div class="lang-seg" role="group" aria-label="Language">
       <button type="button" class="${state.lang==='ko'?'on':''}" data-act="guide-lang" data-v="ko">KO</button>
       <button type="button" class="${state.lang==='en'?'on':''}" data-act="guide-lang" data-v="en">EN</button>
     </div><button type="button" class="m-close" data-act="modal-close" aria-label="${en?'close':'닫기'}">×</button></div></div>
   <nav class="g-nav" aria-label="${en?'Guide sections':'가이드 목차'}">${nav}</nav>
   <div class="g-body">${secs}</div>
-  <div class="g-foot"><span>${en?'Beauty OS v1.0 · Manneung Manager':'뷰티샵 OS v1.0 · 만능실장'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Manneung Manager request box ↗':'만능실장 건의함 ↗'}</a></div>
+  <div class="g-foot"><span>${en?'Beauty OS v2.0 · Manneung Manager':'뷰티샵 OS v2.0 · 만능실장'}</span><a href="../../studio/#feedback" target="_blank" rel="noopener">${en?'Manneung Manager request box ↗':'만능실장 건의함 ↗'}</a></div>
   <div class="g-lb hide" id="gLightbox" data-act="guide-lb-close" role="dialog" aria-modal="true"><img id="gLbImg" alt=""><div class="g-lb-cap" id="gLbCap"></div></div>`;
 }
 function renderModal(){
@@ -2223,6 +2388,10 @@ function renderModal(){
   else if(m.type==='newcust') inner=newCustModalHTML();
   else if(m.type==='settings'){ inner=settingsModalHTML(); wide=' modal-wide'; }
   else if(m.type==='guide') inner=guideModalHTML();
+  else if(m.type==='done') inner=doneModalHTML(m.id);
+  else if(m.type==='sign') inner=signModalHTML(m.id);
+  else if(m.type==='signlink') inner=signLinkModalHTML(m.id);
+  else if(m.type==='naverparse') inner=naverParseModalHTML();
   if(!inner){ root.innerHTML=''; document.body.classList.remove('modal-open'); return; }
   document.body.classList.add('modal-open');
   root.innerHTML=`<div class="overlay" data-act="overlay-close"><div class="modal${m.type==='guide'?' modal-guide':wide}" role="dialog" aria-modal="true">${inner}</div></div>`;
@@ -2295,6 +2464,7 @@ function saveDraft(){
     deposit:{required:!!d.depositRequired, amount:depAmt, paid:!!depPaid, paidAt: depPaid? ts:null, method:d.depositMethod||'bank'},
     chart:JSON.parse(JSON.stringify(d.chart)), health:JSON.parse(JSON.stringify(d.health)),
     memo:d.memo.trim(), beforePhotos:d.beforePhotos.slice(), afterPhotos:[], signature:d.signature,
+    source:'manual', reminders:{dayBefore:null,sameDay:null}, consent:{signedAt:d.signature?ts:null,via:d.signature?'shop':null}, passId:null, passUse:null, naver:null,
     createdAt:ts, startedAt:null, doneAt:null, history:[{ts,status:'booked'}]
   };
   db.bookings.unshift(booking);
@@ -2417,6 +2587,7 @@ function afterRender(){
     initSignaturePad();
     renderCustSuggestion();
   }
+  if(state.ui.modal && state.ui.modal.type==='sign') initSignPad();
 }
 
 /* ---------- photo resize ---------- */
@@ -2440,9 +2611,615 @@ function exportBackup(){
 }
 function importBackup(file){
   const fr=new FileReader();
-  fr.onload=()=>{ try{ const db=JSON.parse(fr.result); if(!db||!Array.isArray(db.bookings)) throw 0; normalizeDB(db); state.db=db; save(); const tm=(state.ui&&state.ui.reportMonth)||todayYmd().slice(0,7); resetUI(); state.ui.reportMonth=tm; state.tab='today'; render(); toast(L('백업을 불러왔어요. ('+db.bookings.length+'건)','Backup restored ('+db.bookings.length+' bookings).'),'ok'); }catch(e){ toast(L('백업 파일을 읽을 수 없어요.','Could not read that backup file.'),'err'); } };
+  fr.onload=()=>{ try{ const db=JSON.parse(fr.result); if(!db||!Array.isArray(db.bookings)) throw 0; normalizeDB(db); state.db=db; save(); const tm=(state.ui&&state.ui.reportMonth)||todayYmd().slice(0,7); resetUI(); state.ui.reportMonth=tm; state.tab='home'; render(); toast(L('백업을 불러왔어요. ('+db.bookings.length+'건)','Backup restored ('+db.bookings.length+' bookings).'),'ok'); }catch(e){ toast(L('백업 파일을 읽을 수 없어요.','Could not read that backup file.'),'err'); } };
   fr.readAsText(file);
 }
+
+/* ===== V2 JS ===== */
+/* ============================================================
+   V2 UPGRADE — 홈 메뉴판 · 예약 캘린더(원탭 상태) · 고객/시술기록 ·
+   회원권 자동 차감 · 손님 폰 서명 · 리마인드 · 네이버 예약 붙여넣기
+   ============================================================ */
+const STATUS_NEXT={pending:'booked', booked:'arrived', arrived:'done'};
+
+function backHomeBtn(){ return `<button type="button" class="back-btn" data-act="tab" data-v="home">← ${L('홈','Home')}</button>`; }
+function cycleDays(kind){
+  const s=(state.db&&state.db.settings)||{}; const rd=s.revisitDays||{};
+  const n=parseInt(rd[kind],10);
+  return (n>=7&&n<=120)? n : (CYCLE_DAYS[kind]||28);
+}
+function backupBannerHTML(showFresh){
+  const lb=state.db.settings.lastBackupAt; const lbDays=lb? daysSince(lb):null;
+  if(!lb) return `<div class="banner info"><span class="grow">💾 ${L('아직 백업한 적이 없어요 — <b>JSON 백업</b>을 한 번 받아 두세요.','No backup yet — <b>export a JSON backup</b> now.')}</span><button type="button" class="btn btn-sm btn-primary" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
+  if(lbDays>=7) return `<div class="banner info"><span class="grow">💾 ${L('마지막 백업 '+lbDays+'일 전 ('+fmtDateISO(lb)+') — 오늘 다시 백업해 두세요.','Last backup '+lbDays+' days ago ('+fmtDateISO(lb)+') — back up again today.')}</span><button type="button" class="btn btn-sm btn-soft" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
+  if(!showFresh) return '';
+  return `<div class="banner info"><span class="grow">💾 ${L('마지막 백업: '+fmtDateISO(lb)+' ('+(lbDays===0?'오늘':lbDays+'일 전')+')','Last backup: '+fmtDateISO(lb)+' ('+(lbDays===0?'today':lbDays+'d ago')+')')}</span><button type="button" class="btn btn-sm btn-soft" data-act="backup-export">${L('JSON 백업','Export JSON')}</button></div>`;
+}
+
+/* ---------- 홈 메뉴판 (초심플 첫 화면) ---------- */
+function homeHTML(){
+  const T=todayYmd(); const tm=addDays(T,1);
+  const todayList=state.db.bookings.filter(b=>b.date===T);
+  const activeToday=todayList.filter(b=>['pending','booked','arrived'].includes(b.status));
+  const soonPass=state.db.passes.filter(p=>['soon','expired'].includes(passStatus(p))).length;
+  const dueList=rebookDueList();
+  const remTomorrow=state.db.bookings.filter(b=>b.date===tm && ['pending','booked'].includes(b.status) && !(b.reminders&&b.reminders.dayBefore)).length;
+  const remindBadge=remTomorrow+dueList.length;
+  const depPending=depositPendingList(); const patchList=patchNeededList(); const alerts=passAlerts();
+  const now=new Date(); const nowMin=now.getHours()*60+now.getMinutes();
+  let nextB=activeToday.filter(b=>hmToMin(b.time)>=nowMin).sort((a,b)=>hmToMin(a.time)-hmToMin(b.time))[0];
+  let nextTxt='';
+  if(nextB) nextTxt=`<span>${L('다음','Next')} <b>${fmtTimeLabel(nextB.time)}</b> ${esc(nextB.customerName)}</span>`;
+  else {
+    const t2=state.db.bookings.filter(b=>b.date===tm && ['pending','booked'].includes(b.status)).sort((a,b)=>hmToMin(a.time)-hmToMin(b.time));
+    if(t2.length) nextTxt=`<span>${L('내일','Tomorrow')} <b>${fmtTimeLabel(t2[0].time)}</b> ${esc(t2[0].customerName)}</span>`;
+  }
+  const tiles=[
+    {act:'tab', v:'calendar', ico:'📅', ko:'오늘 캘린더', en:'Calendar', badge:activeToday.length},
+    {act:'booking-new', ico:'➕', ko:'새 예약', en:'New booking', primary:true},
+    {act:'tab', v:'naver', ico:'📥', ko:'네이버 예약', en:'Naver booking'},
+    {act:'tab', v:'customers', ico:'👥', ko:'고객', en:'Customers'},
+    {act:'tab', v:'passes', ico:'🎟', ko:'회원권', en:'Passes', badge:soonPass, warn:true},
+    {act:'tab', v:'remind', ico:'🔔', ko:'리마인드', en:'Reminders', badge:remindBadge, warn:true},
+    {act:'tab', v:'bookings', ico:'📋', ko:'예약 목록', en:'Bookings'},
+    {act:'tab', v:'report', ico:'💰', ko:'정산 · A4', en:'Settlement'}
+  ];
+  let h=`<div class="home-strip"><span>${L('오늘','Today')} <b>${todayList.length}</b>${L('건','')}</span><span>${L('남음','Left')} <b>${activeToday.length}</b></span>${nextTxt}</div>`;
+  h+=backupBannerHTML(false);
+  h+=`<div class="home-grid">`+tiles.map(t=>{
+    const b=t.badge? `<span class="t-badge${t.warn?' warn':''}">${t.badge>9?'9+':t.badge}</span>`:'';
+    return `<button type="button" class="tile${t.primary?' primary':''}" data-act="${t.act}"${t.v?` data-v="${t.v}"`:''}><span class="t-ico">${t.ico}</span><span class="t-lbl">${L(t.ko,t.en)}</span>${b}</button>`;
+  }).join('')+`</div>`;
+  return h;
+}
+
+/* ---------- 예약 캘린더 (타임라인 + 원탭 상태) ---------- */
+function calendarHTML(){
+  const T=todayYmd();
+  const sel=state.ui.calDate||T;
+  const list=state.db.bookings.filter(b=>b.date===sel).sort((a,b)=>hmToMin(a.time)-hmToMin(b.time));
+  const done=list.filter(b=>b.status==='done').length;
+  const depWait=list.filter(b=>['pending','booked'].includes(b.status)&&b.deposit&&b.deposit.required&&!b.deposit.paid).length;
+  const d0=new Date(sel+'T00:00:00'); const start=addDays(sel,-d0.getDay());
+  const wk=Array.from({length:7},(_,i)=>addDays(start,i));
+  const cnt={}; wk.forEach(dt=>{ cnt[dt]=state.db.bookings.filter(b=>b.date===dt && !['cancelled','noshow'].includes(b.status)).length; });
+  const rel=sel===T?L(' · 오늘',' · Today'): (sel===addDays(T,1)?L(' · 내일',' · Tomorrow'):'');
+  let h=`<div class="page-head"><div><h1>${L('예약 캘린더','Booking calendar')}</h1></div>
+    <div class="quick-row">${backHomeBtn()}<button type="button" class="btn btn-primary" data-act="booking-new">+ ${L('새 예약','New booking')}</button></div></div>`;
+  h+=`<div class="cal-bar">
+    <button type="button" class="cal-arrow" data-act="cal-prev" aria-label="${L('이전 날','Previous day')}">‹</button>
+    <input id="calDate" type="date" class="inp cal-date" value="${sel}" aria-label="${L('날짜','Date')}">
+    <button type="button" class="cal-arrow" data-act="cal-next-day" aria-label="${L('다음 날','Next day')}">›</button>
+    <button type="button" class="btn btn-sm btn-ghost" data-act="cal-today">${L('오늘','Today')}</button>
+  </div>`;
+  h+=`<div class="wk-strip">${wk.map(dt=>{ const dw=new Date(dt+'T00:00:00').getDay(); return `<button type="button" class="wk-day${dt===sel?' on':''}${dt===T?' today':''}" data-act="cal-week" data-v="${dt}"><span class="wk-w">${L(WD_KO[dw],WD_EN[dw])}</span><span class="wk-d">${+dt.slice(8,10)}</span>${cnt[dt]?`<i class="wk-n">${cnt[dt]}</i>`:'<i class="wk-n zero">·</i>'}</button>`; }).join('')}</div>`;
+  h+=`<div class="cal-sum"><b>${fmtDate(sel)}${rel}</b><span>${L('예약','Booked')} <b>${list.length}</b></span><span>${L('완료','Done')} <b>${done}</b></span>${depWait?`<span class="warn">${L('예약금 미입금','Deposit unpaid')} <b>${depWait}</b></span>`:''}</div>`;
+  h+=`<div class="tl-list">`+(list.length? list.map(b=>calRowHTML(b)).join('') : `<div class="card pad"><div class="empty"><b>${L('이 날 예약이 없어요','No bookings on this day')}</b></div></div>`)+`</div>`;
+  return h;
+}
+function calRowHTML(b){
+  const bal=balance(b); const ns=noShowBadges(noShowStats(b)); const pb=patchBadge(b.health);
+  const next=STATUS_NEXT[b.status];
+  const nxtLbl=next? {booked:L('확정','Confirm'),arrived:L('시술중','Start'),done:L('완료','Done')}[next] : '';
+  const dep=(b.deposit&&b.deposit.required)? (b.deposit.paid? `<span class="pill st-ready">${L('예약금 ✓','Deposit ✓')}</span>`: `<span class="pill st-unpaid">${L('예약금 미입금','Deposit unpaid')}</span>`) : '';
+  const open=!!(state.ui.calOpen&&state.ui.calOpen[b.id]);
+  const act= ['pending','booked','arrived'].includes(b.status);
+  let h=`<div class="tl-row ${b.status}${open?' open':''}">
+    <div class="tl-time"><b>${fmtTimeLabel(b.time)}</b></div>
+    <div class="tl-main" data-act="booking-open" data-id="${b.id}" role="button" tabindex="0">
+      <div class="tl-top"><span class="lrow-name">${esc(b.customerName)}</span>${statusPill(b.status)}${b.source==='naver'?`<span class="pill st-rcv">${L('네이버','Naver')}</span>`:''}${dep}${pb}${ns}</div>
+      <div class="tl-sub">${esc(itemsSummary(b))} · ${money(b.total)}${bal>0?` · <b style="color:#b91c1c">${L('미수','Due')} ${money(bal)}</b>`:''}</div>
+    </div>
+    <div class="tl-right">
+      ${next?`<button type="button" class="btn btn-primary btn-sm tl-next" data-act="cal-next" data-id="${b.id}">${nxtLbl}</button>`:''}
+      ${act?`<button type="button" class="tl-more" data-act="cal-more" data-id="${b.id}" aria-label="${L('더보기','More')}">⋯</button>`:''}
+    </div>
+  </div>`;
+  if(act && open){
+    h+=`<div class="tl-extra">
+      <button type="button" class="chip sm" data-act="cal-lost" data-id="${b.id}" data-kind="noshow">${L('노쇼','No-show')}</button>
+      <button type="button" class="chip sm" data-act="cal-lost" data-id="${b.id}" data-kind="daycancel">${L('당일취소','Same-day cancel')}</button>
+      <button type="button" class="chip sm" data-act="cal-lost" data-id="${b.id}" data-kind="cancelpre">${L('사전취소','Pre-cancel')}</button>
+      <button type="button" class="chip sm" data-act="booking-msg" data-id="${b.id}" data-stage="remind">${L('문구','Message')}</button>
+      <button type="button" class="chip sm" data-act="booking-open" data-id="${b.id}">${L('상세','Detail')}</button>
+    </div>`;
+  }
+  return h;
+}
+
+/* ---------- 파생 목록 (V2: pending 포함 · 재방문 주기 설정 반영) ---------- */
+function upcomingFor(customerId, kind){
+  const T=todayYmd();
+  return state.db.bookings.some(b=>b.customerId===customerId && b.date>=T && ['pending','booked','arrived'].includes(b.status) && mainKind(b)===kind);
+}
+function rebookDueList(){
+  const T=todayYmd(); const map={};
+  state.db.bookings.forEach(b=>{
+    if(b.status!=='done') return;
+    const kind=mainKind(b); if(!CYCLE_DAYS[kind]) return;
+    const key=b.customerId+'|'+kind;
+    if(!map[key] || (b.date+b.time)>(map[key].date+map[key].time)) map[key]=b;
+  });
+  const out=[];
+  Object.values(map).forEach(b=>{
+    const kind=mainKind(b); const due=addDays(b.date, cycleDays(kind));
+    const diff=daysBetween(T, due);
+    if(diff>7) return;
+    if(upcomingFor(b.customerId, kind)) return;
+    out.push({b, kind, due, diff});
+  });
+  return out.sort((a,b)=>a.diff-b.diff);
+}
+
+/* ---------- 회원권 자동 차감 후보 ---------- */
+function passKindMatch(p, kind){
+  if(p.kind && p.kind!=='any') return p.kind===kind;
+  const nm=String(p.name||'').toLowerCase();
+  const map={nail:['네일','젤','패디','nail','gel'], lash:['속눈썹','래쉬','lash'], brow:['눈썹','왁싱','wax','brow'], skin:['피부','관리','facial','skin']};
+  return (map[kind]||[]).some(k=>nm.indexOf(k)>=0);
+}
+function autoPassFor(b){
+  const kind=mainKind(b);
+  const act=state.db.passes.filter(p=>p.customerId===b.customerId && ['active','soon'].includes(passStatus(p)) && passRem(p)>0);
+  const byExp=(a,b)=>(a.expireDate||'99').localeCompare(b.expireDate||'99');
+  let hit=act.filter(p=>p.type==='count' && passKindMatch(p,kind)).sort(byExp)[0];
+  if(hit) return hit;
+  hit=act.filter(p=>p.type==='amount' && passKindMatch(p,kind) && (b.total||0)>0 && p.remainingAmount>0).sort(byExp)[0];
+  if(hit) return hit;
+  return null;
+}
+
+/* ---------- 회원권 화면 (고객 목록은 고객 화면으로 분리) ---------- */
+function passesHTML(){
+  const d=state.db;
+  const passes=d.passes.slice().sort((a,b)=>{ const rank={soon:0,expired:1,active:2,used:3,refunded:4}; return rank[passStatus(a)]-rank[passStatus(b)] || (b.createdAt||'').localeCompare(a.createdAt||''); });
+  const unpaid=unpaidList(); const unpaidSum=unpaid.reduce((a,b)=>a+balance(b),0);
+  const T=todayYmd();
+  let h=`<div class="page-head"><div><h1>${L('회원권 · 정액권','Passes & credit')}</h1></div>
+    <div class="quick-row">${backHomeBtn()}<button type="button" class="btn btn-primary" data-act="pass-new">+ ${L('회원권 발급','New pass')}</button></div></div>`;
+  h+=`<div class="list-head" style="margin:0 0 8px"><h3>${L('회원권 · 정액권 · 다회권','Memberships · credit · multi-use passes')}</h3><span class="totline">${passes.length}${L('장','')}</span></div>`;
+  if(!passes.length) h+=`<div class="card pad"><div class="empty"><b>${L('발급된 회원권이 없어요','No passes yet')}</b></div></div>`;
+  else {
+    h+=`<div class="pgrid">`;
+    passes.forEach(p=>{
+      const c=findCustomer(p.customerId); const isCount=p.type==='count'; const st=passStatus(p);
+      const rem=passRem(p), tot=passTot(p);
+      const pct=tot?Math.max(0,Math.min(100,Math.round(rem/tot*100))):0;
+      const left=p.expireDate? daysBetween(T,p.expireDate):null;
+      const expTxt=p.expireDate? (left<0? L('만료 '+(-left)+'일 지남','Expired '+(-left)+'d ago'): L('만료 D-'+left,'Expires in '+left+'d')) : '';
+      h+=`<div class="pass-card${passCardCls(st)}">
+        <div class="pass-top"><strong>${esc(p.name)}</strong><span class="pill ${passStatusCls(st)}">${passStatusLabel(st)}</span></div>
+        <div class="pass-cust">${esc(c?c.name:'-')}${c&&c.phone?' · '+esc(c.phone):''} · <span style="color:${left!=null&&left<=30?'#b45309':'var(--muted)'}">${expTxt}</span></div>
+        <div class="pass-big">${isCount? `${rem}<small> / ${tot}${L('회',' uses')}</small>` : `${money(rem)}<small> / ${money(tot)}</small>`}</div>
+        <div class="bar"><i style="width:${pct}%;background:${st==='expired'?'#ef4444':st==='soon'?'#f59e0b':'var(--brand)'}"></i></div>
+        <div class="pass-actions">
+          ${(st==='active'||st==='soon')? (isCount? `<button type="button" class="btn btn-soft btn-sm" data-act="pass-use-count" data-id="${p.id}">− ${L('1회 차감','Use 1')}</button>` : `<input id="passAmt-${p.id}" class="inp" type="number" inputmode="numeric" placeholder="${L('금액(원)','KRW')}"><button type="button" class="btn btn-soft btn-sm" data-act="pass-use-amount" data-id="${p.id}">${L('차감','Deduct')}</button>`) : ''}
+          <button type="button" class="btn btn-ghost btn-sm" data-act="pass-open" data-id="${p.id}">${L('내역','History')}</button>
+          ${st!=='refunded'&&rem>0? `<button type="button" class="btn btn-ghost btn-sm" data-act="pass-refund" data-id="${p.id}">${L('환불 계산','Refund')}</button>`:''}
+        </div>
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`<section class="card pad" style="margin-top:18px"><div class="list-head"><h3>${L('미수금 · 수납','Outstanding · collect')}</h3><span class="totline">${unpaid.length}${L('건 · ',' · ')}${money(unpaidSum)}</span></div>`;
+  if(!unpaid.length) h+=`<div class="empty"><b>${L('미수금이 없어요','Nothing outstanding')}</b></div>`;
+  else unpaid.forEach(b=>{ h+=`<div class="lrow" data-act="booking-open" data-id="${b.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${b.no}</span><span class="lrow-name">${esc(b.customerName)}</span>${statusPill(b.status)}</div><div class="lrow-sub">${fmtDate(b.date,false)} ${fmtTimeLabel(b.time)} · ${esc(itemsSummary(b))} · ${L('수납','Paid')} ${money(b.paid||0)} / ${money(b.total)}</div></div><div class="lrow-right"><span class="lrow-amt" style="color:#b91c1c">${money(balance(b))}</span><button type="button" class="btn btn-sm btn-soft" data-act="booking-open" data-id="${b.id}">${L('수납 처리','Collect')}</button></div></div>`; });
+  h+=`</section>`;
+  return h;
+}
+
+/* ---------- 고객 화면 ---------- */
+function customersHTML(){
+  const q=state.ui.custSearch||'';
+  const custs=state.db.customers.filter(c=>matchCustomer(c,q));
+  let h=`<div class="page-head"><div><h1>${L('고객 · 시술기록','Customers & records')}</h1></div>
+    <div class="quick-row">${backHomeBtn()}<button type="button" class="btn btn-primary" data-act="cust-new">+ ${L('고객 추가','Add customer')}</button></div></div>`;
+  h+=`<div class="card pad" style="margin-bottom:12px"><div class="field"><span>${L('고객명 · 연락처 · 메모 검색','Search name, phone or note')}</span><input id="custSearch" class="inp" value="${esc(q)}" autocomplete="off"></div></div>`;
+  h+=`<div id="custList">${custListHTML(custs, state.db.customers.length)}</div>`;
+  return h;
+}
+function custModalHTML(id){
+  const c=findCustomer(id); if(!c) return '';
+  const bs=state.db.bookings.filter(b=>b.customerId===id).slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  const ps=state.db.passes.filter(p=>p.customerId===id);
+  const spend=bs.reduce((a,b)=>a+(b.paid||0)-(b.refund||0),0);
+  const ns=noShowStats({customerId:id});
+  const recs=(c.records||[]).slice().reverse();
+  const withPhotos=bs.filter(b=>(b.beforePhotos&&b.beforePhotos.length)||(b.afterPhotos&&b.afterPhotos.length)).slice(0,3);
+  const cmp=withPhotos.map(b=>`<div class="cmp">
+      <div class="cmp-side"><small>${L('전','Before')}</small><div class="photo-mini">${(b.beforePhotos||[]).slice(0,2).map(p=>`<img src="${p}" alt="">`).join('')||`<span class="totline">-</span>`}</div></div>
+      <span class="cmp-arrow">→</span>
+      <div class="cmp-side"><small>${L('후','After')}</small><div class="photo-mini">${(b.afterPhotos||[]).slice(0,2).map(p=>`<img src="${p}" alt="">`).join('')||`<span class="totline">-</span>`}</div></div>
+      <div class="cmp-meta">${fmtDate(b.date,false)}<br>${esc(itemsSummary(b))}</div>
+    </div>`).join('');
+  return `<div class="m-head"><div><h3>${esc(c.name)}</h3><div class="sub">${esc(c.phone||'')} · ${L('완료 '+bs.filter(b=>b.status==='done').length+'회 · 누적 '+money(spend), bs.filter(b=>b.status==='done').length+' visits · '+money(spend))}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="chips" style="margin-bottom:8px">${noShowBadges(ns)}${c.allergies?`<span class="pill st-unpaid">${L('알레르기','Allergy')}: ${esc(c.allergies)}</span>`:''}${bs.length?`<span class="pill st-paid">${L('방문 '+bs.length+'회',''+bs.length+' bookings')}</span>`:''}</div>
+  <div class="m-sec" style="margin-top:0"><div class="field-2"><label class="field"><span>${L('알레르기 · 주의사항','Allergies · cautions')}</span><input id="custAllergies" class="inp" value="${esc(c.allergies||'')}"></label><label class="field"><span>${L('단골 메모','Regular\'s note')}</span><input id="custMemo" class="inp" value="${esc(c.memo||'')}"></label></div><div style="margin-top:7px"><button type="button" class="btn btn-soft btn-sm" data-act="cust-memo-save" data-id="${c.id}">${L('메모 저장','Save notes')}</button></div></div>
+  ${ps.length?`<div class="m-sec"><h4>${L('회원권','Passes')}</h4>${ps.map(p=>{ const st=passStatus(p); return `<div class="tot-row" style="font-size:13px;display:flex;justify-content:space-between;padding:4px 0;gap:8px"><span>${esc(p.name)} <span class="pill ${passStatusCls(st)}">${passStatusLabel(st)}</span></span><b>${p.type==='count'? p.remaining+' / '+p.totalCount+L('회',' uses') : money(p.remainingAmount)+' / '+money(p.amount)}</b></div>`; }).join('')}</div>`:''}
+  ${cmp?`<div class="m-sec"><h4>${L('시술 전 / 후 사진 비교','Before / after photo comparison')}</h4>${cmp}</div>`:''}
+  <div class="m-sec"><h4>${L('시술 기록 메모','Treatment record notes')}</h4>
+    ${recs.length?`<div class="rec-list">${recs.map(r=>`<div class="rec-item"><span>${esc(r.text)}</span><span>${fmtDateISO(r.ts)}</span></div>`).join('')}</div>`:`<div class="hint" style="margin-top:0">${L('남긴 기록이 없어요.','No record notes yet.')}</div>`}
+    <div class="nv-row" style="margin-top:8px"><input id="custRecordIn" class="inp" placeholder="${L('예: 리터치 3주 뒤 · 통증 없음 · 두꺼운 손톱','e.g. refill in 3 weeks · no pain · thick nails')}"><button type="button" class="btn btn-soft btn-sm" data-act="cust-record-add" data-id="${c.id}">${L('기록 추가','Add record')}</button></div>
+  </div>
+  <div class="m-sec"><h4>${L('시술 이력','Booking history')}</h4>${bs.length? bs.map(b=>`<div class="lrow" data-act="booking-open" data-id="${b.id}"><div class="lrow-main"><div class="lrow-t"><span class="tno">${fmtDate(b.date,false)} ${fmtTimeLabel(b.time)}</span>${statusPill(b.status)}${b.chart.kind?`<span class="pill st-pink">${L(KIND_LBL[b.chart.kind].ko,KIND_LBL[b.chart.kind].en)}</span>`:''}</div><div class="lrow-sub">${esc(itemsSummary(b))}${chartRows(b.chart).length?' · '+esc(chartRows(b.chart).map(r=>r.value).slice(0,2).join(' · ')):''}</div></div><div class="lrow-right"><span class="lrow-amt">${money(b.total)}</span></div></div>`).join('') : `<div class="empty">${L('이력 없음','No bookings yet')}</div>`}</div>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="cust-booking" data-id="${c.id}">${L('이 고객으로 새 예약','New booking for this customer')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>`;
+}
+
+/* ---------- 리마인드 · 재방문 (오늘 현황 + 노쇼 방지) ---------- */
+function remindRowHTML(b, stage){
+  const sent=b.reminders&&b.reminders[stage];
+  const depBadge=(b.deposit&&b.deposit.required)? (b.deposit.paid?`<span class="pill st-ready">${L('예약금 ✓','Deposit ✓')}</span>`:`<span class="pill st-unpaid">${L('예약금 미입금','Deposit unpaid')}</span>`):'';
+  return `<div class="rem-row">
+    <div class="rem-main"><div class="lrow-t"><span class="tno">${fmtDate(b.date,false)} ${fmtTimeLabel(b.time)}</span><span class="lrow-name">${esc(b.customerName)}</span>${statusPill(b.status)}${b.source==='naver'?`<span class="pill st-rcv">${L('네이버','Naver')}</span>`:''}${depBadge}${sent?`<span class="rem-sent">✓ ${L('보냄 ','Sent ')}${fmtTime(sent)}</span>`:''}</div><div class="lrow-sub">${esc(itemsSummary(b))}${b.customerPhone?' · '+esc(b.customerPhone):''}</div></div>
+    <div class="rem-acts">
+      <button type="button" class="btn btn-sm btn-soft" data-act="booking-msg" data-id="${b.id}" data-stage="remind">${L('문구','Message')}</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-act="remind-mark" data-id="${b.id}" data-stage="${stage}" data-v="${sent?'0':'1'}">${sent? L('보냄 취소','Unmark') : L('보냄 ✓','Mark sent')}</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-act="booking-open" data-id="${b.id}">${L('상세','Detail')}</button>
+    </div></div>`;
+}
+function remindHTML(){
+  const T=todayYmd(), Tm=addDays(T,1);
+  const all=state.db.bookings;
+  const todayList=all.filter(b=>b.date===T);
+  const doneToday=todayList.filter(b=>b.status==='done').length;
+  const paidToday=all.filter(b=>b.paidAt && ymd(new Date(b.paidAt))===T);
+  const refundToday=all.filter(b=>b.refundedAt && ymd(new Date(b.refundedAt))===T).reduce((a,b)=>a+(b.refund||0),0);
+  const todaySales=paidToday.reduce((a,b)=>a+(b.paid||0),0)-refundToday;
+  const unpaid=unpaidList(); const receivables=unpaid.reduce((a,b)=>a+balance(b),0);
+  const month=T.slice(0,7);
+  const lostMonth=all.filter(b=>['noshow','cancelled'].includes(b.status) && b.date.slice(0,7)===month);
+  const lostSum=lostMonth.reduce((a,b)=>a+(b.lostAmount||0),0);
+  const dueList=rebookDueList(); const alerts=passAlerts(); const depPending=depositPendingList(); const patchList=patchNeededList();
+  const passes=state.db.passes.filter(p=>['active','soon'].includes(passStatus(p)));
+  const passLeftTotal=passes.reduce((a,p)=>a+passValueLeft(p),0);
+  const tmrw=all.filter(b=>b.date===Tm && ['pending','booked'].includes(b.status)).sort((a,b)=>hmToMin(a.time)-hmToMin(b.time));
+  const todays=all.filter(b=>b.date===T && b.status==='booked').sort((a,b)=>hmToMin(a.time)-hmToMin(b.time));
+  let h=`<div class="page-head"><div><h1>${L('리마인드 · 재방문','Reminders & revisit')}</h1></div>
+    <div class="quick-row">${backHomeBtn()}<button type="button" class="btn btn-primary" data-act="booking-new">+ ${L('새 예약','New booking')}</button></div></div>`;
+  h+=backupBannerHTML(true);
+  const parts=[];
+  if(depPending.length) parts.push(L(`예약금 미입금 ${depPending.length}건`, depPending.length+' deposit(s) pending'));
+  if(patchList.length) parts.push(L(`패치테스트 확인 필요 ${patchList.length}건`, patchList.length+' patch test(s) to check'));
+  if(alerts.length) parts.push(L(`만료 임박·만료 회원권 ${alerts.length}건`, alerts.length+' pass(es) expiring'));
+  if(parts.length) h+=`<div class="banner amber"><span class="grow">${parts.join(' · ')}</span></div>`;
+  h+=`<div class="kpi-grid">
+    <div class="kpi acc-brand"><div class="k-lbl">${L('오늘 예약','Today\'s bookings')}</div><div class="k-val">${todayList.length}<small>${L('건','')}</small></div><div class="k-sub">${L(`완료 ${doneToday} · 남음 ${todayList.length-doneToday}`, 'done '+doneToday+' · left '+(todayList.length-doneToday))}</div></div>
+    <div class="kpi acc-green"><div class="k-lbl">${L('오늘 매출','Today\'s sales')}</div><div class="k-val">${money(todaySales)}</div><div class="k-sub">${L(`수납 ${paidToday.length}건`, paidToday.length+' payment(s)')}</div></div>
+    <div class="kpi acc-red"><div class="k-lbl">${L('미수금','Outstanding')}</div><div class="k-val">${money(receivables)}</div><div class="k-sub">${L(`${unpaid.length}건`, unpaid.length+' booking(s)')}</div></div>
+    <div class="kpi acc-pink"><div class="k-lbl">${L('회원권 잔여 가치','Pass value left')}</div><div class="k-val">${money(passLeftTotal)}</div><div class="k-sub">${L(`사용 가능 ${passes.length}장`, passes.length+' active pass(es)')}</div></div>
+    <div class="kpi acc-amber"><div class="k-lbl">${L('노쇼·당일취소 (이번 달)','No-show / day-cancel (month)')}</div><div class="k-val">${lostMonth.length}<small>${L('건','')}</small></div><div class="k-sub">${L(`손실 ${money(lostSum)}`, 'Lost '+money(lostSum))}</div></div>
+    <div class="kpi acc-ink"><div class="k-lbl">${L('리터치·재방문 도래','Refill & revisit due')}</div><div class="k-val">${dueList.length}<small>${L('명','')}</small></div><div class="k-sub">${L('2~4주 주기 알림','2–4 week cycle')}</div></div>
+  </div>`;
+  h+=`<div class="rem-grid"><div class="dash-col">
+    <section class="card pad"><div class="list-head"><h3>${L('내일 예약 · 전날 리마인드','Tomorrow · day-before reminders')}</h3><span class="totline">${tmrw.length}${L('건','')}</span></div>
+      ${tmrw.length? tmrw.map(b=>remindRowHTML(b,'dayBefore')).join('') : `<div class="empty"><b>${L('내일 예약이 없어요','No bookings tomorrow')}</b></div>`}</section>
+    <section class="card pad"><div class="list-head"><h3>${L('오늘 예약 · 당일 리마인드','Today · same-day reminders')}</h3><span class="totline">${todays.length}${L('건','')}</span></div>
+      ${todays.length? todays.map(b=>remindRowHTML(b,'sameDay')).join('') : `<div class="empty"><b>${L('오늘 남은 리마인드가 없어요','No reminders left today')}</b></div>`}</section>
+  </div><div class="dash-col">
+    <section class="card pad"><div class="list-head"><h3>${L('리터치 · 재방문 D-day','Refill & revisit D-day')}</h3></div>
+      ${dueList.length? dueList.slice(0,8).map(({b,kind,due,diff})=>`<div class="lrow" data-act="booking-open" data-id="${b.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(b.customerName)}</span><span class="pill st-pink">${L(KIND_LBL[kind].ko,KIND_LBL[kind].en)}</span></div><div class="lrow-sub">${L('마지막 시술','Last visit')} ${fmtDate(b.date,false)} · ${esc(itemsSummary(b))}</div></div><div class="lrow-right"><span class="lrow-amt" style="font-size:12.5px;color:${diff<0?'#b91c1c':'var(--amber)'}">${diff<0? L(diff*-1+'일 지남', Math.abs(diff)+'d over') : diff===0? L('오늘 도래','Due today') : 'D-'+diff}</span><div class="rem-acts"><button type="button" class="btn btn-sm btn-soft" data-act="booking-msg" data-id="${b.id}" data-stage="rebook">${L('문구','Message')}</button><button type="button" class="btn btn-sm btn-ghost" data-act="rebook-new" data-id="${b.id}">${L('예약 잡기','Book')}</button></div></div></div>`).join('') : `<div class="empty"><b>${L('리터치 도래 고객이 없어요','No refills due')}</b></div>`}</section>
+    <section class="card pad"><div class="list-head"><h3>${L('만료 임박 · 만료 회원권','Passes expiring')}</h3></div>
+      ${alerts.length? alerts.slice(0,6).map(p=>{ const c=findCustomer(p.customerId); const st=passStatus(p); const left=daysBetween(T,p.expireDate); return `<div class="lrow" data-act="pass-open" data-id="${p.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(c?c.name:'-')}</span><span class="pill ${passStatusCls(st)}">${passStatusLabel(st)}</span></div><div class="lrow-sub">${esc(p.name)} · ${p.type==='count'? L('남은 '+p.remaining+'회', p.remaining+' left') : money(p.remainingAmount)}</div></div><div class="lrow-right"><span class="lrow-amt" style="font-size:12.5px;color:${left<0?'#b91c1c':'var(--amber)'}">${left<0? L('만료 '+(-left)+'일','Expired '+(-left)+'d') : 'D-'+left}</span><button type="button" class="btn btn-sm btn-soft" data-act="pass-refund" data-id="${p.id}">${L('환불 계산','Refund')}</button></div></div>`; }).join('') : `<div class="empty"><b>${L('만료 임박 회원권이 없어요','No passes expiring soon')}</b></div>`}</section>
+    ${(depPending.length||patchList.length)?`<section class="card pad"><div class="list-head"><h3>${L('노쇼 방지 체크','No-show checks')}</h3></div>
+      ${depPending.map(b=>`<div class="rem-row"><div class="rem-main"><div class="lrow-t"><span class="lrow-name">${esc(b.customerName)}</span><span class="pill st-unpaid">${L('예약금 미입금','Deposit unpaid')}</span></div><div class="lrow-sub">${fmtDate(b.date,false)} ${fmtTimeLabel(b.time)} · ${money((b.deposit&&b.deposit.amount)||0)}</div></div><div class="rem-acts"><button type="button" class="btn btn-sm btn-soft" data-act="booking-open" data-id="${b.id}">${L('입금 확인','Confirm')}</button></div></div>`).join('')}
+      ${patchList.map(b=>`<div class="rem-row"><div class="rem-main"><div class="lrow-t"><span class="lrow-name">${esc(b.customerName)}</span><span class="pill st-work">${L('패치테스트 필요','Patch test needed')}</span></div><div class="lrow-sub">${fmtDate(b.date,false)} ${fmtTimeLabel(b.time)} · ${esc(itemsSummary(b))}</div></div><div class="rem-acts"><button type="button" class="btn btn-sm btn-soft" data-act="booking-open" data-id="${b.id}">${L('열기','Open')}</button></div></div>`).join('')}
+    </section>`:''}
+  </div></div>`;
+  return h;
+}
+
+/* ---------- 완료 처리 모달 (회원권 자동 차감 확인) ---------- */
+function doneModalHTML(id){
+  const b=findBooking(id); if(!b) return '';
+  const cand=autoPassFor(b);
+  const kind=L(KIND_LBL[mainKind(b)]?KIND_LBL[mainKind(b)].ko:'기타', KIND_LBL[mainKind(b)]?KIND_LBL[mainKind(b)].en:'Other');
+  let ded='';
+  if(cand){
+    if(cand.type==='count'){
+      ded=`<label class="check" style="margin-top:10px"><input id="doneDeduct" type="checkbox" checked><span>${L(esc(cand.name)+'에서 1회 차감 (남은 '+cand.remaining+'회 → '+(cand.remaining-1)+'회)', 'Deduct 1 use from '+esc(cand.name)+' ('+cand.remaining+' → '+(cand.remaining-1)+' left)')}</span></label>`;
+    } else {
+      const amt=Math.min(cand.remainingAmount||0, b.total||0);
+      ded=`<label class="check" style="margin-top:10px"><input id="doneDeduct" type="checkbox" checked><span>${L(esc(cand.name)+'에서 '+money(amt)+' 차감 (남은 '+money(cand.remainingAmount)+' → '+money((cand.remainingAmount||0)-amt)+')', 'Deduct '+money(amt)+' from '+esc(cand.name)+' ('+money(cand.remainingAmount)+' → '+money((cand.remainingAmount||0)-amt)+')')}</span></label>`;
+    }
+  } else {
+    ded=`<p class="hint">${L('연결된 회원권이 없어 차감 없이 완료 처리돼요.','No matching pass — it will be marked done without deduction.')}</p>`;
+  }
+  return `<div class="m-head"><div><h3>${L('시술 완료 처리','Complete service')}</h3><div class="sub">${esc(b.customerName)} · ${itemsSummary(b)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="done-box"><div><b>${fmtDate(b.date)} ${fmtTimeLabel(b.time)}</b> · ${esc(kind)}</div><div>${L('합계','Total')} <b>${money(b.total)}</b>${balance(b)>0?` · <span style="color:#b91c1c;font-weight:800">${L('미수','Due')} ${money(balance(b))}</span>`:''}</div></div>
+  ${ded}
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="done-confirm" data-id="${b.id}">${L('시술 완료 처리','Mark done')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
+}
+
+/* ---------- 전자 시술동의서 서명 (매장 화면 + 손님 폰 링크) ---------- */
+function b64uEncode(str){
+  const bytes=new TextEncoder().encode(str); let bin='';
+  for(let i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64uDecode(s){
+  s=String(s||'').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='=';
+  const bin=atob(s); const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function signLinkURL(b){
+  const s=state.db.settings;
+  const payload={v:1, lang:state.lang, shop:L(s.name,s.nameEn||s.name), phone:s.phone||'', no:b.no, name:b.customerName, date:b.date, time:b.time, items:itemsSummary(b), total:b.total||0, terms:L(s.terms, s.termsEn||s.terms)};
+  let base='sign.html';
+  try{ base=new URL('sign.html', location.href).href; }catch(e){}
+  return base+'#d='+b64uEncode(JSON.stringify(payload));
+}
+function decodeSignCode(code){
+  code=String(code||'').trim(); if(!code) return null;
+  const m=code.match(/#d=([A-Za-z0-9\-_]+)/); if(m) code=m[1];
+  try{ const o=JSON.parse(b64uDecode(code)); if(o && typeof o.sig==='string' && o.sig.indexOf('data:image/')===0) return o; }catch(e){}
+  return null;
+}
+function initSignPad(){
+  const cv=document.getElementById('signPad2'); if(!cv) return;
+  const ctx=cv.getContext('2d');
+  if(state.ui.signTemp){ const img=new Image(); img.onload=()=>{ ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height); }; img.src=state.ui.signTemp; }
+  let drawing=false,last=null,w=0;
+  const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height)}; };
+  cv.addEventListener('pointerdown',e=>{ e.preventDefault(); drawing=true; w=1; try{ cv.setPointerCapture(e.pointerId); }catch(_){} last=pos(e); ctx.lineWidth=3.6; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0f172a'; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(last.x+0.2,last.y); ctx.stroke(); });
+  cv.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; w++; });
+  const end=()=>{ if(!drawing) return; drawing=false; if(w>1){ state.ui.signTemp=cv.toDataURL('image/png'); const ph=cv.parentElement.querySelector('.sig-ph'); if(ph) ph.remove(); } };
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+}
+function signModalHTML(id){
+  const b=findBooking(id); if(!b) return '';
+  const s=state.db.settings; const terms=L(s.terms, s.termsEn||s.terms);
+  const hs=healthSummary(b.health);
+  return `<div class="m-head"><div><h3>${L('시술 동의서 서명','Treatment consent signature')}</h3><div class="sub">${esc(b.customerName)} · ${esc(itemsSummary(b))} · ${fmtDate(b.date,false)} ${fmtTimeLabel(b.time)}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <div class="sign-terms">${esc(terms)}</div>
+  ${hs.length?`<p class="hint" style="margin-top:6px">${hs.map(x=>'· '+esc(x)).join('<br>')}</p>`:''}
+  <div class="sign-pad"><canvas id="signPad2" width="640" height="200"></canvas>${state.ui.signTemp?'':`<span class="sig-ph">${L('손님 서명 — 손가락이나 펜으로','Customer signs here — finger or pen')}</span>`}<button type="button" class="sig-clear" data-act="sign-clear">${L('지우기','Clear')}</button></div>
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="sign-save" data-id="${b.id}">${L('동의하고 서명 저장','Agree & save signature')}</button><button type="button" class="btn btn-ghost" data-act="sign-link" data-id="${b.id}">${L('손님 폰으로 서명 받기','Sign on customer\'s phone')}</button></div>`;
+}
+function signLinkModalHTML(id){
+  const b=findBooking(id); if(!b) return '';
+  const url=signLinkURL(b);
+  const sms='sms:'+String(b.customerPhone||'').replace(/[^0-9+]/g,'')+'?body='+encodeURIComponent(L('시술 동의서 서명 링크입니다. 열어서 읽고 서명한 뒤, 나오는 코드를 복사해 보내 주세요.\n','Please open this consent link, sign, then copy and send back the code.\n')+url);
+  return `<div class="m-head"><div><h3>${L('손님 폰으로 동의서 서명','Sign consent on customer\'s phone')}</h3><div class="sub">${esc(b.customerName)} · ${esc(b.customerPhone||'')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  <p class="hint" style="margin-top:0">${L('아래 링크를 손님께 보내면 손님 폰에서 동의서를 읽고 서명해요. 손님이 보내온 서명 코드를 아래 칸에 붙여넣으면 차트에 저장돼요.','Send the link below. The customer reads and signs on their phone, then sends back a signature code. Paste that code below to save it to the chart.')}</p>
+  <textarea id="signLinkOut" class="sign-code" readonly style="margin-top:8px">${esc(url)}</textarea>
+  <div class="nv-row" style="margin-top:8px"><button type="button" class="btn btn-primary btn-sm" data-act="sign-link-copy">${L('링크 복사','Copy link')}</button><a class="btn btn-ghost btn-sm" href="${esc(sms)}">${L('문자 앱으로 보내기','Send by SMS')}</a></div>
+  <div class="m-sec"><h4>${L('손님에게 받은 서명 코드','Signature code from customer')}</h4>
+    <textarea id="signCodeIn" class="sign-code" placeholder="${L('손님이 복사해 보낸 코드를 그대로 붙여넣으세요','Paste the code the customer sent back')}"></textarea>
+    <div class="m-actions" style="margin-top:8px"><button type="button" class="btn btn-soft" data-act="sign-code-apply" data-id="${b.id}">${L('서명 코드 확인 · 차트 저장','Verify code & save to chart')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('닫기','Close')}</button></div>
+  </div>`;
+}
+async function rawCopy(text){
+  let ok=false;
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); ok=true; } }catch(e){}
+  if(!ok){ try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok=true; }catch(e){} }
+  toast(ok? L('복사했어요.','Copied.') : L('복사가 안 돼요. 길게 눌러 직접 복사해 주세요.','Copy failed — press and hold to copy.'), ok?'ok':'err');
+  return ok;
+}
+
+/* ---------- 네이버 예약 붙여넣기 파서 (순수 함수 · 향후 Android NotificationListenerService에서 그대로 호출) ---------- */
+function naverExtractRaw(raw){
+  if(raw && typeof raw==='object'){
+    const keys=['title','text','bigText','body','content','message','subText','summaryText'];
+    const parts=[]; keys.forEach(k=>{ if(typeof raw[k]==='string' && raw[k].trim()) parts.push(raw[k]); });
+    try{ if(raw.extras && typeof raw.extras==='object'){ Object.keys(raw.extras).forEach(k=>{ const v=raw.extras[k]; if(typeof v==='string' && /text|title|content|body/i.test(k) && v.trim()) parts.push(v); }); } }catch(e){}
+    return parts.join('\n');
+  }
+  const s=String(raw==null?'':raw).trim();
+  if(s && (s.charAt(0)==='{' || s.charAt(0)==='[')){ try{ const o=JSON.parse(s); const r=naverExtractRaw(o); if(r) return r; }catch(e){} }
+  return s;
+}
+function naverCleanName(v){
+  let s=String(v||'').replace(/^[\s:：·\-]+/,'').trim();
+  s=s.replace(/\s*(고객님|님|고객)\s*$/,'').trim();
+  s=s.replace(/^(예약자|고객|신청자|성함|이름)\s*[:：]?\s*/,'').trim();
+  if(!s || /^(예약|신청|문의|네이버|안내|알림|새\s*예약)$/.test(s)) return '';
+  return s.slice(0,20);
+}
+function naverMatchCatalog(txt){
+  const s=String(txt||'').toLowerCase(); if(!s) return null;
+  const has=arr=>arr.some(k=>s.indexOf(k.toLowerCase())>=0);
+  for(const c of CATALOG){ if(s.indexOf(c.ko.toLowerCase())>=0) return c; }
+  for(const c of CATALOG){ if(c.en && s.indexOf(c.en.toLowerCase())>=0) return c; }
+  if(has(['제거','removal','off']) && has(['속눈썹','래쉬','lash'])) return CAT['lashRemove'];
+  if(has(['제거','removal','off']) && has(['젤','네일','gel','nail'])) return CAT['gelRemove'];
+  if(has(['속눈썹','래쉬','lash'])){
+    if(has(['리터치','리필','보충','refill','fill'])) return CAT['lashFill'];
+    if(has(['펌','리프트','lift','perm'])) return CAT['lashPerm'];
+    return CAT['lashExt'];
+  }
+  if(has(['네일아트','아트','nail art','art']) && !has(['젤','gel','네일','nail'])) return CAT['nailArt'];
+  if(has(['패디','pedi'])) return CAT['pedi'];
+  if(has(['왁싱','wax'])) return has(['눈썹','브로우','brow'])? CAT['browWax'] : CAT['waxing'];
+  if(has(['눈썹','브로우','brow'])) return has(['염색','틴트','tint'])? CAT['browTint'] : CAT['browWax'];
+  if(has(['피부','관리','facial','skin','앰플','아줄렌'])){
+    if(has(['딥','클렌징','deep'])) return CAT['skinDeep'];
+    if(has(['진정','앰플','calm','ampoule'])) return CAT['skinCalm'];
+    return CAT['skinBasic'];
+  }
+  if(has(['젤','네일','gel','nail','컬러'])) return CAT['gelHand'];
+  return null;
+}
+function naverParse(raw, opts){
+  opts=opts||{};
+  const today=opts.today||todayYmd();
+  const text=naverExtractRaw(raw);
+  const fields={name:'',phone:'',date:'',time:'',service:'',items:[],price:0,deposit:{required:false,amount:0,paid:false},status:'pending',memo:'',raw:text};
+  const out={ok:false, source:'naver', isNaver:false, cancelled:false, fields, missing:[], found:[], confidence:0};
+  if(!text || !text.trim()){ out.missing=['name','date','time']; return out; }
+  const flat=text.replace(/\r/g,'').replace(/[ \t]+/g,' ');
+  out.isNaver=/네이버\s*예약|네이버예약|naver\s*booking|스마트플레이스|예약이\s*(?:접수|신청|확정)|새\s*예약|예약\s*접수|예약\s*확정|예약이\s*확정/i.test(flat);
+  /* 이름 */
+  let nm='';
+  let m=flat.match(/(?:예약자(?:명)?|고객명|신청자|방문자|성함|이름)\s*[:：]\s*([^\n\/|,]{1,20})/);
+  if(m) nm=naverCleanName(m[1]);
+  if(!nm){ m=flat.match(/([가-힣]{2,5}|[A-Za-z][A-Za-z .]{1,18}?)\s*(?:고객님|님)[\s,，]*(?:예약|신청|문의|안녕|아래|고객|반갑)/); if(m) nm=naverCleanName(m[1]); }
+  if(!nm){ m=flat.match(/([가-힣]{2,5}|[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s*(?:고객님|님)[\s,，]/); if(m) nm=naverCleanName(m[1]); }
+  if(!nm){ m=flat.match(/예약자\s*[:：]?\s*([가-힣]{2,5}|[A-Za-z][A-Za-z ]{1,18})/); if(m) nm=naverCleanName(m[1]); }
+  if(!nm){ m=flat.match(/(?:^|\n)\s*(?:Name|Customer|Guest)\s*[:：]\s*([A-Za-z][A-Za-z .\-]{1,24})/i); if(m) nm=naverCleanName(m[1]); }
+  if(!nm){ m=flat.match(/([A-Z][a-z]+(?:\s[A-Z][a-z]+){0,2})\s*,\s*(?:your\s+)?(?:booking|reservation)/); if(m) nm=naverCleanName(m[1]); }
+  fields.name=nm;
+  /* 연락처 */
+  let pm=flat.match(/(01[016789])[.\-\s]?(\d{3,4})[.\-\s]?(\d{4})/);
+  if(!pm) pm=flat.match(/(0\d{1,2})[.\-\s](\d{3,4})[.\-\s](\d{4})/);
+  if(pm) fields.phone=pm[1]+'-'+pm[2]+'-'+pm[3];
+  /* 날짜 */
+  let dstr='';
+  let dm=flat.match(/(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
+  if(dm && +dm[2]>=1 && +dm[2]<=12 && +dm[3]>=1 && +dm[3]<=31) dstr=dm[1]+'-'+pad2(+dm[2])+'-'+pad2(+dm[3]);
+  if(!dstr){
+    dm=flat.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if(dm && +dm[1]>=1 && +dm[1]<=12 && +dm[2]>=1 && +dm[2]<=31){
+      const y=+today.slice(0,4); let d=y+'-'+pad2(+dm[1])+'-'+pad2(+dm[2]);
+      if(daysBetween(today,d) < -60) d=(y+1)+'-'+pad2(+dm[1])+'-'+pad2(+dm[2]);
+      dstr=d;
+    }
+  }
+  if(!dstr){
+    dm=flat.match(/(?:^|[^\d:])(\d{1,2})\s*[\/.]\s*(\d{1,2})(?=[\s(（\[]|요일|[월화수목금토일](?:\s|$|\)|（))/);
+    if(dm && +dm[1]>=1 && +dm[1]<=12 && +dm[2]>=1 && +dm[2]<=31){
+      const y=+today.slice(0,4); let d=y+'-'+pad2(+dm[1])+'-'+pad2(+dm[2]);
+      if(daysBetween(today,d) < -60) d=(y+1)+'-'+pad2(+dm[1])+'-'+pad2(+dm[2]);
+      dstr=d;
+    }
+  }
+  if(!dstr){
+    const MONMAP={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+    const em=flat.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(20\d{2}))?/i);
+    if(em){ const mo=MONMAP[em[1].slice(0,3).toLowerCase()]; if(mo && +em[2]>=1 && +em[2]<=31){ const y=em[3]?+em[3]:+today.slice(0,4); let d=y+'-'+pad2(mo)+'-'+pad2(+em[2]); if(!em[3] && daysBetween(today,d) < -60) d=(y+1)+'-'+pad2(mo)+'-'+pad2(+em[2]); dstr=d; } }
+  }
+  if(!dstr && /(오늘|금일|today)/i.test(flat)) dstr=today;
+  if(!dstr && /(내일|익일|tomorrow)/i.test(flat)) dstr=addDays(today,1);
+  if(!dstr && /(모레)/.test(flat)) dstr=addDays(today,2);
+  fields.date=dstr;
+  /* 시간 */
+  let tstr='';
+  let tm=flat.match(/(오전|오후|\bAM\b|\bPM\b|\bam\b|\bpm\b)\s*(\d{1,2})\s*(?:[:시]\s*(\d{1,2}))?/);
+  if(tm){
+    let h=+tm[2]; const mm=tm[3]?pad2(+tm[3]):'00'; const pm=/오후|PM|pm/.test(tm[1]);
+    if(pm && h<12) h+=12; if(!pm && /오전|AM|am/.test(tm[1]) && h===12) h=0;
+    if(h>=0 && h<=23) tstr=pad2(h)+':'+mm;
+  }
+  if(!tstr){
+    tm=flat.match(/(?:^|[^\d])(\d{1,2})\s*[:시]\s*(\d{1,2})?\s*분?/);
+    if(tm){
+      let h=+tm[1]; const mm=tm[2]?pad2(+tm[2]):'00';
+      if(h>=1 && h<=7) h+=12;
+      if(h>=0 && h<=23) tstr=pad2(h)+':'+mm;
+    }
+  }
+  fields.time=tstr;
+  /* 시술 */
+  let svc='';
+  let sm=flat.match(/(?:시술\s*항목|시술명|시술|메뉴|상품명|상품|예약\s*내용|예약\s*항목|이용\s*내용|서비스|예약\s*상품|Service|Treatment|Menu)\s*[:：]\s*([^\n■▶•\|]+)/i);
+  if(sm) svc=sm[1].trim().replace(/^[\s\-]+|[\s\-]+$/g,'');
+  let cat=naverMatchCatalog(svc);
+  if(!cat){ const hit=CATALOG.find(c=>flat.indexOf(c.ko)>=0 || (c.en && flat.toLowerCase().indexOf(c.en.toLowerCase())>=0)); if(hit){ cat=hit; if(!svc) svc=hit.ko; } }
+  if(!cat && !svc){ const k=naverMatchCatalog(flat); if(k){ cat=k; svc=k.ko; } }
+  fields.service=svc.slice(0,60);
+  /* 예약금 */
+  let depReq=false, depAmt=0, depPaid=false;
+  let dmoney=flat.match(/예약금\s*[:：]?\s*([\d,]{3,})\s*(?:원|KRW|won)/i);
+  if(!dmoney) dmoney=flat.match(/예약금\s*([\d,]{3,})/);
+  if(!dmoney) dmoney=flat.match(/Deposit\s*[:：]?\s*([\d,]{3,})/i);
+  if(dmoney){
+    depReq=true; depAmt=parseInt(dmoney[1].replace(/,/g,''),10)||0;
+    depPaid=/(결제\s*완료|결제됨|결제\s*되었|결제\s*되었습니다|입금\s*완료|입금\s*되었|납부\s*완료|\bpaid\b)/i.test(flat) && !/(미결제|미입금|결제\s*대기|결제\s*전|unpaid|pending)/i.test(flat);
+  }
+  /* 상태 */
+  let status='pending';
+  if(/(예약\s*확정|확정\s*완료|확정되었|확정됐|확정\s*되었|confirmed)/i.test(flat) && !/(확정\s*전|미확정|확정\s*대기|확정되지)/.test(flat)) status='booked';
+  if(/(예약\s*취소|취소\s*되었|cancel(?:ed)?\b)/i.test(flat) && !/취소\s*불가/.test(flat)){ out.cancelled=true; status='pending'; }
+  /* 금액 */
+  let price=0;
+  let prm=flat.match(/(?:시술비|합계|총액|금액|가격)\s*[:：]?\s*([\d,]{4,})\s*원/);
+  if(prm) price=parseInt(prm[1].replace(/,/g,''),10)||0;
+  else if(cat) price=cat.price;
+  /* 메모 */
+  let memo='';
+  const mmemo=flat.match(/(?:요청\s*사항|요청|메모|전하실\s*말)\s*[:：]\s*([^\n]+)/);
+  if(mmemo) memo=mmemo[1].trim().slice(0,200);
+  if(cat) fields.items=[{key:cat.key, ko:cat.ko, en:cat.en, qty:1, unit: price||cat.price}];
+  else if(svc) fields.items=[{key:null, ko:svc, en:svc, qty:1, unit:price||0}];
+  fields.price=price; fields.deposit={required:depReq, amount:depAmt, paid:depPaid}; fields.status=status; fields.memo=memo;
+  ['name','date','time'].forEach(k=>{ if(!fields[k]) out.missing.push(k); });
+  if(!svc) out.missing.push('service');
+  ['name','phone','date','time'].forEach(k=>{ if(fields[k]) out.found.push(k); });
+  if(svc) out.found.push('service');
+  if(depAmt) out.found.push('deposit');
+  out.confidence=out.found.length;
+  out.ok=!!(fields.name && fields.date && fields.time);
+  return out;
+}
+function naverIngest(raw){
+  const r=naverParse(raw,{today:todayYmd()});
+  if(!r.ok){ toast(L('이름·날짜·시간을 찾지 못했어요. 예약 문구를 그대로 붙여넣어 주세요.','Could not find the name, date or time — paste the full booking message.'),'err'); return r; }
+  const it=r.fields.items[0]||null;
+  state.ui.naverParsed=r;
+  state.ui.naverDraft={ name:r.fields.name, phone:r.fields.phone, date:r.fields.date, time:r.fields.time,
+    serviceKey:(it&&it.key)||'', custom:(it&&!it.key)?it.ko:'', price:(it&&it.unit)||r.fields.price||0,
+    status:r.fields.status==='booked'?'booked':'pending', depReq:r.fields.deposit.required, depAmt:r.fields.deposit.amount||state.db.settings.depositDefault||0, depPaid:r.fields.deposit.paid, memo:r.fields.memo||'' };
+  state.ui.modal={type:'naverparse'}; renderModal();
+  return r;
+}
+function naverParseModalHTML(){
+  const r=state.ui.naverParsed||{fields:{},missing:[],found:[]}; const f=r.fields||{}; const d=state.ui.naverDraft||{};
+  const selKey=d.serviceKey||'';
+  const miss=(r.missing||[]).map(k=>({name:L('이름','name'),date:L('날짜','date'),time:L('시간','time'),service:L('시술','service')}[k]||k));
+  return `<div class="m-head"><div><h3>${L('네이버 예약 확인','Confirm Naver booking')}</h3><div class="sub">${L('내용을 확인하고 예약 등록을 눌러 주세요.','Check the details and tap Register.')}</div></div><button type="button" class="m-close" data-act="modal-close" aria-label="close">×</button></div>
+  ${miss.length?`<div class="np-warn">${L('확인 필요: ','Check: ')}${esc(miss.join(' · '))}</div>`:''}
+  ${r.cancelled?`<div class="np-warn" style="margin-top:6px">${L('취소 안내 문구예요. 필요 없으면 닫아 주세요.','This looks like a cancellation notice. Close if not needed.')}</div>`:''}
+  <div class="np-grid" style="margin-top:10px">
+    <label class="field"><span>${L('이름','Name')}</span><input id="npName" class="inp" value="${esc(d.name||'')}" autocomplete="off"></label>
+    <label class="field"><span>${L('연락처','Phone')}</span><input id="npPhone" class="inp" inputmode="tel" value="${esc(d.phone||'')}" autocomplete="off"></label>
+    <label class="field"><span>${L('날짜','Date')}</span><input id="npDate" type="date" class="inp" value="${esc(d.date||'')}"></label>
+    <label class="field"><span>${L('시간','Time')}</span><input id="npTime" type="time" class="inp" value="${esc(d.time||'')}"></label>
+    <label class="field" style="grid-column:1/-1"><span>${L('시술','Service')}</span><select id="npService" class="inp"><option value="">${L('직접 입력','Custom')}</option>${CATALOG.map(c=>`<option value="${c.key}" ${selKey===c.key?'selected':''}>${esc(L(c.ko,c.en))}</option>`).join('')}</select></label>
+    <label class="field"><span>${L('직접 입력 이름','Custom name')}</span><input id="npCustom" class="inp" value="${esc(d.custom||'')}"></label>
+    <label class="field"><span>${L('결제 금액 (원)','Price (KRW)')}</span><input id="npPrice" type="number" inputmode="numeric" class="inp" value="${d.price||0}"></label>
+    <label class="field"><span>${L('상태','Status')}</span><select id="npStatus" class="inp"><option value="pending" ${d.status!=='booked'?'selected':''}>${L('예약대기','Pending')}</option><option value="booked" ${d.status==='booked'?'selected':''}>${L('확정','Confirmed')}</option></select></label>
+    <label class="field"><span>${L('예약금 (원)','Deposit (KRW)')}</span><input id="npDepAmt" type="number" inputmode="numeric" class="inp" value="${d.depAmt||0}"></label>
+  </div>
+  <div class="chips" style="margin-top:9px">
+    <label class="check" style="margin-top:0"><input id="npDepReq" type="checkbox" ${d.depReq?'checked':''}><span>${L('예약금 받음','Deposit required')}</span></label>
+    <label class="check" style="margin-top:0;margin-left:12px"><input id="npDepPaid" type="checkbox" ${d.depPaid?'checked':''}><span>${L('예약금 입금 완료','Deposit received')}</span></label>
+  </div>
+  <label class="field" style="margin-top:9px"><span>${L('메모','Note')}</span><input id="npMemo" class="inp" value="${esc(d.memo||'')}"></label>
+  ${f.raw?`<details class="m-sec"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--muted)">${L('붙여넣은 문구 보기','Show pasted message')}</summary><div class="np-raw" style="margin-top:6px">${esc(String(f.raw).slice(0,420))}</div></details>`:''}
+  <div class="m-actions"><button type="button" class="btn btn-primary" data-act="naver-register">${L('예약 등록','Register booking')}</button><button type="button" class="btn btn-ghost" data-act="modal-close">${L('취소','Cancel')}</button></div>`;
+}
+
+/* ---------- 네이버 예약 화면 ---------- */
+function naverHTML(){
+  const s=state.db.settings;
+  const url=s.naverBookingUrl||'';
+  const hist=state.db.bookings.filter(b=>b.source==='naver').slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,8);
+  let h=`<div class="page-head"><div><h1>${L('네이버 예약','Naver booking')}</h1></div><div class="quick-row">${backHomeBtn()}</div></div>`;
+  h+=`<section class="card pad nv-card">
+    <div class="sec-title" style="margin-bottom:6px">🔗 ${L('내 네이버 예약 주소','My Naver booking link')}</div>
+    <div class="nv-row"><input id="naverUrl" class="inp" value="${esc(url)}" placeholder="https://booking.naver.com/booking/..." inputmode="url" autocomplete="off"><button type="button" class="btn btn-primary" data-act="naver-url-save">${L('저장','Save')}</button></div>
+    ${url?`<div class="nv-row"><span class="nv-link">${esc(url)}</span><button type="button" class="btn btn-ghost btn-sm" data-act="naver-url-copy">${L('복사','Copy')}</button><a class="btn btn-soft btn-sm" href="${esc(url)}" target="_blank" rel="noopener">${L('열기 ↗','Open ↗')}</a></div>`:''}
+    <p class="hint" style="margin-top:0">${L('스마트플레이스 > 내 업체 > 예약/주문에서 예약 주소를 복사해 붙여넣고 저장하세요.','In Smart Place → your shop → Booking, copy the booking URL, paste it here and save.')}</p>
+  </section>`;
+  h+=`<section class="card pad nv-card" style="margin-top:12px">
+    <div class="sec-title" style="margin-bottom:6px">📥 ${L('네이버 예약 붙여넣기','Paste Naver booking')}</div>
+    <textarea id="naverPaste" class="nv-raw" placeholder="${esc(L('네이버 예약 알림·예약 내역 문구를 그대로 붙여넣으세요.','Paste the Naver booking notification or booking details here.'))}">${esc(state.ui.naverPaste||'')}</textarea>
+    <div class="nv-row"><button type="button" class="btn btn-primary" data-act="naver-parse">📥 ${L('네이버 예약 붙여넣기','Parse Naver booking')}</button><button type="button" class="chip sm" data-act="naver-clip">${L('클립보드에서 가져오기','Paste from clipboard')}</button><button type="button" class="chip sm" data-act="naver-clear">${L('비우기','Clear')}</button></div>
+    <div class="nv-sample">${esc(L('[네이버 예약] 김서연 님, 예약이 접수되었습니다.\n· 일시: 1월 5일 (화) 오후 2:00\n· 시술: 젤네일 · 손\n· 연락처: 010-2451-7788\n· 예약금: 20,000원','[Naver booking] Seoyeon Kim, your booking has been received.\n· When: Jan 5 (Tue) 2:00 PM\n· Service: Gel nails · hands\n· Phone: 010-2451-7788\n· Deposit: 20,000 KRW'))}</div>
+  </section>`;
+  h+=`<section class="card pad" style="margin-top:12px"><div class="list-head"><h3>${L('네이버에서 들어온 예약','Bookings from Naver')}</h3><span class="totline">${hist.length}${L('건','')}</span></div>`;
+  if(!hist.length) h+=`<div class="empty"><b>${L('아직 네이버 예약이 없어요','No Naver bookings yet')}</b></div>`;
+  else hist.forEach(b=>{ h+=`<div class="lrow" data-act="booking-open" data-id="${b.id}"><div class="lrow-main"><div class="lrow-t"><span class="lrow-name">${esc(b.customerName)}</span>${statusPill(b.status)}<span class="pill st-rcv">${L('네이버','Naver')}</span></div><div class="lrow-sub">${fmtDate(b.date,false)} ${fmtTimeLabel(b.time)} · ${esc(itemsSummary(b))} · ${money(b.total)}</div></div><div class="lrow-right"><button type="button" class="btn btn-sm btn-soft" data-act="booking-open" data-id="${b.id}">${L('열기','Open')}</button></div></div>`; });
+  h+=`</section>`;
+  return h;
+}
+/* 향후 안드로이드 NotificationListenerService(네이티브 → WebView)에서 그대로 호출하는 공개 API */
+window.MMBEAUTY_NAVER={
+  version:1,
+  parse:function(raw,opts){ return naverParse(raw,opts); },
+  ingest:function(raw){ return naverIngest(raw); },
+  catalog:function(){ return CATALOG.map(c=>({key:c.key, ko:c.ko, en:c.en, kind:c.kind, price:c.price})); }
+};
 
 /* ============================================================
    EVENT HANDLERS
@@ -2460,7 +3237,7 @@ document.addEventListener('click', async function(e){
     case 'guide-jump': { const t=document.getElementById(el.dataset.v); if(t){ t.open=true; t.scrollIntoView({behavior:'smooth',block:'start'}); } break; }
     case 'guide-shot': { const lb=document.getElementById('gLightbox'); const im=document.getElementById('gLbImg'); if(!lb||!im) break; im.src=el.dataset.src; im.alt=el.dataset.cap||''; const cp=document.getElementById('gLbCap'); if(cp) cp.textContent=el.dataset.cap||''; lb.classList.remove('hide'); break; }
     case 'guide-lb-close': { const lb=document.getElementById('gLightbox'); if(lb) lb.classList.add('hide'); break; }
-    case 'tab': state.tab=el.dataset.v; state.ui.modal=null; if(state.tab==='bookings') state.ui.bookingNew=false; render(); window.scrollTo({top:0}); break;
+    case 'tab': state.tab=el.dataset.v; state.ui.modal=null; if(state.tab!=='bookings') state.ui.bookingNew=false; if(state.tab==='calendar'){ state.ui.calDate=todayYmd(); state.ui.calOpen={}; } render(); window.scrollTo({top:0}); break;
     case 'modal-close': closeModal(); break;
     case 'settings-open': state.ui.modal={type:'settings'}; renderModal(); break;
 
@@ -2494,7 +3271,7 @@ document.addEventListener('click', async function(e){
     /* booking modal actions */
     case 'booking-dep': { const b=findBooking(el.dataset.id); if(!b) break; const dep=b.deposit; if(dep.paid){ dep.paid=false; dep.paidAt=null; b.paid=Math.max(0,(b.paid||0)-Math.min(dep.amount||0,b.paid||0)); } else { dep.paid=true; dep.paidAt=nowISO(); b.paid=(b.paid||0)+(dep.amount||0); if(!b.payMethod) b.payMethod=dep.method||'bank'; if(!b.paidAt) b.paidAt=dep.paidAt; } save(); renderModal(); toast(dep.paid? L('예약금 입금을 확인했어요.','Deposit marked as received.') : L('예약금 입금을 취소했어요.','Deposit marked as unpaid.'),'ok'); break; }
     case 'booking-arrive': { const b=findBooking(el.dataset.id); if(!b) break; b.status='arrived'; b.startedAt=nowISO(); b.history.push({ts:nowISO(), status:'arrived'}); save(); renderModal(); toast(L('시술을 시작했어요.','Service started.'),'ok'); break; }
-    case 'booking-done': { const b=findBooking(el.dataset.id); if(!b) break; b.status='done'; b.doneAt=nowISO(); b.history.push({ts:nowISO(), status:'done'}); save(); renderModal(); toast(L('시술 완료로 처리했어요.','Marked as done.'),'ok'); break; }
+    case 'booking-done': { const b=findBooking(el.dataset.id); if(!b) break; state.ui.doneFrom='booking'; state.ui.modal={type:'done', id:b.id}; renderModal(); break; }
     case 'booking-noshow': { const b=findBooking(el.dataset.id); if(!b) break; if(window.confirm(L('노쇼로 처리할까요? 예약금은 몰수되고 손실액이 기록돼요.','Mark as no-show? The deposit is kept and the lost amount is recorded.'))){ b.status='noshow'; b.cancelKind='noshow'; b.lostAmount=b.total||0; b.history.push({ts:nowISO(), status:'noshow'}); save(); renderModal(); toast(L('노쇼로 기록했어요.','Recorded as no-show.')); } break; }
     case 'booking-daycancel': { const b=findBooking(el.dataset.id); if(!b) break; if(window.confirm(L('당일 취소로 처리할까요? 예약금은 몰수되고 손실액이 기록돼요.','Mark as same-day cancellation? The deposit is kept and the lost amount is recorded.'))){ b.status='cancelled'; b.cancelKind='daycancel'; b.lostAmount=b.total||0; b.history.push({ts:nowISO(), status:'cancelled'}); save(); renderModal(); toast(L('당일취소로 기록했어요.','Recorded as same-day cancellation.')); } break; }
     case 'booking-cancelpre': { const b=findBooking(el.dataset.id); if(!b) break; if(window.confirm(L('사전 취소로 처리할까요? 예약금은 환불 처리돼요.','Mark as a pre-cancellation? The deposit will be refunded.'))){ b.status='cancelled'; b.cancelKind='cancel'; b.lostAmount=0; if(b.deposit&&b.deposit.paid){ const amt=Math.min(b.deposit.amount||0, b.paid||0); b.refund=(b.refund||0)+amt; b.refundNote=L('사전 취소 — 예약금 환불','Pre-cancellation — deposit refunded'); b.refundedAt=nowISO(); } b.history.push({ts:nowISO(), status:'cancelled'}); save(); renderModal(); toast(L('사전 취소로 처리했어요.','Recorded as pre-cancellation.')); } break; }
@@ -2512,7 +3289,7 @@ document.addEventListener('click', async function(e){
     /* passes */
     case 'pass-new': state.ui.modal={type:'pass', pType:'count'}; renderModal(); break;
     case 'pass-type': state.ui.modal.pType=el.dataset.v; renderModal(); break;
-    case 'pass-save': { const d=state.db; const custId=document.getElementById('passCust').value; const name=document.getElementById('passName').value.trim(); const total=parseInt(document.getElementById('passTotal').value,10)||0; const price=parseInt(document.getElementById('passPrice').value,10)||0; const start=document.getElementById('passStart').value||todayYmd(); const months=intOf(document.getElementById('passMonths').value,12); if(!custId||!name||total<=0){ toast(L('고객·이름·수량(금액)을 확인해 주세요.','Check customer, name and amount.'),'err'); break; } const pt=state.ui.modal.pType||'count'; const p={id:uid('p'), customerId:custId, type:pt, name, price, startDate:start, expireDate:addMonths(start,months), createdAt:nowISO(), refunded:false, refundAmount:0, history:[{ts:nowISO(), delta:total, note:pt==='count'?L('회원권 발급','Pass issued'):L('금액권 충전','Credit loaded')}]}; if(pt==='count'){ p.totalCount=total; p.remaining=total; } else { p.amount=total; p.remainingAmount=total; } d.passes.push(p); save(); state.ui.modal=null; render(); toast(L('회원권을 발급했어요.','Pass issued.'),'ok'); break; }
+    case 'pass-save': { const d=state.db; const custId=document.getElementById('passCust').value; const name=document.getElementById('passName').value.trim(); const total=parseInt(document.getElementById('passTotal').value,10)||0; const price=parseInt(document.getElementById('passPrice').value,10)||0; const start=document.getElementById('passStart').value||todayYmd(); const months=intOf(document.getElementById('passMonths').value,12); if(!custId||!name||total<=0){ toast(L('고객·이름·수량(금액)을 확인해 주세요.','Check customer, name and amount.'),'err'); break; } const pt=state.ui.modal.pType||'count'; const pkEl=document.getElementById('passKind'); const kind=pkEl?pkEl.value:'any'; const p={id:uid('p'), customerId:custId, type:pt, kind, name, price, startDate:start, expireDate:addMonths(start,months), createdAt:nowISO(), refunded:false, refundAmount:0, history:[{ts:nowISO(), delta:total, note:pt==='count'?L('회원권 발급','Pass issued'):L('금액권 충전','Credit loaded')}]}; if(pt==='count'){ p.totalCount=total; p.remaining=total; } else { p.amount=total; p.remainingAmount=total; } d.passes.push(p); save(); state.ui.modal=null; render(); toast(L('회원권을 발급했어요.','Pass issued.'),'ok'); break; }
     case 'pass-use-count': { const p=findPass(el.dataset.id); if(!p||p.remaining<=0) break; p.remaining--; p.history.push({ts:nowISO(), delta:-1, note:L('1회 사용','1 use')}); save(); render(); toast(L('1회 차감했어요 · 남은 '+p.remaining+'회','Used 1 — '+p.remaining+' left'),'ok'); break; }
     case 'pass-use-amount': { const p=findPass(el.dataset.id); if(!p) break; const inp=document.getElementById('passAmt-'+p.id); const amt=parseInt(inp&&inp.value,10)||0; if(amt<=0){ toast(L('차감할 금액을 입력해 주세요.','Enter an amount to deduct.'),'err'); break; } if(amt>p.remainingAmount){ toast(L('잔액보다 큰 금액이에요. (잔액 '+money(p.remainingAmount)+')','Amount exceeds balance ('+money(p.remainingAmount)+').'),'err'); break; } p.remainingAmount-=amt; p.history.push({ts:nowISO(), delta:-amt, note:L('금액 차감','Amount deducted')}); save(); render(); toast(L(money(amt)+' 차감했어요 · 잔액 '+money(p.remainingAmount),money(amt)+' deducted — '+money(p.remainingAmount)+' left'),'ok'); break; }
     case 'pass-open': state.ui.modal={type:'passhist', id:el.dataset.id}; renderModal(); break;
@@ -2534,11 +3311,143 @@ document.addEventListener('click', async function(e){
     case 'report-print': printReport(); break;
 
     /* settings */
-    case 'settings-save': { const s=state.db.settings; const g=id=>{ const e=document.getElementById(id); return e? e.value : ''; }; s.name=g('setName').trim()||s.name; s.nameEn=g('setNameEn').trim(); s.phone=g('setPhone').trim(); s.hours=g('setHours').trim(); s.hoursEn=g('setHoursEn').trim(); s.address=g('setAddress').trim(); s.addressEn=g('setAddressEn').trim(); s.bankInfo=g('setBank').trim(); s.depositDefault=Math.max(0,parseInt(g('setDeposit'),10)||0); s.cancelWindowHrs=Math.max(1,parseInt(g('setCancelHrs'),10)||24); s.rate=Math.max(100, parseInt(g('setRate'),10)||1380); s.policy=g('setPolicy'); s.policyEn=g('setPolicyEn'); s.terms=g('setTerms'); s.termsEn=g('setTermsEn'); s.aftercare=g('setAftercare'); s.aftercareEn=g('setAftercareEn'); save(); render(); toast(L('설정을 저장했어요.','Settings saved.'),'ok'); break; }
+    case 'settings-save': { const s=state.db.settings; const g=id=>{ const e=document.getElementById(id); return e? e.value : ''; }; s.name=g('setName').trim()||s.name; s.nameEn=g('setNameEn').trim(); s.phone=g('setPhone').trim(); s.hours=g('setHours').trim(); s.hoursEn=g('setHoursEn').trim(); s.address=g('setAddress').trim(); s.addressEn=g('setAddressEn').trim(); s.bankInfo=g('setBank').trim(); s.depositDefault=Math.max(0,parseInt(g('setDeposit'),10)||0); s.cancelWindowHrs=Math.max(1,parseInt(g('setCancelHrs'),10)||24); s.rate=Math.max(100, parseInt(g('setRate'),10)||1380); s.policy=g('setPolicy'); s.policyEn=g('setPolicyEn'); s.terms=g('setTerms'); s.termsEn=g('setTermsEn'); s.aftercare=g('setAftercare'); s.aftercareEn=g('setAftercareEn'); s.naverBookingUrl=g('setNaverUrl').trim(); save(); render(); toast(L('설정을 저장했어요.','Settings saved.'),'ok'); break; }
     case 'settings-logo-del': state.db.settings.logo=null; save(); renderModal(); break;
     case 'backup-export': exportBackup(); break;
-    case 'seed-demo': if(window.confirm(L('샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.','Reload sample data? Current data will be replaced.'))){ state.db=DEMO_MODE? demoSeedDB(state.lang) : seedDatabase(); save(); const tm=todayYmd().slice(0,7); resetUI(); state.ui.reportMonth=tm; state.tab='today'; render(); toast(L('샘플 데이터를 채웠어요.','Sample data loaded.'),'ok'); } break;
-    case 'reset-all': if(window.confirm(L('모든 데이터를 지우고 빈 매장으로 시작할까요? 되돌릴 수 없어요.','Erase everything and start with an empty shop? This cannot be undone.'))){ state.db=emptyDatabase(); save(); resetUI(); state.tab='today'; render(); toast(L('초기화했어요.','All data cleared.')); } break;
+    case 'seed-demo': if(window.confirm(L('샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.','Reload sample data? Current data will be replaced.'))){ state.db=DEMO_MODE? demoSeedDB(state.lang) : seedDatabase(); save(); const tm=todayYmd().slice(0,7); resetUI(); state.ui.reportMonth=tm; state.tab='home'; render(); toast(L('샘플 데이터를 채웠어요.','Sample data loaded.'),'ok'); } break;
+    case 'reset-all': if(window.confirm(L('모든 데이터를 지우고 빈 매장으로 시작할까요? 되돌릴 수 없어요.','Erase everything and start with an empty shop? This cannot be undone.'))){ state.db=emptyDatabase(); save(); resetUI(); state.tab='home'; render(); toast(L('초기화했어요.','All data cleared.')); } break;
+
+    /* ---------- V2: 예약 캘린더 · 원탭 상태 ---------- */
+    case 'cal-prev': state.ui.calDate=addDays(state.ui.calDate||todayYmd(),-1); state.ui.calOpen={}; render(); break;
+    case 'cal-next-day': state.ui.calDate=addDays(state.ui.calDate||todayYmd(),1); state.ui.calOpen={}; render(); break;
+    case 'cal-today': state.ui.calDate=todayYmd(); state.ui.calOpen={}; render(); break;
+    case 'cal-week': state.ui.calDate=el.dataset.v; state.ui.calOpen={}; render(); break;
+    case 'cal-more': { const id=el.dataset.id; state.ui.calOpen=state.ui.calOpen||{}; state.ui.calOpen[id]=!state.ui.calOpen[id]; render(); break; }
+    case 'cal-next': {
+      const b=findBooking(el.dataset.id); if(!b) break;
+      if(b.status==='pending'){ b.status='booked'; b.history.push({ts:nowISO(), status:'booked'}); save(); render(); toast(L('예약을 확정했어요.','Booking confirmed.'),'ok'); }
+      else if(b.status==='booked'){ b.status='arrived'; b.startedAt=nowISO(); b.history.push({ts:nowISO(), status:'arrived'}); save(); render(); toast(L('시술을 시작했어요.','Service started.'),'ok'); }
+      else if(b.status==='arrived'){ state.ui.doneFrom='calendar'; state.ui.modal={type:'done', id:b.id}; renderModal(); }
+      break;
+    }
+    case 'cal-lost': {
+      const b=findBooking(el.dataset.id); if(!b) break; const k=el.dataset.kind;
+      if(k==='noshow' && !window.confirm(L('노쇼로 처리할까요? 예약금은 몰수되고 손실액이 기록돼요.','Mark as no-show? The deposit is kept and the lost amount is recorded.'))) break;
+      if(k==='daycancel' && !window.confirm(L('당일 취소로 처리할까요? 예약금은 몰수되고 손실액이 기록돼요.','Mark as same-day cancellation? The deposit is kept and the lost amount is recorded.'))) break;
+      if(k==='cancelpre' && !window.confirm(L('사전 취소로 처리할까요? 예약금은 환불 처리돼요.','Mark as a pre-cancellation? The deposit will be refunded.'))) break;
+      const ts=nowISO();
+      if(k==='noshow'){ b.status='noshow'; b.cancelKind='noshow'; b.lostAmount=b.total||0; }
+      else if(k==='daycancel'){ b.status='cancelled'; b.cancelKind='daycancel'; b.lostAmount=b.total||0; }
+      else { b.status='cancelled'; b.cancelKind='cancel'; b.lostAmount=0; if(b.deposit&&b.deposit.paid){ const amt=Math.min(b.deposit.amount||0, b.paid||0); b.refund=(b.refund||0)+amt; b.refundNote=L('사전 취소 — 예약금 환불','Pre-cancellation — deposit refunded'); b.refundedAt=ts; } }
+      b.history.push({ts, status:b.status}); save(); state.ui.calOpen={}; state.ui.modal=null; render();
+      toast(k==='noshow'?L('노쇼로 기록했어요.','Recorded as no-show.'):k==='daycancel'?L('당일취소로 기록했어요.','Recorded as same-day cancellation.'):L('사전 취소로 처리했어요.','Recorded as pre-cancellation.')); break;
+    }
+    /* ---------- V2: 완료 처리 + 회원권 자동 차감 ---------- */
+    case 'done-confirm': {
+      const b=findBooking(el.dataset.id); if(!b) break;
+      const cand=autoPassFor(b); const chk=document.getElementById('doneDeduct'); const deduct=!!(cand && chk && chk.checked);
+      const ts=nowISO();
+      b.status='done'; b.doneAt=ts; b.history.push({ts, status:'done'});
+      if(deduct){
+        if(cand.type==='count'){ cand.remaining=Math.max(0,cand.remaining-1); cand.history.push({ts, delta:-1, note:L('예약 사용 · ','Used · ')+b.no, bookingId:b.id}); b.passUse={type:'count', amount:1}; }
+        else { const amt=Math.min(cand.remainingAmount||0, b.total||0); if(amt>0){ cand.remainingAmount-=amt; cand.history.push({ts, delta:-amt, note:L('예약 사용 · ','Used · ')+b.no, bookingId:b.id}); b.passUse={type:'amount', amount:amt}; } }
+        b.passId=cand.id;
+      }
+      save();
+      const from=state.ui.doneFrom||'';
+      if(from==='booking'){ state.ui.modal={type:'booking', id:b.id}; render(); } else { state.ui.modal=null; render(); }
+      toast(deduct? L('시술 완료 · 회원권을 차감했어요.','Marked done — pass deducted.') : L('시술 완료로 처리했어요.','Marked as done.'),'ok'); break;
+    }
+    /* ---------- V2: 리마인드 보냄 표시 ---------- */
+    case 'remind-mark': {
+      const b=findBooking(el.dataset.id); if(!b) break; const st=el.dataset.stage; const on=el.dataset.v==='1';
+      if(!window.confirm(on? L('리마인드를 보낸 것으로 표시할까요?','Mark this reminder as sent?') : L('보냄 표시를 취소할까요?','Unmark this reminder?'))) break;
+      b.reminders=b.reminders||{dayBefore:null,sameDay:null}; b.reminders[st]=on? nowISO():null; save(); render(); break;
+    }
+    /* ---------- V2: 동의서 서명 ---------- */
+    case 'sign-open': state.ui.signTemp=null; state.ui.modal={type:'sign', id:el.dataset.id}; renderModal(); setTimeout(initSignPad,30); break;
+    case 'sign-clear': state.ui.signTemp=null; renderModal(); setTimeout(initSignPad,30); break;
+    case 'sign-save': {
+      const b=findBooking(el.dataset.id); if(!b) break;
+      if(!state.ui.signTemp){ toast(L('서명을 먼저 받아 주세요.','Please collect the signature first.'),'err'); break; }
+      const ts=nowISO(); b.signature=state.ui.signTemp; if(b.health) b.health.consent=true; b.consent={signedAt:ts, via:'shop'}; save(); state.ui.signTemp=null; state.ui.modal={type:'booking', id:b.id}; render(); toast(L('동의서 서명을 저장했어요.','Consent signature saved.'),'ok'); break;
+    }
+    case 'sign-link': state.ui.modal={type:'signlink', id:el.dataset.id}; renderModal(); break;
+    case 'sign-link-copy': { const ta=document.getElementById('signLinkOut'); if(ta) await rawCopy(ta.value); break; }
+    case 'sign-code-apply': {
+      const b=findBooking(el.dataset.id); if(!b) break; const ta=document.getElementById('signCodeIn'); const o=decodeSignCode(ta&&ta.value);
+      if(!o){ toast(L('서명 코드를 읽을 수 없어요. 손님 폰에서 복사한 코드를 그대로 붙여넣어 주세요.','Could not read that signature code. Paste the full code you received.'),'err'); break; }
+      if(o.no && b.no && o.no!==b.no && !window.confirm(L('다른 예약('+o.no+')의 서명 코드예요. 이 예약에 저장할까요?','This signature is for another booking ('+o.no+'). Save it to this booking anyway?'))) break;
+      const ts=o.ts||nowISO(); b.signature=o.sig; if(b.health) b.health.consent=true; b.consent={signedAt:ts, via:'phone'}; save(); state.ui.modal={type:'booking', id:b.id}; render(); toast(L('손님 폰 서명을 저장했어요.','Customer phone signature saved.'),'ok'); break;
+    }
+    /* ---------- V2: 고객 시술 기록 메모 · 재예약 ---------- */
+    case 'cust-record-add': {
+      const c=findCustomer(el.dataset.id); if(!c) break; const inp=document.getElementById('custRecordIn'); const v=(inp&&inp.value||'').trim();
+      if(!v){ toast(L('기록할 내용을 입력해 주세요.','Enter a record first.'),'err'); break; }
+      if(!window.confirm(L('시술 기록 메모를 추가할까요?','Add this treatment record?'))) break;
+      c.records=c.records||[]; c.records.push({ts:nowISO(), text:v.slice(0,300)}); save(); state.ui.modal={type:'cust', id:c.id}; render(); toast(L('기록을 추가했어요.','Record added.'),'ok'); break;
+    }
+    case 'rebook-new': {
+      const src=findBooking(el.dataset.id); if(!src) break; const c=findCustomer(src.customerId);
+      state.ui.modal=null; state.tab='bookings'; state.ui.bookingNew=true; state.ui.draft=newDraft();
+      state.ui.draft.name=src.customerName||''; state.ui.draft.phone=src.customerPhone||''; state.ui.draft.custId=src.customerId||null;
+      if(c){ if(c.allergies) state.ui.draft.health.allergies=c.allergies; if(c.memo) state.ui.draft.memo=c.memo; }
+      render(); window.scrollTo({top:0}); break;
+    }
+    /* ---------- V2: 네이버 예약 ---------- */
+    case 'naver-url-save': {
+      const inp=document.getElementById('naverUrl'); const v=(inp&&inp.value||'').trim();
+      if(v && !/^https?:\/\//i.test(v)){ toast(L('https://로 시작하는 주소를 넣어 주세요.','Enter an address starting with https://'),'err'); break; }
+      state.db.settings.naverBookingUrl=v; save(); render(); toast(L('저장했어요.','Saved.'),'ok'); break;
+    }
+    case 'naver-url-copy': { const u=state.db.settings.naverBookingUrl||''; if(u) await rawCopy(u); break; }
+    case 'naver-clear': state.ui.naverPaste=''; render(); break;
+    case 'naver-clip': {
+      let ok=false;
+      try{ const t=await navigator.clipboard.readText(); if(t){ state.ui.naverPaste=t; const ta=document.getElementById('naverPaste'); if(ta) ta.value=t; naverIngest(t); ok=true; } }catch(e){}
+      if(!ok) toast(L('클립보드 읽기가 안 돼요. 길게 눌러 직접 붙여넣어 주세요.','Clipboard is not available — paste it manually.'),'err'); break;
+    }
+    case 'naver-parse': {
+      const ta=document.getElementById('naverPaste'); const v=(ta&&ta.value||'').trim(); state.ui.naverPaste=v;
+      if(!v){ toast(L('붙여넣을 문구가 없어요.','Paste a message first.'),'err'); break; }
+      naverIngest(v); break;
+    }
+    case 'naver-register': {
+      const g=id=>{ const e=document.getElementById(id); return e? e.value : ''; };
+      const name=g('npName').trim(); const phone=g('npPhone').trim(); const date=g('npDate'); const time=g('npTime');
+      const key=g('npService'); const custom=g('npCustom').trim(); const price=Math.max(0,parseInt(g('npPrice'),10)||0);
+      const status=g('npStatus')==='booked'?'booked':'pending';
+      const depReq=!!(document.getElementById('npDepReq')&&document.getElementById('npDepReq').checked);
+      const depAmt=Math.max(0,parseInt(g('npDepAmt'),10)||0);
+      const depPaid=!!(document.getElementById('npDepPaid')&&document.getElementById('npDepPaid').checked);
+      const memo=g('npMemo').trim();
+      if(!name||!date||!time){ toast(L('이름·날짜·시간을 확인해 주세요.','Check name, date and time.'),'err'); break; }
+      let item=null;
+      if(key && CAT[key]){ const c=CAT[key]; item={key:c.key, ko:c.ko, en:c.en, qty:1, unit: price||c.price}; }
+      else { const nm=custom||L('시술','Service'); item={key:null, ko:nm, en:nm, qty:1, unit:price}; }
+      const items=[item]; const subtotal=item.unit; const total=subtotal;
+      let cust=state.db.customers.find(c=> (normPhone(phone) && normPhone(c.phone)===normPhone(phone)) || (c.name===name && (!phone||!c.phone)) );
+      if(!cust){ cust={id:uid('c'), name, phone, memo:'', allergies:'', records:[], createdAt:nowISO()}; state.db.customers.push(cust); }
+      const ts=nowISO(); const no=nextBookingNo();
+      const raw=(state.ui.naverParsed&&state.ui.naverParsed.fields&&state.ui.naverParsed.fields.raw)||'';
+      const dpPaid=depReq && depPaid && depAmt>0;
+      const booking={ id:'b_'+no, no, customerId:cust.id, customerName:cust.name, customerPhone:cust.phone||phone,
+        date, time, items, subtotal, discount:0, total,
+        paid: dpPaid? depAmt:0, payMethod: dpPaid?'app':null, paidAt: dpPaid? ts:null,
+        refund:0, refundNote:'', refundedAt:null, status, cancelKind:null, lostAmount:0,
+        deposit:{required:!!depReq, amount:depReq?depAmt:0, paid:!!dpPaid, paidAt:dpPaid?ts:null, method:'app'},
+        chart: (key&&CAT[key])? Object.assign(emptyChart(),{kind:CAT[key].kind}) : emptyChart(),
+        health: emptyHealth(), memo, beforePhotos:[], afterPhotos:[], signature:null,
+        source:'naver', reminders:{dayBefore:null,sameDay:null}, consent:{signedAt:null,via:null}, passId:null, passUse:null,
+        naver:{ raw:raw.slice(0,600), parsedAt:ts, confidence:(state.ui.naverParsed&&state.ui.naverParsed.confidence)||0 },
+        createdAt:ts, startedAt:null, doneAt:null, history:[{ts,status}] };
+      state.db.bookings.unshift(booking);
+      if(!save()){ state.db.bookings.shift(); break; }
+      state.ui.modal=null; state.ui.naverParsed=null; state.ui.naverDraft=null; state.ui.naverPaste=''; state.tab='calendar'; state.ui.calDate=date; state.ui.calOpen={}; render(); window.scrollTo({top:0});
+      toast(L('네이버 예약을 달력에 등록했어요.','Naver booking added to the calendar.'),'ok'); break;
+    }
+    /* ---------- V2: 상태 확정 ---------- */
+    case 'booking-confirm': { const b=findBooking(el.dataset.id); if(!b) break; if(b.status==='pending'){ b.status='booked'; b.history.push({ts:nowISO(), status:'booked'}); save(); renderModal(); toast(L('예약을 확정했어요.','Booking confirmed.'),'ok'); } break; }
   }
 });
 
@@ -2551,6 +3460,7 @@ document.addEventListener('input', function(e){
   if(el.id==='dDepAmt'){ state.ui.draft.depositAmount=Math.max(0, parseInt(el.value,10)||0); return; }
   if(el.id==='bSearch'){ state.ui.bSearch=el.value; updateBList(); return; }
   if(el.id==='custSearch'){ state.ui.custSearch=el.value; updateCustList(); return; }
+  if(el.id==='naverPaste'){ state.ui.naverPaste=el.value; return; }
   if(el.classList.contains('unit-input')){ const i=+el.dataset.idx; const d=state.ui.draft; if(d.items[i]){ d.items[i].unit=Math.max(0, parseInt(el.value,10)||0); updateDraftSummary(); } return; }
   if(el.classList.contains('item-name-input')){ const i=+el.dataset.idx; const d=state.ui.draft; if(d.items[i]){ d.items[i].ko=el.value; d.items[i].en=el.value; } return; }
   if(el.dataset.chart){ const ch=activeChartTarget(); if(ch){ ch[el.dataset.chart]=el.value; if(state.ui.modal&&state.ui.modal.type==='booking') save(); } return; }
@@ -2559,6 +3469,7 @@ document.addEventListener('input', function(e){
 
 document.addEventListener('change', async function(e){
   const el=e.target;
+  if(el.id==='calDate'){ state.ui.calDate=el.value||todayYmd(); state.ui.calOpen={}; render(); return; }
   if(el.id==='dDate'){ state.ui.draft.date=el.value||todayYmd(); return; }
   if(el.id==='dTime'){ state.ui.draft.time=el.value||'11:00'; return; }
   if(el.dataset.chart){ const ch=activeChartTarget(); if(ch){ ch[el.dataset.chart]=el.value; if(state.ui.modal&&state.ui.modal.type==='booking') save(); } return; }
@@ -2588,7 +3499,7 @@ document.addEventListener('keydown', function(e){ if(e.key!=='Escape') return; c
    BOOT
    ============================================================ */
 function resetUI(){
-  state.ui={ intake:null, modal:null, draft:newDraft(), bookingNew:false, bFilter:'upcoming', bSearch:'', custSearch:'', reportMonth:todayYmd().slice(0,7) };
+  state.ui={ intake:null, modal:null, draft:newDraft(), bookingNew:false, bFilter:'upcoming', bSearch:'', custSearch:'', reportMonth:todayYmd().slice(0,7), calDate:todayYmd(), calOpen:{}, naverPaste:'', naverParsed:null, naverDraft:null, signTemp:null, doneFrom:'' };
 }
 function boot(){
   /* 회원 전용 게이트: 로그인된 Studio 회원 세션이 확인된 뒤에만 앱을 연다 */
@@ -2617,6 +3528,18 @@ function bootNow(){
     });
   }
 }
+window.__kbgPopHook=function(){
+  try{
+    if(state.ui && state.ui.modal) return '';
+    if(document.getElementById('kcgOverlay')) return '';
+    const kso=document.getElementById('ksoModal'); if(kso && !kso.hidden) return '';
+    const ksoOv=document.getElementById('ksoOverlay'); if(ksoOv && !ksoOv.hidden) return '';
+    const ksOv=document.getElementById('ksOverlay'); if(ksOv && getComputedStyle(ksOv).display!=='none') return '';
+    if(state.ui && state.ui.bookingNew){ state.ui.bookingNew=false; state.tab='bookings'; render(); return 'handled'; }
+    if(state.tab!=='home'){ state.tab='home'; render(); window.scrollTo({top:0}); return 'handled'; }
+  }catch(e){}
+  return '';
+};
 boot();
 
 })();

@@ -22,7 +22,7 @@
 
   var CFG = {
     agency: { save: ['pj-save', 'rev-save', 'crew-save', 'lic-save', 'ret-save', 'settle-save', 'settings-save', 'settle-pull'], del: ['set-logo-clear', 'ct-sig-clear'] },
-    beauty: { save: ['draft-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], del: ['booking-photo-del', 'settings-logo-del'] },
+    beauty: { save: ['draft-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], apply: ['pass-use-count', 'pass-use-amount', 'booking-dep', 'booking-pay', 'booking-pay-partial', 'done-confirm', 'naver-register', 'sign-save', 'naver-url-save'], del: ['booking-photo-del', 'settings-logo-del'] },
     bike: { save: ['job-save', 'job-save-print', 'part-save', 'dep-save', 'settings-save', 'appr-add'], del: ['appr-del', 'set-logo-clear'] },
     cafe: { save: ['menu-save', 'staff-save', 'shift-save', 'stock-save', 'waste-save', 'settle-save', 'order-save', 'settings-save'], del: ['shift-del', 'waste-del'], wipe: ['sample-load'] },
     carcare: { save: ['intake-save', 'refund-save', 'warranty-issue-save', 'cust-save', 'cust-memo-save', 'pass-save', 'settings-save'], del: ['settings-logo-del'] },
@@ -81,7 +81,13 @@
     'ct-sig-clear': { t: ['지우기 확인', 'Confirm clear'], m: ['서명을 지울까요? 되돌릴 수 없어요.', 'Clear the signature? This cannot be undone.'] },
     'rx-sig-clear': { t: ['지우기 확인', 'Confirm clear'], m: ['픽업 서명을 지울까요? 되돌릴 수 없어요.', 'Clear the pickup signature? This cannot be undone.'] },
     'passcode-clear': { t: ['지우기 확인', 'Confirm clear'], m: ['비밀번호를 지울까요? 되돌릴 수 없어요.', 'Clear the passcode? This cannot be undone.'] },
-    'sample-load': { t: ['샘플 데이터', 'Reload sample data'], m: ['샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.', 'Reload sample data? Current data will be replaced.'] }
+    'sample-load': { t: ['샘플 데이터', 'Reload sample data'], m: ['샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.', 'Reload sample data? Current data will be replaced.'] },
+    'done-confirm': { t: ['완료 확인', 'Confirm done'], m: ['시술 완료로 처리하고 회원권을 차감할까요?', 'Mark as done and deduct the pass?'] },
+    'naver-register': { t: ['예약 등록 확인', 'Confirm booking'], m: ['네이버 예약을 달력에 등록할까요?', 'Add this Naver booking to the calendar?'] },
+    'sign-save': { t: ['서명 저장 확인', 'Save signature'], m: ['동의서 서명을 차트에 저장할까요?', 'Save the consent signature to the chart?'] },
+    'naver-url-save': { t: ['저장 확인', 'Confirm save'], m: ['네이버 예약 주소를 저장할까요?', 'Save this Naver booking link?'] },
+    'pass-use-count': { t: ['차감 확인', 'Confirm deduction'], m: ['회원권을 1회 차감할까요?', 'Deduct 1 use from this pass?'] },
+    'pass-use-amount': { t: ['차감 확인', 'Confirm deduction'], m: ['입력한 금액을 회원권에서 차감할까요?', 'Deduct this amount from the pass?'] }
   };
 
   /* 앱 코드는 IIFE 안이라 L()을 밖에서 부를 수 없다 → 앱이 render()마다 갱신하는

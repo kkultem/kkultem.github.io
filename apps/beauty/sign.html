@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="robots" content="noindex">
+<title>시술 동의서 서명 — 만능실장</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f5fa;color:#0f172a;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#6366f1,#4338ca);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;flex:none}
+.bname{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsub{font-size:11px;font-weight:700;color:#64748b}
+.lang{display:flex;background:#e9edf4;border-radius:10px;padding:3px;gap:2px;flex:none}
+.lang button{border:0;background:transparent;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:800;color:#64748b}
+.lang button.on{background:#fff;color:#4f46e5;box-shadow:0 1px 3px rgba(15,23,42,.14)}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 26px -18px rgba(15,23,42,.18);margin-bottom:12px}
+h1{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px}
+.kv div{background:#f8fafc;border-radius:10px;padding:8px 10px;min-width:0}
+.kv small{display:block;font-size:10.5px;color:#64748b;font-weight:700}
+.kv b{font-weight:700;word-break:keep-all}
+.terms{font-size:12.8px;line-height:1.65;color:#334155;background:#f8fafc;border:1px solid #e3e8f0;border-radius:12px;padding:11px 12px;white-space:pre-line;max-height:210px;overflow:auto;margin-top:10px}
+.pad{position:relative;border:1.5px dashed #c3cbd9;border-radius:14px;background:#fcfdff;overflow:hidden;margin-top:10px}
+.pad canvas{display:block;width:100%;height:180px;touch-action:none;cursor:crosshair}
+.pad .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;color:#94a3b8;font-weight:600;pointer-events:none}
+.pad .clr{position:absolute;top:7px;right:7px;border:0;background:#eef1f6;color:#334155;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;padding:0 16px;border-radius:13px;border:1.2px solid transparent;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.p{background:#4f46e5;color:#fff;box-shadow:0 8px 16px -10px rgba(79,70,229,.75)}
+.btn.g{background:#fff;border-color:#d7dde8;color:#334155}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .btn{flex:1}
+.hint{font-size:12.5px;color:#64748b;line-height:1.55;margin:8px 0 0}
+.code{width:100%;min-height:110px;border-radius:12px;border:1.3px solid #d8dee9;padding:9px 11px;font-size:12px;line-height:1.5;background:#fbfcff;resize:vertical;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:8px}
+.ok{font-size:13px;font-weight:800;color:#047857;margin-top:8px}
+.err{font-size:13px;font-weight:800;color:#b91c1c;margin-top:8px}
+.foot{text-align:center;font-size:11.5px;color:#94a3b8;font-weight:700;margin-top:16px}
+.hide{display:none !important}
+@media(max-width:360px){.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="logo">K</span><div><div class="bname">만능실장</div><div class="bsub" id="shopSub">시술 동의서 서명</div></div></div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" id="btnKo" data-l="ko">KO</button><button type="button" id="btnEn" data-l="en">EN</button></div>
+  </div>
+
+  <div id="badLink" class="card hide"><h1 id="badTitle"></h1><p class="hint" id="badText"></p></div>
+
+  <div id="main" class="hide">
+    <div class="card">
+      <h1 id="hTitle"></h1>
+      <div class="kv" id="kv"></div>
+      <div class="terms" id="terms"></div>
+    </div>
+    <div class="card">
+      <div id="signLbl" style="font-size:13px;font-weight:800"></div>
+      <div class="pad"><canvas id="pad" width="640" height="200"></canvas><span class="ph" id="padPh"></span><button type="button" class="clr" id="clrBtn"></button></div>
+      <div class="row"><button type="button" class="btn p" id="doneBtn"></button></div>
+      <div id="err" class="err hide"></div>
+    </div>
+    <div id="codeCard" class="card hide">
+      <div id="doneMsg" class="ok"></div>
+      <p class="hint" id="codeHint"></p>
+      <textarea id="codeOut" class="code" readonly></textarea>
+      <div class="row"><button type="button" class="btn p" id="copyBtn"></button><a class="btn g" id="smsBtn"></a></div>
+      <div class="row"><button type="button" class="btn g" id="againBtn"></button></div>
+    </div>
+  </div>
+  <div class="foot" id="foot">발송: 만능실장</div>
+</div>
+<script>
+(function(){
+'use strict';
+const T={
+ ko:{ sub:'시술 동의서 서명', title:'시술 동의서', colShop:'매장', colName:'성명', colWhen:'예약 일시', colSvc:'시술', colTotal:'금액', signLbl:'손님 서명 — 손가락으로 서명해 주세요', padPh:'여기에 서명', clr:'지우기', done:'동의하고 서명 완료', err:'먼저 서명해 주세요.', doneMsg:'서명이 완료되었어요. 아래 코드를 복사해 매장으로 보내 주세요.', codeHint:'코드를 복사해 문자·카카오톡으로 매장에 보내면 동의서가 차트에 저장돼요.', copy:'코드 복사', copied:'복사했어요!', sms:'문자로 보내기', again:'다시 서명', badT:'서명 링크가 올바르지 않아요', badP:'매장에서 받은 링크를 다시 열어 주세요.', foot:'발송: 만능실장' },
+ en:{ sub:'Treatment consent signature', title:'Treatment consent', colShop:'Shop', colName:'Name', colWhen:'Appointment', colSvc:'Service', colTotal:'Total', signLbl:'Customer signature — sign with your finger', padPh:'Sign here', clr:'Clear', done:'Agree & sign', err:'Please sign first.', doneMsg:'Signature complete. Copy the code below and send it to the shop.', codeHint:'Copy the code and send it by SMS or message to the shop to save it to your chart.', copy:'Copy code', copied:'Copied!', sms:'Send by SMS', again:'Sign again', badT:'This sign link is not valid', badP:'Please open the link you received from the shop again.', foot:'Sent via Manneung Manager' }
+};
+function b64uEncode(str){ const bytes=new TextEncoder().encode(str); let bin=''; for(let i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function b64uDecode(s){ s=String(s||'').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; const bin=atob(s); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+let payload=null, lang='ko', sigData=null;
+function pickLang(){
+  try{ const q=new URLSearchParams(location.search).get('lang'); if(q==='ko'||q==='en') return q; }catch(e){}
+  if(payload && (payload.lang==='ko'||payload.lang==='en')) return payload.lang;
+  try{ return String(navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en'; }catch(e){ return 'ko'; }
+}
+function fmtDate(d){
+  if(!d) return '-';
+  const p=String(d).split('-'); if(p.length<3) return d;
+  if(lang==='en'){ const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return M[(+p[1])-1]+' '+(+p[2])+', '+p[0]; }
+  return (+p[1])+'월 '+(+p[2])+'일';
+}
+function fmtTime(t){
+  if(!t) return '';
+  const p=String(t).split(':'); let h=+p[0]||0; const mm=p[1]||'00';
+  if(lang==='en'){ const ap=h<12?'AM':'PM'; h=h%12||12; return h+':'+mm+' '+ap; }
+  return (h<10?'0':'')+h+':'+mm;
+}
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  $('btnKo').className=lang==='ko'?'on':''; $('btnEn').className=lang==='en'?'on':'';
+  $('foot').textContent=t.foot;
+  $('shopSub').textContent=(payload&&payload.shop)?payload.shop:t.sub;
+  document.title=t.title+' — 만능실장';
+  if(!payload){ $('badLink').classList.remove('hide'); $('main').classList.add('hide'); $('badTitle').textContent=t.badT; $('badText').textContent=t.badP; return; }
+  $('badLink').classList.add('hide'); $('main').classList.remove('hide');
+  $('hTitle').textContent=t.title;
+  $('kv').innerHTML='<div><small>'+t.colShop+'</small><b>'+esc(payload.shop||'-')+'</b></div>'
+    +'<div><small>'+t.colName+'</small><b>'+esc(payload.name||'-')+'</b></div>'
+    +'<div><small>'+t.colWhen+'</small><b>'+esc(fmtDate(payload.date))+' '+esc(fmtTime(payload.time))+'</b></div>'
+    +'<div><small>'+t.colSvc+'</small><b>'+esc(payload.items||'-')+'</b></div>'
+    +(payload.total?'<div><small>'+t.colTotal+'</small><b>'+esc(lang==='en'?'KRW '+Number(payload.total).toLocaleString('en-US'):Number(payload.total).toLocaleString('ko-KR')+'원')+'</b></div>':'');
+  $('terms').textContent=payload.terms||'';
+  $('signLbl').textContent=t.signLbl; $('padPh').textContent=t.padPh; $('clrBtn').textContent=t.clr; $('doneBtn').textContent=t.done;
+  $('doneMsg').textContent=t.doneMsg; $('codeHint').textContent=t.codeHint; $('copyBtn').textContent=t.copy; $('smsBtn').textContent=t.sms; $('againBtn').textContent=t.again;
+  $('err').classList.add('hide');
+}
+/* signature pad */
+const cv=$('pad'); const ctx=cv.getContext('2d'); let drawing=false,last=null,moves=0;
+function pos(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height)}; }
+function clearPad(){ ctx.clearRect(0,0,cv.width,cv.height); sigData=null; moves=0; $('padPh').style.display=''; $('codeCard').classList.add('hide'); }
+cv.addEventListener('pointerdown',e=>{ e.preventDefault(); drawing=true; moves=1; try{ cv.setPointerCapture(e.pointerId); }catch(_){} last=pos(e); ctx.lineWidth=3.6; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0f172a'; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(last.x+0.2,last.y); ctx.stroke(); $('padPh').style.display='none'; });
+cv.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; moves++; });
+function end(){ if(!drawing) return; drawing=false; }
+cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+$('clrBtn').addEventListener('click',function(){ clearPad(); });
+function compress(){
+  const w=480, h=150; const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(cv,0,0,w,h);
+  return c.toDataURL('image/jpeg',0.6);
+}
+$('doneBtn').addEventListener('click',function(){
+  if(moves<2){ $('err').textContent=T[lang].err; $('err').classList.remove('hide'); return; }
+  sigData=compress();
+  const body={v:1, no:payload.no||'', name:payload.name||'', sig:sigData, ts:new Date().toISOString()};
+  const code=b64uEncode(JSON.stringify(body));
+  $('codeOut').value=code;
+  $('codeCard').classList.remove('hide');
+  const ph=String(payload.phone||'').replace(/[^0-9+]/g,'');
+  const sms=$('smsBtn'); sms.href='sms:'+ph+'?body='+encodeURIComponent(code);
+  if(!ph) sms.classList.add('hide'); else sms.classList.remove('hide');
+  try{ $('codeCard').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+});
+$('copyBtn').addEventListener('click',async function(){
+  const ta=$('codeOut'); const text=ta.value; let ok=false;
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); ok=true; } }catch(e){}
+  if(!ok){ try{ ta.select(); document.execCommand('copy'); ok=true; }catch(e){} }
+  $('copyBtn').textContent=ok?T[lang].copied:T[lang].copy;
+  setTimeout(function(){ $('copyBtn').textContent=T[lang].copy; },2200);
+});
+$('againBtn').addEventListener('click',function(){ clearPad(); });
+$('btnKo').addEventListener('click',function(){ lang='ko'; render(); });
+$('btnEn').addEventListener('click',function(){ lang='en'; render(); });
+/* boot */
+(function(){
+  try{
+    const h=String(location.hash||'');
+    const m=h.match(/[#&]d=([A-Za-z0-9\-_]+)/);
+    if(m){ payload=JSON.parse(b64uDecode(m[1])); }
+  }catch(e){ payload=null; }
+  lang=pickLang();
+  render();
+})();
+})();
+</script>
+</body>
+</html>
