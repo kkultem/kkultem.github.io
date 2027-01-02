@@ -28,7 +28,7 @@
     carcare: { save: ['intake-save', 'refund-save', 'warranty-issue-save', 'cust-save', 'cust-memo-save', 'pass-save', 'settings-save'], del: ['settings-logo-del'] },
     dojo: { save: ['member-save', 'member-save-print', 'promo-save', 'exam-save', 'goods-save', 'settings-save'], add: ['bill-add', 'hold-add'], del: ['set-logo-clear'] },
     field: { save: ['draft-save', 'approval-save', 'extra-save', 'refund-save', 'contract-save', 'cust-save', 'cust-save-new', 'machine-save', 'machine-save-new', 'settings-save'], del: ['job-photo-del', 'settings-logo-del'] },
-    fitness: { save: ['cls-save', 'member-save', 'pass-save', 'ref-save', 'hold-save', 'transfer-save', 'bodycomp-save', 'consent-save', 'settings-save'], add: ['cls-add-booking', 'cls-add-wait'] },
+    fitness: { save: ['member-save', 'pass-save', 'hold-save', 'transfer-save', 'upgrade-save', 'passuse-save', 'session-save', 'inbody-save', 'locker-save', 'locker-return', 'trainer-save', 'settings-save', 'refund-apply'], del: ['settings-logo-del'], wipe: ['sample-load'] },
     flower: { save: ['ord-save', 'ref-save', 'cust-save', 'cost-save', 'settings-save'], add: ['loss-add'], del: ['loss-del'] },
     hair: { save: ['appt-save', 'designer-save', 'cust-save', 'chart-save', 'chart-save-consent', 'chart-save-receipt', 'pass-save', 'passuse-save', 'passtopup-save', 'settle-save', 'settings-save'], wipe: ['sample-load'] },
     laundry: { save: ['intake-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], del: ['settings-logo-del'] },
