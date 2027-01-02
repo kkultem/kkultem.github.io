@@ -917,6 +917,16 @@
     .lc-notify-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--indigo-600); background: #fff; color: var(--indigo); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .lc-notify-btn:hover { background: var(--indigo-50); }
     .lc-notify-btn.is-on { border-color: #BBF7D0; background: #F0FDF4; color: #15803D; cursor: default; }
+    /* 상담 이어보기 링크 복사 · 인앱 브라우저(카톡 등) 알림 안내 */
+    .lc-cont { display: flex; justify-content: flex-end; padding: 6px 12px 0; background: #FAFBFD; flex: none; }
+    .lc-cont-btn { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--indigo); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .lc-cont-btn:hover { background: var(--indigo-50); }
+    .lc-inapp { margin-top: 8px; padding: 9px 11px; border: 1px solid #DDE2FF; border-radius: 12px; background: #fff; }
+    .lc-inapp-tx { margin: 0; font-size: 12px; line-height: 1.55; font-weight: 700; color: #2B2A72; }
+    .lc-inapp-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .lc-inapp-btn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--indigo-600); background: var(--indigo); color: #fff; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .lc-inapp-btn.ghost { background: #fff; color: var(--indigo); }
+    .lc-inapp-tip { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; font-weight: 600; color: #5A5E8A; }
     @media (max-width: 440px) {
       .lc-top { gap: 6px; }
       .lc-top .lc-back span { display: none; }
@@ -2877,7 +2887,16 @@
         'lc.notifyTitle': 'KKULTEM Studio · 새 답변', 'lc.notifyPhoto': '사진을 보냈어요.',
         'lc.titleBlink': '({n}) 새 답변이 도착했습니다',
         'lc.notifyDenied': '브라우저 설정에서 알림을 허용해 주세요.', 'lc.notifyOnToast': '답변이 오면 알림으로 알려 드려요.',
-        'lc.notifyUnsupported': '이 브라우저는 화면 알림을 지원하지 않아요. 창을 열어 두시면 답변을 바로 볼 수 있어요.'
+        'lc.notifyUnsupported': '이 브라우저는 화면 알림을 지원하지 않아요. 창을 열어 두시면 답변을 바로 볼 수 있어요.',
+        'lc.copyLink': '상담 이어보기 링크 복사',
+        'lc.copyLinkDone': '상담 이어보기 링크를 복사했어요. 다른 브라우저 주소창에 붙여넣어 여세요.',
+        'lc.copyLinkFail': '링크를 복사하지 못했어요. 아래 주소를 길게 눌러 복사해 주세요.',
+        'lc.copyLinkPrompt': '상담 이어보기 링크 — 길게 눌러 복사해 주세요.',
+        'lc.extOpen': '외부 브라우저로 열기',
+        'lc.extOpenFallback': '외부 브라우저가 열리지 않으면 방금 복사한 링크를 Chrome 주소창에 붙여넣어 주세요.',
+        'lc.inappLead': '이 브라우저에서는 답변 알림을 켤 수 없어요. Chrome·Safari로 옮기면 이 상담 그대로 알림을 받을 수 있어요.',
+        'lc.inappTip': '또는 우측 메뉴(⋮ / ···) → 다른 브라우저로 열기 후 알림을 켜세요.',
+        'lc.restoreExpired': '상담 이어보기 링크가 만료됐어요. 새 상담을 시작해 주세요.'
       },
       en: {
         'skip': 'Skip to content',
@@ -3146,7 +3165,16 @@
         'lc.notifyTitle': 'KKULTEM Studio · New reply', 'lc.notifyPhoto': 'Sent a photo.',
         'lc.titleBlink': '({n}) New reply has arrived',
         'lc.notifyDenied': 'Please allow notifications in your browser settings.', 'lc.notifyOnToast': "We'll alert you when we reply.",
-        'lc.notifyUnsupported': 'This browser does not support notifications. Keep this tab open to see our reply right away.'
+        'lc.notifyUnsupported': 'This browser does not support notifications. Keep this tab open to see our reply right away.',
+        'lc.copyLink': 'Copy continue-chat link',
+        'lc.copyLinkDone': 'Continue-chat link copied. Paste it into another browser’s address bar to open this chat.',
+        'lc.copyLinkFail': 'Could not copy the link. Long-press the address below to copy it.',
+        'lc.copyLinkPrompt': 'Continue-chat link — long-press to copy.',
+        'lc.extOpen': 'Open in browser',
+        'lc.extOpenFallback': 'If no browser opened, paste the copied link into Chrome’s address bar.',
+        'lc.inappLead': 'Reply alerts cannot be turned on in this browser. Open this chat in Chrome or Safari to keep your conversation and get alerts.',
+        'lc.inappTip': 'Or tap the ⋮ / ··· menu → Open in browser, then turn on alerts.',
+        'lc.restoreExpired': 'This chat link has expired. Please start a new chat.'
       }
     };
 
@@ -5700,6 +5728,9 @@
     var lcTitleTimer = null;
     var lcTitleFlip = false;
     var lcAudioCtx = null;
+    var lcGuideOpen = false; /* 인앱 브라우저(카톡 등) 알림 안내 패널 펼침 */
+    var lcRestoredFromUrl = false; /* ?chatRoom= 링크로 새로 들어온 방 — 첫 조회가 403·404면 깔끔하게 비운다 */
+    var lcPendingRoomId = ''; /* ?chatRoom=방번호만 온 경우 — 로그인 회원 이전 상담 목록에서 이어 열기 */
     var lcHistory = { list: [], loaded: false, loading: false, at: 0, open: false };
     var LC_DRAFT_SEL = { name: '[data-lc-name]', contact: '[data-lc-contact]', first: '[data-lc-first]', input: '[data-lc-input]' };
 
@@ -5719,6 +5750,25 @@
         if (lcConv) localStorage.setItem(LC_KEY, JSON.stringify({ roomId: lcConv.roomId, token: lcConv.token, at: Date.now() }));
         else localStorage.removeItem(LC_KEY);
       } catch (e) {}
+    }
+
+    /* ---------- ?chatRoom=방번호.열쇠 — 인앱 브라우저에서 외부 브라우저로 옮겨도 상담이 끊기지 않게 ----------
+     * 링크를 읽자마자 주소창에서 지운다(방 열쇠를 주소창·기록에 남기지 않음).
+     * 열쇠는 서버가 방의 해시와 대조하므로 다른 사람 방·틀린 열쇠는 403 으로 막힌다(기존 chat-messages 규칙 그대로). */
+    function lcTakeChatRoomFromUrl() {
+      var out = null;
+      try {
+        var u = new URL(location.href);
+        var raw = u.searchParams.get('chatRoom');
+        if (raw === null) return null;
+        raw = String(raw).trim().slice(0, 100);
+        var m = /^([a-z0-9_]{8,40})(?:[.:~]([0-9a-fA-F]{32}))?$/.exec(raw);
+        if (m) out = { roomId: m[1], token: m[2] ? m[2].toLowerCase() : '' };
+        u.searchParams.delete('chatRoom');
+        var clean = u.pathname + (u.search ? u.search : '') + (u.hash || '');
+        try { history.replaceState(history.state, '', clean); } catch (e1) { history.replaceState(null, '', clean); }
+      } catch (e) { return null; }
+      return out;
     }
 
     /* ---------- 마지막 대화 캐시 (localStorage) ---------- */
@@ -5948,6 +5998,7 @@
           lcHistory.loaded = true;
           lcHistory.at = Date.now();
           lcRenderAll();
+          lcTryPendingRoom();
         } else if (r.status === 401) {
           lcHistory.list = [];
           lcHistory.loaded = false;
@@ -5959,6 +6010,21 @@
 
     function lcHistoryStaleCheck() {
       if (auth && auth.member && auth.token && (!lcHistory.loaded || Date.now() - lcHistory.at > 15000)) lcHistoryLoad(true);
+    }
+
+    /* ?chatRoom=방번호만으로 들어온 경우 — 로그인 회원이면 이전 상담 목록(본인 방 · 토큰 포함)에서 찾아 이어 연다 */
+    function lcTryPendingRoom() {
+      if (!lcPendingRoomId) return;
+      if (!auth || !auth.member || !auth.token || !lcHistory.loaded) return;
+      var id = lcPendingRoomId;
+      lcPendingRoomId = '';
+      for (var i = 0; i < lcHistory.list.length; i++) {
+        if (lcHistory.list[i].id === id) {
+          lcOpenHistoryRoom(id);
+          try { if (!chatOpen) openChat(); } catch (e) {}
+          return;
+        }
+      }
     }
 
     function lcHistItemHtml(it) {
@@ -6018,6 +6084,7 @@
       lcRoomStatus = it.status === 'closed' ? 'closed' : 'open';
       lcRoomUserType = it.userType ? String(it.userType) : 'visitor';
       lcRoomGone = false;
+      lcGuideOpen = false;
       lcResetNotifyState();
       lcAttCache = {};
       lcPick = null;
@@ -6084,6 +6151,7 @@
           '</form>' +
         '</div>' +
         '<div class="lc-thread" data-lc-thread hidden>' +
+          '<div class="lc-cont" data-lc-cont><button type="button" class="lc-cont-btn" data-lc-copy-link><span aria-hidden="true">🔗</span> <span data-i18n="lc.copyLink">상담 이어보기 링크 복사</span></button></div>' +
           '<div class="lc-msgs" data-lc-msgs aria-live="polite"></div>' +
           '<div class="lc-closed" data-lc-closed hidden><span data-i18n="lc.closedNote">상담이 종료됐어요. 새 상담으로 다시 시작할 수 있어요.</span><button type="button" class="lc-mini primary" data-lc-new data-i18n="lc.newOk">새 상담 시작</button></div>' +
           '<form class="lc-send-form" data-lc-send-form autocomplete="off" novalidate>' +
@@ -6140,11 +6208,120 @@
       } catch (e) { return 'unsupported'; }
     }
 
+    /* 인앱 브라우저(카톡·네이버·인스타·페북·라인·다음 등) — UA 로 판별 */
+    function lcInAppBrowser() {
+      var ua = String(navigator.userAgent || '');
+      if (/KAKAOTALK/i.test(ua)) return 'kakaotalk';
+      if (/NAVER\(inapp/i.test(ua)) return 'naver';
+      if (/Instagram/i.test(ua)) return 'instagram';
+      if (/FBAN|FBAV|FB_IAB|FB4A/i.test(ua)) return 'facebook';
+      if (/(^|[^A-Za-z])Line\//i.test(ua)) return 'line';
+      if (/DaumApps/i.test(ua)) return 'daum';
+      if (/;\s*wv\)/i.test(ua)) return 'webview';
+      return '';
+    }
+
+    function lcIsAndroid() { return /Android/i.test(String(navigator.userAgent || '')); }
+
+    /* 답변 알림을 켤 수 없는 환경 — 인앱 브라우저이거나 Notification API 가 없다 */
+    function lcNotifyBlocked() {
+      return Boolean(lcInAppBrowser()) || lcNotifyPerm() === 'unsupported';
+    }
+
+    /* 상담 이어보기 링크 — 방 번호와 방 열쇠를 함께 담는다(서버가 열쇠를 대조). EN 이면 lang=en 유지 */
+    function lcContinueUrl() {
+      if (!lcConv) return '';
+      var q = 'chatRoom=' + encodeURIComponent(lcConv.roomId + '.' + lcConv.token);
+      if (currentLang === 'en') q += '&lang=en';
+      return location.origin + location.pathname + '?' + q;
+    }
+
+    function lcCopyText(text) {
+      return new Promise(function (resolve) {
+        function legacy() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+            document.body.appendChild(ta);
+            try { ta.focus(); ta.select(); } catch (e1) {}
+            try { if (ta.setSelectionRange) ta.setSelectionRange(0, text.length); } catch (e2) {}
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e3) { ok = false; }
+            if (ta.parentNode) ta.parentNode.removeChild(ta);
+            resolve(Boolean(ok));
+          } catch (e) { resolve(false); }
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { resolve(true); }, legacy);
+            return;
+          }
+        } catch (e) {}
+        legacy();
+      });
+    }
+
+    function lcCopyContinueLink() {
+      var url = lcContinueUrl();
+      if (!url) return;
+      lcCopyText(url).then(function (ok) {
+        if (ok) { showToast(t('lc.copyLinkDone')); return; }
+        showToast(t('lc.copyLinkFail'));
+        try { window.prompt(t('lc.copyLinkPrompt'), url); } catch (e) {}
+      });
+    }
+
+    /* Android — Chrome 으로 이 링크를 바로 연다. 열리지 않으면 링크를 복사해 붙여넣기 안내(막다른 길 없음) */
+    function lcOpenExternalBrowser() {
+      var url = lcContinueUrl();
+      if (!url) return;
+      var u;
+      try { u = new URL(url); } catch (e) { lcCopyContinueLink(); return; }
+      var intent = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;end';
+      var left = false;
+      var onVis = function () { if (document.hidden) left = true; };
+      document.addEventListener('visibilitychange', onVis);
+      try { location.href = intent; } catch (e1) {}
+      window.setTimeout(function () {
+        try { document.removeEventListener('visibilitychange', onVis); } catch (e2) {}
+        if (left || document.hidden) return;
+        lcCopyText(url).then(function (ok) {
+          showToast(t(ok ? 'lc.extOpenFallback' : 'lc.copyLinkFail'));
+        });
+      }, 1500);
+    }
+
+    function lcScrollGuideIntoView() {
+      window.setTimeout(function () {
+        for (var i = 0; i < lcMounts.length; i++) {
+          var m = lcMounts[i];
+          if (!lcMountVisible(m)) continue;
+          var g = m.root.querySelector('[data-lc-inapp]');
+          if (g && g.scrollIntoView) { try { g.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+          return;
+        }
+      }, 30);
+    }
+
     function lcAckHtml() {
       var perm = lcNotifyPerm();
-      var btn = perm === 'granted'
+      var blocked = lcNotifyBlocked();
+      var btn = (perm === 'granted' && !blocked)
         ? '<span class="lc-notify-btn is-on" data-lc-notify-on="1"><span aria-hidden="true">🔔</span> ' + escHtml(t('lc.ackNotifyOn')) + '</span>'
         : '<button type="button" class="lc-notify-btn" data-lc-notify><span aria-hidden="true">🔔</span> ' + escHtml(t('lc.ackNotifyBtn')) + '</button>';
+      var guide = '';
+      if (lcGuideOpen && blocked && lcConv) {
+        var btns = '';
+        if (lcInAppBrowser() && lcIsAndroid()) btns += '<button type="button" class="lc-inapp-btn" data-lc-ext-open>' + escHtml(t('lc.extOpen')) + '</button>';
+        btns += '<button type="button" class="lc-inapp-btn ghost" data-lc-copy-link>' + escHtml(t('lc.copyLink')) + '</button>';
+        guide = '<div class="lc-inapp" data-lc-inapp>' +
+          '<p class="lc-inapp-tx">' + escHtml(t('lc.inappLead')) + '</p>' +
+          '<div class="lc-inapp-btns">' + btns + '</div>' +
+          '<p class="lc-inapp-tip">' + escHtml(t('lc.inappTip')) + '</p>' +
+        '</div>';
+      }
       return '<div class="msg bot lc-ack" data-lc-ack="1">' +
         '<span class="who" aria-hidden="true">K</span>' +
         '<div class="lc-body">' +
@@ -6154,15 +6331,21 @@
             '<div class="lc-ack-p">' + escHtml(t('lc.ackL2')) + '</div>' +
             '<div class="lc-ack-p">' + escHtml(t('lc.ackL3')) + '</div>' +
           '</div>' +
-          btn +
+          btn + guide +
         '</div>' +
       '</div>';
     }
 
     function lcEnableAlerts() {
       var perm = lcNotifyPerm();
-      if (perm === 'granted') { lcRenderAll(); return; }
-      if (perm === 'unsupported') { showToast(t('lc.notifyUnsupported')); return; }
+      if (perm === 'granted' && !lcNotifyBlocked()) { lcRenderAll(); return; }
+      if (lcNotifyBlocked()) {
+        /* 인앱 브라우저(카톡 등)·알림 미지원 — 막다른 토스트 대신 바로 옮길 수 있는 안내+버튼을 펼친다 */
+        lcGuideOpen = true;
+        lcRenderAll();
+        lcScrollGuideIntoView();
+        return;
+      }
       if (perm === 'denied') { showToast(t('lc.notifyDenied')); return; }
       var fired = false;
       var done = function (res) {
@@ -6446,6 +6629,7 @@
       lcRoomStatus = room.status === 'closed' ? 'closed' : 'open';
       if (room.userType) lcRoomUserType = String(room.userType);
       lcRoomGone = false;
+      lcRestoredFromUrl = false;
       lcSaveMsgs();
       lcHistoryTouch();
       lcDetectTeamReplies();
@@ -6484,7 +6668,20 @@
           lcRenderAll();
           return;
         }
-        if (r.status === 403 || r.status === 404) { lcMarkRoomGone(); return; }
+        if (r.status === 403 || r.status === 404) {
+          if (lcRestoredFromUrl) {
+            /* 링크로 새로 들어온 방이 서버에서 열리지 않음(틀린 열쇠·만료) — 빈 껍데기를 남기지 않고 첫 상담 폼으로 */
+            lcRestoredFromUrl = false;
+            lcConv = null;
+            lcMessages = [];
+            lcSaveConv();
+            lcDropMsgsCache();
+            lcRenderAll();
+            showToast(t('lc.restoreExpired'));
+            return;
+          }
+          lcMarkRoomGone(); return;
+        }
         if (!silent) lcSetAllStatus(t('lc.errNet'));
       }).catch(function () {
         if (!silent) lcSetAllStatus(t('lc.errNet'));
@@ -6678,6 +6875,7 @@
       lcPick = null;
       lcAttCache = {};
       lcRoomGone = false;
+      lcGuideOpen = false;
       lcHistory.open = false;
       lcResetNotifyState();
       lcSaveConv();
@@ -6739,9 +6937,11 @@
       var fileInput = root.querySelector('[data-lc-file]');
       if (fileInput) fileInput.addEventListener('change', function () { lcHandleFiles(m, fileInput); });
       root.addEventListener('click', function (e) {
-        var btn = e.target.closest ? e.target.closest('[data-lc-new], [data-lc-new-ok], [data-lc-new-cancel], [data-lc-back], [data-lc-pend-remove], [data-lc-ut-pick], [data-lc-history], [data-lc-hist-close], [data-lc-hist-open], [data-lc-notify]') : null;
+        var btn = e.target.closest ? e.target.closest('[data-lc-new], [data-lc-new-ok], [data-lc-new-cancel], [data-lc-back], [data-lc-pend-remove], [data-lc-ut-pick], [data-lc-history], [data-lc-hist-close], [data-lc-hist-open], [data-lc-notify], [data-lc-copy-link], [data-lc-ext-open]') : null;
         if (!btn) return;
         if (btn.hasAttribute('data-lc-notify')) { lcEnableAlerts(); return; }
+        if (btn.hasAttribute('data-lc-copy-link')) { lcCopyContinueLink(); return; }
+        if (btn.hasAttribute('data-lc-ext-open')) { lcOpenExternalBrowser(); return; }
         if (btn.hasAttribute('data-lc-ut-pick')) {
           lcPick = btn.getAttribute('data-lc-ut-pick') === 'member' ? 'member' : 'visitor';
           lcSyncAuth();
@@ -6772,8 +6972,24 @@
     }
 
     function initLiveChat() {
+      /* ?chatRoom=방번호.열쇠 — 카톡 등 인앱 브라우저에서 외부 브라우저로 넘어올 때 이 상담을 그대로 이어 연다 */
+      var fromUrl = lcTakeChatRoomFromUrl();
+      var restoredFromUrl = false;
       lcConv = lcLoadConv();
       lcLoadDraft();
+      if (fromUrl) {
+        if (fromUrl.token) {
+          /* 열쇠는 서버가 방 해시와 대조한다 — 틀린 열쇠·남의 방은 403, 그때는 아래 lcRefresh 가 깔끔히 비운다 */
+          lcConv = { roomId: fromUrl.roomId, token: fromUrl.token };
+          lcSaveConv();
+          restoredFromUrl = true;
+          lcRestoredFromUrl = true;
+        } else if (lcConv && lcConv.roomId === fromUrl.roomId) {
+          restoredFromUrl = true; /* 같은 브라우저 — 저장된 열쇠로 그 방을 바로 연다 */
+        } else {
+          lcPendingRoomId = fromUrl.roomId; /* 로그인 회원이면 이전 상담 목록(my-chats)에서 이어 연다 */
+        }
+      }
       if (lcConv) {
         /* 진행 중인 상담방이 있으면 새로고침·재방문 후에도 바로 대화 화면으로 — 캐시된 메시지로 즉시 그림 */
         var cached = lcLoadMsgs(lcConv.roomId);
@@ -6793,6 +7009,10 @@
       lcApplyModeDom();
       lcRenderAll();
       if (lcConv) lcRefresh(true);
+      if (restoredFromUrl) {
+        /* 링크로 들어오면 상담창을 바로 펼쳐 대화 화면을 보여준다 */
+        window.setTimeout(function () { try { if (lcConv && !chatOpen) openChat(); } catch (e) {} }, 0);
+      }
       window.setInterval(lcPollTick, LC_POLL_MS);
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) return;
