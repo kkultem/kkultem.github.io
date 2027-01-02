@@ -1851,17 +1851,11 @@
                   <label for="cbFeature" data-i18n="sup.cbFeature">원하는 기능</label>
                   <textarea class="textarea" id="cbFeature" name="feature" maxlength="2000" placeholder="어떤 업무를 어떻게 처리하고 싶은지 편하게 적어 주세요." data-i18n-placeholder="sup.cbFeatureP"></textarea>
                 </div>
-                <div class="fb-row">
-                  <div class="field">
-                    <label for="cbContact" data-i18n="sup.cbContact">연락처</label>
-                    <input class="input" type="text" id="cbContact" name="contact" maxlength="120" autocomplete="tel" placeholder="전화번호 · 카카오톡 ID 등" data-i18n-placeholder="sup.cbContactP">
-                  </div>
-                  <div class="field">
-                    <label for="cbEmail" data-i18n="sup.cbEmail">이메일</label>
-                    <input class="input" type="email" id="cbEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com">
-                  </div>
+                <div class="field">
+                  <label for="cbEmail" data-i18n="sup.cbEmail">이메일 (필수)</label>
+                  <input class="input" type="email" id="cbEmail" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="example@email.com" required aria-required="true">
                 </div>
-                <p class="fb-hint" data-i18n="sup.cbReachHint">연락처 또는 이메일 중 하나는 꼭 적어 주세요 — 답장드릴 곳이 필요해요.</p>
+                <p class="fb-hint" data-i18n="sup.cbReachHint">이메일로 답변을 보내 드립니다. (전화번호 입력 없이 편하게 남기세요.)</p>
                 <div class="fb-row">
                   <div class="field">
                     <label for="cbName" data-i18n="sup.cbName">이름 · 상호 (선택)</label>
@@ -2525,8 +2519,8 @@
         'sup.customPolicy': '신규 맞춤 제작도, 쓰고 있는 앱의 기능 수정 요청도 여기 한 곳에서 접수돼요. 고객님 상황에 맞게 바로 맞춰드립니다.',
         'sup.prepayNote': '신규 맞춤 제작·전용 기능 추가는 첫 달 이용료 선결제 확인 후 착수됩니다. (먼저 요청 내용을 남겨 주시면 범위와 일정을 안내해 드립니다.)',
         'sup.cbIndustry': '업종', 'sup.cbIndustryP': '예) 철물점 · 정육점 · 키즈카페', 'sup.cbFeature': '원하는 기능', 'sup.cbFeatureP': '어떤 업무를 어떻게 처리하고 싶은지 편하게 적어 주세요.',
-        'sup.cbContact': '연락처', 'sup.cbContactP': '전화번호 · 카카오톡 ID 등', 'sup.cbEmail': '이메일', 'sup.cbReachHint': '연락처 또는 이메일 중 하나는 꼭 적어 주세요 — 답장드릴 곳이 필요해요.', 'sup.cbName': '이름 · 상호 (선택)', 'sup.cbNameP': '예) 홍길동 · ○○철물점', 'sup.cbMemo': '메모 (선택)',
-        'sup.cbSubmit': '맞춤 제작 의뢰 보내기', 'sup.cbPrivacy': '제작 상담·회신 목적으로만 사용합니다.', 'sup.cbErrIndustry': '업종을 적어 주세요.', 'sup.cbErrFeature': '원하는 기능을 두 글자 이상 적어 주세요.', 'sup.cbErrReach': '연락처 또는 이메일 중 하나는 꼭 적어 주세요.',
+        'sup.cbEmail': '이메일 (필수)', 'sup.cbReachHint': '이메일로 답변을 보내 드립니다. (전화번호 입력 없이 편하게 남기세요.)', 'sup.cbName': '이름 · 상호 (선택)', 'sup.cbNameP': '예) 홍길동 · ○○철물점', 'sup.cbMemo': '메모 (선택)',
+        'sup.cbSubmit': '맞춤 제작 의뢰 보내기', 'sup.cbPrivacy': '제작 상담·회신 목적으로만 사용합니다.', 'sup.cbErrIndustry': '업종을 적어 주세요.', 'sup.cbErrFeature': '원하는 기능을 두 글자 이상 적어 주세요.', 'sup.cbErrEmailReq': '답장드릴 이메일 주소를 입력해 주세요.',
         'sup.cbSuccessT': '맞춤 제작 의뢰가 접수됐어요!', 'sup.cbSuccessD': '확인 후 범위·일정을 안내드려요. 첫 달 선결제 확인 후 착수.',
         'sup.ticket': '접수번호', 'sup.again': '하나 더 남기기',
         'sup.customUnder': '공통 개선 무료 업데이트 · 큰 맞춤 개발은 사전 협의 · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
@@ -2811,8 +2805,8 @@
         'sup.customPolicy': "New custom builds and edits to your current app — send both here in one place. We tailor it to fit your shop.",
         'sup.prepayNote': "New custom builds and dedicated features begin after the first month's subscription is prepaid. (Send your request first and we will confirm scope and timeline.)",
         'sup.cbIndustry': 'Industry', 'sup.cbIndustryP': 'e.g. Hardware store · Butcher shop · Kids café', 'sup.cbFeature': 'What you need', 'sup.cbFeatureP': 'Tell us the job you want handled and how.',
-        'sup.cbContact': 'Phone / KakaoTalk', 'sup.cbContactP': 'Phone number or KakaoTalk ID', 'sup.cbEmail': 'Email', 'sup.cbReachHint': 'Please leave a phone/KakaoTalk ID or an email — we need somewhere to reply.', 'sup.cbName': 'Name / Shop (optional)', 'sup.cbNameP': 'e.g. Jane Doe · ○○ Hardware', 'sup.cbMemo': 'Memo (optional)',
-        'sup.cbSubmit': 'Send custom build request', 'sup.cbPrivacy': 'Used only to reply about your build.', 'sup.cbErrIndustry': 'Please enter your industry.', 'sup.cbErrFeature': 'Please describe what you need (at least two characters).', 'sup.cbErrReach': 'Please leave a phone/KakaoTalk ID or an email so we can reply.',
+        'sup.cbEmail': 'Email (required)', 'sup.cbReachHint': 'We will reply to your email. No phone number needed.', 'sup.cbName': 'Name / Shop (optional)', 'sup.cbNameP': 'e.g. Jane Doe · ○○ Hardware', 'sup.cbMemo': 'Memo (optional)',
+        'sup.cbSubmit': 'Send custom build request', 'sup.cbPrivacy': 'Used only to reply about your build.', 'sup.cbErrIndustry': 'Please enter your industry.', 'sup.cbErrFeature': 'Please describe what you need (at least two characters).', 'sup.cbErrEmailReq': 'Please enter the email address we should reply to.',
         'sup.cbSuccessT': 'Request received!', 'sup.cbSuccessD': 'We will confirm scope and timeline. Work starts once the first month is prepaid.',
         'sup.ticket': 'Ticket no.', 'sup.again': 'Send another',
         'sup.customUnder': 'Shared improvements are free updates · Large builds quoted in advance · <a href="mailto:kkultem.studio@gmail.com">kkultem.studio@gmail.com</a>',
@@ -3449,7 +3443,7 @@
         if (cbSubmitting) return;
         var industry = ($('cbIndustry') && $('cbIndustry').value.trim()) || '';
         var feature = ($('cbFeature') && $('cbFeature').value.trim()) || '';
-        var contact = ($('cbContact') && $('cbContact').value.trim()) || '';
+        var contact = ''; /* 연락처 칸 제거 — 이메일 단독 접수 */
         var email = ($('cbEmail') && $('cbEmail').value.trim()) || '';
         var name = ($('cbName') && $('cbName').value.trim()) || '';
         var memo = ($('cbMemo') && $('cbMemo').value.trim()) || '';
@@ -3458,7 +3452,7 @@
         var attachments = attPayload('cb');
         if (!industry) { setStatus('cbStatus', t('sup.cbErrIndustry'), 'err'); try { $('cbIndustry').focus(); } catch (e2) {} return; }
         if (feature.length < 2) { setStatus('cbStatus', t('sup.cbErrFeature'), 'err'); try { $('cbFeature').focus(); } catch (e2) {} return; }
-        if (!contact && !email) { setStatus('cbStatus', t('sup.cbErrReach'), 'err'); try { $('cbContact').focus(); } catch (e2) {} return; }
+        if (!email) { setStatus('cbStatus', t('sup.cbErrEmailReq'), 'err'); try { $('cbEmail').focus(); } catch (e2) {} return; }
         if (!validEmail(email)) { setStatus('cbStatus', t('sup.feErrEmail'), 'err'); try { $('cbEmail').focus(); } catch (e2) {} return; }
         cbSubmitting = true;
         var btn = $('cbSubmit');
