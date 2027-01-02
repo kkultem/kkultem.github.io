@@ -30,7 +30,7 @@
     field: { save: ['draft-save', 'approval-save', 'extra-save', 'refund-save', 'contract-save', 'cust-save', 'cust-save-new', 'machine-save', 'machine-save-new', 'settings-save'], del: ['job-photo-del', 'settings-logo-del'] },
     fitness: { save: ['cls-save', 'member-save', 'pass-save', 'ref-save', 'hold-save', 'transfer-save', 'bodycomp-save', 'consent-save', 'settings-save'], add: ['cls-add-booking', 'cls-add-wait'] },
     flower: { save: ['ord-save', 'ref-save', 'cust-save', 'cost-save', 'settings-save'], add: ['loss-add'], del: ['loss-del'] },
-    hair: { save: ['appt-save', 'designer-save', 'cust-save', 'chart-save', 'chart-save-consent', 'chart-save-receipt', 'pass-save', 'passuse-save', 'settle-save', 'settings-save'], wipe: ['sample-load'] },
+    hair: { save: ['appt-save', 'designer-save', 'cust-save', 'chart-save', 'chart-save-consent', 'chart-save-receipt', 'pass-save', 'passuse-save', 'passtopup-save', 'settle-save', 'settings-save'], wipe: ['sample-load'] },
     laundry: { save: ['intake-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], del: ['settings-logo-del'] },
     optical: { save: ['jb-save', 'lot-save', 'sup-save', 'settle-save', 'settings-save', 'settle-pull'], del: ['set-logo-clear', 'rx-sig-clear'] },
     pet: { save: ['draft-save', 'refund-save', 'pass-save', 'cust-save', 'cust-save-new', 'settings-save'], add: ['booking-log-note'], del: ['booking-photo-del', 'settings-logo-del'] },
