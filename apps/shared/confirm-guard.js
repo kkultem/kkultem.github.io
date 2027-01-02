@@ -32,7 +32,7 @@
     flower: { save: ['ord-save', 'ref-save', 'cust-save', 'cost-save', 'settings-save'], add: ['loss-add'], del: ['loss-del'] },
     hair: { save: ['appt-save', 'designer-save', 'cust-save', 'chart-save', 'chart-save-consent', 'chart-save-receipt', 'pass-save', 'passuse-save', 'passtopup-save', 'settle-save', 'settings-save'], wipe: ['sample-load'] },
     laundry: { save: ['intake-save', 'refund-save', 'order-save', 'order-update', 'cust-save', 'cust-memo-save', 'pass-save', 'passtopup-save', 'passuse-save', 'collect-save', 'delivery-save', 'partial-save', 'settings-save', 'pin-save'], del: ['order-del', 'cust-del', 'pass-del', 'delivery-del', 'outbox-del', 'settings-logo-del'], wipe: ['sample-load', 'reset-all'] },
-    optical: { save: ['jb-save', 'lot-save', 'sup-save', 'settle-save', 'settings-save', 'settle-pull'], del: ['set-logo-clear', 'rx-sig-clear'] },
+    optical: { save: ['op-job-save', 'op-cust-save', 'exam-save', 'contact-save', 'as-save', 'op-close-save', 'settings-save'], apply: ['op-pay-save', 'contact-rebuy', 'adapt-done', 'as-done', 'job-revert', 'job-as'], del: ['op-job-del', 'op-job-cancel', 'op-cust-del', 'exam-del', 'contact-del', 'as-del', 'op-close-del', 'outbox-del', 'om-pay-del', 'settings-logo-del'], wipe: ['sample-load', 'optical-reset-all'] },
     pet: { save: ['pet-save', 'booking-save', 'complete-save', 'pass-save', 'passdeduct-save', 'consent-save', 'pay-save', 'log-save', 'settings-save', 'paste-save', 'passrefund-save'], del: ['pet-del', 'booking-del', 'consent-del', 'pass-del', 'settings-logo-del'] },
     photo: { save: ['ord-save', 'ref-save', 'settings-save'] },
     property: { save: ['unit-save', 'unit-save-contract', 'partial-save', 'util-save', 'ticket-save', 'settings-save'], apply: ['alloc-apply'], del: ['chk-photo-del', 'set-logo-clear'] },
@@ -168,7 +168,28 @@
     'job-noshow': { t: ['노쇼 처리 확인', 'Confirm no-show'], m: ['이 예약을 노쇼로 처리할까요?', 'Mark this booking as a no-show?'] },
     'job-cancel': { t: ['취소 처리 확인', 'Cancel booking'], m: ['이 예약을 취소로 처리할까요?', 'Mark this booking as cancelled?'] },
     'photo-del': { t: ['사진 삭제 확인', 'Delete photo'], m: ['이 사진을 삭제할까요? 되돌릴 수 없어요.', 'Delete this photo? This cannot be undone.'] },
-    'outbox-del': { t: ['삭제 확인', 'Confirm delete'], m: ['이 발송 대기 문자를 삭제할까요?', 'Remove this message from the outbox?'] }
+    'outbox-del': { t: ['삭제 확인', 'Confirm delete'], m: ['이 발송 대기 문자를 삭제할까요?', 'Remove this message from the outbox?'] },
+    'op-job-save': { t: ['주문 저장 확인', 'Save order'], m: ['이 주문(도수·프레임·렌즈·금액·수납)을 저장할까요? 같은 고객·같은 날짜 검안 차트에도 함께 저장돼요.', 'Save this order (Rx, frame, lens, price, payment)? It is also saved to the exam chart for the same customer and date.'] },
+    'op-job-del': { t: ['주문 삭제 확인', 'Delete order'], m: ['이 주문을 삭제할까요? 수납 기록도 함께 사라져요. 되돌릴 수 없어요.', 'Delete this order? Its payment records go too. This cannot be undone.'] },
+    'op-job-cancel': { t: ['주문 취소 확인', 'Cancel order'], m: ['이 주문을 취소 처리할까요? 미수금·정산에서 빠지고 검안 차트는 남아요.', 'Mark this order as cancelled? It leaves unpaid/settlement; the exam chart stays.'] },
+    'op-cust-save': { t: ['고객 저장 확인', 'Save customer'], m: ['이 고객 정보(이름·전화·생일·가족)를 저장할까요?', 'Save this customer (name, phone, birthday, family)?'] },
+    'op-cust-del': { t: ['고객 삭제 확인', 'Delete customer'], m: ['이 고객을 삭제할까요? 콘택트 기록도 함께 사라져요. 되돌릴 수 없어요.', 'Delete this customer? Contact lens records go too. This cannot be undone.'] },
+    'exam-save': { t: ['검안 저장 확인', 'Save exam'], m: ['이 검안(OD/OS 도수·메모)을 저장할까요? 이전 검안과의 변화량이 자동으로 비교돼요.', 'Save this exam (OD/OS Rx and notes)? It is compared with the previous exam automatically.'] },
+    'exam-del': { t: ['검안 삭제 확인', 'Delete exam'], m: ['이 검안 기록을 삭제할까요? 되돌릴 수 없어요.', 'Delete this exam record? This cannot be undone.'] },
+    'contact-save': { t: ['콘택트 저장 확인', 'Save contact lens'], m: ['이 콘택트렌즈(도수·주기)를 저장할까요? 소진 예정일과 재구매 D-day가 자동 계산돼요.', 'Save this contact lens (Rx, cycle)? The next due date and refill D-day are calculated automatically.'] },
+    'contact-del': { t: ['콘택트 삭제 확인', 'Delete contact lens'], m: ['이 콘택트렌즈 기록을 삭제할까요? 되돌릴 수 없어요.', 'Delete this contact lens record? This cannot be undone.'] },
+    'contact-rebuy': { t: ['재구매 확인', 'Confirm purchase'], m: ['오늘 재구매로 기록하고 소진 예정일을 다시 시작할까요?', 'Log today\'s purchase and restart the refill cycle?'] },
+    'adapt-done': { t: ['체크 완료 확인', 'Mark checked'], m: ['누진 적응 체크를 완료로 표시할까요? 목록에서 빠져요.', 'Mark this progressive check as done? It leaves the list.'] },
+    'as-save': { t: ['AS 저장 확인', 'Save AS'], m: ['이 AS·피팅 기록을 저장할까요? 보증기간 안이면 무상 AS로 자동 판정돼요.', 'Save this AS record? It is marked free AS automatically when in warranty.'] },
+    'as-done': { t: ['AS 완료 확인', 'Mark AS done'], m: ['이 AS를 완료로 처리할까요? [AS 완료 안내] 문자를 보낼 수 있어요.', 'Mark this AS as done? You can then send the [AS done] text.'] },
+    'as-del': { t: ['AS 삭제 확인', 'Delete AS'], m: ['이 AS 기록을 삭제할까요? 되돌릴 수 없어요.', 'Delete this AS record? This cannot be undone.'] },
+    'job-as': { t: ['AS접수 확인', 'Move to AS'], m: ['이 주문을 AS접수로 옮길까요? AS·보증 탭에서 무상/유상 판정과 기록을 남길 수 있어요.', 'Move this order to AS intake? You can record free/paid AS and details in AS & warranty.'] },
+    'job-revert': { t: ['되돌리기 확인', 'Move back'], m: ['이 주문을 이전 단계로 되돌릴까요?', 'Move this order back one step?'] },
+    'op-pay-save': { t: ['수납 저장 확인', 'Confirm payment'], m: ['입력한 금액을 수납으로 기록할까요? 잔금과 정산에 바로 반영돼요.', 'Record this payment? Balance and settlement update immediately.'] },
+    'op-close-save': { t: ['일마감 저장 확인', 'Confirm daily close'], m: ['이 날짜의 일마감을 저장할까요? 같은 날짜에 저장된 일마감이 있으면 새로 바꿔요.', 'Save the daily close for this date? An existing close for the same date is replaced.'] },
+    'op-close-del': { t: ['일마감 삭제 확인', 'Delete daily close'], m: ['저장된 이 일마감을 삭제할까요? 수납 기록은 그대로 남아요.', 'Delete this saved daily close? Payment records stay.'] },
+    'om-pay-del': { t: ['수납 삭제 확인', 'Remove payment'], m: ['이 수납 기록을 삭제할까요? 저장을 눌러야 반영돼요.', 'Remove this payment? Press save to apply.'] },
+    'optical-reset-all': { t: ['초기화 확인', 'Confirm reset'], m: ['모든 기록을 지우고 빈 안경원으로 시작할까요? 되돌릴 수 없어요.', 'Erase everything and start with an empty shop? This cannot be undone.'] }
   };
 
   /* 앱 코드는 IIFE 안이라 L()을 밖에서 부를 수 없다 → 앱이 render()마다 갱신하는
