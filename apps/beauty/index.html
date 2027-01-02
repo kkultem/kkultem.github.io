@@ -530,62 +530,6 @@ body.modal-open{overflow:hidden}
 </style>
 </head>
 <body>
-<script>
-/* ============================================================
-   ?demo=1 체험 모드 — 샘플 데이터만 메모리에 두고
-   localStorage · 서버(/api) · 문자/전화 링크를 절대 건드리지 않는다
-   ============================================================ */
-(function(){
-  var demo=false;
-  try{ demo=(new URLSearchParams(location.search).get('demo')==='1'); }catch(e){}
-  if(!demo) return;
-  window.__KK_DEMO__=true;
-  try{ document.documentElement.classList.add('kk-demo'); }catch(e){}
-  /* 1) localStorage / sessionStorage 완전 차단 (실사용 데이터 읽기·덮어쓰기 0) */
-  try{
-    var P=window.Storage && window.Storage.prototype;
-    if(P){
-      P.getItem=function(){ return null; };
-      P.setItem=function(){};
-      P.removeItem=function(){};
-      P.clear=function(){};
-      P.key=function(){ return null; };
-      try{ Object.defineProperty(P,'length',{get:function(){ return 0; },configurable:true}); }catch(e){}
-    }
-  }catch(e){}
-  /* 2) /api 호출 완전 차단 */
-  try{
-    var nativeFetch=window.fetch? window.fetch.bind(window) : null;
-    window.fetch=function(input,init){
-      var u=typeof input==='string'? input : ((input&&input.url)||'');
-      if(u.indexOf('/api')!==-1 || u.indexOf('vercel.app')!==-1){
-        return Promise.resolve(new Response(JSON.stringify({ok:false,error:{code:'DEMO_MODE',message:'Demo mode does not call the server.'}}),{status:200,headers:{'Content-Type':'application/json'}}));
-      }
-      return nativeFetch? nativeFetch(input,init) : Promise.reject(new Error('fetch unavailable'));
-    };
-    if(window.XMLHttpRequest){ window.XMLHttpRequest.prototype.send=function(){}; }
-  }catch(e){}
-  /* 3) 문자·전화 링크는 열지 않는다 */
-  document.addEventListener('click', function(e){
-    var a=e.target && e.target.closest ? e.target.closest('a[href^="sms:"],a[href^="tel:"]') : null;
-    if(a) e.preventDefault();
-  }, false);
-  /* 4) 화면 상단 1줄 배지 */
-  try{
-    var css=''
-      +'#kkDemoBar{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 10px;box-sizing:border-box;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.01em;line-height:1;color:#3730a3;background:#eef2ff;border-bottom:1px solid #c7d2fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-      +'#kkDemoBar .kk-en{display:none}'
-      +'html[lang="en"] #kkDemoBar .kk-ko{display:none}'
-      +'html[lang="en"] #kkDemoBar .kk-en{display:inline}'
-      +'html.kk-demo .sticky-top{top:30px}';
-    var st=document.createElement('style'); st.id='kkDemoStyle'; st.textContent=css;
-    document.head.appendChild(st);
-    var bar=document.createElement('div'); bar.id='kkDemoBar'; bar.setAttribute('role','note');
-    bar.innerHTML='<span class="kk-ko">체험 모드 · 샘플 데이터</span><span class="kk-en">Demo mode · Sample data</span>';
-    document.body.insertBefore(bar, document.body.firstChild);
-  }catch(e){}
-})();
-</script>
 <div id="app"></div>
 <div id="modalRoot"></div>
 <div id="toastRoot"></div>
@@ -602,7 +546,6 @@ body.modal-open{overflow:hidden}
    ============================================================ */
 const STORE_KEY='kkultem_beauty_os_v1';
 const LANG_KEY='kkultem_beauty_lang';
-const DEMO_MODE=!!window.__KK_DEMO__; /* ?demo=1 즉시 체험 모드 */
 
 const CATALOG=[
  {key:'gelHand', ko:'젤네일 · 손', en:'Gel nails · hands', price:45000, group:'nail', kind:'nail'},
@@ -765,7 +708,6 @@ function normalizeDB(db){
   return db;
 }
 function loadDB(){
-  if(DEMO_MODE) return null;
   try{
     const raw=localStorage.getItem(STORE_KEY);
     if(raw){ const db=JSON.parse(raw); if(db && Array.isArray(db.bookings)) return normalizeDB(db); }
@@ -773,7 +715,6 @@ function loadDB(){
   return null;
 }
 function save(){
-  if(DEMO_MODE) return true;
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.db)); return true; }
   catch(e){ toast(L('저장 공간이 부족해요. 사진을 줄이거나 백업 후 정리해 주세요.','Storage is full — remove some photos or back up and clean up first.'),'err'); return false; }
 }
@@ -1114,88 +1055,6 @@ function seedDatabase(){
   ];
   return db;
 }
-/* ---------- ?demo=1 체험 모드: 샘플 데이터(메모리 전용) + EN 표기 ---------- */
-const DEMO_EN={
-  "김서연": "Seoyeon Kim",
-  "이지은": "Jieun Lee",
-  "박수빈": "Subin Park",
-  "최하린": "Harin Choi",
-  "정유나": "Yuna Jung",
-  "강민지": "Minji Kang",
-  "조예린": "Yerin Jo",
-  "임세아": "Sea Im",
-  "속눈썹 연장 · 3주 리터치 · C컬 10mm": "Lash extensions · 3-week refill · C curl 10mm",
-  "글루 알레르기 없음": "No glue allergy",
-  "젤네일 아몬드 · 무광 선호": "Gel nails, almond · prefers matte",
-  "속눈썹 펌 6주 주기 · 신규는 패치테스트 먼저": "Lash perm every 6 weeks · patch test first for new clients",
-  "피부 민감 · 진정 관리 선호": "Sensitive skin · prefers calming facials",
-  "아크릴 알레르기 (가려움)": "Acrylic allergy (itching)",
-  "왁싱 정기 · 털 얇음": "Regular waxing · fine hair",
-  "왁스 성분 트러블 없음": "No reaction to wax",
-  "속눈썹 연장 · 노쇼 이력 있음": "Lash extensions · prior no-show",
-  "젤네일 · 디자인 자주 변경": "Gel nails · changes designs often",
-  "피부 민감 · 진료 후 시술": "Sensitive skin · treatment after clinic visit",
-  "없음": "None",
-  "아크릴 알레르기 (손톱)": "Acrylic allergy (nails)",
-  "민감성 · 홍조": "Sensitive · redness-prone",
-  "루루카 Evo (LOT 2611B)": "Luluka Evo (LOT 2611B)",
-  "루루카 Evo (LOT 2610A)": "Luluka Evo (LOT 2610A)",
-  "루루카 Evo": "Luluka Evo",
-  "지난번보다 바깥쪽 1mm 길게": "1mm longer on the outer side than last time",
-  "OPI N233 누드": "OPI N233 Nude",
-  "무광 탑코트": "Matte top coat",
-  "리프트": "Lift",
-  "펌 로션 (미사용)": "Perm lotion (unused)",
-  "신규 — 패치테스트 먼저 확인": "New client — check patch test first",
-  "아줄렌 앰플": "Azulene ampoule",
-  "쿨링": "Cooling",
-  "저자극": "Low irritation",
-  "아크릴 제품 접촉 금지": "No acrylic products",
-  "하드 왁스": "Hard wax",
-  "미지근": "Warm",
-  "버건디 + 골드 라인": "Burgundy + gold line",
-  "다이소 젤 D-12": "Daiso gel D-12",
-  "예약금 입금 대기 — 입금 확인 후 확정": "Awaiting deposit — confirm once received",
-  "히알루론 앰플": "Hyaluronic ampoule",
-  "시술 후 붉어짐 진정 필요": "Redness after treatment — calming needed",
-  "D-12 버건디": "D-12 Burgundy",
-  "다이소 젤": "Daiso gel",
-  "예약 시간 20분 지나 연락 두절 — 노쇼 처리, 예약금 몰수": "No contact 20 min after booking time — marked no-show, deposit forfeited",
-  "병풀 앰플": "Cica ampoule",
-  "당일 오전 취소 — 예약금 몰수": "Cancelled on the morning of — deposit forfeited",
-  "현장 카드 결제 실패 — 추후 입금 약속": "On-site card payment failed — promised to transfer later",
-  "무광 누드": "Matte nude",
-  "젤 제거 중 손톱 손상 — 부분 환불": "Nail damage during gel removal — partial refund",
-  "젤 제거": "Gel removal",
-  "블랙 + 체리 아트": "Black + cherry art",
-  "속눈썹 연장 10회권": "Lash extensions 10-pass",
-  "회원권 발급": "Pass issued",
-  "속눈썹 리터치 1회": "Lash refill ×1",
-  "젤네일 10회권": "Gel nails 10-pass",
-  "젤네일 1회": "Gel nails ×1",
-  "피부관리 금액권": "Facial credit pass",
-  "금액권 충전": "Credit loaded",
-  "피부관리 · 진정 1회": "Facial · calming ×1",
-  "앰플 · 진정 부분 차감": "Ampoule · calming partial use",
-  "속눈썹 펌 5회권": "Lash perm 5-pass",
-  "속눈썹 펌 1회": "Lash perm ×1",
-  "네일 금액권": "Nail credit pass"
-};
-function demoLocalize(v){
-  if(typeof v==='string') return Object.prototype.hasOwnProperty.call(DEMO_EN,v)? DEMO_EN[v] : v;
-  if(Array.isArray(v)) return v.map(demoLocalize);
-  if(v && typeof v==='object'){ const o={}; Object.keys(v).forEach(k=>{ o[k]=demoLocalize(v[k]); }); return o; }
-  return v;
-}
-function demoSeedDB(lang){
-  let db=seedDatabase();
-  return lang==='en'? demoLocalize(db) : db;
-}
-function demoSwitchLang(lang){
-  state.lang=lang;
-  state.db=demoSeedDB(lang);
-}
-
 /* ============================================================
    VIEWS
    ============================================================ */
@@ -2424,9 +2283,9 @@ document.addEventListener('click', async function(e){
   if(el.disabled) return;
 
   switch(act){
-    case 'lang': if(DEMO_MODE){ demoSwitchLang(el.dataset.v); } else { state.lang=el.dataset.v; localStorage.setItem(LANG_KEY,state.lang); } render(); break;
+    case 'lang': state.lang=el.dataset.v; localStorage.setItem(LANG_KEY,state.lang); render(); break;
     case 'guide-open': state.ui.modal={type:'guide'}; renderModal(); break;
-    case 'guide-lang': if(DEMO_MODE){ demoSwitchLang(el.dataset.v); } else { state.lang=el.dataset.v; localStorage.setItem(LANG_KEY,state.lang); } render(); break;
+    case 'guide-lang': state.lang=el.dataset.v; localStorage.setItem(LANG_KEY,state.lang); render(); break;
     case 'guide-jump': { const t=document.getElementById(el.dataset.v); if(t){ t.open=true; t.scrollIntoView({behavior:'smooth',block:'start'}); } break; }
     case 'guide-shot': { const lb=document.getElementById('gLightbox'); const im=document.getElementById('gLbImg'); if(!lb||!im) break; im.src=el.dataset.src; im.alt=el.dataset.cap||''; const cp=document.getElementById('gLbCap'); if(cp) cp.textContent=el.dataset.cap||''; lb.classList.remove('hide'); break; }
     case 'guide-lb-close': { const lb=document.getElementById('gLightbox'); if(lb) lb.classList.add('hide'); break; }
@@ -2507,7 +2366,7 @@ document.addEventListener('click', async function(e){
     case 'settings-save': { const s=state.db.settings; const g=id=>{ const e=document.getElementById(id); return e? e.value : ''; }; s.name=g('setName').trim()||s.name; s.nameEn=g('setNameEn').trim(); s.phone=g('setPhone').trim(); s.hours=g('setHours').trim(); s.hoursEn=g('setHoursEn').trim(); s.address=g('setAddress').trim(); s.addressEn=g('setAddressEn').trim(); s.bankInfo=g('setBank').trim(); s.depositDefault=Math.max(0,parseInt(g('setDeposit'),10)||0); s.cancelWindowHrs=Math.max(1,parseInt(g('setCancelHrs'),10)||24); s.rate=Math.max(100, parseInt(g('setRate'),10)||1380); s.policy=g('setPolicy'); s.policyEn=g('setPolicyEn'); s.terms=g('setTerms'); s.termsEn=g('setTermsEn'); s.aftercare=g('setAftercare'); s.aftercareEn=g('setAftercareEn'); save(); render(); toast(L('설정을 저장했어요.','Settings saved.'),'ok'); break; }
     case 'settings-logo-del': state.db.settings.logo=null; save(); renderModal(); break;
     case 'backup-export': exportBackup(); break;
-    case 'seed-demo': if(window.confirm(L('샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.','Reload sample data? Current data will be replaced.'))){ state.db=DEMO_MODE? demoSeedDB(state.lang) : seedDatabase(); save(); const tm=todayYmd().slice(0,7); resetUI(); state.ui.reportMonth=tm; state.tab='today'; render(); toast(L('샘플 데이터를 채웠어요.','Sample data loaded.'),'ok'); } break;
+    case 'seed-demo': if(window.confirm(L('샘플 데이터로 다시 채울까요? 지금 데이터는 사라져요.','Reload sample data? Current data will be replaced.'))){ state.db=seedDatabase(); save(); const tm=todayYmd().slice(0,7); resetUI(); state.ui.reportMonth=tm; state.tab='today'; render(); toast(L('샘플 데이터를 채웠어요.','Sample data loaded.'),'ok'); } break;
     case 'reset-all': if(window.confirm(L('모든 데이터를 지우고 빈 매장으로 시작할까요? 되돌릴 수 없어요.','Erase everything and start with an empty shop? This cannot be undone.'))){ state.db=emptyDatabase(); save(); resetUI(); state.tab='today'; render(); toast(L('초기화했어요.','All data cleared.')); } break;
   }
 });
@@ -2561,7 +2420,6 @@ function resetUI(){
   state.ui={ intake:null, modal:null, draft:newDraft(), bookingNew:false, bFilter:'upcoming', bSearch:'', custSearch:'', reportMonth:todayYmd().slice(0,7) };
 }
 function boot(){
-  if(DEMO_MODE){ state.db=demoSeedDB(state.lang); resetUI(); render(); return; } /* 체험 모드: 메모리 샘플만, 서버 동기화 없음 */
   let db=loadDB();
   let seeded=false;
   if(!db){ db=seedDatabase(); state.db=db; save(); seeded=true; }
