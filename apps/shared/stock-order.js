@@ -394,7 +394,11 @@
         ['핸드 타월', 'Paper towels', 0, '장', 'ea', '박스', 'case', 20, 12, 8, 1, 48000],
         ['바닥 세정제', 'Floor cleaner', 1, '통', 'tub', '박스', 'case', 6, 2, 4, 1, 36000],
         ['쓰레기 봉투', 'Garbage bags', 1, '장', 'ea', '묶음', 'bundle', 100, 40, 0, 2, 25000, 'm'],
-        ['소독 스프레이', 'Disinfectant spray', 1, '병', 'bottle', '박스', 'case', 12, 7, 5, 1, 40000]
+        ['소독 스프레이', 'Disinfectant spray', 1, '병', 'bottle', '박스', 'case', 12, 7, 5, 1, 40000],
+        ['물티슈 (캡형)', 'Wet wipes (flip-top)', 1, '개', 'ea', '박스', 'case', 10, 4, 6, 1, 22000],
+        ['건전지 AA', 'AA batteries', 0, '개', 'ea', '묶음', 'bundle', 20, 8, 12, 1, 18000],
+        ['생수 500ml', 'Water 500ml', 0, '병', 'bottle', '박스', 'case', 20, 10, 20, 1, 12000],
+        ['방향제 (리필)', 'Air freshener refill', 1, '개', 'ea', '박스', 'case', 6, 3, 4, 1, 30000]
       ]
     },
     stay: {

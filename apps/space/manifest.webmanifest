@@ -1,32 +1,17 @@
 {
-  "name": "공간대여 OS — 만능실장",
+  "name": "공간대여·파티룸·연습실 OS — 만능실장",
   "short_name": "공간대여 OS",
-  "description": "스터디카페·독서실·공유오피스·회의실·연습실·합주실 운영자를 위한 공간·좌석 현황 보드, 예약·입퇴실 점검 8항목·사진·전자 서명 이용 확인서, 정기권·시간권·지정석·사물함 만료 D-day와 소비자분쟁해결기준(2025-14 스터디카페업) 환불 계산기, 보증금 예치/반환/차감·분실물 보관 D-day·처분 기준일, 카/앱/입/현 정산(A4 가로 월 리포트), 알림 문구 6종 원클릭 복사.",
+  "description": "무인·1인 파티룸·연습실·스터디룸·세미나실·촬영 스튜디오 사장님을 위한 초심플 예약·운영 앱. 룸×시간 타임라인(겹침 즉시 차단), 원탭 상태(예약→입금확인→입실→퇴실→완료), +1시간 연장 자동 요금, 예약 붙여넣기 자동 등록, 보증금 입금·공제·반환·파손 사진, 청소·원상복구 8종 체크, D-8/D-5/D-3/당일 환불 계산기·A4 확인서, 단골 팀·정기 대관 원탭 예약, 채널 수수료 자동 차감 월 정산·A4 가로 리포트, 손님·담당자 문자 8종·발송 대기 큐, 재고·발주 공통 연결. 월 3,900원 · 약정 없음 · 언제든 해지.",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5f4fb",
+  "background_color": "#f5f3fb",
   "theme_color": "#6d28d9",
   "icons": [
-    {
-      "src": "../../studio/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "../../studio/icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "../../studio/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "../../studio/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../../studio/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../studio/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
