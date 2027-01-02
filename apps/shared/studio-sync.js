@@ -45,7 +45,7 @@
     photo: { ko: '사진관 OS', en: 'Photo Studio OS' },
     stay: { ko: '숙소 OS', en: 'Stay OS' },
     tutor: { ko: '교습소 OS', en: 'Tutor OS' },
-    cafe: { ko: '카페·식당 OS', en: 'Cafe & Bistro OS' },
+    cafe: { ko: '카페·베이커리 OS', en: 'Cafe & Bakery OS' },
     hair: { ko: '미용실 OS', en: 'Hair Salon OS' },
     repair: { ko: '수리점 OS', en: 'Repair Shop OS' },
     space: { ko: '공간대여 OS', en: 'Space Rental OS' },
