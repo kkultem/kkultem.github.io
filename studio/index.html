@@ -927,6 +927,18 @@
     .lc-inapp-btn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--indigo-600); background: var(--indigo); color: #fff; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .lc-inapp-btn.ghost { background: #fff; color: var(--indigo); }
     .lc-inapp-tip { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; font-weight: 600; color: #5A5E8A; }
+    /* 비회원 이전 상담 이어보기 (이메일 + 4자리 비번) */
+    .lc-resume { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+    .lc-resume-toggle { border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 11.5px; font-weight: 750; color: var(--ink-3); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-align: left; }
+    .lc-resume-toggle:hover { color: var(--indigo); }
+    .lc-resume-form { margin-top: 8px; }
+    .lc-resume-form[hidden] { display: none; }
+    .lc-resume-fields { display: flex; gap: 6px; }
+    .lc-resume-fields .input { height: 34px; min-width: 0; padding: 0 10px; border-radius: 10px; font-family: inherit; font-size: 12.5px; box-sizing: border-box; }
+    .lc-resume-fields .lc-resume-email { flex: 1.5; }
+    .lc-resume-fields .lc-resume-pin { flex: 1; }
+    .lc-resume-go { width: 100%; height: 34px; margin-top: 6px; border-radius: 10px; }
+    .lc-resume .lc-msg-status { margin: 6px 0 0; }
     @media (max-width: 440px) {
       .lc-top { gap: 6px; }
       .lc-top .lc-back span { display: none; }
@@ -2867,7 +2879,11 @@
         'lc.newBtn': '＋ 새 상담', 'lc.newConfirm': '새 상담을 시작할까요? 지금 대화는 이 화면에서 닫혀요.', 'lc.cancel': '취소', 'lc.newOk': '새 상담 시작',
         'lc.introLead': '궁금한 내용을 남겨 주시면 KKULTEM Studio 운영팀이 답변드려요. 첫 답변은 최대 5분 정도 걸릴 수 있으며, 연결되면 계속 이어서 상담하실 수 있어요.',
         'lc.nameLabel': '이름 (선택)', 'lc.namePh': '예) 홍길동 · ○○샵',
-        'lc.contactLabel': '연락처 · 이메일 (선택)', 'lc.contactPh': '전화번호 또는 이메일',
+        'lc.emailLabel': '이메일 (선택 · 영업 전화 안 와요!)', 'lc.emailPh': '예) name@example.com',
+        'lc.pinLabel': '간단 비번 4자리 (다른 기기 이어보기용)', 'lc.pinPh': '숫자 4자리',
+        'lc.errEmail': '이메일 형식을 확인해 주세요.', 'lc.errPin': '간단 비번은 숫자 4자리로 입력해 주세요.', 'lc.errPinEmail': '4자리 비번을 쓰려면 이메일도 함께 적어 주세요.',
+        'lc.resumeBtn': '이전 상담 이어보기 (이메일 + 비번 4자리)', 'lc.resumeEmailPh': '이메일', 'lc.resumePinPh': '비번 4자리',
+        'lc.resumeGo': '이어보기', 'lc.resumeLoading': '불러오는 중…', 'lc.resumeNeed': '이메일과 4자리 비번을 입력해 주세요.', 'lc.resumeInvalid': '이메일 또는 4자리 비번이 맞지 않아요.',
         'lc.msgLabel': '궁금한 내용', 'lc.firstPh': '궁금한 점을 편하게 적어 주세요.',
         'lc.startBtn': '상담 시작', 'lc.starting': '상담을 여는 중…', 'lc.needText': '궁금한 내용을 먼저 입력해 주세요.',
         'lc.inputPh': '메시지를 입력해 주세요…', 'lc.inputAria': '메시지 입력',
@@ -3145,7 +3161,11 @@
         'lc.newBtn': '＋ New chat', 'lc.newConfirm': 'Start a new chat? This conversation will close on this screen.', 'lc.cancel': 'Cancel', 'lc.newOk': 'Start new chat',
         'lc.introLead': 'Leave your question and the KKULTEM Studio team will reply right here. First reply may take up to ~5 minutes, and once connected you can keep chatting continuously.',
         'lc.nameLabel': 'Name (optional)', 'lc.namePh': 'e.g. Alex · ○○ Shop',
-        'lc.contactLabel': 'Phone · Email (optional)', 'lc.contactPh': 'Phone number or email',
+        'lc.emailLabel': 'Email (optional · no sales calls)', 'lc.emailPh': 'e.g. name@example.com',
+        'lc.pinLabel': '4-digit PIN (resume anywhere)', 'lc.pinPh': '4 digits',
+        'lc.errEmail': 'Please check the email address.', 'lc.errPin': 'The PIN must be 4 digits.', 'lc.errPinEmail': 'Please add your email to use a 4-digit PIN.',
+        'lc.resumeBtn': 'Resume previous chat (email + 4-digit PIN)', 'lc.resumeEmailPh': 'Email', 'lc.resumePinPh': '4-digit PIN',
+        'lc.resumeGo': 'Resume', 'lc.resumeLoading': 'Loading…', 'lc.resumeNeed': 'Enter your email and 4-digit PIN.', 'lc.resumeInvalid': 'Email or 4-digit PIN is not correct.',
         'lc.msgLabel': 'What would you like to ask?', 'lc.firstPh': 'Type your question here.',
         'lc.startBtn': 'Start chat', 'lc.starting': 'Opening chat…', 'lc.needText': 'Please enter your question first.',
         'lc.inputPh': 'Type a message…', 'lc.inputAria': 'Message',
@@ -5720,7 +5740,7 @@
     var lcRoomGone = false; /* 서버에서 방이 사라져도 [새 상담] 확인을 받기 전에는 절대 비우지 않는다 */
     var lcHistPushed = false; /* 채팅창을 열 때 history.pushState 로 쌓은 1칸 */
     var lcHistPopEvent = null;
-    var lcDraft = { name: '', contact: '', first: '', input: '' };
+    var lcDraft = { name: '', email: '', pin: '', first: '', input: '' };
     var lcStartPending = null; /* 상담 시작 요청 중 — 응답 전에도 내 메시지 + 접수 안내 말풍선을 즉시 그린다 */
     var lcPrimed = false;
     var lcKnownTeam = {};
@@ -5732,7 +5752,7 @@
     var lcRestoredFromUrl = false; /* ?chatRoom= 링크로 새로 들어온 방 — 첫 조회가 403·404면 깔끔하게 비운다 */
     var lcPendingRoomId = ''; /* ?chatRoom=방번호만 온 경우 — 로그인 회원 이전 상담 목록에서 이어 열기 */
     var lcHistory = { list: [], loaded: false, loading: false, at: 0, open: false };
-    var LC_DRAFT_SEL = { name: '[data-lc-name]', contact: '[data-lc-contact]', first: '[data-lc-first]', input: '[data-lc-input]' };
+    var LC_DRAFT_SEL = { name: '[data-lc-name]', email: '[data-lc-email]', pin: '[data-lc-pin]', first: '[data-lc-first]', input: '[data-lc-input]' };
 
     function lcLoadConv() {
       try {
@@ -5806,20 +5826,23 @@
         var o = JSON.parse(raw);
         if (!o || typeof o !== 'object') return;
         lcDraft.name = typeof o.name === 'string' ? o.name.slice(0, 60) : '';
-        lcDraft.contact = typeof o.contact === 'string' ? o.contact.slice(0, 120) : '';
+        lcDraft.email = typeof o.email === 'string' ? o.email.slice(0, 120) : (typeof o.contact === 'string' && o.contact.indexOf('@') > 0 ? o.contact.slice(0, 120) : '');
+        lcDraft.pin = '';
         lcDraft.first = typeof o.first === 'string' ? o.first.slice(0, 2000) : '';
         lcDraft.input = typeof o.input === 'string' ? o.input.slice(0, 2000) : '';
       } catch (e) {}
     }
 
     function lcSaveDraft() {
-      try { localStorage.setItem(LC_DRAFT_KEY, JSON.stringify(lcDraft)); } catch (e) {}
+      /* 4자리 비번은 localStorage 초안에 저장하지 않는다(메모리 유지) */
+      try { localStorage.setItem(LC_DRAFT_KEY, JSON.stringify({ name: lcDraft.name, email: lcDraft.email, first: lcDraft.first, input: lcDraft.input })); } catch (e) {}
     }
 
     function lcDraftKeyOf(el) {
       if (!el || !el.hasAttribute) return '';
       if (el.hasAttribute('data-lc-name')) return 'name';
-      if (el.hasAttribute('data-lc-contact')) return 'contact';
+      if (el.hasAttribute('data-lc-email')) return 'email';
+      if (el.hasAttribute('data-lc-pin')) return 'pin';
       if (el.hasAttribute('data-lc-first')) return 'first';
       if (el.hasAttribute('data-lc-input')) return 'input';
       return '';
@@ -6097,6 +6120,76 @@
       lcFocusInput();
     }
 
+    /* ---------- 비회원 이전 상담 이어보기 (이메일 + 4자리 비번 → chat-lookup → 해당 방 즉시 복원) ---------- */
+    function lcToggleResume(m, btn) {
+      var form = m.root.querySelector('[data-lc-resume-form]');
+      if (!form) return;
+      var open = form.hidden;
+      form.hidden = !open;
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        var el = m.root.querySelector('[data-lc-r-email]');
+        if (el && !el.value) { try { el.focus(); } catch (e) {} }
+      }
+    }
+
+    function lcResumeAdopt(it) {
+      lcHistory.open = false;
+      if (lcConv && lcConv.roomId === it.id) { lcRenderAll(); lcRefresh(false); return; }
+      lcConv = { roomId: it.id, token: it.token };
+      lcMessages = [];
+      lcRoomStatus = it.status === 'closed' ? 'closed' : 'open';
+      lcRoomUserType = it.userType ? String(it.userType) : 'visitor';
+      lcRoomGone = false;
+      lcGuideOpen = false;
+      lcResetNotifyState();
+      lcAttCache = {};
+      lcPick = null;
+      lcSaveConv();
+      lcDropMsgsCache();
+      chatMode = 'live';
+      lcApplyModeDom();
+      lcMounts.forEach(function (mm) { mm.pending = []; if (attState[mm.kind]) attState[mm.kind] = []; lcRenderPending(mm); lcSetStatus(mm, ''); });
+      lcRenderAll();
+      lcRefresh(false);
+      lcFocusInput();
+    }
+
+    function lcResumeLookup(m) {
+      var emailEl = m.root.querySelector('[data-lc-r-email]');
+      var pinEl = m.root.querySelector('[data-lc-r-pin]');
+      var st = m.root.querySelector('[data-lc-resume-status]');
+      function setSt(txt) { if (st) { st.textContent = txt || ''; st.hidden = !txt; } }
+      var email = emailEl ? emailEl.value.trim() : '';
+      var pin = pinEl ? pinEl.value.replace(/\D/g, '').slice(0, 4) : '';
+      if (emailEl) emailEl.value = email;
+      if (pinEl) pinEl.value = pin;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !/^[0-9]{4}$/.test(pin)) { setSt(t('lc.resumeNeed')); return; }
+      if (m._resumeBusy) return;
+      m._resumeBusy = true;
+      var btn = m.root.querySelector('[data-lc-resume-btn]');
+      if (btn) btn.disabled = true;
+      setSt(t('lc.resumeLoading'));
+      lcApi('', { action: 'chat-lookup', email: email, pin: pin }).then(function (r) {
+        m._resumeBusy = false;
+        if (btn) btn.disabled = false;
+        if (r.ok && r.data && r.data.ok && Array.isArray(r.data.rooms) && r.data.rooms.length) {
+          var it = r.data.rooms[0];
+          if (!it || typeof it.id !== 'string' || !/^[a-z0-9_]{8,40}$/.test(it.id) || typeof it.token !== 'string' || !/^[0-9a-f]{32}$/.test(it.token)) { setSt(t('lc.resumeInvalid')); return; }
+          setSt('');
+          lcResumeAdopt(it);
+          return;
+        }
+        if (r.status === 429) { setSt(t('lc.errBusy')); return; }
+        if (r.status === 401) { setSt(t('lc.resumeInvalid')); return; }
+        setSt(t('lc.errNet'));
+      }).catch(function () {
+        m._resumeBusy = false;
+        if (btn) btn.disabled = false;
+        setSt(t('lc.errNet'));
+      });
+    }
+
     function lcApi(query, payload) {
       var url = STUDIO_API + (query || '');
       var headers = { 'Accept': 'application/json' };
@@ -6144,11 +6237,23 @@
               '</div>' +
             '</div>' +
             '<div class="lc-field"><label><span data-i18n="lc.nameLabel">이름 (선택)</span><input class="input" type="text" data-lc-name maxlength="60" autocomplete="name" placeholder="예) 홍길동 · ○○샵" data-i18n-placeholder="lc.namePh"></label></div>' +
-            '<div class="lc-field"><label><span data-i18n="lc.contactLabel">연락처 · 이메일 (선택)</span><input class="input" type="text" data-lc-contact maxlength="120" autocomplete="tel" placeholder="전화번호 또는 이메일" data-i18n-placeholder="lc.contactPh"></label></div>' +
+            '<div class="lc-field"><label><span data-i18n="lc.emailLabel">이메일 (선택 · 영업 전화 안 와요!)</span><input class="input" type="email" data-lc-email maxlength="120" autocomplete="email" inputmode="email" placeholder="예) name@example.com" data-i18n-placeholder="lc.emailPh"></label></div>' +
+            '<div class="lc-field"><label><span data-i18n="lc.pinLabel">간단 비번 4자리 (다른 기기 이어보기용)</span><input class="input" type="tel" data-lc-pin maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="숫자 4자리" data-i18n-placeholder="lc.pinPh"></label></div>' +
             '<div class="lc-field"><label><span data-i18n="lc.msgLabel">궁금한 내용</span><textarea class="textarea" data-lc-first maxlength="2000" rows="3" placeholder="궁금한 점을 편하게 적어 주세요." data-i18n-placeholder="lc.firstPh"></textarea></label></div>' +
             '<button type="submit" class="btn btn-indigo lc-start-btn" data-lc-start-btn><span data-i18n="lc.startBtn">상담 시작</span></button>' +
             '<p class="lc-msg-status" data-lc-status role="status" aria-live="polite" hidden></p>' +
           '</form>' +
+          '<div class="lc-resume" data-lc-resume>' +
+            '<button type="button" class="lc-resume-toggle" data-lc-resume-toggle aria-expanded="false" data-i18n="lc.resumeBtn">이전 상담 이어보기 (이메일 + 비번 4자리)</button>' +
+            '<form class="lc-resume-form" data-lc-resume-form hidden novalidate>' +
+              '<div class="lc-resume-fields">' +
+                '<input class="input lc-resume-email" type="email" data-lc-r-email maxlength="120" autocomplete="email" inputmode="email" placeholder="이메일" data-i18n-placeholder="lc.resumeEmailPh" data-i18n-aria="lc.resumeEmailPh" aria-label="이메일">' +
+                '<input class="input lc-resume-pin" type="tel" data-lc-r-pin maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="비번 4자리" data-i18n-placeholder="lc.resumePinPh" data-i18n-aria="lc.resumePinPh" aria-label="비번 4자리">' +
+              '</div>' +
+              '<button type="submit" class="lc-mini primary lc-resume-go" data-lc-resume-btn data-i18n="lc.resumeGo">이어보기</button>' +
+              '<p class="lc-msg-status" data-lc-resume-status role="status" aria-live="polite" hidden></p>' +
+            '</form>' +
+          '</div>' +
         '</div>' +
         '<div class="lc-thread" data-lc-thread hidden>' +
           '<div class="lc-cont" data-lc-cont><button type="button" class="lc-cont-btn" data-lc-copy-link><span aria-hidden="true">🔗</span> <span data-i18n="lc.copyLink">상담 이어보기 링크 복사</span></button></div>' +
@@ -6757,12 +6862,32 @@
     function lcStart(m) {
       if (lcBusy) return;
       var nameEl = m.root.querySelector('[data-lc-name]');
-      var contactEl = m.root.querySelector('[data-lc-contact]');
+      var emailEl = m.root.querySelector('[data-lc-email]');
+      var pinEl = m.root.querySelector('[data-lc-pin]');
       var firstEl = m.root.querySelector('[data-lc-first]');
       var text = firstEl ? firstEl.value.trim() : '';
       if (!text) {
         lcSetStatus(m, t('lc.needText'));
         if (firstEl) { try { firstEl.focus(); } catch (e) {} }
+        return;
+      }
+      /* 이메일·4자리 비번은 선택 — 입력했을 때만 형식을 확인한다 */
+      var emailVal = emailEl ? emailEl.value.trim() : '';
+      var pinVal = pinEl ? pinEl.value.replace(/\D/g, '').slice(0, 4) : '';
+      if (pinEl) pinEl.value = pinVal;
+      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        lcSetStatus(m, t('lc.errEmail'));
+        if (emailEl) { try { emailEl.focus(); } catch (e) {} }
+        return;
+      }
+      if (pinVal && !/^[0-9]{4}$/.test(pinVal)) {
+        lcSetStatus(m, t('lc.errPin'));
+        if (pinEl) { try { pinEl.focus(); } catch (e) {} }
+        return;
+      }
+      if (pinVal && !emailVal) {
+        lcSetStatus(m, t('lc.errPinEmail'));
+        if (emailEl) { try { emailEl.focus(); } catch (e) {} }
         return;
       }
       lcBusy = true;
@@ -6775,7 +6900,8 @@
       lcApi('', {
         action: 'chat-start',
         name: nameEl ? nameEl.value.trim() : '',
-        contact: contactEl ? contactEl.value.trim() : '',
+        email: emailVal,
+        pin: pinVal,
         message: text,
         lang: currentLang,
         source: 'studio-livechat',
@@ -6798,7 +6924,7 @@
           lcPrimeKnownTeam();
           lcSaveMsgs();
           /* 전송 성공 시에만 상담 시작 초안을 비운다 */
-          lcClearDraft(['name', 'contact', 'first']);
+          lcClearDraft(['name', 'email', 'pin', 'first']);
           lcMounts.forEach(function (mm) {
             lcSetStatus(mm, '');
             lcRenderMount(mm);
@@ -6881,7 +7007,8 @@
       lcSaveConv();
       lcDropMsgsCache();
       lcDraft.name = '';
-      lcDraft.contact = '';
+      lcDraft.email = '';
+      lcDraft.pin = '';
       lcDraft.first = '';
       lcDraft.input = '';
       lcSaveDraft();
@@ -6926,6 +7053,11 @@
       lcMounts.push(m);
       lcApplyDraft(m);
       root.addEventListener('input', function (e) {
+        var el = e.target;
+        if (el && el.hasAttribute && (el.hasAttribute('data-lc-pin') || el.hasAttribute('data-lc-r-pin'))) {
+          var digits = String(el.value || '').replace(/\D/g, '').slice(0, 4);
+          if (el.value !== digits) el.value = digits;
+        }
         var key = lcDraftKeyOf(e.target);
         if (!key) return;
         lcSetDraftField(key, e.target.value);
@@ -6934,11 +7066,14 @@
       if (startForm) startForm.addEventListener('submit', function (e) { e.preventDefault(); lcStart(m); });
       var sendForm = root.querySelector('[data-lc-send-form]');
       if (sendForm) sendForm.addEventListener('submit', function (e) { e.preventDefault(); lcSend(m); });
+      var resumeForm = root.querySelector('[data-lc-resume-form]');
+      if (resumeForm) resumeForm.addEventListener('submit', function (e) { e.preventDefault(); lcResumeLookup(m); });
       var fileInput = root.querySelector('[data-lc-file]');
       if (fileInput) fileInput.addEventListener('change', function () { lcHandleFiles(m, fileInput); });
       root.addEventListener('click', function (e) {
-        var btn = e.target.closest ? e.target.closest('[data-lc-new], [data-lc-new-ok], [data-lc-new-cancel], [data-lc-back], [data-lc-pend-remove], [data-lc-ut-pick], [data-lc-history], [data-lc-hist-close], [data-lc-hist-open], [data-lc-notify], [data-lc-copy-link], [data-lc-ext-open]') : null;
+        var btn = e.target.closest ? e.target.closest('[data-lc-new], [data-lc-new-ok], [data-lc-new-cancel], [data-lc-back], [data-lc-pend-remove], [data-lc-ut-pick], [data-lc-history], [data-lc-hist-close], [data-lc-hist-open], [data-lc-notify], [data-lc-copy-link], [data-lc-ext-open], [data-lc-resume-toggle]') : null;
         if (!btn) return;
+        if (btn.hasAttribute('data-lc-resume-toggle')) { lcToggleResume(m, btn); return; }
         if (btn.hasAttribute('data-lc-notify')) { lcEnableAlerts(); return; }
         if (btn.hasAttribute('data-lc-copy-link')) { lcCopyContinueLink(); return; }
         if (btn.hasAttribute('data-lc-ext-open')) { lcOpenExternalBrowser(); return; }
