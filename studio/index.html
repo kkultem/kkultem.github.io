@@ -377,6 +377,35 @@
     .soon-body h4 { margin: 0 0 4px; font-size: 16.5px; font-weight: 800; letter-spacing: -.03em; }
     .soon-body .app-more { align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; padding: 2px 0; font-size: 13px; font-weight: 750; letter-spacing: -.01em; color: var(--indigo-600); cursor: pointer; }
     .soon-body .app-more .ico { width: 14px; height: 14px; transition: transform .2s; }
+    /* 2027-01-02 — 오픈 완료 2종 카드 + 오픈 준비중 21개(차분한 톤) */
+    .apps-grid.open-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .open-card { border-color: #DCE2FF; background: linear-gradient(180deg, #FFFFFF 0%, #F6F7FF 100%); }
+    .open-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 16px 14px 0; }
+    .open-top .soon-icon { width: 38px; height: 38px; border-radius: 11px; flex: none; }
+    .open-top .soon-icon .ico { width: 19px; height: 19px; }
+    .open-top .pill { font-size: 10px; padding: 3px 6px; gap: 4px; white-space: nowrap; }
+    .soon-icon.open-icon { background: var(--indigo); color: #fff; }
+    .open-body { padding: 12px 14px 16px; display: flex; flex-direction: column; flex: 1; }
+    .open-body h4 { margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -.03em; line-height: 1.32; }
+    .open-sub { margin: 0 0 12px; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); word-break: keep-all; }
+    .open-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+    .open-cta.btn { width: 100%; height: auto; min-height: 44px; padding: 7px 8px; font-size: 12.5px; line-height: 1.3; border-radius: 11px; white-space: normal; }
+    .open-actions .app-more { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; padding: 2px 0; font-family: inherit; font-size: 13px; font-weight: 750; letter-spacing: -.01em; color: var(--indigo-600); cursor: pointer; }
+    .open-actions .app-more .ico { width: 14px; height: 14px; transition: transform .2s; }
+    .open-card:hover .app-more .ico { transform: translateX(3px); }
+
+    .pill-coming { background: #EEF0F4; color: #6B7280; }
+    .soon-card.is-coming { background: #FAFAF8; border-color: #E9E8E3; box-shadow: none; }
+    .soon-card.is-coming:hover { transform: none; box-shadow: none; border-color: #E0DFD9; }
+    .soon-card.is-coming .soon-icon { background: #EEF0F4; color: #8A93A6; }
+    .soon-card.is-coming .soon-body h4 { color: #475061; font-size: 15.5px; }
+    .soon-card.is-coming .soon-body .app-more { color: #6B7280; font-size: 12.5px; }
+    .soon-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 8px; }
+    .soon-info-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 6px 10px; border-radius: 9px; border: 1px solid #E2E5EC; background: #fff; color: #6B7280; font-family: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; cursor: pointer; text-align: left; }
+    .soon-info-btn:hover { border-color: #CFD4DE; color: #475061; }
+    .soon-test-btn { display: inline-flex; align-items: center; min-height: 32px; padding: 6px 10px; border-radius: 9px; border: 1px solid #C7D2FE; background: var(--indigo-50); color: var(--indigo); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .soon-test-btn:hover { background: #E0E7FF; }
+    .app-soon-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #F6F6F3; border: 1px solid #E9E8E3; font-size: 12.5px; line-height: 1.55; color: #57534E; font-weight: 650; word-break: keep-all; }
     .app-card[data-app] { cursor: pointer; }
     .app-card[data-app]:hover .app-more .ico { transform: translateX(3px); }
     .app-dialog { max-width: 540px; }
@@ -1080,7 +1109,7 @@
     }
     @media (max-width: 760px) {
       .section-pt { padding-top: 28px; padding-bottom: 56px; }
-      .apps-grid.soon { grid-template-columns: 1fr; }
+      .apps-grid.soon { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .price-grid { max-width: none; }
       .promise-card .pledge-list { grid-template-columns: 1fr; flex-basis: 100%; }
       .feat-list { grid-template-columns: 1fr; }
@@ -1134,6 +1163,11 @@
       .fc-sync { bottom: -10px; right: 0; }
       .info-card { padding: 20px 18px 18px; border-radius: 18px; }
       .apps-grid { grid-template-columns: 1fr; }
+      .apps-grid.soon, .apps-grid.open-grid { grid-template-columns: repeat(2, 1fr); }
+      .soon-top { padding: 14px 13px 0; }
+      .soon-body { padding: 10px 13px 14px; }
+      .open-top { padding: 14px 12px 0; }
+      .open-body { padding: 10px 12px 14px; }
       .app-visual { height: 146px; }
       .price-card { padding: 22px 18px 20px; }
       .price-amount strong { font-size: 32px; }
@@ -1387,7 +1421,42 @@
           <button type="button" class="app-search-clear" id="appSearchClear" aria-label="검색어 지우기" data-i18n-aria="apps.searchClear" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
 
-        <div class="group-head" data-app-group="live">
+        <div class="group-head" data-app-group="open">
+          <h3 data-i18n="apps.gOpen">오픈 완료</h3>
+          <span class="group-count indigo" data-i18n="apps.gOpenB">2개 앱</span>
+        </div>
+        <div class="apps-grid open-grid" data-app-grid="open">
+          <article class="app-card open-card" data-app="tutor" data-app-href="https://kkultem.github.io/apps/tutor/">
+            <div class="open-top">
+              <span class="soon-icon open-icon"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.openBadge">무료체험 오픈</span></span>
+            </div>
+            <div class="open-body">
+              <h4 data-i18n="apps.tutor.t">교습소 OS</h4>
+              <p class="open-sub" data-i18n="apps.tutor.s">교습소·공부방·개인레슨 · 재고·자동 발주</p>
+              <div class="open-actions">
+                <button type="button" class="btn btn-primary open-cta" data-app-start="tutor" data-app-href="https://kkultem.github.io/apps/tutor/" data-open-cta="tutor" data-i18n="apps.startTrial">7일 무료체험 시작 →</button>
+                <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="app-card open-card" data-app="beauty" data-app-href="https://kkultem.github.io/apps/beauty/">
+            <div class="open-top">
+              <span class="soon-icon open-icon"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
+              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.openBadge">무료체험 오픈</span></span>
+            </div>
+            <div class="open-body">
+              <h4 data-i18n="apps.beauty.t">뷰티샵 OS</h4>
+              <p class="open-sub" data-i18n="apps.beauty.s">네일·속눈썹·피부 · 재고·자동 발주</p>
+              <div class="open-actions">
+                <button type="button" class="btn btn-primary open-cta" data-app-start="beauty" data-app-href="https://kkultem.github.io/apps/beauty/" data-open-cta="beauty" data-i18n="apps.startTrial">7일 무료체험 시작 →</button>
+                <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="group-head mt" data-app-group="live">
           <h3 data-i18n="apps.g1">실제 현장 운영 중</h3>
           <span class="group-count" data-i18n="apps.g1b">1개 서비스</span>
         </div>
@@ -1414,254 +1483,302 @@
           </article>
         </div>
 
-        <div class="group-head mt" data-app-group="squad">
-          <h3 data-i18n="apps.g2">업종별 관리앱</h3>
-          <span class="group-count indigo" data-i18n="apps.g2b">23개 업종 · 23개 앱</span>
+        <div class="group-head mt" data-app-group="soon">
+          <h3 data-i18n="apps.g2">오픈 준비중</h3>
+          <span class="group-count" data-i18n="apps.g2b">21개 업종 · 준비중</span>
         </div>
-        <div class="apps-grid soon" data-app-grid="squad">
-          <article class="app-card soon-card" data-app="restorder" data-app-href="https://kkultem.github.io/apps/restorder/">
+        <div class="apps-grid soon" data-app-grid="soon">
+          <article class="app-card soon-card is-coming" data-app="restorder" data-app-href="https://kkultem.github.io/apps/restorder/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.restorder.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.restorder.t">식당 발주·재고 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="restorder"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="restorder" data-test-href="https://kkultem.github.io/apps/restorder/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="laundry" data-app-href="https://kkultem.github.io/apps/laundry/">
+          <article class="app-card soon-card is-coming" data-app="laundry" data-app-href="https://kkultem.github.io/apps/laundry/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-shirt"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.laundry.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.laundry.t">세탁소 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="laundry"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="laundry" data-test-href="https://kkultem.github.io/apps/laundry/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="carcare" data-app-href="https://kkultem.github.io/apps/carcare/">
+          <article class="app-card soon-card is-coming" data-app="carcare" data-app-href="https://kkultem.github.io/apps/carcare/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.carcare.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.carcare.t">카케어 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="carcare"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="carcare" data-test-href="https://kkultem.github.io/apps/carcare/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="beauty" data-app-href="https://kkultem.github.io/apps/beauty/">
-            <div class="soon-top">
-              <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.beauty.live">무료 체험 라이브</span></span>
-            </div>
-            <div class="soon-body">
-              <h4 data-i18n="apps.beauty.t">뷰티샵 OS</h4>
-              <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            </div>
-          </article>
-
-          <article class="app-card soon-card" data-app="pet" data-app-href="https://kkultem.github.io/apps/pet/">
+          <article class="app-card soon-card is-coming" data-app="pet" data-app-href="https://kkultem.github.io/apps/pet/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-paw"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.pet.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.pet.t">펫케어 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="pet"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="pet" data-test-href="https://kkultem.github.io/apps/pet/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="field" data-app-href="https://kkultem.github.io/apps/field/">
+          <article class="app-card soon-card is-coming" data-app="field" data-app-href="https://kkultem.github.io/apps/field/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.field.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.field.t">출장설비 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="field"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="field" data-test-href="https://kkultem.github.io/apps/field/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="fitness" data-app-href="https://kkultem.github.io/apps/fitness/">
+          <article class="app-card soon-card is-coming" data-app="fitness" data-app-href="https://kkultem.github.io/apps/fitness/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-yoga"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.fitness.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.fitness.t">필라테스·PT OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="fitness"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="fitness" data-test-href="https://kkultem.github.io/apps/fitness/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="flower" data-app-href="https://kkultem.github.io/apps/flower/">
+          <article class="app-card soon-card is-coming" data-app="flower" data-app-href="https://kkultem.github.io/apps/flower/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.flower.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.flower.t">꽃집·케이크 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="flower"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="flower" data-test-href="https://kkultem.github.io/apps/flower/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="photo" data-app-href="https://kkultem.github.io/apps/photo/">
+          <article class="app-card soon-card is-coming" data-app="photo" data-app-href="https://kkultem.github.io/apps/photo/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.photo.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.photo.t">사진관 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="photo"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="photo" data-test-href="https://kkultem.github.io/apps/photo/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="stay" data-app-href="https://kkultem.github.io/apps/stay/">
+          <article class="app-card soon-card is-coming" data-app="stay" data-app-href="https://kkultem.github.io/apps/stay/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.stay.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.stay.t">숙소 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="stay"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="stay" data-test-href="https://kkultem.github.io/apps/stay/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-          <article class="app-card soon-card" data-app="tutor" data-app-href="https://kkultem.github.io/apps/tutor/">
-            <div class="soon-top">
-              <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.tutor.live">무료 체험 라이브</span></span>
-            </div>
-            <div class="soon-body">
-              <h4 data-i18n="apps.tutor.t">교습소 OS</h4>
-              <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            </div>
-          </article>
-
-          <article class="app-card soon-card" data-app="cafe" data-app-href="https://kkultem.github.io/apps/cafe/">
+          <article class="app-card soon-card is-coming" data-app="cafe" data-app-href="https://kkultem.github.io/apps/cafe/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.cafe.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.cafe.t">카페·식당 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="cafe"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="cafe" data-test-href="https://kkultem.github.io/apps/cafe/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="hair" data-app-href="https://kkultem.github.io/apps/hair/">
+          <article class="app-card soon-card is-coming" data-app="hair" data-app-href="https://kkultem.github.io/apps/hair/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.hair.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.hair.t">미용실 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="hair"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="hair" data-test-href="https://kkultem.github.io/apps/hair/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="repair" data-app-href="https://kkultem.github.io/apps/repair/">
+          <article class="app-card soon-card is-coming" data-app="repair" data-app-href="https://kkultem.github.io/apps/repair/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.repair.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.repair.t">수리점 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="repair"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="repair" data-test-href="https://kkultem.github.io/apps/repair/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="space" data-app-href="https://kkultem.github.io/apps/space/">
+          <article class="app-card soon-card is-coming" data-app="space" data-app-href="https://kkultem.github.io/apps/space/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-sofa"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.space.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.space.t">공간대여 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="space"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="space" data-test-href="https://kkultem.github.io/apps/space/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="workshop" data-app-href="https://kkultem.github.io/apps/workshop/">
+          <article class="app-card soon-card is-coming" data-app="workshop" data-app-href="https://kkultem.github.io/apps/workshop/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.workshop.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.workshop.t">공방 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="workshop"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="workshop" data-test-href="https://kkultem.github.io/apps/workshop/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="rental" data-app-href="https://kkultem.github.io/apps/rental/">
+          <article class="app-card soon-card is-coming" data-app="rental" data-app-href="https://kkultem.github.io/apps/rental/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.rental.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.rental.t">렌탈샵 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="rental"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="rental" data-test-href="https://kkultem.github.io/apps/rental/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-          <article class="app-card soon-card" data-app="bike" data-app-href="https://kkultem.github.io/apps/bike/">
+          <article class="app-card soon-card is-coming" data-app="bike" data-app-href="https://kkultem.github.io/apps/bike/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-bike"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.bike.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.bike.t">자전거샵 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="bike"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="bike" data-test-href="https://kkultem.github.io/apps/bike/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-
-          <article class="app-card soon-card" data-app="dojo" data-app-href="https://kkultem.github.io/apps/dojo/">
+          <article class="app-card soon-card is-coming" data-app="dojo" data-app-href="https://kkultem.github.io/apps/dojo/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-dojo"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.dojo.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.dojo.t">도장 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="dojo"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="dojo" data-test-href="https://kkultem.github.io/apps/dojo/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-          <article class="app-card soon-card" data-app="property" data-app-href="https://kkultem.github.io/apps/property/">
+          <article class="app-card soon-card is-coming" data-app="property" data-app-href="https://kkultem.github.io/apps/property/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.property.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.property.t">부동산 관리 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="property"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="property" data-test-href="https://kkultem.github.io/apps/property/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-          <article class="app-card soon-card" data-app="seller" data-app-href="https://kkultem.github.io/apps/seller/">
+          <article class="app-card soon-card is-coming" data-app="seller" data-app-href="https://kkultem.github.io/apps/seller/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.seller.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.seller.t">셀러 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="seller"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="seller" data-test-href="https://kkultem.github.io/apps/seller/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-          <article class="app-card soon-card" data-app="agency" data-app-href="https://kkultem.github.io/apps/agency/">
+          <article class="app-card soon-card is-coming" data-app="agency" data-app-href="https://kkultem.github.io/apps/agency/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-clapper"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.agency.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.agency.t">영상 에이전시 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="agency"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="agency" data-test-href="https://kkultem.github.io/apps/agency/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
-          <article class="app-card soon-card" data-app="optical" data-app-href="https://kkultem.github.io/apps/optical/">
+          <article class="app-card soon-card is-coming" data-app="optical" data-app-href="https://kkultem.github.io/apps/optical/">
             <div class="soon-top">
               <span class="soon-icon"><svg class="ico" aria-hidden="true"><use href="#i-glasses"/></svg></span>
-              <span class="pill pill-live"><i class="dot"></i><span data-i18n="apps.optical.live">무료 체험 라이브</span></span>
+              <span class="pill pill-coming"><span data-i18n="apps.soonBadge">오픈 준비중</span></span>
             </div>
             <div class="soon-body">
               <h4 data-i18n="apps.optical.t">안경원·기공랩 OS</h4>
+              <div class="soon-actions">
+                <button type="button" class="soon-info-btn" data-soon-chat="optical"><span data-i18n="apps.soonInquiry">오픈 준비중 · 맞춤 문의 가능</span></button>
+                <button type="button" class="soon-test-btn" data-test-open="optical" data-test-href="https://kkultem.github.io/apps/optical/" data-operator-only hidden><span data-i18n="apps.testOpen">테스트 열기 →</span></button>
+              </div>
               <button type="button" class="app-more" aria-haspopup="dialog"><span data-i18n="apps.cardDetail">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </article>
@@ -2499,8 +2616,9 @@
         'apps.cardDetail': '자세히 보기', 'apps.modalKw': '검색 키워드', 'apps.modalClose': '닫기',
         'apps.academy.s': '학원 · 교습소', 'apps.prosTitle': '이 앱의 장점', 'apps.prosCtaLead': '원하시는 기능이 더 있으신가요? 매장에 맞게 맞춤으로 추가해 드립니다.', 'apps.prosCtaBtn': '이 업종 맞춤 기능 요청하기',
         'meta.keywords': '식당 발주, 식당 재고, 자동 발주, 거래처 발주, 입고 검수, 세탁소, 수선샵, 세탁, 수선, 카케어, 썬팅, 세차, 광택, 뷰티, 네일, 속눈썹, 피부, 반려견 미용, 애견미용, 호텔, 유치원, 출장설비, 에어컨 청소, 집수리, 필라테스, PT, 요가, 꽃집, 플라워샵, 주문케이크, 디저트, 사진관, 셀프스튜디오, 증명사진, 펜션, 게스트하우스, 독채, 풀빌라, 교습소, 공부방, 개인레슨, 카페, 베이커리, 소형식당, 미용실, 헤어샵, 바버샵, 휴대폰 수리, 노트북 수리, 가전 수리, 스터디카페, 공유오피스, 연습실, 공간대여, 공방, 원데이클래스, 체험 스튜디오, 렌탈샵, 카메라 렌탈, 캠핑, 행사, 악기, 자전거, 전기자전거, 전동킥보드, 대여, 태권도, 무술, 격투기, 도장, 부동산 관리, 임대관리, 건물 관리, 스마트스토어, 셀러, 영상 제작, 콘텐츠 제작, 에이전시, 안경원, 치과기공, 기공랩, 광학랩, laundry, alterations, car care, tinting, wash, detailing, nails, lash, pet grooming, daycare, AC cleaning, home repair, pilates, yoga, florist, cake, photo studio, self studio, pension, guesthouse, tutoring, study room, private lesson, cafe, bakery, restaurant, hair salon, barber, phone repair, laptop repair, appliance repair, study cafe, coworking, practice room, space rental, workshop, one-day class, rental, camera, camping, event, instrument, bike, e-bike, kick scooter, taekwondo, martial arts, dojo, property, rental management, smartstore, marketplace, seller, video production, agency, optical, dental lab, 만능실장, 업종별 관리 앱, 매장 관리',
-        'apps.g1': '실제 현장 운영 중', 'apps.g1b': '1개 서비스', 'apps.g2': '업종별 관리앱', 'apps.g2b': '23개 업종 · 23개 앱',
-        'apps.live': '운영 중', 'apps.soonBadge': '출시 준비 중', 'apps.edu': '교육', 'apps.free': '무료', 'apps.open': '앱 보기',
+        'apps.g1': '실제 현장 운영 중', 'apps.g1b': '1개 서비스', 'apps.gOpen': '오픈 완료', 'apps.gOpenB': '2개 앱', 'apps.g2': '오픈 준비중', 'apps.g2b': '21개 업종 · 준비중',
+        'apps.live': '운영 중', 'apps.soonBadge': '오픈 준비중', 'apps.edu': '교육', 'apps.free': '무료', 'apps.open': '앱 보기',
+        'apps.openBadge': '무료체험 오픈', 'apps.startTrial': '7일 무료체험 시작 →', 'apps.openNow': '앱 열기 →', 'apps.soonInquiry': '오픈 준비중 · 맞춤 문의 가능', 'apps.testOpen': '테스트 열기 →', 'apps.modalSoonNote': '아직 오픈 준비중인 앱이에요. 원하시는 기능을 남겨 주시면 매장에 맞게 준비할게요.',
         'apps.trialConfirm': "'{app}' 7일 무료체험을 시작할까요? 카드 등록 없이 7일 후 자동 결제되지 않아요.", 'apps.trialErr': '무료체험을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.',
         'apps.cardTrial': '7일 무료 체험 · 사전 신청', 'apps.cardSuggest': '기능 수정 요청',
         'apps.note': '찾는 업종이 없으세요? 가장 번거로운 일 한 줄만 남겨 주시면, 솔직하게 답해 드려요.', 'apps.noteLink': '맞춤 제작 의뢰 →',
@@ -2795,8 +2913,9 @@
         'apps.cardDetail': 'Details', 'apps.modalKw': 'Search keywords', 'apps.modalClose': 'Close',
         'apps.academy.s': 'Academy · Tutoring', 'apps.prosTitle': 'Key advantages', 'apps.prosCtaLead': 'Need one more feature for your shop? We customize it to fit your workflow.', 'apps.prosCtaBtn': 'Request custom feature',
         'meta.keywords': 'restaurant stock, restaurant ordering, supplier order, auto order, receiving, laundry, alterations, dry cleaning, tailoring, car care, tinting, wash, detailing, nails, lash, skin, pet grooming, pet hotel, daycare, AC cleaning, home repair, pilates, PT, yoga, florist, custom cake, dessert, photo studio, self studio, ID photo, pension, guesthouse, whole house, pool villa, tutoring, study room, private lesson, cafe, bakery, small restaurant, hair salon, barber, phone repair, laptop repair, appliance repair, study cafe, coworking, practice room, space rental, workshop, one-day class, experience studio, rental shop, camera, camping, event AV, instrument, bike shop, e-bike, kick scooter, rental, taekwondo, martial arts, dojo, property, rental management, building, seller, smartstore, marketplace, video production, content, agency, optical, dental lab, Manneung Manager, shop management apps',
-        'apps.g1': 'In Real-World Operation', 'apps.g1b': '1 service', 'apps.g2': 'Shop Management Apps', 'apps.g2b': '23 industries · 23 apps',
-        'apps.live': 'Live', 'apps.soonBadge': 'In preparation', 'apps.edu': 'Education', 'apps.free': 'Free', 'apps.open': 'Open app',
+        'apps.g1': 'In Real-World Operation', 'apps.g1b': '1 service', 'apps.gOpen': 'Open now', 'apps.gOpenB': '2 apps', 'apps.g2': 'Coming soon', 'apps.g2b': '21 industries · in preparation',
+        'apps.live': 'Live', 'apps.soonBadge': 'Coming soon', 'apps.edu': 'Education', 'apps.free': 'Free', 'apps.open': 'Open app',
+        'apps.openBadge': 'Free trial open', 'apps.startTrial': 'Start 7-day free trial →', 'apps.openNow': 'Open app →', 'apps.soonInquiry': 'Coming soon · Custom requests welcome', 'apps.testOpen': 'Test open →', 'apps.modalSoonNote': 'This app is still in preparation. Tell us what you need and we will prepare it for your shop.',
         'apps.trialConfirm': "Start a 7-day free trial of '{app}'? No card needed and nothing is charged automatically after 7 days.", 'apps.trialErr': 'Could not start the free trial. Please try again in a moment.',
         'apps.cardTrial': '7-day trial · Early access', 'apps.cardSuggest': 'Request an edit',
         'apps.note': "Don't see your trade? Leave one line about the chore that bugs you most and we'll answer honestly.", 'apps.noteLink': 'Request a custom build →',
@@ -4131,7 +4250,7 @@
           ["Local app", "$4.2/mo + SMS billed separately", "about $15–26/mo"],
           ["Billing app + attendance", "base $0 + 55P per invoice · 11P per attendance", "about $12–20/mo"],
           ["SMS-phone app", "$14.6/mo (no bulk text for missed students)", "$14.6/mo"],
-          ["만능실장", "$2.9/mo · SMS $0 · bulk text for missed students", "$2.9 flat"]
+          ["Manneung Manager", "$2.9/mo · SMS $0 · bulk text for missed students", "$2.9 flat"]
         ],
         note: "If you already settle card payments directly (from 0.4%), keep that as it is and move only attendance, tuition and supply ordering to Manneung Manager."
       }
@@ -4191,9 +4310,17 @@
           '</div>' +
         '</section>';
       }
+      var isOpen = isOpenApp(slug);
       var actions = '';
-      if (href) actions += '<button type="button" class="btn btn-indigo" data-app-start="' + escHtml(slug) + '" data-app-href="' + escHtml(href) + '">' + escHtml(t('apps.' + slug + '.open')) + '</button>';
+      if (href && isOpen) actions += '<button type="button" class="btn btn-indigo" data-app-start="' + escHtml(slug) + '" data-app-href="' + escHtml(href) + '" data-open-cta="' + escHtml(slug) + '">' + escHtml(appStartLabel(slug)) + '</button>';
       if (isAcademy) actions += '<button type="button" class="btn btn-ghost" data-app-cta="academy">' + escHtml(t('apps.academy.cta')) + '</button>';
+      if (href && !isOpen && !isAcademy) {
+        actions += '<button type="button" class="btn btn-ghost" data-soon-chat="' + escHtml(slug) + '">' + escHtml(t('apps.soonInquiry')) + '</button>';
+        if (isOperator()) actions += '<button type="button" class="btn btn-indigo" data-test-open="' + escHtml(slug) + '" data-test-href="' + escHtml(href) + '">' + escHtml(t('apps.testOpen')) + '</button>';
+      }
+      var soonNote = (href && !isOpen && !isAcademy)
+        ? '<p class="app-soon-note">' + escHtml(t('apps.modalSoonNote')) + '</p>'
+        : '';
       return '' +
         '<p class="pq-dialog-eyebrow" id="appDialogEyebrow">' + escHtml(t('apps.' + slug + '.s')) + '</p>' +
         '<h3 id="appDialogTitle">' + escHtml(t('apps.' + slug + '.t')) + '</h3>' +
@@ -4201,7 +4328,7 @@
         '<p class="app-dialog-desc">' + escHtml(t('apps.' + slug + '.d')) + '</p>' +
         (chips ? '<ul class="chips app-dialog-chips">' + chips + '</ul>' : '') +
         (isAcademy ? academyCmpHTML() : '') +
-        prosHtml +
+        (soonNote ? soonNote + prosHtml : prosHtml) +
         (kw ? '<p class="app-dialog-kw"><b>' + escHtml(t('apps.modalKw')) + '</b>' + escHtml(kw) + '</p>' : '') +
         '<div class="app-dialog-actions">' + actions + '</div>';
     }
@@ -4263,6 +4390,7 @@
       document.addEventListener('click', function (e) {
         if (!e.target.closest) return;
         if (e.target.closest('#appModal')) return;
+        if (e.target.closest('[data-soon-chat],[data-test-open],[data-app-start]')) return; /* initAuth 가 처리 */
         var opener = e.target.closest('[data-app-open]');
         if (opener) { openAppDetail(opener.getAttribute('data-app-open')); return; }
         var card = e.target.closest('.app-card[data-app]');
@@ -4326,6 +4454,32 @@
      * 회원 (간편 가입 · 로그인 · 마이페이지 · 회원 전용 세팅 가이드)
      * ===================================================================== */
     var auth = { token: '', member: null, items: [], busy: false, loaded: false };
+
+    /* 2027-01-02 — 홈페이지 앱 목록: 실전 완성 2종(tutor·beauty)만 무료체험 오픈, 나머지 21개는 오픈 준비중.
+       운영자·테스트 계정에만 21개 카드에 [테스트 열기 →] 버튼을 보여 준다 (게이트와 같은 이메일 목록). */
+    var OPEN_SLUGS = ['tutor', 'beauty'];
+    var OPERATOR_EMAILS = ['wjdeo8888@naver.com', 'wjdeo8288@gmail.com', 'wls0230@naver.com'];
+    function isOpenApp(slug) { return OPEN_SLUGS.indexOf(slug) !== -1; }
+    function isOperatorEmail(email) { return OPERATOR_EMAILS.indexOf(String(email || '').trim().toLowerCase()) !== -1; }
+    function isOperator() { return Boolean(auth.member && isOperatorEmail(auth.member.email)); }
+    function appStartLabel(slug) {
+      var plan = (auth.member && auth.member.plan) || '';
+      if (isOperator() || plan === 'trial' || plan === 'active') return t('apps.openNow');
+      return t('apps.startTrial');
+    }
+    function updateOpenAppUI() {
+      var op = isOperator();
+      document.querySelectorAll('[data-operator-only]').forEach(function (el) { el.hidden = !op; });
+      document.querySelectorAll('[data-open-cta]').forEach(function (el) {
+        el.textContent = appStartLabel(el.getAttribute('data-open-cta'));
+      });
+    }
+    function openLiveChatTab() {
+      closeAppDetail();
+      showTab('feedback', { keepScroll: true });
+      setSupSub('chat');
+      window.scrollTo(0, 0);
+    }
 
     function loadAuthToken() { try { return localStorage.getItem(AUTH_KEY) || ''; } catch (e) { return ''; } }
     function saveAuthToken(tok) { try { if (tok) localStorage.setItem(AUTH_KEY, tok); else localStorage.removeItem(AUTH_KEY); } catch (e) {} }
@@ -4457,6 +4611,7 @@
       if (!auth.member) closeVideoGuide();
       applyMemberFormMode();
       prefillMemberFields();
+      updateOpenAppUI();
       lcSyncAuth();
       if (pqBoardItems.length) renderBoard();
       if (currentTab === 'feedback' && supSub === 'board') loadBoard();
@@ -5324,6 +5479,7 @@
         openAuthModal('login');
         return;
       }
+      if (isOperator()) { openAppInNewTab(href); return; } /* 운영자·테스트 계정은 체험 시작 없이 바로 열기 */
       var plan = auth.member.plan || '';
       if (plan !== 'member') { openAppInNewTab(href); return; }
       var appName = t('apps.' + slug + '.t') || slug;
@@ -5363,6 +5519,10 @@
       initCancelModal();
       document.addEventListener('click', function (e) {
         if (!e.target || !e.target.closest) return;
+        var soonBtn = e.target.closest('[data-soon-chat]');
+        if (soonBtn) { e.preventDefault(); openLiveChatTab(); return; }
+        var testBtn = e.target.closest('[data-test-open]');
+        if (testBtn) { e.preventDefault(); if (isOperator()) { closeAppDetail(); openAppInNewTab(testBtn.getAttribute('data-test-href') || ''); } return; }
         var el = e.target.closest('[data-app-start]');
         if (!el) return;
         e.preventDefault();
