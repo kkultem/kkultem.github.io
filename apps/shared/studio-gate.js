@@ -70,7 +70,7 @@
   function showChecking() {
     var o = ensureOverlay(); if (!o) return;
     var en = isEn();
-    o.innerHTML = '<div class="kg-card"><div class="kg-logo">K</div><div class="kg-spin"></div>'
+    o.innerHTML = '<div class="kg-card"><div class="kg-logo" style="font-size:16px">만능</div><div class="kg-spin"></div>'
       + '<p class="kg-text" style="margin-bottom:0">' + (en ? 'Checking membership…' : '회원 확인 중…') + '</p></div>';
   }
 
@@ -82,7 +82,7 @@
     var btn = en ? 'Go to Manneung Manager sign-in →' : '만능실장 로그인하러 가기 →';
     var note = en ? 'Sign in, then open the app again from Manneung Manager.' : '로그인한 뒤 만능실장에서 앱을 다시 열어 주세요.';
     var retry = canRetry ? ('<button type="button" class="kg-retry" id="kgRetryBtn">' + (en ? 'Check again' : '다시 확인') + '</button>') : '';
-    o.innerHTML = '<div class="kg-card"><div class="kg-logo">K</div>'
+    o.innerHTML = '<div class="kg-card"><div class="kg-logo" style="font-size:16px">만능</div>'
       + '<h1 class="kg-title">' + title + '</h1>'
       + '<p class="kg-text">' + text + '</p>'
       + '<a class="kg-btn" href="' + STUDIO_URL + '">' + btn + '</a>'
