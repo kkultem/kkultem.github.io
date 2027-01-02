@@ -911,6 +911,7 @@ body.modal-open{overflow:hidden}
 </head>
 
 <body>
+<script src="../shared/studio-gate.js"></script>
 <div id="app"></div>
 <div id="modalRoot"></div>
 <div id="toastRoot"></div>
@@ -2869,6 +2870,15 @@ function resetUI(){
   };
 }
 function boot(){
+  /* 회원 전용 게이트: 로그인된 Studio 회원 세션이 확인된 뒤에만 앱을 연다 */
+  if(window.KK_STUDIO_GATE){ window.KK_STUDIO_GATE.whenOpen(bootNow); return; }
+  bootGateMissing();
+}
+function bootGateMissing(){
+  var a=document.getElementById('app');
+  if(a) a.innerHTML='<div style="padding:40px 18px;text-align:center;font:700 14px system-ui,sans-serif;color:#57534e">회원 확인을 불러오지 못했어요. <a href="https://kkultem.github.io/studio/" style="color:#4f46e5">Studio로 이동</a></div>';
+}
+function bootNow(){
   state.lang=detectLang();
   let db=loadDB(); let seeded=false;
   if(!db){ db=seedDatabase(); state.db=normalizeDB(db); save(); seeded=true; }
