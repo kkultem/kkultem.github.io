@@ -1,13 +1,13 @@
 /* ============================================================
    만능실장 — 회원 전용 게이트 (studio-gate.js)
    · 로그인된 Studio 회원 세션(localStorage 'kkultem.studio.auth')이 있을 때만
-     앱 화면과 ?demo=1 샘플 체험을 연다.
+     앱 화면과 ?demo=1 샘플 화면을 연다.
    · 토큰이 없거나 서버 확인(studio-auth ?action=me)이 실패하면
      앱 UI·샘플 데이터를 숨기고 Studio 로그인 안내 화면만 보여준다.
-   · 2027-01-02 가입·무료체험 분리 — plan 'member'(체험 전) 일반회원은
-     만능실장으로 돌아가 해당 앱의 무료체험을 시작하라는 안내 화면을 보여준다.
+   · 2027-01-02 구독 전용 — plan 'member'(구독 전) 일반회원은
+     만능실장에서 월 3,900원 구독을 시작하라는 안내 화면을 보여준다.
      단, 운영자·테스트 이메일(wjdeo8888@naver.com · wjdeo8288@gmail.com · wls0230@naver.com)은
-     체험 시작 전이어도 모든 앱을 항상 열 수 있다.
+     구독 전(member)이어도 모든 앱을 항상 열 수 있다.
    · 앱은 window.KK_STUDIO_GATE.whenOpen(fn) 으로 첫 렌더를 미룬다.
    · 이 스크립트는 다른 shared 스크립트보다 먼저, body 맨 앞에서 실행한다.
    ============================================================ */
@@ -19,7 +19,7 @@
   var TOKEN_KEY = 'kkultem.studio.auth';
   var STUDIO_URL = 'https://kkultem.github.io/studio/';
   var VERIFY_TIMEOUT_MS = 12000;
-  /* 2027-01-02 회원가입·무료체험 분리 — 운영자·테스트 계정은 체험 시작 전(member)이어도 23개 앱을 항상 연다 */
+  /* 2027-01-02 구독 전용 — 운영자·테스트 계정은 구독 전(member)이어도 23개 앱을 항상 연다 */
   var OPERATOR_EMAILS = ['wjdeo8888@naver.com', 'wjdeo8288@gmail.com', 'wls0230@naver.com'];
 
   var state = 'checking'; /* checking | open | locked */
@@ -84,7 +84,7 @@
     var o = ensureOverlay(); if (!o) return;
     var en = isEn();
     var title = en ? 'Manneung Manager members only' : '만능실장 회원 전용';
-    var text = en ? 'Please sign in to Manneung Manager to open and try this app.' : '로그인한 만능실장 회원만 앱을 열고 체험할 수 있어요.';
+    var text = en ? 'Please sign in to Manneung Manager to open this app.' : '로그인한 만능실장 회원만 앱을 열 수 있어요.';
     var btn = en ? 'Go to Manneung Manager sign-in →' : '만능실장 로그인하러 가기 →';
     var note = en ? 'Sign in, then open the app again from Manneung Manager.' : '로그인한 뒤 만능실장에서 앱을 다시 열어 주세요.';
     var retry = canRetry ? ('<button type="button" class="kg-retry" id="kgRetryBtn">' + (en ? 'Check again' : '다시 확인') + '</button>') : '';
@@ -102,18 +102,18 @@
     }
   }
 
-  /* 로그인은 됐지만 아직 무료체험을 시작하지 않은 일반회원(member) — 만능실장에서 앱을 골라 체험을 시작하라고 안내 */
+  /* 로그인은 됐지만 아직 구독하지 않은 일반회원(member) — 만능실장에서 월 3,900원 구독을 시작하라고 안내 */
   function showTrialNeeded() {
     var o = ensureOverlay(); if (!o) return;
     var en = isEn();
-    var title = en ? 'Start your free trial first' : '무료체험을 먼저 시작해 주세요';
+    var title = en ? 'Subscribe to open this app' : '월 3,900원 구독 후 이용할 수 있어요';
     var text = en
-      ? 'Go back to Manneung Manager and start the 7-day free trial for this app.'
-      : '만능실장으로 돌아가 해당 앱의 무료체험을 시작해 주세요.';
-    var btn = en ? 'Start the free trial in Manneung Manager →' : '만능실장에서 무료체험 시작하기 →';
+      ? 'Go back to Manneung Manager and start your subscription for this app — $2.9/mo · No contract · Cancel anytime.'
+      : '만능실장으로 돌아가 이 앱의 월 3,900원 구독을 시작해 주세요. 약정 없음 · 언제든 해지 가능해요.';
+    var btn = en ? 'Start your subscription in Manneung Manager →' : '만능실장에서 구독 시작하기 →';
     var note = en
-      ? 'Once the trial has started, open the app again from Manneung Manager. No card needed.'
-      : '무료체험을 시작한 뒤 만능실장에서 앱을 다시 열어 주세요. 카드 등록 없이 7일 무료예요.';
+      ? 'Once subscribed, open the app again from Manneung Manager.'
+      : '구독을 시작한 뒤 만능실장에서 앱을 다시 열어 주세요. 약정 없음 · 언제든 해지 가능해요.';
     o.innerHTML = '<div class="kg-card"><div class="kg-logo" style="font-size:16px">만능</div>'
       + '<h1 class="kg-title">' + title + '</h1>'
       + '<p class="kg-text">' + text + '</p>'

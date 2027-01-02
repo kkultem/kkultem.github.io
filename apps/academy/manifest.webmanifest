@@ -1,0 +1,16 @@
+{
+  "name": "학원·교습소·공부방 OS — 만능실장",
+  "short_name": "만능실장",
+  "description": "학원·교습소·공부방 원장님을 위한 학원 관리 OS — 출결, 수강료·교재비, 시간표, 예약자 관리, 3단계 교재발주, 학사일정표, A4 PDF.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdf2f5",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "../../studio/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "../../studio/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

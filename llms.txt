@@ -1,6 +1,6 @@
 # KKULTEM
 
-> KKULTEM is an independent software studio. It publishes kkultem Picks — 16 free browser-based calculators and practical web tools in 11 languages — and Manneung Manager — 23 industry-specific shop management web apps for small business owners, with a 7-day free trial (US$2.9/month or KRW 3,900/month).
+> KKULTEM is an independent software studio. It publishes kkultem Picks — 16 free browser-based calculators and practical web tools in 11 languages — and Manneung Manager — 23 industry-specific shop management web apps for small business owners, with a monthly subscription and no contract (US$2.9/month or KRW 3,900/month · cancel anytime).
 
 Everything listed here is public at https://kkultem.github.io/. The calculators are free, need no account, and run entirely in the browser: values you type are never sent to a server. The Manneung Manager apps are for Manneung Manager members (sign in at https://kkultem.github.io/studio/?lang=en): nothing to install, they sync live across tablet, PC and phone, and produce A4-ready settlement PDFs.
 
@@ -29,7 +29,7 @@ Site language: the root pages are Korean (https://kkultem.github.io/) and the En
 
 ## Manneung Manager — Shop Management Web Apps (23 industries)
 
-> Simple browser-based management apps for small shop owners, one app per industry. Members sign in once at https://kkultem.github.io/studio/?lang=en to open any of the 23 apps (nothing to install); each works on a counter tablet, PC or phone with live sync and covers the daily work: booking and intake, customer and job records, work boards, payments, and A4-ready settlement PDFs. Inventory management with supplier auto-ordering and receiving checks is built in. Every app starts with a 7-day free trial that needs no card; after that US$2.9/month (US$29/year) outside Korea, or KRW 3,900/month (KRW 39,000/year) in Korea. An optional first-time setup add-on is US$25.
+> Simple browser-based management apps for small shop owners, one app per industry. Members sign in once at https://kkultem.github.io/studio/?lang=en to open any of the 23 apps (nothing to install); each works on a counter tablet, PC or phone with live sync and covers the daily work: booking and intake, customer and job records, work boards, payments, and A4-ready settlement PDFs. Inventory management with supplier auto-ordering and receiving checks is built in. Every app is a monthly subscription with no contract — US$2.9/month (US$29/year) outside Korea, or KRW 3,900/month (KRW 39,000/year) in Korea. Cancel anytime. An optional first-time setup add-on is US$25.
 
 - [Manneung Manager](https://kkultem.github.io/studio/?lang=en): Product home — overview, all 23 apps, pricing, support and live chat (English available with the EN switch or ?lang=en).
 
