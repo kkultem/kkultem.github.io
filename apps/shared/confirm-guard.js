@@ -33,7 +33,7 @@
     hair: { save: ['appt-save', 'designer-save', 'cust-save', 'chart-save', 'chart-save-consent', 'chart-save-receipt', 'pass-save', 'passuse-save', 'passtopup-save', 'settle-save', 'settings-save'], wipe: ['sample-load'] },
     laundry: { save: ['intake-save', 'refund-save', 'pass-save', 'cust-save', 'cust-memo-save', 'settings-save'], del: ['settings-logo-del'] },
     optical: { save: ['jb-save', 'lot-save', 'sup-save', 'settle-save', 'settings-save', 'settle-pull'], del: ['set-logo-clear', 'rx-sig-clear'] },
-    pet: { save: ['draft-save', 'refund-save', 'pass-save', 'cust-save', 'cust-save-new', 'settings-save'], add: ['booking-log-note'], del: ['booking-photo-del', 'settings-logo-del'] },
+    pet: { save: ['pet-save', 'booking-save', 'complete-save', 'pass-save', 'passdeduct-save', 'consent-save', 'pay-save', 'log-save', 'settings-save', 'paste-save', 'passrefund-save'], del: ['pet-del', 'booking-del', 'consent-del', 'pass-del', 'settings-logo-del'] },
     photo: { save: ['ord-save', 'ref-save', 'settings-save'] },
     property: { save: ['unit-save', 'unit-save-contract', 'partial-save', 'util-save', 'ticket-save', 'settings-save'], apply: ['alloc-apply'], del: ['chk-photo-del', 'set-logo-clear'] },
     rental: { save: ['booking-save', 'booking-save-print', 'dep-save', 'gear-save', 'maint-save', 'settings-save'], apply: ['cancel-apply'], del: ['set-logo-clear'] },
@@ -91,7 +91,16 @@
     'exam-pass': { t: ['합격 처리 확인', 'Confirm pass'], m: ['합격으로 처리하고 띠를 승급할까요? 이력이 남아요.', 'Mark as passed and promote the belt? History is recorded.'] },
     'belt-quick': { t: ['승급 확인', 'Confirm promotion'], m: ['이 수련생을 다음 띠로 승급할까요? 오늘 날짜로 이력이 남아요.', 'Promote this student to the next belt? History is recorded with today\'s date.'] },
     'refund-save': { t: ['환불 기록 저장', 'Save refund record'], m: ['환불 기록을 저장할까요? 수련생은 퇴관 처리돼요.', 'Save the refund record? The student is marked as ended.'] },
-    'exam-fail': { t: ['불합격 처리 확인', 'Confirm not passed'], m: ['불합격으로 기록할까요? 띠는 그대로예요.', 'Mark as not passed? The belt stays the same.'] }
+    'exam-fail': { t: ['불합격 처리 확인', 'Confirm not passed'], m: ['불합격으로 기록할까요? 띠는 그대로예요.', 'Mark as not passed? The belt stays the same.'] },
+    'complete-save': { t: ['완료 확인', 'Confirm done'], m: ['완료 처리하고 수납을 기록할까요? 정액권이면 차감돼요.', 'Mark as done and record the payment? A pass will be deducted.'] },
+    'passdeduct-save': { t: ['정액권 저장', 'Save pass change'], m: ['정액권을 저장할까요?', 'Save this change to the pass?'] },
+    'consent-save': { t: ['동의서 저장', 'Save consent'], m: ['보호자 서명과 함께 동의서를 저장할까요?', 'Save the consent form with the signature?'] },
+    'paste-save': { t: ['예약 일괄 등록', 'Book all'], m: ['읽은 예약을 전부 등록할까요?', 'Book every recognised row?'] },
+    'passrefund-save': { t: ['환불 저장', 'Save refund'], m: ['환불 기록을 저장하고 이 정액권을 환불 처리할까요?', 'Save the refund and mark this pass refunded?'] },
+    'booking-del': { t: ['예약 삭제', 'Delete booking'], m: ['이 예약을 삭제할까요? 연결된 수납 기록도 함께 지워져요.', 'Delete this booking? Its payment record goes too.'] },
+    'pet-del': { t: ['반려견 삭제', 'Delete pet'], m: ['이 반려견 프로필을 삭제할까요? 예약·정액권 기록은 남아요.', 'Delete this pet profile? Bookings and passes stay.'] },
+    'consent-del': { t: ['동의서 삭제', 'Delete consent'], m: ['이 동의서를 삭제할까요? 되돌릴 수 없어요.', 'Delete this consent form? This cannot be undone.'] },
+    'pass-del': { t: ['정액권 삭제', 'Delete pass'], m: ['이 정액권을 삭제할까요? 잔액 이력도 사라져요.', 'Delete this pass? Its history goes too.'] }
   };
 
   /* 앱 코드는 IIFE 안이라 L()을 밖에서 부를 수 없다 → 앱이 render()마다 갱신하는

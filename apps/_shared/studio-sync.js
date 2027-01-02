@@ -38,7 +38,7 @@
     laundry: { ko: '세탁소 OS', en: 'Laundry OS' },
     carcare: { ko: '카케어 OS', en: 'Car Care OS' },
     beauty: { ko: '뷰티샵 OS', en: 'Beauty OS' },
-    pet: { ko: '펫케어 OS', en: 'Pet Care OS' },
+    pet: { ko: '애견미용·펫호텔·유치원 OS', en: 'Grooming · Pet Hotel · Daycare OS' },
     field: { ko: '출장설비 OS', en: 'Field Service OS' },
     fitness: { ko: '필라테스·PT OS', en: 'Fitness OS' },
     flower: { ko: '꽃집·케이크 OS', en: 'Flower & Cake OS' },

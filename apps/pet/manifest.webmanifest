@@ -1,16 +1,32 @@
 {
-  "name": "펫케어 OS — 만능실장",
-  "short_name": "펫케어 OS",
-  "description": "반려견 미용·호텔·유치원 사장님을 위한 예방접종 만료 경고, 입소 전 피부·상처·엉킴 체크·동의·서명, 호텔 일지·유치원 등원/하원, 이용권 차감·환불 계산, A4 정산 리포트.",
+  "name": "애견미용·펫호텔·유치원 OS — 만능실장",
+  "short_name": "애견미용·펫 OS",
+  "description": "애견미용실·펫호텔·애견유치원을 위한 초심플 홈 메뉴판, 오늘 보드(미용·호텔·유치원 원탭 진행), 반려견 프로필·예방접종 만료 D-day·입질·알레르기 배지, 미용 스타일·전후 사진·지난번과 똑같이, 오늘 알림장, 정액권·환불 계산기, 전자 동의서 서명, 일마감·월 정산 A4 리포트, 알림 문자 8종(발송: 만능실장 고정), 재고·발주.",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f5fa",
-  "theme_color": "#4f46e5",
+  "background_color": "#faf5f8",
+  "theme_color": "#db2777",
   "icons": [
-    { "src": "../../studio/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "../../studio/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "../../studio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../studio/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../studio/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
